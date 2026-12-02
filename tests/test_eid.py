@@ -177,6 +177,10 @@ class EIDApiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def test_eid_workbench_external_source_links_are_protocol_restricted(self):
+        source = (ROOT / "runtime" / "web" / "eid.html").read_text(encoding="utf-8")
+        self.assertIn('if(/^https?:\\/\\//i.test(url))', source)
+
     def test_eid_workbench_page_is_served(self):
         response = self.client.get("/eid")
         self.assertEqual(response.status_code, 200)
