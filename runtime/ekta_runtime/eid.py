@@ -1,0 +1,152 @@
+"""Read-only EID case repository with schema and referential-integrity checks."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+
+
+class EIDDataError(ValueError):
+    """Raised when canonical EID data cannot be loaded safely."""
+
+
+class EIDRepository:
+    def __init__(self, root: Path):
+        self.root = root.resolve()
+        self.case_root = self.root / "encyclopedia" / "electronics" / "eid" / "cases"
+        self.schema_path = self.root / "encyclopedia" / "electronics" / "eid" / "schemas" / "eid-case.schema.json"
+        try:
+            self.schema = json.loads(self.schema_path.read_text(encoding="utf-8"))
+            jsonschema.Draft202012Validator.check_schema(self.schema)
+        except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+            raise EIDDataError(f"Unable to load valid EID case schema: {exc}") from exc
+        self.validator = jsonschema.Draft202012Validator(
+            self.schema, format_checker=jsonschema.FormatChecker()
+        )
+        self.cases: dict[str, dict[str, Any]] = {}
+        if self.case_root.exists():
+            for path in sorted(self.case_root.glob("*.json")):
+                try:
+                    record = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as exc:
+                    raise EIDDataError(f"{path}: invalid JSON: {exc}") from exc
+                errors = self.validate_case(record)
+                if errors:
+                    raise EIDDataError(f"{path}: " + "; ".join(errors))
+                case_id = record["case_id"]
+                if case_id in self.cases:
+                    raise EIDDataError(f"Duplicate EID case ID: {case_id}")
+                self.cases[case_id] = record
+
+    @staticmethod
+    def _ids(items: list[dict[str, Any]], field: str) -> tuple[set[str], list[str]]:
+        values = [item.get(field) for item in items]
+        present = [value for value in values if isinstance(value, str) and value]
+        duplicates = sorted({value for value in present if present.count(value) > 1})
+        return set(present), [f"duplicate {field}: {value}" for value in duplicates]
+
+    def validate_case(self, case: dict[str, Any]) -> list[str]:
+        if not isinstance(case, dict):
+            return ["case must be a JSON object"]
+        errors = [
+            f"schema at {'.'.join(str(part) for part in error.path) or 'root'}: {error.message}"
+            for error in sorted(self.validator.iter_errors(case), key=lambda item: list(item.path))
+        ]
+        collections = {
+            "evidence_id": case.get("evidence", []),
+            "observation_id": case.get("observations", []),
+            "marking_id": case.get("markings", []),
+            "candidate_id": case.get("candidates", []),
+            "source_id": case.get("sources", []),
+            "claim_id": case.get("claims", []),
+            "test_id": case.get("tests", []),
+        }
+        registries: dict[str, set[str]] = {}
+        for field, items in collections.items():
+            if not isinstance(items, list):
+                continue
+            registries[field] = self._ids(items, field)[0]
+            errors.extend(self._ids(items, field)[1]
+
+        evidence_ids = registries.get("evidence_id", set())
+        source_ids = registries.get("source_id", set())
+        for observation in case.get("observations", []):
+            ref = observation.get("evidence_id")
+            if ref and ref not in evidence_ids:
+                errors.append(f"observation references unknown evidence_id: {ref}")
+        for marking in case.get("markings", []):
+            ref = marking.get("evidence_id")
+            if ref and ref not in evidence_ids:
+                errors.append(f"marking references unknown evidence_id: {ref}")
+        for evidence in case.get("evidence", []):
+            ref = evidence.get("derived_from")
+            if ref and ref not in evidence_ids:
+                errors.append(f"evidence references unknown derived_from evidence_id: {ref}")
+        for candidate in case.get("candidates", []):
+            for ref in candidate.get("supporting_evidence", []):
+                if ref not in evidence_ids:
+                    errors.append(f"candidate references unknown evidence_id: {ref}")
+            for ref in candidate.get("supporting_sources", []):
+                if ref not in source_ids:
+                    errors.append(f"candidate references unknown source_id: {ref}")
+        for claim in case.get("claims", []):
+            for ref in claim.get("evidence_ids", []):
+                if ref not in evidence_ids:
+                    errors.append(f"claim references unknown evidence_id: {ref}")
+            for ref in claim.get("source_ids", []):
+                if ref not in source_ids:
+                    errors.append(f"claim references unknown source_id: {ref}")
+        for test in case.get("tests", []):
+            for ref in test.get("result_evidence_ids", []):
+                if ref not in evidence_ids:
+                    errors.append(f"test references unknown evidence_id: {ref}")
+
+        decision = case.get("decision", {})
+        if isinstance(decision, dict) and decision.get("identity_status") == "VERIFIED":
+            for field in ("manufacturer", "exact_mpn", "package"):
+                if not str(decision.get(field, "")).strip():
+                    errors.append(f"VERIFIED requires {field}")
+            datasheet_id = decision.get("datasheet_source_id")
+            if not datasheet_id:
+                errors.append("VERIFIED requires datasheet_source_id")
+            elif datasheet_id not in source_ids:
+                errors.append(f"VERIFIED references unknown datasheet_source_id: {datasheet_id}")
+            else:
+                source = next(item for item in case.get("sources", []) if item.get("source_id") == datasheet_id)
+                if source.get("source_type") != "MANUFACTURER":
+                    errors.append("VERIFIED datasheet source must be a MANUFACTURER source")
+            exact_mpn = decision.get("exact_mpn")
+            if exact_mpn and not any(
+                item.get("mpn") == exact_mpn and item.get("status") == "VERIFIED"
+                for item in case.get("candidates", [])
+            ):
+                errors.append("VERIFIED requires a matching VERIFIED candidate record")
+        return errors
+
+    def list_cases(self, query: str | None = None, status: str | None = None) -> list[dict[str, Any]]:
+        needle = (query or "").casefold().strip()
+        result = []
+        for case in self.cases.values():
+            if status and case["status"].casefold() != status.casefold():
+                continue
+            searchable = " ".join([
+                case.get("case_id", ""), case.get("title", ""),
+                *(item.get("literal_transcription", "") for item in case.get("markings", [])),
+                *(item.get("mpn", "") for item in case.get("candidates", [])),
+                *(item.get("manufacturer", "") for item in case.get("candidates", [])),
+            ]).casefold()
+            if needle and needle not in searchable:
+                continue
+            decision = case.get("decision", {})
+            result.append({
+                "case_id": case["case_id"], "title": case["title"], "status": case["status"],
+                "identity_status": decision.get("identity_status"),
+                "exact_mpn": decision.get("exact_mpn"),
+                "markings": [item.get("literal_transcription", "") for item in case.get("markings", []) if item.get("literal_transcription")],
+            })
+        return result
+
+    def get_case(self, case_id: str) -> dict[str, Any] | None:
+        return self.cases.get(case_id)
