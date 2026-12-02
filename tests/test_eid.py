@@ -23,6 +23,24 @@ class EIDRepositoryTests(unittest.TestCase):
         self.assertGreaterEqual(len(self.eid.component_taxonomy["classes"]), 60)
         self.assertGreaterEqual(len(self.eid.package_taxonomy["families"]), 20)
 
+    def test_all_eid_record_schemas_are_valid(self):
+        self.assertGreaterEqual(len(self.eid.schema_registry), 5)
+        for schema in self.eid.schema_registry.values():
+            jsonschema.Draft202012Validator.check_schema(schema)
+
+    def test_component_schema_blocks_unsubstantiated_verified_identity(self):
+        schema = self.eid.schema_registry["eid-component.schema"]
+        validator = jsonschema.Draft202012Validator(schema)
+        record = {
+            "component_id": "EID-COMP-0001",
+            "identity_status": "VERIFIED",
+            "manufacturer": {"name": "Example"},
+            "device_class_id": "mosfet",
+            "sources": [],
+            "claims": [],
+        }
+        self.assertTrue(list(validator.iter_errors(record)))
+
     def test_case_schema_is_valid(self):
         jsonschema.Draft202012Validator.check_schema(self.eid.schema)
 
