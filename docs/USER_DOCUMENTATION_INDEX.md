@@ -63,3 +63,18 @@
 نسخه محصول و نسخه مستندات مستقل‌اند. هر انتشار باید CHANGELOG، فهرست مستندات، راهنمای نصب/کاربری در صورت تغییر رفتار، Context Continuity و آزمون‌های مرتبط را به‌روز کند.
 
 اگر رفتار نسخه نصب‌شده با این راهنما متفاوت است، ابتدا Commit یا نسخه نصب‌شده را مشخص و مستندات همان نسخه را بررسی کنید.
+
+## اطلس‌ها و محیط‌های مهندسی تکمیلی
+
+| هدف | سند |
+|---|---|
+| مدل ریاضی، اشیای ریاضی و چارچوب مختصات | [MUA Architecture](MATHEMATICAL_UNIVERSE/ARCHITECTURE.md) |
+| زبان مدل‌سازی بصری مهندسی | [VEL](../projects/vel/README.md) |
+| اطلس ساختار و ابعاد | [USDO](USDO_INDEX.md) |
+| مدیریت و اولویت‌بندی جریان‌های توسعه | [Orchestration](ORCHESTRATION/ACTIVE_WORKSTREAMS.md) |
+| سازمان‌دهی دانش و مستندات مهندسی | [Engineering Knowledge Organization](ENGINEERING_KNOWLEDGE_ORGANIZATION.md) |
+| مدیریت اسناد و تداوم مستقل از چت | [UPDS](INTEGRATION/UPDS_INTEGRATION_INDEX.md) |
+| مهندسی همکاری و کار تیمی | [Collaboration Engineering](../encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md) |
+| پژوهش و ورود مستندات رسمی GitHub | [GitHub Docs Integration](GITHUB_DOCS_INTEGRATION.md) |
+
+این مجموعه‌ها مکمل معماری موجود هستند؛ وضعیت PROPOSED یا محدودیت هر زیرسامانه را در سند اختصاصی آن بررسی کنید.
