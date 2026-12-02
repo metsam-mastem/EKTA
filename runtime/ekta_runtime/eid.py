@@ -16,13 +16,16 @@ class EIDDataError(ValueError):
 class EIDRepository:
     def __init__(self, root: Path):
         self.root = root.resolve()
-        self.case_root = self.root / "encyclopedia" / "electronics" / "eid" / "cases"
-        self.schema_path = self.root / "encyclopedia" / "electronics" / "eid" / "schemas" / "eid-case.schema.json"
-        try:
-            self.schema = json.loads(self.schema_path.read_text(encoding="utf-8"))
-            jsonschema.Draft202012Validator.check_schema(self.schema)
-        except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
-            raise EIDDataError(f"Unable to load valid EID case schema: {exc}") from exc
+        eid_root = self.root / "encyclopedia" / "electronics" / "eid"
+        self.case_root = eid_root / "cases"
+        self.schema_root = eid_root / "schemas"
+        self.schema_path = self.schema_root / "eid-case.schema.json"
+        schema_errors = self.validate_schemas()
+        if schema_errors:
+            raise EIDDataError("EID schema inventory invalid: " + "; ".join(schema_errors))
+        self.schema = self.schemas.get("eid-case.schema.json")
+        if self.schema is None:
+            raise EIDDataError("EID case schema is missing")
         self.validator = jsonschema.Draft202012Validator(
             self.schema, format_checker=jsonschema.FormatChecker()
         )
@@ -34,25 +37,63 @@ class EIDRepository:
             raise EIDDataError("EID taxonomy invalid: " + "; ".join(taxonomy_errors))
         self.cases: dict[str, dict[str, Any]] = {}
         if self.case_root.exists():
+            allowed_root = eid_root.resolve()
+            resolved_case_root = self.case_root.resolve()
+            if not resolved_case_root.is_relative_to(allowed_root):
+                raise EIDDataError("EID case directory escapes the EID data root")
             for path in sorted(self.case_root.glob("*.json")):
                 try:
-                    record = json.loads(path.read_text(encoding="utf-8"))
-                except (OSError, json.JSONDecodeError) as exc:
-                    raise EIDDataError(f"{path}: invalid JSON: {exc}") from exc
+                    resolved = path.resolve(strict=True)
+                    if not resolved.is_relative_to(resolved_case_root) or not resolved.is_file():
+                        raise EIDDataError(f"{path}: case path escapes the EID cases directory")
+                    record = json.loads(resolved.read_text(encoding="utf-8"))
+                except EIDDataError:
+                    raise
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    raise EIDDataError(f"{path}: invalid or unreadable JSON: {exc}") from exc
                 errors = self.validate_case(record)
                 if errors:
                     raise EIDDataError(f"{path}: " + "; ".join(errors))
                 case_id = record["case_id"]
+                if path.stem != case_id:
+                    raise EIDDataError(f"{path}: filename must match case_id {case_id}")
                 if case_id in self.cases:
                     raise EIDDataError(f"Duplicate EID case ID: {case_id}")
                 self.cases[case_id] = record
 
+    def validate_schemas(self) -> list[str]:
+        """Validate every EID JSON Schema, not only the active case schema."""
+        self.schemas: dict[str, dict[str, Any]] = {}
+        errors: list[str] = []
+        root = self.schema_root.resolve()
+        if not root.is_dir():
+            return ["EID schema directory is missing"]
+        for path in sorted(self.schema_root.glob("*.schema.json")):
+            try:
+                resolved = path.resolve(strict=True)
+                if not resolved.is_relative_to(root) or not resolved.is_file():
+                    errors.append(f"{path}: schema path escapes EID schema directory")
+                    continue
+                schema = json.loads(resolved.read_text(encoding="utf-8"))
+                jsonschema.Draft202012Validator.check_schema(schema)
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+                errors.append(f"{path}: invalid JSON Schema: {exc}")
+                continue
+            self.schemas[path.name] = schema
+        if "eid-case.schema.json" not in self.schemas:
+            errors.append("eid-case.schema.json is missing")
+        return errors
 
     @staticmethod
     def _load_yaml(path: Path) -> dict[str, Any]:
         try:
-            value = yaml.safe_load(path.read_text(encoding="utf-8"))
-        except (OSError, yaml.YAMLError) as exc:
+            resolved = path.resolve(strict=True)
+            if not resolved.is_relative_to(path.parent.resolve()) or not resolved.is_file():
+                raise EIDDataError(f"EID taxonomy path escapes taxonomy directory: {path}")
+            value = yaml.safe_load(resolved.read_text(encoding="utf-8"))
+        except EIDDataError:
+            raise
+        except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
             raise EIDDataError(f"Unable to load EID taxonomy {path}: {exc}") from exc
         if not isinstance(value, dict):
             raise EIDDataError(f"EID taxonomy must be a YAML mapping: {path}")
@@ -71,6 +112,23 @@ class EIDRepository:
         roots = [item for item in classes if isinstance(item, dict) and item.get("parent_id") is None]
         if len(roots) != 1:
             errors.append(f"component taxonomy must have exactly one root; found {len(roots)}")
+        parent_map = {
+            item["id"]: item.get("parent_id")
+            for item in classes
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        }
+        cycle_nodes: set[str] = set()
+        for start in parent_map:
+            trail: set[str] = set()
+            cursor: str | None = start
+            while cursor is not None and cursor in parent_map:
+                if cursor in trail:
+                    cycle_nodes.add(cursor)
+                    break
+                trail.add(cursor)
+                cursor = parent_map[cursor]
+        if cycle_nodes:
+            errors.append("component taxonomy contains parent cycle(s): " + ", ".join(sorted(cycle_nodes)))
         for item in classes:
             if not isinstance(item, dict):
                 errors.append("component taxonomy entries must be mappings")
