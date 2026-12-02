@@ -16,51 +16,94 @@ class EIDDataError(ValueError):
 class EIDRepository:
     def __init__(self, root: Path):
         self.root = root.resolve()
-        self.case_root = self.root / "encyclopedia" / "electronics" / "eid" / "cases"
-        self.schema_path = self.root / "encyclopedia" / "electronics" / "eid" / "schemas" / "eid-case.schema.json"
+        eid_root = self.root / "encyclopedia" / "electronics" / "eid"
+        resolved_eid_root = eid_root.resolve()
+        self.case_root = eid_root / "cases"
+        self.schema_root = eid_root / "schemas"
+        self.schema_path = self.schema_root / "eid-case.schema.json"
+
+        resolved_schema_root = self.schema_root.resolve()
+        if not resolved_schema_root.is_relative_to(resolved_eid_root) or not resolved_schema_root.is_dir():
+            raise EIDDataError("EID schema directory is missing or escapes the EID data root")
         try:
-            self.schema = json.loads(self.schema_path.read_text(encoding="utf-8"))
+            resolved_schema_path = self.schema_path.resolve(strict=True)
+            if not resolved_schema_path.is_relative_to(resolved_schema_root) or not resolved_schema_path.is_file():
+                raise EIDDataError("EID case schema path escapes the schema directory")
+            self.schema = json.loads(resolved_schema_path.read_text(encoding="utf-8"))
             jsonschema.Draft202012Validator.check_schema(self.schema)
-        except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+        except EIDDataError:
+            raise
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
             raise EIDDataError(f"Unable to load valid EID case schema: {exc}") from exc
+
         self.schema_registry: dict[str, dict[str, Any]] = {}
-        for schema_file in sorted(self.schema_path.parent.glob("eid-*.schema.json")):
+        for schema_file in sorted(self.schema_root.glob("eid-*.schema.json")):
             try:
-                schema_value = json.loads(schema_file.read_text(encoding="utf-8"))
+                resolved_schema_file = schema_file.resolve(strict=True)
+                if not resolved_schema_file.is_relative_to(resolved_schema_root) or not resolved_schema_file.is_file():
+                    raise EIDDataError(f"EID schema path escapes schema directory: {schema_file}")
+                schema_value = json.loads(resolved_schema_file.read_text(encoding="utf-8"))
                 jsonschema.Draft202012Validator.check_schema(schema_value)
-            except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+            except EIDDataError:
+                raise
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
                 raise EIDDataError(f"Invalid EID schema {schema_file}: {exc}") from exc
             self.schema_registry[schema_file.stem] = schema_value
+        if "eid-case.schema" not in self.schema_registry:
+            raise EIDDataError("EID case schema is missing")
+
         self.validator = jsonschema.Draft202012Validator(
             self.schema, format_checker=jsonschema.FormatChecker()
         )
-        self.taxonomy_root = self.root / "encyclopedia" / "electronics" / "eid" / "taxonomy"
+        self.taxonomy_root = eid_root / "taxonomy"
+        resolved_taxonomy_root = self.taxonomy_root.resolve()
+        if not resolved_taxonomy_root.is_relative_to(resolved_eid_root) or not resolved_taxonomy_root.is_dir():
+            raise EIDDataError("EID taxonomy directory is missing or escapes the EID data root")
         self.component_taxonomy = self._load_yaml(self.taxonomy_root / "component-classes.yml")
         self.package_taxonomy = self._load_yaml(self.taxonomy_root / "package-families.yml")
         taxonomy_errors = self.validate_taxonomies()
         if taxonomy_errors:
             raise EIDDataError("EID taxonomy invalid: " + "; ".join(taxonomy_errors))
+
+        resolved_case_root = self.case_root.resolve()
+        if not resolved_case_root.is_relative_to(resolved_eid_root) or not resolved_case_root.is_dir():
+            raise EIDDataError("EID case directory is missing or escapes the EID data root")
         self.cases: dict[str, dict[str, Any]] = {}
-        if self.case_root.exists():
-            for path in sorted(self.case_root.glob("*.json")):
-                try:
-                    record = json.loads(path.read_text(encoding="utf-8"))
-                except (OSError, json.JSONDecodeError) as exc:
-                    raise EIDDataError(f"{path}: invalid JSON: {exc}") from exc
-                errors = self.validate_case(record)
-                if errors:
-                    raise EIDDataError(f"{path}: " + "; ".join(errors))
-                case_id = record["case_id"]
-                if case_id in self.cases:
-                    raise EIDDataError(f"Duplicate EID case ID: {case_id}")
-                self.cases[case_id] = record
+        for path in sorted(self.case_root.glob("*.json")):
+            try:
+                resolved_case = path.resolve(strict=True)
+                if not resolved_case.is_relative_to(resolved_case_root) or not resolved_case.is_file():
+                    raise EIDDataError(f"{path}: case path escapes the EID cases directory")
+                record = json.loads(resolved_case.read_text(encoding="utf-8"))
+            except EIDDataError:
+                raise
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise EIDDataError(f"{path}: invalid or unreadable JSON: {exc}") from exc
+            errors = self.validate_case(record)
+            if errors:
+                raise EIDDataError(f"{path}: " + "; ".join(errors))
+            case_id = record["case_id"]
+            if path.stem != case_id:
+                raise EIDDataError(f"{path}: filename must match case_id {case_id}")
+            if case_id in self.cases:
+                raise EIDDataError(f"Duplicate EID case ID: {case_id}")
+            self.cases[case_id] = record
 
-
-    @staticmethod
-    def _load_yaml(path: Path) -> dict[str, Any]:
+    def _load_yaml(self, path: Path) -> dict[str, Any]:
         try:
-            value = yaml.safe_load(path.read_text(encoding="utf-8"))
-        except (OSError, yaml.YAMLError) as exc:
+            resolved_eid_root = (self.root / "encyclopedia" / "electronics" / "eid").resolve()
+            resolved_taxonomy_root = self.taxonomy_root.resolve()
+            resolved_path = path.resolve(strict=True)
+            if (
+                not resolved_taxonomy_root.is_relative_to(resolved_eid_root)
+                or not resolved_path.is_relative_to(resolved_taxonomy_root)
+                or not resolved_path.is_file()
+            ):
+                raise EIDDataError(f"EID taxonomy path escapes taxonomy directory: {path}")
+            value = yaml.safe_load(resolved_path.read_text(encoding="utf-8"))
+        except EIDDataError:
+            raise
+        except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
             raise EIDDataError(f"Unable to load EID taxonomy {path}: {exc}") from exc
         if not isinstance(value, dict):
             raise EIDDataError(f"EID taxonomy must be a YAML mapping: {path}")
