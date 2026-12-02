@@ -1,21 +1,48 @@
 # Active Work Register
-**Baseline:** integration/upds-independent-continuity  
-**Snapshot:** 2026-11-24
 
-| ID | Work package | Status | Next action |
+**Snapshot:** 2026-12-02  
+**Canonical branch:** `main`  
+**Latest observed main:** `0405d872561628db287bb4f69338a6e9e2a27fb0`  
+**Latest observed main CI:** [run 46812817760](https://github.com/metsam-mastem/EKTA/actions/runs/46812817760) — SUCCESS
+
+This register distinguishes implementation from verification. A merged change is not automatically a verified operational capability; each claim is bounded by its recorded evidence.
+
+| ID | Work package | Status | Next action / acceptance gate |
 |---|---|---|---|
-| UPDS-WP-001 | Port UPDS architecture/catalog to current main | IMPLEMENTED | review PR #23 |
-| UPDS-WP-002 | Integration ADR owner decision | BLOCKED | approve/revise EKTA-ADR-0003 |
-| UPDS-WP-003 | Base schema, fixture and validator | VERIFIED at 8453a2d | retain exact CI evidence |
-| UPDS-WP-004 | UPDS and continuity CI gates | VERIFIED at 8453a2d | maintain as merge gate |
-| UPDS-WP-005 | Canonical user docs and navigation | IMPLEMENTED | maintain one Persian-first manual |
-| UPDS-WP-006 | Chat archive, manifest and agent onboarding | IMPLEMENTED as structured docs | raw transcript export unavailable |
-| UPDS-WP-007 | Clean-clone human recovery | NOT RUN | execute without chat |
-| UPDS-WP-008 | Independent backup and restore drill | NOT RUN | create archive/checksum/restore test |
-| UPDS-WP-009 | Read-only Document Registry list/get service and API | VERIFIED at 8453a2d | extend only after write-lifecycle contract |
-| UPDS-WP-010 | Continuity manifest validator and tests | VERIFIED at 8453a2d | keep CI gate |
-| UPDS-WP-011 | Typed traceability engine | NOT IMPLEMENTED | define relation registry and vertical-slice tests |
-| UPDS-WP-012 | Dashboard and project starter | NOT IMPLEMENTED | wait for registry and traceability |
-| UPDS-WP-013 | Replace old PR #3 | IMPLEMENTED | PR #3 closed; PR #23 is replacement |
+| EKTA-WP-001 | EID read-only runtime and browser workbench v0.2.0 | MERGED; CI PASS | Expand only with schema-first, evidence-preserving changes; retain read-only canonical boundary until write lifecycle is designed. |
+| EKTA-WP-002 | Semiconductor / processor / MCU atlas | MERGED; 35 canonical concept records indexed | Continue manufacturer-backed, variant-specific coverage; verify MPN, package, datasheet revision, lifecycle and provenance per record. |
+| EKTA-WP-003 | EID pilot case EID-CASE-0001 (7N60C) | AMBIGUOUS | Acquire discriminating marking/package/manufacturer evidence; do not infer pinout or ratings from partial top-mark. |
+| EKTA-WP-004 | Engineering foundations and cross-domain architecture | MERGED in main (PR #28) | Maintain source and relationship integrity; do not reopen superseded branches without a scoped defect. |
+| EKTA-WP-005 | UPDS document registry and continuity package | IMPLEMENTED in merged integration history | Clean-clone human recovery and independent backup/restore drill remain NOT RUN. |
+| EKTA-WP-006 | Typed traceability and controlled document write lifecycle | NOT IMPLEMENTED / PARTIAL FOUNDATION | Specify immutable revisions, optimistic concurrency, audit events, typed relations and acceptance tests before implementation. |
+| EKTA-WP-007 | Archive concept-series intake (IDs 000008–000022) | BLOCKED in open Draft PR #7 | Resolve ID collision with existing canonical records; transfer all originals; verify source hashes, schema, taxonomy, provenance and license before promotion. |
+| EKTA-WP-008 | 3DCAP source connection | BLOCKED in open Draft PR #25 | Complete upstream license/ownership and supply-chain review; keep submodule-only boundary until approved. |
+| EKTA-WP-009 | Runtime security and deployment posture | PARTIAL / NOT PRODUCTION-READY | Define supported bind/auth model, threat model, backup/restore recovery and resource limits; test exposed deployment separately from localhost. |
+| EKTA-WP-010 | Semantic/hybrid retrieval and graph-grounded answers | NOT IMPLEMENTED as a verified capability | Establish retrieval benchmark, provenance propagation and abstention tests before enabling AI-backed answers. |
+| EKTA-WP-011 | Release and distribution | NOT PRODUCTIZED | Define versioned release checklist, reproducible package, license decision, SBOM and user-facing install/recovery path. |
 
-IMPLEMENTED means files/code exist. VERIFIED requires a passing check and exact SHA. VALIDATED requires acceptance criteria and recorded conditions. NOT RUN and BLOCKED remain explicit.
+## Current pull-request disposition
+
+- **PR #7 — archive concept-series intake:** OPEN / Draft. Not merge-ready: only the initial record is staged; 14 records remain untransferred and the proposed ID range has a collision requiring explicit resolution.
+- **PR #25 — 3DCAP integration:** OPEN / Draft. Not merge-ready: upstream licensing/ownership and supply-chain approval remain gates. The submodule pointer is not permission to copy, execute, vendor or redistribute upstream material.
+- **PR #35 — EID runtime v0.2.0:** MERGED as `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`; main CI subsequently passed.
+- **PR #28 — consolidated engineering foundations:** MERGED; superseded source PRs remain historical and must not be re-merged.
+
+## Operational rules
+
+1. `IMPLEMENTED` means code or documentation exists.
+2. `PASS` requires a successful check tied to an exact commit SHA.
+3. `VERIFIED` requires the relevant acceptance criteria and conditions to be recorded.
+4. `NOT RUN`, `BLOCKED`, `AMBIGUOUS` and `PARTIAL` are first-class states; never silently promote them.
+5. Preserve project identity, Git history, source provenance and license boundaries.
+6. Do not delete, reassign or overwrite canonical IDs without a reviewed migration record.
+7. Do not merge a Draft PR or bypass a failed/missing required check merely to clear the queue.
+
+## Next execution order
+
+1. Resolve archive ID collision and locate the original source archive; then complete PR #7 intake with hash-preserving tests.
+2. Complete PR #25 legal/supply-chain gate or retain it blocked.
+3. Execute clean-clone recovery and independent backup/restore drill.
+4. Specify and test immutable document revision/write lifecycle and typed traceability.
+5. Harden deployment boundaries and publish a reproducible release only after license and security gates.
+
