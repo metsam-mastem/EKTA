@@ -169,23 +169,23 @@ workstreams:
     owner_gate: true
     dependencies: []
     outputs: [device_family_taxonomy, unknown_ic_protocol, evidence_model, source_register, acceptance_plan]
-    next: "Expand manufacturer-backed family records and validate real identification cases."
-    evidence: "Merged into main as commit c35f6ee18d8c8ebc28de602ea03cdc6e214c34cc; latest exact-head CI run 46810136367 passed."
+    next: "Continue manufacturer-backed, variant-specific records; verify datasheet revisions, lifecycle status and source provenance; add tested identification cases."
+    evidence: "PR #27 merged as commit c35f6ee18d8c8ebc28de602ea03cdc6e214c34cc. Follow-on catalog expansions in main commits fcb69bf59adc6c5172bbe3289cf5ebc78ec9d35f and d0083ca8834653668d10606cd52afe8f7608a7a6 extend the catalog through EKTA-CON-000035; 16 specialist atlas documents and 35 canonical concept records are indexed. Main CI run 46812590414 passed after YAML scalar corrections."
     risk: "Atlas is a documentation baseline; it does not claim exhaustive part-number coverage or laboratory validation."
   - id: WS-EID
     name: "Electronics Identification and Intelligence"
-    pr: 26
-    source_prs: [26]
+    pr: 35
+    source_prs: [26, 35]
     branch: "main"
     status: MERGED
     priority: P0
     lane: hardware-knowledge
     owner_gate: true
     dependencies: [WS-SEMICONDUCTOR]
-    outputs: [identification_charter, safety_SOP, evidence_schema, candidate_matrix, case_record, source_register]
-    next: "Acquire discriminating evidence for EID-CASE-0001; keep identity AMBIGUOUS until primary evidence resolves it."
-    evidence: "Merged into main as commit 695f6370f096cf0fb08d9eb3e77315fa71f06211; exact-head CI run 46810205138 passed."
-    risk: "No exact part identity, datasheet pinout or electrical ratings are verified for the pilot sample."
+    outputs: [identification_charter, safety_SOP, five_JSON_schemas, component_and_package_taxonomies, candidate_matrix, case_record, read_only_API, browser_workbench, CLI_validator, CI_tests, source_register]
+    next: "Acquire discriminating primary evidence for EID-CASE-0001; retain AMBIGUOUS until marking, package and manufacturer datasheet evidence converge; add source-backed cases."
+    evidence: "Baseline PR #26 merged as commit 695f6370f096cf0fb08d9eb3e77315fa71f06211. Runtime/workbench v0.2.0 merged in PR #35 as commit 7b98e50ee6f57e59af9e7e310f7dee73c3802aa9; main CI run 46812590414 passed. Exact part identity remains unresolved."
+    risk: "The 7N60C sample remains AMBIGUOUS; no exact part identity, pinout or electrical ratings are verified, and no electrical lab validation is claimed. API is read-only."
   - id: WS-3DCAP
     name: "3DCAP Guided 3D Capture integration"
     pr: 25
