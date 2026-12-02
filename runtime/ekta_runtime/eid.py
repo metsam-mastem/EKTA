@@ -157,6 +157,17 @@ class EIDRepository:
             ref = marking.get("evidence_id")
             if ref and ref not in evidence_ids:
                 errors.append(f"marking references unknown evidence_id: {ref}")
+            literal = marking.get("literal_transcription", "")
+            positions = [item.get("position") for item in self._records(marking.get("character_assessments", []))]
+            if len(positions) != len(set(positions)):
+                errors.append(f"marking {marking.get('marking_id')} has duplicate character positions")
+            for character in self._records(marking.get("character_assessments", [])):
+                position = character.get("position")
+                observed = character.get("observed")
+                if isinstance(position, int) and isinstance(literal, str) and literal and position > len(literal):
+                    errors.append(f"marking {marking.get('marking_id')} character position exceeds literal transcription")
+                elif isinstance(position, int) and isinstance(literal, str) and literal and position >= 1 and observed != literal[position - 1]:
+                    errors.append(f"marking {marking.get('marking_id')} character assessment conflicts with literal transcription at position {position}")
         for evidence in self._records(case.get("evidence", [])):
             ref = evidence.get("derived_from")
             if ref and ref not in evidence_ids:
