@@ -1,5 +1,8 @@
+import copy
 import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
 
 from ekta_runtime.api import app
-from ekta_runtime.eid import EIDRepository
+from ekta_runtime.eid import EIDDataError, EIDRepository
 
 
 class EIDRepositoryTests(unittest.TestCase):
@@ -25,6 +28,47 @@ class EIDRepositoryTests(unittest.TestCase):
 
     def test_case_schema_is_valid(self):
         jsonschema.Draft202012Validator.check_schema(self.eid.schema)
+        self.assertEqual(self.eid.validate_schemas(), [])
+        self.assertGreaterEqual(len(self.eid.schemas), 5)
+
+    def _minimal_root(self, base: Path) -> tuple[Path, Path]:
+        root = base / "repo"
+        eid_root = root / "encyclopedia" / "electronics" / "eid"
+        shutil.copytree(ROOT / "encyclopedia" / "electronics" / "eid" / "schemas", eid_root / "schemas")
+        shutil.copytree(ROOT / "encyclopedia" / "electronics" / "eid" / "taxonomy", eid_root / "taxonomy")
+        cases = eid_root / "cases"
+        cases.mkdir()
+        return root, cases
+
+    def test_case_symlink_cannot_escape_case_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, cases = self._minimal_root(Path(directory))
+            outside = Path(directory) / "outside.json"
+            outside.write_text(json.dumps(self.eid.get_case("EID-CASE-0001")), encoding="utf-8")
+            (cases / "EID-CASE-9999.json").symlink_to(outside)
+            with self.assertRaisesRegex(EIDDataError, "escapes"):
+                EIDRepository(root)
+
+    def test_case_filename_must_match_case_id(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, cases = self._minimal_root(Path(directory))
+            (cases / "EID-CASE-9999.json").write_text(
+                json.dumps(self.eid.get_case("EID-CASE-0001")), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(EIDDataError, "filename"):
+                EIDRepository(root)
+
+    def test_component_taxonomy_parent_cycle_is_rejected(self):
+        original = self.eid.component_taxonomy
+        mutated = copy.deepcopy(original)
+        root = next(item for item in mutated["classes"] if item.get("parent_id") is None)
+        child = next(item for item in mutated["classes"] if item.get("parent_id") == root["id"])
+        root["parent_id"] = child["id"]
+        self.eid.component_taxonomy = mutated
+        try:
+            self.assertTrue(any("cycle" in item for item in self.eid.validate_taxonomies()))
+        finally:
+            self.eid.component_taxonomy = original
 
     def test_pilot_case_is_loaded_and_ambiguous(self):
         cases = self.eid.list_cases()
