@@ -191,6 +191,13 @@ def workspace_restore_preview(payload: dict) -> dict:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+EID_PAGE = WEB_ROOT / "eid.html"
+if EID_PAGE.exists():
+    @app.get("/eid", include_in_schema=False)
+    def eid_home():
+        return FileResponse(EID_PAGE)
+
+
 WORKSPACE_PAGE = WEB_ROOT / "workspace.html"
 if WORKSPACE_PAGE.exists():
     @app.get("/workspace", include_in_schema=False)
