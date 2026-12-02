@@ -68,7 +68,7 @@ class EIDRepository:
             if not isinstance(items, list):
                 continue
             registries[field] = self._ids(items, field)[0]
-            errors.extend(self._ids(items, field)[1]
+            errors.extend(self._ids(items, field)[1])
 
         evidence_ids = registries.get("evidence_id", set())
         source_ids = registries.get("source_id", set())
