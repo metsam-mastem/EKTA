@@ -130,7 +130,8 @@
           "outputs",
           "next",
           "evidence",
-          "risk"
+          "risk",
+          "source_prs"
         ],
         "properties": {
           "id": {
