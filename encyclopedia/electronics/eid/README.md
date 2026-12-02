@@ -1,6 +1,6 @@
 # EKTA / EID — Electronic Identification & Intelligence
 
-**Status:** PROPOSED · **Baseline:** 0.1.0 · **Parent:** EKTA
+**Status:** IN DEVELOPMENT · **Baseline:** 0.2.0-dev.1 · **Parent:** EKTA
 
 EID is a governed electronics knowledge initiative inside EKTA. It defines a repeatable, evidence-led process for identifying components, modules, assemblies and equipment; resolving markings; classifying packages; verifying exact datasheets; planning safe tests; and publishing traceable engineering case records.
 
@@ -61,4 +61,4 @@ Run `python tools/validate_eid.py` to validate EID schema and case records.
 EID reuses EKTA's existing territory/domain/layer/knowledge-type registries, stable IDs, source hierarchy, evidence classes, governance and intake workflow. It does not create a parallel master taxonomy.
 
 ## Maturity
-This is a documentation baseline. It does not claim OCR software, an identity resolver, component database, test fixture, web portal or automated extraction system has been implemented.
+The 0.2.0-dev.1 implementation includes a read-only case runtime, cross-reference validation, JSON Schema registry, component/package taxonomy APIs, Git-native case records, and a browser workbench. It does not claim automated OCR, automatic identity resolution, PDF extraction, electrical test automation, authenticity detection, or production-grade benchmarking.
