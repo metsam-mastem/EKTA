@@ -133,7 +133,10 @@
           "identity_status": {
             "const": "VERIFIED"
           }
-        }
+        },
+        "required": [
+          "identity_status"
+        ]
       },
       "then": {
         "required": [
