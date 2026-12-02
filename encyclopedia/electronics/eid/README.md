@@ -34,6 +34,7 @@ EID is a governed electronics knowledge initiative inside EKTA. It defines a rep
 - [Test report template](templates/TEST_REPORT_TEMPLATE.md)
 - [Claim ledger template](templates/CLAIM_LEDGER_TEMPLATE.md)
 - [ADR-0001](adr/ADR-0001-eid-as-ekta-domain.md)
+- [ADR-0002 — Read-only runtime](adr/ADR-0002-read-only-runtime.md)
 
 ## Runtime API
 
