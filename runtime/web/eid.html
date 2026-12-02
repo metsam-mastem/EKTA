@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a23"><meta name="description" content="EID — شناسایی قطعات الکترونیکی بر پایه شواهد، دیتاشیت و اعتبارسنجی مهندسی.">
+<title>EKTA / EID — شناسایی قطعات</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151d;--panel:#14212b;--panel2:#192a35;--line:#2b414d;--text:#e7eef2;--muted:#9aadb7;--accent:#65d6c2;--warn:#edc77d;--bad:#e99595;--blue:#8bb8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:3;background:#111e27;border-bottom:1px solid var(--line);padding:12px max(14px,calc((100% - 1450px)/2));display:flex;align-items:center;gap:14px}
+header strong{font-size:17px}header span{color:var(--muted);font-size:12px}header a{color:var(--accent);text-decoration:none}
+main{max-width:1450px;margin:22px auto;padding:0 15px 40px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.hero h1{font-size:26px;margin:0}.hero p{margin:3px 0 0;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:30px;padding:4px 10px;color:var(--muted);font-size:11px;white-space:nowrap}
+.notice{border:1px solid #66563a;background:#2a251a;color:#f0d8a4;border-radius:10px;padding:11px 14px;margin:13px 0;font-size:12px}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}
+input,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0c1820;color:var(--text);padding:10px;font:inherit;min-width:0}
+button{font:inherit;cursor:pointer}.primary{background:var(--accent);color:#08211f;border:0;border-radius:9px;padding:10px 17px;font-weight:750}.secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 13px}
+.layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:13px;margin-top:13px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}.head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}.head h2{font-size:14px;margin:0}.muted{color:var(--muted);font-size:11px}
+#case-list{padding:9px;display:grid;gap:7px;max-height:680px;overflow:auto}
+.case-item{width:100%;text-align:right;background:#101c25;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px}.case-item[aria-current=true]{border-color:var(--accent);background:#17302f}.case-item strong{display:block;font-size:12px}.case-item small{display:block;color:var(--muted);margin-top:3px}.case-item code{direction:ltr;display:inline-block}
+.detail{padding:17px;min-height:400px}.detail h2{font-size:20px;margin:0 0 5px}.detail h3{font-size:14px;color:var(--accent);margin:18px 0 7px}.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:#c5d5da;font-size:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subcard{background:#101c25;border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.subcard strong{display:block;font-size:12px}.subcard p{margin:5px 0;color:#c4d2d7;font-size:12px;overflow-wrap:anywhere}.subcard small{color:var(--muted);font-size:10px}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table td{padding:7px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.table td:first-child{color:var(--muted);width:34%}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);padding:7px 11px}.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:#17302f}
+.taxonomy{display:none}.taxonomy.active{display:block}.class-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.class-item{border:1px solid var(--line);border-radius:8px;background:#101c25;padding:8px;text-align:right;color:var(--text);font-size:11px}.class-item small{display:block;color:var(--muted);direction:ltr;text-align:right}
+.empty{padding:30px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#718994;font-size:10px;margin:16px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar button{grid-column:1/-1}#case-list{max-height:320px}.class-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header span{display:none}.hero{align-items:flex-start;flex-direction:column}.hero h1{font-size:22px}.toolbar{grid-template-columns:1fr}.toolbar button{grid-column:auto}.cards{grid-template-columns:1fr}.class-list{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><strong>EKTA / EID</strong><span>Electronics Identification &amp; Intelligence</span><a href="/">کاوشگر دانش</a><a href="/workspace">میزکار عملیاتی</a></header>
+<main>
+<section class="hero"><div><h1>میزکار شناسایی قطعات الکترونیکی</h1><p>از مارکینگ و تصویر تا دیتاشیت، شواهد و تصمیم مهندسی</p></div><span class="pill" id="runtime-status">در حال اتصال…</span></section>
+<div class="notice">قانون ایمنی: نتیجه جست‌وجو یا شباهت ظاهری، مجوز اتصال یا روشن‌کردن قطعه نیست. تا زمان تأیید هویت، پکیج و Pinout، هیچ ولتاژ یا پایه‌ای را فرض نکن.</div>
+<form class="toolbar" id="case-search">
+<input id="case-query" placeholder="جست‌وجو: 7N60C، سازنده، شماره پرونده یا شماره قطعه" autocomplete="off">
+<select id="case-status"><option value="">همه وضعیت‌ها</option><option>OPEN</option><option>IN_RESEARCH</option><option>AWAITING_EVIDENCE</option><option>BLOCKED</option><option>REVIEW</option><option>CLOSED</option></select>
+<button class="primary" type="submit">جست‌وجو</button>
+</form>
+<div class="layout">
+<section class="panel"><div class="head"><h2>پرونده‌های شناسایی</h2><span class="muted" id="case-count">۰ پرونده</span></div><div id="case-list"><div class="empty">در حال بارگذاری پرونده‌ها…</div></div></section>
+<section class="panel"><div class="head"><h2>جزئیات پرونده</h2><span class="muted">Read-only canonical record</span></div><div id="case-detail" class="detail"><div class="empty">یک پرونده را انتخاب کن.</div></div></section>
+</div>
+<section class="panel" style="margin-top:13px">
+<div class="head"><h2>اطلس طبقه‌بندی EID</h2><span class="muted">طبقه‌بندی عملکردی با خانواده پکیج مستقل است</span></div>
+<nav class="tabs"><button class="tab" data-tax="classes" aria-selected="true">رده‌های قطعات</button><button class="tab" data-tax="packages" aria-selected="false">خانواده پکیج‌ها</button></nav>
+<div class="detail">
+<div id="classes-view" class="taxonomy active"><div class="class-list" id="class-list"><div class="empty">در حال بارگذاری…</div></div></div>
+<div id="packages-view" class="taxonomy"><div class="class-list" id="package-list"></div></div>
+</div>
+</section>
+<div class="footer">EID API v0.2 · داده‌های canonical از Git خوانده می‌شوند · این محیط فعلاً فقط خواندنی است</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+async function get(path){const r=await fetch(path);const d=await r.json().catch(()=>({detail:"Invalid response"}));if(!r.ok)throw new Error(d.detail||("HTTP "+r.status));return d}
+function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(className)el.className=className;return el}
+function renderList(items){
+ const host=$("#case-list");host.replaceChildren();$("#case-count").textContent=items.length+" پرونده";
+ if(!items.length){host.append(node("div","پرونده‌ای پیدا نشد.","empty"));return}
+ items.forEach(item=>{const b=node("button",undefined,"case-item");b.type="button";b.setAttribute("aria-current","false");const title=node("strong",item.title);const meta=node("small",item.case_id+" · "+item.status+" · "+item.identity_status);b.append(title,meta);b.addEventListener("click",()=>selectCase(item.case_id,b));host.append(b)})
+}
+function section(title,items,render){
+ const h=node("h3",title);const grid=node("div",undefined,"cards");
+ if(!items?.length){grid.append(node("div","مورد ثبت نشده است.","subcard"))}
+ else items.forEach(item=>grid.append(render(item)));
+ return [h,grid]
+}
+function textCard(title,body,sub){const card=node("article",undefined,"subcard");card.append(node("strong",title),node("p",body||"—"));if(sub)card.append(node("small",sub));return card}
+async function selectCase(id,button){
+ document.querySelectorAll(".case-item").forEach(x=>x.setAttribute("aria-current",String(x===button)));
+ const host=$("#case-detail");host.replaceChildren(node("div","در حال بارگذاری پرونده…","empty"));
+ try{
+  const c=await get("/api/v1/eid/cases/"+encodeURIComponent(id));host.replaceChildren();
+  host.append(node("h2",c.title),node("small",c.case_id+" · "+c.status));
+  const chips=node("div",undefined,"meta");chips.append(node("span",c.decision.identity_status,"chip"),node("span","اصالت: "+(c.decision.authenticity_status||"UNKNOWN"),"chip"),node("span","سلامت: "+(c.decision.condition_status||"UNKNOWN"),"chip"));host.append(chips);
+  host.append(node("p",c.decision.summary));
+  const [mh,mg]=section("مارکینگ‌های مشاهده‌شده",c.markings,m=>textCard("خط "+m.line,m.literal_transcription||"خوانا نیست",m.transcription_status+" · "+m.face));host.append(mh,mg);
+  const [ch,cg]=section("نامزدهای هویت",c.candidates,m=>textCard(m.mpn,m.manufacturer+" · "+m.device_class+" · "+m.package,m.status+" — این نامزد تأیید قطعه نیست"));host.append(ch,cg);
+  const [eh,eg]=section("شواهد",c.evidence,m=>textCard(m.evidence_id,m.description,m.type+" · "+m.status));host.append(eh,eg);
+  const [sh,sg]=section("منابع و دیتاشیت",c.sources,m=>{const card=textCard(m.title||m.source_id,m.issuer+" · "+m.document_number,m.source_type+" · "+(m.revision||"بدون revision"));const link=node("a","بازکردن منبع");link.href=m.url;link.target="_blank";link.rel="noopener noreferrer";link.style.color="var(--accent)";card.append(link);return card});host.append(sh,sg);
+  const [th,tg]=section("آزمون‌ها",c.tests,m=>textCard(m.test_id,m.procedure,m.status));host.append(th,tg);
+  const unresolved=section("پرسش‌های باز",c.decision.unresolved_questions||[],q=>textCard("نیازمند مدرک",q));host.append(...unresolved);
+ }catch(e){host.replaceChildren(node("div",e.message,"empty"))}
+}
+async function loadCases(){try{const p=new URLSearchParams();if($("#case-query").value.trim())p.set("q",$("#case-query").value.trim());if($("#case-status").value)p.set("status",$("#case-status").value);const d=await get("/api/v1/eid/cases?"+p.toString());renderList(d.items);$("#runtime-status").textContent="Runtime متصل · "+d.count+" پرونده";if(d.items.length)await selectCase(d.items[0].case_id,document.querySelector(".case-item"))}catch(e){$("#runtime-status").textContent="خطا در اتصال";$("#case-list").replaceChildren(node("div",e.message,"empty"))}}
+async function loadTaxonomy(){try{const d=await get("/api/v1/eid/taxonomy");const classes=$("#class-list"),packages=$("#package-list");classes.replaceChildren();packages.replaceChildren();d.component_classes.classes.forEach(x=>{const b=node("div",undefined,"class-item");b.append(node("strong",x.label),node("small",x.id+" · "+x.kind));classes.append(b)});d.package_families.families.forEach(x=>{const b=node("div",undefined,"class-item");b.append(node("strong",x.label),node("small",x.id+" · "+x.mounting));packages.append(b)})}catch(e){$("#class-list").replaceChildren(node("div",e.message,"empty"))}}
+$("#case-search").addEventListener("submit",e=>{e.preventDefault();loadCases()});
+document.querySelectorAll("[data-tax]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tax]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));$("#classes-view").classList.toggle("active",b.dataset.tax==="classes");$("#packages-view").classList.toggle("active",b.dataset.tax==="packages")}));
+Promise.all([loadCases(),loadTaxonomy()]);
+</script>
+</body></html>
