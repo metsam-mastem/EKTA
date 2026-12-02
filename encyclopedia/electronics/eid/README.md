@@ -5,6 +5,7 @@
 EID is a governed electronics knowledge initiative inside EKTA. It defines a repeatable, evidence-led process for identifying components, modules, assemblies and equipment; resolving markings; classifying packages; verifying exact datasheets; planning safe tests; and publishing traceable engineering case records.
 
 ## Navigation
+- [Changelog](CHANGELOG.md)
 - [Charter](01-project-charter.md)
 - [Architecture](02-system-architecture.md)
 - [Identification SOP](03-identification-protocol.md)
