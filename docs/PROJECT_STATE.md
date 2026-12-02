@@ -1,46 +1,62 @@
 # EKTA Project State
-**Snapshot date:** 2026-11-24  
+
+**Snapshot date:** 2026-12-02  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
-**Default branch:** main  
-**Working branch:** integration/upds-independent-continuity  
-**Replacement PR:** https://github.com/metsam-mastem/EKTA/pull/23  
-**Branch origin:** main at 7ea271e00ef2cb010c17bdaa553e1f27645f12ca
+**Default branch:** `main`  
+**Latest observed main:** `0405d872561628db287bb4f69338a6e9e2a27fb0`  
+**Latest observed main CI:** [run 46812817760](https://github.com/metsam-mastem/EKTA/actions/runs/46812817760) — SUCCESS
 
-## Product identity and baseline
-EKTA is an independent, evidence-backed engineering knowledge environment with DISCOVERY, ENCYCLOPEDIA, DECISION LAB and EXECUTION LAB. Git, approved decisions and test evidence are canonical; chat/model memory is supplemental.
+## Product identity
 
-Current documented baseline: Runtime 0.2 + Operational Workspace 0.4. Workspace supports bounded Markdown/YAML/JSON staging, local drafts, self-test, documentation center, ZIP backup and safe restore preview. It does not automatically write canonical records. Search is lexical, not semantic. Direct PDF/Office/image/audio/video/CAD ingestion, Android APK, auth/multi-user cloud and public production hardening are not claimed. License remains undecided.
+EKTA (Engineering Knowledge & Techniques Atlas) is an independent, evidence-backed engineering knowledge environment organized around DISCOVERY, ENCYCLOPEDIA, DECISION LAB and EXECUTION LAB. Repository artifacts, accepted decisions and exact-SHA verification evidence are canonical; chat context is supplemental.
 
-## UPDS integration
-UPDS is proposed as a bounded, cross-cutting, separable subsystem for project-scoped documents, requirements, decisions, architecture records, risks/changes, evidence, configuration, traceability and durable project memory.
-- Architecture/catalog/crosswalk/roadmap/input model/runtime blueprint: DOCUMENTED.
-- Base JSON Schema, sample record, validator and tests: VERIFIED.
-- Read-only repository Document Registry (list/get) and GET API endpoints: VERIFIED.
-- Chat-independent continuity manifest validator and tests: VERIFIED.
-- Registry write/update lifecycle, audit history, full graph traceability, dashboard and project starter: NOT IMPLEMENTED.
-- Clean-clone human recovery and independent backup restore: NOT RUN.
-- Integration ADR: PROPOSED; owner review required.
+## Current integrated baseline
 
-## Branch and PR status
-- Old branch integration/upds-documentation-architecture: diverged 57 ahead / 35 behind main at comparison; do not merge.
-- Old PR #3: CLOSED, NOT MERGED; superseded by PR #23. Old branch/history preserved.
-- New branch integration/upds-independent-continuity: created from main and remained based on main in the latest comparison.
-- PR #23: OPEN, DRAFT, not merged.
-- PR #4 user docs: CLOSED; Persian-first docs are present in main and linked from this branch.
-- Other EKTA proposal streams remain separate; inspect their live status before action.
+- **Knowledge architecture:** engineering territories, operational domains, layers, knowledge types, typed relations, canonical IDs and source/provenance conventions.
+- **Runtime:** Python repository/runtime services, lexical search, FastAPI read APIs and Persian RTL browser workbench.
+- **Operational workspace:** bounded Markdown/YAML/JSON staging, local drafts, self-test, documentation center, ZIP backup and safe restore preview. A restore preview is not a completed restore drill.
+- **EID v0.2.0:** read-only evidence-led electronics identification runtime, five JSON schemas, component/package taxonomies, read-only case/taxonomy API, CLI validator, regression tests and browser workbench at `/eid`. The canonical case API does not provide a write/promotion path.
+- **Semiconductor atlas:** 16 specialist atlas documents and 35 indexed canonical concept records through EKTA-CON-000035. This is not exhaustive part-number coverage and does not imply laboratory verification.
+- **Engineering foundations:** consolidated architecture, coordinate semantics, VEL/VES/ECPS/MUA and UPDS/continuity documentation and supporting validators/tests as represented in main.
 
-## Verification evidence
-GitHub Actions run 45305319405 completed SUCCESS on exact commit 8453a2d179490969a5b2262c8d8e34ba957d3d5c. Passed: dependency installation, documentation/link validation, UPDS record validation, chat-independent continuity manifest validation, full unittest discovery (including registry and continuity tests), frontend validation and typed graph export.
-Run 45304968576 also passed on exact commit 1c06074a8d31b87602b4426cb70640a8b26571aa, verifying the registry slice before the continuity validator was added.
-Run 45305226654 failed because the continuity manifest contained literal escaped newlines; this was diagnosed from logs, corrected, and superseded by the successful run above.
+## Evidence and verification
 
-## Constraints
-Do not merge PR #23 or promote ADR-0003 without explicit owner approval. Do not alter license/taxonomy silently, add hosted dependencies without ADR, merge unrelated projects, delete canonical content or claim unverified behavior. Use TDD for code changes.
+The latest observed main commit `0405d872561628db287bb4f69338a6e9e2a27fb0` was produced after the EID v0.2.0 integration. GitHub Actions run [46812817760](https://github.com/metsam-mastem/EKTA/actions/runs/46812817760), run 737, completed with conclusion **success** on that exact SHA.
 
-## Next actions
-1. Review proposed EKTA-ADR-0003.
-2. Run clean-clone human recovery without chat.
-3. Create a portable backup, checksum it, restore to a new directory and rerun validation.
-4. Design controlled draft/write/revision lifecycle with TDD.
-5. Implement typed traceability vertical slice.
-6. Build dashboard and project starter after contract stabilization.
+The successful CI result covers the repository's configured validation workflow. It does not establish:
+- physical-device validation of any connected Android project;
+- real Windows/COLMAP reconstruction;
+- clean-clone human recovery;
+- independent backup and restore to a separate environment;
+- public production deployment, authentication or multi-user isolation;
+- semantic/hybrid retrieval quality;
+- a completed license decision or commercial redistribution rights.
+
+## EID safety boundary
+
+EID-CASE-0001 (7N60C) remains **AMBIGUOUS**. A partial top-mark or visual resemblance is not sufficient to assert exact manufacturer/MPN, package, pinout or electrical ratings. Identity, authenticity, physical condition and application suitability remain independent decisions. VERIFIED requires convergent primary manufacturer evidence and a matching candidate record under the EID contract.
+
+## Open pull requests
+
+- [PR #7 — archive concept-series intake](https://github.com/metsam-mastem/EKTA/pull/7): OPEN / Draft. Incomplete transfer (14 source records outstanding), provenance/license review pending, and ID collision unresolved. Do not merge.
+- [PR #25 — 3DCAP submodule integration](https://github.com/metsam-mastem/EKTA/pull/25): OPEN / Draft. Upstream license/ownership and supply-chain review pending. Do not vendor, execute or redistribute upstream material before approval.
+
+[PR #35 — EID runtime v0.2.0](https://github.com/metsam-mastem/EKTA/pull/35) is merged as `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`. [PR #28 — consolidated engineering foundations](https://github.com/metsam-mastem/EKTA/pull/28) is merged. Historical/superseded branches and PRs must not be merged again.
+
+## Product and operational limits
+
+- Search is lexical; semantic/hybrid retrieval is not a verified capability.
+- EID canonical records are read-only through the current API; no automatic identity promotion.
+- The workspace's safe restore preview is not proof of a successful disaster-recovery drill.
+- Clean-clone recovery and independent backup/restore remain **NOT RUN**.
+- License remains undecided unless a later explicit repository decision supersedes this snapshot.
+- Public production readiness, authentication, multi-user isolation and broad ingestion of PDF/Office/image/audio/video/CAD are not claimed.
+
+## Next execution sequence
+
+1. Complete or formally retain the blocked archive intake and 3DCAP legal gates.
+2. Run clean-clone recovery and independent backup/restore with checksums and recorded environment.
+3. Design immutable revisions, optimistic concurrency, audit events and typed traceability before adding write APIs.
+4. Establish retrieval benchmarks and provenance/abstention tests before semantic or AI-assisted retrieval.
+5. Complete threat model, deployment controls, license decision, SBOM and reproducible release packaging before productization.
+
