@@ -23,6 +23,14 @@ class EIDRepository:
             jsonschema.Draft202012Validator.check_schema(self.schema)
         except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
             raise EIDDataError(f"Unable to load valid EID case schema: {exc}") from exc
+        self.schema_registry: dict[str, dict[str, Any]] = {}
+        for schema_file in sorted(self.schema_path.parent.glob("eid-*.schema.json")):
+            try:
+                schema_value = json.loads(schema_file.read_text(encoding="utf-8"))
+                jsonschema.Draft202012Validator.check_schema(schema_value)
+            except (OSError, json.JSONDecodeError, jsonschema.SchemaError) as exc:
+                raise EIDDataError(f"Invalid EID schema {schema_file}: {exc}") from exc
+            self.schema_registry[schema_file.stem] = schema_value
         self.validator = jsonschema.Draft202012Validator(
             self.schema, format_checker=jsonschema.FormatChecker()
         )
