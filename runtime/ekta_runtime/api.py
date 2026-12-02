@@ -9,11 +9,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .repository import AtlasRepository
+from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
+eid_repository = EIDRepository(DEFAULT_ROOT)
 workspace = Workspace(DEFAULT_ROOT)
 upds_registry = DocumentRegistry(DEFAULT_ROOT)
 
@@ -28,6 +30,31 @@ app = FastAPI(
 def health() -> dict:
     return {"status": "ok", "runtime": "ekta", "version": "0.2.0"}
 
+
+
+@app.get("/api/v1/eid/taxonomy", tags=["eid"])
+def eid_taxonomy() -> dict:
+    return {
+        "component_classes": eid_repository.component_taxonomy,
+        "package_families": eid_repository.package_taxonomy,
+    }
+
+
+@app.get("/api/v1/eid/cases", tags=["eid"])
+def eid_cases(
+    q: str | None = Query(default=None, max_length=200),
+    status: str | None = Query(default=None, max_length=40),
+) -> dict:
+    items = eid_repository.list_cases(query=q, status=status)
+    return {"items": items, "count": len(items)}
+
+
+@app.get("/api/v1/eid/cases/{case_id}", tags=["eid"])
+def eid_case(case_id: str) -> dict:
+    item = eid_repository.get_case(case_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="EID case not found")
+    return item
 
 @app.get("/api/v1/overview", tags=["atlas"])
 def overview() -> dict:
@@ -130,6 +157,13 @@ if WEB_ROOT.exists():
     @app.get("/", include_in_schema=False)
     def home():
         return FileResponse(WEB_ROOT / "index.html")
+
+
+EID_PAGE = WEB_ROOT / "eid.html"
+if EID_PAGE.exists():
+    @app.get("/eid", include_in_schema=False)
+    def eid_home():
+        return FileResponse(EID_PAGE)
 
 
 @app.get("/api/v1/workspace/self-test", tags=["workspace"])
