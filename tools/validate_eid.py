@@ -17,7 +17,7 @@ def main() -> int:
     except EIDDataError as exc:
         print(f"FAIL: {exc}")
         return 1
-    print(f"PASS: EID schema and {len(repository.cases)} canonical case(s) validated")
+    print(f"PASS: {len(repository.schema_registry)} EID JSON Schema files and {len(repository.cases)} canonical case(s) validated")
     print('PASS: component and package taxonomy registries validated')
     for case in repository.list_cases():
         print(f"  {case['case_id']}: {case['identity_status']} — {case['title']}")
