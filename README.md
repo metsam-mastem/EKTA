@@ -16,7 +16,7 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 | شاخه اصلی | `main` |
 | منشور و چشم‌انداز | **APPROVED — 2026-11-23** |
 | نوع محصول | Engineering Knowledge Operating Environment |
-| وضعیت توسعه | Runtime v0.2 — Search & Explore Workbench |
+| وضعیت توسعه | Runtime v0.2 + integrated engineering foundations (MUA, VEL, VES, ECPS, EID, semiconductor atlas and supporting workstreams) |
 | مجوز مخزن | هنوز انتخاب نشده است |
 
 ---
