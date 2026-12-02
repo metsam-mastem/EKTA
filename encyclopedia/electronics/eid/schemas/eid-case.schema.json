@@ -2,24 +2,81 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/metsam-mastem/EKTA/blob/main/encyclopedia/electronics/eid/schemas/eid-case.schema.json",
   "title": "EKTA EID Case Record",
-  "description": "Portable case schema for evidence-led identification of electronic components, modules and assemblies. Schema validity does not establish technical correctness.",
+  "description": "Portable evidence-led case record. Schema validity does not establish technical correctness or authenticity.",
   "type": "object",
-  "required": ["case_id", "title", "status", "created", "scope", "evidence", "observations", "markings", "candidates", "sources", "claims", "tests", "decision"],
+  "required": [
+    "case_id",
+    "title",
+    "status",
+    "created",
+    "scope",
+    "sample",
+    "evidence",
+    "observations",
+    "markings",
+    "candidates",
+    "sources",
+    "claims",
+    "tests",
+    "decision"
+  ],
   "properties": {
-    "case_id": {"type": "string", "pattern": "^EID-CASE-[0-9]{4,}$"},
-    "title": {"type": "string", "minLength": 3},
-    "status": {"enum": ["OPEN", "IN_RESEARCH", "AWAITING_EVIDENCE", "BLOCKED", "REVIEW", "CLOSED"]},
-    "created": {"type": "string", "format": "date"},
-    "updated": {"type": "string", "format": "date"},
-    "scope": {"type": "string", "minLength": 10},
+    "case_id": {
+      "type": "string",
+      "pattern": "^EID-CASE-[0-9]{4,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_RESEARCH",
+        "AWAITING_EVIDENCE",
+        "BLOCKED",
+        "REVIEW",
+        "CLOSED"
+      ]
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 10
+    },
     "sample": {
       "type": "object",
       "properties": {
-        "sample_id": {"type": "string"},
-        "installed_or_removed": {"enum": ["INSTALLED", "REMOVED", "UNKNOWN"]},
-        "board_or_equipment": {"type": "string"},
-        "reference_designator": {"type": "string"},
-        "known_symptoms": {"type": "array", "items": {"type": "string"}}
+        "sample_id": {
+          "type": "string",
+          "pattern": "^EID-SAMPLE-[0-9]{4,}$"
+        },
+        "installed_or_removed": {
+          "enum": [
+            "INSTALLED",
+            "REMOVED",
+            "UNKNOWN"
+          ]
+        },
+        "board_or_equipment": {
+          "type": "string"
+        },
+        "reference_designator": {
+          "type": "string"
+        },
+        "known_symptoms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
       "additionalProperties": true
     },
@@ -27,35 +84,185 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["evidence_id", "type", "description", "status"],
+        "required": [
+          "evidence_id",
+          "type",
+          "description",
+          "status"
+        ],
         "properties": {
-          "evidence_id": {"type": "string", "pattern": "^EID-EVD-[0-9]{4,}$"},
-          "type": {"enum": ["PHOTO", "VIDEO", "MEASUREMENT", "DATASHEET", "STANDARD", "LABEL", "BOARD_CONTEXT", "TEST_RESULT", "USER_STATEMENT", "OTHER"]},
-          "description": {"type": "string"},
-          "uri": {"type": "string"},
-          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-          "original_or_derivative": {"enum": ["ORIGINAL", "DERIVATIVE", "EXTERNAL_REFERENCE", "NOT_APPLICABLE"]},
-          "derived_from": {"type": "string"},
-          "status": {"enum": ["AVAILABLE", "MISSING", "RESTRICTED", "UNVERIFIED"]}
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^EID-EVD-[0-9]{4,}$"
+          },
+          "type": {
+            "enum": [
+              "PHOTO",
+              "VIDEO",
+              "MEASUREMENT",
+              "DATASHEET",
+              "STANDARD",
+              "LABEL",
+              "BOARD_CONTEXT",
+              "TEST_RESULT",
+              "USER_STATEMENT",
+              "OTHER"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3
+          },
+          "uri": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "original_or_derivative": {
+            "enum": [
+              "ORIGINAL",
+              "DERIVATIVE",
+              "EXTERNAL_REFERENCE",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "derived_from": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "AVAILABLE",
+              "MISSING",
+              "RESTRICTED",
+              "UNVERIFIED"
+            ]
+          }
         },
         "additionalProperties": true
       }
     },
-    "observations": {"type": "array", "items": {"type": "object", "required": ["observation_id", "text"], "properties": {"observation_id": {"type": "string"}, "text": {"type": "string"}, "evidence_id": {"type": "string"}, "method": {"type": "string"}}, "additionalProperties": true}},
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "text"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "pattern": "^EID-OBS-[0-9]{4,}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 2
+          },
+          "evidence_id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
     "markings": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["marking_id", "face", "line", "literal_transcription"],
+        "required": [
+          "marking_id",
+          "face",
+          "line",
+          "literal_transcription"
+        ],
         "properties": {
-          "marking_id": {"type": "string", "pattern": "^EID-MRK-[0-9]{4,}$"},
-          "face": {"type": "string"},
-          "line": {"type": "integer", "minimum": 1},
-          "literal_transcription": {"type": "string"},
-          "alternatives": {"type": "array", "items": {"type": "string"}},
-          "ocr_hypotheses": {"type": "array", "items": {"type": "string"}},
-          "normalized_search_forms": {"type": "array", "items": {"type": "string"}},
-          "evidence_id": {"type": "string"}
+          "marking_id": {
+            "type": "string",
+            "pattern": "^EID-MRK-[0-9]{4,}$"
+          },
+          "face": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "literal_transcription": {
+            "type": "string"
+          },
+          "transcription_status": {
+            "enum": [
+              "CLEAR",
+              "PARTIAL",
+              "UNCERTAIN",
+              "USER_REPORTED",
+              "UNREADABLE"
+            ]
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ocr_hypotheses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "normalized_search_forms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "character_assessments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "position",
+                "observed",
+                "alternatives",
+                "status"
+              ],
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "observed": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1
+                  }
+                },
+                "status": {
+                  "enum": [
+                    "CLEAR",
+                    "UNCERTAIN"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "evidence_id": {
+            "type": "string"
+          }
         },
         "additionalProperties": true
       }
@@ -64,41 +271,297 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["candidate_id", "manufacturer", "mpn", "status"],
+        "required": [
+          "candidate_id",
+          "manufacturer",
+          "mpn",
+          "status"
+        ],
         "properties": {
-          "candidate_id": {"type": "string", "pattern": "^EID-CAND-[0-9]{4,}$"},
-          "manufacturer": {"type": "string"},
-          "mpn": {"type": "string"},
-          "device_class": {"type": "string"},
-          "package": {"type": "string"},
-          "supporting_evidence": {"type": "array", "items": {"type": "string"}},
-          "contradictions": {"type": "array", "items": {"type": "string"}},
-          "status": {"enum": ["PROPOSED", "PROBABLE", "HIGH_CONFIDENCE", "VERIFIED", "REJECTED", "UNRESOLVED"]}
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^EID-CAND-[0-9]{4,}$"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "mpn": {
+            "type": "string"
+          },
+          "device_class": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supporting_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contradictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "PROBABLE",
+              "HIGH_CONFIDENCE",
+              "VERIFIED",
+              "REJECTED",
+              "UNRESOLVED"
+            ]
+          }
         },
         "additionalProperties": true
       }
     },
-    "sources": {"type": "array", "items": {"type": "object", "required": ["source_id", "issuer", "url", "source_type"], "properties": {"source_id": {"type": "string", "pattern": "^EID-SRC-[0-9]{4,}$"}, "issuer": {"type": "string"}, "title": {"type": "string"}, "url": {"type": "string", "format": "uri"}, "document_number": {"type": "string"}, "revision": {"type": "string"}, "publication_date": {"type": "string"}, "access_date": {"type": "string", "format": "date"}, "source_type": {"enum": ["MANUFACTURER", "STANDARDS_BODY", "AUTHORIZED_DISTRIBUTOR", "SECONDARY_DATABASE", "RESEARCH", "COMMUNITY", "OTHER"]}}, "additionalProperties": true}},
-    "claims": {"type": "array", "items": {"type": "object", "required": ["claim_id", "text", "status"], "properties": {"claim_id": {"type": "string", "pattern": "^EID-CLM-[0-9]{4,}$"}, "text": {"type": "string"}, "value": {}, "unit": {"type": "string"}, "conditions": {"type": "string"}, "source_ids": {"type": "array", "items": {"type": "string"}}, "evidence_ids": {"type": "array", "items": {"type": "string"}}, "page_anchor": {"type": "string"}, "status": {"enum": ["OBSERVED", "SOURCE_STATED", "INFERRED", "TEST_VERIFIED", "DISPUTED", "REJECTED"]}}, "additionalProperties": true}},
-    "tests": {"type": "array", "items": {"type": "object", "required": ["test_id", "status"], "properties": {"test_id": {"type": "string", "pattern": "^EID-TST-[0-9]{4,}$"}, "procedure": {"type": "string"}, "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED", "INCONCLUSIVE"]}, "result_evidence_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "issuer",
+          "url",
+          "source_type"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^EID-SRC-[0-9]{4,}$"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "document_number": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "access_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_type": {
+            "enum": [
+              "MANUFACTURER",
+              "STANDARDS_BODY",
+              "AUTHORIZED_DISTRIBUTOR",
+              "SECONDARY_DATABASE",
+              "RESEARCH",
+              "COMMUNITY",
+              "OTHER"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^EID-CLM-[0-9]{4,}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3
+          },
+          "value": {},
+          "unit": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "page_anchor": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OBSERVED",
+              "SOURCE_STATED",
+              "INFERRED",
+              "TEST_VERIFIED",
+              "DISPUTED",
+              "REJECTED"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "status"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "pattern": "^EID-TST-[0-9]{4,}$"
+          },
+          "procedure": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED",
+              "INCONCLUSIVE"
+            ]
+          },
+          "result_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
     "decision": {
       "type": "object",
-      "required": ["identity_status", "summary"],
+      "required": [
+        "identity_status",
+        "summary"
+      ],
       "properties": {
-        "identity_status": {"enum": ["UNIDENTIFIED", "AMBIGUOUS", "PROBABLE", "HIGH_CONFIDENCE", "VERIFIED", "CONFLICT", "BLOCKED"]},
-        "summary": {"type": "string"},
-        "manufacturer": {"type": "string"},
-        "exact_mpn": {"type": "string"},
-        "package": {"type": "string"},
-        "datasheet_source_id": {"type": "string"},
-        "authenticity_status": {"type": "string"},
-        "condition_status": {"type": "string"},
-        "suitability_status": {"type": "string"},
-        "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+        "identity_status": {
+          "enum": [
+            "UNIDENTIFIED",
+            "AMBIGUOUS",
+            "PROBABLE",
+            "HIGH_CONFIDENCE",
+            "VERIFIED",
+            "CONFLICT",
+            "BLOCKED"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "exact_mpn": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "datasheet_source_id": {
+          "type": "string"
+        },
+        "authenticity_status": {
+          "enum": [
+            "UNKNOWN",
+            "UNVERIFIED",
+            "SUPPORTED",
+            "VERIFIED",
+            "SUSPECTED_COUNTERFEIT",
+            "CONFLICT"
+          ]
+        },
+        "condition_status": {
+          "enum": [
+            "UNKNOWN",
+            "UNTESTED",
+            "FUNCTIONAL",
+            "FAILED",
+            "DAMAGED",
+            "INCONCLUSIVE"
+          ]
+        },
+        "suitability_status": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_ASSESSED",
+            "SUITABLE",
+            "UNSUITABLE",
+            "CONDITIONAL"
+          ]
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
       "additionalProperties": true
     },
-    "review": {"type": "object", "properties": {"reviewer": {"type": "string"}, "date": {"type": "string", "format": "date"}, "independence_limitations": {"type": "string"}, "findings": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "independence_limitations": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
   },
   "additionalProperties": true
 }

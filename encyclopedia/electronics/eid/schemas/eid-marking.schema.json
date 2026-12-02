@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EID Manufacturer Marking Code Record",
+  "type": "object",
+  "required": [
+    "marking_code_id",
+    "observed_code",
+    "manufacturer",
+    "applicability_status",
+    "sources"
+  ],
+  "properties": {
+    "marking_code_id": {
+      "type": "string",
+      "pattern": "^EID-MCODE-[0-9]{4,}$"
+    },
+    "observed_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_forms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "mpn_candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "device_class_id": {
+      "type": "string"
+    },
+    "package_family_id": {
+      "type": "string"
+    },
+    "character_positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "symbol",
+          "confidence_state"
+        ],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence_state": {
+            "enum": [
+              "CLEAR",
+              "UNCERTAIN"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "applicability_status": {
+      "enum": [
+        "VERIFIED",
+        "PROBABLE",
+        "UNRESOLVED",
+        "REJECTED"
+      ]
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "applicability_status": {
+            "const": "VERIFIED"
+          }
+        },
+        "required": [
+          "applicability_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "manufacturer",
+          "mpn_candidates",
+          "sources"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

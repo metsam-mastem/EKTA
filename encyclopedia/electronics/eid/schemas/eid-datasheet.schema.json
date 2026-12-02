@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EID Datasheet Document Record",
+  "type": "object",
+  "required": [
+    "datasheet_id",
+    "issuer",
+    "document_number",
+    "revision",
+    "url",
+    "source_type",
+    "covered_mpn",
+    "review_status"
+  ],
+  "properties": {
+    "datasheet_id": {
+      "type": "string",
+      "pattern": "^EID-DS-[0-9]{4,}$"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "document_number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "source_type": {
+      "enum": [
+        "MANUFACTURER",
+        "AUTHORIZED_DISTRIBUTOR",
+        "SECONDARY_DATABASE",
+        "OTHER"
+      ]
+    },
+    "covered_mpn": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "covered_package_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "review_status": {
+      "enum": [
+        "NOT_REVIEWED",
+        "METADATA_REVIEWED",
+        "CONTENT_REVIEWED",
+        "SUPERSEDED",
+        "REJECTED"
+      ]
+    },
+    "extracted_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errata_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "access_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "copyright_notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

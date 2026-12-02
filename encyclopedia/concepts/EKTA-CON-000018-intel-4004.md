@@ -8,12 +8,12 @@ updated: 2026-12-02
 domains: [computer-engineering, semiconductor-ic]
 layers: [hardware-architecture, physical-implementation]
 knowledge_types: [component, architecture, specification, research, evidence]
-aliases: [4004, Intel 4004 CPU, MCS-4 processor]
+aliases: ["4004", Intel 4004 CPU, MCS-4 processor]
 confidence: high
 sources:
   - id: INTEL-4004-HISTORY
     url: https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html
-    title: Intel — Announcing a New Era of Integrated Electronics: The Intel 4004
+    title: "Intel — Announcing a New Era of Integrated Electronics: The Intel 4004"
     source_type: manufacturer_historical_record
     accessed: 2026-12-02
     relevance: Development context and 1971 release history

@@ -13,11 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_HTML = ROOT / "runtime" / "web" / "index.html"
 WORKSPACE_HTML = ROOT / "runtime" / "web" / "workspace.html"
+EID_HTML = ROOT / "runtime" / "web" / "eid.html"
 REQUIRED_IDS = {
     "query", "search-button", "result-list", "detail-view",
     "territory-filter", "domain-filter", "layer-filter", "type-filter",
     "status-filter", "kind-filter", "tag-cloud", "load-more",
 }
+EID_REQUIRED_IDS = {"case-search", "case-query", "case-status", "case-list", "case-detail", "class-list", "package-list"}
 WORKSPACE_REQUIRED_IDS = {
     "onboarding", "health", "import", "editor", "backup", "docs",
     "start-check", "run-health", "import-file", "import-content", "stage-import",
@@ -114,6 +116,7 @@ def main() -> int:
     targets = [(args.html, REQUIRED_IDS)]
     if args.html == DEFAULT_HTML:
         targets.append((WORKSPACE_HTML, WORKSPACE_REQUIRED_IDS))
+        targets.append((EID_HTML, EID_REQUIRED_IDS))
     errors = []
     for path, required in targets:
         errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in validate_frontend(path, require_node=not args.allow_missing_node, required_ids=required))
@@ -121,7 +124,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("PASS: explorer and operational workspace HTML, RTL contract, required controls, and JavaScript syntax")
+    print("PASS: explorer, operational workspace, and EID workbench HTML, RTL contract, required controls, and JavaScript syntax")
     return 0
 
 

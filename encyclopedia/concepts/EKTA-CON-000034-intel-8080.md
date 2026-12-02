@@ -8,7 +8,7 @@ updated: 2026-12-02
 domains: [computer-engineering, semiconductor-ic]
 layers: [hardware-architecture, physical-implementation]
 knowledge_types: [component, architecture, specification, research, evidence]
-aliases: [8080, Intel 8080 CPU]
+aliases: ["8080", Intel 8080 CPU]
 confidence: medium
 sources:
   - id: COMPUTING-HISTORY-8080
