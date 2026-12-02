@@ -36,43 +36,43 @@ workstreams:
     name: "Universal Structural and Dimensional Ontology"
     pr: 28
     source_prs: [13]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P0
     lane: foundations
     owner_gate: true
     dependencies: []
     outputs: [facet_registry, entity_schema, relation_matrix, validator, tests]
-    next: "Require consolidated PR #28 exact-head CI and final semantic review before merge."
-    evidence: "Source PR #13 exact head 71861fa8cd7b1f8d95ca4eef5010db74f11404a5 passed CI; replacement branch head is under fresh CI."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "Proposed descriptive foundation only; must not replace canonical EKTA taxonomy."
   - id: WS-MUA
     name: "Mathematical Universe Architecture"
     pr: 28
     source_prs: [19]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P0
     lane: foundations
     owner_gate: true
     dependencies: [WS-USDO, WS-UMSF]
     outputs: [UMO_schema, coordinate_frame_schema, structural_validator, quadratic_example, tests]
-    next: "Require consolidated exact-head CI; tighten mathematical relation target-kind constraints in a later version."
-    evidence: "Source PR #19 exact head 8233bb8dfbff2fc084c74938f45cceb820634158 passed CI; branch transplant carries its unique files."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "Structural validation does not prove mathematical truth; no computation engine, proof system, transforms, renderer, or UI."
   - id: WS-VEL
     name: "Visual Engineering Language"
     pr: 28
     source_prs: [10]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: visual-engineering
     owner_gate: true
     dependencies: [WS-USDO, WS-UMSF]
     outputs: [model_spec, card_catalog, JSON_schema, validator, DOT_exporter, example, tests]
-    next: "Require consolidated exact-head CI; retain explicit import/export and semantic validation boundaries."
-    evidence: "Source PR #10 exact head 874ba763fcc09d572cc0be0fd697d3d46d56defd passed CI; consolidated branch adds focused validator execution."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "No editor UI, OCR/QR, external adapters, database, or code generation is claimed."
   - id: WS-VES
     name: "Universal Visual Engineering Studio"
@@ -106,57 +106,57 @@ workstreams:
     name: "Collaboration and Organizational Engineering Atlas"
     pr: 28
     source_prs: [9]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: governance-practice
     owner_gate: true
     dependencies: []
     outputs: [collaboration_method_record, source_register, charter_template, RACI_template, meeting_template, due_diligence_template]
-    next: "Require consolidated exact-head CI; verify standards editions and taxonomy IDs before raising maturity."
-    evidence: "Source PR #9 exact head 482f648bdaa46f4f9cec688a786f3c47255922ae passed CI; consolidated branch carries the content."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "Not legal advice, certification, or proof of runtime multi-user collaboration."
   - id: WS-GITHUB-DOCS
     name: "GitHub Docs Curated Source"
     pr: 28
     source_prs: [8]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: knowledge-ingestion
     owner_gate: true
     dependencies: []
     outputs: [source_record, taxonomy_crosswalk, intake_workflow, source_registry_entry]
-    next: "Run a bounded official API collector pilot and save a source manifest and failure ledger."
-    evidence: "Source PR #8 exact head b3503726d11ca50097cee2ab3017de62f8a0d32b passed CI; full corpus download is not claimed."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "Full offline corpus is not built; linked third-party assets may have separate licenses."
   - id: WS-ORG-MAP
     name: "Engineering Knowledge Organization Crosswalk"
     pr: 28
     source_prs: [22]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: taxonomy-views
     owner_gate: true
     dependencies: []
     outputs: [handwritten_note_analysis, 14_area_crosswalk, terminology_boundaries, documentation_lifecycle_crosswalk, validator, tests]
-    next: "Require consolidated exact-head CI; retain the 14-area view as non-canonical."
-    evidence: "Source PR #22 exact head bf759902809282713d2c2a9354070132d702a150 passed CI."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "The macro-areas must not replace the canonical 26 territories, 25 domains, 10 layers or 30 knowledge types."
   - id: WS-UPDS
     name: "Universal Project Documentation System"
     pr: 28
     source_prs: [23]
-    branch: "integration/rebased-pr-batch-2026-12-02"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: governance-practice
     owner_gate: true
     dependencies: []
     outputs: [document_schema, document_template_standard, project_state_records, continuity_protocol, read_only_registry_api, validator, tests, context_archive]
-    next: "Review proposed EKTA-ADR-0003; execute clean-clone recovery and independent backup-restore drills."
-    evidence: "Source PR #23 exact head 440c65d644e722e48dbbe5cf4d97e88c974d09be passed current exact-head CI; continuity recovery tests remain structural only."
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
     risk: "UPDS remains proposed; registry is read-only and clean-clone recovery/backup restore are NOT_RUN."
   - id: WS-SEMICONDUCTOR
     name: "Semiconductor, Processor and Microcontroller Atlas"
