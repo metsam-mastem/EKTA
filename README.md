@@ -415,3 +415,18 @@ EKTA now separates **26 top-level Engineering Territories** from **25 operationa
 EKTA includes a governed electronics initiative for component, module and device identification. It covers visual evidence, marking decoding, package classification, exact datasheet verification, controlled testing and traceable case records.
 
 Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md). EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.
+
+## Integrated engineering foundations
+
+The following bounded foundations are now present on the integration branch. Each retains its own maturity and verification limits; inclusion does not imply full product completion.
+
+- [Mathematical Universe Architecture (MUA)](docs/MATHEMATICAL_UNIVERSE/ARCHITECTURE.md) — mathematical object and coordinate-frame contracts.
+- [Visual Engineering Language (VEL)](projects/vel/README.md) — typed visual model and interchange specification.
+- [Universal Structural & Dimensional Ontology (USDO)](docs/USDO_INDEX.md) — cross-domain descriptive facets; not a replacement taxonomy.
+- [Parallel workstream registry](orchestration/WORKSTREAMS.yml) and [integration matrix](docs/ORCHESTRATION/INTEGRATION_MATRIX.md).
+- [Engineering knowledge organization](docs/ENGINEERING_KNOWLEDGE_ORGANIZATION.md) — non-canonical 14-area crosswalk to the existing territories.
+- [UPDS integration index](docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md) — proposed project-documentation architecture and continuity package.
+- [Collaboration engineering atlas](encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md).
+- [GitHub Docs source integration](docs/GITHUB_DOCS_INTEGRATION.md) — curated source metadata, not a mirrored corpus.
+
+These are independently scoped proposals/foundations. Canonical taxonomy, project ownership boundaries, source provenance and the repository's existing governance remain authoritative.
