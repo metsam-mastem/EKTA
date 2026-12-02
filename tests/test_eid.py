@@ -18,6 +18,11 @@ class EIDRepositoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.eid = EIDRepository(ROOT)
 
+    def test_component_and_package_taxonomies_are_consistent(self):
+        self.assertEqual(self.eid.validate_taxonomies(), [])
+        self.assertGreaterEqual(len(self.eid.component_taxonomy["classes"]), 60)
+        self.assertGreaterEqual(len(self.eid.package_taxonomy["families"]), 20)
+
     def test_case_schema_is_valid(self):
         jsonschema.Draft202012Validator.check_schema(self.eid.schema)
 
@@ -81,6 +86,12 @@ class EIDApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.client = TestClient(app)
+
+    def test_eid_taxonomy_endpoint(self):
+        response = self.client.get("/api/v1/eid/taxonomy")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("igbt", [item["id"] for item in response.json()["component_classes"]["classes"]])
+        self.assertIn("to-220", [item["id"] for item in response.json()["package_families"]["families"]])
 
     def test_eid_case_list_endpoint(self):
         response = self.client.get("/api/v1/eid/cases")
