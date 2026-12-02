@@ -17,6 +17,7 @@ EID is a governed electronics knowledge initiative inside EKTA. It defines a rep
 - [Case data model](10-case-data-model.md)
 - [Source register](11-source-register.md)
 - [Roadmap](12-roadmap-and-acceptance.md)
+- [Open-source landscape](13-open-source-landscape.md)
 - [Pilot case EID-CASE-0001](cases/EID-CASE-0001-7N60C.md)
 - [Case template](templates/CASE_TEMPLATE.md)
 - [Machine-readable case schema](schemas/eid-case.schema.json)
