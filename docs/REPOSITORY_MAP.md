@@ -17,6 +17,7 @@ EKTA/
 │   ├── INDEPENDENCE_AND_RECOVERY.md
 │   ├── TROUBLESHOOTING.md
 │   ├── AGENT_ONBOARDING.md
+│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 25 operational domains, layers, types, relations
 ├── encyclopedia/         # canonical concepts and engineering knowledge
@@ -31,20 +32,20 @@ EKTA/
 │   ├── ekta_runtime/      # Python services, search, API and repository facade
 │   └── web/               # Persian RTL browser workbench
 ├── scripts/               # local launch scripts
-├── templates/             # canonical record templates
+├── templates/             # canonical record and work-item forms
 ├── tools/                 # validators and graph builder
 ├── tests/                 # runtime, workspace API and repository tests
-└── .github/workflows/     # CI gates
+└── .github/workflows/     # continuous integration gates
 ```
 
 ## Directory rules
-- docs: project, product, user, developer, governance, lifecycle and continuity documentation.
+- docs: project, product, user, developer, governance, lifecycle, continuity and domain-atlas documentation.
 - taxonomy: canonical classification registries.
 - encyclopedia: canonical knowledge records; IDs are stable.
 - maps: human-readable and generated knowledge maps.
-- schemas: machine-readable contracts.
+- schemas: machine-readable data contracts.
 - research: literature discovery, source metadata and provenance.
-- references: curated standards, tools and primary sources.
+- references: curated standards, tools and primary-source indexes.
 - decision-lab: proposals and accepted/rejected decisions.
 - execution-lab: repeatable procedures and verification.
 - workflows: intake, review, publishing and maintenance procedures.
