@@ -78,7 +78,7 @@ async function selectCase(id,button){
   const [mh,mg]=section("مارکینگ‌های مشاهده‌شده",c.markings,m=>textCard("خط "+m.line,m.literal_transcription||"خوانا نیست",m.transcription_status+" · "+m.face));host.append(mh,mg);
   const [ch,cg]=section("نامزدهای هویت",c.candidates,m=>textCard(m.mpn,m.manufacturer+" · "+m.device_class+" · "+m.package,m.status+" — این نامزد تأیید قطعه نیست"));host.append(ch,cg);
   const [eh,eg]=section("شواهد",c.evidence,m=>textCard(m.evidence_id,m.description,m.type+" · "+m.status));host.append(eh,eg);
-  const [sh,sg]=section("منابع و دیتاشیت",c.sources,m=>{const card=textCard(m.title||m.source_id,m.issuer+" · "+m.document_number,m.source_type+" · "+(m.revision||"بدون revision"));const link=node("a","بازکردن منبع");link.href=m.url;link.target="_blank";link.rel="noopener noreferrer";link.style.color="var(--accent)";card.append(link);return card});host.append(sh,sg);
+  const [sh,sg]=section("منابع و دیتاشیت",c.sources,m=>{const card=textCard(m.title||m.source_id,m.issuer+" · "+m.document_number,m.source_type+" · "+(m.revision||"بدون revision"));const url=String(m.url||"");if(/^https?:\/\//i.test(url)){const link=node("a","بازکردن منبع");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.style.color="var(--accent)";card.append(link)}else{card.append(node("small","پیوند امن HTTP(S) در دسترس نیست"))}return card});host.append(sh,sg);
   const [th,tg]=section("آزمون‌ها",c.tests,m=>textCard(m.test_id,m.procedure,m.status));host.append(th,tg);
   const unresolved=section("پرسش‌های باز",c.decision.unresolved_questions||[],q=>textCard("نیازمند مدرک",q));host.append(...unresolved);
  }catch(e){host.replaceChildren(node("div",e.message,"empty"))}
