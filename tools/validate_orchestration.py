@@ -30,12 +30,15 @@ def validate_registry(registry_path: Path = REGISTRY, schema_path: Path = SCHEMA
     integrations = registry.get("integrations", [])
     allowed = set(registry["policy"]["status_vocabulary"])
     ids = [item["id"] for item in streams]
-    prs = [item["pr"] for item in streams]
-    branches = [item["branch"] for item in streams]
-
-    for label, values in (("id", ids), ("PR", prs), ("branch", branches)):
+    for label, values in (("id", ids),):
         if len(values) != len(set(values)):
             errors.append(f"duplicate workstream {label}")
+
+    # A consolidated PR or the canonical main branch may intentionally carry
+    # multiple workstreams. Preserve unique lineage at the source-PR level.
+    source_prs = [source_pr for item in streams for source_pr in item["source_prs"]]
+    if len(source_prs) != len(set(source_prs)):
+        errors.append("duplicate source PR across workstreams")
 
     integration_ids = [item["id"] for item in integrations]
     integration_paths = [item["path"] for item in integrations]
@@ -88,7 +91,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("PASS: EKTA workstream and integration registry schema, unique IDs/paths, PRs, branches, statuses, dependencies")
+    print("PASS: EKTA workstream and integration registry schema, unique IDs/source lineage, integration paths, statuses, dependencies")
     return 0
 
 
