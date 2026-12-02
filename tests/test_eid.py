@@ -114,6 +114,11 @@ class EIDRepositoryTests(unittest.TestCase):
         self.assertIsInstance(fresh["evidence"], list)
         self.assertEqual(self.eid.validate_case(fresh), [])
 
+    def test_get_case_returns_a_defensive_copy(self):
+        case = self.eid.get_case("EID-CASE-0001")
+        case["title"] = "mutated by caller"
+        self.assertNotEqual(self.eid.get_case("EID-CASE-0001")["title"], "mutated by caller")
+
     def test_unknown_case_returns_none(self):
         self.assertIsNone(self.eid.get_case("EID-CASE-9999"))
 
