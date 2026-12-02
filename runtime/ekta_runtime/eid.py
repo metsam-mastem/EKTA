@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import jsonschema
+import yaml
 
 
 class EIDDataError(ValueError):
@@ -25,6 +26,12 @@ class EIDRepository:
         self.validator = jsonschema.Draft202012Validator(
             self.schema, format_checker=jsonschema.FormatChecker()
         )
+        self.taxonomy_root = self.root / "encyclopedia" / "electronics" / "eid" / "taxonomy"
+        self.component_taxonomy = self._load_yaml(self.taxonomy_root / "component-classes.yml")
+        self.package_taxonomy = self._load_yaml(self.taxonomy_root / "package-families.yml")
+        taxonomy_errors = self.validate_taxonomies()
+        if taxonomy_errors:
+            raise EIDDataError("EID taxonomy invalid: " + "; ".join(taxonomy_errors))
         self.cases: dict[str, dict[str, Any]] = {}
         if self.case_root.exists():
             for path in sorted(self.case_root.glob("*.json")):
@@ -39,6 +46,57 @@ class EIDRepository:
                 if case_id in self.cases:
                     raise EIDDataError(f"Duplicate EID case ID: {case_id}")
                 self.cases[case_id] = record
+
+
+    @staticmethod
+    def _load_yaml(path: Path) -> dict[str, Any]:
+        try:
+            value = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError) as exc:
+            raise EIDDataError(f"Unable to load EID taxonomy {path}: {exc}") from exc
+        if not isinstance(value, dict):
+            raise EIDDataError(f"EID taxonomy must be a YAML mapping: {path}")
+        return value
+
+    def validate_taxonomies(self) -> list[str]:
+        errors: list[str] = []
+        classes = self.component_taxonomy.get("classes", [])
+        if not isinstance(classes, list) or not classes:
+            errors.append("component taxonomy must contain a non-empty classes list")
+            classes = []
+        class_ids = [item.get("id") for item in classes if isinstance(item, dict)]
+        if len(class_ids) != len(set(class_ids)):
+            errors.append("component taxonomy contains duplicate class IDs")
+        known = {value for value in class_ids if isinstance(value, str)}
+        roots = [item for item in classes if isinstance(item, dict) and item.get("parent_id") is None]
+        if len(roots) != 1:
+            errors.append(f"component taxonomy must have exactly one root; found {len(roots)}")
+        for item in classes:
+            if not isinstance(item, dict):
+                errors.append("component taxonomy entries must be mappings")
+                continue
+            if not item.get("id") or not item.get("label"):
+                errors.append("component taxonomy entries require id and label")
+            parent = item.get("parent_id")
+            if parent is not None and parent not in known:
+                errors.append(f"component class {item.get('id')} references unknown parent {parent}")
+        packages = self.package_taxonomy.get("families", [])
+        if not isinstance(packages, list) or not packages:
+            errors.append("package taxonomy must contain a non-empty families list")
+            packages = []
+        package_ids = [item.get("id") for item in packages if isinstance(item, dict)]
+        if len(package_ids) != len(set(package_ids)):
+            errors.append("package taxonomy contains duplicate package IDs")
+        allowed_mounting = {"through-hole", "surface-mount", "panel-or-baseplate", "unknown"}
+        for item in packages:
+            if not isinstance(item, dict):
+                errors.append("package taxonomy entries must be mappings")
+                continue
+            if not item.get("id") or not item.get("label"):
+                errors.append("package taxonomy entries require id and label")
+            if item.get("mounting") not in allowed_mounting:
+                errors.append(f"package family {item.get('id')} has unsupported mounting type")
+        return errors
 
     @staticmethod
     def _records(value: Any) -> list[dict[str, Any]]:
