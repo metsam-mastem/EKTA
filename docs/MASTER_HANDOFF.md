@@ -1097,3 +1097,12 @@ The 14-area engineering organization view is a non-canonical crosswalk. USDO is 
 The consolidated engineering foundations were merged in PR #28 to `main` at `1f15ae4911a5dde98f934a4b071af18f0137a07c`. Exact-head CI passed on push run #46811213582 and pull-request run #46811219683. The eight source PRs are closed as superseded, with their original branches retained.
 
 Continue from the root README, the refreshed `orchestration/WORKSTREAMS.yml`, and the subsystem entry points. PR #7 remains blocked by incomplete archive transfer and the EKTA-CON-000008 ID collision. PR #25 remains blocked pending upstream license and supply-chain review. Do not report clean-clone recovery or independent backup restore as passed; both remain NOT_RUN.
+
+
+## EID runtime and semiconductor catalog handoff — 2026-12-02
+
+EID v0.2.0 is merged on main at `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`; main CI run #46812590414 passed. Start at `encyclopedia/electronics/eid/README.md`, the local workbench route `/eid`, and `orchestration/WORKSTREAMS.yml`.
+
+The EID case store is read-only through the API. Keep EID-CASE-0001 AMBIGUOUS until primary manufacturer evidence and discriminating package/marking observations resolve the candidate. Do not infer pinout or electrical ratings from a partial top-mark alone.
+
+The semiconductor atlas currently indexes 35 canonical concept records through EKTA-CON-000035. Continue source-backed, variant-specific coverage; preserve exact manufacturer, package, datasheet revision, lifecycle and evidence provenance.
