@@ -41,11 +41,22 @@ class EIDRepository:
                 self.cases[case_id] = record
 
     @staticmethod
+    def _records(value: Any) -> list[dict[str, Any]]:
+        if not isinstance(value, list):
+            return []
+        return [item for item in value if isinstance(item, dict)]
+
+    @staticmethod
     def _ids(items: list[dict[str, Any]], field: str) -> tuple[set[str], list[str]]:
-        values = [item.get(field) for item in items]
+        values = [item.get(field) for item in items if isinstance(item, dict)]
         present = [value for value in values if isinstance(value, str) and value]
-        duplicates = sorted({value for value in present if present.count(value) > 1})
-        return set(present), [f"duplicate {field}: {value}" for value in duplicates]
+        seen: set[str] = set()
+        duplicates: set[str] = set()
+        for value in present:
+            if value in seen:
+                duplicates.add(value)
+            seen.add(value)
+        return seen, [f"duplicate {field}: {value}" for value in sorted(duplicates)]
 
     def validate_case(self, case: dict[str, Any]) -> list[str]:
         if not isinstance(case, dict):
@@ -72,11 +83,11 @@ class EIDRepository:
 
         evidence_ids = registries.get("evidence_id", set())
         source_ids = registries.get("source_id", set())
-        for observation in case.get("observations", []):
+        for observation in self._records(case.get("observations", [])):
             ref = observation.get("evidence_id")
             if ref and ref not in evidence_ids:
                 errors.append(f"observation references unknown evidence_id: {ref}")
-        for marking in case.get("markings", []):
+        for marking in self._records(case.get("markings", [])):
             ref = marking.get("evidence_id")
             if ref and ref not in evidence_ids:
                 errors.append(f"marking references unknown evidence_id: {ref}")
@@ -84,21 +95,21 @@ class EIDRepository:
             ref = evidence.get("derived_from")
             if ref and ref not in evidence_ids:
                 errors.append(f"evidence references unknown derived_from evidence_id: {ref}")
-        for candidate in case.get("candidates", []):
+        for candidate in self._records(case.get("candidates", [])):
             for ref in candidate.get("supporting_evidence", []):
                 if ref not in evidence_ids:
                     errors.append(f"candidate references unknown evidence_id: {ref}")
             for ref in candidate.get("supporting_sources", []):
                 if ref not in source_ids:
                     errors.append(f"candidate references unknown source_id: {ref}")
-        for claim in case.get("claims", []):
+        for claim in self._records(case.get("claims", [])):
             for ref in claim.get("evidence_ids", []):
                 if ref not in evidence_ids:
                     errors.append(f"claim references unknown evidence_id: {ref}")
             for ref in claim.get("source_ids", []):
                 if ref not in source_ids:
                     errors.append(f"claim references unknown source_id: {ref}")
-        for test in case.get("tests", []):
+        for test in self._records(case.get("tests", [])):
             for ref in test.get("result_evidence_ids", []):
                 if ref not in evidence_ids:
                     errors.append(f"test references unknown evidence_id: {ref}")
@@ -114,7 +125,7 @@ class EIDRepository:
             elif datasheet_id not in source_ids:
                 errors.append(f"VERIFIED references unknown datasheet_source_id: {datasheet_id}")
             else:
-                source = next(item for item in case.get("sources", []) if item.get("source_id") == datasheet_id)
+                source = next(item for item in self._records(case.get("sources", [])) if item.get("source_id") == datasheet_id)
                 if source.get("source_type") != "MANUFACTURER":
                     errors.append("VERIFIED datasheet source must be a MANUFACTURER source")
             exact_mpn = decision.get("exact_mpn")
