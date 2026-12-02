@@ -1,6 +1,7 @@
 """Read-only EID case repository with schema and referential-integrity checks."""
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -293,4 +294,5 @@ class EIDRepository:
         return result
 
     def get_case(self, case_id: str) -> dict[str, Any] | None:
-        return self.cases.get(case_id)
+        record = self.cases.get(case_id)
+        return copy.deepcopy(record) if record is not None else None
