@@ -9,10 +9,12 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .repository import AtlasRepository
+from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
+eid_repository = EIDRepository(DEFAULT_ROOT)
 workspace = Workspace(DEFAULT_ROOT)
 
 app = FastAPI(
@@ -25,6 +27,23 @@ app = FastAPI(
 @app.get("/health", tags=["system"])
 def health() -> dict:
     return {"status": "ok", "runtime": "ekta", "version": "0.2.0"}
+
+
+@app.get("/api/v1/eid/cases", tags=["eid"])
+def eid_cases(
+    q: str | None = Query(default=None, max_length=200),
+    status: str | None = None,
+) -> dict:
+    items = eid_repository.list_cases(query=q, status=status)
+    return {"items": items, "count": len(items)}
+
+
+@app.get("/api/v1/eid/cases/{case_id}", tags=["eid"])
+def eid_case(case_id: str) -> dict:
+    item = eid_repository.get_case(case_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="EID case not found")
+    return item
 
 
 @app.get("/api/v1/overview", tags=["atlas"])
