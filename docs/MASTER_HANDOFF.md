@@ -1090,3 +1090,10 @@ Entry points:
 - GitHub Docs source: `docs/GITHUB_DOCS_INTEGRATION.md`
 
 The 14-area engineering organization view is a non-canonical crosswalk. USDO is a descriptive facet model, not a replacement taxonomy. Each subsystem's own status and unimplemented boundaries remain authoritative.
+
+
+## 2026-12-02 — post-integration handoff
+
+The consolidated engineering foundations were merged in PR #28 to `main` at `1f15ae4911a5dde98f934a4b071af18f0137a07c`. Exact-head CI passed on push run #46811213582 and pull-request run #46811219683. The eight source PRs are closed as superseded, with their original branches retained.
+
+Continue from the root README, the refreshed `orchestration/WORKSTREAMS.yml`, and the subsystem entry points. PR #7 remains blocked by incomplete archive transfer and the EKTA-CON-000008 ID collision. PR #25 remains blocked pending upstream license and supply-chain review. Do not report clean-clone recovery or independent backup restore as passed; both remain NOT_RUN.
