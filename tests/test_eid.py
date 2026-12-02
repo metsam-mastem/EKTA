@@ -32,6 +32,10 @@ class EIDRepositoryTests(unittest.TestCase):
         errors = self.eid.validate_case(self.eid.get_case("EID-CASE-0001"))
         self.assertEqual(errors, [])
 
+    def test_case_search_finds_marking_and_historical_candidate(self):
+        self.assertTrue(any(item["case_id"] == "EID-CASE-0001" for item in self.eid.list_cases(query="7N60C")))
+        self.assertTrue(any(item["case_id"] == "EID-CASE-0001" for item in self.eid.list_cases(query="IXGP7N60C")))
+
     def test_unknown_case_returns_none(self):
         self.assertIsNone(self.eid.get_case("EID-CASE-9999"))
 
