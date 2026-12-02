@@ -65,7 +65,10 @@ class EIDRepository:
         """Validate every EID JSON Schema, not only the active case schema."""
         self.schemas: dict[str, dict[str, Any]] = {}
         errors: list[str] = []
+        eid_root = (self.root / "encyclopedia" / "electronics" / "eid").resolve()
         root = self.schema_root.resolve()
+        if not root.is_relative_to(eid_root):
+            return ["EID schema directory escapes the EID data root"]
         if not root.is_dir():
             return ["EID schema directory is missing"]
         for path in sorted(self.schema_root.glob("*.schema.json")):
@@ -84,11 +87,16 @@ class EIDRepository:
             errors.append("eid-case.schema.json is missing")
         return errors
 
-    @staticmethod
-    def _load_yaml(path: Path) -> dict[str, Any]:
+    def _load_yaml(self, path: Path) -> dict[str, Any]:
         try:
+            eid_root = (self.root / "encyclopedia" / "electronics" / "eid").resolve()
+            taxonomy_root = path.parent.resolve()
             resolved = path.resolve(strict=True)
-            if not resolved.is_relative_to(path.parent.resolve()) or not resolved.is_file():
+            if (
+                not taxonomy_root.is_relative_to(eid_root)
+                or not resolved.is_relative_to(taxonomy_root)
+                or not resolved.is_file()
+            ):
                 raise EIDDataError(f"EID taxonomy path escapes taxonomy directory: {path}")
             value = yaml.safe_load(resolved.read_text(encoding="utf-8"))
         except EIDDataError:
