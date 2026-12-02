@@ -21,7 +21,7 @@ WORD_PATTERN = re.compile(r"[\w]+(?:-[\w]+)*", re.UNICODE)
 INDEXED_EXTENSIONS = {".md", ".yml", ".yaml", ".json"}
 INDEXED_ROOTS = {
     "docs", "maps", "references", "research", "taxonomy", "schemas",
-    "templates", "decision-lab", "workflows",
+    "templates", "decision-lab", "workflows", "encyclopedia",
 }
 INDEXED_ROOT_FILES = {
     "README.md", "CONTRIBUTING.md", "GOVERNANCE.md", "LICENSE-STATUS.md",
