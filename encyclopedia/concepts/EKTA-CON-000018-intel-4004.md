@@ -8,7 +8,7 @@ updated: 2026-12-02
 domains: [computer-engineering, semiconductor-ic]
 layers: [hardware-architecture, physical-implementation]
 knowledge_types: [component, architecture, specification, research, evidence]
-aliases: [4004, Intel 4004 CPU, MCS-4 processor]
+aliases: ["4004", Intel 4004 CPU, MCS-4 processor]
 confidence: high
 sources:
   - id: INTEL-4004-HISTORY
