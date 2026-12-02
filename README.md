@@ -414,4 +414,4 @@ EKTA now separates **26 top-level Engineering Territories** from **25 operationa
 
 EKTA includes a governed electronics initiative for component, module and device identification. It covers visual evidence, marking decoding, package classification, exact datasheet verification, controlled testing and traceable case records.
 
-Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md) · [EID browser workbench](/eid). EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.
+Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md) · EID browser workbench: `/eid`. EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.
