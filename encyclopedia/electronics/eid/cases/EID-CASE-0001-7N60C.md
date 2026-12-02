@@ -46,3 +46,10 @@ Do not energize or infer terminal connections from a candidate datasheet. Do not
 
 ## Next action
 Acquire additional views and dimensions; rerun marking segmentation, logo comparison, exact manufacturer search and candidate matrix. Keep case OPEN until exact MPN and package are supported by primary evidence.
+## Added datasheet research (2026-12-02)
+
+The literal marking has now been researched against multiple candidate families. The IXYS 98564A document covers IXGA 7N60C (TO-263) and IXGP 7N60C (TO-220AB), both IGBT variants. It gives the TO-220AB pin functions as 1=Gate, 2=Collector, 3=Emitter, with the tab connected to Collector. This is a candidate document only: the inspected datasheet does not establish that the abbreviated top marking on this sample maps to IXGP7N60C.
+
+A separate manufacturer-hosted Fairchild/onsemi FQPF7N60 Rev.C1 datasheet describes an N-channel MOSFET in TO-220F and lists the top mark as FQPF7N60, not 7N60C. It does not confirm the sample as FQPF7N60C.
+
+**Case disposition remains AMBIGUOUS.** No pinout, ratings or datasheet is assigned to the physical sample. See [7N60C marking research](../14-marking-research-7n60c.md) and the structured case record [EID-CASE-0001.json](EID-CASE-0001.json).
