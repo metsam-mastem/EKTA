@@ -30,6 +30,7 @@ This work package extends EKTA. It does not create a competing knowledge base, a
 | [12 — Compatibility and obsolescence](12_COMPATIBILITY_SUBSTITUTION_AND_OBSOLESCENCE.md) | Replacement and lifecycle assessment |
 | [13 — Fabrication and reliability](13_FABRICATION_RELIABILITY_AND_PACKAGING.md) | Semiconductor processes, packaging and failure mechanisms |
 | [14 — Coverage matrix](14_DEVICE_FAMILY_COVERAGE_MATRIX.md) | Family completeness and maturity measurement |
+| [15 — Representative device catalog](15_REPRESENTATIVE_DEVICE_CATALOG.md) | Source-backed historical and current seed records |
 
 ## Product placement
 
