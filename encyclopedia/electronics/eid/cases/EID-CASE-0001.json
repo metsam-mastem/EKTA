@@ -1,0 +1,187 @@
+{
+  "case_id": "EID-CASE-0001",
+  "title": "Three-lead power semiconductor with reported marking 7N60C",
+  "status": "OPEN",
+  "created": "2026-12-02",
+  "scope": "Identify exact manufacturer, full MPN, device class, package, datasheet applicability, pinout and safe test prerequisites for the photographed physical sample.",
+  "sample": {
+    "sample_id": "EID-SAMPLE-0001",
+    "installed_or_removed": "REMOVED",
+    "board_or_equipment": "Unknown electronics repair/scrap context",
+    "reference_designator": "",
+    "known_symptoms": []
+  },
+  "evidence": [
+    {
+      "evidence_id": "EID-EVD-0001",
+      "type": "PHOTO",
+      "description": "Initial portrait photo showing front face, body, mounting tab and three leads; binary is not archived in the repository.",
+      "original_or_derivative": "ORIGINAL",
+      "status": "UNVERIFIED"
+    },
+    {
+      "evidence_id": "EID-EVD-0002",
+      "type": "PHOTO",
+      "description": "Second angled photo with white diamond annotation; binary is not archived in the repository.",
+      "original_or_derivative": "DERIVATIVE",
+      "derived_from": "EID-EVD-0001",
+      "status": "UNVERIFIED"
+    },
+    {
+      "evidence_id": "EID-EVD-0003",
+      "type": "USER_STATEMENT",
+      "description": "User explicitly directs attention to and reports the visible marking as 7N60C.",
+      "original_or_derivative": "NOT_APPLICABLE",
+      "status": "AVAILABLE"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "EID-OBS-0001",
+      "text": "The sample appears to have three leads.",
+      "evidence_id": "EID-EVD-0001",
+      "method": "Visual inspection of supplied photograph."
+    },
+    {
+      "observation_id": "EID-OBS-0002",
+      "text": "The body includes a mounting feature with a circular hole; exact package geometry is not established.",
+      "evidence_id": "EID-EVD-0001",
+      "method": "Visual inspection; no dimensional measurement."
+    },
+    {
+      "observation_id": "EID-OBS-0003",
+      "text": "The reported marking string is 7N60C; remaining logo and text lines are not reliably transcribed.",
+      "evidence_id": "EID-EVD-0003",
+      "method": "User-directed reading; full-resolution independent transcription pending."
+    }
+  ],
+  "markings": [
+    {
+      "marking_id": "EID-MRK-0001",
+      "face": "front",
+      "line": 3,
+      "literal_transcription": "7N60C",
+      "transcription_status": "USER_REPORTED",
+      "alternatives": [],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [
+        "7N60C"
+      ],
+      "character_assessments": [
+        {
+          "position": 1,
+          "observed": "7",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 2,
+          "observed": "N",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 3,
+          "observed": "6",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 4,
+          "observed": "0",
+          "alternatives": [
+            "O"
+          ],
+          "status": "UNCERTAIN"
+        },
+        {
+          "position": 5,
+          "observed": "C",
+          "alternatives": [],
+          "status": "CLEAR"
+        }
+      ],
+      "evidence_id": "EID-EVD-0003"
+    },
+    {
+      "marking_id": "EID-MRK-0002",
+      "face": "front",
+      "line": 1,
+      "literal_transcription": "",
+      "transcription_status": "UNREADABLE",
+      "alternatives": [],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [],
+      "evidence_id": "EID-EVD-0001"
+    },
+    {
+      "marking_id": "EID-MRK-0003",
+      "face": "front",
+      "line": 2,
+      "literal_transcription": "",
+      "transcription_status": "UNCERTAIN",
+      "alternatives": [
+        "SSS",
+        "S5S"
+      ],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [],
+      "evidence_id": "EID-EVD-0001"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "EID-CAND-0001",
+      "manufacturer": "IXYS (historical hypothesis only)",
+      "mpn": "IXGP7N60C",
+      "device_class": "IGBT (hypothesis)",
+      "package": "Unverified",
+      "supporting_evidence": [],
+      "supporting_sources": [],
+      "contradictions": [
+        "No official top-mark mapping or exact package match established."
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "candidate_id": "EID-CAND-0002",
+      "manufacturer": "Fairchild Semiconductor (historical hypothesis only)",
+      "mpn": "SSS7N60C",
+      "device_class": "MOSFET (hypothesis)",
+      "package": "Unverified",
+      "supporting_evidence": [],
+      "supporting_sources": [],
+      "contradictions": [
+        "Exact manufacturer marking map and complete MPN are not established."
+      ],
+      "status": "UNRESOLVED"
+    }
+  ],
+  "sources": [],
+  "claims": [
+    {
+      "claim_id": "EID-CLM-0001",
+      "text": "The user-reported marking string is 7N60C; this is a search key and not an established complete MPN.",
+      "evidence_ids": [
+        "EID-EVD-0003"
+      ],
+      "source_ids": [],
+      "status": "OBSERVED"
+    }
+  ],
+  "tests": [],
+  "decision": {
+    "identity_status": "AMBIGUOUS",
+    "summary": "The available evidence does not establish an exact manufacturer, orderable part number, device class, package, datasheet, pinout or operating limits.",
+    "authenticity_status": "UNKNOWN",
+    "condition_status": "UNTESTED",
+    "suitability_status": "NOT_ASSESSED",
+    "unresolved_questions": [
+      "What is the exact manufacturer logo?",
+      "What are the remaining marking lines?",
+      "What are the measured package dimensions?",
+      "Which manufacturer document maps the complete marking to an exact MPN?",
+      "What exact package drawing and pinout apply?"
+    ]
+  }
+}
