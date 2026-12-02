@@ -87,6 +87,13 @@ class EIDApiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def test_eid_workbench_page_is_served(self):
+        response = self.client.get("/eid")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('lang="fa" dir="rtl"', response.text)
+        self.assertIn('id="case-list"', response.text)
+        self.assertIn("/api/v1/eid/cases", response.text)
+
     def test_eid_taxonomy_endpoint(self):
         response = self.client.get("/api/v1/eid/taxonomy")
         self.assertEqual(response.status_code, 200)
