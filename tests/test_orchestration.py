@@ -44,6 +44,23 @@ class OrchestrationRegistryTests(unittest.TestCase):
             path.write_text(yaml.safe_dump(registry, allow_unicode=True), encoding="utf-8")
             self.assertTrue(any("unknown dependency" in item for item in validate_registry(path)))
 
+    def test_multiple_workstreams_can_share_an_integration_pr_and_branch(self):
+        registry = yaml.safe_load((ROOT / "orchestration" / "WORKSTREAMS.yml").read_text(encoding="utf-8"))
+        registry["workstreams"][1]["pr"] = registry["workstreams"][0]["pr"]
+        registry["workstreams"][1]["branch"] = registry["workstreams"][0]["branch"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.yml"
+            path.write_text(yaml.safe_dump(registry, allow_unicode=True), encoding="utf-8")
+            self.assertEqual(validate_registry(path), [])
+
+    def test_source_pr_cannot_be_assigned_to_multiple_workstreams(self):
+        registry = yaml.safe_load((ROOT / "orchestration" / "WORKSTREAMS.yml").read_text(encoding="utf-8"))
+        registry["workstreams"][1]["source_prs"] = registry["workstreams"][0]["source_prs"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.yml"
+            path.write_text(yaml.safe_dump(registry, allow_unicode=True), encoding="utf-8")
+            self.assertTrue(any("duplicate source PR" in item for item in validate_registry(path)))
+
     def test_dependency_cycle_is_rejected(self):
         registry = yaml.safe_load((ROOT / "orchestration" / "WORKSTREAMS.yml").read_text(encoding="utf-8"))
         registry["workstreams"][0]["dependencies"] = ["WS-UMSF"]
