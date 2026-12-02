@@ -32,7 +32,7 @@ def health() -> dict:
 @app.get("/api/v1/eid/cases", tags=["eid"])
 def eid_cases(
     q: str | None = Query(default=None, max_length=200),
-    status: str | None = None,
+    status: str | None = Query(default=None, max_length=40),
 ) -> dict:
     items = eid_repository.list_cases(query=q, status=status)
     return {"items": items, "count": len(items)}
