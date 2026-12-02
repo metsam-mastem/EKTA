@@ -83,3 +83,16 @@ The current integration branch `integration/rebased-pr-batch-2026-12-02` carries
 - UPDS registry/API remains a foundation slice; clean-clone recovery and independent backup restoration remain NOT_RUN until exercised.
 - All new knowledge areas retain PROPOSED/research status where their source or domain review is incomplete.
 - PR #7 remains blocked by the immutable ID collision and incomplete archive transfer. PR #25 remains pending external submodule/license and supply-chain review.
+
+
+## Post-integration state — 2026-12-02
+
+PR #28 was merged into `main` as commit `1f15ae4911a5dde98f934a4b071af18f0137a07c`. Consolidated exact-head GitHub Actions push run #46811213582 and pull-request run #46811219683 both passed. The source PRs #8, #9, #10, #13, #19, #21, #22 and #23 are closed as superseded; their branches and history remain preserved.
+
+Merged mainline foundations now include semiconductor atlas (#27), EID (#26), UMSF (#11), VES (#20), ECPS (#24), plus the consolidated MUA, VEL, USDO, orchestration, engineering organization, UPDS, collaboration and GitHub Docs source foundations.
+
+Open blocked drafts:
+- PR #7: archive intake is incomplete and its proposed Operating System record collides with canonical ID EKTA-CON-000008. Keep staged; do not promote or merge until ID/provenance/hash reconciliation.
+- PR #25: 3DCAP submodule integration awaits upstream license and supply-chain review. Do not vendor, execute or redistribute upstream material before approval.
+
+The latest main commit and its CI must be checked before subsequent changes. Clean-clone recovery and independent backup restoration remain NOT_RUN.
