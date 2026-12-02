@@ -57,3 +57,32 @@ EKTA/
 
 ## Naming
 Use stable IDs in canonical filenames, e.g. EKTA-CON-000001-runtime.md. IDs are immutable and never recycled. Use lowercase kebab-case for scripts and assets. Do not silently rename a stable ID.
+
+
+## EID — Electronics Identification & Intelligence
+
+EID is scoped beneath the existing encyclopedia rather than creating a parallel root taxonomy.
+
+```text
+encyclopedia/
+└── electronics/
+    └── eid/
+        ├── README.md
+        ├── 01-project-charter.md
+        ├── 02-system-architecture.md
+        ├── 03-identification-protocol.md
+        ├── 04-image-acquisition-standard.md
+        ├── 05-marking-decoding-method.md
+        ├── 06-package-and-taxonomy.md
+        ├── 07-source-and-datasheet-verification.md
+        ├── 08-evidence-and-confidence.md
+        ├── 09-electrical-test-and-safety.md
+        ├── 10-case-data-model.md
+        ├── 11-source-register.md
+        ├── 12-roadmap-and-acceptance.md
+        ├── adr/
+        ├── cases/
+        └── templates/
+```
+
+See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent taxonomy, source/evidence conventions and governance.

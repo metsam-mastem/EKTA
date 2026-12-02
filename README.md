@@ -408,3 +408,10 @@ Multiple words are AND-matched. Query fields can be combined, for example:
 ### Taxonomy clarification
 
 EKTA now separates **26 top-level Engineering Territories** from **25 operational domain tags**. Territories are the navigation/portfolio layer; operational domains are more granular classification values. The explicit mapping is in [taxonomy/territories.yml](taxonomy/territories.yml), and domain identifiers remain in [taxonomy/domains.yml](taxonomy/domains.yml). This removes the earlier 22-vs-26 ambiguity without treating the two lists as interchangeable.
+
+
+## Electronics Identification & Intelligence (EID)
+
+EKTA includes a governed electronics initiative for component, module and device identification. It covers visual evidence, marking decoding, package classification, exact datasheet verification, controlled testing and traceable case records.
+
+Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md). EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.

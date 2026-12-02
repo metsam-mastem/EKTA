@@ -1,0 +1,44 @@
+# EKTA / EID — Electronic Identification & Intelligence
+
+**Status:** PROPOSED · **Baseline:** 0.1.0 · **Parent:** EKTA
+
+EID is a governed electronics knowledge initiative inside EKTA. It defines a repeatable, evidence-led process for identifying components, modules, assemblies and equipment; resolving markings; classifying packages; verifying exact datasheets; planning safe tests; and publishing traceable engineering case records.
+
+## Navigation
+- [Charter](01-project-charter.md)
+- [Architecture](02-system-architecture.md)
+- [Identification SOP](03-identification-protocol.md)
+- [Image acquisition](04-image-acquisition-standard.md)
+- [Marking decoding](05-marking-decoding-method.md)
+- [Package taxonomy](06-package-and-taxonomy.md)
+- [Datasheet verification](07-source-and-datasheet-verification.md)
+- [Evidence and confidence](08-evidence-and-confidence.md)
+- [Electrical test and safety](09-electrical-test-and-safety.md)
+- [Case data model](10-case-data-model.md)
+- [Source register](11-source-register.md)
+- [Roadmap](12-roadmap-and-acceptance.md)
+- [Open-source landscape](13-open-source-landscape.md)
+- [Pilot case EID-CASE-0001](cases/EID-CASE-0001-7N60C.md)
+- [Case template](templates/CASE_TEMPLATE.md)
+- [Machine-readable case schema](schemas/eid-case.schema.json)
+- [Candidate matrix template](templates/CANDIDATE_MATRIX_TEMPLATE.md)
+- [Source review template](templates/SOURCE_REVIEW_TEMPLATE.md)
+- [Test report template](templates/TEST_REPORT_TEMPLATE.md)
+- [Claim ledger template](templates/CLAIM_LEDGER_TEMPLATE.md)
+- [ADR-0001](adr/ADR-0001-eid-as-ekta-domain.md)
+
+## Non-negotiable principles
+- Observation is not identity.
+- A visible marking is not automatically a complete manufacturer part number.
+- Package resemblance is not package verification.
+- Search-result similarity is not datasheet confirmation.
+- A related suffix's datasheet must not silently be applied to another suffix.
+- Identity, authenticity, condition, and application suitability are separate decisions.
+- Contradictions and rejected hypotheses remain recorded.
+- No pinout or operating limit is inferred from an unverified candidate.
+
+## EKTA integration
+EID reuses EKTA's existing territory/domain/layer/knowledge-type registries, stable IDs, source hierarchy, evidence classes, governance and intake workflow. It does not create a parallel master taxonomy.
+
+## Maturity
+This is a documentation baseline. It does not claim OCR software, an identity resolver, component database, test fixture, web portal or automated extraction system has been implemented.
