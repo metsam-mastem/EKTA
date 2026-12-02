@@ -2,7 +2,7 @@ name: EKTA validation
 
 on:
   push:
-    branches: [main, "runtime/**", "workbench/**", "knowledge/**", "taxonomy/**", "docs/**", "project/**"]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
@@ -19,6 +19,24 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Validate documentation
         run: python tools/validate_docs.py
+      - name: Validate VEL models
+        run: python tools/validate_vel.py
+      - name: Validate USDO ontology foundation
+        run: python tools/validate_usdo.py
+      - name: Validate parallel workstream registry
+        run: python tools/validate_orchestration.py
+      - name: Validate engineering organization crosswalk
+        run: python tools/validate_engineering_organization.py
+      - name: Validate UPDS document records
+        run: python tools/validate_upds.py
+      - name: Validate chat-independent continuity package
+        run: python tools/validate_continuity.py
+      - name: Validate ECPS projection contracts
+        run: python tools/validate_ecps.py
+      - name: Run VES model tests
+        env:
+          PYTHONPATH: projects/ves/src
+        run: python -m unittest discover -s projects/ves/tests -v
       - name: Run unit and runtime tests
         run: python -m unittest discover -s tests -v
       - name: Run VES model tests
