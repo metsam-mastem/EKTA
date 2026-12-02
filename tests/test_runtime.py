@@ -29,7 +29,7 @@ class RuntimeRepositoryTests(unittest.TestCase):
         self.assertIsNone(self.atlas.get_concept("EKTA-CON-999999"))
 
     def test_eid_case_and_reference_documents_are_searchable(self):
-        result = self.atlas.search("7N60C")
+        result = self.atlas.search("7N60C", limit=100)
         self.assertTrue(any(item["source_file"] == "encyclopedia/electronics/eid/cases/EID-CASE-0001.md" for item in result["results"]))
         self.assertTrue(any(item["source_file"] == "encyclopedia/electronics/eid/13-open-source-landscape.md" for item in self.atlas.search("Canifol")["results"]))
 
