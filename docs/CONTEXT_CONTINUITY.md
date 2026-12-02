@@ -73,3 +73,13 @@ Mark missing facts UNKNOWN. Do not guess. Conflicts between sources and decision
 
 ## Memory hierarchy
 Approved repository artifacts > accepted ADRs > verified sources and test evidence > issues/PRs > conversation summaries > unverified suggestions.
+
+## Consolidated workstream integration — 2026-12-02
+
+The current integration branch `integration/rebased-pr-batch-2026-12-02` carries the unique, non-conflicting file changes from PRs #8, #9, #10, #13, #19, #21, #22 and #23 onto the then-current mainline. Their shared navigation, changelog, continuity and CI files are reconciled separately to avoid overwriting newer content.
+
+- The new MUA, VEL, USDO, orchestration, engineering-organization, UPDS, collaboration and GitHub Docs source foundations are linked from the root README and repository map.
+- CI includes the corresponding validators and the VES test suite; exact-head results must be checked on this consolidated branch.
+- UPDS registry/API remains a foundation slice; clean-clone recovery and independent backup restoration remain NOT_RUN until exercised.
+- All new knowledge areas retain PROPOSED/research status where their source or domain review is incomplete.
+- PR #7 remains blocked by the immutable ID collision and incomplete archive transfer. PR #25 remains pending external submodule/license and supply-chain review.

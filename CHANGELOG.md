@@ -54,3 +54,15 @@
 - Enforced the canonical `EKTA-CON-######` draft ID format and blocked collisions with existing canonical concept IDs.
 - Added metadata bounds, malformed YAML rejection, restore traversal regression coverage, and workspace UI JavaScript/structure validation.
 - Replaced HTML string interpolation in documentation listing and backup-link rendering with DOM text nodes.
+
+## Unreleased — integrated engineering foundations (2026-12-02)
+
+- Added MUA mathematical-object and coordinate-frame contracts with reference validation and tests.
+- Added VEL visual engineering language specification, schema, semantic validator and example model.
+- Added USDO descriptive facets, schema, validator and CPU example without replacing canonical EKTA taxonomies.
+- Added parallel workstream registry, schema, deterministic validator and integration matrix.
+- Added a non-canonical engineering organization crosswalk and validator.
+- Added UPDS document contracts, registry foundation, continuity records, onboarding and recovery documentation.
+- Added collaboration engineering knowledge and reusable team/meeting/governance templates.
+- Registered GitHub Docs as a curated, version-aware external source with a staged intake workflow.
+- CI now runs the focused validators and VES test suite across all pushed branches.

@@ -1074,3 +1074,19 @@ For exact historical conversation wording and original visual assets, preserve t
 **Product vision:** [docs/VISION_AND_PRODUCT_STORY.md](VISION_AND_PRODUCT_STORY.md)  
 **Master taxonomy:** [taxonomy/MASTER_TAXONOMY.md](../taxonomy/MASTER_TAXONOMY.md)  
 **Repository map:** [docs/REPOSITORY_MAP.md](REPOSITORY_MAP.md)
+
+## 2026-12-02 — engineering foundation integration handoff
+
+The integration branch consolidates the unique files from the conflicted but independently CI-validated workstreams #8, #9, #10, #13, #19, #21, #22 and #23. It is not merged until the replacement branch passes its own full CI.
+
+Entry points:
+- MUA: `docs/MATHEMATICAL_UNIVERSE/ARCHITECTURE.md`
+- VEL: `projects/vel/README.md`
+- USDO: `docs/USDO_INDEX.md`
+- Workstream orchestration: `orchestration/WORKSTREAMS.yml`
+- Engineering organization crosswalk: `docs/ENGINEERING_KNOWLEDGE_ORGANIZATION.md`
+- UPDS: `docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md`
+- Collaboration engineering: `encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md`
+- GitHub Docs source: `docs/GITHUB_DOCS_INTEGRATION.md`
+
+The 14-area engineering organization view is a non-canonical crosswalk. USDO is a descriptive facet model, not a replacement taxonomy. Each subsystem's own status and unimplemented boundaries remain authoritative.

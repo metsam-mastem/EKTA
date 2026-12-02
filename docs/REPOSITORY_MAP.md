@@ -86,3 +86,16 @@ encyclopedia/
 ```
 
 See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent taxonomy, source/evidence conventions and governance.
+
+## Additional engineering foundations
+
+- `docs/MATHEMATICAL_UNIVERSE/`, `schemas/mathematical-object.schema.json`, `schemas/coordinate-frame.schema.json`, `runtime/ekta_runtime/mathematics.py`: MUA contracts and reference validation.
+- `projects/vel/`, `runtime/ekta_runtime/vel.py`, `schemas/vel-model.schema.json`, `tools/validate_vel.py`: VEL model language and validator.
+- `docs/USDO_*.md`, `taxonomy/usdo-facets.yml`, `schemas/usdo-entity.schema.json`: non-canonical USDO descriptive facets.
+- `orchestration/`, `docs/ORCHESTRATION/`, `tools/validate_orchestration.py`: active workstream registry and dependency checks.
+- `docs/ENGINEERING_*.md`, `taxonomy/ENGINEERING_ORGANIZATION_VIEW.json`: non-canonical engineering organization crosswalk.
+- `docs/INTEGRATION/`, `docs/PROJECT_CONTINUITY/`, `upds/`, `runtime/ekta_runtime/upds_registry.py`: proposed UPDS and continuity foundation.
+- `encyclopedia/methods/`, `templates/collaboration/`: collaboration engineering atlas and reusable templates.
+- `research/sources/`, `references/sources/`, `workflows/INGEST_GITHUB_DOCS.md`: external source registry and curated ingestion metadata.
+
+These locations describe implemented files on this branch, not necessarily complete runtime products or approved canonical knowledge.
