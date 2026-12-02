@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EID Component Identity Record",
+  "type": "object",
+  "required": [
+    "component_id",
+    "identity_status",
+    "manufacturer",
+    "device_class_id",
+    "sources",
+    "claims"
+  ],
+  "properties": {
+    "component_id": {
+      "type": "string",
+      "pattern": "^EID-COMP-[0-9]{4,}$"
+    },
+    "identity_status": {
+      "enum": [
+        "PROPOSED",
+        "PROBABLE",
+        "HIGH_CONFIDENCE",
+        "VERIFIED",
+        "CONFLICT",
+        "DEPRECATED"
+      ]
+    },
+    "manufacturer": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer_id": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "mpn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "device_class_id": {
+      "type": "string"
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "package_family_id": {
+          "type": "string"
+        },
+        "manufacturer_package_code": {
+          "type": "string"
+        },
+        "terminal_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tab_connection": {
+          "type": "string"
+        },
+        "dimensions_mm": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "drawing_source_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "datasheet_source_id": {
+      "type": "string"
+    },
+    "datasheet_revision": {
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "ACTIVE",
+        "NRND",
+        "OBSOLETE",
+        "UNKNOWN"
+      ]
+    },
+    "marking_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pinout": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "terminal",
+          "function"
+        ],
+        "properties": {
+          "terminal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "function": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ratings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "parameter",
+          "value",
+          "unit",
+          "conditions",
+          "source_id",
+          "page_anchor"
+        ],
+        "properties": {
+          "parameter": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "typ": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "page_anchor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revision": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "identity_status": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mpn",
+          "datasheet_source_id",
+          "package"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}
