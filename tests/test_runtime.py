@@ -28,6 +28,11 @@ class RuntimeRepositoryTests(unittest.TestCase):
     def test_unknown_concept_returns_none(self):
         self.assertIsNone(self.atlas.get_concept("EKTA-CON-999999"))
 
+    def test_eid_case_and_reference_documents_are_searchable(self):
+        result = self.atlas.search("7N60C", limit=100)
+        self.assertTrue(any(item["source_file"] == "encyclopedia/electronics/eid/cases/EID-CASE-0001-7N60C.md" for item in result["results"]))
+        self.assertTrue(any(item["source_file"] == "encyclopedia/electronics/eid/13-open-source-landscape.md" for item in self.atlas.search("Canifol")["results"]))
+
     def test_search_matches_alias_and_definition(self):
         results = self.atlas.list_concepts(query="execution environment")
         self.assertTrue(any(item["id"] == "EKTA-CON-000001" for item in results))

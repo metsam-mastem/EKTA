@@ -1,0 +1,33 @@
+schema_version: 1
+title: EKTA EID Package Family Registry
+status: PROPOSED
+rules:
+  - A family label is a search/navigation aid, not proof of exact package identity.
+  - Manufacturer package suffixes may differ even when outlines appear similar.
+  - Record the exact manufacturer package code and drawing revision separately.
+  - Verify dimensions, lead arrangement, tab isolation and terminal numbering against the exact datasheet drawing.
+  - Never infer electrical pinout from package family alone.
+families:
+  - {id: axial-radial-leaded, label: Axial / Radial Leaded, mounting: through-hole, terminals: variable}
+  - {id: to-92, label: TO-92 Family, mounting: through-hole, terminals: variable}
+  - {id: to-126, label: TO-126 Family, mounting: through-hole, terminals: variable}
+  - {id: to-220, label: TO-220 Family, mounting: through-hole, terminals: commonly-3}
+  - {id: to-220f, label: TO-220 Full-Pack / Insulated Variant, mounting: through-hole, terminals: commonly-3}
+  - {id: to-247, label: TO-247 Family, mounting: through-hole, terminals: commonly-3}
+  - {id: to-3p, label: TO-3P Family, mounting: through-hole, terminals: variable}
+  - {id: to-3, label: TO-3 Metal Can, mounting: through-hole, terminals: variable}
+  - {id: dip, label: DIP Family, mounting: through-hole, terminals: variable}
+  - {id: sip, label: SIP Family, mounting: through-hole, terminals: variable}
+  - {id: to-263-d2pak, label: TO-263 / D2PAK Family, mounting: surface-mount, terminals: variable}
+  - {id: to-252-dpak, label: TO-252 / DPAK Family, mounting: surface-mount, terminals: variable}
+  - {id: sot-23, label: SOT-23 Family, mounting: surface-mount, terminals: variable}
+  - {id: sot-223, label: SOT-223 Family, mounting: surface-mount, terminals: variable}
+  - {id: soic, label: SOIC Family, mounting: surface-mount, terminals: variable}
+  - {id: tssop, label: TSSOP Family, mounting: surface-mount, terminals: variable}
+  - {id: qfn, label: QFN Family, mounting: surface-mount, terminals: variable}
+  - {id: dfn, label: DFN Family, mounting: surface-mount, terminals: variable}
+  - {id: qfp, label: QFP Family, mounting: surface-mount, terminals: variable}
+  - {id: bga, label: BGA Family, mounting: surface-mount, terminals: variable}
+  - {id: lga, label: LGA Family, mounting: surface-mount, terminals: variable}
+  - {id: powerso, label: PowerSO Family, mounting: surface-mount, terminals: variable}
+  - {id: module-power, label: Power Semiconductor Module, mounting: panel-or-baseplate, terminals: variable}

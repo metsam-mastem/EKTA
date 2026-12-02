@@ -1,0 +1,276 @@
+{
+  "case_id": "EID-CASE-0001",
+  "title": "Three-lead power semiconductor with reported marking 7N60C",
+  "status": "OPEN",
+  "created": "2026-12-02",
+  "scope": "Identify exact manufacturer, full MPN, device class, package, datasheet applicability, pinout and safe test prerequisites for the photographed physical sample.",
+  "sample": {
+    "sample_id": "EID-SAMPLE-0001",
+    "installed_or_removed": "REMOVED",
+    "board_or_equipment": "Unknown electronics repair/scrap context",
+    "reference_designator": "",
+    "known_symptoms": []
+  },
+  "evidence": [
+    {
+      "evidence_id": "EID-EVD-0001",
+      "type": "PHOTO",
+      "description": "Initial portrait photo showing front face, body, mounting tab and three leads; binary is not archived in the repository.",
+      "original_or_derivative": "ORIGINAL",
+      "status": "UNVERIFIED"
+    },
+    {
+      "evidence_id": "EID-EVD-0002",
+      "type": "PHOTO",
+      "description": "Second angled photo with white diamond annotation; binary is not archived in the repository.",
+      "original_or_derivative": "DERIVATIVE",
+      "derived_from": "EID-EVD-0001",
+      "status": "UNVERIFIED"
+    },
+    {
+      "evidence_id": "EID-EVD-0003",
+      "type": "USER_STATEMENT",
+      "description": "User explicitly directs attention to and reports the visible marking as 7N60C.",
+      "original_or_derivative": "NOT_APPLICABLE",
+      "status": "AVAILABLE"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "EID-OBS-0001",
+      "text": "The sample appears to have three leads.",
+      "evidence_id": "EID-EVD-0001",
+      "method": "Visual inspection of supplied photograph."
+    },
+    {
+      "observation_id": "EID-OBS-0002",
+      "text": "The body includes a mounting feature with a circular hole; exact package geometry is not established.",
+      "evidence_id": "EID-EVD-0001",
+      "method": "Visual inspection; no dimensional measurement."
+    },
+    {
+      "observation_id": "EID-OBS-0003",
+      "text": "The reported marking string is 7N60C; remaining logo and text lines are not reliably transcribed.",
+      "evidence_id": "EID-EVD-0003",
+      "method": "User-directed reading; full-resolution independent transcription pending."
+    }
+  ],
+  "markings": [
+    {
+      "marking_id": "EID-MRK-0001",
+      "face": "front",
+      "line": 3,
+      "literal_transcription": "7N60C",
+      "transcription_status": "USER_REPORTED",
+      "alternatives": [],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [
+        "7N60C"
+      ],
+      "character_assessments": [
+        {
+          "position": 1,
+          "observed": "7",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 2,
+          "observed": "N",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 3,
+          "observed": "6",
+          "alternatives": [],
+          "status": "CLEAR"
+        },
+        {
+          "position": 4,
+          "observed": "0",
+          "alternatives": [
+            "O"
+          ],
+          "status": "UNCERTAIN"
+        },
+        {
+          "position": 5,
+          "observed": "C",
+          "alternatives": [],
+          "status": "CLEAR"
+        }
+      ],
+      "evidence_id": "EID-EVD-0003"
+    },
+    {
+      "marking_id": "EID-MRK-0002",
+      "face": "front",
+      "line": 1,
+      "literal_transcription": "",
+      "transcription_status": "UNREADABLE",
+      "alternatives": [],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [],
+      "evidence_id": "EID-EVD-0001"
+    },
+    {
+      "marking_id": "EID-MRK-0003",
+      "face": "front",
+      "line": 2,
+      "literal_transcription": "",
+      "transcription_status": "UNCERTAIN",
+      "alternatives": [
+        "SSS",
+        "S5S"
+      ],
+      "ocr_hypotheses": [],
+      "normalized_search_forms": [],
+      "evidence_id": "EID-EVD-0001"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "EID-CAND-0001",
+      "manufacturer": "IXYS (historical hypothesis only)",
+      "mpn": "IXGP7N60C",
+      "device_class": "IGBT (hypothesis)",
+      "package": "Unverified",
+      "supporting_evidence": [],
+      "supporting_sources": [
+        "EID-SRC-0001",
+        "EID-SRC-0003"
+      ],
+      "contradictions": [
+        "No official top-mark mapping or exact package match established.",
+        "The IXYS datasheet identifies the IXGP 7N60C TO-220AB variant, but the inspected document does not establish that the exact abbreviated top mark on this physical sample maps to IXGP7N60C."
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "candidate_id": "EID-CAND-0002",
+      "manufacturer": "Fairchild Semiconductor (historical hypothesis only)",
+      "mpn": "SSS7N60C",
+      "device_class": "MOSFET (hypothesis)",
+      "package": "Unverified",
+      "supporting_evidence": [],
+      "supporting_sources": [],
+      "contradictions": [
+        "Exact manufacturer marking map and complete MPN are not established."
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "candidate_id": "EID-CAND-0003",
+      "manufacturer": "Fairchild Semiconductor / onsemi document family",
+      "mpn": "FQPF7N60C",
+      "device_class": "N-channel power MOSFET (secondary index hypothesis)",
+      "package": "TO-220F (not verified for sample)",
+      "supporting_evidence": [],
+      "supporting_sources": [
+        "EID-SRC-0002",
+        "EID-SRC-0004"
+      ],
+      "contradictions": [
+        "The manufacturer-hosted document inspected is FQPF7N60, without the C suffix; its top-mark table states FQPF7N60, not 7N60C. It therefore does not verify this sample as FQPF7N60C."
+      ],
+      "status": "UNRESOLVED"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "EID-SRC-0001",
+      "issuer": "IXYS Corporation",
+      "title": "IXGA 7N60C / IXGP 7N60C HiPerFAST IGBT Lightspeed Series",
+      "document_number": "98564A",
+      "revision": "06/02",
+      "publication_date": "2002-06",
+      "access_date": "2026-12-02",
+      "url": "https://www.mouser.com/catalog/specsheets/98564.pdf",
+      "source_type": "OTHER"
+    },
+    {
+      "source_id": "EID-SRC-0002",
+      "issuer": "onsemi (Fairchild Semiconductor document)",
+      "title": "FQPF7N60 — N-Channel QFET MOSFET",
+      "document_number": "FQPF7N60 Rev.C1",
+      "revision": "C1",
+      "publication_date": "2013-10-30",
+      "access_date": "2026-12-02",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/fqpf7n60-d.pdf",
+      "source_type": "MANUFACTURER"
+    },
+    {
+      "source_id": "EID-SRC-0003",
+      "issuer": "AllDatasheet",
+      "title": "7N60C exact-match datasheet search index",
+      "access_date": "2026-12-02",
+      "url": "https://www.alldatasheet.com/view.jsp?Searchword=7N60C",
+      "source_type": "SECONDARY_DATABASE"
+    },
+    {
+      "source_id": "EID-SRC-0004",
+      "issuer": "AllDatasheet",
+      "title": "7N60C end-match datasheet search index",
+      "access_date": "2026-12-02",
+      "url": "https://www.alldatasheet.com/view.jsp?Searchword=7N60C&sField=3",
+      "source_type": "SECONDARY_DATABASE"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "EID-CLM-0001",
+      "text": "The user-reported marking string is 7N60C; this is a search key and not an established complete MPN.",
+      "evidence_ids": [
+        "EID-EVD-0003"
+      ],
+      "source_ids": [],
+      "status": "OBSERVED"
+    },
+    {
+      "claim_id": "EID-CLM-0002",
+      "text": "IXYS document 98564A covers IXGA 7N60C (TO-263) and IXGP 7N60C (TO-220AB), described as HiPerFAST IGBTs.",
+      "source_ids": [
+        "EID-SRC-0001"
+      ],
+      "evidence_ids": [],
+      "page_anchor": "pp. 1–2; device types and package/pin diagrams",
+      "status": "SOURCE_STATED"
+    },
+    {
+      "claim_id": "EID-CLM-0003",
+      "text": "The manufacturer-hosted FQPF7N60 Rev.C1 datasheet lists top marking FQPF7N60 and package TO-220F; it does not establish a top-mark match for 7N60C.",
+      "source_ids": [
+        "EID-SRC-0002"
+      ],
+      "evidence_ids": [],
+      "page_anchor": "p. 3, Package Marking and Ordering Information; p. 2, package drawing",
+      "status": "SOURCE_STATED"
+    },
+    {
+      "claim_id": "EID-CLM-0004",
+      "text": "A secondary exact-match search index lists IXYS 7N60C as a HiPerFAST IGBT, but this index is discovery evidence and not a manufacturer top-marking guide.",
+      "source_ids": [
+        "EID-SRC-0003"
+      ],
+      "evidence_ids": [],
+      "page_anchor": "search result exact match",
+      "status": "SOURCE_STATED"
+    }
+  ],
+  "tests": [],
+  "decision": {
+    "identity_status": "AMBIGUOUS",
+    "summary": "The available evidence does not establish an exact manufacturer, orderable part number, device class, package, datasheet, pinout or operating limits.",
+    "authenticity_status": "UNKNOWN",
+    "condition_status": "UNTESTED",
+    "suitability_status": "NOT_ASSESSED",
+    "unresolved_questions": [
+      "What is the exact manufacturer logo?",
+      "What are the remaining marking lines?",
+      "What are the measured package dimensions?",
+      "Which manufacturer document maps the complete marking to an exact MPN?",
+      "What exact package drawing and pinout apply?"
+    ]
+  }
+}

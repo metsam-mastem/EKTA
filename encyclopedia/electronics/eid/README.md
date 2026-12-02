@@ -18,14 +18,29 @@ EID is a governed electronics knowledge initiative inside EKTA. It defines a rep
 - [Source register](11-source-register.md)
 - [Roadmap](12-roadmap-and-acceptance.md)
 - [Open-source landscape](13-open-source-landscape.md)
+- [7N60C marking and datasheet research](14-marking-research-7n60c.md)
 - [Pilot case EID-CASE-0001](cases/EID-CASE-0001-7N60C.md)
 - [Case template](templates/CASE_TEMPLATE.md)
 - [Machine-readable case schema](schemas/eid-case.schema.json)
+- [Component class taxonomy](taxonomy/component-classes.yml)
+- [Package family registry](taxonomy/package-families.yml)
 - [Candidate matrix template](templates/CANDIDATE_MATRIX_TEMPLATE.md)
 - [Source review template](templates/SOURCE_REVIEW_TEMPLATE.md)
 - [Test report template](templates/TEST_REPORT_TEMPLATE.md)
 - [Claim ledger template](templates/CLAIM_LEDGER_TEMPLATE.md)
 - [ADR-0001](adr/ADR-0001-eid-as-ekta-domain.md)
+
+## Runtime API
+
+The read-only runtime exposes:
+- `GET /api/v1/eid/taxonomy` — component classes and package families.
+- `GET /api/v1/eid/cases` — list cases; optional `q` searches case IDs, titles, observed markings and candidate strings; optional `status` filters case lifecycle.
+- `GET /api/v1/eid/cases/{case_id}` — retrieve the canonical structured case record.
+- `GET /api/v1/search?q=7N60C` — search indexed EID knowledge and other EKTA content.
+
+Canonical JSON records live in `cases/*.json`; Markdown case files remain the human-readable investigation narrative. The runtime validates schema and cross-record references at startup. The API is read-only and cannot promote a case to VERIFIED.
+
+Run `python tools/validate_eid.py` to validate EID schema and case records.
 
 ## Non-negotiable principles
 - Observation is not identity.
