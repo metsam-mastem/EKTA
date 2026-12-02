@@ -29,6 +29,14 @@ def health() -> dict:
     return {"status": "ok", "runtime": "ekta", "version": "0.2.0"}
 
 
+@app.get("/api/v1/eid/taxonomy", tags=["eid"])
+def eid_taxonomy() -> dict:
+    return {
+        "component_classes": eid_repository.component_taxonomy,
+        "package_families": eid_repository.package_taxonomy,
+    }
+
+
 @app.get("/api/v1/eid/cases", tags=["eid"])
 def eid_cases(
     q: str | None = Query(default=None, max_length=200),
