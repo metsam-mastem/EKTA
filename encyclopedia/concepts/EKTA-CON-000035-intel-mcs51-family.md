@@ -8,7 +8,7 @@ updated: 2026-12-02
 domains: [embedded-firmware, computer-engineering, semiconductor-ic]
 layers: [firmware-control, hardware-architecture, physical-implementation]
 knowledge_types: [component, architecture, specification, research, evidence]
-aliases: [8051, MCS-51, Intel 8051 architecture]
+aliases: ["8051", MCS-51, Intel 8051 architecture]
 confidence: medium
 sources:
   - id: INTEL-MCS51-ARCHIVE
