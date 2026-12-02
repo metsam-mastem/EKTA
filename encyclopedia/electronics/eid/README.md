@@ -19,6 +19,11 @@ EID is a governed electronics knowledge initiative inside EKTA. It defines a rep
 - [Roadmap](12-roadmap-and-acceptance.md)
 - [Pilot case EID-CASE-0001](cases/EID-CASE-0001-7N60C.md)
 - [Case template](templates/CASE_TEMPLATE.md)
+- [Machine-readable case schema](schemas/eid-case.schema.json)
+- [Candidate matrix template](templates/CANDIDATE_MATRIX_TEMPLATE.md)
+- [Source review template](templates/SOURCE_REVIEW_TEMPLATE.md)
+- [Test report template](templates/TEST_REPORT_TEMPLATE.md)
+- [Claim ledger template](templates/CLAIM_LEDGER_TEMPLATE.md)
 - [ADR-0001](adr/ADR-0001-eid-as-ekta-domain.md)
 
 ## Non-negotiable principles
