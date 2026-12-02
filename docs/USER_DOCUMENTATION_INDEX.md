@@ -64,6 +64,15 @@
 
 اگر رفتار نسخه نصب‌شده با این راهنما متفاوت است، ابتدا Commit یا نسخه نصب‌شده را مشخص و مستندات همان نسخه را بررسی کنید.
 
+## شناسایی قطعات الکترونیکی و نیمه‌رسانا
+
+- [EID — منشور و راهنمای شناسایی قطعات](../encyclopedia/electronics/eid/README.md)
+- [EID — میزکار تعاملی محلی](../runtime/web/eid.html)؛ در اجرای Runtime از مسیر `/eid` در دسترس است.
+- [پرونده نمونه 7N60C](../encyclopedia/electronics/eid/cases/EID-CASE-0001-7N60C.md)؛ وضعیت هویت همچنان AMBIGUOUS است.
+- [اطلس نیمه‌رسانا، پردازنده و میکروکنترلر](semiconductor-atlas/README.md)
+- [کاتالوگ نمونه قطعات مستند](semiconductor-atlas/15_REPRESENTATIVE_DEVICE_CATALOG.md)
+- [کاتالوگ توسعه‌یافته قطعات](semiconductor-atlas/16_EXTENDED_COMPONENT_CATALOG.md)
+
 ## اطلس‌ها و محیط‌های مهندسی تکمیلی
 
 | هدف | سند |
