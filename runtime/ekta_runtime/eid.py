@@ -88,6 +88,19 @@ class EIDRepository:
             parent = item.get("parent_id")
             if parent is not None and parent not in known:
                 errors.append(f"component class {item.get('id')} references unknown parent {parent}")
+        parent_map = {
+            item.get("id"): item.get("parent_id")
+            for item in classes if isinstance(item, dict) and isinstance(item.get("id"), str)
+        }
+        for class_id in parent_map:
+            visited: set[str] = set()
+            cursor: str | None = class_id
+            while cursor is not None and cursor in parent_map:
+                if cursor in visited:
+                    errors.append(f"component taxonomy contains parent cycle at {cursor}")
+                    break
+                visited.add(cursor)
+                cursor = parent_map[cursor]
         packages = self.package_taxonomy.get("families", [])
         if not isinstance(packages, list) or not packages:
             errors.append("package taxonomy must contain a non-empty families list")
