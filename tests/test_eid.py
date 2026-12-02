@@ -92,6 +92,30 @@ class EIDRepositoryTests(unittest.TestCase):
         self.assertTrue(any("VERIFIED requires exact_mpn" in item for item in errors))
         self.assertTrue(any("VERIFIED requires datasheet_source_id" in item for item in errors))
 
+    def test_verified_identity_accepts_complete_primary_source_record(self):
+        case = self.eid.get_case("EID-CASE-0001")
+        case["sources"].append({
+            "source_id": "EID-SRC-9999",
+            "issuer": "Example Semiconductor",
+            "title": "Example device datasheet",
+            "url": "https://example.com/device.pdf",
+            "source_type": "MANUFACTURER",
+        })
+        case["candidates"].append({
+            "candidate_id": "EID-CAND-9999",
+            "manufacturer": "Example Semiconductor",
+            "mpn": "EXAMPLE-123",
+            "status": "VERIFIED",
+        })
+        case["decision"].update({
+            "identity_status": "VERIFIED",
+            "manufacturer": "Example Semiconductor",
+            "exact_mpn": "EXAMPLE-123",
+            "package": "Example package",
+            "datasheet_source_id": "EID-SRC-9999",
+        })
+        self.assertEqual(self.eid.validate_case(case), [])
+
     def test_candidate_marking_match_does_not_verify_identity(self):
         case = self.eid.get_case("EID-CASE-0001")
         case["decision"]["identity_status"] = "AMBIGUOUS"
