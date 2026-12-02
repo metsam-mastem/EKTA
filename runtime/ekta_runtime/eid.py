@@ -91,7 +91,7 @@ class EIDRepository:
             ref = marking.get("evidence_id")
             if ref and ref not in evidence_ids:
                 errors.append(f"marking references unknown evidence_id: {ref}")
-        for evidence in case.get("evidence", []):
+        for evidence in self._records(case.get("evidence", [])):
             ref = evidence.get("derived_from")
             if ref and ref not in evidence_ids:
                 errors.append(f"evidence references unknown derived_from evidence_id: {ref}")
