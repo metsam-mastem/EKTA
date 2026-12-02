@@ -96,3 +96,12 @@ Open blocked drafts:
 - PR #25: 3DCAP submodule integration awaits upstream license and supply-chain review. Do not vendor, execute or redistribute upstream material before approval.
 
 The latest main commit and its CI must be checked before subsequent changes. Clean-clone recovery and independent backup restoration remain NOT_RUN.
+
+
+## EID runtime v0.2.0 — 2026-12-02
+
+PR #35 merged into main as `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`. It adds the evidence-aware EID runtime, five JSON schemas, component/package taxonomies, read-only API, local browser workbench at `/eid`, CLI validator and regression tests. Main CI run #46812590414 passed.
+
+The 7N60C pilot case remains AMBIGUOUS. The UI/API do not write canonical records or infer a verified identity. EID path reads are constrained against symlink escape, schema inventory is validated, taxonomy cycles and filename/ID mismatches are rejected, case reads are defensive copies, and external source links are restricted to HTTP(S).
+
+The semiconductor catalog now includes canonical concept records through EKTA-CON-000035. Numeric-only aliases (4004, 8080, 8051) are explicitly quoted as strings in YAML. PRs #33 and #36 were closed as superseded by PR #35.
