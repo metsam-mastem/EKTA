@@ -29,8 +29,8 @@ EKTA/
 ├── execution-lab/        # playbooks, checklists and workflows
 ├── workflows/            # knowledge intake and maintenance procedures
 ├── runtime/
-│   ├── ekta_runtime/      # Python services, search, API and repository facade
-│   └── web/               # Persian RTL browser workbench
+│   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
+│   └── web/               # Persian RTL browser workbench, including /eid
 ├── scripts/               # local launch scripts
 ├── templates/             # canonical record and work-item forms
 ├── tools/                 # validators and graph builder
@@ -81,7 +81,9 @@ encyclopedia/
         ├── 11-source-register.md
         ├── 12-roadmap-and-acceptance.md
         ├── adr/
-        ├── cases/
+        ├── cases/          # Markdown investigation narratives + structured JSON case records
+        ├── schemas/        # case, component, marking, datasheet and package contracts
+        ├── taxonomy/       # component classes and package family registries
         └── templates/
 ```
 
