@@ -63,7 +63,10 @@ class OrchestrationRegistryTests(unittest.TestCase):
 
     def test_dependency_cycle_is_rejected(self):
         registry = yaml.safe_load((ROOT / "orchestration" / "WORKSTREAMS.yml").read_text(encoding="utf-8"))
-        registry["workstreams"][0]["dependencies"] = ["WS-UMSF"]
+        usdo = next(item for item in registry["workstreams"] if item["id"] == "WS-USDO")
+        umsf = next(item for item in registry["workstreams"] if item["id"] == "WS-UMSF")
+        usdo["dependencies"] = ["WS-UMSF"]
+        umsf["dependencies"] = ["WS-USDO"]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "registry.yml"
             path.write_text(yaml.safe_dump(registry, allow_unicode=True), encoding="utf-8")
