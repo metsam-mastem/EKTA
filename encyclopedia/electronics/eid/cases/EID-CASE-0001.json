@@ -22,9 +22,8 @@
     {
       "evidence_id": "EID-EVD-0002",
       "type": "PHOTO",
-      "description": "Second angled photo with white diamond annotation; binary is not archived in the repository.",
-      "original_or_derivative": "DERIVATIVE",
-      "derived_from": "EID-EVD-0001",
+      "description": "Second user-supplied angled photo with white diamond annotation; binary is not archived in the repository.",
+      "original_or_derivative": "ORIGINAL",
       "status": "UNVERIFIED"
     },
     {
