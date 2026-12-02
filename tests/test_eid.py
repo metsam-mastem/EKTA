@@ -36,6 +36,12 @@ class EIDRepositoryTests(unittest.TestCase):
         self.assertTrue(any(item["case_id"] == "EID-CASE-0001" for item in self.eid.list_cases(query="7N60C")))
         self.assertTrue(any(item["case_id"] == "EID-CASE-0001" for item in self.eid.list_cases(query="IXGP7N60C")))
 
+    def test_malformed_collection_returns_validation_errors_without_crashing(self):
+        case = self.eid.get_case("EID-CASE-0001")
+        case["evidence"] = "not-a-list"
+        errors = self.eid.validate_case(case)
+        self.assertTrue(any("evidence" in item for item in errors))
+
     def test_unknown_case_returns_none(self):
         self.assertIsNone(self.eid.get_case("EID-CASE-9999"))
 
@@ -85,6 +91,14 @@ class EIDApiTests(unittest.TestCase):
         response = self.client.get("/api/v1/eid/cases/EID-CASE-0001")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["case_id"], "EID-CASE-0001")
+
+    def test_eid_case_query_and_status_filters(self):
+        query = self.client.get("/api/v1/eid/cases", params={"q": "7N60C"})
+        self.assertEqual(query.status_code, 200)
+        self.assertEqual(query.json()["count"], 1)
+        filtered = self.client.get("/api/v1/eid/cases", params={"status": "CLOSED"})
+        self.assertEqual(filtered.status_code, 200)
+        self.assertEqual(filtered.json()["count"], 0)
 
     def test_unknown_eid_case_returns_404(self):
         response = self.client.get("/api/v1/eid/cases/EID-CASE-9999")
