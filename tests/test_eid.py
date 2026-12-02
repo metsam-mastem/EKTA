@@ -74,6 +74,12 @@ class EIDRepositoryTests(unittest.TestCase):
         errors = self.eid.validate_case(case)
         self.assertTrue(any("duplicate evidence_id" in item for item in errors))
 
+    def test_marking_character_assessment_must_match_transcription(self):
+        case = self.eid.get_case("EID-CASE-0001")
+        case["markings"][0]["character_assessments"][0]["observed"] = "8"
+        errors = self.eid.validate_case(case)
+        self.assertTrue(any("character assessment conflicts" in item for item in errors))
+
     def test_dangling_claim_source_is_rejected(self):
         case = self.eid.get_case("EID-CASE-0001")
         case["claims"].append({
