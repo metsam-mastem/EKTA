@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_HTML = ROOT / "runtime" / "web" / "index.html"
 WORKSPACE_HTML = ROOT / "runtime" / "web" / "workspace.html"
+CESA_HTML = ROOT / "runtime" / "web" / "cesa.html"
 EID_HTML = ROOT / "runtime" / "web" / "eid.html"
 REQUIRED_IDS = {
     "query", "search-button", "result-list", "detail-view",
@@ -20,6 +21,7 @@ REQUIRED_IDS = {
     "status-filter", "kind-filter", "tag-cloud", "load-more",
 }
 EID_REQUIRED_IDS = {"case-search", "case-query", "case-status", "case-list", "case-detail", "class-list", "package-list"}
+CESA_REQUIRED_IDS = {"overview", "vectors", "units", "matrix", "bezier", "ray", "signal", "vector-run", "unit-run", "matrix-run", "bezier-run", "ray-run", "signal-run"}
 WORKSPACE_REQUIRED_IDS = {
     "onboarding", "health", "import", "editor", "backup", "docs",
     "start-check", "run-health", "import-file", "import-content", "stage-import",
@@ -116,6 +118,7 @@ def main() -> int:
     targets = [(args.html, REQUIRED_IDS)]
     if args.html == DEFAULT_HTML:
         targets.append((WORKSPACE_HTML, WORKSPACE_REQUIRED_IDS))
+        targets.append((CESA_HTML, CESA_REQUIRED_IDS))
         targets.append((EID_HTML, EID_REQUIRED_IDS))
     errors = []
     for path, required in targets:
