@@ -101,3 +101,8 @@ See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent ta
 - `research/sources/`, `references/sources/`, `workflows/INGEST_GITHUB_DOCS.md`: external source registry and curated ingestion metadata.
 
 These locations describe implemented files on this branch, not necessarily complete runtime products or approved canonical knowledge.
+
+
+## Unified architecture and integration contract
+
+The repository-wide architecture and subsystem integration rules are defined in [UNIFIED_ARCHITECTURE.md](UNIFIED_ARCHITECTURE.md). The machine-readable path/ownership map is [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml), and actual search/graph limits are documented in [REPOSITORY_COVERAGE.md](REPOSITORY_COVERAGE.md). The `execution-lab/` directory now contains an additive navigation index only; existing workflows, projects, tools and tests remain in their original locations. See the repository-root [AGENTS.md](../AGENTS.md) for non-destructive contributor/agent rules.
