@@ -51,7 +51,7 @@ class TraceabilityContractTests(unittest.TestCase):
     def test_evidence_schema_requires_exact_revision_and_result(self) -> None:
         validator = load_validator("evidence.schema.json")
         record = {
-            "id": "EKTA-EVD-000001",
+            "id": "EKTA-EVT-000001",
             "evidence_type": "test",
             "status": "PASS",
             "subject_ids": ["EKTA-CLM-000001"],
@@ -66,7 +66,7 @@ class TraceabilityContractTests(unittest.TestCase):
     def test_evidence_schema_rejects_pass_without_revision(self) -> None:
         validator = load_validator("evidence.schema.json")
         record = {
-            "id": "EKTA-EVD-000001",
+            "id": "EKTA-EVT-000001",
             "evidence_type": "test",
             "status": "PASS",
             "subject_ids": ["EKTA-CLM-000001"],
@@ -84,7 +84,7 @@ class TraceabilityContractTests(unittest.TestCase):
             "id": "EKTA-TRC-000001",
             "source_id": "EKTA-CLM-000001",
             "predicate": "SUPPORTED_BY",
-            "target_id": "EKTA-EVD-000001",
+            "target_id": "EKTA-EVT-000001",
             "status": "VERIFIED",
             "created": "2026-12-09",
         }
@@ -96,7 +96,7 @@ class TraceabilityContractTests(unittest.TestCase):
             "id": "EKTA-TRC-000001",
             "source_id": "EKTA-CLM-000001",
             "predicate": "MAGICALLY_PROVES",
-            "target_id": "EKTA-EVD-000001",
+            "target_id": "EKTA-EVT-000001",
             "status": "VERIFIED",
             "created": "2026-12-09",
         }
