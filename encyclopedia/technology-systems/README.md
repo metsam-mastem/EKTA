@@ -59,3 +59,15 @@ Not every company owns every layer. EKTA distinguishes **design ownership**, **m
 ## Research maturity
 
 Initial baseline compiled from retrievable prior conversation context and public vendor documentation on 2026-12-07. Coverage is intentionally broad; detailed model-level records, benchmark reproduction, supply-chain due diligence and independent hardware tests remain future work.
+
+## Vendor engineering dossiers
+
+The following focused dossiers extend the company-level atlas. They are research drafts, not exhaustive product/SKU specifications:
+
+- [Apple platform and silicon engineering](APPLE_PLATFORM_ATLAS.md)
+- [Intel CPU, GPU and oneAPI engineering](INTEL_PLATFORM_ATLAS.md)
+- [Microsoft Windows, developer and Azure platform](MICROSOFT_PLATFORM_ATLAS.md)
+- [Google TPU, Android and distributed systems](GOOGLE_PLATFORM_ATLAS.md)
+- [Vendor source register](VENDOR_ATLAS_SOURCE_REGISTER.md)
+
+NVIDIA's deeper engineering coverage is maintained separately in [NVIDIA Computing & Engineering Atlas](../nvidia-engineering/README.md). The GTCSA company-level overview remains the shared orientation layer; do not duplicate it in vendor dossiers.
