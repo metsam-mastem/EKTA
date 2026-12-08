@@ -17,7 +17,7 @@ Public visibility does not grant redistribution, modification or commercial-use 
 | Android Gradle Plugin | 8.9.1 |
 | Gradle / JDK | 8.11.1 / 17 |
 | Android SDK | compile 36, target 35, min 26 |
-| CameraX camera2/lifecycle/view | 1.6.0 |
+| CameraX camera2/lifecycle/view | 1.6.1 |
 | Compose BOM | 2024.12.01 |
 | Activity Compose | 1.10.0 |
 | Lifecycle Runtime KTX | 2.8.7 |
