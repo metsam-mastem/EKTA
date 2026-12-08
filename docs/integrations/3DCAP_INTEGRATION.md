@@ -4,7 +4,7 @@
 **Upstream:** https://github.com/metsam-mastem/3DCAP  
 **Pinned branch:** `feat/android-guided-capture-mvp`  
 **Pinned commit:** `001f2dc2cf6947244db89e640e39749ff07eceec`  
-**Upstream PR:** [#1 — Android guided-capture MVP](https://github.com/metsam-mastem/3DCAP/pull/1), open/Draft  
+**Upstream PR:** [#1 — Android guided-capture MVP](https://github.com/metsam-mastem/3DCAP/pull/1), merged  
 **EKTA source path:** `integrations/3dcap`
 
 ## 1. Integration boundary
