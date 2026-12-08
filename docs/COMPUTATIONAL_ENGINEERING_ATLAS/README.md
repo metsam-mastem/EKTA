@@ -37,11 +37,12 @@ Each topic must record definition, assumptions, dimensions, units, coordinate co
 Statuses are independent: DISCOVERED, RESEARCHED, IMPLEMENTED and VALIDATED. Do not promote status without evidence.
 
 ## Navigation
+- [Interactive CESA Workbench](/cesa) (when EKTA Runtime is running)
 - Scope and dependencies: SCOPE_AND_DEPENDENCIES.md
 - Research and standards: RESEARCH_REGISTER.md
 - Implementation plan: IMPLEMENTATION_PLAN.md
-- Python: runtime/ekta_runtime/geometry.py
-- Python tests: tests/test_geometry.py
-- Rust crate: rust/crates/ekta-geometry/
+- Python runtime: ../../runtime/ekta_runtime/geometry.py
+- Python tests: ../../tests/test_geometry.py
+- Rust crate: ../../rust/crates/ekta-geometry/
 
 Full numerical solvers, coordinate-frame schema integration, GPU backends, CAD/mesh kernels, image pipelines, radar processing and domain-specific physical validation remain future work.
