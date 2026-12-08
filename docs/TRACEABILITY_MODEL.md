@@ -15,7 +15,7 @@ It does not replace the canonical concept schema, source schema, or `taxonomy/re
 | Record | Schema | ID namespace | Responsibility |
 |---|---|---|---|
 | Claim | `schemas/claim.schema.json` | `EKTA-CLM-NNNNNN` | A bounded assertion with source provenance, status, confidence and limitations |
-| Evidence | `schemas/evidence.schema.json` | `EKTA-EVD-NNNNNN` | A source/test/benchmark/review/runtime event with exact revision, method and environment |
+| Evidence | `schemas/evidence.schema.json` | `EKTA-EVT-NNNNNN` | A source/test/benchmark/review/runtime event with exact revision, method and environment |
 | Traceability link | `schemas/traceability-link.schema.json` | `EKTA-TRC-NNNNNN` | A typed edge between stable EKTA artifacts |
 
 These namespaces are proposed and additive. They do not reassign, recycle, or reinterpret any existing ID. Allocation must be collision-checked against the full repository before records are minted. IDs are immutable after assignment.
