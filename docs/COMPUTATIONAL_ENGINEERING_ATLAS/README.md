@@ -37,7 +37,7 @@ Each topic must record definition, assumptions, dimensions, units, coordinate co
 Statuses are independent: DISCOVERED, RESEARCHED, IMPLEMENTED and VALIDATED. Do not promote status without evidence.
 
 ## Navigation
-- [Interactive CESA Workbench](/cesa) (when EKTA Runtime is running)
+- [Interactive CESA Workbench](../../runtime/web/cesa.html) (when EKTA Runtime is running)
 - Scope and dependencies: SCOPE_AND_DEPENDENCIES.md
 - Research and standards: RESEARCH_REGISTER.md
 - Implementation plan: IMPLEMENTATION_PLAN.md
