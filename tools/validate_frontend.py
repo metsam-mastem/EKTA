@@ -127,7 +127,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("PASS: explorer, operational workspace, and EID workbench HTML, RTL contract, required controls, and JavaScript syntax")
+    print("PASS: explorer, operational workspace, CESA and EID workbench HTML, RTL contract, required controls, and JavaScript syntax")
     return 0
 
 
