@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/traceability-link.schema.json",
+  "title": "EKTA Typed Traceability Link",
+  "description": "A typed, auditable edge between stable EKTA artifacts. This is distinct from concept ontology relations.",
+  "type": "object",
+  "required": ["id", "source_id", "predicate", "target_id", "status", "created"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^EKTA-TRC-\\d{6}$"},
+    "source_id": {"type": "string", "pattern": "^EKTA-[A-Z]+-\\d{6}$"},
+    "predicate": {"enum": ["DECOMPOSES_TO", "SATISFIED_BY", "IMPLEMENTED_BY", "VERIFIED_BY", "SUPPORTED_BY", "DERIVED_FROM", "BLOCKED_BY", "SUPERSEDES", "RELATED_TO"]},
+    "target_id": {"type": "string", "pattern": "^EKTA-[A-Z]+-\\d{6}$"},
+    "status": {"enum": ["PROPOSED", "RESEARCHED", "VERIFIED", "BLOCKED", "DEPRECATED"]},
+    "context": {"type": "string"},
+    "source_record": {"type": "string"},
+    "created": {"type": "string", "format": "date"},
+    "reviewed_at": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}
