@@ -73,9 +73,16 @@ impl Mat4 {
 }
 pub fn bezier_point(points:&[Vec3],t:f64)->Result<Vec3,&'static str>{
     if points.is_empty(){return Err("control points cannot be empty");}
-    if !t.is_finite() || !(0. ..=1.).contains(&t){return Err("t must be in [0,1]");}
+    if !t.is_finite() || t < 0.0 || t > 1.0{return Err("t must be in [0,1]");}
     let mut work=points.to_vec();
     while work.len()>1{work=work.windows(2).map(|w|w[0]*(1.-t)+w[1]*t).collect();}
+    Ok(work[0])
+}
+pub fn bezier_point_2d(points:&[Vec2],t:f64)->Result<Vec2,&'static str>{
+    if points.is_empty(){return Err("control points cannot be empty");}
+    if !t.is_finite() || t < 0.0 || t > 1.0{return Err("t must be in [0,1]");}
+    let mut work=points.to_vec();
+    while work.len()>1{work=work.windows(2).map(|w|w[0]*(1.0-t)+w[1]*t).collect();}
     Ok(work[0])
 }
 pub fn ray_plane_intersection(o:Vec3,d:Vec3,p:Vec3,n:Vec3,epsilon:f64)->Result<Option<Vec3>,&'static str>{
@@ -100,6 +107,10 @@ mod tests{
     #[test] fn bezier_midpoint(){
         let p=[Vec3::new(0.,0.,0.).unwrap(),Vec3::new(2.,2.,0.).unwrap()];
         assert_eq!(bezier_point(&p,0.5).unwrap(),Vec3::new(1.,1.,0.).unwrap());
+    }
+    #[test] fn bezier_2d_midpoint(){
+        let p=[Vec2::new(0.,0.).unwrap(),Vec2::new(2.,2.).unwrap()];
+        assert_eq!(bezier_point_2d(&p,0.5).unwrap(),Vec2::new(1.,1.).unwrap());
     }
     #[test] fn ray_plane_hit(){
         let o=Vec3::new(0.,0.,0.).unwrap(); let d=Vec3::new(0.,0.,1.).unwrap();
