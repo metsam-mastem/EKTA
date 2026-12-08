@@ -1,0 +1,152 @@
+schema_version: "1.0"
+map_id: "EKTA-REPOSITORY-INTEGRATION-MAP-0001"
+status: "PROPOSED"
+updated: "2026-12-08"
+repository: "metsam-mastem/EKTA"
+default_branch: "main"
+authority:
+  canonical: "approved Git repository artifacts and exact-revision evidence"
+  derived:
+    - "runtime indexes"
+    - "search results"
+    - "graph exports"
+    - "API responses"
+    - "browser UI state"
+  non_canonical:
+    - "chat history"
+    - "model memory"
+    - "temporary agent state"
+classification_axes:
+  territories: "taxonomy/territories.yml"
+  domains: "taxonomy/domains.yml"
+  layers: "taxonomy/layers.yml"
+  knowledge_types: "taxonomy/knowledge-types.yml"
+  relations: "taxonomy/relations.yml"
+  rule: "Axes remain orthogonal; preserve existing identifiers and values."
+areas:
+  - id: "product-docs"
+    paths: ["README.md", "docs/"]
+    role: "Product identity, user/developer documentation, architecture, governance, continuity, audit and handoff."
+    authority: "Project-level narrative and navigation; subordinate to approved decisions and machine contracts."
+  - id: "taxonomy"
+    paths: ["taxonomy/"]
+    role: "Canonical classification registries and controlled vocabularies."
+    authority: "Canonical."
+  - id: "encyclopedia"
+    paths: ["encyclopedia/"]
+    role: "Canonical concepts and specialist engineering atlases, including EID, NVIDIA engineering, and technology systems."
+    authority: "Canonical within each record family and its governing contract."
+  - id: "research"
+    paths: ["research/"]
+    role: "Research discovery, source assessment, and evidence intake."
+    authority: "Evidence staging and source metadata; claims require review."
+  - id: "references"
+    paths: ["references/"]
+    role: "Curated standards, tools, official documentation, and source indexes."
+    authority: "Source catalog; not automatic proof of claims."
+  - id: "schemas"
+    paths: ["schemas/"]
+    role: "Cross-cutting machine-readable contracts."
+    authority: "Canonical contracts where no more specific subsystem schema owns the record."
+  - id: "architecture"
+    paths: ["architecture/"]
+    role: "Cross-cutting architecture frameworks, including UMSF."
+    authority: "Architecture specs and ADRs; do not replace taxonomy or graph registries."
+  - id: "decision-lab"
+    paths: ["decision-lab/"]
+    role: "ADR/RFC proposals, trade-off analysis, and recorded engineering decisions."
+    authority: "Decision records; approval state must be explicit."
+  - id: "execution-lab"
+    paths: ["execution-lab/"]
+    role: "Navigational home for repeatable procedures, experiments, implementation and verification playbooks."
+    authority: "Execution assets reference canonical knowledge and existing workflow/project/tool paths; no duplicate source of truth."
+    status: "INDEX_CREATED; existing assets remain in original locations."
+  - id: "workflows"
+    paths: ["workflows/"]
+    role: "Knowledge intake, maintenance, publishing and operational workflows."
+    authority: "Canonical workflow instructions where designated."
+  - id: "projects"
+    paths: ["projects/"]
+    role: "Scoped subsystem implementations and work products such as VEL, VES and ECPS."
+    authority: "Subsystem-local authority; maintain project boundaries."
+  - id: "runtime"
+    paths: ["runtime/"]
+    role: "Local-first Python services, repository facade, search, API and browser workbench."
+    authority: "Implementation; behavior is bounded by tested contracts."
+  - id: "orchestration"
+    paths: ["orchestration/"]
+    role: "Workstream registry, dependencies, and parallel-work coordination."
+    authority: "Coordination metadata; does not grant merge or release approval."
+  - id: "upds"
+    paths: ["upds/"]
+    role: "Document and project continuity records."
+    authority: "Current implementation and lifecycle status must remain explicit."
+  - id: "maps"
+    paths: ["maps/"]
+    role: "Human-readable and generated navigation and relationship maps."
+    authority: "Derived unless explicitly designated canonical."
+  - id: "templates"
+    paths: ["templates/"]
+    role: "Reusable templates for knowledge, collaboration and work items."
+    authority: "Templates are not canonical records."
+  - id: "tools"
+    paths: ["tools/", "scripts/"]
+    role: "Validators, graph builders, CLI helpers, and local launch scripts."
+    authority: "Executable tooling; must be tested and documented."
+  - id: "tests-and-ci"
+    paths: ["tests/", ".github/workflows/"]
+    role: "Automated acceptance checks and continuous integration."
+    authority: "Evidence scoped to exact revision and executed jobs."
+  - id: "examples-and-integrations"
+    paths: ["examples/", "integrations/"]
+    role: "Illustrative and integration artifacts."
+    authority: "Examples are not automatically production implementations."
+  - id: "configuration"
+    paths: ["pyproject.toml", ".gitignore", ".gitmodules", "CHANGELOG.md", "CONTRIBUTING.md", "GOVERNANCE.md", "LICENSE-STATUS.md", "AGENTS.md"]
+    role: "Build, contribution, governance, history and agent operating contracts."
+    authority: "Follow project governance and licensing status."
+integration_rules:
+  - "No existing path is moved or renamed by this map."
+  - "Stable IDs and taxonomy values are immutable; changes require a reviewed migration."
+  - "Specialist subsystems retain their own schemas, tests, and local READMEs."
+  - "Cross-subsystem integration uses stable IDs, typed relations, provenance, and explicit crosswalks."
+  - "Generated artifacts identify generator version and source revision."
+  - "A path's presence does not prove feature completeness or validation."
+  - "External material requires license and provenance review before redistribution."
+  - "The repository-wide license remains undecided until an owner decision is recorded."
+search_coverage:
+  implementation: "runtime/ekta_runtime/search.py"
+  indexed_roots:
+    - "docs/"
+    - "maps/"
+    - "references/"
+    - "research/"
+    - "taxonomy/"
+    - "schemas/"
+    - "templates/"
+    - "decision-lab/"
+    - "workflows/"
+    - "encyclopedia/"
+  indexed_root_files:
+    - "README.md"
+    - "CONTRIBUTING.md"
+    - "GOVERNANCE.md"
+    - "LICENSE-STATUS.md"
+    - "CHANGELOG.md"
+  excluded_or_not_generically_indexed:
+    - "projects/"
+    - "runtime/"
+    - "architecture/"
+    - "integrations/"
+    - "orchestration/"
+    - "upds/"
+    - "tools/"
+    - "tests/"
+    - "scripts/"
+    - "examples/"
+    - "canonical encyclopedia/concepts records (separate concept path)"
+  note: "Generic document search is selective, not repository-wide."
+graph_coverage:
+  implementation: "runtime/ekta_runtime/graph.py"
+  source_records: "encyclopedia/concepts/"
+  note: "Typed concept graph is not a complete ontology of every specialist document, source, tool, project, test, or implementation."

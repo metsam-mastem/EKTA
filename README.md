@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Master Handoff](docs/MASTER_HANDOFF.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md)
 
 <blockquote>
 EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتنی بر شواهد است؛ برای اینکه دانش مهندسی فقط خوانده و ذخیره نشود، بلکه قابل کشف، فهم، اتصال، ارزیابی، تصمیم‌گیری، اجرا و اعتبارسنجی باشد.
@@ -20,6 +20,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 | مجوز مخزن | هنوز انتخاب نشده است |
 
 ---
+
+## معماری و ساختار یکپارچه
+
+برای نقشه واحد معماری، مرزبندی زیرسامانه‌ها، قرارداد ساختار مخزن و قواعد یکپارچه‌سازی، از [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) شروع کنید. نقشه ماشین‌خوان در [Repository Integration Map](docs/REPOSITORY_INTEGRATION_MAP.yml)، محدودیت پوشش جست‌وجو و گراف در [Repository Coverage](docs/REPOSITORY_COVERAGE.md)، و قواعد عامل‌ها در [AGENTS.md](AGENTS.md) نگهداری می‌شوند.
 
 ## معرفی پروژه
 
