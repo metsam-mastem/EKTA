@@ -36,7 +36,7 @@ Open PR status can change. Refresh GitHub before making merge or dependency deci
 
 The architecture PR adds proposed record families:
 - Claims: `EKTA-CLM-NNNNNN`
-- Evidence events: `EKTA-EVD-NNNNNN`
+- Evidence events: `EKTA-EVT-NNNNNN`
 - Traceability links: `EKTA-TRC-NNNNNN`
 
 These namespaces are additive proposals. The schemas do not imply that a complete repository-wide inventory or referential-integrity scan has been implemented. Do not mint IDs until collision checks have run against the full repository.
