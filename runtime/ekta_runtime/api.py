@@ -220,7 +220,14 @@ if EID_PAGE.exists():
         return FileResponse(EID_PAGE)
 
 
-CESA_PAGE = WEB_ROOT / "cesa.html"\nif CESA_PAGE.exists():\n    @app.get("/cesa", include_in_schema=False)\n    def cesa_home():\n        return FileResponse(CESA_PAGE)\n\n\nWORKSPACE_PAGE = WEB_ROOT / "workspace.html"
+CESA_PAGE = WEB_ROOT / "cesa.html"
+if CESA_PAGE.exists():
+    @app.get("/cesa", include_in_schema=False)
+    def cesa_home():
+        return FileResponse(CESA_PAGE)
+
+
+WORKSPACE_PAGE = WEB_ROOT / "workspace.html"
 if WORKSPACE_PAGE.exists():
     @app.get("/workspace", include_in_schema=False)
     def workspace_home():
