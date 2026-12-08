@@ -218,8 +218,8 @@ workstreams:
 
   - id: WS-ARTIFACT-GOVERNANCE
     name: "Canonical Artifact and Knowledge Governance"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
     status: PROPOSED
     priority: P0
@@ -232,8 +232,8 @@ workstreams:
     risk: "Policy adoption must remain consistent with AGENTS.md, GOVERNANCE.md, UPDS and existing owner gates."
   - id: WS-GTCSA
     name: "Global Technology and Computing Systems Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "main"
     status: IMPLEMENTED
     priority: P0
@@ -246,8 +246,8 @@ workstreams:
     risk: "Company-level descriptions are not exhaustive SKU coverage or independent hardware validation."
   - id: WS-NCEA
     name: "NVIDIA Computing and Engineering Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "main"
     status: IMPLEMENTED
     priority: P0
@@ -260,8 +260,8 @@ workstreams:
     risk: "Documentation baseline only; GPU experiments and independent benchmarks remain NOT RUN."
   - id: WS-APPLE
     name: "Apple Silicon and Platform Engineering Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
     status: PROPOSED
     priority: P0
@@ -274,8 +274,8 @@ workstreams:
     risk: "Public developer documentation does not expose all proprietary microarchitecture details."
   - id: WS-INTEL
     name: "Intel CPU GPU and oneAPI Engineering Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
     status: PROPOSED
     priority: P0
@@ -288,8 +288,8 @@ workstreams:
     risk: "Support varies by SKU, compiler release, backend and driver."
   - id: WS-MICROSOFT
     name: "Microsoft Windows Developer and Azure Platform Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
     status: PROPOSED
     priority: P0
@@ -302,8 +302,8 @@ workstreams:
     risk: "Cloud service availability, price, region and hardware mapping are time-sensitive."
   - id: WS-GOOGLE
     name: "Google TPU Android and Distributed Systems Atlas"
-    pr: null
-    source_prs: []
+    pr: 45
+    source_prs: [45]
     branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
     status: PROPOSED
     priority: P0
