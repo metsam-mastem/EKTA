@@ -76,7 +76,7 @@ def validate_frontend(path: Path = DEFAULT_HTML, require_node: bool = True, requ
         errors.append("Explorer root must declare lang='fa' and dir='rtl'")
     if parser.duplicates:
         errors.append("Duplicate HTML IDs: " + ", ".join(sorted(parser.duplicates)))
-    missing = (REQUIRED_IDS if required_ids is None and path.name == "index.html" else WORKSPACE_REQUIRED_IDS if required_ids is None else required_ids) - parser.ids
+    missing = (REQUIRED_IDS if path.name == "index.html" else CESA_REQUIRED_IDS if path.name == "cesa.html" else EID_REQUIRED_IDS if path.name == "eid.html" else WORKSPACE_REQUIRED_IDS) - parser.ids if required_ids is None else required_ids - parser.ids
     if missing:
         errors.append("Missing required explorer elements: " + ", ".join(sorted(missing)))
     if not parser.scripts or not any(script.strip() for script in parser.scripts):
