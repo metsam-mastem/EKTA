@@ -105,7 +105,13 @@ class RuntimeApiTests(unittest.TestCase):
         self.assertIn("Traceability chain", detail.json()["content"])
         self.assertEqual(self.client.get("/api/v1/documents/EKTA-DOC-invalid").status_code, 404)
 
-    def test_cesa_workbench_is_served(self):\n        response = self.client.get("/cesa")\n        self.assertEqual(response.status_code, 200)\n        self.assertIn("CESA Workbench", response.text)\n        self.assertIn("vector-run", response.text)\n\n    def test_browser_explorer_is_served(self):
+    def test_cesa_workbench_is_served(self):
+        response = self.client.get("/cesa")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("CESA Workbench", response.text)
+        self.assertIn("vector-run", response.text)
+
+    def test_browser_explorer_is_served(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn("EKTA", response.text)
