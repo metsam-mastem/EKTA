@@ -99,7 +99,7 @@ mod tests{
     }
     #[test] fn bezier_midpoint(){
         let p=[Vec3::new(0.,0.,0.).unwrap(),Vec3::new(2.,2.,0.).unwrap()];
-        assert_eq!(bezier_point(&p,.5).unwrap(),Vec3::new(1.,1.,0.).unwrap());
+        assert_eq!(bezier_point(&p,0.5).unwrap(),Vec3::new(1.,1.,0.).unwrap());
     }
     #[test] fn ray_plane_hit(){
         let o=Vec3::new(0.,0.,0.).unwrap(); let d=Vec3::new(0.,0.,1.).unwrap();
