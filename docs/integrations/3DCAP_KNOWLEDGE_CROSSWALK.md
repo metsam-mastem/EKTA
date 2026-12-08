@@ -1,7 +1,7 @@
 # 3DCAP — EKTA Knowledge Crosswalk
 
 **Status:** PROPOSED mapping; no canonical concept IDs created  
-**Source:** [pinned 3DCAP source](../../integrations/3dcap) at `d0ca3a689631dda944a783d61562ef70564fcd2f`  
+**Source:** [pinned 3DCAP source](../../integrations/3dcap) at `001f2dc2cf6947244db89e640e39749ff07eceec`  
 **Taxonomy authority:** `taxonomy/territories.yml`, `domains.yml`, `layers.yml`, `knowledge-types.yml`, `relations.yml`
 
 ## Rules
