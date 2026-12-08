@@ -1,0 +1,22 @@
+name: CESA Rust geometry validation
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "rust/crates/ekta-geometry/**"
+      - ".github/workflows/cesa-rust.yml"
+  pull_request:
+    paths:
+      - "rust/crates/ekta-geometry/**"
+      - ".github/workflows/cesa-rust.yml"
+  workflow_dispatch:
+
+jobs:
+  rust-geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run ekta-geometry tests
+        run: cargo test --manifest-path rust/crates/ekta-geometry/Cargo.toml
