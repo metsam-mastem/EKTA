@@ -79,7 +79,11 @@ Rollout stages:
 5. Read-only graph projection and UI navigation.
 6. Any canonical write workflow only after immutable revisions, optimistic concurrency, audit events, approval, rollback and threat-model gates.
 
-## 9. Acceptance criteria for this phase
+## 9. Identifier allocation gate
+
+The initial indexed-text observations and the legacy `EKTA-EVD-` collision are recorded in [ID Namespace Audit](ID_NAMESPACE_AUDIT_2026-12-09.md). Proposed `CLM`, `EVT`, and `TRC` namespaces remain unallocated until a deterministic scan over all tracked text blobs and a governed namespace registry are available.
+
+## 10. Acceptance criteria for this phase
 
 - All three schemas pass Draft 2020-12 meta-schema validation.
 - Positive and negative unit tests cover required provenance, exact revision, allowed statuses and predicates.
