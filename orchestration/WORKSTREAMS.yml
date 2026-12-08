@@ -1,7 +1,7 @@
 registry_version: "1.1.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
-updated_at: "2026-12-02"
+updated_at: "2026-12-09"
 policy:
   canonical_writes: "single-writer; isolated branches; exact-head CI and review evidence required"
   merge_policy: "Merge only after exact-head CI, scope and security review; owner gate applies to canonical taxonomy, licensing, and governance changes."
@@ -214,3 +214,102 @@ workstreams:
     next: "Resolve EKTA-CON-000008 collision with the canonical Hardware Knowledge Atlas, assign a new immutable ID only after owner review, then transfer and verify the remaining 14 records."
     evidence: "Main already contains EKTA-CON-000008-hardware-knowledge-atlas.md; PR #7 stages the Operating System concept as EKTA-CON-000008-operating-system.md. Same stable ID cannot identify two concepts; 14 records remain untransferred."
     risk: "Do not promote records until ID allocation, source provenance, licensing and hashes are reconciled."
+
+  - id: WS-ARTIFACT-GOVERNANCE
+    name: "Canonical Artifact and Knowledge Governance"
+    pr: null
+    source_prs: []
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: foundations
+    owner_gate: true
+    dependencies: []
+    outputs: [canonical_artifact_policy, draft_lifecycle, run_record_template, handoff_template, preservation_audit]
+    next: "Review canonical artifact policy and adopt it through owner-approved PR; then use it for all subsequent workstreams."
+    evidence: "Policy and templates authored in this branch; exact-head CI and owner review pending."
+    risk: "Policy adoption must remain consistent with AGENTS.md, GOVERNANCE.md, UPDS and existing owner gates."
+  - id: WS-GTCSA
+    name: "Global Technology and Computing Systems Atlas"
+    pr: null
+    source_prs: []
+    branch: "main"
+    status: IMPLEMENTED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR, WS-UMSF, WS-MUA]
+    outputs: [company_ecosystem_atlas, cross_vendor_comparison, heterogeneous_compute_reference, source_register]
+    next: "Maintain the existing technology-systems atlas; extend through dedicated vendor dossiers and claim-level evidence without duplicating NCEA."
+    evidence: "Existing main contains encyclopedia/technology-systems with README, COMPANY_ECOSYSTEMS, CROSS_VENDOR_COMPARISON, HETEROGENEOUS_COMPUTING_ARCHITECTURE and RESEARCH_REGISTER."
+    risk: "Company-level descriptions are not exhaustive SKU coverage or independent hardware validation."
+  - id: WS-NCEA
+    name: "NVIDIA Computing and Engineering Atlas"
+    pr: null
+    source_prs: []
+    branch: "main"
+    status: IMPLEMENTED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-SEMICONDUCTOR, WS-MUA]
+    outputs: [gpu_architecture, cuda_stack, numerical_computing, geometry_graphics, simulation, ai_hpc, verification_protocol]
+    next: "Reconcile NCEA with GTCSA; deepen architecture-generation and software-version-specific records, then add reproducible tests."
+    evidence: "Existing main contains encyclopedia/nvidia-engineering with ten specialist documents and integration crosswalk."
+    risk: "Documentation baseline only; GPU experiments and independent benchmarks remain NOT RUN."
+  - id: WS-APPLE
+    name: "Apple Silicon and Platform Engineering Atlas"
+    pr: null
+    source_prs: []
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-SEMICONDUCTOR]
+    outputs: [apple_platform_dossier, silicon_generation_matrix, metal_coreml_matrix, source_register]
+    next: "Expand the draft into generation-specific, source-backed silicon, OS, Metal, Core ML, virtualization and security records."
+    evidence: "Initial draft encyclopedia/technology-systems/APPLE_PLATFORM_ATLAS.md and source entries added in this branch."
+    risk: "Public developer documentation does not expose all proprietary microarchitecture details."
+  - id: WS-INTEL
+    name: "Intel CPU GPU and oneAPI Engineering Atlas"
+    pr: null
+    source_prs: []
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-SEMICONDUCTOR]
+    outputs: [intel_platform_dossier, cpu_gpu_generation_matrix, oneapi_sycl_openvino_matrix, source_register]
+    next: "Expand the draft into SKU- and version-specific ISA, CPU/GPU, oneAPI/SYCL, OpenVINO and FPGA lineage records."
+    evidence: "Initial draft encyclopedia/technology-systems/INTEL_PLATFORM_ATLAS.md and source entries added in this branch."
+    risk: "Support varies by SKU, compiler release, backend and driver."
+  - id: WS-MICROSOFT
+    name: "Microsoft Windows Developer and Azure Platform Atlas"
+    pr: null
+    source_prs: []
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA]
+    outputs: [windows_platform_dossier, wsl_architecture, directx_dotnet_matrix, azure_service_architecture, source_register]
+    next: "Expand the draft into release-specific Windows, WSL, DirectX, .NET, Azure and security architecture records."
+    evidence: "Initial draft encyclopedia/technology-systems/MICROSOFT_PLATFORM_ATLAS.md and source entries added in this branch."
+    risk: "Cloud service availability, price, region and hardware mapping are time-sensitive."
+  - id: WS-GOOGLE
+    name: "Google TPU Android and Distributed Systems Atlas"
+    pr: null
+    source_prs: []
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-SEMICONDUCTOR, WS-UMSF]
+    outputs: [google_platform_dossier, tpu_generation_topology, jax_xla_matrix, android_architecture, source_register]
+    next: "Expand the draft into TPU-generation, JAX/XLA, distributed training, Android HAL/kernel and cloud SKU-specific records."
+    evidence: "Initial draft encyclopedia/technology-systems/GOOGLE_PLATFORM_ATLAS.md and source entries added in this branch."
+    risk: "Internal Google production architecture is not assumed to be public or identical to managed service abstractions."
