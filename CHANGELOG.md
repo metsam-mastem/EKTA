@@ -73,3 +73,13 @@
 - Added JSON Schema-backed manifest validation, host tool detection and path-containment checks for workspace-scoped project creation.
 - Added unit tests for valid/invalid manifests, secret-field rejection, non-overwrite behavior, path escape rejection, engine registry and environment report shape.
 - Gradle project generation, actual Android builds, APK/AAB packaging, signing and additional engine adapters remain unimplemented.
+
+
+## Unreleased — HES hardware and embedded engineering proposal (2026-12-09)
+
+- Added the proposed Hardware & Embedded Systems Engineering (HES) workstream as an additive extension of EKTA.
+- Documented integration boundaries for Altium Designer, Proteus, Arduino and Raspberry Pi.
+- Added HES charter, target architecture, adapter contract, research/reverse-engineering plan, proposed decision register and phased roadmap.
+- Explicitly reused EID, the semiconductor atlas, EKTA's shared taxonomy/evidence model and EKTA Studio adapter strategy; no parallel master taxonomy or component identity system is introduced.
+- Added chat-independent session archive and continuity handoff references.
+- No HES runtime implementation, complete reverse-engineering result, physical-device test or vendor integration is claimed.
