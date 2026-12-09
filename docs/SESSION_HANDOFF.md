@@ -37,3 +37,17 @@ The archive is a structured summary of available context, not a verbatim raw Cha
 ## Latest manifest correction — verification pending
 
 The latest continuity manifest was rewritten in commit `7577f43f20de2ec166257a79cc2a238fea79c470` after CI run 45305440281 exposed duplicate/mis-indented YAML keys. The corrected content was parsed with PyYAML, but CI has not yet been observed on that exact head. Previous full CI pass 45305319405 applies to `8453a2d179490969a5b2262c8d8e34ba957d3d5c`, not the later manifest rewrite. Re-run/inspect CI before treating the current head as verified.
+
+
+## HES continuation handoff — 2026-12-09
+
+**Current work branch:** `feat/hardware-embedded-engineering-continuity`  
+**Base main SHA:** `01dcfb4db44886120b742bc2d2938122e579169e`  
+**Exact-main baseline CI:** [48378452929](https://github.com/metsam-mastem/EKTA/actions/runs/48378452929) — SUCCESS  
+**Session archive:** `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`
+
+The HES charter, architecture, research plan, proposed decisions and roadmap have been added. Root README, changelog, active-work register, context continuity, project state, repository map, unified architecture and continuity onboarding/manifest are being extended. All updates are additive.
+
+The proposal integrates HES into EKTA's shared knowledge/evidence core and keeps Altium, Proteus, Arduino and Raspberry Pi as separate external ecosystems behind replaceable adapters. It reuses EID, semiconductor atlas, taxonomy and EKTA Studio. It does not claim complete reverse engineering or working adapters.
+
+**Next:** fetch current branch head; inspect diff and ensure no deleted paths; validate manifest and all current CI gates; open draft PR; then conduct versioned primary-source research. HES branch CI is NOT RUN until a run on the exact branch head is observed. Do not merge without owner approval.
