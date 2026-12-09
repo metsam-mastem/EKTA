@@ -126,3 +126,18 @@ The semiconductor catalog now includes canonical concept records through EKTA-CO
 ### HES official-source research update — 2026-12-09
 
 Initial public-source dossiers and a source register now exist under docs/HARDWARE_ENGINEERING/. Altium's official SDK documentation describes .NET/C# extensions and schematic/PCB/project/library surfaces; Proteus documentation describes VSM mixed-mode SPICE simulation and MCU/firmware co-simulation, while a general public automation API was not verified in this pass; Arduino CLI is a documented machine interface with compile and upload as distinct operations; Raspberry Pi hardware/software and GPIO behavior are model-specific. See the four dossiers and SOURCE_REGISTER.md. This is a limited documentation review, not completed reverse engineering or runtime verification.
+
+
+## EKTA HES seven-track development and plugin orchestration — 2026-12-09
+
+Recovered user scope: items 1–7 are (1) EKTA foundation; (2) lawful reverse engineering of Altium Designer, Proteus, Arduino and Raspberry Pi; (3) integrated engineering lifecycle; (4) HES architecture; (5) nine HES subsystems plus Hardware Digital Twin; (6) three understanding levels; and (7) five Engineering Intelligence capabilities.
+
+Durable artifacts:
+- `orchestration/HES_PARALLEL_WORKSTREAMS.yml` — seven tracks and dependencies.
+- `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md` — Level 1 Knowledge Storage, Level 2 Structural/Semantic Understanding, Level 3 Engineering Reasoning/Action; current capability vs target.
+- `docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md` — requirements through verification and knowledge feedback.
+- `docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md` — nine subsystems plus Hardware Digital Twin.
+- `docs/PLUGIN_ORCHESTRATION/README.md` — plugin orchestration architecture and maturity boundaries.
+- `schemas/plugin-manifest.schema.json`, `orchestration/plugins.yml`, `runtime/ekta_runtime/plugin_orchestrator.py`, `tests/test_plugin_orchestrator.py`.
+
+Plugin orchestration currently provides declarative registry loading/validation, deny-by-default capability checks, DAG/cycle validation, deterministic parallel-wave planning, and read-only API preview. It does not execute external plugin code. Preserve this distinction in all status reports.
