@@ -89,3 +89,22 @@ Every simulation record should capture:
 - Product overview PDF: https://www.labcenter.com/downloads/proteusVsm.pdf
 
 The source register records the reviewed claims and their scope.
+
+
+## 8. Additional official-source findings — 2026-12-09
+
+Labcenter's current documentation gives a stronger integration picture than the initial pass:
+- Proteus VSM is described as mixed-mode simulation based on Berkeley SPICE3F5, with animated component models and microprocessor models; it supports interactive and graph-based simulation.
+- VSM Studio is included with Proteus 8 and integrates firmware compilation/debugging with the schematic simulation. A successful build can automatically apply firmware to the MCU component; breakpoints and single-step debugging synchronize the source IDE and simulation.
+- Official VSM Studio compiler documentation lists Arduino CLI (Proteus) as an included toolchain for Arduino projects, and documents MicroPython/Python toolchains for selected embedded targets.
+- Cortex-M models can expose a GDB Remote Serial Protocol server on localhost (documented port 3333) for external GDB-compatible IDE workflows. This is a documented debug bridge, not evidence of a general Proteus automation API.
+- Proteus project documentation describes firmware files embedded in the project or stored externally, which matters for portable project packaging and source-control strategy.
+
+**Integration consequence:** model Proteus as a coupled schematic + simulation + firmware/debug environment. The first adapter should inspect project metadata and ingest exported logs/results; do not assume headless batch simulation or a general public automation API until independently verified for the target version/license.
+
+Primary-source additions:
+- Proteus VSM architecture and SPICE3F5: https://www.labcenter.com/documentation/mergedProjects/VSM%20Simulation%20Manual/INTRODUCTION/About_VSM.htm
+- VSM Studio integration and compiler workflows: https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Introduction.htm
+- Supported compilers, Arduino CLI (Proteus) and Python toolchains: https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Compilers.htm
+- GDB remote debugging and test/debug facilities: https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Testing_and_Debugging.htm
+- Product overview: https://www.labcenter.com/simulation/
