@@ -104,5 +104,19 @@ class TraceabilityContractTests(unittest.TestCase):
             validator.validate(record)
 
 
+    def test_claim_evidence_references_use_the_evidence_event_namespace(self) -> None:
+        claim_validator = load_validator("claim.schema.json")
+        record = {
+            "id": "EKTA-CLM-000002",
+            "claim": "A claim linked to a typed evidence event.",
+            "status": "RESEARCHED",
+            "confidence": "medium",
+            "source_ids": ["EKTA-SRC-000001"],
+            "evidence_ids": ["EKTA-EVT-000001"],
+            "created": "2026-12-09",
+            "updated": "2026-12-09",
+        }
+        claim_validator.validate(record)
+
 if __name__ == "__main__":
     unittest.main()
