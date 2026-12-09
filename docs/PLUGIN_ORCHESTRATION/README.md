@@ -111,3 +111,5 @@ Do not replace orchestration/WORKSTREAMS.yml, existing PR governance, or the cur
 ## 13. Machine-readable workflow contract
 
 Workflow payloads can be validated against `schemas/plugin-workflow.schema.json`. This schema validates structure and basic references; the runtime planner separately validates dependency existence, cycle freedom, plugin status and capability policy. Schema validity does not authorize execution.
+
+The API request body is validated against `schemas/plugin-workflow.schema.json` and includes workflow_id, version and tasks. Authorization fields are intentionally not accepted from the request body; the API currently has no authenticated grant service and therefore reports tasks as blocked pending authorization.
