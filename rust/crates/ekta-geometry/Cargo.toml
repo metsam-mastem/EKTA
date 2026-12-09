@@ -1,0 +1,9 @@
+[package]
+name = "ekta-geometry"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free 2D/3D geometry primitives for EKTA"
+license = "UNLICENSED"
+
+[lib]
+path = "src/lib.rs"

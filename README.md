@@ -425,6 +425,7 @@ Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README
 The following bounded foundations are now present on the integration branch. Each retains its own maturity and verification limits; inclusion does not imply full product completion.
 
 - [Mathematical Universe Architecture (MUA)](docs/MATHEMATICAL_UNIVERSE/ARCHITECTURE.md) — mathematical object and coordinate-frame contracts.
+- [Computational Engineering & Spatial Sciences Atlas (CESA)](docs/COMPUTATIONAL_ENGINEERING_ATLAS/README.md) — vendor-neutral mathematics, geometry, simulation, imaging, signals, radar, sensing and scientific-computing atlas.
 - [Visual Engineering Language (VEL)](projects/vel/README.md) — typed visual model and interchange specification.
 - [Universal Structural & Dimensional Ontology (USDO)](docs/USDO_INDEX.md) — cross-domain descriptive facets; not a replacement taxonomy.
 - [Parallel workstream registry](orchestration/WORKSTREAMS.yml) and [integration matrix](docs/ORCHESTRATION/INTEGRATION_MATRIX.md).
