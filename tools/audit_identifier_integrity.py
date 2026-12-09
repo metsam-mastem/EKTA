@@ -18,13 +18,13 @@ from typing import Any, Iterable
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}\b")
-ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}$")
+ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?\b")
+ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?$")
 DEFINITION_LABEL_RE = re.compile(
-    r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
-    r"Decision|Architecture|Source|Evidence|Test|Case|Contract|Work\s+package|"
-    r"Audit|Archive|Procedure|Continuity)\s+)?ID:?\*{0,2}\s*:?\s*"
-    r"(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})"
+    r"^\\s*\\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|Decision|"
+    r"Architecture|Source|Evidence|Test|Case|Contract|Work\\s+package|Audit|Archive|"
+    r"Procedure|Continuity|Protocol|Research(?:\\s+record)?|Model)(?:\\s+ID)?|ID):?"
+    r"\\*{0,2}\\s*:?\\s*(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\\d{3,6}(?:-\\d{2}-\\d{2})?)"
 )
 TEXT_SUFFIXES = {
     ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
@@ -57,18 +57,22 @@ def _walk_structured(
     value: Any,
     declarations: set[str],
     references: set[str],
+    registrations: set[str],
 ) -> None:
     if isinstance(value, dict):
         for key, child in value.items():
             key_text = str(key).casefold()
-            if key_text in {"id", "manifest_id", "map_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
-                declarations.add(child)
-            elif REFERENCE_KEY_RE.search(key_text):
+            if key_text in {"id", "manifest_id", "map_id", "model_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+                if "EXAMPLE" in child:
+                    registrations.add(child)
+                else:
+                    declarations.add(child)
+            elif key_text.endswith("_id") or key_text.endswith("_ids"):
                 _add_ids(child, references)
-            _walk_structured(child, declarations, references)
+            _walk_structured(child, declarations, references, registrations)
     elif isinstance(value, list):
         for item in value:
-            _walk_structured(item, declarations, references)
+            _walk_structured(item, declarations, references, registrations)
 
 
 def _markdown_front_matter(text: str) -> Any:
@@ -159,7 +163,7 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
         except (json.JSONDecodeError, yaml.YAMLError) as exc:
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
-        _walk_structured(structured, local_declarations, local_references)
+        _walk_structured(structured, local_declarations, local_references, local_registrations)
         if suffix in {".md", ".markdown", ".mdx", ".rst"}:
             for line in text.splitlines():
                 match = DEFINITION_LABEL_RE.match(line)
@@ -240,7 +244,7 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered, encoding="utf-8")
     print(rendered, end="")
-    if report["duplicate_declarations"]:
+    if report["duplicate_declarations"] or report["parse_errors"]:
         return 1
     if args.strict_references and report["unresolved_references"]:
         return 1
