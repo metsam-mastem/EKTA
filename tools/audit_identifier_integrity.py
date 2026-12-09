@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}\b")
 ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}$")
 DEFINITION_LABEL_RE = re.compile(
-    r"^\\s*\\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
-    r"Decision|Architecture|Source|Evidence|Test|Case)\\s+)?ID:?\\*{0,2}\\s*:?\\s*"
-    r"[\\x60]?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\\d{3,6})[\\x60]?\\s*$"
+    r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
+    r"Decision|Architecture|Source|Evidence|Test|Case)\s+)?ID:?\*{0,2}\s*:?\s*"
+    r"\x60?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})\x60?\s*$"
 )
 TEXT_SUFFIXES = {
     ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
