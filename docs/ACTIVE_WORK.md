@@ -46,3 +46,20 @@ This register distinguishes implementation from verification. A merged change is
 4. Specify and test immutable document revision/write lifecycle and typed traceability.
 5. Harden deployment boundaries and publish a reproducible release only after license and security gates.
 
+
+
+---
+
+## Latest verified update — 2026-12-09 (post-Studio merge)
+
+This additive section updates the current interpretation without rewriting the 2026-12-02 historical snapshot above.
+
+- Main SHA: `ea9ff47535864e90a7425dbe34a5c5802cd74843`.
+- Since baseline `c5868113`: 52 commits ahead; 300 changed paths; +16,995 / -11.
+- PR #49 EKTA Studio: MERGED; 7 files, +612/-0; exact-head Actions run 48370007818 SUCCESS.
+- PR #25 3DCAP: OPEN/Draft/non-mergeable; 13 ahead/52 behind; clean-branch remediation and rights review required.
+- PR #7 archive intake: OPEN/Draft/non-mergeable; 3 ahead/53 behind; 1/15 records staged; CON-000008 collision unresolved.
+- PR #8 GitHub Docs: CLOSED/NOT MERGED; do not reuse its stale branch.
+- Full semantic audit, repository-wide ID scan and clean-clone recovery: NOT RUN.
+
+See [post-Studio repository evolution audit](audits/EKTA_REPOSITORY_AUDIT_2026-12-09_POST_STUDIO.md).
