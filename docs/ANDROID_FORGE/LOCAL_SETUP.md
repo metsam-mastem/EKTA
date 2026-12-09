@@ -1,6 +1,6 @@
 # JARYAN Android Forge — Local Setup and Operations
 
-**Status:** Operator guide for the planned V0.1 implementation. Commands marked *target command* are design contracts and are not executable until the CLI is implemented.
+**Status:** Partial V0.1 operator guide. The local CLI foundation is implemented in this branch; full Gradle project generation and APK build are not yet available.
 
 ## 1. Host model
 
@@ -26,22 +26,22 @@ Exact version pins must be taken from the chosen template and official compatibi
 3. Configure Android SDK paths using the host OS's standard environment settings.
 4. Accept Android SDK licenses through the official SDK tooling.
 5. Verify free disk space and Java/SDK versions.
-6. Run the Forge environment doctor once the CLI is implemented.
-7. Initialize a project into a new directory.
+6. Run `jaf doctor` to inspect installed tools and Android SDK configuration.
+7. Prepare a valid `forge.project.json` manifest using the example and initialize a Kotlin source scaffold into a new directory with `jaf project init --manifest ./forge.project.json --path ./MyApp`.
 8. Review the generated file plan and manifest before accepting writes.
-9. Validate the project.
-10. Run a debug build only after explicit approval.
+9. Validate the manifest with `jaf project validate ./MyApp`.
+10. A Gradle debug build is not implemented in this V0.1 slice; do not treat the source scaffold as an APK.
 11. Inspect the artifact, build log and SHA-256 record.
 
 ## 4. Target CLI contract
 
-These commands describe the intended interface; they are not yet implemented:
+These commands are implemented in the local CLI foundation in this branch, except that no build command is provided yet:
 
 ```text
 jaf doctor
 jaf engines list
 jaf engines inspect android-native
-jaf project init --name "SampleApp" --engine android-native --path ./SampleApp
+jaf project init --manifest ./forge.project.json --path ./SampleApp
 jaf project validate ./SampleApp
 jaf build debug ./SampleApp
 jaf test ./SampleApp
