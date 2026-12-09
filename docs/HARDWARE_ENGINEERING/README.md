@@ -142,3 +142,15 @@ A successful documentation CI run does not mean an EDA adapter, simulator, firmw
 - [EID](../../encyclopedia/electronics/eid/README.md)
 - [Semiconductor atlas](../semiconductor-atlas/)
 - [Agent operating contract](../../AGENTS.md)
+
+
+## 13. Initial research dossiers
+
+A first official-documentation pass has now been captured in separate files:
+- [Altium Designer dossier](ALTIUM_DESIGNER_DOSSIER.md)
+- [Proteus Design Suite dossier](PROTEUS_DOSSIER.md)
+- [Arduino ecosystem dossier](ARDUINO_DOSSIER.md)
+- [Raspberry Pi ecosystem dossier](RASPBERRY_PI_DOSSIER.md)
+- [Primary source register](SOURCE_REGISTER.md)
+
+These are initial, bounded source reviews. They are not complete reverse engineering, product installation tests, adapter implementations or independent performance validation.
