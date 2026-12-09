@@ -243,3 +243,5 @@ Safety/maturity boundary:
 - `schemas/hardware-digital-twin.schema.json` — revision-aware digital-twin record separating design, firmware, simulation, physical measurements, deltas and provenance. No new canonical ID prefix is allocated.
 - `schemas/plugin-workflow.schema.json` — declarative workflow DAG contract for plugin tasks, capabilities, dependencies and evidence references.
 - The plugin planner test suite now includes JSON Schema meta-validation for these contracts.
+
+The plan-preview endpoint now validates its full request against the workflow schema. Caller-supplied capability grants and approvals are rejected rather than trusted; the API cannot authorize its own caller.
