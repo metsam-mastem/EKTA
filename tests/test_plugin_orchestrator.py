@@ -69,3 +69,51 @@ def test_planner_rejects_unknown_dependencies_and_cycles():
             {"task_id": "a", "depends_on": ["b"]},
             {"task_id": "b", "depends_on": ["a"]},
         ])
+
+
+def test_plugin_registry_manifests_validate_against_schema():
+    root = Path(__file__).resolve().parents[1]
+    plugins = PluginRegistry(root).load()
+    assert len(plugins) >= 6
+    assert plugins["ekta.hes.workflow-planner"]["status"] == "available"
+
+
+def test_plugin_registry_api_is_read_only():
+    from fastapi.testclient import TestClient
+    from ekta_runtime.api import app
+
+    client = TestClient(app)
+    response = client.get("/api/v1/plugins")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["execution_enabled"] is False
+    assert payload["policy"] == "deny_by_default"
+    assert payload["count"] >= 6
+
+
+def test_plugin_plan_api_returns_parallel_preview_without_execution():
+    from fastapi.testclient import TestClient
+    from ekta_runtime.api import app
+
+    client = TestClient(app)
+    response = client.post("/api/v1/plugins/plan", json={
+        "tasks": [
+            {"task_id": "research-a", "plugin_id": "ekta.knowledge.core", "capability": "INSPECT"},
+            {"task_id": "research-b", "plugin_id": "ekta.knowledge.core", "capability": "VIEW"},
+            {"task_id": "synthesis", "plugin_id": "ekta.hes.workflow-planner", "capability": "INSPECT", "depends_on": ["research-a", "research-b"]},
+        ],
+        "granted_capabilities": ["INSPECT", "VIEW"],
+    })
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["waves"] == [["research-a", "research-b"], ["synthesis"]]
+    assert payload["execution_enabled"] is False
+
+
+def test_plugin_plan_api_rejects_malformed_payload():
+    from fastapi.testclient import TestClient
+    from ekta_runtime.api import app
+
+    client = TestClient(app)
+    response = client.post("/api/v1/plugins/plan", json={"tasks": "not-a-list"})
+    assert response.status_code == 400
