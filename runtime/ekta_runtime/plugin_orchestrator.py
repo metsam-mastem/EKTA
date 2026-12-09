@@ -28,6 +28,7 @@ class PluginRegistry:
     def __init__(self, root: Path):
         self.root = Path(root)
         self.path = self.root / "orchestration" / "plugins.yml"
+        self.schema_path = self.root / "schemas" / "plugin-manifest.schema.json"
         self._plugins: dict[str, dict[str, Any]] | None = None
 
     def load(self) -> dict[str, dict[str, Any]]:
