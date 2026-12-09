@@ -83,3 +83,15 @@ PR #9 is CLOSED / NOT MERGED, but all 12 paths in its changed-file manifest were
 ### Complete tree census — 2026-12-09
 
 Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snapshot `63110efc` 420; 330 added, 0 deleted, 17 modified, 73 unchanged, 347 changed paths; both tree responses `truncated=false`. The census report added one tracked file; PR #56 changed three existing docs paths only. Current main `0ab389ea`: 421 tracked file blobs, 331 added, 0 deleted, 17 modified, 73 unchanged, 348 changed paths; 58 commits ahead / 0 behind. Line-level census and semantic review remain NOT RUN.
+
+
+## Live reconciliation — 2026-12-09 (main SHA f4cfa878)
+
+- Exact current main: `f4cfa878e86869702fc9296127a2557dfa2df6e8`; recursive Git Trees response is complete (`truncated=false`).
+- Against baseline `c5868113dd3044837d840b29a588fd1a59b70e90`: 421 tracked blobs; 331 added, 0 removed, 17 modified, 73 unchanged; 60 commits ahead / 0 behind.
+- Exact-main workflow run `48373900293` completed SUCCESS on this SHA. It ran documentation, schema, EID, VEL, USDO, orchestration, engineering-organization, UPDS, continuity, ECPS, unit/runtime, VES, frontend and graph-export gates.
+- PR #58 merged as `c793323ac876d5a79d6cdc4a30011e5298d9761f`; PR #57 closed unmerged as superseded. The branch advanced after that merge to the current SHA above.
+- PR #7 remains OPEN / Draft / BLOCKED: 3 commits ahead / 60 behind; its staged Operating System record still collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas. No ID reassignment or promotion performed.
+- PR #25 remains OPEN / Draft / BLOCKED: 13 commits ahead / 59 behind; 3DCAP upstream license/ownership and supply-chain review remain unresolved. No submodule merge, vendoring or redistribution performed.
+- Semantic review of all 17 changed paths is documented in `docs/audits/EKTA_SEMANTIC_AND_REFERENCE_AUDIT_2026-12-09.md`. Two actionable inconsistencies were identified: evidence namespace mismatch (corrected in PR #60) and stale Android Forge maturity statements (corrected in PR #60).
+- Full repository-wide deterministic identifier/reference scan remains NOT RUN; current CI validators cover defined subsets only. Do not treat GitHub indexed search as a complete scan.
