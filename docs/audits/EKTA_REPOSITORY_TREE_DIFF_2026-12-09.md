@@ -83,3 +83,15 @@ A later complete recursive Git Trees comparison against the same baseline was ru
 - The 17 modified paths are semantically reviewed in `EKTA_SEMANTIC_AND_REFERENCE_AUDIT_2026-12-09.md`.
 
 This section supersedes earlier current-main SHAs/counts in the historical snapshot above; those earlier observations remain preserved as dated history.
+
+
+## Post-PR #60 mainline census — 2026-12-09
+
+Exact recursive tree comparison at merge commit `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078`:
+
+- Baseline: 90 blobs; current main: 422 blobs.
+- Added: 332; removed: 0; modified: 17; unchanged: 73; changed paths: 349; net growth: +332.
+- Commit comparison: 72 ahead / 0 behind.
+- Both recursive tree responses: `truncated=false`.
+
+This supersedes the f4cfa snapshot counts in the prior refresh section. The 17 modified path set is unchanged.

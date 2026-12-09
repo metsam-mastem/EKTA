@@ -58,7 +58,7 @@ The init command requires a valid manifest JSON file and refuses to overwrite an
 | Deliverable | State |
 |---|---|
 | Configuration baseline | APPROVED by project owner in chat; recorded here as requested |
-| Charter / architecture / plan | Added as proposal baseline in this branch |
+| Charter / architecture / plan | Present on main as proposed baseline |
 | JSON Schema | IMPLEMENTED; validated by exact-main CI run `48373900293` |
 | Local CLI: doctor, engine registry, manifest validate/init | IMPLEMENTED IN MAIN; exact-main CI PASS (`f4cfa878e86869702fc9296127a2557dfa2df6e8`) |
 | Kotlin/Gradle adapter | SCAFFOLD ONLY; no Gradle project/build |

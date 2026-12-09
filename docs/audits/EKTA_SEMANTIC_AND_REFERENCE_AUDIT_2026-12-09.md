@@ -102,3 +102,8 @@ Do not create a duplicate collaboration schema yet. Next implementation should f
 7. Collaboration role/authority model and machine-checked operational workflows: **PROPOSED / NOT IMPLEMENTED**.
 
 **Conclusion:** path census and semantic review of the 17 modified paths are complete for the exact audited SHA. Two documentation/schema inconsistencies are being corrected in PR #60. The repository-wide deterministic ID/reference scan is still an explicit gap; no unsupported PASS is claimed for it.
+
+
+## Post-merge status correction — 2026-12-09
+
+PR #60 has now merged as `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078`. Its final exact-head CI run `48375018733` and post-merge main CI run `48375167934` both completed SUCCESS. The evidence namespace correction and Android Forge maturity documentation reconciliation are therefore integrated. The semantic review remains scoped to the 17 paths changed between the stated baseline and audited pre-merge SHA `f4cfa878e86869702fc9296127a2557dfa2df6e8`; the later PR #60 documentation/schema/test changes are separately validated by its CI. Global all-blob ID/reference resolution remains NOT RUN.

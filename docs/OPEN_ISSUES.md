@@ -72,3 +72,16 @@ Do not merge PR #7 or #25 as-is. A merge-ready state requires a fresh-main branc
 7. **Recovery and release:** clean-clone recovery, independent backup/restore, production threat model, repository license decision and release readiness remain OPEN / NOT RUN.
 
 Exact current-main CI evidence: run `48373900293`, head `f4cfa878e86869702fc9296127a2557dfa2df6e8`, conclusion SUCCESS. PR #60 must pass on its final exact head before merge.
+
+
+---
+
+## Post-merge verification — 2026-12-09
+
+- PR #60 merged as `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078`.
+- Exact PR-head CI run `48375018733`: SUCCESS; test/schema/documentation/runtime/frontend/graph gates passed.
+- Exact merge-commit CI run `48375167934`: SUCCESS on main.
+- Claim `evidence_ids` now aligns with `EKTA-EVT-` event IDs. Legacy `EKTA-EVD-` records are unchanged.
+- Android Forge docs now distinguish the implemented local CLI foundation from unimplemented Gradle builds, APK/AAB, signing and device validation.
+- Latest complete tree census: 422 tracked blobs; 332 added, 0 removed, 17 modified, 73 unchanged; 72 commits ahead / 0 behind vs `c5868113`.
+- Remaining global identifier/reference scan, recovery/backup drills, runtime threat model and release/license decisions remain NOT RUN / OPEN.

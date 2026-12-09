@@ -95,3 +95,12 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - PR #25 remains OPEN / Draft / BLOCKED: 13 commits ahead / 59 behind; 3DCAP upstream license/ownership and supply-chain review remain unresolved. No submodule merge, vendoring or redistribution performed.
 - Semantic review of all 17 changed paths is documented in `docs/audits/EKTA_SEMANTIC_AND_REFERENCE_AUDIT_2026-12-09.md`. Two actionable inconsistencies were identified: evidence namespace mismatch (corrected in PR #60) and stale Android Forge maturity statements (corrected in PR #60).
 - Full repository-wide deterministic identifier/reference scan remains NOT RUN; current CI validators cover defined subsets only. Do not treat GitHub indexed search as a complete scan.
+
+
+## Post-audit merge reconciliation — 2026-12-09
+
+- Current main: `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078` (PR #60 merged).
+- PR #60: MERGED. Test-first RED run `48374529530` failed at unit/runtime tests before the schema correction; final PR-head run `48375018733` passed; post-merge main run `48375167934` passed on the merge commit.
+- Latest complete recursive tree census at merge commit: 422 tracked blobs; 332 added, 0 removed, 17 modified, 73 unchanged vs baseline `c5868113dd3044837d840b29a588fd1a59b70e90`; 72 commits ahead / 0 behind. Both tree responses were `truncated=false`.
+- PR #58 remains merged; PR #57 closed as superseded. PR #7 and #25 remain open, draft and blocked for the previously recorded ID-collision and license/supply-chain reasons.
+- Semantic review of the 17 modified paths and the two corrective changes are integrated. Global all-blob identifier/reference resolution remains NOT RUN and is not represented as complete.
