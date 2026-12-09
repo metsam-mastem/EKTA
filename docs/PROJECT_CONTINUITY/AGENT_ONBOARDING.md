@@ -97,3 +97,16 @@ HES-specific rules:
 - Begin with read-only discovery. Build-only operations precede flashing; device control requires explicit authorization and safety review.
 - Never equate a simulation pass with physical validation.
 - Keep all changes additive and preserve every pre-existing file, identifier, test, branch, PR and history.
+
+
+## EKTA HES / plugin orchestration continuation
+
+Before modifying this area, read:
+- `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`
+- `orchestration/HES_PARALLEL_WORKSTREAMS.yml`
+- `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md`
+- `docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md`
+- `docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md`
+- `docs/PLUGIN_ORCHESTRATION/README.md`
+
+The plugin planner is plan-only. Do not mark an adapter as executable merely because it appears in the registry. Never load code dynamically from manifest values. Hardware write/flash/control/power/publish actions require explicit grants, approvals, isolation and evidence.
