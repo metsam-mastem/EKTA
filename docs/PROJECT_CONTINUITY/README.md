@@ -23,3 +23,10 @@ Run `python tools/validate_continuity.py` from the repository root. CI executes 
 - [HES roadmap](../HARDWARE_ENGINEERING/ROADMAP.md) — phased delivery and evidence gates.
 
 This archive is structured, not a verbatim transcript. HES remains a proposal until reviewed; product research and implementation are not complete.
+
+
+- [Altium Designer research dossier](../HARDWARE_ENGINEERING/ALTIUM_DESIGNER_DOSSIER.md)
+- [Proteus research dossier](../HARDWARE_ENGINEERING/PROTEUS_DOSSIER.md)
+- [Arduino research dossier](../HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md)
+- [Raspberry Pi research dossier](../HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md)
+- [HES primary source register](../HARDWARE_ENGINEERING/SOURCE_REGISTER.md)
