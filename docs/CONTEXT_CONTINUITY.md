@@ -105,3 +105,19 @@ PR #35 merged into main as `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`. It adds t
 The 7N60C pilot case remains AMBIGUOUS. The UI/API do not write canonical records or infer a verified identity. EID path reads are constrained against symlink escape, schema inventory is validated, taxonomy cycles and filename/ID mismatches are rejected, case reads are defensive copies, and external source links are restricted to HTTP(S).
 
 The semiconductor catalog now includes canonical concept records through EKTA-CON-000035. Numeric-only aliases (4004, 8080, 8051) are explicitly quoted as strings in YAML. PRs #33 and #36 were closed as superseded by PR #35.
+
+
+## HES hardware and embedded engineering continuation — 2026-12-09
+
+- User request: deeply research and lawfully reverse-engineer Altium Designer, Proteus, Arduino and Raspberry Pi; assess whether they belong in EKTA; preserve all findings and decisions outside chat.
+- Current work branch: `feat/hardware-embedded-engineering-continuity`, created from main SHA `01dcfb4db44886120b742bc2d2938122e579169e`.
+- Main exact-head CI at baseline: run [48378452929](https://github.com/metsam-mastem/EKTA/actions/runs/48378452929) SUCCESS on `01dcfb4db44886120b742bc2d2938122e579169e`.
+- Proposed direction: integrate HES into EKTA's shared semantic, taxonomy, provenance and evidence core; keep Altium, Proteus, Arduino and Raspberry Pi as separate external engines behind replaceable, capability-restricted adapters.
+- HES is a proposed descriptive workstream name; no stable HES ID prefix is allocated.
+- Existing EID, semiconductor atlas and EKTA Studio adapter strategy are the existing foundations to reuse. Do not create parallel component identities, taxonomy or graph.
+- HES documents: `docs/HARDWARE_ENGINEERING/README.md`, `ARCHITECTURE.md`, `RESEARCH_PLAN.md`, `DECISIONS.md`, `ROADMAP.md`.
+- Session archive: `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`.
+- All new HES material is PROPOSED planning documentation. The four product dossiers, complete reverse engineering, runtime adapters, simulator execution, firmware build, flashing, device operations and physical validation remain NOT RUN / NOT IMPLEMENTED.
+- Preserve every existing path, ID, taxonomy value, record, branch, PR, test, source and history. Expand additively; do not delete, bulk move, rename or overwrite.
+- Existing open drafts #7 (canonical ID collision) and #25 (3DCAP licensing/supply-chain review) are unrelated and must remain untouched.
+- Next: inspect actual current repository tree and namespace ownership; reconcile navigation/map; run exact-branch CI; open a reviewable draft PR; then begin primary-source research.
