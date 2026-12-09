@@ -83,7 +83,7 @@ components:
     evidence:
       - revision: 793f80dd37322447313a8a3a72c836795256ba15
         path: docs/ENGINEERING_ENABLEMENT/README.md
-        claim: PR #72 exact-head CI run 48420446167 passed registry validation, inventory, core tests, VES tests, frontend validation and graph export for the bounded 0.1.0 package.
+        claim: "PR #72 exact-head CI run 48420446167 passed registry validation, inventory, core tests, VES tests, frontend validation and graph export for the bounded 0.1.0 package."
     limitations: [No production security certification, no full ingestion/orchestration/federation runtime, no commercial license clearance]
   - id: YEE-CAP-008
     name: Repository Inventory and Coverage
