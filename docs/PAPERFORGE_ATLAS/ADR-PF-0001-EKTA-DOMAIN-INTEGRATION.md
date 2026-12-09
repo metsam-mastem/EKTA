@@ -1,6 +1,6 @@
 # ADR-PF-0001: Integrate PAPERFORGE as an EKTA Specialist Domain
 
-**Status:** PROPOSED — pending repository owner review  
+**Status:** ACCEPTED — owner authorization recorded 2026-12-10  
 **Date:** 2026-12-10  
 **Decision scope:** PAPERFORGE domain placement and data ownership
 
