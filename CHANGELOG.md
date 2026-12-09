@@ -73,3 +73,12 @@
 - Added JSON Schema-backed manifest validation, host tool detection and path-containment checks for workspace-scoped project creation.
 - Added unit tests for valid/invalid manifests, secret-field rejection, non-overwrite behavior, path escape rejection, engine registry and environment report shape.
 - Gradle project generation, actual Android builds, APK/AAB packaging, signing and additional engine adapters remain unimplemented.
+
+
+## Unreleased — PAPERFORGE ATLAS (2026-12-10)
+
+- Added PAPERFORGE as an additive EKTA specialist domain for paper, pulp, fibers, printing, color, inks, coatings, surfaces, packaging, testing, printed electronics, equipment and commercialization.
+- Added domain architecture, taxonomy crosswalk, material/process engineering, production, research, open-source, HSE, commercialization, workplan and continuity documentation.
+- Added proposed material and process JSON Schemas and ADR-PF-0001.
+- Registered the additive `paper-print-color-engineering` operational domain and mapped it to existing territories; no existing IDs or paths were removed.
+- No physical validation, industrial qualification, production runtime, legal standards review or market validation is claimed.

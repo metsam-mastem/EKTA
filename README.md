@@ -411,7 +411,7 @@ Multiple words are AND-matched. Query fields can be combined, for example:
 
 ### Taxonomy clarification
 
-EKTA now separates **26 top-level Engineering Territories** from **25 operational domain tags**. Territories are the navigation/portfolio layer; operational domains are more granular classification values. The explicit mapping is in [taxonomy/territories.yml](taxonomy/territories.yml), and domain identifiers remain in [taxonomy/domains.yml](taxonomy/domains.yml). This removes the earlier 22-vs-26 ambiguity without treating the two lists as interchangeable.
+EKTA now separates **26 top-level Engineering Territories** from **26 operational domain tags**. Territories are the navigation/portfolio layer; operational domains are more granular classification values. The explicit mapping is in [taxonomy/territories.yml](taxonomy/territories.yml), and domain identifiers remain in [taxonomy/domains.yml](taxonomy/domains.yml). This removes the earlier 22-vs-26 ambiguity without treating the two lists as interchangeable.
 
 
 ## Electronics Identification & Intelligence (EID)
@@ -465,3 +465,24 @@ EKTA Studio is the additive workbench architecture for navigating and developing
 - [Self-evolution governance](docs/EKTA_STUDIO/SELF_EVOLUTION_GOVERNANCE.md)
 
 **Status:** architecture foundation added on a feature branch. Full IDE, 2D/3D engines, AI autonomy and build adapters remain staged implementation work; see the roadmap and evidence requirements.
+
+
+## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
+
+PAPERFORGE is EKTA's additive specialist domain for paper and pulp, printing processes, color science, inks, coatings, packaging, surface engineering, printed electronics, testing and production systems.
+
+- [PAPERFORGE domain index](docs/PAPERFORGE_ATLAS/README.md)
+- [Domain architecture](docs/PAPERFORGE_ATLAS/ARCHITECTURE.md)
+- [Domain taxonomy](docs/PAPERFORGE_ATLAS/DOMAIN_TAXONOMY.md)
+- [Paper, pulp and fiber engineering](docs/PAPERFORGE_ATLAS/PAPER_AND_FIBER_ENGINEERING.md)
+- [Printing process engineering](docs/PAPERFORGE_ATLAS/PRINTING_PROCESS_ENGINEERING.md)
+- [Color, ink and coating engineering](docs/PAPERFORGE_ATLAS/COLOR_AND_INK_ENGINEERING.md)
+- [Prepress, postpress and production](docs/PAPERFORGE_ATLAS/PREPRESS_POSTPRESS_PRODUCTION.md)
+- [Testing, metrology and HSE](docs/PAPERFORGE_ATLAS/TESTING_METROLOGY_HSE.md)
+- [Research register](docs/PAPERFORGE_ATLAS/RESEARCH_REGISTER.md)
+- [Open-source software and equipment](docs/PAPERFORGE_ATLAS/OPEN_SOURCE_EQUIPMENT.md)
+- [Product engineering and commercialization](docs/PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
+- [Workplan and acceptance gates](docs/PAPERFORGE_ATLAS/WORKPLAN.md)
+- [ADR-PF-0001](docs/PAPERFORGE_ATLAS/ADR-PF-0001-EKTA-DOMAIN-INTEGRATION.md)
+
+**Maturity:** proposed domain architecture and initial source discovery. No production equipment, recipes, runtime adapter, industrial process or market validation is claimed.

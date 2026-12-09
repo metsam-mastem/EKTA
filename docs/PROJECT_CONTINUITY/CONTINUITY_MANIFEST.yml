@@ -29,6 +29,8 @@ canonical_entry_points:
   - "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
   - "docs/PROJECT_CONTINUITY/RECOVERY_RUNBOOK.md"
   - "docs/PROJECT_CONTINUITY/ORCHESTRATION_PLAN.md"
+  - "docs/PAPERFORGE_ATLAS/README.md"
+  - "docs/PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md"
 authority:
   canonical: "approved repository artifacts and verified evidence"
   non_canonical:
@@ -54,7 +56,25 @@ recovery:
 verification:
   last_verified_ci_run: 45305319405
   last_verified_ci_sha: "8453a2d179490969a5b2262c8d8e34ba957d3d5c"
-  latest_head_ci: "REQUIRES_RECHECK_AFTER_MANIFEST_REWRITE"
+  latest_head_ci: "PASS_ON_PAPERFORGE_HEAD"
+paperforge:
+  status: "PROPOSED"
+  integration: "additive_ekta_specialist_domain"
+  branch: "feat/paper-print-color-atlas-v0.1"
+  base_main_sha: "01dcfb4db44886120b742bc2d2938122e579169e"
+  domain_id: "paper-print-color-engineering"
+  documentation_baseline: "IMPLEMENTED_ON_FEATURE_BRANCH"
+  material_schema: "PROPOSED"
+  process_schema: "PROPOSED"
+  physical_validation: "NOT_RUN"
+  industrial_qualification: "NOT_RUN"
+  market_validation: "NOT_RUN"
+  pull_request: 65
+  pull_request_url: "https://github.com/metsam-mastem/EKTA/pull/65"
+  initial_ci_run: 48406452975
+  initial_ci_sha: "990a9597e9b5d9b6b8bdba6ed04919d06a66ebc0"
+  latest_ci_run: 48406723009
+  latest_ci_sha: "c230a34846f024e0d268944ffc61e82c357e221f"
 constraints:
   license: "undecided"
   hosted_database: "not_approved"

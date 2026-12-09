@@ -7,6 +7,7 @@ This directory contains durable project context intended to make EKTA resumable 
 - [Recovery runbook](RECOVERY_RUNBOOK.md) — clean clone, restore and chat-deletion procedure.
 - [Continuity manifest](CONTINUITY_MANIFEST.yml) — machine-readable entry points, constraints and verification state.
 - [Orchestration plan](ORCHESTRATION_PLAN.md) — dependency-aware work packages, parallel tracks and delivery gates.
+- [PAPERFORGE context and continuity handoff](../PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md) — architecture decisions, scope, research findings, maturity limits and next tasks for the paper/printing/color domain.
 
 The archive is a structured summary, not a verbatim transcript. Git history and approved project artifacts remain authoritative. Always refresh live branch, PR and CI status before resuming.
 
