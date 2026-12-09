@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/hardware-digital-twin.schema.json",
+  "title": "EKTA Hardware Digital Twin Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_key",
+    "schema_version",
+    "status",
+    "project_ref",
+    "revision",
+    "components",
+    "design",
+    "firmware",
+    "expected_behavior",
+    "simulation_runs",
+    "measurements",
+    "deltas",
+    "provenance"
+  ],
+  "properties": {
+    "record_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "MODELED",
+        "SIMULATED",
+        "ASSEMBLED",
+        "MEASURED",
+        "VERIFIED",
+        "RETIRED"
+      ]
+    },
+    "project_ref": {
+      "type": "string",
+      "pattern": "^EKTA-[A-Z]{3}-[0-9]{6}$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_ref",
+          "revision",
+          "evidence_refs"
+        ],
+        "properties": {
+          "component_ref": {
+            "type": "string",
+            "pattern": "^EKTA-[A-Z]{3}-[0-9]{6}$"
+          },
+          "manufacturer_part_number": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schematic_revision",
+        "pcb_revision"
+      ],
+      "properties": {
+        "schematic_revision": {
+          "type": "string"
+        },
+        "pcb_revision": {
+          "type": "string"
+        },
+        "schematic_artifact": {
+          "type": "string"
+        },
+        "pcb_artifact": {
+          "type": "string"
+        },
+        "netlist_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "interface_id",
+              "signal_type"
+            ],
+            "properties": {
+              "interface_id": {
+                "type": "string"
+              },
+              "signal_type": {
+                "enum": [
+                  "power",
+                  "analog",
+                  "digital",
+                  "clock",
+                  "rf",
+                  "mechanical",
+                  "thermal",
+                  "other"
+                ]
+              },
+              "voltage_min_v": {
+                "type": "number"
+              },
+              "voltage_max_v": {
+                "type": "number"
+              },
+              "current_limit_ma": {
+                "type": "number",
+                "minimum": 0
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NONE",
+            "DRAFT",
+            "BUILT",
+            "FLASHED",
+            "UNKNOWN"
+          ]
+        },
+        "source_revision": {
+          "type": "string"
+        },
+        "target_board": {
+          "type": "string"
+        },
+        "toolchain": {
+          "type": "string"
+        },
+        "build_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "build_evidence_ref": {
+          "type": "string"
+        },
+        "device_identity_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "expected_behavior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "acceptance_criteria"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "acceptance_criteria": {
+            "type": "string"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirement_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "simulation_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_ref",
+          "tool",
+          "tool_version",
+          "status",
+          "assumptions"
+        ],
+        "properties": {
+          "run_ref": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "tool_version": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "model_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "measurement_ref",
+          "status",
+          "method"
+        ],
+        "properties": {
+          "measurement_ref": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PLANNED",
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "calibration_evidence_ref": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "raw_data_ref": {
+            "type": "string"
+          },
+          "reviewer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "description",
+          "status"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "design_vs_simulation",
+              "simulation_vs_measurement",
+              "expected_vs_measured",
+              "revision_mismatch",
+              "missing_evidence",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "ACCEPTED_RISK",
+              "BLOCKING"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "revision_or_date"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "revision_or_date": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verdict": {
+          "enum": [
+            "ACCEPTED",
+            "REJECTED",
+            "CONDITIONAL",
+            "PENDING"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

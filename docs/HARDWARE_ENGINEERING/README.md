@@ -1,0 +1,171 @@
+# EKTA Hardware & Embedded Systems Engineering (HES)
+
+**Document ID:** EKTA-HES-CHARTER-0001  
+**Status:** PROPOSED — architecture and research baseline  
+**Parent:** EKTA  
+**Work branch:** `feat/hardware-embedded-engineering-continuity`  
+**Created:** 2026-12-09
+
+## 1. Purpose
+
+HES is a proposed specialist engineering workstream within EKTA. It connects electronics knowledge, component intelligence, circuit design, PCB engineering, simulation, firmware, embedded Linux, device interaction, testing, measurement, and engineering evidence.
+
+HES is not a new independent knowledge repository and is not a plan to rewrite Altium Designer, Proteus, Arduino or Raspberry Pi software. It is an EKTA-owned knowledge and workflow layer that interoperates with mature tools through explicit, replaceable adapters.
+
+## 2. Product thesis
+
+The intended lifecycle is:
+
+`Question → Requirements → Architecture → Component Selection → Schematic → Simulation → PCB → Firmware → Build → Flash → Test → Measure → Verify → Learn`
+
+The lifecycle is iterative. A failed simulation, an unavailable component, a board revision, or a measurement that contradicts a model returns to the appropriate research/design stage. No failure or rejected hypothesis is silently discarded.
+
+## 3. Scope
+
+HES covers:
+- Electronics fundamentals, analog/digital/mixed-signal and power electronics.
+- Components, packages, markings, datasheets, pinouts and component provenance.
+- Circuit architecture, schematic capture and design-rule constraints.
+- PCB stack-up, footprints, placement, routing, manufacturing outputs and DFM/DFT.
+- Circuit simulation, mixed-signal simulation and co-simulation.
+- MCU, MPU, FPGA and embedded compute platforms.
+- Firmware, bootloaders, board support, HAL, drivers, RTOS and embedded Linux.
+- Arduino development ecosystem and Raspberry Pi hardware/software ecosystem.
+- Instrumentation, signal acquisition, signal processing, hardware-in-the-loop and validation.
+- Hardware/software interfaces, versioned design artifacts and digital-twin representations.
+
+Out of scope for the initial slice:
+- Reimplementation of commercial EDA or simulation products.
+- Unattended electrical actuation or flashing of physical devices.
+- Automatic approval of component identity, safety, electrical ratings or design correctness.
+- Unlicensed redistribution of vendor software, libraries, models, datasheets or project assets.
+- Claims of complete reverse engineering without evidence and bounded scope.
+
+## 4. Relationship to existing EKTA
+
+HES is subordinate to EKTA's approved identity, governance, taxonomy, stable-ID policy, source hierarchy, evidence model, continuity protocol and four workspaces.
+
+It must reuse, not fork:
+- The 26 engineering territories and existing operational domains.
+- Existing engineering layers and knowledge-type registries.
+- EID for evidence-led electronic component identification.
+- Semiconductor atlas for device and semiconductor knowledge.
+- Existing source, claim, decision, test and evidence conventions.
+- EKTA Studio's proposed tool-adapter model.
+- Existing orchestration, repository maps, schemas and validators.
+
+HES does not create a parallel master taxonomy or a second component identity system. HES may define specialist schemas only where they add domain-specific fields and link to existing canonical records.
+
+## 5. Core capabilities (target architecture, not current implementation claims)
+
+1. **Component Intelligence** — normalized component records, manufacturer identity, package, markings, datasheets, lifecycle and evidence; reuse EID.
+2. **Circuit Architect** — circuit requirements, functional blocks, netlists, interfaces, constraints and design rationale.
+3. **PCB Engineering** — board stack-up, footprint mapping, placement/routing constraints, ERC/DRC and manufacturing package traceability.
+4. **Simulation Orchestrator** — simulator discovery, model/library management, reproducible jobs, input manifests and result ingestion.
+5. **Firmware Factory** — board/core/package selection, source, dependency lock, build, upload and serial/debug workflows.
+6. **Device & Edge Manager** — device inventory, OS/image metadata, GPIO and bus capabilities, connection state and remote job handoff.
+7. **Signal Intelligence** — sampling, filtering, transforms, spectral/time-domain analysis, calibration, uncertainty and hardware/software partitioning.
+8. **Verification & Test** — requirements-to-design-to-test traceability, SIL/PIL/HIL, test fixtures, measurements, anomalies and acceptance.
+9. **Hardware Digital Twin** — version-linked model of components, connectivity, firmware, board revisions, expected behavior and observed measurements.
+10. **Engineering Knowledge Graph** — typed links across concepts, requirements, components, designs, simulation runs, firmware builds, devices, tests, evidence and decisions.
+
+## 6. Four tool ecosystems
+
+| Ecosystem | Primary role in HES | Candidate integration boundary |
+|---|---|---|
+| Altium Designer | Schematic, PCB, libraries, rules, manufacturing outputs | Native project/file exchange; documented scripting/API/SDK only where licensed and available; export/import adapters |
+| Proteus Design Suite | Circuit and MCU-oriented simulation; ISIS/ARES workflows | Documented project formats and automation interfaces; controlled export/result ingestion; manual handoff if no supported API |
+| Arduino | MCU board/core/package/library/build/upload ecosystem | Arduino CLI and documented package/index formats; build/upload adapters with explicit device permission |
+| Raspberry Pi | SBC hardware, Raspberry Pi OS/Linux, GPIO and edge runtime | SSH/local agent, OS/device inventory, documented GPIO and bus interfaces, reproducible provisioning |
+
+The table identifies research targets, not verified integration support. Each capability must be checked against the exact product edition/version, operating system, license and documentation.
+
+## 7. Integration principles
+
+- **Integrate, don't monolithize:** preserve mature external engines and their native project formats.
+- **Local-first:** core knowledge and workflows remain usable from a local clone; cloud APIs are optional.
+- **Replaceable adapters:** no subsystem depends on one vendor-specific adapter contract.
+- **Git is canonical:** source designs, manifests, schemas, decisions and text-based evidence are versioned in Git; binary artifacts use documented size/storage policy and content hashes.
+- **Provenance by default:** every imported model, library, datasheet, generated artifact and test result records origin, version, license and hash where possible.
+- **Evidence before status:** proposed design, simulated design, built board and physically verified board are distinct states.
+- **Human approval for hardware actions:** flashing, programming, energizing, calibration, destructive writes and publication require explicit capability grants and safe procedures.
+- **No destructive expansion:** add paths and capabilities; preserve prior records, identifiers, files and history.
+
+## 8. Maturity vocabulary
+
+- `PROPOSED`: architectural idea awaiting review.
+- `RESEARCHED`: source review recorded, but no working adapter necessarily exists.
+- `IMPLEMENTED`: code or documents exist.
+- `VERIFIED`: a named test passed on an exact commit and environment.
+- `VALIDATED`: acceptance criteria met in recorded conditions.
+- `NOT_RUN`: test or real-device action not performed.
+- `BLOCKED`: external dependency, permission, hardware or licensing gate prevents progress.
+
+A successful documentation CI run does not mean an EDA adapter, simulator, firmware build or physical device has been tested.
+
+## 9. Initial acceptance criteria
+
+- HES is discoverable from EKTA navigation and continuity materials.
+- EID and semiconductor records remain the authoritative sources for their current domains.
+- All four tool ecosystems have bounded research dossiers and source registers.
+- Adapter contracts declare capabilities, permissions, formats, versions, health, cancellation, outputs and evidence.
+- No proprietary software or unlicensed asset is redistributed.
+- At least one end-to-end demonstration is selected only after research and safety review.
+- Every claimed execution result is reproducible from a manifest and linked evidence.
+- Existing repository paths, IDs, records and open PRs remain intact.
+
+## 10. Immediate next steps
+
+1. Complete repository-wide HES/EID/semiconductor/Studio crosswalk and namespace review.
+2. Research Altium, Proteus, Arduino and Raspberry Pi independently from primary sources.
+3. Record supported and unsupported automation interfaces by version/edition.
+4. Define the HES domain data model and typed traceability contract.
+5. Select one safe, low-voltage, low-complexity pilot only after source and safety review.
+6. Implement read-only inventory and project inspection before write/execute adapters.
+7. Add CI validators and regression tests before enabling any physical-device operation.
+
+## 11. Non-goals and unresolved decisions
+
+- HES name and exact identifier allocation remain proposed until namespace scan and owner review.
+- Whether a new top-level `projects/hes/` path is necessary remains open; the existing physical tree must be inspected first.
+- Altium/Proteus exact versions, OS support, API entitlements and file-format contracts remain to be researched.
+- Arduino board/package and Raspberry Pi model/OS baselines remain unspecified.
+- No simulator or EDA tool is selected as the single source of truth.
+- License of the EKTA repository remains undecided; no redistribution permission is implied.
+
+## 12. Related EKTA authorities
+
+- [Master handoff](../MASTER_HANDOFF.md)
+- [Unified architecture](../UNIFIED_ARCHITECTURE.md)
+- [Repository map](../REPOSITORY_MAP.md)
+- [EKTA Studio adapter strategy](../EKTA_STUDIO/TOOL_ADAPTERS.md)
+- [EID](../../encyclopedia/electronics/eid/README.md)
+- [Semiconductor atlas](../semiconductor-atlas/)
+- [Agent operating contract](../../AGENTS.md)
+
+
+## 13. Initial research dossiers
+
+A first official-documentation pass has now been captured in separate files:
+- [Altium Designer dossier](ALTIUM_DESIGNER_DOSSIER.md)
+- [Proteus Design Suite dossier](PROTEUS_DOSSIER.md)
+- [Arduino ecosystem dossier](ARDUINO_DOSSIER.md)
+- [Raspberry Pi ecosystem dossier](RASPBERRY_PI_DOSSIER.md)
+- [Primary source register](SOURCE_REGISTER.md)
+
+These are initial, bounded source reviews. They are not complete reverse engineering, product installation tests, adapter implementations or independent performance validation.
+
+
+## 14. Expanded HES architecture and intelligence links
+
+- [Integrated engineering lifecycle](INTEGRATED_LIFECYCLE.md)
+- [Nine-subsystem catalog and Hardware Digital Twin](MODULE_CATALOG.md)
+- [EKTA understanding model](../EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md)
+- [Plugin orchestration control plane](../PLUGIN_ORCHESTRATION/README.md)
+- [Seven parallel workstreams](../../orchestration/HES_PARALLEL_WORKSTREAMS.yml)
+
+The seven tracks are recorded as separate but coordinated work packages. Plugin orchestration supplies dependency-aware planning; it does not yet execute vendor adapters or physical-device operations.
+
+## 15. Machine-readable digital twin contract
+
+The proposed Hardware Digital Twin data contract is defined in [hardware-digital-twin.schema.json](../../schemas/hardware-digital-twin.schema.json). It is revision-aware and keeps expected behavior, simulation, firmware, physical measurement, deltas and provenance distinct. No canonical HES ID prefix is allocated by this schema.

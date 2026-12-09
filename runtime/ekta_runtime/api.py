@@ -239,3 +239,47 @@ def workspace_download_backup(filename: str):
     if target.parent != workspace.backup_root.resolve() or target.suffix != ".zip" or not target.is_file():
         raise HTTPException(status_code=404, detail="Backup not found")
     return FileResponse(target, filename=target.name, media_type="application/zip")
+
+
+# Plugin orchestration — read-only registry and deterministic plan preview.
+from .plugin_orchestrator import PluginRegistry, PluginRegistryError, WorkflowPlanner
+import json
+from jsonschema import ValidationError, validate
+
+plugin_registry = PluginRegistry(DEFAULT_ROOT)
+
+
+@app.get("/api/v1/plugins", tags=["plugins"])
+def list_plugins() -> dict:
+    try:
+        plugins = plugin_registry.load()
+    except PluginRegistryError as exc:
+        raise HTTPException(status_code=503, detail="Plugin registry validation failed") from exc
+    return {
+        "items": list(plugins.values()),
+        "count": len(plugins),
+        "execution_enabled": False,
+        "policy": "deny_by_default",
+    }
+
+
+@app.post("/api/v1/plugins/plan", tags=["plugins"])
+def preview_plugin_workflow(payload: dict) -> dict:
+    try:
+        schema_path = DEFAULT_ROOT / "schemas" / "plugin-workflow.schema.json"
+        workflow_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validate(instance=payload, schema=workflow_schema)
+        tasks = payload["tasks"]
+        plugins = plugin_registry.load()
+        # The HTTP caller cannot self-assert grants or approvals. Until an
+        # authenticated authorization service exists, all requested actions
+        # are previewed without grants and therefore remain blocked.
+        return WorkflowPlanner(plugins).plan(
+            tasks,
+            granted_capabilities=set(),
+            approved_task_ids=set(),
+        )
+    except (OSError, ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid plugin workflow or workflow schema") from exc
+    except PluginRegistryError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
