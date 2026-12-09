@@ -106,3 +106,16 @@ These are scoped foundations and assets, not a blanket production-readiness clai
 - PR #9 collaboration atlas: closed unmerged as a PR; its files are present on main through later integration history.
 
 Historical entries remain unchanged. Refresh GitHub state before any later merge decision.
+
+
+### Complete Git-tree comparison correction — 2026-12-09
+
+A complete recursive Git Trees API comparison (both trees reported `truncated=false`) is now available for baseline `c5868113dd3044837d840b29a588fd1a59b70e90` versus main `12ef205ec82b8534a96641461307a842a7313421`. This supersedes the earlier capped Compare API path-count interpretation:
+
+- Baseline tree: 90 blobs; current tree: 420 blobs.
+- **330 new file paths, 0 deleted file paths, 17 modified file paths, 73 unchanged file paths.**
+- **347 changed file paths in total**; net tracked-file growth +330.
+- The 300 Compare API entries were capped; the +17,270/-11 line sums remain partial and must not be used as complete line totals.
+- This is a path/blob-SHA comparison, not a semantic review of every changed file. No path-level deletions were observed; content-level semantic preservation still requires review.
+
+See [complete Git-tree diff census](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md).
