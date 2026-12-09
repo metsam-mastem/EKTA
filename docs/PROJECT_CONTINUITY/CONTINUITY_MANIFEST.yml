@@ -29,6 +29,12 @@ canonical_entry_points:
   - "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
   - "docs/PROJECT_CONTINUITY/RECOVERY_RUNBOOK.md"
   - "docs/PROJECT_CONTINUITY/ORCHESTRATION_PLAN.md"
+  - "docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md"
+  - "docs/HARDWARE_ENGINEERING/README.md"
+  - "docs/HARDWARE_ENGINEERING/ARCHITECTURE.md"
+  - "docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md"
+  - "docs/HARDWARE_ENGINEERING/DECISIONS.md"
+  - "docs/HARDWARE_ENGINEERING/ROADMAP.md"
 authority:
   canonical: "approved repository artifacts and verified evidence"
   non_canonical:
@@ -61,3 +67,30 @@ constraints:
   destructive_migrations: "not_approved"
   merge_without_owner_approval: false
   merge_unrelated_projects: false
+
+
+# Additive workstream context; historical continuity fields above are retained.
+current_workstream:
+  name: "Hardware & Embedded Systems Engineering (HES)"
+  status: "PROPOSED"
+  branch: "feat/hardware-embedded-engineering-continuity"
+  base_branch: "main"
+  base_sha: "01dcfb4db44886120b742bc2d2938122e579169e"
+  archive: "docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md"
+  charter: "docs/HARDWARE_ENGINEERING/README.md"
+  architecture: "docs/HARDWARE_ENGINEERING/ARCHITECTURE.md"
+  research_plan: "docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md"
+  decisions: "docs/HARDWARE_ENGINEERING/DECISIONS.md"
+  roadmap: "docs/HARDWARE_ENGINEERING/ROADMAP.md"
+  preservation_policy: "ADD_ONLY_NO_DELETIONS_OR_RENAMES"
+  integration_policy: "SHARED_EKTA_KNOWLEDGE_CORE_WITH_SEPARATE_REPLACEABLE_TOOL_ADAPTERS"
+  target_ecosystems:
+    - "Altium Designer"
+    - "Proteus Design Suite"
+    - "Arduino"
+    - "Raspberry Pi"
+  verification:
+    branch_ci: "NOT_RUN"
+    product_reverse_engineering: "NOT_RUN"
+    runtime_adapters: "NOT_IMPLEMENTED"
+    physical_device_validation: "NOT_RUN"
