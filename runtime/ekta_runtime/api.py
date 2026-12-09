@@ -239,3 +239,45 @@ def workspace_download_backup(filename: str):
     if target.parent != workspace.backup_root.resolve() or target.suffix != ".zip" or not target.is_file():
         raise HTTPException(status_code=404, detail="Backup not found")
     return FileResponse(target, filename=target.name, media_type="application/zip")
+
+
+# Plugin orchestration — read-only registry and deterministic plan preview.
+from .plugin_orchestrator import PluginRegistry, PluginRegistryError, WorkflowPlanner
+
+plugin_registry = PluginRegistry(DEFAULT_ROOT)
+
+
+@app.get("/api/v1/plugins", tags=["plugins"])
+def list_plugins() -> dict:
+    try:
+        plugins = plugin_registry.load()
+    except PluginRegistryError as exc:
+        raise HTTPException(status_code=503, detail="Plugin registry validation failed") from exc
+    return {
+        "items": list(plugins.values()),
+        "count": len(plugins),
+        "execution_enabled": False,
+        "policy": "deny_by_default",
+    }
+
+
+@app.post("/api/v1/plugins/plan", tags=["plugins"])
+def preview_plugin_workflow(payload: dict) -> dict:
+    tasks = payload.get("tasks", [])
+    if not isinstance(tasks, list) or len(tasks) > 200:
+        raise HTTPException(status_code=400, detail="tasks must be a list of at most 200 items")
+    grants = payload.get("granted_capabilities", [])
+    approvals = payload.get("approved_task_ids", [])
+    if not isinstance(grants, list) or not all(isinstance(item, str) for item in grants):
+        raise HTTPException(status_code=400, detail="granted_capabilities must be a string list")
+    if not isinstance(approvals, list) or not all(isinstance(item, str) for item in approvals):
+        raise HTTPException(status_code=400, detail="approved_task_ids must be a string list")
+    try:
+        plugins = plugin_registry.load()
+        return WorkflowPlanner(plugins).plan(
+            tasks,
+            granted_capabilities=set(grants),
+            approved_task_ids=set(approvals),
+        )
+    except PluginRegistryError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
