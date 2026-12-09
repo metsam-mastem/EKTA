@@ -25,3 +25,4 @@ domains:
   - {id: testing-verification-validation-quality, label: Testing, Verification, Validation, and Quality Engineering, status: proposed}
   - {id: workflow-process-engineering, label: Workflow and Process Engineering, status: proposed}
   - {id: documentation-standards-governance, label: Documentation, Standards, and Engineering Governance, status: proposed}
+  - {id: paper-print-color-engineering, label: Paper, Printing, Color, and Surface Engineering, status: proposed}
