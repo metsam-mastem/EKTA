@@ -73,3 +73,24 @@ The Compare API changed-file array has a 300-entry ceiling. The audit's 300 retu
 ### GitHub Docs integration state correction — 2026-12-09
 
 Although PR #8 is CLOSED / NOT MERGED, its source-integration artifacts are present on current main: `EKTA-SRC-000009`, research register, taxonomy crosswalk, source registry index, integration document, intake workflow and navigation links. Full documentation download and concept extraction remain NOT RUN. The exact later carrying commit has not yet been isolated.
+
+
+---
+
+## Latest live reconciliation — 2026-12-09
+
+**Main SHA:** `888b8a6befa7e4bb64fa903336019146485fedbd`  
+**Comparison baseline:** `c5868113dd3044837d840b29a588fd1a59b70e90`
+
+A full recursive Git Trees API comparison was run at both exact commits; neither response was truncated:
+
+- Baseline: 90 tracked file blobs; current: 420.
+- **330 added paths, 0 deleted paths, 17 modified paths, 73 unchanged paths.**
+- **347 changed file paths total**; net tracked-file growth +330.
+- Compare API's 300 returned file entries were capped; its +17,270/-11 line sums remain partial and are not complete line totals.
+- 54 commits ahead / 0 behind.
+- Current tree: 498 entries.
+
+The full census is recorded in [EKTA repository tree diff audit](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md). This is a path/blob-SHA comparison, not semantic review of every changed file.
+
+Current PR disposition: #50, #51 and #53 merged; #7 and #25 remain open/draft/blocked. PRs #52, #54 and #55 were closed unmerged because their snapshot branches became stale or their measurement interpretation required correction. PR #9 is closed unmerged as a PR, but collaboration assets are present on main.
