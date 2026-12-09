@@ -83,3 +83,36 @@ constraints:
   destructive_migrations: "not_approved"
   merge_without_owner_approval: false
   merge_unrelated_projects: false
+
+
+# Additive live baseline — 2026-12-10
+current_hes_plugin_baseline:
+  status: "MERGED_DOCUMENTATION_AND_PLAN_ONLY_RUNTIME"
+  main_sha: "6bf2420022d3d9a479bc69af70f52cf81184eea9"
+  hes:
+    documentation: "MERGED"
+    product_reverse_engineering: "PARTIAL_PUBLIC_DOCUMENTATION_REVIEW"
+    runtime_adapters: "NOT_IMPLEMENTED"
+    physical_validation: "NOT_RUN"
+  plugin_orchestration:
+    registry_and_dag_plan_preview: "IMPLEMENTED"
+    api: "READ_ONLY_INVENTORY_AND_PLAN_PREVIEW"
+    external_code_execution: false
+    authenticated_grant_service: "NOT_IMPLEMENTED"
+    sandbox: "NOT_IMPLEMENTED"
+    persistent_job_queue: "NOT_IMPLEMENTED"
+    hardware_operations: false
+  merged_prs:
+    - number: 70
+      merge_sha: "8fbaa661f9fbaaa1494bee75f229664a4a80178d"
+      exact_head_ci_run: 48417262833
+      exact_head_ci: "SUCCESS"
+    - number: 71
+      merge_sha: "6bf2420022d3d9a479bc69af70f52cf81184eea9"
+      exact_head_ci_run: 48419174405
+      exact_head_ci: "SUCCESS"
+  reconciliation:
+    pr_64: "OPEN_DRAFT_STALE_BRANCH_DO_NOT_MERGE_AS_IS"
+    pr_7: "OPEN_DRAFT_BLOCKED_ARCHIVE_PROVENANCE_AND_ID_COLLISION"
+    pr_25: "OPEN_DRAFT_BLOCKED_LICENSE_OWNERSHIP_AND_SUPPLY_CHAIN"
+  preservation: "ADDITIVE_ONLY_NO_DELETIONS_OR_RENAMES"

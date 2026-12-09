@@ -75,3 +75,15 @@ Update canonical registers and handoff with:
 - next three to ten actionable steps.
 
 A clean-clone agent must be able to continue without access to the previous chat.
+
+
+## HES and plugin orchestration — current mainline onboarding
+
+For HES and plugin work, start with the merged mainline artifacts:
+1. `docs/HARDWARE_ENGINEERING/README.md` and `ARCHITECTURE.md`.
+2. `docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md` and `MODULE_CATALOG.md`.
+3. `docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md`, the four vendor dossiers and `SOURCE_REGISTER.md`.
+4. `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md`.
+5. `docs/PLUGIN_ORCHESTRATION/README.md`, plugin schemas, `orchestration/plugins.yml` and `runtime/ekta_runtime/plugin_orchestrator.py`.
+
+PR #70 and PR #71 are merged. PR #64 is a stale draft and must not be merged as-is; its unique continuity/navigation material is being reconciled separately. Keep plugin execution disabled until authenticated grants, approval records, sandboxing, audit and recovery are implemented and tested. Hardware operations remain out of scope for the current runtime.

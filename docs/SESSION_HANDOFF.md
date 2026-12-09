@@ -37,3 +37,20 @@ The archive is a structured summary of available context, not a verbatim raw Cha
 ## Latest manifest correction — verification pending
 
 The latest continuity manifest was rewritten in commit `7577f43f20de2ec166257a79cc2a238fea79c470` after CI run 45305440281 exposed duplicate/mis-indented YAML keys. The corrected content was parsed with PyYAML, but CI has not yet been observed on that exact head. Previous full CI pass 45305319405 applies to `8453a2d179490969a5b2262c8d8e34ba957d3d5c`, not the later manifest rewrite. Re-run/inspect CI before treating the current head as verified.
+
+
+## HES / Plugin Orchestration — current continuation handoff (2026-12-10)
+
+**Main SHA:** `6bf2420022d3d9a479bc69af70f52cf81184eea9`  
+**Merged foundation:** PR #70 (`8fbaa661f9fbaaa1494bee75f229664a4a80178d`) and PR #71 (`6bf2420022d3d9a479bc69af70f52cf81184eea9`).  
+**Exact-head CI:** PR #70 run 48417262833 PASS; PR #71 run 48419174405 PASS. Post-merge main CI has not yet been observed.
+
+The HES domain documents and plan-only plugin orchestration are present on main. The plugin API exposes inventory and plan preview only; execution remains disabled/deny-by-default. No vendor application automation, authenticated grant service, sandbox, persistent job queue, firmware flashing, GPIO/device control or physical validation is claimed.
+
+**Next safe actions:**
+1. Reconcile only unique continuity/navigation changes from PR #64 onto a fresh mainline branch; never merge its stale branch wholesale.
+2. Run current-main CI and exact-head CI for every follow-up PR.
+3. Expand version-specific primary-source evidence for each HES ecosystem; keep claims bounded to verified sources.
+4. Design authenticated authorization, scoped approvals, immutable event ledger and sandbox before enabling any plugin execution.
+5. Verify clean-clone startup and independent backup/restore in a separate environment.
+6. Keep PR #7 blocked on archive provenance/ID collision and PR #25 blocked on upstream license/ownership/supply-chain review.

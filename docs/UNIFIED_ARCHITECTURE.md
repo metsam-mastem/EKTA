@@ -205,3 +205,12 @@ This architecture baseline is accepted for integration review when:
 - [Context continuity](CONTEXT_CONTINUITY.md)
 - [UMSF model specification](../architecture/umsf/MODEL_SPEC.md)
 - [Latest repository audit](audits/EKTA_REPOSITORY_AUDIT_2026-12-07.md)
+
+
+## HES and plugin orchestration integration boundary
+
+HES is a specialist engineering workstream over the shared EKTA semantic, taxonomy, EID, semiconductor and evidence foundations. It does not own a parallel component identity system. Altium Designer, Proteus, Arduino and Raspberry Pi remain independent external ecosystems behind replaceable adapters.
+
+Plugin orchestration is a separate capability-aware control plane from repository/workstream orchestration. The merged implementation provides declarative registry validation, workflow schema validation, DAG/cycle checks, deterministic parallel-wave planning and read-only inventory/plan APIs. It does not execute external code. No authenticated grant service, sandbox, persistent queue/event journal, vendor adapter execution, firmware flashing, GPIO, power control or physical measurement is currently enabled.
+
+The HES/plugin documentation baseline was merged through PR #70 and PR #71. Exact-head CI passed for both PR heads; this does not establish post-merge main CI or production readiness. Preserve these maturity distinctions in product and operator documentation.
