@@ -6,6 +6,7 @@ processes, accesses devices, writes project files, or grants capabilities.
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 from pathlib import Path
 from typing import Any
 
@@ -40,7 +41,7 @@ class PluginRegistry:
         if not isinstance(entries, list):
             raise PluginRegistryError("Registry 'plugins' must be a list")
         try:
-            schema = __import__("json").loads(self.schema_path.read_text(encoding="utf-8"))
+            schema = json.loads(self.schema_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             raise PluginRegistryError("Plugin manifest schema is missing or invalid") from exc
         plugins: dict[str, dict[str, Any]] = {}
