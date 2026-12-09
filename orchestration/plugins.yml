@@ -1,0 +1,121 @@
+registry_version: "0.1.0"
+policy:
+  default_status: "research_only"
+  execution_default: "deny"
+  dynamic_code_loading: false
+  require_explicit_capability_grants: true
+  require_human_approval_for: [EDIT, FLASH, DEVICE_CONTROL, PUBLISH]
+  high_risk_permissions: [filesystem.write, process.spawn, network.access, serial.access, usb.access, gpio.access, device.flash, device.power, secrets.read]
+plugins:
+  - plugin_id: "altium.designer.adapter"
+    version: "0.1.0"
+    name: "Altium Designer Adapter"
+    description: "Future read-only discovery and supported project metadata/export integration."
+    kind: "adapter"
+    status: "research_only"
+    owner: "EKTA HES"
+    license: "Proprietary external dependency; no redistribution"
+    tool_versions: []
+    platforms: ["windows"]
+    capabilities: [DISCOVER, INSPECT, EXPORT]
+    permissions: [filesystem.read]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 120
+    evidence_required: true
+    notes: "No adapter code or Altium SDK execution is implemented."
+  - plugin_id: "proteus.design-suite.adapter"
+    version: "0.1.0"
+    name: "Proteus Design Suite Adapter"
+    description: "Future project inspection and controlled simulation integration."
+    kind: "adapter"
+    status: "research_only"
+    owner: "EKTA HES"
+    license: "Proprietary external dependency; no redistribution"
+    tool_versions: []
+    platforms: ["windows"]
+    capabilities: [DISCOVER, INSPECT, SIMULATE, EXPORT]
+    permissions: [filesystem.read]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 1800
+    evidence_required: true
+    notes: "Simulation capability is a target only; no execution adapter is available."
+  - plugin_id: "arduino.cli.adapter"
+    version: "0.1.0"
+    name: "Arduino CLI Adapter"
+    description: "Future board discovery and reproducible build integration; upload remains gated."
+    kind: "adapter"
+    status: "research_only"
+    owner: "EKTA HES"
+    license: "External tool; verify exact distribution and package licenses"
+    tool_versions: []
+    platforms: [windows, linux, macos]
+    capabilities: [DISCOVER, INSPECT, BUILD, TEST, FLASH]
+    permissions: [filesystem.read, process.spawn, serial.access, device.flash]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 900
+    evidence_required: true
+    notes: "Build and flash are distinct capabilities; flashing is not enabled by this registry."
+  - plugin_id: "raspberry-pi.edge.adapter"
+    version: "0.1.0"
+    name: "Raspberry Pi Edge Adapter"
+    description: "Future model/OS inventory and edge runtime integration."
+    kind: "adapter"
+    status: "research_only"
+    owner: "EKTA HES"
+    license: "External platform/software; evaluate per component"
+    tool_versions: []
+    platforms: [linux, raspberry-pi-os]
+    capabilities: [DISCOVER, INSPECT, BUILD, TEST, MEASURE, DEVICE_CONTROL]
+    permissions: [filesystem.read, network.access, gpio.access, usb.access]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 900
+    evidence_required: true
+    notes: "Read-only inventory is a future first milestone; GPIO/device control is not enabled."
+  - plugin_id: "ekta.knowledge.core"
+    version: "0.1.0"
+    name: "EKTA Knowledge Core"
+    description: "Read-only access to canonical concepts, taxonomy, graph and evidence indexes."
+    kind: "service"
+    status: "available"
+    owner: "EKTA"
+    license: "Repository license status is unresolved; internal source use only until resolved."
+    tool_versions: ["EKTA Runtime 0.2.x"]
+    platforms: ["python>=3.11"]
+    capabilities: [DISCOVER, INSPECT, VIEW]
+    permissions: [filesystem.read]
+    dependencies: []
+    execution_mode: "metadata_only"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 30
+    evidence_required: true
+  - plugin_id: "ekta.hes.workflow-planner"
+    version: "0.1.0"
+    name: "EKTA HES Workflow Planner"
+    description: "Deterministic dependency and capability planner; planning only."
+    kind: "service"
+    status: "available"
+    owner: "EKTA HES"
+    license: "Repository license status is unresolved; internal source use only until resolved."
+    tool_versions: ["EKTA Runtime 0.2.x"]
+    platforms: ["python>=3.11"]
+    capabilities: [INSPECT, VIEW]
+    permissions: []
+    dependencies: ["ekta.knowledge.core"]
+    execution_mode: "metadata_only"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 30
+    evidence_required: true
