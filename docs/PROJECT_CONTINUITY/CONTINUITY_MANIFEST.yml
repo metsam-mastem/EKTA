@@ -99,3 +99,24 @@ current_workstream:
     product_reverse_engineering: "NOT_RUN"
     runtime_adapters: "NOT_IMPLEMENTED"
     physical_device_validation: "NOT_RUN"
+
+
+# Additive 2026-12-09 HES and plugin orchestration context.
+current_plugin_orchestration:
+  status: "IMPLEMENTED_PLANNING_FOUNDATION"
+  architecture: "DECLARATIVE_REGISTRY_AND_CAPABILITY_AWARE_DAG_PLANNER"
+  docs: "docs/PLUGIN_ORCHESTRATION/README.md"
+  manifest_schema: "schemas/plugin-manifest.schema.json"
+  registry: "orchestration/plugins.yml"
+  parallel_workstreams: "orchestration/HES_PARALLEL_WORKSTREAMS.yml"
+  runtime: "runtime/ekta_runtime/plugin_orchestrator.py"
+  tests: "tests/test_plugin_orchestrator.py"
+  api:
+    registry: "GET /api/v1/plugins"
+    plan_preview: "POST /api/v1/plugins/plan"
+  execution_enabled: false
+  dynamic_code_loading: false
+  external_adapters: "RESEARCH_ONLY"
+  sandbox: "NOT_IMPLEMENTED"
+  persistent_queue: "NOT_IMPLEMENTED"
+  hardware_operations: "NOT_ENABLED"
