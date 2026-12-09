@@ -133,3 +133,10 @@ Staging paths are included in identity indexing. Unit tests prove a staged recor
 The scan recognizes EKTA-prefixed identifiers and resolves references against canonical declarations plus explicit registry/index registrations. It does not replace domain-specific validators for EID, UPDS, orchestration or organization IDs, and it does not scan binary content. Fixture files are read as tracked text but excluded from canonical identity uniqueness to avoid treating test/template examples as production records.
 
 The same PR fixes `docs/REPOSITORY_INTEGRATION_MAP.yml`: a duplicate trailing JAF block made the file invalid YAML. The duplicate is preserved as commented historical text, the active JAF area is singular, and its authority statement now matches the implemented CLI boundary. A regression test validates YAML parsing and uniqueness.
+
+
+## Final integrated status — PR #62
+
+PR #62 is merged as `bb75720e8d69a39c835eba6e2130926df4b2443d`. Exact post-merge CI run `48378007692` completed SUCCESS. The deterministic identifier/reference scan is now integrated into CI in strict mode. Mainline result: 72 unique EKTA declarations, 168 references, zero duplicate declarations, zero unresolved references and zero JSON/YAML parse errors. The 17-path semantic review and the two corrective changes remain as recorded above; the added integration-map YAML correction is separately tested.
+
+The known `EKTA-CON-000008` collision remains confined to the open PR #7 candidate branch and is not silently resolved by changing the canonical concept ID. PR #25 remains blocked by external rights/supply-chain review.
