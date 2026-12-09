@@ -17,3 +17,20 @@
 
 
 15. **Latest manifest CI:** corrected manifest at commit `7577f43f20de2ec166257a79cc2a238fea79c470` parses as YAML, but no full CI pass has been observed on that exact head after the prior manifest-format failure.
+
+
+---
+
+## Corrected live issue reconciliation — 2026-12-09 (after PR #51)
+
+PR #51 established that GitHub Compare API returns at most 300 changed-file entries. Therefore the 300 observed paths and +17,270/-11 sums are partial observations, not exhaustive totals. The 54 commits ahead / 0 behind is the reliable commit comparison. A complete changed-file inventory requires clone/tree-based comparison.
+
+Current operational references:
+- PR #23 and #8: CLOSED / unmerged; not active.
+- PR #9: CLOSED / unmerged as a PR; collaboration assets are present on main.
+- PR #50 and #51: MERGED.
+- PR #52: CLOSED / unmerged because its state report used the capped counts as totals; corrected snapshot is being prepared from current main.
+- PR #7: OPEN / Draft / BLOCKED by incomplete archive transfer, canonical ID collision and provenance/license review.
+- PR #25: OPEN / Draft / BLOCKED by branch divergence and upstream ownership/license/supply-chain review.
+
+Never merge #7 or #25 as-is. Preserve their original branches, source archives, submodule pin and evidence.
