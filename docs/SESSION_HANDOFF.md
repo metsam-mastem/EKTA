@@ -51,3 +51,11 @@ The HES charter, architecture, research plan, proposed decisions and roadmap hav
 The proposal integrates HES into EKTA's shared knowledge/evidence core and keeps Altium, Proteus, Arduino and Raspberry Pi as separate external ecosystems behind replaceable adapters. It reuses EID, semiconductor atlas, taxonomy and EKTA Studio. It does not claim complete reverse engineering or working adapters.
 
 **Next:** fetch current branch head; inspect diff and ensure no deleted paths; validate manifest and all current CI gates; open draft PR; then conduct versioned primary-source research. HES branch CI is NOT RUN until a run on the exact branch head is observed. Do not merge without owner approval.
+
+
+### PR #64 status addendum
+
+- Draft PR [#64](https://github.com/metsam-mastem/EKTA/pull/64) is OPEN against main; head at creation: `41315619692f78fea1375a7da170684fad8adfa7`.
+- Exact-head CI runs `48390794658` and `48390726056` were IN_PROGRESS at the last observation. Some initial gates passed; final result is pending.
+- No file paths were deleted. The single reported deletion is only the old no-final-newline marker in the continuity README; original text is retained.
+- PR remains draft and unmerged. Recheck current head and CI before any further action.
