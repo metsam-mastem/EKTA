@@ -154,3 +154,14 @@ A first official-documentation pass has now been captured in separate files:
 - [Primary source register](SOURCE_REGISTER.md)
 
 These are initial, bounded source reviews. They are not complete reverse engineering, product installation tests, adapter implementations or independent performance validation.
+
+
+## 14. Expanded HES architecture and intelligence links
+
+- [Integrated engineering lifecycle](INTEGRATED_LIFECYCLE.md)
+- [Nine-subsystem catalog and Hardware Digital Twin](MODULE_CATALOG.md)
+- [EKTA understanding model](../EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md)
+- [Plugin orchestration control plane](../PLUGIN_ORCHESTRATION/README.md)
+- [Seven parallel workstreams](../../orchestration/HES_PARALLEL_WORKSTREAMS.yml)
+
+The seven tracks are recorded as separate but coordinated work packages. Plugin orchestration supplies dependency-aware planning; it does not yet execute vendor adapters or physical-device operations.
