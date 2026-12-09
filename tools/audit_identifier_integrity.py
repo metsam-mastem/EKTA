@@ -22,8 +22,9 @@ ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}\b")
 ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}$")
 DEFINITION_LABEL_RE = re.compile(
     r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
-    r"Decision|Architecture|Source|Evidence|Test|Case)\s+)?ID:?\*{0,2}\s*:?\s*"
-    r"\x60?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})\x60?\s*$"
+    r"Decision|Architecture|Source|Evidence|Test|Case|Contract|Work\s+package|"
+    r"Audit|Archive|Procedure|Continuity)\s+)?ID:?\*{0,2}\s*:?\s*"
+    r"(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})"
 )
 TEXT_SUFFIXES = {
     ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
@@ -60,7 +61,7 @@ def _walk_structured(
     if isinstance(value, dict):
         for key, child in value.items():
             key_text = str(key).casefold()
-            if key_text == "id" and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+            if key_text in {"id", "manifest_id", "map_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 declarations.add(child)
             elif REFERENCE_KEY_RE.search(key_text):
                 _add_ids(child, references)
@@ -88,7 +89,7 @@ def _markdown_registered_ids(text: str, registrations: set[str]) -> None:
         header = [cell.strip().strip("*").casefold() for cell in line.strip().strip("|").split("|")]
         id_columns = [
             i for i, cell in enumerate(header)
-            if cell == "id"
+            if cell in {"id", "identifier", "record id", "document id", "source id", "evidence id", "work package id"}
         ]
         if not id_columns:
             continue
@@ -165,6 +166,17 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
                 if match:
                     local_declarations.add(match.group(1))
             _markdown_registered_ids(text, local_registrations)
+            in_code_fence = False
+            for line in text.splitlines():
+                if line.strip().startswith("'''"):
+                    in_code_fence = not in_code_fence
+                    continue
+                if in_code_fence:
+                    local_registrations.update(
+                        match.group(0) for match in ID_RE.finditer(line)
+                    )
+        elif suffix == ".html":
+            local_registrations.update(local_references)
 
         for identifier in local_declarations:
             declarations_by_id[identifier].add(relative)
