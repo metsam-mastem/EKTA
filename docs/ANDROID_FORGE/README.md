@@ -59,11 +59,11 @@ The init command requires a valid manifest JSON file and refuses to overwrite an
 |---|---|
 | Configuration baseline | APPROVED by project owner in chat; recorded here as requested |
 | Charter / architecture / plan | Added as proposal baseline in this branch |
-| JSON Schema | Added; validation not yet executed |
-| Local CLI: doctor, engine registry, manifest validate/init | IMPLEMENTED IN BRANCH; CI NOT YET VERIFIED |
+| JSON Schema | IMPLEMENTED; validated by exact-main CI run `48373900293` |
+| Local CLI: doctor, engine registry, manifest validate/init | IMPLEMENTED IN MAIN; exact-main CI PASS (`f4cfa878e86869702fc9296127a2557dfa2df6e8`) |
 | Kotlin/Gradle adapter | SCAFFOLD ONLY; no Gradle project/build |
 | Local build / APK generation | NOT RUN |
-| Automated tests / CI | NOT RUN |
+| Automated tests / CI | PASS on exact main SHA `f4cfa878e86869702fc9296127a2557dfa2df6e8`; run `48373900293` |
 | Commercial readiness | BLOCKED pending security, licensing, privacy, signing, support and market gates |
 
 ## Change policy

@@ -439,7 +439,7 @@ These are independently scoped proposals/foundations. Canonical taxonomy, projec
 
 ## JARYAN Android Forge — Local Android Application Factory
 
-EKTA now contains the V0.1 foundation specification for **JARYAN Android Forge**, a local-first, multi-engine Android application workbench designed to evolve from personal use to commercial use. This is a documentation and project-contract foundation; it does not claim that a generator, engine adapter, CLI, build pipeline or APK output is already implemented.
+EKTA now contains the V0.1 foundation specification for **JARYAN Android Forge**, a local-first, multi-engine Android application workbench designed to evolve from personal use to commercial use. The current CLI foundation includes `jaf doctor`, `jaf engines list`, `jaf project validate`, and non-overwriting `jaf project init` with a Kotlin source scaffold. Gradle project generation, Android build execution, APK/AAB packaging, signing and Flutter/Expo/Capacitor adapters remain unimplemented.
 
 Start here: [Android Forge documentation index](docs/ANDROID_FORGE/README.md).
 - [Project Charter](docs/ANDROID_FORGE/PROJECT_CHARTER.md)
