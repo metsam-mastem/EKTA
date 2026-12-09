@@ -75,3 +75,25 @@ Update canonical registers and handoff with:
 - next three to ten actionable steps.
 
 A clean-clone agent must be able to continue without access to the previous chat.
+
+
+## HES workstream onboarding — 2026-12-09
+
+Before working on HES, read in this order:
+1. `docs/CONTEXT_CONTINUITY.md`
+2. `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`
+3. `docs/HARDWARE_ENGINEERING/README.md`
+4. `docs/HARDWARE_ENGINEERING/ARCHITECTURE.md`
+5. `docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md`
+6. `docs/HARDWARE_ENGINEERING/DECISIONS.md`
+7. `docs/HARDWARE_ENGINEERING/ROADMAP.md`
+8. Existing EID, semiconductor atlas, EKTA Studio adapter strategy, taxonomy, source registers, schemas, tests and CI.
+
+HES-specific rules:
+- HES is a proposed EKTA workstream, not a separate canonical knowledge base.
+- Reuse EID and existing semiconductor records; do not duplicate component identities.
+- Do not allocate an ID prefix before deterministic namespace scan and registry review.
+- Treat all four vendor/platform integrations as unverified until exact product version, edition, OS, license and interface are documented.
+- Begin with read-only discovery. Build-only operations precede flashing; device control requires explicit authorization and safety review.
+- Never equate a simulation pass with physical validation.
+- Keep all changes additive and preserve every pre-existing file, identifier, test, branch, PR and history.
