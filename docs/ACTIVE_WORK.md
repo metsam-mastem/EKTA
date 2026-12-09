@@ -104,3 +104,12 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Latest complete recursive tree census at merge commit: 422 tracked blobs; 332 added, 0 removed, 17 modified, 73 unchanged vs baseline `c5868113dd3044837d840b29a588fd1a59b70e90`; 72 commits ahead / 0 behind. Both tree responses were `truncated=false`.
 - PR #58 remains merged; PR #57 closed as superseded. PR #7 and #25 remain open, draft and blocked for the previously recorded ID-collision and license/supply-chain reasons.
 - Semantic review of the 17 modified paths and the two corrective changes are integrated. Global all-blob identifier/reference resolution remains NOT RUN and is not represented as complete.
+
+
+## Identifier-integrity scan — 2026-12-09
+
+- PR #62 candidate head: `4615be62c2d90c54f82056f1d03acc30186d5b59`; exact-head CI run `48377544646` completed SUCCESS.
+- Deterministic scanner: `tools/audit_identifier_integrity.py --strict-references`, now part of CI. It checks canonical declarations, registered index IDs, duplicate declarations, unresolved EKTA references and JSON/YAML parse errors. Staging paths are included; only tests/templates/examples are excluded from canonical identity indexing.
+- Scan: 425 tracked paths considered; 421 text files scanned; 370 canonical files analyzed; 51 test/template/example fixtures excluded from identity indexing; 72 unique declarations; 164 references; 0 duplicate declarations; 0 unresolved references; 0 JSON/YAML parse errors.
+- The staged-record collision behavior is unit-tested. PR #7 remains blocked because its Operating System candidate collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas; the staged record is not in mainline scan input.
+- `docs/REPOSITORY_INTEGRATION_MAP.yml` had a duplicate trailing JAF area block that made it invalid YAML. The block is retained as comments, the canonical JAF area remains singular, and its status now reflects the partial CLI implementation. A regression test parses the map and asserts exactly one active JAF area.
