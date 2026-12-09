@@ -40,6 +40,15 @@ canonical_entry_points:
   - "docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md"
   - "docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md"
   - "docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md"
+  - "docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md"
+  - "docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md"
+  - "docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md"
+  - "docs/PLUGIN_ORCHESTRATION/README.md"
+  - "schemas/plugin-manifest.schema.json"
+  - "orchestration/plugins.yml"
+  - "orchestration/HES_PARALLEL_WORKSTREAMS.yml"
+  - "runtime/ekta_runtime/plugin_orchestrator.py"
+  - "tests/test_plugin_orchestrator.py"
 authority:
   canonical: "approved repository artifacts and verified evidence"
   non_canonical:
