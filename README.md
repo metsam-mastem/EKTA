@@ -434,3 +434,19 @@ The following bounded foundations are now present on the integration branch. Eac
 - [GitHub Docs source integration](docs/GITHUB_DOCS_INTEGRATION.md) — curated source metadata, not a mirrored corpus.
 
 These are independently scoped proposals/foundations. Canonical taxonomy, project ownership boundaries, source provenance and the repository's existing governance remain authoritative.
+
+
+## JARYAN Android Forge — Local Android Application Factory
+
+EKTA now contains the V0.1 foundation specification for **JARYAN Android Forge**, a local-first, multi-engine Android application workbench designed to evolve from personal use to commercial use. This is a documentation and project-contract foundation; it does not claim that a generator, engine adapter, CLI, build pipeline or APK output is already implemented.
+
+Start here: [Android Forge documentation index](docs/ANDROID_FORGE/README.md).
+- [Project Charter](docs/ANDROID_FORGE/PROJECT_CHARTER.md)
+- [Architecture](docs/ANDROID_FORGE/ARCHITECTURE.md)
+- [Engine Adapter Contract](docs/ANDROID_FORGE/ENGINE_CONTRACT.md)
+- [V0.1 Implementation Plan](docs/ANDROID_FORGE/V0.1_IMPLEMENTATION_PLAN.md)
+- [Local Setup and Operations](docs/ANDROID_FORGE/LOCAL_SETUP.md)
+- [ADR-0001: Local-first Multi-engine](docs/ANDROID_FORGE/ADR-0001-LOCAL-MULTI-ENGINE.md)
+- [Project Manifest JSON Schema](schemas/android-forge-project.schema.json)
+
+Configuration: **Deployment=LOCAL; Engine=MULTI; Scope=PERSONAL→COMMERCIAL**. EKTA taxonomy and governance remain authoritative; Android Forge is an additive subsystem.
