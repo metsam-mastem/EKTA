@@ -91,7 +91,7 @@ class AndroidForgeEngineTests(unittest.TestCase):
         report = doctor()
         self.assertIn("host", report)
         self.assertIn("tools", report)
-        self.assertIn("android-sdk", report["tools"])
+        self.assertIn("android-sdk", report)
         self.assertIn("java", report["tools"])
 
 
