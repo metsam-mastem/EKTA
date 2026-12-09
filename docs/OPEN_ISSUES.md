@@ -85,3 +85,18 @@ Exact current-main CI evidence: run `48373900293`, head `f4cfa878e86869702fc9296
 - Android Forge docs now distinguish the implemented local CLI foundation from unimplemented Gradle builds, APK/AAB, signing and device validation.
 - Latest complete tree census: 422 tracked blobs; 332 added, 0 removed, 17 modified, 73 unchanged; 72 commits ahead / 0 behind vs `c5868113`.
 - Remaining global identifier/reference scan, recovery/backup drills, runtime threat model and release/license decisions remain NOT RUN / OPEN.
+
+
+---
+
+## Identifier-integrity scan result — 2026-12-09
+
+The earlier NOT RUN status is superseded by PR #62 candidate scan evidence:
+
+- Exact scan head: `4615be62c2d90c54f82056f1d03acc30186d5b59`.
+- CI run: `48377544646`, SUCCESS; scanner ran with `--strict-references`.
+- 421 text files scanned, 370 canonical files analyzed, 51 fixtures excluded from canonical identity indexing.
+- 72 unique declarations, 164 references, 0 duplicate declarations, 0 unresolved references, 0 JSON/YAML parse errors.
+- Staging paths are scanned so proposed records cannot silently reuse canonical IDs. PR #7's `EKTA-CON-000008` collision remains a confirmed blocked-branch issue.
+
+The global EKTA identifier/reference scan is now implemented and CI-gated on the candidate branch. Other namespace families remain governed by their domain validators (EID, UPDS, orchestration, organization); this scanner does not claim to validate arbitrary non-EKTA identifiers.
