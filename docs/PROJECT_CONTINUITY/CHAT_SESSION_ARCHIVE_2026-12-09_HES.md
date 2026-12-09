@@ -197,3 +197,42 @@ New research artifacts:
 - docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md
 
 These are initial public-documentation findings, not full reverse engineering or executable tests. No vendor software was installed; no adapter, project parser, simulation, firmware build, upload/flash, GPIO operation or physical measurement was performed.
+
+
+## 17. Recovered seven-track plan and Plugin Orchestration — 2026-12-09
+
+The user later asked to execute items 1–7 in parallel and start plugin orchestration. The exact seven tracks were recovered from prior project context:
+
+1. EKTA foundation and governance.
+2. Reverse-engineer Altium Designer, Proteus, Arduino and Raspberry Pi.
+3. Integrate the complete engineering lifecycle.
+4. Establish HES as the hardware/embedded workstream within EKTA.
+5. Define nine HES subsystems plus Hardware Digital Twin.
+6. Establish the three levels of understanding: Knowledge Storage; Structural/Semantic Understanding; Engineering Reasoning/Action.
+7. Establish five Engineering Intelligence capabilities: Semantic, Architectural, Analytical, Operational and Verification Intelligence.
+
+New durable records:
+- `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md`
+- `docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md`
+- `docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md`
+- `docs/PLUGIN_ORCHESTRATION/README.md`
+- `schemas/plugin-manifest.schema.json`
+- `orchestration/plugins.yml`
+- `orchestration/HES_PARALLEL_WORKSTREAMS.yml`
+- `runtime/ekta_runtime/plugin_orchestrator.py`
+- `tests/test_plugin_orchestrator.py`
+
+Plugin orchestration implementation in this branch:
+- Validates declarative plugin manifests against JSON Schema.
+- Loads a deny-by-default plugin registry.
+- Checks plugin status, declared capabilities and explicit grants.
+- Requires explicit approval for EDIT, FLASH, DEVICE_CONTROL and PUBLISH.
+- Validates workflow dependencies, rejects unknown references and cycles, and emits deterministic parallel execution waves.
+- Exposes read-only registry and plan-preview API endpoints.
+
+Safety/maturity boundary:
+- Planner is not an executor; `execution_enabled=false`.
+- No third-party dynamic code loading, process spawning, sandbox, persistent queue/event bus or remote worker is implemented.
+- Altium, Proteus, Arduino and Raspberry Pi adapters remain research-only.
+- No flashing, GPIO actuation, energizing, physical measurement or other device action is enabled.
+- All existing records and PRs remain subject to the preservation and owner-review rules.
