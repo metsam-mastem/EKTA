@@ -137,3 +137,15 @@ docs/EKTA_UNIVERSE/
 ```
 
 These documents are additive integration/navigation artifacts. Existing subsystem files remain in their original locations and retain local authority for their own detailed contracts.
+
+
+## HES and Plugin Orchestration — merged baseline
+
+- `docs/HARDWARE_ENGINEERING/` — HES charter, architecture, lifecycle, module catalog, research plan, decisions, roadmap and bounded Altium/Proteus/Arduino/Raspberry Pi dossiers.
+- `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md` — three maturity levels and Engineering Intelligence capability model.
+- `docs/PLUGIN_ORCHESTRATION/README.md` — declarative registry, capability policy, workflow DAG and current execution boundary.
+- `orchestration/plugins.yml` and `orchestration/HES_PARALLEL_WORKSTREAMS.yml` — plugin inventory and seven HES workstreams.
+- `schemas/plugin-manifest.schema.json`, `schemas/plugin-workflow.schema.json`, `schemas/hardware-digital-twin.schema.json` — machine-readable contracts.
+- `runtime/ekta_runtime/plugin_orchestrator.py` and `tests/test_plugin_orchestrator.py` — plan-only registry and deterministic DAG planner.
+
+PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity crosswalk. PR #64 remains a stale draft and is not a safe merge candidate. External plugin execution, authenticated grants, sandboxing, persistent jobs, vendor adapters and physical hardware operations are not implemented.
