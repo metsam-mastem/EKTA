@@ -73,3 +73,17 @@ Do not assume that arbitrary native file parsing is stable or supported. Prefer 
 - Altium 365 API / Developer Center: https://developer.altium.com/
 
 The source register records the reviewed claims and their scope.
+
+
+## 8. Additional official-source findings — 2026-12-09
+
+The current official SDK quick-start states that the Altium Designer SDK is in **Closed Beta**, available only to selected early-access customers, and requires Altium Developer Center enrollment plus an installed/licensed Altium Designer host. Therefore, the earlier statement that an SDK integration is a candidate must be qualified: a public documentation surface exists, but EKTA cannot assume general developer access or build an adapter without entitlement.
+
+The current SDK docs explicitly describe C# class-library extensions hosted inside Altium Designer, with command, panel and document-editor entry points. The documented object surfaces include schematic editing/objects, PCB boards/rules/layers/geometry/manufacturing, project data, BOMs and component libraries. The Altium 365 GraphQL API is a distinct server-side integration surface for workspace data and requires separate access/authentication.
+
+**Integration consequence:** prioritize a vendor-neutral project metadata contract and manual/native handoff first. Keep an SDK-backed adapter marked BLOCKED/UNKNOWN until developer access, exact host version, runtime compatibility, terms and a test fixture are available.
+
+Primary-source additions:
+- SDK closed-beta and enrollment requirement: https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-sdk?version=5.0
+- SDK host/editor architecture and C# extension model: https://docs.developer.altium.com/ad-sdk-docs/
+- Altium Developer Center surfaces and Altium 365 API: https://developer.altium.com/
