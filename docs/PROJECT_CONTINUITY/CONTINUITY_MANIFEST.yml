@@ -56,7 +56,7 @@ recovery:
 verification:
   last_verified_ci_run: 45305319405
   last_verified_ci_sha: "8453a2d179490969a5b2262c8d8e34ba957d3d5c"
-  latest_head_ci: "PASS_ON_PAPERFORGE_INITIAL_PR_HEAD; RECHECK_REQUIRED_AFTER_HANDOFF_REFRESH"
+  latest_head_ci: "PASS_ON_PAPERFORGE_HEAD"
 paperforge:
   status: "PROPOSED"
   integration: "additive_ekta_specialist_domain"
@@ -73,6 +73,8 @@ paperforge:
   pull_request_url: "https://github.com/metsam-mastem/EKTA/pull/65"
   initial_ci_run: 48406452975
   initial_ci_sha: "990a9597e9b5d9b6b8bdba6ed04919d06a66ebc0"
+  latest_ci_run: 48406723009
+  latest_ci_sha: "c230a34846f024e0d268944ffc61e82c357e221f"
 constraints:
   license: "undecided"
   hosted_database: "not_approved"
