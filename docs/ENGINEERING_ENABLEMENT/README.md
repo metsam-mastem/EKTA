@@ -1,5 +1,5 @@
 # YEKSOO Engineering Enablement
-**Document ID:** YEE-DOC-0001 · **Version:** 0.1.0 · **Status:** PROPOSED BASELINE
+**Document ID:** YEE-DOC-0001 · **Version:** 0.1.0 · **Status:** PARTIAL IMPLEMENTATION
 
 YEKSOO Engineering Enablement is a cross-cutting engineering development and operations layer for EKTA. It connects repository intelligence, evidence-aware knowledge intake, traceability, controlled workflow orchestration, project federation, workbench services and quality governance.
 
@@ -26,16 +26,17 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 7. Quality and Productization — validation, security, reproducibility, recovery, release evidence, documentation and commercial-readiness controls.
 
 ## Delivery status at 0.1.0
-- Implemented in this package: machine-readable capability crosswalk, JSON Schema, read-only validator, repository inventory MVP, unit tests and delivery documentation.
+- Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, unit tests and governance documentation.
+- CI evidence: successful exact-head run `48420446167` on inventory revision `793f80dd37322447313a8a3a72c836795256ba15`; see [validation log](VALIDATION_LOG.md).
 - Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
 - Proposed/not implemented: dependency/reference intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
 - Not authorized: autonomous merge/release, arbitrary third-party execution, uncontrolled external writes, firmware flashing, GPIO/power actuation or physical equipment operation.
 
 ## Start here
-[Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Repository intelligence](REPOSITORY_INTELLIGENCE.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
+[Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Repository intelligence](REPOSITORY_INTELLIGENCE.md) · [Validation log](VALIDATION_LOG.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
 
 ## Machine-readable entry points
-Registry: `enablement/registry.yml`; schema: `schemas/engineering-enablement-registry.schema.json`; validator: `tools/validate_enablement.py`; repository inventory: `tools/engineering_enablement_inventory.py`; tests: `tests/test_enablement_registry.py` and `tests/test_repository_inventory.py`.
+Registry: `enablement/registry.yml`; registry schema: `schemas/engineering-enablement-registry.schema.json`; inventory report schema: `schemas/repository-inventory.schema.json`; registry validator: `tools/validate_enablement.py`; inventory: `tools/engineering_enablement_inventory.py`; tests: `tests/test_enablement_registry.py` and `tests/test_repository_inventory.py`.
 
 From repository root:
 ```bash

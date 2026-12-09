@@ -32,6 +32,8 @@ Listing a standard does not claim certification or full compliance. Confirm curr
 | CycloneDX | SBOM and component inventory | https://cyclonedx.org/specification/ |
 | Semantic Versioning 2.0.0 | Version compatibility | https://semver.org/spec/v2.0.0.html |
 | GitHub Actions | CI workflow semantics/security | https://docs.github.com/actions |
+| Git `rev-parse` | Resolve immutable revision identifiers | https://git-scm.com/docs/git-rev-parse |
+| Git `ls-tree` | Read committed tree metadata without worktree content reads | https://git-scm.com/docs/git-ls-tree |
 
 ## Accessibility and web platform
 | Reference | Scope/use | Primary source |

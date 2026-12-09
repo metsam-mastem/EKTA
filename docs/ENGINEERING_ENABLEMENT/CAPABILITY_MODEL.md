@@ -10,12 +10,12 @@
 | YEE-CAP-004 | Claim, Evidence and Traceability | Claim/evidence/link schemas and validation foundation | PARTIAL |
 | YEE-CAP-005 | Search and Concept Graph | Existing lexical search and canonical concept graph with documented coverage limits | PARTIAL |
 | YEE-CAP-006 | Plugin Orchestration | Declarative registry, deny-by-default policy, DAG validation and plan-only API | PARTIAL |
-| YEE-CAP-007 | YEKSOO Enablement Foundation | Capability crosswalk, governance, contracts, registry and validators | PROPOSED |
+| YEE-CAP-007 | YEKSOO Enablement Foundation | Capability crosswalk, governance, contracts, registry and validators | PARTIAL |
 
 ## New YEKSOO capability development
 | ID | Capability | Scope | Maturity |
 |---|---|---|---|
-| YEE-CAP-008 | Repository Inventory and Coverage | Revision-bound tracked-tree inventory and coverage snapshot | PROPOSED — implementation verification pending |
+| YEE-CAP-008 | Repository Inventory and Coverage | Revision-bound tracked-tree inventory and coverage snapshot | PARTIAL |
 | YEE-CAP-009 | Repository Dependency and Impact Intelligence | Typed dependency extraction, reference graph and diff impact | PROPOSED |
 | YEE-CAP-010 | Evidence-aware Knowledge Ingestion | Source capture, extraction, rights/provenance, classification and review | PROPOSED |
 | YEE-CAP-011 | Retrieval and Semantic Integration | Adapters to existing search/graph and evaluated hybrid retrieval | PROPOSED |

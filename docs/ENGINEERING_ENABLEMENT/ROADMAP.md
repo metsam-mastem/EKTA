@@ -3,11 +3,12 @@
 
 ## Phase 0 — Baseline package
 Charter, architecture, capability model, integration crosswalk, governance, machine-readable registry/schema, read-only validator/tests, source register, workflow definitions, security baseline and operations guide.
-Exit: registry validates, canonical paths resolve, exact revision recorded, CI runs focused tests, no existing files/IDs removed.
+**Bounded result:** CI validation passed on the initial package baseline; see VALIDATION_LOG.md.
 
 ## Phase 1 — Repository intelligence
-**Initial slice:** committed-tree inventory, path/category classification, current search/graph coverage snapshot, path-only sensitive-name candidates and deterministic JSON/Markdown output. It does not read file contents or duplicate the identifier-integrity scanner.
-**Remaining:** ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; diff-aware impact report; historical baseline comparison; measured precision/coverage.
+**Implemented slice:** committed-tree inventory, path/category classification, current search/graph coverage snapshot, path-only sensitive-name candidates, deterministic JSON/Markdown output and report schema.
+**Measured snapshot:** 491 tracked paths; 292 generic-search indexed; 35 separate concept-index paths; 164 outside generic search; 35 concept-graph source paths; 456 outside current graph. Snapshot is from the PR branch revision recorded in VALIDATION_LOG.md.
+**Remaining:** ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; diff-aware impact; historical baseline comparison; measured precision/coverage.
 Exit: deterministic reports on clean clone, measured precision/coverage, no canonical source writes.
 
 ## Phase 2 — Evidence-aware ingestion
