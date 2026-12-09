@@ -108,6 +108,8 @@ def test_plugin_plan_api_returns_parallel_preview_without_execution():
     payload = response.json()
     assert payload["waves"] == [["research-a", "research-b"], ["synthesis"]]
     assert payload["execution_enabled"] is False
+    assert payload["summary"]["planned"] == 0
+    assert payload["summary"]["blocked"] == 3
 
 
 def test_plugin_plan_api_rejects_malformed_payload():
