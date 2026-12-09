@@ -69,3 +69,8 @@ GitHub Compare API returns at most 300 changed-file entries. The 300 entries obs
 ## GitHub Docs source integration reconciliation — 2026-12-09
 
 The current mainline contains source record `EKTA-SRC-000009`, its research-register entry, taxonomy crosswalk, source-registry index, integration document, intake workflow and user/handoff links. PR #8 itself remains CLOSED / NOT MERGED; its integration artifacts are nevertheless present in main through subsequent repository changes. The exact carrying commit is not yet isolated. Full page download, offline archive and canonical concept extraction remain NOT RUN.
+
+
+## Collaboration Atlas PR #9 reconciliation — 2026-12-09
+
+PR #9 is CLOSED / NOT MERGED. All 12 paths in its changed-file manifest were independently verified present on current main, including the collaboration method record, standards/source register, five templates and navigation/handoff updates. The artifacts are already on main through later repository history; exact carrying commit not isolated. Do not merge the stale PR branch.
