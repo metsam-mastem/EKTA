@@ -64,3 +64,8 @@ Recent merged work includes #49, #48/#47 Android Forge, #46 CESA, #45 artifact g
 ## Measurement limitation correction — 2026-12-09
 
 GitHub Compare API returns at most 300 changed-file entries. The 300 entries observed in the earlier comparison may therefore be capped. Treat 300 as a minimum observed path count and +17,270/-11 as partial sums over returned entries, not complete totals. The 54 commits ahead / 0 behind remains the reliable comparison metric. A complete file and line census is still NOT RUN and requires a full Git tree or clone-based comparison.
+
+
+## GitHub Docs source integration reconciliation — 2026-12-09
+
+The current mainline contains source record `EKTA-SRC-000009`, its research-register entry, taxonomy crosswalk, source-registry index, integration document, intake workflow and user/handoff links. PR #8 itself remains CLOSED / NOT MERGED; its integration artifacts are nevertheless present in main through subsequent repository changes. The exact carrying commit is not yet isolated. Full page download, offline archive and canonical concept extraction remain NOT RUN.
