@@ -129,3 +129,7 @@ current_plugin_orchestration:
   sandbox: "NOT_IMPLEMENTED"
   persistent_queue: "NOT_IMPLEMENTED"
   hardware_operations: "NOT_ENABLED"
+
+current_contracts:
+  hardware_digital_twin_schema: "schemas/hardware-digital-twin.schema.json"
+  plugin_workflow_schema: "schemas/plugin-workflow.schema.json"
