@@ -5,7 +5,7 @@
 **Canonical project:** EKTA — https://github.com/metsam-mastem/EKTA  
 **Work branch:** `feat/paper-print-color-atlas-v0.1`  
 **Baseline main SHA:** `01dcfb4db44886120b742bc2d2938122e579169e`  
-**Domain status:** PROPOSED / documentation baseline
+**Domain status:** IMPLEMENTED (documentation baseline on feature branch); operational validation remains gated
 
 ## 1. User objective
 
@@ -71,7 +71,14 @@ Paper/pulp/fibers; paper machine and converting; printing process families; manu
 6. Select a bounded low-capital pilot and define measurable acceptance criteria.
 7. Expand research into primary papers, patents, standards and open-source project audits with source-level records.
 
-## 8. Recovery procedure
+## 8. Verification evidence
+
+- Pull request: [#65](https://github.com/metsam-mastem/EKTA/pull/65).
+- Initial exact-head SHA: `990a9597e9b5d9b6b8bdba6ed04919d06a66ebc0`.
+- GitHub Actions run `48406452975`: SUCCESS on the initial PR head; documentation, global identifier integrity, schemas, taxonomy, continuity, unit/runtime, VES, frontend and graph-export steps all completed successfully.
+- This handoff update changes the branch head; a new exact-head CI run is required before merge.
+
+## 9. Recovery procedure
 
 A future contributor must read, in order:
 1. `AGENTS.md`
