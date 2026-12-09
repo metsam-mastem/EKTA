@@ -90,8 +90,6 @@ class PluginOrchestratorTests(unittest.TestCase):
                 {"task_id": "research-b", "plugin_id": "ekta.knowledge.core", "capability": "VIEW"},
                 {"task_id": "synthesis", "plugin_id": "ekta.hes.workflow-planner", "capability": "INSPECT", "depends_on": ["research-a", "research-b"]},
             ],
-            "granted_capabilities": ["INSPECT", "VIEW"],
-            "approved_task_ids": ["research-a", "research-b", "synthesis"],
         })
         self.assertEqual(response.status_code, 200)
         payload = response.json()
@@ -100,6 +98,16 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["planned"], 0)
         self.assertEqual(payload["summary"]["blocked"], 3)
         self.assertTrue(all("capability_not_granted" in task["block_reasons"] for task in payload["tasks"]))
+
+    def test_plugin_plan_api_rejects_caller_supplied_grants(self):
+        response = TestClient(app).post("/api/v1/plugins/plan", json={
+            "workflow_id": "hes-readonly-research",
+            "version": "0.1.0",
+            "tasks": [{"task_id": "inspect", "plugin_id": "ekta.knowledge.core", "capability": "INSPECT"}],
+            "granted_capabilities": ["INSPECT"],
+            "approved_task_ids": ["inspect"],
+        })
+        self.assertEqual(response.status_code, 400)
 
     def test_plugin_plan_api_rejects_malformed_payload(self):
         response = TestClient(app).post("/api/v1/plugins/plan", json={
