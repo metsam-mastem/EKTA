@@ -5,13 +5,15 @@
 ```bash
 python -m pip install -e ".[dev]"
 python tools/validate_enablement.py
+python tools/engineering_enablement_inventory.py --format markdown
 python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
+python -m unittest discover -s tests -p 'test_repository_inventory.py' -v
 python -m unittest discover -s tests -v
 ```
-The validator does not install dependencies; use the repository's existing environment and dependency policy.
+The validators do not install dependencies; use the repository's existing environment and dependency policy.
 
 ## Read-only rules
-Run reports against a named Git revision. Keep generated outputs outside canonical source paths unless reviewed policy permits otherwise. Record command, tool version, environment, revision and exit code. Never mutate source documents or registries from report generation. Redact credentials and personal data.
+Run reports against a named Git revision. The repository inventory reads committed Git tree metadata only. Keep generated outputs outside canonical source paths unless reviewed policy permits otherwise. Record command, tool version, environment, revision and exit code. Never mutate source documents or registries from report generation. Redact credentials and personal data.
 
 ## Failure handling
 | Failure | Response |
@@ -33,4 +35,4 @@ Git history is canonical. Derived indexes and generated reports must be rebuilda
 Record incident ID, detection time, affected revision/project, impact, containment, evidence, recovery, root cause, corrective action, owner and closure review.
 
 ## Limitations
-This package does not implement a job queue, remote worker, sandbox, backup scheduler, monitoring service or incident-management system. The registry validator is the only new executable utility in version 0.1.0.
+This package does not implement a job queue, remote worker, sandbox, backup scheduler, monitoring service or incident-management system. The registry validator and repository inventory are read-only local utilities; repository inventory does not parse content or infer dependencies.

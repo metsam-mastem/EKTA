@@ -26,21 +26,22 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 7. Quality and Productization — validation, security, reproducibility, recovery, release evidence, documentation and commercial-readiness controls.
 
 ## Delivery status at 0.1.0
-- Implemented in this package: machine-readable capability crosswalk, JSON Schema, read-only validator, unit tests and delivery documentation.
+- Implemented in this package: machine-readable capability crosswalk, JSON Schema, read-only validator, repository inventory MVP, unit tests and delivery documentation.
 - Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
-- Proposed/not implemented: full repository intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
+- Proposed/not implemented: dependency/reference intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
 - Not authorized: autonomous merge/release, arbitrary third-party execution, uncontrolled external writes, firmware flashing, GPIO/power actuation or physical equipment operation.
 
 ## Start here
-[Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
+[Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Repository intelligence](REPOSITORY_INTELLIGENCE.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
 
 ## Machine-readable entry points
-Registry: `enablement/registry.yml`; schema: `schemas/engineering-enablement-registry.schema.json`; validator: `tools/validate_enablement.py`; tests: `tests/test_enablement_registry.py`.
+Registry: `enablement/registry.yml`; schema: `schemas/engineering-enablement-registry.schema.json`; validator: `tools/validate_enablement.py`; repository inventory: `tools/engineering_enablement_inventory.py`; tests: `tests/test_enablement_registry.py` and `tests/test_repository_inventory.py`.
 
 From repository root:
 ```bash
 python tools/validate_enablement.py
+python tools/engineering_enablement_inventory.py --format markdown
 python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
 ```
 
-The validator is read-only and does not certify the underlying subsystem as production-ready. EKTA governance, accepted ADRs, canonical schemas and subsystem contracts remain authoritative.
+The registry validator and inventory are read-only. The inventory reads Git tree metadata, not file contents. Neither certifies the underlying subsystem as production-ready. EKTA governance, accepted ADRs, canonical schemas and subsystem contracts remain authoritative.

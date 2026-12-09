@@ -6,7 +6,8 @@ Charter, architecture, capability model, integration crosswalk, governance, mach
 Exit: registry validates, canonical paths resolve, exact revision recorded, CI runs focused tests, no existing files/IDs removed.
 
 ## Phase 1 — Repository intelligence
-Tracked-file inventory with exclusions; ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; search/graph coverage denominators; diff-aware impact report; JSON/Markdown exports and baseline comparison.
+**Initial slice:** committed-tree inventory, path/category classification, current search/graph coverage snapshot, path-only sensitive-name candidates and deterministic JSON/Markdown output. It does not read file contents or duplicate the identifier-integrity scanner.
+**Remaining:** ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; diff-aware impact report; historical baseline comparison; measured precision/coverage.
 Exit: deterministic reports on clean clone, measured precision/coverage, no canonical source writes.
 
 ## Phase 2 — Evidence-aware ingestion
