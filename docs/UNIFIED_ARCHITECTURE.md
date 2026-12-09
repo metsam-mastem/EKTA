@@ -206,3 +206,7 @@ This architecture baseline is accepted for integration review when:
 - [Context continuity](CONTEXT_CONTINUITY.md)
 - [UMSF model specification](../architecture/umsf/MODEL_SPEC.md)
 - [Latest repository audit](audits/EKTA_REPOSITORY_AUDIT_2026-12-07.md)
+
+
+- **Plugin Orchestration:** declarative plugin/adapter registry, capability policy and deterministic workflow DAG planner. It is separate from repository workstream orchestration and does not execute third-party code in the initial slice. See `docs/PLUGIN_ORCHESTRATION/README.md`.
+- **EKTA Intelligence:** three distinct maturity levels (storage, semantic structure, engineering reasoning/action) and five measurable capabilities (semantic, architectural, analytical, operational, verification). See `docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md`.
