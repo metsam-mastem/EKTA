@@ -169,3 +169,13 @@ All HES artifacts are proposals and planning documents at this point. No HES run
 ## 14. Chat-independent restart prompt
 
 > Continue the EKTA HES work from the canonical repository, not from chat memory. First inspect current main, open PRs, branch status, CI and all HES continuity documents. Preserve every existing file, ID, branch, PR, test and history. HES is a proposed integrated hardware/embedded engineering workstream sharing EKTA's semantic core while using separate replaceable adapters for Altium Designer, Proteus, Arduino and Raspberry Pi. The current HES documents are proposals, not completed reverse engineering or runtime implementation. Reconcile the branch, update continuity additively, validate on exact SHA, and report evidence and blockers. Never merge without explicit owner approval.
+
+
+## 15. PR creation addendum — 2026-12-09
+
+- Draft PR [#64](https://github.com/metsam-mastem/EKTA/pull/64) was opened against `main`.
+- PR head at creation: `41315619692f78fea1375a7da170684fad8adfa7`.
+- PR reports 17 changed files, 900 additions and 1 deletion. The only deletion is the missing-final-newline marker on `docs/PROJECT_CONTINUITY/README.md`; its prior final sentence remains intact and is followed by the new HES section. No file path is deleted and no substantive content line is intentionally removed.
+- Exact-head workflow runs `48390794658` and `48390726056` were observed IN_PROGRESS. At the last inspection, documentation validation, identifier integrity, claim/evidence/traceability schema validation, EID validation and VEL validation had passed; remaining gates were still running/pending.
+- Earlier per-commit push runs on intermediate branch commits passed, including continuity manifest validation on `e319f995fc41390be1b604e5cd44cfa8b5d47532`. Those are not substitutes for final-head CI.
+- PR #64 remains DRAFT / OPEN / NOT MERGED. No owner approval or merge is implied.
