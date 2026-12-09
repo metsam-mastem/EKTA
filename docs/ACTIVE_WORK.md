@@ -113,3 +113,15 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Scan: 425 tracked paths considered; 421 text files scanned; 370 canonical files analyzed; 51 test/template/example fixtures excluded from identity indexing; 72 unique declarations; 164 references; 0 duplicate declarations; 0 unresolved references; 0 JSON/YAML parse errors.
 - The staged-record collision behavior is unit-tested. PR #7 remains blocked because its Operating System candidate collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas; the staged record is not in mainline scan input.
 - `docs/REPOSITORY_INTEGRATION_MAP.yml` had a duplicate trailing JAF area block that made it invalid YAML. The block is retained as comments, the canonical JAF area remains singular, and its status now reflects the partial CLI implementation. A regression test parses the map and asserts exactly one active JAF area.
+
+
+## Final state — PR #62 merged — 2026-12-09
+
+- Current main SHA: `bb75720e8d69a39c835eba6e2130926df4b2443d`; PR #62 merged successfully.
+- Post-merge exact-main CI run `48378007692`: SUCCESS on the merge commit.
+- Post-merge identifier scan: 426 tracked paths considered; 422 text files scanned; 371 canonical files analyzed; 51 test/template/example fixtures excluded from identity indexing; 72 unique declarations; 168 references; 0 duplicate declarations; 0 unresolved references; 0 JSON/YAML parse errors.
+- Repository tree vs baseline `c5868113dd3044837d840b29a588fd1a59b70e90`: 425 blobs; 335 added; 0 removed; 17 modified; 73 unchanged; 102 commits ahead / 0 behind. Recursive trees were complete (`truncated=false`).
+- PR #60 merged as `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078`; PR #61 merged as `bb2889859ee9b821c7a6f98938782f67b3be90c4`; PR #62 merged as current main.
+- PR #7 remains OPEN / Draft / BLOCKED (3 ahead / 102 behind): staged Operating System ID collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas. Do not merge until the candidate ID and full branch are reconciled.
+- PR #25 remains OPEN / Draft / BLOCKED (13 ahead / 101 behind): 3DCAP ownership/license and supply-chain gates remain unresolved.
+- No tracked paths were removed; no canonical IDs were reassigned; no existing source/evidence records were deleted.

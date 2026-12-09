@@ -55,3 +55,8 @@ The proposed `CLM`, `EVT`, and `TRC` prefixes had no indexed-text matches on the
 The proposed namespace scan is no longer pending. The exact candidate head `4615be62c2d90c54f82056f1d03acc30186d5b59` ran `tools/audit_identifier_integrity.py --strict-references` in CI run `48377544646` (SUCCESS): 421 text files scanned, 370 canonical files analyzed, 72 unique declarations, 164 references, zero duplicate declarations, zero unresolved references and zero JSON/YAML parse errors. Staging paths are included; tests/templates/examples are excluded from canonical identity indexing.
 
 The scan implementation is CI-gated. It detects EKTA namespace duplicates and unresolved EKTA references; EID, UPDS, orchestration and organization namespace integrity remains covered by their respective validators. PR #7's staged Operating System ID collision remains separately confirmed and blocked.
+
+
+## Final current-main result — 2026-12-09
+
+The deterministic scanner and strict CI gate are now merged in main (`bb75720e8d69a39c835eba6e2130926df4b2443d`). Exact post-merge CI run `48378007692`: SUCCESS. It scanned 422 text files (371 canonical files; 51 test/template/example fixtures excluded from canonical identity indexing), finding 72 unique declarations and 168 references, with zero duplicate declarations, zero unresolved references and zero JSON/YAML parse errors. Staging paths remain included for collision detection. PR #7's separate staged `EKTA-CON-000008` collision remains blocked.

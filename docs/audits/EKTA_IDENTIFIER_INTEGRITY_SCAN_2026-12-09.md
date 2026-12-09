@@ -60,3 +60,22 @@ The scan found that `docs/REPOSITORY_INTEGRATION_MAP.yml` was not valid YAML bec
 - Full line-level semantic review of all 331/332 added paths: NOT RUN.
 - Clean-clone recovery and independent backup/restore: NOT RUN.
 - Production threat model, authorization review and repository license decision: OPEN.
+
+
+## Post-merge mainline confirmation — 2026-12-09
+
+The scan was repeated by the exact merge-commit CI run `48378007692` on main SHA `bb75720e8d69a39c835eba6e2130926df4b2443d` and remained successful:
+
+| Metric | Post-merge result |
+|---|---:|
+| Tracked paths considered | 426 |
+| Text files scanned | 422 |
+| Canonical files analyzed | 371 |
+| Test/template/example fixtures excluded from canonical identity index | 51 |
+| Unique declarations | 72 |
+| References | 168 |
+| Duplicate declarations | 0 |
+| Unresolved references | 0 |
+| JSON/YAML parse errors | 0 |
+
+This is the current-main evidence. The earlier candidate-head scan remains preserved as a separate exact-revision result.
