@@ -27,4 +27,4 @@ Positive: shared identity, taxonomy, source traceability, graph relationships, C
 Trade-offs: domain boundaries and crosswalks require governance; content must avoid duplicating generic material science, color science or manufacturing concepts.
 
 ## Review and acceptance
-The architecture decision is ACCEPTED under the owner's explicit authorization dated 2026-12-10. Implementation acceptance requires no existing canonical IDs or paths to be be changed, taxonomy validation to pass, documentation links to resolve, and exact-head CI to pass.
+The architecture decision is ACCEPTED under the owner's explicit authorization dated 2026-12-10. Implementation acceptance requires no existing canonical IDs or paths to be changed, taxonomy validation to pass, documentation links to resolve, and exact-head CI to pass.
