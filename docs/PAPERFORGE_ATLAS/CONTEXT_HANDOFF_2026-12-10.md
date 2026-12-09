@@ -3,9 +3,9 @@
 **Document ID:** EKTA-HO-PAPERFORGE-20261210  
 **Captured:** 2026-12-10  
 **Canonical project:** EKTA — https://github.com/metsam-mastem/EKTA  
-**Work branch:** `feat/paper-print-color-atlas-v0.1`  
+**Merged integration branch:** `main` (source branch: `feat/paper-print-color-atlas-v0.1`)  
 **Baseline main SHA:** `01dcfb4db44886120b742bc2d2938122e579169e`  
-**Domain status:** IMPLEMENTED (documentation baseline on feature branch); operational validation remains gated
+**Domain status:** MERGED into EKTA main through PR #65; operational validation remains gated
 
 ## 1. User objective
 
@@ -73,7 +73,8 @@ Paper/pulp/fibers; paper machine and converting; printing process families; manu
 
 ## 8. Verification evidence
 
-- Pull request: [#65](https://github.com/metsam-mastem/EKTA/pull/65).
+- Pull request: [#65](https://github.com/metsam-mastem/EKTA/pull/65) — MERGED.
+- Merge commit: `53842090f74ad72a34062e5f1ade0fef07f87209` on `main`.
 - Initial exact-head SHA: `990a9597e9b5d9b6b8bdba6ed04919d06a66ebc0`.
 - GitHub Actions run `48406452975`: SUCCESS on the initial PR head; documentation, global identifier integrity, schemas, taxonomy, continuity, unit/runtime, VES, frontend and graph-export steps all completed successfully.
 - This handoff update changes the branch head; a new exact-head CI run is required before merge.
