@@ -68,3 +68,41 @@ See [post-Studio repository evolution audit](audits/EKTA_REPOSITORY_AUDIT_2026-1
 ### Measurement limitation correction — 2026-12-09
 
 The Compare API changed-file array has a 300-entry ceiling. The audit's 300 returned paths and +17,270/-11 totals are partial observations, not proven repository-wide totals. The 54 commits ahead / 0 behind is the reliable commit comparison. Full path/line inventory remains NOT RUN.
+
+
+---
+
+## Corrected live reconciliation — 2026-12-09 (after PR #51)
+
+**Main SHA at snapshot:** `12ef205ec82b8534a96641461307a842a7313421`  
+**Exact-head main CI:** run 48372156921 passed on parent SHA `a29338f5e6e703a8f6a74e17c5b2c18bedc8a7ea`; PR #51 then merged append-only audit corrections. Check the latest main-head run before treating this snapshot as CI evidence.
+
+### Repository evolution — corrected interpretation
+
+Compare baseline: `c5868113dd3044837d840b29a588fd1a59b70e90`.
+
+- **54 commits ahead / 0 behind:** reliable GitHub compare commit count.
+- **At least 300 changed paths:** GitHub Compare API returned exactly its 300-file maximum; total path count is not established.
+- **+17,270 / -11 lines:** partial sums over the returned 300 paths only; not complete repository totals.
+- **498 recursive tree entries:** observed full tree at snapshot SHA (current repository inventory, not changed-file count).
+- A complete changed-path and line census remains NOT RUN; use a full Git clone/tree comparison.
+
+Do not present the 300-path or line totals as exhaustive. Do not treat the low observed deletion count as proof that no content was lost.
+
+### Architecture and delivery areas observed on main
+
+UMSF and coordinate semantics; unified architecture/control-plane and JARYAN OS foundation; EID runtime/workbench; CESA geometry/units/frames and Rust crate; JARYAN Android Forge local CLI; EKTA Studio architecture and asset identity; claim/evidence/traceability contracts; canonical artifact governance and vendor atlases; collaboration atlas/templates.
+
+These are scoped foundations and assets, not a blanket production-readiness claim.
+
+### PR disposition at snapshot
+
+- PR #50 post-Studio audit: MERGED.
+- PR #51 Compare API measurement correction: MERGED.
+- PR #49 EKTA Studio, #48/#47 Android Forge, #46 CESA, #45 artifact governance/vendor atlas, #44 traceability contracts: MERGED.
+- PR #25 3DCAP: OPEN/Draft/BLOCKED; last measured branch was 13 ahead / 53 behind, 15 paths and +585/-0; rights/supply-chain gate remains.
+- PR #7 concept archive: OPEN/Draft/BLOCKED; last measured branch was 3 ahead / 54 behind, 3 paths and +114/-0; 1/15 records staged and CON-000008 collision unresolved.
+- PR #52 was closed unmerged because its snapshot overstated capped Compare API statistics; this corrected branch supersedes it.
+- PR #9 collaboration atlas: closed unmerged as a PR; its files are present on main through later integration history.
+
+Historical entries remain unchanged. Refresh GitHub state before any later merge decision.
