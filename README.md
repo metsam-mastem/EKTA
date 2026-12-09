@@ -465,3 +465,17 @@ EKTA Studio is the additive workbench architecture for navigating and developing
 - [Self-evolution governance](docs/EKTA_STUDIO/SELF_EVOLUTION_GOVERNANCE.md)
 
 **Status:** architecture foundation added on a feature branch. Full IDE, 2D/3D engines, AI autonomy and build adapters remain staged implementation work; see the roadmap and evidence requirements.
+
+
+## Hardware & Embedded Systems Engineering (HES) — proposed
+
+EKTA's hardware/electronics scope is being expanded through a proposed HES workstream. It reuses EID, the semiconductor atlas, EKTA taxonomy and EKTA Studio's adapter architecture; it does not replace or duplicate them.
+
+- [HES charter and index](docs/HARDWARE_ENGINEERING/README.md)
+- [HES architecture](docs/HARDWARE_ENGINEERING/ARCHITECTURE.md)
+- [Four-ecosystem research plan](docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md)
+- [Proposed decisions](docs/HARDWARE_ENGINEERING/DECISIONS.md)
+- [Phased roadmap](docs/HARDWARE_ENGINEERING/ROADMAP.md)
+- [Chat-independent HES session archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
+
+**Maturity:** documentation proposal only. No complete reverse engineering, HES runtime adapter, vendor-tool execution or physical hardware validation is claimed.
