@@ -162,3 +162,10 @@ Therefore, the earlier statement that these files were not carried into main was
 ## 11. Correction — Collaboration Atlas PR #9 artifacts are present on main
 
 PR #9 is CLOSED / NOT MERGED, but all 12 paths listed in its PR file manifest were independently fetched from the current mainline and confirmed present. This includes the collaboration method record `EKTA-MTH-000001`, standards/source reference, five collaboration templates, and navigation/handoff updates. Therefore, PR #9's work is already represented in main through subsequent repository history; the PR itself must not be merged or reopened. The exact carrying commit has not been isolated.
+
+
+## 12. Complete tree census reconciliation
+
+The complete recursive Git Trees census is now available in [EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md](EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md). It supersedes the earlier Compare API-only path estimate. At the full-tree snapshot `63110efc`, 90 baseline blobs were compared with 420 current blobs: 330 additions, zero deletions, 17 modified paths, 73 unchanged and 347 changed paths. The census document itself was then added as one new tracked path; PR #56 later modified three existing documentation files without adding/deleting paths. Therefore current main `0ab389ea` has 421 tracked file blobs, 331 added paths, zero deleted paths, 17 modified paths, 73 unchanged paths and 348 changed paths. The current main is 58 commits ahead / 0 behind the baseline.
+
+This path census is exact for tracked paths across the stated revisions. It does not provide line-level change totals or semantic preservation proof for the 17 modified paths.

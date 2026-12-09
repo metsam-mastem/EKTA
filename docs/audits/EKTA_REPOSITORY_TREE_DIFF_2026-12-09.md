@@ -2,7 +2,8 @@
 
 **Repository:** https://github.com/metsam-mastem/EKTA  
 **Baseline:** `c5868113dd3044837d840b29a588fd1a59b70e90`  
-**Current main:** `63110efc94d7a41f691ae2cbafa9e1975ad783cc`  
+**Full-tree snapshot:** `63110efc94d7a41f691ae2cbafa9e1975ad783cc`  
+**Current main after append-only follow-up:** `0ab389ea4db26ad7a51a41098188b53a0ebae0a1`  
 **Method:** Recursive Git Trees API at both exact commits; compare tracked blob paths and blob SHAs.  
 **Integrity:** both tree responses returned `truncated=false`.
 
@@ -10,14 +11,14 @@
 
 | Measure | Baseline | Current | Delta |
 |---|---:|---:|---:|
-| Tracked file blobs | 90 | 420 | +330 |
-| Added paths | — | — | 330 |
+| Tracked file blobs | 90 | 421 | +331 |
+| Added paths | — | — | 331 |
 | Deleted paths | — | — | 0 |
 | Modified paths | — | — | 17 |
 | Unchanged paths | — | — | 73 |
-| Changed paths | — | — | 347 |
+| Changed paths | — | — | 348 |
 
-At the tracked-file-path level, the repository has 330 additions, zero deletions and 17 modifications. The file count grew from 90 to 420 (+366.7%; current count is 4.67× baseline).
+At the tracked-file-path level, the repository has 331 additions, zero deletions and 17 modifications. The file count grew from 90 to 421 (+367.8%; current count is 4.68× baseline). The recursive tree census at `63110efc` returned `truncated=false`; subsequent commits added the census document and modified three existing documentation paths without adding or deleting further paths.
 
 ## 2. Distribution by top-level path
 
@@ -58,7 +59,7 @@ At the tracked-file-path level, the repository has 330 additions, zero deletions
 - Zero path deletions does not prove semantic preservation inside the 17 modified files.
 - This census does not calculate line additions/deletions. The Compare API's 300-entry cap makes its +17,270/-11 sums partial.
 - This census does not establish correctness, provenance, licensing, security, runtime behavior or production readiness.
-- Commit comparison for the same baseline/current mainline: 54 ahead / 0 behind.
+- Commit comparison for the full-tree snapshot `63110efc`: 56 ahead / 0 behind. Current main `0ab389ea`: 58 ahead / 0 behind.
 
 ## 4. Follow-up
 
