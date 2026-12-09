@@ -120,3 +120,16 @@ The current V0.1 implementation includes the `jaf` local CLI, environment inspec
 The additive HES charter, architecture, four-ecosystem research plan, decision proposals and roadmap are under `docs/HARDWARE_ENGINEERING/`. Its chat-independent session archive is under `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`.
 
 HES reuses EID, the semiconductor atlas, EKTA taxonomy and EKTA Studio's adapter strategy. No HES runtime implementation or complete tool reverse engineering is claimed. This documentation path does not authorize moving existing electronics, EID, semiconductor or project assets.
+
+
+## EKTA Intelligence and Plugin Orchestration (additive)
+
+- `docs/EKTA_INTELLIGENCE/`: understanding maturity and Engineering Intelligence contracts.
+- `docs/PLUGIN_ORCHESTRATION/`: plugin registry, policy, workflow planning and execution-boundary documentation.
+- `orchestration/plugins.yml`: declarative plugin/adapter registry.
+- `orchestration/HES_PARALLEL_WORKSTREAMS.yml`: seven HES tracks and their dependencies.
+- `schemas/plugin-manifest.schema.json`: plugin manifest contract.
+- `runtime/ekta_runtime/plugin_orchestrator.py`: safe registry loader and DAG planner.
+- `tests/test_plugin_orchestrator.py`: planner and API regression coverage.
+
+These additions do not replace the repository-level workstream registry or EKTA Studio adapter contract.
