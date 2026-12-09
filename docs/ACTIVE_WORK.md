@@ -73,3 +73,8 @@ The Compare API changed-file array has a 300-entry ceiling. The audit's 300 retu
 ### GitHub Docs integration state correction — 2026-12-09
 
 Although PR #8 is CLOSED / NOT MERGED, its source-integration artifacts are present on current main: `EKTA-SRC-000009`, research register, taxonomy crosswalk, source registry index, integration document, intake workflow and navigation links. Full documentation download and concept extraction remain NOT RUN. The exact later carrying commit has not yet been isolated.
+
+
+### Collaboration Atlas PR #9 reconciliation — 2026-12-09
+
+PR #9 is CLOSED / NOT MERGED, but all 12 paths in its changed-file manifest were verified present on main. Collaboration method `EKTA-MTH-000001`, standards/source register, five templates and navigation updates are already integrated through later history. Do not merge the stale branch; exact carrying commit remains untraced.
