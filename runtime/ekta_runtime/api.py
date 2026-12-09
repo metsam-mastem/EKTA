@@ -243,6 +243,8 @@ def workspace_download_backup(filename: str):
 
 # Plugin orchestration — read-only registry and deterministic plan preview.
 from .plugin_orchestrator import PluginRegistry, PluginRegistryError, WorkflowPlanner
+import json
+from jsonschema import ValidationError, validate
 
 plugin_registry = PluginRegistry(DEFAULT_ROOT)
 
@@ -263,12 +265,11 @@ def list_plugins() -> dict:
 
 @app.post("/api/v1/plugins/plan", tags=["plugins"])
 def preview_plugin_workflow(payload: dict) -> dict:
-    tasks = payload.get("tasks", [])
-    if not isinstance(tasks, list) or len(tasks) > 200:
-        raise HTTPException(status_code=400, detail="tasks must be a list of at most 200 items")
-    if not all(isinstance(item, dict) for item in tasks):
-        raise HTTPException(status_code=400, detail="each task must be an object")
     try:
+        schema_path = DEFAULT_ROOT / "schemas" / "plugin-workflow.schema.json"
+        workflow_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validate(instance=payload, schema=workflow_schema)
+        tasks = payload["tasks"]
         plugins = plugin_registry.load()
         # The HTTP caller cannot self-assert grants or approvals. Until an
         # authenticated authorization service exists, all requested actions
@@ -278,5 +279,7 @@ def preview_plugin_workflow(payload: dict) -> dict:
             granted_capabilities=set(),
             approved_task_ids=set(),
         )
+    except (OSError, ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid plugin workflow or workflow schema") from exc
     except PluginRegistryError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
