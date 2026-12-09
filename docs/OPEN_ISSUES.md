@@ -57,3 +57,18 @@ The complete recursive Git Trees census is documented in [EKTA_REPOSITORY_TREE_D
 5. Runtime threat model, authorization, release and repository license decisions: OPEN.
 
 Do not merge PR #7 or #25 as-is. A merge-ready state requires a fresh-main branch, exact-head CI PASS, and explicit resolution of the blockers above.
+
+
+---
+
+## Integrity review update — 2026-12-09 (main SHA f4cfa878)
+
+1. **Evidence namespace contract:** `schemas/claim.schema.json` previously accepted legacy `EKTA-EVD-` values for `evidence_ids`, while `schemas/evidence.schema.json` and `docs/TRACEABILITY_MODEL.md` define evidence events as `EKTA-EVT-`. Regression test first failed on PR #60's test-only commit; schema correction now aligns claim references with evidence-event IDs. Legacy `EKTA-EVD-` records remain untouched.
+2. **Android Forge documentation drift:** root README, repository map and Android Forge plan overstated the absence of a CLI despite the merged `jaf` CLI foundation. PR #60 corrects maturity statements without claiming Gradle builds, APK/AAB generation, signing or device validation.
+3. **Identifier/reference coverage:** current `validate_docs.py` checks duplicate IDs only in top-level concept records, taxonomy values and local Markdown links. `validate_traceability.py` checks JSON Schema validity, not cross-record endpoint resolution. EID, UPDS and orchestration validators cover their own domains. A deterministic scan of every tracked text blob, all ID namespaces, and all source/evidence/traceability endpoints remains NOT RUN.
+4. **Known stable-ID collision:** PR #7's staged Operating System record uses `EKTA-CON-000008`, already assigned to Hardware Knowledge Atlas. PR #7 remains blocked and unmerged.
+5. **Current source record:** `EKTA-SRC-000009` exists as a RESEARCHED GitHub Docs source record and is referenced by the research register, source index and intake workflow. Full source-page archive and concept extraction remain NOT RUN; registration is not blanket verification.
+6. **Collaboration integration:** collaboration method `EKTA-MTH-000001`, source register and templates are present. The 14-area Engineering Organization view is a PROPOSED crosswalk validated against canonical territory IDs; EKTA Studio's asset identity model remains PROPOSED. No duplicate collaboration schema or runtime was introduced.
+7. **Recovery and release:** clean-clone recovery, independent backup/restore, production threat model, repository license decision and release readiness remain OPEN / NOT RUN.
+
+Exact current-main CI evidence: run `48373900293`, head `f4cfa878e86869702fc9296127a2557dfa2df6e8`, conclusion SUCCESS. PR #60 must pass on its final exact head before merge.
