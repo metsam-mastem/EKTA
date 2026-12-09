@@ -144,4 +144,5 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - PR #65 MERGED into `main` as `53842090f74ad72a34062e5f1ade0fef07f87209`.
 - Exact PR-head CI run `48406912032` passed on `e61fc9f23acd245f10faf828151b3dd4fa52a022` before merge.
 - PAPERFORGE domain docs, taxonomy registration, material/process schemas and regression tests are present on main.
-- Post-merge CI for the squash commit: NOT OBSERVED in this workflow; PR-head validation is the available evidence.
+- Post-merge CI for the PR #65 squash commit: NOT OBSERVED in this workflow; PR-head validation is the available evidence.
+- Continuity reconciliation PR #66 exact-head CI run `48407244837`: SUCCESS on `5a3087fd070d00a61f8d0130cb842c18e607333e`; all repository validation steps passed.
