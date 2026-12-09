@@ -81,6 +81,21 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             report = MODULE.scan_repository(root, ["manifest.yml"])
             self.assertIn("EKTA-CONTINUITY-2026", report["declared_ids"])
  
+    def test_source_id_mentions_are_references_not_duplicate_declarations(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "source.md").write_text(
+                "---\nid: EKTA-SRC-000009\n---\n# Source record\n",
+                encoding="utf-8",
+            )
+            (root / "workflow.md").write_text(
+                "**Source ID:** EKTA-SRC-000009\n",
+                encoding="utf-8",
+            )
+            report = MODULE.scan_repository(root, ["source.md", "workflow.md"])
+            self.assertEqual(report["duplicate_declarations"], {})
+            self.assertNotIn("EKTA-SRC-000009", report["unresolved_references"])
+
     def test_repository_integration_map_is_valid_yaml_and_has_one_jaf_area(self):
         path = ROOT / "docs" / "REPOSITORY_INTEGRATION_MAP.yml"
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
