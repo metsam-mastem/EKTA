@@ -105,6 +105,10 @@ areas:
     paths: ["pyproject.toml", ".gitignore", ".gitmodules", "CHANGELOG.md", "CONTRIBUTING.md", "GOVERNANCE.md", "LICENSE-STATUS.md", "AGENTS.md"]
     role: "Build, contribution, governance, history and agent operating contracts."
     authority: "Follow project governance and licensing status."
+  - id: "jaryan-android-forge"
+    paths: ["docs/ANDROID_FORGE/", "schemas/android-forge-project.schema.json"]
+    role: "Local-first multi-engine Android application factory specification, engine adapter contract, project manifest and V0.1 execution plan."
+    authority: "Subsystem charter and adapter contract; reuses EKTA taxonomy, evidence, governance, workflows and runtime conventions. Documentation/schema foundation only; executable implementation is not yet present."
 integration_rules:
   - "No existing path is moved or renamed by this map."
   - "Stable IDs and taxonomy values are immutable; changes require a reviewed migration."
