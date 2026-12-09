@@ -150,3 +150,8 @@ graph_coverage:
   implementation: "runtime/ekta_runtime/graph.py"
   source_records: "encyclopedia/concepts/"
   note: "Typed concept graph is not a complete ontology of every specialist document, source, tool, project, test, or implementation."
+
+  - id: "jaryan-android-forge"
+    paths: ["docs/ANDROID_FORGE/", "schemas/android-forge-project.schema.json"]
+    role: "Local-first multi-engine Android application factory specification, engine adapter contract, project manifest and V0.1 execution plan."
+    authority: "Subsystem charter and adapter contract; reuses EKTA taxonomy, evidence, governance, workflows and runtime conventions. Documentation/schema foundation only; executable implementation is not yet present."
