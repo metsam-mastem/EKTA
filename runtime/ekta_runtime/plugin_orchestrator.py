@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from jsonschema import ValidationError, validate
 
 
 class PluginRegistryError(ValueError):
@@ -38,10 +39,18 @@ class PluginRegistry:
         entries = raw.get("plugins")
         if not isinstance(entries, list):
             raise PluginRegistryError("Registry 'plugins' must be a list")
+        try:
+            schema = __import__("json").loads(self.schema_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise PluginRegistryError("Plugin manifest schema is missing or invalid") from exc
         plugins: dict[str, dict[str, Any]] = {}
         for item in entries:
             if not isinstance(item, dict):
                 raise PluginRegistryError("Each plugin manifest must be an object")
+            try:
+                validate(instance=item, schema=schema)
+            except ValidationError as exc:
+                raise PluginRegistryError(f"Invalid plugin manifest: {exc.message}") from exc
             plugin_id = str(item.get("plugin_id", "")).strip()
             if not plugin_id or plugin_id in plugins:
                 raise PluginRegistryError(f"Missing or duplicate plugin_id: {plugin_id!r}")
