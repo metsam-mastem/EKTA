@@ -107,3 +107,29 @@ Do not create a duplicate collaboration schema yet. Next implementation should f
 ## Post-merge status correction — 2026-12-09
 
 PR #60 has now merged as `a2b87d35abe77d29b7b2ed9c4d1d094cc045f078`. Its final exact-head CI run `48375018733` and post-merge main CI run `48375167934` both completed SUCCESS. The evidence namespace correction and Android Forge maturity documentation reconciliation are therefore integrated. The semantic review remains scoped to the 17 paths changed between the stated baseline and audited pre-merge SHA `f4cfa878e86869702fc9296127a2557dfa2df6e8`; the later PR #60 documentation/schema/test changes are separately validated by its CI. Global all-blob ID/reference resolution remains NOT RUN.
+
+
+## Deterministic identifier/reference scan — 2026-12-09
+
+The global EKTA ID/reference scan is now implemented in `tools/audit_identifier_integrity.py` and invoked by CI with `--strict-references`.
+
+**Exact candidate head:** `4615be62c2d90c54f82056f1d03acc30186d5b59`  
+**Exact-head CI:** run `48377544646`, SUCCESS.
+
+| Metric | Result |
+|---|---:|
+| Tracked paths considered | 425 |
+| Text files scanned | 421 |
+| Canonical files analyzed | 370 |
+| Test/template/example fixtures excluded from identity index | 51 |
+| Unique ID declarations | 72 |
+| ID references | 164 |
+| Duplicate declarations | 0 |
+| Unresolved references | 0 |
+| JSON/YAML parse errors | 0 |
+
+Staging paths are included in identity indexing. Unit tests prove a staged record duplicating a canonical concept ID is reported. The known PR #7 collision is outside main's tree because its candidate is still in the open PR branch; the exact conflict remains `EKTA-CON-000008` (Hardware Knowledge Atlas vs Operating System candidate).
+
+The scan recognizes EKTA-prefixed identifiers and resolves references against canonical declarations plus explicit registry/index registrations. It does not replace domain-specific validators for EID, UPDS, orchestration or organization IDs, and it does not scan binary content. Fixture files are read as tracked text but excluded from canonical identity uniqueness to avoid treating test/template examples as production records.
+
+The same PR fixes `docs/REPOSITORY_INTEGRATION_MAP.yml`: a duplicate trailing JAF block made the file invalid YAML. The duplicate is preserved as commented historical text, the active JAF area is singular, and its authority statement now matches the implemented CLI boundary. A regression test validates YAML parsing and uniqueness.
