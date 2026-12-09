@@ -49,15 +49,35 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
                 ["links.json"],
             )
 
-    def test_markdown_id_table_rows_are_definitions(self):
+    def test_markdown_id_table_rows_are_registered_references(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "evidence.md").write_text(
-                "| ID | Description |\n|---|---|\n| EKTA-EVD-0001 | Legacy evidence |\n",
+                "| Evidence ID | Description |\n|---|---|\n| EKTA-EVD-0001 | Legacy evidence |\n",
                 encoding="utf-8",
             )
             report = MODULE.scan_repository(root, ["evidence.md"])
             self.assertIn("EKTA-EVD-0001", report["registered_ids"])
+
+    def test_bold_metadata_id_with_trailing_fields_is_a_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "charter.md").write_text(
+                "**ID:** EKTA-EID-DOC-0001 · **Revision:** 0.1.0\n",
+                encoding="utf-8",
+            )
+            report = MODULE.scan_repository(root, ["charter.md"])
+            self.assertIn("EKTA-EID-DOC-0001", report["declared_ids"])
+
+    def test_manifest_id_is_a_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "manifest.yml").write_text(
+                'manifest_id: "EKTA-CONTINUITY-2026"\n',
+                encoding="utf-8",
+            )
+            report = MODULE.scan_repository(root, ["manifest.yml"])
+            self.assertIn("EKTA-CONTINUITY-2026", report["declared_ids"])
 
 
 if __name__ == "__main__":
