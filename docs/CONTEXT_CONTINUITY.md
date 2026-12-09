@@ -121,3 +121,8 @@ The semiconductor catalog now includes canonical concept records through EKTA-CO
 - Preserve every existing path, ID, taxonomy value, record, branch, PR, test, source and history. Expand additively; do not delete, bulk move, rename or overwrite.
 - Existing open drafts #7 (canonical ID collision) and #25 (3DCAP licensing/supply-chain review) are unrelated and must remain untouched.
 - Next: inspect actual current repository tree and namespace ownership; reconcile navigation/map; run exact-branch CI; open a reviewable draft PR; then begin primary-source research.
+
+
+### HES official-source research update — 2026-12-09
+
+Initial public-source dossiers and a source register now exist under docs/HARDWARE_ENGINEERING/. Altium's official SDK documentation describes .NET/C# extensions and schematic/PCB/project/library surfaces; Proteus documentation describes VSM mixed-mode SPICE simulation and MCU/firmware co-simulation, while a general public automation API was not verified in this pass; Arduino CLI is a documented machine interface with compile and upload as distinct operations; Raspberry Pi hardware/software and GPIO behavior are model-specific. See the four dossiers and SOURCE_REGISTER.md. This is a limited documentation review, not completed reverse engineering or runtime verification.
