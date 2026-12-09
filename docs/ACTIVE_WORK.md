@@ -156,3 +156,12 @@ The current main baseline `01dcfb4db44886120b742bc2d2938122e579169e` had exact-m
 3. Run documentation, schema, ID-integrity, continuity, unit/runtime, frontend and graph CI gates on exact branch head.
 4. Open a draft PR; do not merge without explicit owner approval.
 5. Start source-backed product research and record exact product versions, editions, operating systems, sources, licensing and tested interfaces.
+
+
+### PR and exact-head verification addendum
+
+- Draft PR: [#64](https://github.com/metsam-mastem/EKTA/pull/64).
+- PR head at creation: `41315619692f78fea1375a7da170684fad8adfa7`.
+- Exact-head CI runs `48390794658` and `48390726056` were IN_PROGRESS at the last check. Initial gates passed; final CI conclusion is pending.
+- PR file list contains 17 added/modified paths and no deleted file path. GitHub reports one deletion only because the pre-existing continuity README had no final newline; its original sentence is preserved.
+- Do not merge until final exact-head CI passes and the owner reviews the proposed decisions.
