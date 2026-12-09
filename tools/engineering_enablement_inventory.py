@@ -79,6 +79,7 @@ def _tree_entries(root: Path, revision: str) -> list[dict[str, Any]]:
             mode, object_type, object_sha, size_text = metadata.decode("ascii").split(" ", 3)
         except (ValueError, UnicodeDecodeError) as exc:
             raise InventoryError("Git returned an unrecognized tree entry") from exc
+        size_text = size_text.strip()
         size = None if size_text == "-" else int(size_text)
         path = raw_path.decode("utf-8", errors="surrogateescape")
         result.append({
