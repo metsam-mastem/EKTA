@@ -66,3 +66,10 @@
 - Added collaboration engineering knowledge and reusable team/meeting/governance templates.
 - Registered GitHub Docs as a curated, version-aware external source with a staged intake workflow.
 - CI now runs the focused validators and VES test suite across all pushed branches.
+
+## Unreleased — JARYAN Android Forge local CLI foundation (2026-12-09)
+
+- Added a `jaf` console entry point for local environment inspection, engine registry listing, project manifest validation and non-overwriting Kotlin source scaffolding.
+- Added JSON Schema-backed manifest validation, host tool detection and path-containment checks for workspace-scoped project creation.
+- Added unit tests for valid/invalid manifests, secret-field rejection, non-overwrite behavior, path escape rejection, engine registry and environment report shape.
+- Gradle project generation, actual Android builds, APK/AAB packaging, signing and additional engine adapters remain unimplemented.

@@ -2,13 +2,13 @@
 
 **Subsystem ID:** JAF  
 **Version:** 0.1.0 (foundation specification)  
-**Status:** PROPOSED / DOCUMENTATION BASELINE  
+**Status:** PARTIAL IMPLEMENTATION / LOCAL CLI FOUNDATION  
 **Owner:** EKTA project owner  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA
 
 JARYAN Android Forge is a local-first, multi-engine Android application engineering workbench. It converts a reviewed application brief into a reproducible project, selects a compatible engine, validates the environment and project contract, invokes an explicitly configured local build toolchain, and records artifacts and evidence.
 
-> This V0.1 contribution establishes the subsystem charter, architecture, engine contract, project manifest, local setup procedure, acceptance criteria and roadmap. It does not claim that a working generator, GUI, build adapter, APK, or automated test suite has already been implemented.
+> This V0.1 contribution establishes the subsystem charter, architecture, engine contract, project manifest, local setup procedure, acceptance criteria and roadmap. A first executable CLI foundation is now included: environment inspection, engine registry, JSON Schema manifest validation and a non-overwriting Kotlin source scaffold. Gradle project generation, build execution, device tests, APK/AAB packaging and Flutter/Expo/Capacitor adapters remain unimplemented.
 
 ## Configuration baseline
 
@@ -39,6 +39,20 @@ Suggested cross-links:
 - Repeatable local setup, build, signing and release procedures in `workflows/` and `execution-lab/`.
 - Schemas in `schemas/`; executable validators and adapters in `tools/` and `runtime/` after implementation.
 
+## Executable local CLI foundation
+
+Install the EKTA runtime dependencies in editable mode, then use:
+
+```bash
+python -m pip install -e ".[dev]"
+jaf doctor
+jaf engines list
+jaf project validate ./path/to/Project
+jaf project init --manifest ./project.json --path ./NewProject
+```
+
+The init command requires a valid manifest JSON file and refuses to overwrite an existing destination. The initial Kotlin adapter creates a manifest, README, Kotlin entry-point placeholder and secret/cache-safe .gitignore; it does not yet create a Gradle application module or APK.
+
 ## Current evidence state
 
 | Deliverable | State |
@@ -46,7 +60,8 @@ Suggested cross-links:
 | Configuration baseline | APPROVED by project owner in chat; recorded here as requested |
 | Charter / architecture / plan | Added as proposal baseline in this branch |
 | JSON Schema | Added; validation not yet executed |
-| CLI / UI / engine adapters | NOT IMPLEMENTED |
+| Local CLI: doctor, engine registry, manifest validate/init | IMPLEMENTED IN BRANCH; CI NOT YET VERIFIED |
+| Kotlin/Gradle adapter | SCAFFOLD ONLY; no Gradle project/build |
 | Local build / APK generation | NOT RUN |
 | Automated tests / CI | NOT RUN |
 | Commercial readiness | BLOCKED pending security, licensing, privacy, signing, support and market gates |

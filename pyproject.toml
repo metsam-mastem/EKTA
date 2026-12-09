@@ -20,6 +20,7 @@ dev = ["pytest>=8.0,<9.0", "httpx>=0.27,<1.0"]
 
 [project.scripts]
 ekta = "ekta_runtime.cli:main"
+jaf = "ekta_runtime.android_forge:main"
 
 [tool.setuptools]
 package-dir = {"" = "runtime"}
