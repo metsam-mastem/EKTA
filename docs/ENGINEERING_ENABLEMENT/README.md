@@ -27,7 +27,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 
 ## Delivery status at 0.1.0
 - Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, unit tests and governance documentation.
-- CI evidence: successful exact-head run `48420446167` on inventory revision `793f80dd37322447313a8a3a72c836795256ba15`; see [validation log](VALIDATION_LOG.md).
+- CI evidence: successful exact-head run `48420889667` on revision `22f190cf09dcf1de129c51241caff13af7e4d8a3`; see [validation log](VALIDATION_LOG.md).
 - Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
 - Proposed/not implemented: dependency/reference intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
 - Not authorized: autonomous merge/release, arbitrary third-party execution, uncontrolled external writes, firmware flashing, GPIO/power actuation or physical equipment operation.

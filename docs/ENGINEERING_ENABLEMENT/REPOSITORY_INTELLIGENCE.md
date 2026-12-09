@@ -27,26 +27,25 @@ python tools/engineering_enablement_inventory.py --format json --output build/re
 ```
 
 ## Verified branch snapshot
-The following is a measured CI snapshot from feature branch revision `793f80dd37322447313a8a3a72c836795256ba15`, workflow run `48420446167` (2026-12-10). It includes the enablement package files and is not a claim about a different mainline revision.
+Latest successful exact-head CI: revision `22f190cf09dcf1de129c51241caff13af7e4d8a3`, workflow run `48420889667` (2026-12-10). This snapshot includes the enablement package files and is not a claim about a different mainline revision.
 
 | Measure | Result |
 |---|---:|
-| Tracked Git paths | 491 |
-| Documentation files | 341 |
-| Structured data files | 60 |
+| Tracked Git paths | 493 |
+| Documentation files | 342 |
+| Structured data files | 61 |
 | Source-code files | 51 |
 | Test files | 32 |
-| Generic search indexed paths | 292 |
+| Generic search indexed paths | 294 |
 | Separate concept-index paths | 35 |
 | Outside generic search | 164 |
 | Current concept-graph source paths | 35 |
-| Outside current concept graph | 456 |
-| Sensitive-path candidates (path-only) | 0 |
+| Outside current concept graph | 458 |
 
-The same CI run executed the current graph exporter: 35 nodes, 29 edges and 2 resolved edges. This is a separate graph-build result, not a semantic validation of every relation. The complete core suite reported 221 tests passed; the VES suite reported 19 tests passed.
+The same CI run executed the current graph exporter: 35 nodes, 29 edges and 2 resolved edges. This is a separate graph-build result, not a semantic validation of every relation. The complete core suite reported 222 tests passed; the VES suite reported 19 tests passed.
 
 ## Output contract
-The report includes a full 40-character revision, generator version, scope, content-scan flag, tracked path count, category counts, root counts, search coverage counts, graph coverage counts, sensitive-path candidates and limitations. The per-file array contains metadata only.
+The report includes a full 40-character revision, generator version, scope, content-scan flag, tracked path count, category counts, root counts, search coverage counts, graph coverage counts, sensitive-path candidates and limitations. The per-file array contains metadata only. The JSON contract is validated in the repository unit suite.
 
 ## Safety and determinism
 The inventory uses `git rev-parse` and `git ls-tree` against a committed tree. It does not enumerate untracked files, read file content, execute repository scripts, follow project adapters, alter files or access external services. File classifications are path/extension heuristics and must not be interpreted as legal, security or semantic conclusions.
