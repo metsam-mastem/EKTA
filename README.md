@@ -501,3 +501,6 @@ EKTA's hardware/electronics scope is being expanded through a proposed HES works
 - Parallel HES workstreams: `orchestration/HES_PARALLEL_WORKSTREAMS.yml`
 
 The initial plugin runtime supports registry validation and deterministic DAG plan preview only. External plugin execution, sandboxing and hardware operations remain disabled.
+
+- Hardware Digital Twin contract: `schemas/hardware-digital-twin.schema.json`
+- Plugin workflow DAG contract: `schemas/plugin-workflow.schema.json`
