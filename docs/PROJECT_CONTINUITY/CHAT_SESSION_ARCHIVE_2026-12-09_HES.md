@@ -245,3 +245,18 @@ Safety/maturity boundary:
 - The plugin planner test suite now includes JSON Schema meta-validation for these contracts.
 
 The plan-preview endpoint now validates its full request against the workflow schema. Caller-supplied capability grants and approvals are rejected rather than trusted; the API cannot authorize its own caller.
+
+
+## 19. Exact-head validation and handoff — 2026-12-09
+
+- Final verified branch head at this handoff: `c6129b3bf89b8d3c493fc29d89f586d47ac9441e`.
+- PR #64 remains OPEN / DRAFT / NOT MERGED.
+- Push CI [48394184290](https://github.com/metsam-mastem/EKTA/actions/runs/48394184290): SUCCESS.
+- PR CI [48394200910](https://github.com/metsam-mastem/EKTA/actions/runs/48394200910): SUCCESS.
+- Unit/runtime suite: 204 tests PASS. VES suite: 19 tests PASS.
+- PR diff: 35 changed paths, 3,217 additions, zero removed paths. The one deletion is only a missing final newline marker on the existing continuity README; the original sentence and content remain.
+- The plugin planner now has tests for registry schema validation, plugin dependency policy, DAG cycles, deterministic parallel waves, sensitive capability approvals, rejection of caller-supplied grants, workflow schema validation, and HES seven-track DAG acyclicity.
+- New structured contracts: plugin manifest, plugin workflow, hardware digital twin.
+- Official-source research addenda: Altium SDK is closed beta for selected early-access users; Proteus VSM Studio has integrated compiler/simulation/debug flows and Arduino CLI toolchain support; Arduino compile and upload are separate CLI operations; Raspberry Pi GPIO is 3.3 V and not 5 V tolerant with model-specific mappings and limits.
+- Plugin execution, sandboxing, persistent queue/event bus, remote workers, vendor adapter execution and physical hardware operations remain NOT IMPLEMENTED / NOT ENABLED.
+- No merge has been performed. Owner review remains required.
