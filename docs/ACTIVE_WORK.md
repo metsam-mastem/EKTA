@@ -125,3 +125,15 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - PR #7 remains OPEN / Draft / BLOCKED (3 ahead / 102 behind): staged Operating System ID collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas. Do not merge until the candidate ID and full branch are reconciled.
 - PR #25 remains OPEN / Draft / BLOCKED (13 ahead / 101 behind): 3DCAP ownership/license and supply-chain gates remain unresolved.
 - No tracked paths were removed; no canonical IDs were reassigned; no existing source/evidence records were deleted.
+
+
+## PAPERFORGE ATLAS — 2026-12-10
+
+- Work branch: `feat/paper-print-color-atlas-v0.1`; base main SHA: `01dcfb4db44886120b742bc2d2938122e579169e`.
+- Status: PROPOSED / initial documentation and taxonomy integration candidate; PR and exact-head CI pending.
+- Added domain documentation for architecture, taxonomy, paper/fiber, printing, color/ink, prepress/postpress, testing/metrology/HSE, research, open source/equipment, commercialization and workplan.
+- Added proposed material and process JSON Schemas and ADR-PF-0001.
+- Added operational domain `paper-print-color-engineering` and mapped it to existing territories without changing existing IDs.
+- Research includes UNECE/FAO, JRC, ISO TC 130 guidance, FOGRA, Nature Portfolio 2025 printed-electronics review, Scientific Reports 2025 lignocellulose PCB-substrate study and open-source tool references.
+- No equipment build, material formulation, physical test, industrial qualification, production runtime, legal standards review or market validation is claimed.
+- Next: verify schemas/taxonomy/links/IDs; inspect exact diff; run full CI; open PR; preserve existing blocked PRs #7/#25 and unrelated PR #64.
