@@ -106,7 +106,7 @@ current_workstream:
     - "Arduino"
     - "Raspberry Pi"
   verification:
-    branch_ci: "NOT_RUN"
+    branch_ci: "PASS_ON_EXACT_HEAD"
     product_reverse_engineering: "NOT_RUN"
     runtime_adapters: "NOT_IMPLEMENTED"
     physical_device_validation: "NOT_RUN"
@@ -135,3 +135,19 @@ current_plugin_orchestration:
 current_contracts:
   hardware_digital_twin_schema: "schemas/hardware-digital-twin.schema.json"
   plugin_workflow_schema: "schemas/plugin-workflow.schema.json"
+
+
+final_verification:
+  branch: "feat/hardware-embedded-engineering-continuity"
+  exact_head: "c6129b3bf89b8d3c493fc29d89f586d47ac9441e"
+  pull_request: 64
+  pull_request_url: "https://github.com/metsam-mastem/EKTA/pull/64"
+  push_ci_run: 48394184290
+  pull_request_ci_run: 48394200910
+  push_ci: "SUCCESS"
+  pull_request_ci: "SUCCESS"
+  unit_runtime_tests: 204
+  ves_tests: 19
+  plugin_execution: "PLAN_ONLY"
+  deleted_paths: 0
+  notes: "One diff deletion is only a missing-final-newline marker; no substantive content line or path was removed."
