@@ -57,7 +57,7 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
                 encoding="utf-8",
             )
             report = MODULE.scan_repository(root, ["evidence.md"])
-            self.assertIn("EKTA-EVD-0001", report["declared_ids"])
+            self.assertIn("EKTA-EVD-0001", report["registered_ids"])
 
 
 if __name__ == "__main__":
