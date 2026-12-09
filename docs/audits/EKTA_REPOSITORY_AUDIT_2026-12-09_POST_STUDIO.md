@@ -157,3 +157,8 @@ The initial PR #8 was closed without merge, but a fresh inspection of the curren
 - User documentation and Master Handoff links to the source.
 
 Therefore, the earlier statement that these files were not carried into main was incorrect. The source integration metadata is present in main, but PR #8 itself remains CLOSED / NOT MERGED. The exact later commit(s) that introduced these files have not yet been traced. Full GitHub Docs article download and canonical concept extraction remain NOT RUN.
+
+
+## 11. Correction — Collaboration Atlas PR #9 artifacts are present on main
+
+PR #9 is CLOSED / NOT MERGED, but all 12 paths listed in its PR file manifest were independently fetched from the current mainline and confirmed present. This includes the collaboration method record `EKTA-MTH-000001`, standards/source reference, five collaboration templates, and navigation/handoff updates. Therefore, PR #9's work is already represented in main through subsequent repository history; the PR itself must not be merged or reopened. The exact carrying commit has not been isolated.
