@@ -133,3 +133,6 @@ HES reuses EID, the semiconductor atlas, EKTA taxonomy and EKTA Studio's adapter
 - `tests/test_plugin_orchestrator.py`: planner and API regression coverage.
 
 These additions do not replace the repository-level workstream registry or EKTA Studio adapter contract.
+
+- `schemas/hardware-digital-twin.schema.json`: revision-aware hardware digital twin data contract.
+- `schemas/plugin-workflow.schema.json`: declarative plugin workflow DAG contract.
