@@ -130,3 +130,16 @@ These themes are based on changed paths, PR descriptions, inspected documents an
 - Full semantic audit of all 300 paths: NOT RUN.
 - Clean-clone recovery and restore drill: NOT RUN.
 - Repository-wide stable-ID collision scan: NOT RUN.
+
+
+## 9. Measurement correction — GitHub Compare API file-list ceiling
+
+A subsequent check identified an important API constraint: GitHub's Compare API limits the returned changed-file list to 300 entries. The earlier response contained exactly 300 file entries, so it may have been truncated at the endpoint's maximum. Consequently:
+
+- The 54-commit ahead / 0-behind comparison is the reliable commit-count result for the current mainline.
+- The 300 returned file entries are a **minimum observed count**, not a proven total changed-file count.
+- The reported +17,270 / -11 are sums over the returned file entries only and must be treated as partial lower-bound statistics, not complete repository-wide line totals.
+- The root-level distribution table in section 2 is a distribution of the returned 300 entries only, not a complete census.
+- The earlier 52-commit snapshot's 300 entries and +16,995 / -11 have the same limitation.
+
+Do not use the 99.94% addition ratio as a whole-repository preservation guarantee. A complete inventory requires a paginated Git Trees comparison or an independent clone-based path/diff inventory. The audit's qualitative themes and exact PR #49/#50 evidence remain valid.

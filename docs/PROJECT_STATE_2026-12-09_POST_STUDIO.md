@@ -59,3 +59,8 @@ Recent merged work includes #49, #48/#47 Android Forge, #46 CESA, #45 artifact g
 3. Rebuild PR #7 as a complete hash-preserving staging intake.
 4. Implement EKTA Studio Phase 1 as a read-only asset catalog using existing Runtime/Workspace contracts.
 5. Introduce safe staged editing only after identity and traceability contracts are reviewed.
+
+
+## Measurement limitation correction — 2026-12-09
+
+GitHub Compare API returns at most 300 changed-file entries. The 300 entries observed in the earlier comparison may therefore be capped. Treat 300 as a minimum observed path count and +17,270/-11 as partial sums over returned entries, not complete totals. The 54 commits ahead / 0 behind remains the reliable comparison metric. A complete file and line census is still NOT RUN and requires a full Git tree or clone-based comparison.

@@ -63,3 +63,8 @@ This additive section updates the current interpretation without rewriting the 2
 - Full semantic audit, repository-wide ID scan and clean-clone recovery: NOT RUN.
 
 See [post-Studio repository evolution audit](audits/EKTA_REPOSITORY_AUDIT_2026-12-09_POST_STUDIO.md).
+
+
+### Measurement limitation correction — 2026-12-09
+
+The Compare API changed-file array has a 300-entry ceiling. The audit's 300 returned paths and +17,270/-11 totals are partial observations, not proven repository-wide totals. The 54 commits ahead / 0 behind is the reliable commit comparison. Full path/line inventory remains NOT RUN.
