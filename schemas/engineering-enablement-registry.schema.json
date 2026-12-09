@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/engineering-enablement-registry.schema.json",
+  "title": "YEKSOO Engineering Enablement Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "baseline_revision", "components"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "registry_id": { "const": "YEE-REG-0001" },
+    "baseline_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "capability", "status", "owner", "canonical_paths", "authority", "summary"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^YEE-CAP-[0-9]{3}$" },
+          "name": { "type": "string", "minLength": 3 },
+          "capability": { "type": "string", "minLength": 10 },
+          "status": { "enum": ["PROPOSED", "PARTIAL", "IMPLEMENTED", "VERIFIED", "ACCEPTED", "RELEASED", "BLOCKED", "NOT_RUN", "DEPRECATED", "SUPERSEDED"] },
+          "owner": { "type": "string", "minLength": 3 },
+          "canonical_paths": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "authority": { "enum": ["EKTA", "UPDS", "EKTA_STUDIO", "EKTA_UNIVERSE", "YEKSOO", "EXTERNAL"] },
+          "summary": { "type": "string", "minLength": 10 },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["revision", "path", "claim"],
+              "properties": {
+                "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                "path": { "type": "string", "minLength": 1 },
+                "claim": { "type": "string", "minLength": 10 }
+              }
+            }
+          },
+          "external_reference": { "type": "string", "format": "uri" },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "enum": ["PARTIAL", "IMPLEMENTED", "VERIFIED", "ACCEPTED", "RELEASED"] } }, "required": ["status"] },
+            "then": { "properties": { "evidence": { "type": "array", "minItems": 1 } } }
+          }
+        ]
+      }
+    }
+  }
+}

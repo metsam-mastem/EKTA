@@ -1,0 +1,33 @@
+# YEKSOO Engineering Enablement — Roadmap and Delivery Gates
+**Document ID:** YEE-ROADMAP-0001 · **Version:** 0.1.0 · **Status:** PROPOSED
+
+## Phase 0 — Baseline package
+Charter, architecture, capability model, integration crosswalk, governance, machine-readable registry/schema, read-only validator/tests, source register, workflow definitions, security baseline and operations guide.
+Exit: registry validates, canonical paths resolve, exact revision recorded, CI runs focused tests, no existing files/IDs removed.
+
+## Phase 1 — Repository intelligence
+Tracked-file inventory with exclusions; ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; search/graph coverage denominators; diff-aware impact report; JSON/Markdown exports and baseline comparison.
+Exit: deterministic reports on clean clone, measured precision/coverage, no canonical source writes.
+
+## Phase 2 — Evidence-aware ingestion
+Source registry adapter; Markdown/HTML/PDF/DOCX/CSV/code extraction; provenance/rights metadata; taxonomy matching; duplicate/conflict detection; candidate staging, reviewer workflow and canonical promotion contract.
+Exit: sample intake corpus has reproducible source-to-candidate traceability and human review.
+
+## Phase 3 — Retrieval and semantic integration
+Unify existing lexical search, concept graph and structured filters; evaluate hybrid retrieval against curated benchmark; explain rankings, missing coverage and conflicts; keep vector/embedding stores optional and rebuildable.
+Exit: benchmark shows measurable improvement without loss of source traceability.
+
+## Phase 4 — Governed orchestration
+Reconcile plugin orchestration branch/PR with main; capability manifest/version compatibility; policy evaluation, approvals, durable job ledger and audit; isolated workers, cancellation, timeout, retry and compensation; read-only adapters first.
+Exit: low-risk workflow completes plan → approve → execute → verify → audit with exact evidence.
+
+## Phase 5 — Federation and workbench integration
+Versioned project adapters/compatibility matrix; health, failure isolation and scoped identity; connect independent projects through declared contracts; integrate into existing EKTA Studio/runtime.
+Exit: at least two independent projects connect and recover independently under contract tests.
+
+## Phase 6 — Assurance and productization
+Threat model implementation, security tests and incident response; clean-clone/backup/restore/reproducible release; license and third-party rights decision; SBOM, signed artifacts, compatibility/support policy; packaging and commercial validation.
+Exit: owner-approved release candidate with supported operating envelope, license, security and recovery evidence.
+
+## Prioritization
+Prioritize by risk reduction, enabling value, user task frequency, implementation cost, maintenance and cloud/API cost. Do not assign numerical scores before baseline data exists. No VERIFIED without exact revision/command/environment/output; no ACCEPTED without owner/domain review; no commercial distribution without license/security clearance.

@@ -1,0 +1,46 @@
+# YEKSOO Engineering Enablement
+**Document ID:** YEE-DOC-0001 · **Version:** 0.1.0 · **Status:** PROPOSED BASELINE
+
+YEKSOO Engineering Enablement is a cross-cutting engineering development and operations layer for EKTA. It connects repository intelligence, evidence-aware knowledge intake, traceability, controlled workflow orchestration, project federation, workbench services and quality governance.
+
+It is not a second knowledge atlas, project-documentation system, graph, search engine, IDE or plugin runtime. Existing EKTA subsystems retain their authority. YEKSOO coordinates them through explicit contracts, capability declarations, lifecycle gates and inspectable evidence.
+
+## Product boundary
+| System | Canonical responsibility | YEKSOO relationship |
+|---|---|---|
+| EKTA Knowledge Core | Engineering taxonomy, canonical concepts, methods, sources and typed relations | Consumes; does not duplicate |
+| UPDS | Project documents, project records, lifecycle and continuity | Integrates through existing schemas/services |
+| EKTA Studio | Workbench and tool-adapter experience | Integrates into existing workbench; does not replace UI |
+| EKTA Universe | Federated ecosystem model and navigation | Adds operational compatibility and health contracts |
+| Traceability model | Claim, evidence and lifecycle trace links | Reuses as evidence backbone |
+| Plugin Orchestration PR #64 | Proposed plan-only orchestration on an unmerged branch | Reconcile before reuse; do not fork or duplicate |
+| YEKSOO Enablement | Capability crosswalk, repository analysis, ingestion control, execution governance, quality gates and delivery coordination | New cross-cutting layer |
+
+## Capability domains
+1. Repository Intelligence — structural inventory, ownership, dependency/reference coverage, drift and change-impact reports.
+2. Knowledge Ingestion — source capture, extraction, normalization, classification, provenance, rights screening, conflict detection and human review.
+3. Semantic and Graph Integration — consistent retrieval over existing indexes and graph projections; no duplicate ontology.
+4. Execution Orchestration — versioned workflow contracts, policy checks, approval gates, durable execution records, audit and compensation.
+5. Project Federation — capability manifests, version compatibility, adapter contracts and failure isolation.
+6. Workbench Integration — navigation, inspection, comparison, review, execution status and evidence views in existing EKTA surfaces.
+7. Quality and Productization — validation, security, reproducibility, recovery, release evidence, documentation and commercial-readiness controls.
+
+## Delivery status at 0.1.0
+- Implemented in this package: machine-readable capability crosswalk, JSON Schema, read-only validator, unit tests and delivery documentation.
+- Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, current runtime and CI conventions.
+- Proposed/not implemented: full repository intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
+- Not authorized: autonomous merge/release, arbitrary third-party execution, uncontrolled external writes, firmware flashing, GPIO/power actuation or physical equipment operation.
+
+## Start here
+[Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
+
+## Machine-readable entry points
+Registry: `enablement/registry.yml`; schema: `schemas/engineering-enablement-registry.schema.json`; validator: `tools/validate_enablement.py`; tests: `tests/test_enablement_registry.py`.
+
+From repository root:
+```bash
+python tools/validate_enablement.py
+python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
+```
+
+The validator is read-only and does not certify the underlying subsystem as production-ready. EKTA governance, accepted ADRs, canonical schemas and subsystem contracts remain authoritative.

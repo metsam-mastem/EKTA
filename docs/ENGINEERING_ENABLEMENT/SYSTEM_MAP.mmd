@@ -1,0 +1,45 @@
+flowchart TB
+ U[Maintainer / Researcher / Engineer / Operator]
+ subgraph UX[Experience]
+  STUDIO[Existing EKTA Studio]
+  CLI[CLI / API]
+ end
+ subgraph CONTROL[YEKSOO Enablement Control Plane]
+  REG[Capability Registry]
+  INTEL[Repository Intelligence]
+  INGEST[Knowledge Ingestion]
+  POLICY[Policy and Approval]
+  ORCH[Workflow Orchestration]
+  FED[Federation Adapters]
+  ASSURE[Assurance and Release Gates]
+ end
+ subgraph CANON[Canonical EKTA Systems]
+  KNOW[Knowledge Core and Taxonomy]
+  UPDS[UPDS Project Records]
+  TRACE[Claim / Evidence / Traceability]
+  UNIVERSE[EKTA Universe]
+  SEARCH[Existing Search and Graph]
+ end
+ subgraph EXEC[Execution]
+  CI[CI Workers]
+  LOCAL[Local Workers]
+  TOOLS[External Tools via Adapters]
+ end
+ U --> UX
+ UX --> REG
+ UX --> KNOW
+ UX --> UPDS
+ REG --> INTEL
+ INTEL --> ASSURE
+ INGEST --> TRACE
+ INGEST --> POLICY
+ POLICY --> ORCH
+ ORCH --> CI
+ ORCH --> LOCAL
+ LOCAL --> TOOLS
+ TOOLS --> TRACE
+ FED <--> UNIVERSE
+ FED <--> UPDS
+ SEARCH --> UX
+ KNOW --> TRACE
+ ASSURE --> REG
