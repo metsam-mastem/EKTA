@@ -59,3 +59,17 @@ The proposal integrates HES into EKTA's shared knowledge/evidence core and keeps
 - Exact-head CI runs `48390794658` and `48390726056` were IN_PROGRESS at the last observation. Some initial gates passed; final result is pending.
 - No file paths were deleted. The single reported deletion is only the old no-final-newline marker in the continuity README; original text is retained.
 - PR remains draft and unmerged. Recheck current head and CI before any further action.
+
+
+## HES / Plugin Orchestration handoff — exact-head pass
+
+**Branch:** `feat/hardware-embedded-engineering-continuity`  
+**Head:** `c6129b3bf89b8d3c493fc29d89f586d47ac9441e`  
+**PR:** [#64](https://github.com/metsam-mastem/EKTA/pull/64) — OPEN / DRAFT / NOT MERGED  
+**Push CI:** [48394184290](https://github.com/metsam-mastem/EKTA/actions/runs/48394184290) — SUCCESS  
+**PR CI:** [48394200910](https://github.com/metsam-mastem/EKTA/actions/runs/48394200910) — SUCCESS  
+**Tests:** 204 unit/runtime + 19 VES — PASS
+
+Seven HES tracks are recorded in `orchestration/HES_PARALLEL_WORKSTREAMS.yml`. Plugin orchestration includes the registry, manifest/workflow schemas, safe DAG planner, parallel waves and read-only API. API caller-supplied grants are rejected; the planner does not execute code. No physical hardware action is enabled.
+
+Next: continue primary-source and bounded interoperability research; build a real authenticated approval/grant service before any adapter execution; implement persistent job/event records and sandbox only after security design; then start with read-only adapters. Keep PR draft until owner review.
