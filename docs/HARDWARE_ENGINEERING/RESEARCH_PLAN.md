@@ -153,3 +153,23 @@ For every capability record:
 - Open-source comparison with licenses and trade-offs.
 - Adapter feasibility decision for each target capability.
 - One low-risk pilot recommendation supported by evidence.
+
+
+## 12. Initial source-review results — 2026-12-09
+
+A first official-documentation pass is recorded in the four ecosystem dossiers and SOURCE_REGISTER.md.
+
+### Altium Designer — initial finding
+Official sources describe a .NET SDK for C# extensions, with documented schematic, PCB, project, component-library and application surfaces; built-in scripting remains documented. Altium 365 exposes a separate server-side GraphQL integration surface. This supports an adapter-first feasibility path, subject to version, edition, access and licensing checks.
+
+### Proteus — initial finding
+Official Labcenter documentation describes Proteus VSM as a mixed-mode SPICE3F5-based simulator with interactive and graph-based analysis, animated models, MCU/peripheral co-simulation, virtual instruments and firmware debugging through VSM Studio. The current source pass did not verify a general-purpose public automation API or headless CLI contract; this is UNKNOWN, not proof that none exists.
+
+### Arduino — initial finding
+Arduino CLI is explicitly designed as a machine-facing command-line layer for board/library management, sketch building, board detection and upload; official docs also describe gRPC integration. Compile and upload are distinct commands/capabilities, so the first HES adapter should be build-only and keep flashing disabled.
+
+### Raspberry Pi — initial finding
+Official documentation spans multiple board generations, Raspberry Pi OS, Linux/kernel, boot/configuration, hardware and GPIO. GPIO capability and UART defaults are model-specific; the adapter must be board-aware and begin with read-only inventory.
+
+### Remaining work
+The above findings are sourced, but no local installations, SDK builds, project parsing, simulation, firmware compilation, physical device access, GPIO operation or compatibility test was performed. Exact product versions/editions and licenses remain open.
