@@ -100,3 +100,15 @@ The earlier NOT RUN status is superseded by PR #62 candidate scan evidence:
 - Staging paths are scanned so proposed records cannot silently reuse canonical IDs. PR #7's `EKTA-CON-000008` collision remains a confirmed blocked-branch issue.
 
 The global EKTA identifier/reference scan is now implemented and CI-gated on the candidate branch. Other namespace families remain governed by their domain validators (EID, UPDS, orchestration, organization); this scanner does not claim to validate arbitrary non-EKTA identifiers.
+
+
+---
+
+## Final mainline state — 2026-12-09
+
+- PR #62 merged as `bb75720e8d69a39c835eba6e2130926df4b2443d`; exact merge-commit CI run `48378007692` completed SUCCESS.
+- Deterministic EKTA identifier scan is now CI-enforced with strict reference resolution.
+- Mainline scan: 72 unique declarations, 168 references, 0 duplicate declarations, 0 unresolved references and 0 JSON/YAML parse errors across 371 canonical text files (51 test/template/example fixtures excluded from canonical identity indexing).
+- Current tree: 425 blobs; 335 added, 0 removed, 17 modified, 73 unchanged; 102 commits ahead / 0 behind vs baseline.
+- PR #7 remains blocked by the known `EKTA-CON-000008` collision; its branch is 3 ahead / 102 behind. PR #25 remains blocked by licensing/ownership review; its branch is 13 ahead / 101 behind.
+- The global EKTA identifier/reference scan is no longer an open task. Domain-specific validators remain responsible for EID, UPDS, orchestration and organization namespaces. Recovery/backup drills, production threat model and repository license decision remain OPEN / NOT RUN.
