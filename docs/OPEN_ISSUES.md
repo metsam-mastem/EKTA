@@ -17,3 +17,43 @@
 
 
 15. **Latest manifest CI:** corrected manifest at commit `7577f43f20de2ec166257a79cc2a238fea79c470` parses as YAML, but no full CI pass has been observed on that exact head after the prior manifest-format failure.
+
+
+---
+
+## Current repository and PR reconciliation — 2026-12-09 (post tree census)
+
+**Current main:** `c793323ac876d5a79d6cdc4a30011e5298d9761f`  
+**Comparison baseline:** `c5868113dd3044837d840b29a588fd1a59b70e90`
+
+### Verified tracked-path census
+
+The complete recursive Git Trees census is documented in [EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md). The exact full-tree snapshot returned `truncated=false` for both trees. Subsequent commits only added/modified audit documentation and did not add or delete further tracked paths.
+
+- Baseline: 90 tracked file blobs.
+- Current tracked file blobs: 421.
+- Added paths: 331; deleted paths: 0; modified paths: 17; unchanged paths: 73.
+- Changed paths: 348; net tracked-file growth: +331.
+- Commit comparison: 59 ahead / 0 behind.
+- Compare API line sums remain partial due the 300-file response ceiling; complete line census is NOT RUN.
+
+### Active PR disposition
+
+- **PR #7 — concept archive intake:** OPEN / Draft / BLOCKED. Current branch remains diverged (3 commits ahead / 59 behind at last comparison). Only 1 of 15 records is staged; the proposed `EKTA-CON-000008` collides with an existing canonical record. The original archive `organized_project_files.zip` was not found in the accessible conversation/Library file search. Do not merge or promote. Recover the original archive, preserve original bytes/hashes, and use separate intake identifiers before canonical promotion.
+- **PR #25 — 3DCAP integration:** OPEN / Draft / BLOCKED. Current branch remains diverged (13 commits ahead / 58 behind at last comparison). It contains a submodule pointer and integration documentation; do not merge the stale branch. Port selectively to a clean mainline branch only after Gitlink/.gitmodules/CI verification. Preserve project separation and do not vendor/copy upstream source or assets without explicit rights review.
+
+### Closed or superseded PRs
+
+- #8 GitHub Docs and #9 Collaboration Atlas: CLOSED / NOT MERGED as PRs, but their source/knowledge artifacts are present on main; all 12 paths from #9 were verified.
+- #49 EKTA Studio, #50 repository audit, #51 Compare API correction, #53 GitHub Docs status reconciliation, #56 Collaboration PR #9 reconciliation, and #58 complete tree census refresh: MERGED.
+- #52, #54, #55 and #57: CLOSED / NOT MERGED as superseded/stale snapshots; branches preserved.
+
+### Remaining integrity work
+
+1. Semantic review of the 17 modified paths: NOT RUN.
+2. Full line-level diff census: NOT RUN.
+3. Repository-wide stable-ID and reference-resolution scan: NOT RUN.
+4. Clean-clone recovery and backup/restore drill: NOT RUN.
+5. Runtime threat model, authorization, release and repository license decisions: OPEN.
+
+Do not merge PR #7 or #25 as-is. A merge-ready state requires a fresh-main branch, exact-head CI PASS, and explicit resolution of the blockers above.
