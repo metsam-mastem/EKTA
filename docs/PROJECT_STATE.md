@@ -60,3 +60,20 @@ EID-CASE-0001 (7N60C) remains **AMBIGUOUS**. A partial top-mark or visual resemb
 4. Establish retrieval benchmarks and provenance/abstention tests before semantic or AI-assisted retrieval.
 5. Complete threat model, deployment controls, license decision, SBOM and reproducible release packaging before productization.
 
+
+
+## Live mainline reconciliation — 2026-12-09
+
+- Exact main SHA observed: `01dcfb4db44886120b742bc2d2938122e579169e`.
+- Exact-main GitHub Actions run [48378452929](https://github.com/metsam-mastem/EKTA/actions/runs/48378452929): SUCCESS on that SHA.
+- Current open mainline drafts observed: PR #7 and PR #25; both remain blocked for their separately documented ID-collision and licensing/supply-chain issues. HES work does not modify either.
+- This live reconciliation supplements, and does not erase, the historical 2026-12-02 snapshot above.
+
+## HES workstream — proposed documentation baseline
+
+- Branch: `feat/hardware-embedded-engineering-continuity`, created from the exact main SHA above.
+- Added HES charter, architecture, research plan, decision register, roadmap and chat-independent session archive.
+- README, changelog, context continuity, active work, repository map, unified architecture and continuity materials are being extended additively.
+- HES branch CI: NOT RUN at the time this state entry was authored.
+- Product reverse engineering, tool adapters, simulation, firmware build, flashing and physical validation: NOT RUN / NOT IMPLEMENTED.
+- Preservation invariant: no existing path, identifier, source, test, branch, PR or history is to be deleted, moved, renamed or overwritten.
