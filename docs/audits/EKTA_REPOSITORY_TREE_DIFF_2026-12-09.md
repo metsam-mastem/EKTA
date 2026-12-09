@@ -70,3 +70,16 @@ At the tracked-file-path level, the repository has 331 additions, zero deletions
 5. Run clean-clone recovery and independent backup/restore drills.
 
 **Status:** PASS for path/blob-SHA census; NOT RUN for semantic content audit, line census, global ID/reference integrity, recovery and release assurance.
+
+
+## Current-main refresh — 2026-12-09
+
+A later complete recursive Git Trees comparison against the same baseline was run after PR #58 and subsequent mainline commits. Both responses returned `truncated=false`.
+
+- Baseline `c5868113dd3044837d840b29a588fd1a59b70e90`: 90 blobs.
+- Current main `f4cfa878e86869702fc9296127a2557dfa2df6e8`: 421 blobs.
+- Added: 331; removed: 0; modified: 17; unchanged: 73; changed paths: 348; net growth: +331.
+- Commit comparison: 60 ahead / 0 behind.
+- The 17 modified paths are semantically reviewed in `EKTA_SEMANTIC_AND_REFERENCE_AUDIT_2026-12-09.md`.
+
+This section supersedes earlier current-main SHAs/counts in the historical snapshot above; those earlier observations remain preserved as dated history.
