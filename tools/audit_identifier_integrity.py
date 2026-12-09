@@ -21,10 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}\b")
 ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}$")
 DEFINITION_LABEL_RE = re.compile(
-    r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
-    r"Decision|Architecture|Source|Evidence|Test|Case)\s+)?ID\*{0,2}\s*:\s*"
-    r"`?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})`?\s*$",
-    re.IGNORECASE,
+    r"^\\s*\\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
+    r"Decision|Architecture|Source|Evidence|Test|Case)\\s+)?ID:?\\*{0,2}\\s*:?\\s*"
+    r"[\\x60]?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\\d{3,6})[\\x60]?\\s*$"
 )
 TEXT_SUFFIXES = {
     ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
@@ -81,7 +80,7 @@ def _markdown_front_matter(text: str) -> Any:
         return None
 
 
-def _markdown_table_ids(text: str, declarations: set[str]) -> None:
+def _markdown_registered_ids(text: str, registrations: set[str]) -> None:
     lines = text.splitlines()
     for index, line in enumerate(lines[:-1]):
         if "|" not in line:
@@ -89,7 +88,7 @@ def _markdown_table_ids(text: str, declarations: set[str]) -> None:
         header = [cell.strip().strip("*").casefold() for cell in line.strip().strip("|").split("|")]
         id_columns = [
             i for i, cell in enumerate(header)
-            if cell in {"id", "identifier", "record id", "document id", "source id", "evidence id"}
+            if cell == "id"
         ]
         if not id_columns:
             continue
@@ -102,7 +101,7 @@ def _markdown_table_ids(text: str, declarations: set[str]) -> None:
                 continue
             candidate = cells[column]
             if ID_FULL_RE.fullmatch(candidate):
-                declarations.add(candidate)
+                registrations.add(candidate)
 
 
 def _tracked_paths(root: Path) -> list[str]:
@@ -121,6 +120,7 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
     paths = list(tracked_paths) if tracked_paths is not None else _tracked_paths(root)
     declarations_by_id: dict[str, set[str]] = defaultdict(set)
     references_by_id: dict[str, set[str]] = defaultdict(set)
+    registrations_by_id: dict[str, set[str]] = defaultdict(set)
     scanned_text_files = 0
     analyzed_files = 0
     skipped_fixture_files = 0
@@ -141,6 +141,7 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
         analyzed_files += 1
 
         local_declarations: set[str] = set()
+        local_registrations: set[str] = set()
         local_references: set[str] = {
             match.group(0) for match in ID_RE.finditer(text)
         }
@@ -163,10 +164,12 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
                 match = DEFINITION_LABEL_RE.match(line)
                 if match:
                     local_declarations.add(match.group(1))
-            _markdown_table_ids(text, local_declarations)
+            _markdown_registered_ids(text, local_registrations)
 
         for identifier in local_declarations:
             declarations_by_id[identifier].add(relative)
+        for identifier in local_registrations:
+            registrations_by_id[identifier].add(relative)
         for identifier in local_references:
             references_by_id[identifier].add(relative)
 
@@ -175,10 +178,11 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
         for identifier, files in sorted(declarations_by_id.items())
         if len(files) > 1
     }
+    known_ids = set(declarations_by_id) | set(registrations_by_id)
     unresolved = {
         identifier: sorted(files)
         for identifier, files in sorted(references_by_id.items())
-        if identifier not in declarations_by_id
+        if identifier not in known_ids
     }
     namespace_counts: dict[str, int] = {}
     for identifier in declarations_by_id:
@@ -203,6 +207,7 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
         "unique_declared_ids": len(declarations_by_id),
         "reference_count": sum(len(files) for files in references_by_id.values()),
         "duplicate_declarations": duplicates,
+        "registered_ids": sorted(registrations_by_id),
         "unresolved_references": unresolved,
         "namespace_declaration_counts": dict(sorted(namespace_counts.items())),
         "parse_errors": sorted(parse_errors),
