@@ -451,3 +451,17 @@ Start here: [Android Forge documentation index](docs/ANDROID_FORGE/README.md).
 - [Project Manifest JSON Schema](schemas/android-forge-project.schema.json)
 
 Configuration: **Deployment=LOCAL; Engine=MULTI; Scope=PERSONAL→COMMERCIAL**. EKTA taxonomy and governance remain authoritative; Android Forge is an additive subsystem.
+
+
+## EKTA Studio — Engineering Knowledge & Creation Environment
+
+EKTA Studio is the additive workbench architecture for navigating and developing EKTA's knowledge, source code, engineering projects, designs, simulations and evidence. It preserves the existing Runtime, Workspace, taxonomy and project boundaries.
+
+- [EKTA Studio overview](docs/EKTA_STUDIO/README.md)
+- [System architecture](docs/EKTA_STUDIO/ARCHITECTURE.md)
+- [Knowledge and asset identity model](docs/EKTA_STUDIO/KNOWLEDGE_ASSET_MODEL.md)
+- [Tool and engine adapters](docs/EKTA_STUDIO/TOOL_ADAPTERS.md)
+- [Implementation roadmap](docs/EKTA_STUDIO/IMPLEMENTATION_ROADMAP.md)
+- [Self-evolution governance](docs/EKTA_STUDIO/SELF_EVOLUTION_GOVERNANCE.md)
+
+**Status:** architecture foundation added on a feature branch. Full IDE, 2D/3D engines, AI autonomy and build adapters remain staged implementation work; see the roadmap and evidence requirements.
