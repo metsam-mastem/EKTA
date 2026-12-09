@@ -165,3 +165,7 @@ These are initial, bounded source reviews. They are not complete reverse enginee
 - [Seven parallel workstreams](../../orchestration/HES_PARALLEL_WORKSTREAMS.yml)
 
 The seven tracks are recorded as separate but coordinated work packages. Plugin orchestration supplies dependency-aware planning; it does not yet execute vendor adapters or physical-device operations.
+
+## 15. Machine-readable digital twin contract
+
+The proposed Hardware Digital Twin data contract is defined in [hardware-digital-twin.schema.json](../../schemas/hardware-digital-twin.schema.json). It is revision-aware and keeps expected behavior, simulation, firmware, physical measurement, deltas and provenance distinct. No canonical HES ID prefix is allocated by this schema.
