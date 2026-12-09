@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "audit_identifier_integrity",
@@ -78,6 +80,16 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             )
             report = MODULE.scan_repository(root, ["manifest.yml"])
             self.assertIn("EKTA-CONTINUITY-2026", report["declared_ids"])
+ 
+    def test_repository_integration_map_is_valid_yaml_and_has_one_jaf_area(self):
+        path = ROOT / "docs" / "REPOSITORY_INTEGRATION_MAP.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        self.assertEqual(data["map_id"], "EKTA-REPOSITORY-INTEGRATION-MAP-0001")
+        jaf_areas = [
+            area for area in data["areas"]
+            if area.get("id") == "jaryan-android-forge"
+        ]
+        self.assertEqual(len(jaf_areas), 1)
 
 
 if __name__ == "__main__":
