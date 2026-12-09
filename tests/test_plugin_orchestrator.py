@@ -118,10 +118,6 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_new_hes_and_plugin_workflow_schemas_are_valid(self):
         import json
         from jsonschema import Draft202012Validator
@@ -133,3 +129,7 @@ if __name__ == "__main__":
         ):
             schema = json.loads((ROOT / relative).read_text(encoding="utf-8"))
             Draft202012Validator.check_schema(schema)
+
+
+if __name__ == "__main__":
+    unittest.main()
