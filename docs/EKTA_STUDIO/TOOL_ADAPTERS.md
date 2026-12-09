@@ -67,3 +67,10 @@ Do not bundle or redistribute a tool until its license, trademarks, extension ma
 - Make indexes and generated previews rebuildable.
 - Keep source and outputs accessible outside the Studio UI.
 - Provide CLI and documented API equivalents for core workflows.
+
+
+## 6. Plugin orchestration integration
+
+The adapter catalog is consumed by the additive Plugin Orchestration control plane. Plugin descriptors are registered in `orchestration/plugins.yml` and validated against `schemas/plugin-manifest.schema.json`. The current runtime supports inventory and deterministic DAG plan preview only; it does not dynamically load or execute third-party code.
+
+HES adapters are registered as research-only until exact version/edition support, licenses, supported interfaces, sandbox boundaries and acceptance tests have been verified. See [Plugin Orchestration](../PLUGIN_ORCHESTRATION/README.md) and [HES architecture](../HARDWARE_ENGINEERING/ARCHITECTURE.md).
