@@ -71,6 +71,22 @@ class PluginRegistry:
             missing = set(item.get("dependencies", [])) - set(plugins)
             if missing:
                 raise PluginRegistryError(f"{plugin_id} has unknown dependencies: {sorted(missing)}")
+        visiting: set[str] = set()
+        visited: set[str] = set()
+
+        def visit(plugin_id: str) -> None:
+            if plugin_id in visiting:
+                raise PluginRegistryError("Plugin dependency graph contains a cycle")
+            if plugin_id in visited:
+                return
+            visiting.add(plugin_id)
+            for dependency in plugins[plugin_id].get("dependencies", []):
+                visit(dependency)
+            visiting.remove(plugin_id)
+            visited.add(plugin_id)
+
+        for plugin_id in sorted(plugins):
+            visit(plugin_id)
         self._plugins = plugins
         return {key: dict(value) for key, value in plugins.items()}
 
@@ -95,6 +111,8 @@ class WorkflowPlanner:
         approved = approved_task_ids or set()
         by_id: dict[str, dict[str, Any]] = {}
         for task in tasks:
+            if not isinstance(task, dict):
+                raise PluginRegistryError("Each workflow task must be an object")
             task_id = str(task.get("task_id", "")).strip()
             if not task_id or task_id in by_id:
                 raise PluginRegistryError(f"Missing or duplicate task_id: {task_id!r}")
@@ -106,6 +124,8 @@ class WorkflowPlanner:
             deps = task.get("depends_on", [])
             if not isinstance(deps, list):
                 raise PluginRegistryError(f"depends_on must be a list: {task_id}")
+            if len(deps) != len(set(deps)):
+                raise PluginRegistryError(f"Duplicate dependency in task {task_id}")
             for dep in deps:
                 if dep not in by_id:
                     raise PluginRegistryError(f"Unknown dependency {dep!r} for {task_id}")
@@ -134,6 +154,8 @@ class WorkflowPlanner:
             task = by_id[task_id]
             plugin_id = str(task.get("plugin_id", ""))
             capability = str(task.get("capability", "INSPECT"))
+            if capability not in VALID_CAPABILITIES:
+                raise PluginRegistryError(f"Unknown capability {capability!r} for task {task_id}")
             plugin = self.plugins.get(plugin_id)
             reasons = []
             if plugin is None:
