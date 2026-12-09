@@ -84,3 +84,21 @@ Do not assume the same GPIO pin assignment, UART default, boot configuration or 
 - Raspberry Pi OS and imaging documentation: https://www.raspberrypi.com/documentation/computers/getting-started.html
 
 The source register records the reviewed claims and their scope.
+
+
+## 8. Additional official-source findings — 2026-12-09
+
+Raspberry Pi's official hardware documentation states that current classic SBCs, Zero models and keyboard computers generally expose a 40-pin GPIO header, while earlier production models used a 26-pin header. Pin functions and mappings vary by model and board family, so EKTA must not treat a generic 40-pin layout as a universal hardware contract.
+
+Critical electrical safety facts from the official documentation:
+- GPIO logic is 3.3 V and is **not 5 V tolerant**. Applying 5 V directly to a GPIO pin can permanently damage the SoC.
+- The documentation gives an individual GPIO output current limit of up to 16 mA and a combined GPIO current limit of 50 mA.
+- Motors must not be driven directly from GPIO; use an appropriate motor driver. LEDs require current-limiting resistors.
+- GPIO alternate functions include SPI, I2C, UART, PWM and PCM, but availability/mapping is pin- and model-dependent.
+
+**Integration consequence:** Device Manager needs a board-model-specific capability profile, pin-map revision, electrical limits and safe interface contract. Read-only inventory is the first adapter milestone. Any GPIO output, power switching or actuator control requires explicit target confirmation, hardware interlock and per-operation authorization.
+
+Primary-source additions:
+- Official Raspberry Pi computer hardware and GPIO documentation: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+- Official documentation source repository (GPIO reference): https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc
+- Official documentation overview and model-specific hardware links: https://www.raspberrypi.com/documentation/
