@@ -13,7 +13,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 | EKTA Studio | Workbench and tool-adapter experience | Integrates into existing workbench; does not replace UI |
 | EKTA Universe | Federated ecosystem model and navigation | Adds operational compatibility and health contracts |
 | Traceability model | Claim, evidence and lifecycle trace links | Reuses as evidence backbone |
-| Plugin Orchestration PR #64 | Proposed plan-only orchestration on an unmerged branch | Reconcile before reuse; do not fork or duplicate |
+| Plugin Orchestration | Mainline registry, policy checks, deterministic DAG planner and read-only plan API | Extends only after contract and security review |
 | YEKSOO Enablement | Capability crosswalk, repository analysis, ingestion control, execution governance, quality gates and delivery coordination | New cross-cutting layer |
 
 ## Capability domains
@@ -27,7 +27,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 
 ## Delivery status at 0.1.0
 - Implemented in this package: machine-readable capability crosswalk, JSON Schema, read-only validator, unit tests and delivery documentation.
-- Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, current runtime and CI conventions.
+- Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
 - Proposed/not implemented: full repository intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
 - Not authorized: autonomous merge/release, arbitrary third-party execution, uncontrolled external writes, firmware flashing, GPIO/power actuation or physical equipment operation.
 

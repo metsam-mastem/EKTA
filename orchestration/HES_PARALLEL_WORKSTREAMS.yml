@@ -1,0 +1,73 @@
+registry_version: "0.1.0"
+parent: "EKTA"
+workstream: "HES"
+policy:
+  execution: "parallel_research_and_isolated_changes"
+  shared_registry_writes: "serialized"
+  canonical_merge: "human_review_required"
+  preserve_existing: true
+workstreams:
+  - id: "HES-01-FOUNDATION"
+    name: "EKTA Foundation and Governance Crosswalk"
+    priority: "P0"
+    status: "IN_PROGRESS"
+    scope: [taxonomy, stable_ids, evidence, schemas, continuity, runtime_boundaries]
+    dependencies: []
+    outputs: [foundation_crosswalk, coverage_baseline, gap_register]
+    acceptance: [reuse_existing_canonical_registries, no_duplicate_master_taxonomy, preserve_existing_ids]
+  - id: "HES-02-RESEARCH"
+    name: "Altium / Proteus / Arduino / Raspberry Pi Research"
+    priority: "P0"
+    status: "RESEARCHED_PARTIAL"
+    scope: [primary_source_research, versions, licenses, formats, SDKs, CLIs, automation, security]
+    dependencies: [HES-01-FOUNDATION]
+    outputs: [four_product_dossiers, source_register, capability_matrix, unknowns_register]
+    acceptance: [claims_linked_to_source_and_version, no_unsupported_automation_claims, no_proprietary_asset_redistribution]
+  - id: "HES-03-LIFECYCLE"
+    name: "Integrated Engineering Lifecycle"
+    priority: "P0"
+    status: "PROPOSED"
+    scope: [requirements, architecture, design, simulation, PCB, firmware, build, flash, test, measure, verify, release]
+    dependencies: [HES-01-FOUNDATION, HES-02-RESEARCH]
+    outputs: [lifecycle_contract, traceability_graph, acceptance_gates]
+    acceptance: [revision_aware_traceability, simulation_distinct_from_physical_verification, failure_evidence_retained]
+  - id: "HES-04-ARCHITECTURE"
+    name: "HES Domain Architecture"
+    priority: "P0"
+    status: "PROPOSED"
+    scope: [module_boundaries, data_contracts, tool_adapters, digital_twin]
+    dependencies: [HES-01-FOUNDATION]
+    outputs: [HES_architecture, module_catalog, adapter_contracts]
+    acceptance: [single_EKTA_semantic_core, replaceable_external_engines, no_duplicate_EID]
+  - id: "HES-05-SUBSYSTEMS"
+    name: "Nine HES Subsystems and Hardware Digital Twin"
+    priority: "P1"
+    status: "PROPOSED"
+    scope: [component_intelligence, circuit_architect, PCB_engineering, simulation, firmware, device_manager, signal_intelligence, verification, knowledge_graph, digital_twin]
+    dependencies: [HES-03-LIFECYCLE, HES-04-ARCHITECTURE]
+    outputs: [module_catalog, module_contracts, digital_twin_model]
+    acceptance: [single_source_of_truth_per_module, typed_revision_aware_links, evidence_required_for_physical_verification]
+  - id: "HES-06-UNDERSTANDING"
+    name: "EKTA Three-Level Understanding Model"
+    priority: "P1"
+    status: "PROPOSED"
+    scope: [knowledge_storage, structural_semantic_understanding, engineering_reasoning_action]
+    dependencies: [HES-01-FOUNDATION, HES-05-SUBSYSTEMS]
+    outputs: [understanding_model, coverage_metrics, benchmark_plan]
+    acceptance: [current_vs_target_distinguished, unknown_states_explicit, coverage_denominators_published]
+  - id: "HES-07-ENGINEERING-INTELLIGENCE"
+    name: "Five Engineering Intelligence Capabilities"
+    priority: "P1"
+    status: "PROPOSED"
+    scope: [semantic_intelligence, architectural_intelligence, analytical_intelligence, operational_intelligence, verification_intelligence]
+    dependencies: [HES-06-UNDERSTANDING, PLUGIN-ORCHESTRATION]
+    outputs: [intelligence_contracts, capability_metrics, plugin_orchestration_integration]
+    acceptance: [claims_provenance_linked, tool_calls_policy_gated, verification_independent_of_execution]
+  - id: "PLUGIN-ORCHESTRATION"
+    name: "Plugin Registry and Workflow Orchestration"
+    priority: "P0"
+    status: "IMPLEMENTED_PLANNING_FOUNDATION"
+    scope: [plugin_manifest, capability_registry, DAG_planning, approval_gates, parallel_execution_waves, audit_evidence_contracts]
+    dependencies: [HES-01-FOUNDATION]
+    outputs: [plugin_schema, plugin_registry, workflow_planner, read_only_API, tests]
+    acceptance: [no_dynamic_code_loading, deny_by_default, cycle_detection, no_physical_device_action]

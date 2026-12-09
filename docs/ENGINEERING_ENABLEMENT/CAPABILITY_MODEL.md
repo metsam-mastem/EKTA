@@ -6,7 +6,7 @@
 | YEE-CAP-001 | Repository Intelligence | Git tree, manifests, schemas, tests | Inventory, coverage, drift, impact reports | Git, registry | PROPOSED |
 | YEE-CAP-002 | Knowledge Ingestion | Sources, files, URLs, metadata | Reviewed candidates and provenance | UPDS, source/evidence schemas | PROPOSED |
 | YEE-CAP-003 | Semantic/Graph Integration | Existing search and graph | Unified retrieval with source coverage | EKTA runtime | PROPOSED |
-| YEE-CAP-004 | Workflow Orchestration | DAG, manifests, policy | Plan, approval, run and audit evidence | PR #64 reconciliation, CI | PARTIAL plan-only foundation on unmerged PR |
+| YEE-CAP-004 | Workflow Orchestration | DAG, manifests, policy | Plan and capability/approval status | Mainline Plugin Orchestration | PARTIAL — planning only |
 | YEE-CAP-005 | Project Federation | Project manifests and version contracts | Compatibility and health results | EKTA Universe | PROPOSED |
 | YEE-CAP-006 | Workbench Integration | Registry, search, graph, workflow and evidence APIs | Integrated operator experience | EKTA Studio/runtime | PROPOSED |
 | YEE-CAP-007 | Assurance/Productization | Code, dependencies, licenses, release inputs | Validation, SBOM, recovery and release evidence | CI/governance | PARTIAL foundations |

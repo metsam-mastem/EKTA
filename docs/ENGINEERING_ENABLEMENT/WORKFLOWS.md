@@ -16,7 +16,7 @@ Use EKTA Decision Lab and UPDS decision records. Do not create a second authorit
 
 ## WF-04 Governed execution
 `Draft workflow → Validate DAG → Resolve capability manifests → Evaluate policy → Dry-run plan → Approval → Execute in isolated worker → Capture result → Verify → Audit → Close or compensate`
-Current mainline does not establish a general-purpose plugin execution service. PR #64 is unmerged. Until reviewed implementation passes security/runtime gates, execution remains disabled or delegated to existing CI mechanisms.
+Mainline contains the plan-only Plugin Orchestration foundation merged via PR #70: registry validation, deny-by-default capability checks, DAG validation, deterministic plan preview and read-only API. It does not execute external code. Extend this control plane only after threat model, approval service, durable job ledger, worker isolation and tests are accepted. PR #64 remains an open draft for separate documentation reconciliation.
 
 ## WF-05 Project federation
 `Discover project → Read manifest → Validate identity/schema → Negotiate versions → Evaluate permissions → Health check → Establish scoped adapter → Monitor → Revoke/retire`

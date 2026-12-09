@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 registry_id: YEE-REG-0001
-baseline_revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
+baseline_revision: 6bf2420022d3d9a479bc69af70f52cf81184eea9
 components:
   - id: YEE-CAP-001
     name: UPDS Project Documentation and Lifecycle
@@ -61,7 +61,7 @@ components:
     evidence:
       - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
         path: docs/TRACEABILITY_MODEL.md
-        claim: The traceability model explicitly describes initial schema validation and later repository-wide integrity rollout as incomplete.
+        claim: The traceability model describes initial schema validation and later repository-wide integrity rollout as incomplete.
     limitations:
       - Proposed identifier namespaces must not be allocated without collision checks and governance.
   - id: YEE-CAP-005
@@ -83,17 +83,27 @@ components:
       - Do not label current search or graph as repository-wide.
       - Semantic retrieval benchmark and full artifact graph are not implemented.
   - id: YEE-CAP-006
-    name: HES and Plugin Orchestration Proposal
-    capability: HES workstream and plan-only plugin orchestration foundations proposed on an unmerged branch.
-    status: PROPOSED
-    owner: EKTA_MAINTAINER
-    canonical_paths: []
-    authority: EXTERNAL
-    summary: PR 64 contains proposed HES and plugin orchestration artifacts but is not part of the current mainline baseline.
-    external_reference: https://github.com/metsam-mastem/EKTA/pull/64
+    name: Mainline Plugin Orchestration
+    capability: Declarative plugin registry, deny-by-default capability checks, DAG validation, deterministic plan preview and read-only API.
+    status: PARTIAL
+    owner: EKTA_PLUGIN_ORCHESTRATION
+    canonical_paths:
+      - docs/PLUGIN_ORCHESTRATION/README.md
+      - orchestration/plugins.yml
+      - schemas/plugin-manifest.schema.json
+      - schemas/plugin-workflow.schema.json
+      - runtime/ekta_runtime/plugin_orchestrator.py
+      - tests/test_plugin_orchestrator.py
+    authority: EKTA
+    summary: Mainline includes a plan-only plugin control plane merged via PR 70; external code execution, persistent queue, sandbox and remote workers remain unimplemented.
+    evidence:
+      - revision: 6bf2420022d3d9a479bc69af70f52cf81184eea9
+        path: docs/PLUGIN_ORCHESTRATION/README.md
+        claim: The plugin orchestration specification distinguishes implemented registry/planner capabilities from execution features that remain disabled.
     limitations:
-      - OPEN and DRAFT at baseline review; do not assume merge or current-main test evidence.
-      - Branch reconciliation and exact-head validation are required before reuse.
+      - No plugin code is dynamically loaded or executed.
+      - No persistent job queue, event bus, sandbox or remote worker is implemented.
+      - PR 64 remains open for separate documentation reconciliation.
   - id: YEE-CAP-007
     name: YEKSOO Engineering Enablement
     capability: Cross-cutting capability registry, repository intelligence, ingestion, orchestration governance, federation and assurance.

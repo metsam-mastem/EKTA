@@ -18,7 +18,7 @@ Unify existing lexical search, concept graph and structured filters; evaluate hy
 Exit: benchmark shows measurable improvement without loss of source traceability.
 
 ## Phase 4 — Governed orchestration
-Reconcile plugin orchestration branch/PR with main; capability manifest/version compatibility; policy evaluation, approvals, durable job ledger and audit; isolated workers, cancellation, timeout, retry and compensation; read-only adapters first.
+Extend mainline Plugin Orchestration from its current plan-only registry/DAG preview. Add authenticated grants, approval records, durable job ledger, audit events, isolated workers, cancellation, timeout, retry and compensation. Reconcile PR #64's remaining docs separately; do not create a second plugin registry/planner.
 Exit: low-risk workflow completes plan → approve → execute → verify → audit with exact evidence.
 
 ## Phase 5 — Federation and workbench integration
