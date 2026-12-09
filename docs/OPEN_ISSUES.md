@@ -34,3 +34,8 @@ Current operational references:
 - PR #25: OPEN / Draft / BLOCKED by branch divergence and upstream ownership/license/supply-chain review.
 
 Never merge #7 or #25 as-is. Preserve their original branches, source archives, submodule pin and evidence.
+
+
+### Complete tree inventory correction — 2026-12-09
+
+The full recursive Git tree comparison is now complete for baseline `c5868113dd3044837d840b29a588fd1a59b70e90` to main `12ef205ec82b8534a96641461307a842a7313421` (both tree responses untruncated): 330 added blob paths, 0 deleted paths, 17 modified paths, 73 unchanged paths; 347 changed paths total. This supersedes the earlier minimum-only count of 300 returned by the capped Compare API. Line totals remain partial; semantic content review remains NOT RUN. See [tree diff census](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md).
