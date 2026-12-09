@@ -141,3 +141,14 @@ Durable artifacts:
 - `schemas/plugin-manifest.schema.json`, `orchestration/plugins.yml`, `runtime/ekta_runtime/plugin_orchestrator.py`, `tests/test_plugin_orchestrator.py`.
 
 Plugin orchestration currently provides declarative registry loading/validation, deny-by-default capability checks, DAG/cycle validation, deterministic parallel-wave planning, and read-only API preview. It does not execute external plugin code. Preserve this distinction in all status reports.
+
+
+## HES / Plugin Orchestration exact-head verification — 2026-12-09
+
+- Current branch head: `c6129b3bf89b8d3c493fc29d89f586d47ac9441e`.
+- PR #64 remains OPEN / DRAFT / NOT MERGED: https://github.com/metsam-mastem/EKTA/pull/64
+- Push CI run [48394184290](https://github.com/metsam-mastem/EKTA/actions/runs/48394184290): SUCCESS.
+- Pull-request CI run [48394200910](https://github.com/metsam-mastem/EKTA/actions/runs/48394200910): SUCCESS.
+- 204 unit/runtime tests and 19 VES tests passed on the verified branch revision.
+- PR diff: 35 changed paths, 3,217 additions, one missing-final-newline marker deletion and zero removed paths.
+- Plugin orchestration remains plan-only: no third-party code loading or execution, no persistent queue/event bus, no sandbox or remote workers, and no hardware/device operations.
