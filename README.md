@@ -479,3 +479,12 @@ EKTA's hardware/electronics scope is being expanded through a proposed HES works
 - [Chat-independent HES session archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
 
 **Maturity:** documentation proposal only. No complete reverse engineering, HES runtime adapter, vendor-tool execution or physical hardware validation is claimed.
+
+
+### Initial HES research dossiers
+
+- [Altium Designer](docs/HARDWARE_ENGINEERING/ALTIUM_DESIGNER_DOSSIER.md)
+- [Proteus Design Suite](docs/HARDWARE_ENGINEERING/PROTEUS_DOSSIER.md)
+- [Arduino](docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md)
+- [Raspberry Pi](docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md)
+- [Primary source register](docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md)
