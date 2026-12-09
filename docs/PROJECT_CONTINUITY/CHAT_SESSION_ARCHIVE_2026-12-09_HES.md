@@ -236,3 +236,10 @@ Safety/maturity boundary:
 - Altium, Proteus, Arduino and Raspberry Pi adapters remain research-only.
 - No flashing, GPIO actuation, energizing, physical measurement or other device action is enabled.
 - All existing records and PRs remain subject to the preservation and owner-review rules.
+
+
+## 18. Additional machine-readable contracts — 2026-12-09
+
+- `schemas/hardware-digital-twin.schema.json` — revision-aware digital-twin record separating design, firmware, simulation, physical measurements, deltas and provenance. No new canonical ID prefix is allocated.
+- `schemas/plugin-workflow.schema.json` — declarative workflow DAG contract for plugin tasks, capabilities, dependencies and evidence references.
+- The plugin planner test suite now includes JSON Schema meta-validation for these contracts.
