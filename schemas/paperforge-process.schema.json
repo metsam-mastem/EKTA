@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/paperforge-process.schema.json",
+  "title": "EKTA PAPERFORGE Process Record",
+  "description": "Proposed specialist process specification with explicit validation and safety boundaries.",
+  "type": "object",
+  "required": ["process_id", "name", "status", "revision", "inputs", "outputs", "operations", "quality_controls", "sources"],
+  "properties": {
+    "process_id": {"type":"string","minLength":3},
+    "name": {"type":"string","minLength":2},
+    "status": {"type":"string","enum":["PROPOSED","RESEARCHED","VERIFIED","IMPLEMENTED","VALIDATED","NOT_RUN","BLOCKED","DEPRECATED"]},
+    "revision": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "inputs": {"type":"array","items":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"material_id":{"type":"string"},"specification":{"type":"string"},"lot":{"type":"string"}},"additionalProperties":true}},
+    "outputs": {"type":"array","items":{"type":"object","required":["name"],"properties":{"name":{"type":"string"},"acceptance_criteria":{"type":"array","items":{"type":"string"}}},"additionalProperties":true}},
+    "operations": {"type":"array","items":{"type":"object","required":["step"],"properties":{"step":{"type":"integer","minimum":1},"operation":{"type":"string"},"equipment_id":{"type":"string"},"parameters":{"type":"object"},"hazards":{"type":"array","items":{"type":"string"}},"controls":{"type":"array","items":{"type":"string"}}},"additionalProperties":true}},
+    "quality_controls": {"type":"array","items":{"type":"object","required":["characteristic","method"],"properties":{"characteristic":{"type":"string"},"method":{"type":"string"},"acceptance":{"type":"string"},"frequency":{"type":"string"},"instrument_id":{"type":"string"}},"additionalProperties":true}},
+    "safety_review": {"type":"object","properties":{"status":{"type":"string","enum":["NOT_RUN","BLOCKED","REVIEWED"]},"review_reference":{"type":"string"}},"additionalProperties":true},
+    "sources": {"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties": true
+}
