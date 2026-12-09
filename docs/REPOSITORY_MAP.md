@@ -1,125 +1,14 @@
-# EKTA Repository Map
+
+
+## EKTA Universe — ecosystem operating model
 
 ```text
-EKTA/
-├── README.md
-├── CONTRIBUTING.md
-├── GOVERNANCE.md
-├── CHANGELOG.md
-├── LICENSE-STATUS.md
-├── docs/
-│   ├── USER_DOCUMENTATION_INDEX.md
-│   ├── PROJECT_OVERVIEW.md
-│   ├── USER_SETUP.md
-│   ├── USER_INSTALLATION.md
-│   ├── USER_MANUAL.md
-│   ├── INPUT_GUIDE.md
-│   ├── INDEPENDENCE_AND_RECOVERY.md
-│   ├── TROUBLESHOOTING.md
-│   ├── AGENT_ONBOARDING.md
-│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
-│   └── architecture, governance, continuity, roadmap, handoff
-├── taxonomy/             # 26 territories, 26 operational domains, layers, types, relations
-├── encyclopedia/         # canonical concepts and engineering knowledge
-├── maps/                 # stack, domain, cross-layer and graph maps
-├── schemas/              # machine-readable data contracts
-├── research/             # literature and source assessment
-├── references/           # standards, tools and primary-source indexes
-├── decision-lab/         # RFCs and ADRs
-├── execution-lab/        # playbooks, checklists and workflows
-├── workflows/            # knowledge intake and maintenance procedures
-├── runtime/
-│   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
-│   └── web/               # Persian RTL browser workbench, including /eid
-├── scripts/               # local launch scripts
-├── templates/             # canonical record and work-item forms
-├── tools/                 # validators and graph builder
-├── tests/                 # runtime, workspace API and repository tests
-└── .github/workflows/     # continuous integration gates
+docs/EKTA_UNIVERSE/
+├── README.md                    # Product purpose, ecosystem boundaries, launch scope
+├── ARCHITECTURE.md              # Planes, canonical data, integration and trust boundaries
+├── NAVIGATION_AND_ADDRESSING.md # Stable addresses, forest, graph, search and routes
+├── ROADMAP_AND_MATURITY.md      # Phases, workstreams, maturity and release gates
+└── SYSTEM_MAP.mmd               # Mermaid system topology
 ```
 
-## Directory rules
-- docs: project, product, user, developer, governance, lifecycle, continuity and domain-atlas documentation.
-- taxonomy: canonical classification registries.
-- encyclopedia: canonical knowledge records; IDs are stable.
-- maps: human-readable and generated knowledge maps.
-- schemas: machine-readable data contracts.
-- research: literature discovery, source metadata and provenance.
-- references: curated standards, tools and primary-source indexes.
-- decision-lab: proposals and accepted/rejected decisions.
-- execution-lab: repeatable procedures and verification.
-- workflows: intake, review, publishing and maintenance procedures.
-- runtime: local-first services, API and browser explorer.
-- scripts: local start and maintenance scripts.
-- templates: reusable record and work-item forms.
-- tools/tests: automation, validators and test coverage.
-- .github/workflows: continuous integration gates.
-
-## Naming
-Use stable IDs in canonical filenames, e.g. EKTA-CON-000001-runtime.md. IDs are immutable and never recycled. Use lowercase kebab-case for scripts and assets. Do not silently rename a stable ID.
-
-
-## EID — Electronics Identification & Intelligence
-
-EID is scoped beneath the existing encyclopedia rather than creating a parallel root taxonomy.
-
-```text
-encyclopedia/
-└── electronics/
-    └── eid/
-        ├── README.md
-        ├── 01-project-charter.md
-        ├── 02-system-architecture.md
-        ├── 03-identification-protocol.md
-        ├── 04-image-acquisition-standard.md
-        ├── 05-marking-decoding-method.md
-        ├── 06-package-and-taxonomy.md
-        ├── 07-source-and-datasheet-verification.md
-        ├── 08-evidence-and-confidence.md
-        ├── 09-electrical-test-and-safety.md
-        ├── 10-case-data-model.md
-        ├── 11-source-register.md
-        ├── 12-roadmap-and-acceptance.md
-        ├── adr/
-        ├── cases/          # Markdown investigation narratives + structured JSON case records
-        ├── schemas/        # case, component, marking, datasheet and package contracts
-        ├── taxonomy/       # component classes and package family registries
-        └── templates/
-```
-
-See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent taxonomy, source/evidence conventions and governance.
-
-## Additional engineering foundations
-
-- `docs/MATHEMATICAL_UNIVERSE/`, `schemas/mathematical-object.schema.json`, `schemas/coordinate-frame.schema.json`, `runtime/ekta_runtime/mathematics.py`: MUA contracts and reference validation.
-- `projects/vel/`, `runtime/ekta_runtime/vel.py`, `schemas/vel-model.schema.json`, `tools/validate_vel.py`: VEL model language and validator.
-- `docs/USDO_*.md`, `taxonomy/usdo-facets.yml`, `schemas/usdo-entity.schema.json`: non-canonical USDO descriptive facets.
-- `orchestration/`, `docs/ORCHESTRATION/`, `tools/validate_orchestration.py`: active workstream registry and dependency checks.
-- `docs/ENGINEERING_*.md`, `taxonomy/ENGINEERING_ORGANIZATION_VIEW.json`: non-canonical engineering organization crosswalk.
-- `docs/INTEGRATION/`, `docs/PROJECT_CONTINUITY/`, `upds/`, `runtime/ekta_runtime/upds_registry.py`: proposed UPDS and continuity foundation.
-- `encyclopedia/methods/`, `templates/collaboration/`: collaboration engineering atlas and reusable templates.
-- `research/sources/`, `references/sources/`, `workflows/INGEST_GITHUB_DOCS.md`: external source registry and curated ingestion metadata.
-
-These locations describe implemented files on this branch, not necessarily complete runtime products or approved canonical knowledge.
-
-
-## Unified architecture and integration contract
-
-The repository-wide architecture and subsystem integration rules are defined in [UNIFIED_ARCHITECTURE.md](UNIFIED_ARCHITECTURE.md). The machine-readable path/ownership map is [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml), and actual search/graph limits are documented in [REPOSITORY_COVERAGE.md](REPOSITORY_COVERAGE.md). The `execution-lab/` directory now contains an additive navigation index only; existing workflows, projects, tools and tests remain in their original locations. See the repository-root [AGENTS.md](../AGENTS.md) for non-destructive contributor/agent rules.
-
-
-## JARYAN Android Forge
-
-Android Forge is documented as an additive software-engineering subsystem. Its project charter, architecture, engine contract, implementation plan, local operator guide and architecture decision are under `docs/ANDROID_FORGE/`. The engine-neutral project manifest contract is under `schemas/android-forge-project.schema.json`.
-
-The current V0.1 implementation includes the `jaf` local CLI, environment inspection, engine registry, manifest validation, non-overwriting project initialization and Kotlin source scaffold under `runtime/ekta_runtime/android_forge.py`, with regression coverage in `tests/test_android_forge.py`. Gradle project generation, build execution, APK/AAB packaging, signing and additional engine adapters remain unimplemented. Exact-main CI verifies the current test suite; real Android builds and device validation remain NOT RUN.
-
-
-## PAPERFORGE ATLAS
-
-- `docs/PAPERFORGE_ATLAS/` — paper, pulp, fibers, printing, color, inks, coatings, surfaces, packaging, testing, production and commercialization domain documentation.
-- `schemas/paperforge-material.schema.json` — proposed specialist material record contract.
-- `schemas/paperforge-process.schema.json` — proposed specialist process record contract.
-- `taxonomy/domains.yml` — additive `paper-print-color-engineering` operational domain.
-
-PAPERFORGE reuses the existing territory/layer/knowledge-type registries, canonical identifiers, evidence model, graph, runtime and CI. It does not create a separate repository or duplicate master taxonomy.
+These documents are additive integration/navigation artifacts. Existing subsystem files remain in their original locations and retain local authority for their own detailed contracts.
