@@ -32,3 +32,18 @@
 - No source code or proprietary internal implementation was accessed.
 - No license/redistribution review was completed.
 - Community tooling is not promoted to a verified dependency in this register.
+
+
+| HES-SRC-018 | Altium | https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-sdk?version=5.0 | SDK quick-start states Closed Beta and selected early-access availability; enrollment and licensed Altium Designer host required | Availability may change; verify access before adapter commitment |
+| HES-SRC-019 | Altium | https://developer.altium.com/ | Altium 365 GraphQL is a separate server-side API for workspace data, events, entities, users and permissions; SDK is client-side extension surface | Access, authentication and entitlements require separate verification |
+| HES-SRC-020 | Proteus | https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Compilers.htm | Official compiler matrix includes Arduino CLI (Proteus), and selected MicroPython/Python toolchains; firmware outputs are attached to simulation workflows | Supported MCU/compiler matrix is version-dependent |
+| HES-SRC-021 | Proteus | https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Testing_and_Debugging.htm | VSM Studio debugging facilities and Cortex-M GDB Remote Serial Protocol server documentation | Debug interface is not a general automation API |
+| HES-SRC-022 | Proteus | https://www.labcenter.com/simulation/ | Product overview describes co-simulation of supported firmware with mixed-mode circuit simulation and peripherals | Vendor claims; validate target device/model coverage |
+| HES-SRC-023 | Arduino | https://docs.arduino.cc/arduino-cli/getting-started | Current getting-started page identifies Arduino CLI v1.6.0 | Other current command pages show v1.5.1; pin actual installed version |
+| HES-SRC-024 | Arduino | https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_compile | Compile is a distinct command that creates build outputs | Exact build reproducibility needs core/compiler/dependency lock |
+| HES-SRC-025 | Arduino | https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_upload | Upload is separate and does not compile before uploading | Device/port access and flashing require explicit authorization |
+| HES-SRC-026 | Raspberry Pi | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html | Current documented GPIO: 3.3 V logic, not 5 V tolerant; published per-pin and aggregate current limits; SPI/I2C/UART/PWM/PCM functions | Limits and mappings must be verified for exact model/revision; do not generalize to Pico or Compute Module variants |
+
+## Research metadata addendum
+
+The additional review strengthens the source base but does not change the execution status: no Altium SDK access, Proteus installation, Arduino CLI build, Raspberry Pi GPIO operation, firmware flashing or physical measurement was performed.
