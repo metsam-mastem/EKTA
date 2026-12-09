@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Read-only inventory of EKTA identifier declarations and references.
+
+The scanner reports duplicate declarations and unresolved references across
+tracked text records. It never allocates, edits, renumbers, or promotes IDs.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}\b")
+ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}$")
+DEFINITION_LABEL_RE = re.compile(
+    r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|"
+    r"Decision|Architecture|Source|Evidence|Test|Case)\s+)?ID\*{0,2}\s*:\s*"
+    r"`?(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6})`?\s*$",
+    re.IGNORECASE,
+)
+TEXT_SUFFIXES = {
+    ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
+    ".toml", ".py", ".rs", ".html", ".js", ".ts", ".xml", ".csv", ".sh",
+    ".ps1", ".ini", ".cfg",
+}
+FIXTURE_DIRS = {"tests", "templates", "examples", "staging"}
+REFERENCE_KEY_RE = re.compile(
+    r"(?:^|_)(?:source|target|subject|object|concept|document|evidence|claim|"
+    r"requirement|decision|component|test|asset|parent|related|supersedes|"
+    r"project|workstream|territory|domain|layer|record)_ids?$",
+    re.IGNORECASE,
+)
+
+
+def _is_fixture(path: str) -> bool:
+    parts = {part.casefold() for part in Path(path).parts}
+    return bool(parts & FIXTURE_DIRS)
+
+
+def _add_ids(value: Any, destination: set[str]) -> None:
+    if isinstance(value, str):
+        destination.update(match.group(0) for match in ID_RE.finditer(value))
+    elif isinstance(value, list):
+        for item in value:
+            _add_ids(item, destination)
+
+
+def _walk_structured(
+    value: Any,
+    declarations: set[str],
+    references: set[str],
+) -> None:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            key_text = str(key).casefold()
+            if key_text == "id" and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+                declarations.add(child)
+            elif REFERENCE_KEY_RE.search(key_text):
+                _add_ids(child, references)
+            _walk_structured(child, declarations, references)
+    elif isinstance(value, list):
+        for item in value:
+            _walk_structured(item, declarations, references)
+
+
+def _markdown_front_matter(text: str) -> Any:
+    match = re.match(r"\A---\s*\n(.*?)\n---\s*(?:\n|$)", text, re.DOTALL)
+    if not match:
+        return None
+    try:
+        return yaml.safe_load(match.group(1))
+    except yaml.YAMLError:
+        return None
+
+
+def _markdown_table_ids(text: str, declarations: set[str]) -> None:
+    lines = text.splitlines()
+    for index, line in enumerate(lines[:-1]):
+        if "|" not in line:
+            continue
+        header = [cell.strip().strip("*").casefold() for cell in line.strip().strip("|").split("|")]
+        id_columns = [
+            i for i, cell in enumerate(header)
+            if cell in {"id", "identifier", "record id", "document id", "source id", "evidence id"}
+        ]
+        if not id_columns:
+            continue
+        column = id_columns[0]
+        for row in lines[index + 1:]:
+            if "|" not in row:
+                break
+            cells = [cell.strip().strip("`") for cell in row.strip().strip("|").split("|")]
+            if len(cells) <= column:
+                continue
+            candidate = cells[column]
+            if ID_FULL_RE.fullmatch(candidate):
+                declarations.add(candidate)
+
+
+def _tracked_paths(root: Path) -> list[str]:
+    result = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
+    return sorted(item.decode("utf-8") for item in result.stdout.split(b"\0") if item)
+
+
+def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> dict[str, Any]:
+    """Scan tracked text files, or a supplied deterministic path list for tests."""
+    root = Path(root).resolve()
+    paths = list(tracked_paths) if tracked_paths is not None else _tracked_paths(root)
+    declarations_by_id: dict[str, set[str]] = defaultdict(set)
+    references_by_id: dict[str, set[str]] = defaultdict(set)
+    scanned_text_files = 0
+    analyzed_files = 0
+    skipped_fixture_files = 0
+    parse_errors: list[str] = []
+
+    for relative in sorted(set(paths)):
+        path = root / relative
+        if path.suffix.casefold() not in TEXT_SUFFIXES or not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        scanned_text_files += 1
+        if _is_fixture(relative):
+            skipped_fixture_files += 1
+            continue
+        analyzed_files += 1
+
+        local_declarations: set[str] = set()
+        local_references: set[str] = {
+            match.group(0) for match in ID_RE.finditer(text)
+        }
+
+        suffix = path.suffix.casefold()
+        structured: Any = None
+        try:
+            if suffix == ".json":
+                structured = json.loads(text)
+            elif suffix in {".yaml", ".yml"}:
+                structured = yaml.safe_load(text)
+            elif suffix in {".md", ".markdown", ".mdx", ".rst"}:
+                structured = _markdown_front_matter(text)
+        except (json.JSONDecodeError, yaml.YAMLError) as exc:
+            parse_errors.append(f"{relative}: {exc.__class__.__name__}")
+
+        _walk_structured(structured, local_declarations, local_references)
+        if suffix in {".md", ".markdown", ".mdx", ".rst"}:
+            for line in text.splitlines():
+                match = DEFINITION_LABEL_RE.match(line)
+                if match:
+                    local_declarations.add(match.group(1))
+            _markdown_table_ids(text, local_declarations)
+
+        for identifier in local_declarations:
+            declarations_by_id[identifier].add(relative)
+        for identifier in local_references:
+            references_by_id[identifier].add(relative)
+
+    duplicates = {
+        identifier: sorted(files)
+        for identifier, files in sorted(declarations_by_id.items())
+        if len(files) > 1
+    }
+    unresolved = {
+        identifier: sorted(files)
+        for identifier, files in sorted(references_by_id.items())
+        if identifier not in declarations_by_id
+    }
+    namespace_counts: dict[str, int] = {}
+    for identifier in declarations_by_id:
+        namespace = identifier.rsplit("-", 1)[0]
+        namespace_counts[namespace] = namespace_counts.get(namespace, 0) + 1
+
+    try:
+        tree_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=root, check=True,
+            capture_output=True, text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        tree_sha = None
+
+    return {
+        "tree_sha": tree_sha,
+        "tracked_paths_considered": len(set(paths)),
+        "text_files_scanned": scanned_text_files,
+        "canonical_files_analyzed": analyzed_files,
+        "fixture_files_excluded_from_identity_index": skipped_fixture_files,
+        "declaration_count": sum(len(files) for files in declarations_by_id.values()),
+        "unique_declared_ids": len(declarations_by_id),
+        "reference_count": sum(len(files) for files in references_by_id.values()),
+        "duplicate_declarations": duplicates,
+        "unresolved_references": unresolved,
+        "namespace_declaration_counts": dict(sorted(namespace_counts.items())),
+        "parse_errors": sorted(parse_errors),
+        "declared_ids": sorted(declarations_by_id),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strict-references", action="store_true",
+                        help="also return failure when any unresolved reference is found")
+    parser.add_argument("--output", type=Path,
+                        help="optional path for a machine-readable JSON report")
+    args = parser.parse_args()
+    report = scan_repository(ROOT)
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+    if report["duplicate_declarations"]:
+        return 1
+    if args.strict_references and report["unresolved_references"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
