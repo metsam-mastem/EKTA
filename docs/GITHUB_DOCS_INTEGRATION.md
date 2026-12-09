@@ -31,7 +31,7 @@ GitHub states that documentation content in the public `github/docs` repository'
 ## Status
 - Repository inspected: PASS.
 - Official API model documented: PASS.
-- Source identity registered: proposed in this branch.
+- Source identity registered in the current mainline as `EKTA-SRC-000009`.
 - Taxonomy crosswalk: PROPOSED; automated validation pending.
 - Bulk page download: NOT_RUN in this environment.
 - Complete offline corpus: NOT_BUILT.
@@ -39,9 +39,14 @@ GitHub states that documentation content in the public `github/docs` repository'
 - Merge to `main`: NOT_REQUESTED; review via pull request first.
 
 ## Next steps after review
-1. Review and merge this integration PR.
+1. Keep the current source registration and provenance records in main; update them only through a new reviewed change.
 2. Run the collector outside the restricted execution environment, initially with a small `--limit` test.
 3. Save the generated archive outside EKTA's canonical knowledge directories.
 4. Produce a source manifest and failure ledger.
 5. Select high-value GitHub Docs categories for staged knowledge extraction.
 6. Add deterministic taxonomy/manifest validation to CI before scaling ingestion.
+
+
+## Current mainline reconciliation — 2026-12-09
+
+The source record `EKTA-SRC-000009`, research-register entry, taxonomy crosswalk, source-registry index, this integration document and `workflows/INGEST_GITHUB_DOCS.md` are confirmed present on the current mainline. PR #8 is closed without merge, but its source-integration artifacts were subsequently incorporated into main through other repository changes; the exact carrying commit has not yet been isolated. This is a source-registration integration only: full page retrieval, offline archive creation and concept extraction remain NOT RUN.

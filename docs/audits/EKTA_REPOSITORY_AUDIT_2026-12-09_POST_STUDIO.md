@@ -143,3 +143,17 @@ A subsequent check identified an important API constraint: GitHub's Compare API 
 - The earlier 52-commit snapshot's 300 entries and +16,995 / -11 have the same limitation.
 
 Do not use the 99.94% addition ratio as a whole-repository preservation guarantee. A complete inventory requires a paginated Git Trees comparison or an independent clone-based path/diff inventory. The audit's qualitative themes and exact PR #49/#50 evidence remain valid.
+
+
+## 10. Correction — GitHub Docs integration artifacts are present on main
+
+The initial PR #8 was closed without merge, but a fresh inspection of the current mainline confirms that the following artifacts are present:
+- `research/sources/EKTA-SRC-000009-github-docs.md`
+- `research/RESEARCH_REGISTER.md` entry `EKTA-SRC-000009`
+- `references/sources/github-docs-taxonomy-map.yml`
+- `references/sources/README.md`
+- `docs/GITHUB_DOCS_INTEGRATION.md`
+- `workflows/INGEST_GITHUB_DOCS.md`
+- User documentation and Master Handoff links to the source.
+
+Therefore, the earlier statement that these files were not carried into main was incorrect. The source integration metadata is present in main, but PR #8 itself remains CLOSED / NOT MERGED. The exact later commit(s) that introduced these files have not yet been traced. Full GitHub Docs article download and canonical concept extraction remain NOT RUN.

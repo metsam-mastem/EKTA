@@ -68,3 +68,8 @@ See [post-Studio repository evolution audit](audits/EKTA_REPOSITORY_AUDIT_2026-1
 ### Measurement limitation correction — 2026-12-09
 
 The Compare API changed-file array has a 300-entry ceiling. The audit's 300 returned paths and +17,270/-11 totals are partial observations, not proven repository-wide totals. The 54 commits ahead / 0 behind is the reliable commit comparison. Full path/line inventory remains NOT RUN.
+
+
+### GitHub Docs integration state correction — 2026-12-09
+
+Although PR #8 is CLOSED / NOT MERGED, its source-integration artifacts are present on current main: `EKTA-SRC-000009`, research register, taxonomy crosswalk, source registry index, integration document, intake workflow and navigation links. Full documentation download and concept extraction remain NOT RUN. The exact later carrying commit has not yet been isolated.
