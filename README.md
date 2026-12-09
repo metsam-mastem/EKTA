@@ -499,17 +499,3 @@ EKTA is the shared knowledge and coordination core of a broader ecosystem of ind
 - [System map](docs/EKTA_UNIVERSE/SYSTEM_MAP.mmd)
 
 **Maturity:** target architecture and roadmap. The map is not a claim that every depicted integration or execution service is implemented.
-
-
-## Hardware & Embedded Systems Engineering (HES)
-
-HES connects electronics, component intelligence, circuit and PCB design, simulation, firmware, embedded Linux, signal analysis and verification to EKTA's shared knowledge and evidence core. External tools remain independent engines behind replaceable, permission-restricted adapters.
-
-- [HES domain index](docs/HARDWARE_ENGINEERING/README.md)
-- [HES architecture](docs/HARDWARE_ENGINEERING/ARCHITECTURE.md)
-- [Integrated engineering lifecycle](docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md)
-- [Research plan and source register](docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md)
-- [Plugin orchestration](docs/PLUGIN_ORCHESTRATION/README.md)
-- [HES continuity archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
-
-**Maturity:** proposed architecture and initial public-documentation research. Working Altium/Proteus adapters, firmware build/flash, physical device control and hardware verification are not claimed.
