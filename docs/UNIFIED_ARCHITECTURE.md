@@ -127,6 +127,7 @@ UMSF is a governed semantic-coordinate subsystem under `architecture/umsf/`; it 
 - **VEL / VES:** visual/engineering language and semantic validation; keep model/schema/runtime/test boundaries explicit.
 - **ECPS:** projection contracts; generated projections remain non-canonical.
 - **EID:** electronics identification and evidence; preserve ambiguity and safety boundaries, no identity promotion without convergent evidence.
+- **HES (proposed):** hardware and embedded engineering workstream; reuses EID and semiconductor atlas, with separate replaceable adapters for EDA, simulation, firmware and edge-device ecosystems. See `HARDWARE_ENGINEERING/`; no complete reverse engineering or runtime adapter is implied.
 - **USDO:** descriptive facets; do not replace canonical EKTA taxonomies.
 - **UPDS / continuity:** document identity, handoff and recovery contracts; current read-only/partial status remains explicit.
 - **GTCSA / NCEA / semiconductor atlas:** specialist knowledge workstreams; preserve their local provenance, scope, and licensing gates.
