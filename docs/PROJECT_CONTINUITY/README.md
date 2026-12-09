@@ -13,3 +13,4 @@ The archive is a structured summary, not a verbatim transcript. Git history and 
 ## Automated integrity check
 
 Run `python tools/validate_continuity.py` from the repository root. CI executes this check to ensure required handoff files and manifest references remain present. It verifies structural completeness; it does not prove a human can successfully restore the project.
+- [PAPERFORGE context and continuity handoff](../PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md) — architecture decisions, scope, research findings, maturity limits and next tasks for the paper/printing/color domain.
