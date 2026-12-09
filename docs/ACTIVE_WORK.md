@@ -165,3 +165,17 @@ The current main baseline `01dcfb4db44886120b742bc2d2938122e579169e` had exact-m
 - Exact-head CI runs `48390794658` and `48390726056` were IN_PROGRESS at the last check. Initial gates passed; final CI conclusion is pending.
 - PR file list contains 17 added/modified paths and no deleted file path. GitHub reports one deletion only because the pre-existing continuity README had no final newline; its original sentence is preserved.
 - Do not merge until final exact-head CI passes and the owner reviews the proposed decisions.
+
+
+### Initial official-source research update — 2026-12-09
+
+Five additive research artifacts were added:
+- Altium Designer dossier
+- Proteus Design Suite dossier
+- Arduino ecosystem dossier
+- Raspberry Pi ecosystem dossier
+- HES primary source register
+
+Initial findings: Altium has a documented .NET/C# extension SDK and scripting plus a separate Altium 365 API; Proteus VSM documentation describes mixed-mode SPICE3F5 simulation and MCU/firmware co-simulation, but a general public automation API/headless CLI was not verified; Arduino CLI is a strong machine-interface candidate with separate compile/upload capabilities; Raspberry Pi requires model-specific hardware and GPIO capability descriptions.
+
+Research remains partial. No product installation, SDK build, project parsing, simulation, firmware build, flash, GPIO operation or physical test was executed. Exact-head CI after these new files is pending.
