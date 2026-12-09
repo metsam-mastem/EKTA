@@ -266,18 +266,17 @@ def preview_plugin_workflow(payload: dict) -> dict:
     tasks = payload.get("tasks", [])
     if not isinstance(tasks, list) or len(tasks) > 200:
         raise HTTPException(status_code=400, detail="tasks must be a list of at most 200 items")
-    grants = payload.get("granted_capabilities", [])
-    approvals = payload.get("approved_task_ids", [])
-    if not isinstance(grants, list) or not all(isinstance(item, str) for item in grants):
-        raise HTTPException(status_code=400, detail="granted_capabilities must be a string list")
-    if not isinstance(approvals, list) or not all(isinstance(item, str) for item in approvals):
-        raise HTTPException(status_code=400, detail="approved_task_ids must be a string list")
+    if not all(isinstance(item, dict) for item in tasks):
+        raise HTTPException(status_code=400, detail="each task must be an object")
     try:
         plugins = plugin_registry.load()
+        # The HTTP caller cannot self-assert grants or approvals. Until an
+        # authenticated authorization service exists, all requested actions
+        # are previewed without grants and therefore remain blocked.
         return WorkflowPlanner(plugins).plan(
             tasks,
-            granted_capabilities=set(grants),
-            approved_task_ids=set(approvals),
+            granted_capabilities=set(),
+            approved_task_ids=set(),
         )
     except PluginRegistryError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
