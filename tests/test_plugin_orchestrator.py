@@ -118,6 +118,24 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
+    def test_seven_hes_workstreams_have_a_valid_acyclic_dependency_graph(self):
+        import yaml
+
+        registry = yaml.safe_load((ROOT / "orchestration" / "HES_PARALLEL_WORKSTREAMS.yml").read_text(encoding="utf-8"))
+        items = registry["workstreams"]
+        by_id = {item["id"]: item for item in items}
+        self.assertEqual(len(by_id), len(items))
+        for item in items:
+            self.assertTrue(set(item.get("dependencies", [])) <= set(by_id))
+        pending = {key: set(item.get("dependencies", [])) for key, item in by_id.items()}
+        completed = set()
+        while pending:
+            ready = sorted(key for key, deps in pending.items() if deps <= completed)
+            self.assertTrue(ready, "HES workstream dependency graph contains a cycle")
+            completed.update(ready)
+            for key in ready:
+                pending.pop(key)
+
     def test_new_hes_and_plugin_workflow_schemas_are_valid(self):
         import json
         from jsonschema import Draft202012Validator
