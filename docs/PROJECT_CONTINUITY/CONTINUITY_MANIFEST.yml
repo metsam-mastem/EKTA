@@ -45,6 +45,8 @@ canonical_entry_points:
   - "docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md"
   - "docs/PLUGIN_ORCHESTRATION/README.md"
   - "schemas/plugin-manifest.schema.json"
+  - "schemas/hardware-digital-twin.schema.json"
+  - "schemas/plugin-workflow.schema.json"
   - "orchestration/plugins.yml"
   - "orchestration/HES_PARALLEL_WORKSTREAMS.yml"
   - "runtime/ekta_runtime/plugin_orchestrator.py"
