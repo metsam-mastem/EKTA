@@ -17,3 +17,15 @@
 
 
 15. **Latest manifest CI:** corrected manifest at commit `7577f43f20de2ec166257a79cc2a238fea79c470` parses as YAML, but no full CI pass has been observed on that exact head after the prior manifest-format failure.
+
+
+---
+
+## Live PR and inventory correction — 2026-12-09 (post PR #53)
+
+Full recursive Git-tree comparison from `c5868113dd3044837d840b29a588fd1a59b70e90` to `63110efc94d7a41f691ae2cbafa9e1975ad783cc` (both responses untruncated): 330 added file paths, zero deleted, 17 modified, 73 unchanged; 347 changed paths. This supersedes the earlier capped Compare API minimum of 300 paths. Line totals remain partial; semantic review remains NOT RUN.
+
+- PR #50, #51, #53: MERGED.
+- PR #7 and #25: OPEN / Draft / BLOCKED; preserve their branches and source evidence.
+- PR #52 and #54: CLOSED / NOT MERGED; superseded before merge.
+- PR #9: CLOSED / NOT MERGED as a PR; collaboration assets are on main through later integration.
