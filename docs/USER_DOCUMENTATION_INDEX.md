@@ -116,3 +116,19 @@
 - [Project Manifest Schema](../schemas/android-forge-project.schema.json)
 
 **Status:** V0.1 foundation documentation and schema added. CLI, adapters, local builds and APK/AAB generation are not yet implemented.
+
+
+## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
+
+- [Domain index](PAPERFORGE_ATLAS/README.md)
+- [Architecture](PAPERFORGE_ATLAS/ARCHITECTURE.md)
+- [Domain taxonomy](PAPERFORGE_ATLAS/DOMAIN_TAXONOMY.md)
+- [Paper and fiber engineering](PAPERFORGE_ATLAS/PAPER_AND_FIBER_ENGINEERING.md)
+- [Printing process engineering](PAPERFORGE_ATLAS/PRINTING_PROCESS_ENGINEERING.md)
+- [Color and ink engineering](PAPERFORGE_ATLAS/COLOR_AND_INK_ENGINEERING.md)
+- [Prepress, postpress and production](PAPERFORGE_ATLAS/PREPRESS_POSTPRESS_PRODUCTION.md)
+- [Testing, metrology and HSE](PAPERFORGE_ATLAS/TESTING_METROLOGY_HSE.md)
+- [Research register](PAPERFORGE_ATLAS/RESEARCH_REGISTER.md)
+- [Open-source software and equipment](PAPERFORGE_ATLAS/OPEN_SOURCE_EQUIPMENT.md)
+- [Product engineering and commercialization](PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
+- [Workplan](PAPERFORGE_ATLAS/WORKPLAN.md)
