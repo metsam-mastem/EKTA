@@ -179,3 +179,21 @@ All HES artifacts are proposals and planning documents at this point. No HES run
 - Exact-head workflow runs `48390794658` and `48390726056` were observed IN_PROGRESS. At the last inspection, documentation validation, identifier integrity, claim/evidence/traceability schema validation, EID validation and VEL validation had passed; remaining gates were still running/pending.
 - Earlier per-commit push runs on intermediate branch commits passed, including continuity manifest validation on `e319f995fc41390be1b604e5cd44cfa8b5d47532`. Those are not substitutes for final-head CI.
 - PR #64 remains DRAFT / OPEN / NOT MERGED. No owner approval or merge is implied.
+
+
+## 16. Initial official-source research addendum — 2026-12-09
+
+A bounded first-pass review of official vendor documentation was performed after the initial archive:
+- Altium: documented .NET/C# extension SDK, schematic/PCB/project/component-library API surfaces, scripting and separate Altium 365 GraphQL API.
+- Proteus: official documentation describes mixed-mode SPICE3F5 VSM, interactive and graph-based simulation, MCU/peripheral co-simulation, virtual instruments, EasyHDL/SPICE model workflows and VSM Studio firmware/debug integration. A general public automation API/headless CLI was not verified in the sources reviewed; status remains UNKNOWN.
+- Arduino: Arduino CLI is a machine-facing board/library/build/discovery/upload tool, with gRPC documentation; build and upload are separate capabilities.
+- Raspberry Pi: official docs cover model-specific board hardware, Raspberry Pi OS, kernel/configuration, GPIO and interfaces such as SPI/I2C/UART/PWM/PCM; board/model differences must be respected.
+
+New research artifacts:
+- docs/HARDWARE_ENGINEERING/ALTIUM_DESIGNER_DOSSIER.md
+- docs/HARDWARE_ENGINEERING/PROTEUS_DOSSIER.md
+- docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md
+- docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md
+- docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md
+
+These are initial public-documentation findings, not full reverse engineering or executable tests. No vendor software was installed; no adapter, project parser, simulation, firmware build, upload/flash, GPIO operation or physical measurement was performed.
