@@ -488,3 +488,16 @@ EKTA's hardware/electronics scope is being expanded through a proposed HES works
 - [Arduino](docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md)
 - [Raspberry Pi](docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md)
 - [Primary source register](docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md)
+
+
+## EKTA intelligence and plugin orchestration
+
+- [Three-level understanding model and five Engineering Intelligence capabilities](docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md)
+- [HES integrated engineering lifecycle](docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md)
+- [HES module catalog and Hardware Digital Twin](docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md)
+- [Plugin Orchestration control plane](docs/PLUGIN_ORCHESTRATION/README.md)
+- Plugin manifest schema: `schemas/plugin-manifest.schema.json`
+- Plugin registry: `orchestration/plugins.yml`
+- Parallel HES workstreams: `orchestration/HES_PARALLEL_WORKSTREAMS.yml`
+
+The initial plugin runtime supports registry validation and deterministic DAG plan preview only. External plugin execution, sandboxing and hardware operations remain disabled.
