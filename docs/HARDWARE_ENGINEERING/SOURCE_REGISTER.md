@@ -1,0 +1,34 @@
+# HES — Primary Source Register
+
+**Status:** Initial source register; scoped public-documentation review  
+**Captured:** 2026-12-09  
+**Rule:** A source supports only the claims explicitly recorded below. Inclusion is not blanket endorsement or license approval.
+
+| ID | Ecosystem | Source | Claims supported in this research pass | Limitations |
+|---|---|---|---|---|
+| HES-SRC-001 | Altium | https://www.altium.com/documentation/altium-developer-center/altium-designer/sdk | Official SDK is .NET; extensions are C# class libraries; schematic/PCB/library/application extension surface | Version/edition and entitlements still need confirmation |
+| HES-SRC-002 | Altium | https://docs.developer.altium.com/ad-sdk-docs/ | SDK reference organization, extension hosting and documented object model | Reference may include undocumented members; not every API is guaranteed stable |
+| HES-SRC-003 | Altium | https://docs.developer.altium.com/ad-sdk-docs/reference/ | SCH, PCB, DXP, EDP, ComponentLib and Embedded namespace families | Counts and members may change by SDK release |
+| HES-SRC-004 | Altium | https://www.altium.com/documentation/altium-designer/scripting | Script projects, editor/debugger, DelphiScript default and legacy language support | Script API evolves; old examples may fail |
+| HES-SRC-005 | Altium | https://developer.altium.com/ | Developer surfaces include Altium 365 API, Altium Designer SDK and Octopart API | API access and program enrollment may be required |
+| HES-SRC-006 | Proteus | https://www.labcenter.com/documentation-contents/ | Official documentation covers schematic capture, VSM, instruments, analysis, scripts, SPICE models and ARES | Topic index only; detailed behavior requires manual sections |
+| HES-SRC-007 | Proteus | https://www.labcenter.com/documentation/mergedProjects/VSM%20Simulation%20Manual/INTRODUCTION/About_VSM.htm | VSM mixed-mode SPICE3F5 simulator, animated models, interactive MCU/peripheral simulation and firmware workflows | Vendor description; model fidelity is not independently benchmarked |
+| HES-SRC-008 | Proteus | https://www.labcenter.com/documentation/mergedProjects/VSM%20Simulation%20Manual/INTRODUCTION/About_the_Documentation.htm | Interactive vs graph-based simulation, instruments, microprocessor debugging, EasyHDL, SPICE models and advanced simulation topics | Some features require Advanced Simulation Features module |
+| HES-SRC-009 | Proteus | https://www.labcenter.com/documentation/mergedProjects/VSM%20Studio/Content/Introduction.htm | VSM Studio compiler configuration and synchronized schematic/firmware debug | Exact compiler and processor support must be checked per version |
+| HES-SRC-010 | Proteus | https://www.labcenter.com/documentation/mergedProjects/Schematic%20Capture%20Manual/OBJECT_SPECIFICS/Scripts.htm | Script blocks and SPICE/SPICEAGE script usage | Not evidence of a general-purpose automation API |
+| HES-SRC-011 | Arduino | https://docs.arduino.cc/arduino-cli/ | CLI includes board/library management, sketch builder, board detection and uploader; used by official Arduino software | Version and platform-specific behavior require pinning |
+| HES-SRC-012 | Arduino | https://docs.arduino.cc/arduino-cli/getting-started/ | CLI command organization, core install/list/update and JSON/log flags | Does not establish reproducible behavior for every third-party core |
+| HES-SRC-013 | Arduino | https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_compile | Compile command, build options, artifacts and optional upload flag | Must pin compiler/core/toolchain and environment |
+| HES-SRC-014 | Arduino | https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_upload | Separate upload command and explicit board/port arguments | Physical upload not tested |
+| HES-SRC-015 | Raspberry Pi | https://www.raspberrypi.com/documentation/ | Official docs cover computers, OS, imaging, configuration, kernel, hardware, security and software | Broad index; model-specific pages must be consulted |
+| HES-SRC-016 | Raspberry Pi | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html | GPIO header functions and SPI/I2C/UART/PWM/PCM alternate functions for documented model | Do not generalize pinout/voltage to all board models |
+| HES-SRC-017 | Raspberry Pi | https://www.raspberrypi.com/documentation/computers/configuration.html | Model-dependent UART and configuration behavior, including Raspberry Pi 5 differences | Must be checked against exact board/OS release |
+
+## Research metadata
+
+- Source access date: 2026-12-09.
+- Primary-source preference: official vendor documentation and official API references.
+- No product binaries were installed or executed in this session.
+- No source code or proprietary internal implementation was accessed.
+- No license/redistribution review was completed.
+- Community tooling is not promoted to a verified dependency in this register.
