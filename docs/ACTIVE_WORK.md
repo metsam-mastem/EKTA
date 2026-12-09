@@ -179,3 +179,24 @@ Five additive research artifacts were added:
 Initial findings: Altium has a documented .NET/C# extension SDK and scripting plus a separate Altium 365 API; Proteus VSM documentation describes mixed-mode SPICE3F5 simulation and MCU/firmware co-simulation, but a general public automation API/headless CLI was not verified; Arduino CLI is a strong machine-interface candidate with separate compile/upload capabilities; Raspberry Pi requires model-specific hardware and GPIO capability descriptions.
 
 Research remains partial. No product installation, SDK build, project parsing, simulation, firmware build, flash, GPIO operation or physical test was executed. Exact-head CI after these new files is pending.
+
+
+## EKTA HES parallel workstreams and Plugin Orchestration — 2026-12-09
+
+**Branch:** `feat/hardware-embedded-engineering-continuity`  
+**PR:** [#64](https://github.com/metsam-mastem/EKTA/pull/64) — OPEN / DRAFT / NOT MERGED
+
+Seven parallel tracks have been decomposed into `orchestration/HES_PARALLEL_WORKSTREAMS.yml`:
+1. Foundation/governance crosswalk.
+2. Altium, Proteus, Arduino and Raspberry Pi research.
+3. Integrated engineering lifecycle.
+4. HES domain architecture.
+5. Nine HES subsystems plus Hardware Digital Twin.
+6. Three-level EKTA understanding model.
+7. Five Engineering Intelligence capabilities.
+
+The separate Plugin Orchestration control plane is a P0 dependency: `docs/PLUGIN_ORCHESTRATION/README.md`, `orchestration/plugins.yml`, `schemas/plugin-manifest.schema.json`, and `runtime/ekta_runtime/plugin_orchestrator.py`.
+
+**Implemented in branch:** declarative plugin registry, JSON Schema validation, deny-by-default capability checks, dependency/cycle validation, deterministic parallel task waves, read-only API endpoints `GET /api/v1/plugins` and `POST /api/v1/plugins/plan`, and regression tests.
+
+**Not implemented:** third-party code loading, job execution, persistent queue/event bus, sandbox, remote workers, real vendor adapters, device flashing, GPIO, power control or physical measurement. The planner is explicitly plan-only.
