@@ -75,8 +75,8 @@ paperforge:
   pull_request_url: "https://github.com/metsam-mastem/EKTA/pull/65"
   initial_ci_run: 48406452975
   initial_ci_sha: "990a9597e9b5d9b6b8bdba6ed04919d06a66ebc0"
-  latest_ci_run: 48406723009
-  latest_ci_sha: "e61fc9f23acd245f10faf828151b3dd4fa52a022"
+  latest_ci_run: 48407244837
+  latest_ci_sha: "5a3087fd070d00a61f8d0130cb842c18e607333e"
 constraints:
   license: "undecided"
   hosted_database: "not_approved"
