@@ -83,6 +83,8 @@ class PluginOrchestratorTests(unittest.TestCase):
 
     def test_plugin_plan_api_cannot_self_grant_capabilities(self):
         response = TestClient(app).post("/api/v1/plugins/plan", json={
+            "workflow_id": "hes-readonly-research",
+            "version": "0.1.0",
             "tasks": [
                 {"task_id": "research-a", "plugin_id": "ekta.knowledge.core", "capability": "INSPECT"},
                 {"task_id": "research-b", "plugin_id": "ekta.knowledge.core", "capability": "VIEW"},
@@ -100,7 +102,11 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertTrue(all("capability_not_granted" in task["block_reasons"] for task in payload["tasks"]))
 
     def test_plugin_plan_api_rejects_malformed_payload(self):
-        response = TestClient(app).post("/api/v1/plugins/plan", json={"tasks": "not-a-list"})
+        response = TestClient(app).post("/api/v1/plugins/plan", json={
+            "workflow_id": "invalid-workflow",
+            "version": "0.1.0",
+            "tasks": "not-a-list",
+        })
         self.assertEqual(response.status_code, 400)
 
 
