@@ -95,3 +95,14 @@ Exact recursive tree comparison at merge commit `a2b87d35abe77d29b7b2ed9c4d1d094
 - Both recursive tree responses: `truncated=false`.
 
 This supersedes the f4cfa snapshot counts in the prior refresh section. The 17 modified path set is unchanged.
+
+
+## Post-PR #62 current-main census — 2026-12-09
+
+At exact main SHA `bb75720e8d69a39c835eba6e2130926df4b2443d`:
+
+- Baseline blobs: 90; current blobs: 425.
+- Added: 335; removed: 0; modified: 17; unchanged: 73; changed paths: 352; net growth: +335.
+- Commit comparison: 102 ahead / 0 behind.
+- Both recursive Git Trees responses returned `truncated=false`.
+- The tree path count increased through additive docs, audit tooling and tests only; no existing path was deleted.
