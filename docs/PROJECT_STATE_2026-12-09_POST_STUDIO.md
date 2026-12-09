@@ -74,3 +74,10 @@ The current mainline contains source record `EKTA-SRC-000009`, its research-regi
 ## Collaboration Atlas PR #9 reconciliation — 2026-12-09
 
 PR #9 is CLOSED / NOT MERGED. All 12 paths in its changed-file manifest were independently verified present on current main, including the collaboration method record, standards/source register, five templates and navigation/handoff updates. The artifacts are already on main through later repository history; exact carrying commit not isolated. Do not merge the stale PR branch.
+
+
+## Complete tracked-path census — current main 2026-12-09
+
+A full recursive Git Trees comparison was added at [EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md). The exact full-tree snapshot `63110efc` had 420 tracked file blobs versus 90 at baseline `c5868113`: 330 additions, zero deletions, 17 modified paths and 73 unchanged. The census document itself added one tracked path; PR #56 subsequently changed three existing documentation paths without adding/deleting paths. Current main `0ab389ea` therefore has 421 tracked file blobs: 331 added paths, zero deleted paths, 17 modified paths, 73 unchanged and 348 changed paths. Commit comparison is 58 ahead / 0 behind.
+
+The Compare API line totals remain partial due its 300-file response ceiling. Complete line census and semantic review of the 17 modified paths remain NOT RUN.
