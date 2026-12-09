@@ -77,3 +77,12 @@ EID-CASE-0001 (7N60C) remains **AMBIGUOUS**. A partial top-mark or visual resemb
 - HES branch CI: NOT RUN at the time this state entry was authored.
 - Product reverse engineering, tool adapters, simulation, firmware build, flashing and physical validation: NOT RUN / NOT IMPLEMENTED.
 - Preservation invariant: no existing path, identifier, source, test, branch, PR or history is to be deleted, moved, renamed or overwritten.
+
+
+## HES / Plugin Orchestration verification — 2026-12-09
+
+- PR #64 head `c6129b3bf89b8d3c493fc29d89f586d47ac9441e` is validated by push CI run [48394184290](https://github.com/metsam-mastem/EKTA/actions/runs/48394184290) and pull-request CI run [48394200910](https://github.com/metsam-mastem/EKTA/actions/runs/48394200910), both SUCCESS.
+- Test evidence: 204 unit/runtime tests PASS; 19 VES tests PASS.
+- The PR contains 35 changed paths and no removed paths. GitHub reports one line deletion solely because the original continuity README lacked a final newline; no substantive original content was removed.
+- PR remains DRAFT / OPEN / NOT MERGED. Do not merge without owner review.
+- Plugin Orchestration is a registered, schema-validated, capability-aware DAG planner with parallel-wave preview. Execution adapters and hardware operations remain disabled.
