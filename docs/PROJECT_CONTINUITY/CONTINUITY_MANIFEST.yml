@@ -35,6 +35,11 @@ canonical_entry_points:
   - "docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md"
   - "docs/HARDWARE_ENGINEERING/DECISIONS.md"
   - "docs/HARDWARE_ENGINEERING/ROADMAP.md"
+  - "docs/HARDWARE_ENGINEERING/ALTIUM_DESIGNER_DOSSIER.md"
+  - "docs/HARDWARE_ENGINEERING/PROTEUS_DOSSIER.md"
+  - "docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md"
+  - "docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md"
+  - "docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md"
 authority:
   canonical: "approved repository artifacts and verified evidence"
   non_canonical:
