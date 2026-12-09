@@ -125,3 +125,34 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - PR #7 remains OPEN / Draft / BLOCKED (3 ahead / 102 behind): staged Operating System ID collides with canonical `EKTA-CON-000008` Hardware Knowledge Atlas. Do not merge until the candidate ID and full branch are reconciled.
 - PR #25 remains OPEN / Draft / BLOCKED (13 ahead / 101 behind): 3DCAP ownership/license and supply-chain gates remain unresolved.
 - No tracked paths were removed; no canonical IDs were reassigned; no existing source/evidence records were deleted.
+
+
+## HES — Hardware & Embedded Systems Engineering (2026-12-09)
+
+**Status:** PROPOSED / documentation baseline in progress  
+**Branch:** `feat/hardware-embedded-engineering-continuity`  
+**Base main SHA:** `01dcfb4db44886120b742bc2d2938122e579169e`
+
+### Objective
+Extend EKTA's existing hardware/electronics/embedded engineering coverage by connecting Altium Designer, Proteus, Arduino and Raspberry Pi workflows to the shared EKTA knowledge and evidence architecture.
+
+### Added artifacts
+- `docs/HARDWARE_ENGINEERING/README.md`
+- `docs/HARDWARE_ENGINEERING/ARCHITECTURE.md`
+- `docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md`
+- `docs/HARDWARE_ENGINEERING/DECISIONS.md`
+- `docs/HARDWARE_ENGINEERING/ROADMAP.md`
+- `docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md`
+
+### Architecture
+Integrate HES as an EKTA specialist workstream; do not reimplement commercial products. Reuse EID, semiconductor atlas, taxonomy, evidence/provenance and EKTA Studio adapters. External tools remain separate engines with replaceable adapters and explicit capabilities.
+
+### Evidence and limits
+The current main baseline `01dcfb4db44886120b742bc2d2938122e579169e` had exact-main CI run [48378452929](https://github.com/metsam-mastem/EKTA/actions/runs/48378452929) SUCCESS. This is baseline evidence only, not evidence for the HES branch. HES branch CI has not yet been observed. No complete product reverse engineering, adapter, simulation, build, flash or physical test is claimed.
+
+### Next actions
+1. Finish context and navigation updates without changing existing records.
+2. Check branch head and full changed-file diff; confirm no existing paths were removed.
+3. Run documentation, schema, ID-integrity, continuity, unit/runtime, frontend and graph CI gates on exact branch head.
+4. Open a draft PR; do not merge without explicit owner approval.
+5. Start source-backed product research and record exact product versions, editions, operating systems, sources, licensing and tested interfaces.
