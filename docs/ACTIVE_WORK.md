@@ -63,3 +63,87 @@ This additive section updates the current interpretation without rewriting the 2
 - Full semantic audit, repository-wide ID scan and clean-clone recovery: NOT RUN.
 
 See [post-Studio repository evolution audit](audits/EKTA_REPOSITORY_AUDIT_2026-12-09_POST_STUDIO.md).
+
+
+---
+
+## Live repository reconciliation — 2026-12-09 18:20 UTC
+
+**Observed main:** `a29338f5e6e703a8f6a74e17c5b2c18bedc8a7ea`  
+**Exact-head GitHub Actions:** [run 48372156921](https://github.com/metsam-mastem/EKTA/actions/runs/48372156921) — SUCCESS.
+
+This section supersedes only the operational snapshot above; prior dated records remain intact.
+
+### Measured repository evolution
+
+Compared with baseline `c5868113dd3044837d840b29a588fd1a59b70e90`:
+
+| Measure | Observed |
+|---|---:|
+| Commits ahead / behind | 54 / 0 |
+| Changed paths | 300 |
+| Additions / deletions | 17,270 / 11 |
+| Net line growth | 17,259 |
+| Current recursive tree entries | 498 |
+| Current branches | 46 |
+| Pull requests retrieved | 50 |
+| Open pull requests | 2 (#7, #25) |
+
+The 11 deletions are limited in count but still require semantic/history review; line counts do not prove content preservation.
+
+### Change concentration by top-level path
+
+| Area | Changed paths | Additions | Deletions |
+|---|---:|---:|---:|
+| docs | 94 | 7,548 | 8 |
+| encyclopedia | 84 | 5,875 | 0 |
+| projects | 70 | 2,797 | 0 |
+| architecture | 5 | 401 | 0 |
+| orchestration | 1 | 259 | 0 |
+| schemas | 7 | 0 | 0 |
+| runtime | 14 | 0 | 0 |
+| other/configuration/research/reference paths | 25 | 390 | 3 |
+
+Counts are GitHub Compare API path/line statistics from the stated baseline, not a semantic audit of every changed line.
+
+### Architectural changes now present on main
+
+- UMSF coordinate and multidimensional system model.
+- Unified architecture/control-plane integration and JARYAN OS foundation.
+- EID evidence-aware runtime and workbench.
+- CESA computational engineering, units/frames/geometry and Rust geometry crate.
+- JARYAN Android Forge local CLI foundation.
+- EKTA Studio architecture and knowledge/asset identity model.
+- Claim/evidence/traceability schemas and validators.
+- Canonical artifact governance and vendor ecosystem atlases.
+- Existing collaboration atlas and templates remain present; PR #9 itself was closed unmerged, and the collaboration files are available on main through later integration history.
+
+These are repository assets and architectural foundations; they do not imply every planned capability is implemented or production-ready.
+
+### Current PR disposition
+
+| PR | State | Current comparison to main | Action |
+|---|---|---|---|
+| #50 post-Studio audit | MERGED | Main includes its audit/state records | Keep as historical audit |
+| #49 EKTA Studio | MERGED | Included on main | Continue by its roadmap |
+| #48/#47 Android Forge | MERGED | Included on main | Continue validation and runtime integration |
+| #46 CESA | MERGED | Included on main | Continue engineering verification |
+| #45 artifact governance/vendor atlas | MERGED | Included on main | Continue source/evidence coverage |
+| #44 traceability contracts | MERGED | Included on main | Full repository referential scan remains pending |
+| #25 3DCAP | OPEN / Draft | 13 ahead, 53 behind; 15 paths, +585/-0; diverged | Do not merge as-is; fresh-main remediation and license/supply-chain gate |
+| #7 concept archive | OPEN / Draft | 3 ahead, 54 behind; 3 paths, +114/-0; diverged | Do not merge; 14/15 source records absent and ID collision unresolved |
+
+### Current release and assurance gates
+
+- Repository-wide license decision: unresolved.
+- Full semantic audit of all changed paths: NOT RUN.
+- Deterministic repository-wide ID collision scan: NOT RUN.
+- Full referential-integrity scan for claims/evidence/trace links: NOT RUN.
+- Clean-clone recovery and independent backup/restore drill: NOT RUN.
+- Production authentication, authorization and deployment threat-model gates: unresolved.
+- PR #7 archive rights/provenance and ID collision: BLOCKED.
+- PR #25 upstream ownership/license and supply-chain approval: BLOCKED.
+
+### Operational correction
+
+Older entries in this file that refer to PR #23, PR #8, PR #9, or a previous open-PR count are historical snapshots, not current queue state. Use the table above and refresh GitHub before any merge decision.
