@@ -99,3 +99,20 @@ This is a planned dependency graph, not evidence of completed runtime integratio
 ## Session boundary
 
 This registry and the linked GitHub PRs/Actions are the durable work queue. No autonomous background agent is implied; work resumes from GitHub evidence. A new session reads this document, the YAML registry, the relevant PR branch, and its latest CI run before editing.
+
+## Canonical artifact governance and vendor atlas — 2026-12-09
+
+The repository is the sole canonical durable source for EKTA-owned research, drafts, specifications, source code, schemas, tests, diagrams, experiment evidence, agent outputs, decisions and handoffs. See `docs/CANONICAL_ARTIFACT_POLICY.md` and `docs/ORCHESTRATION/EKTA_EXECUTION_ORCHESTRATION.md`.
+
+New workstream registrations are appended to `orchestration/WORKSTREAMS.yml`:
+- WS-ARTIFACT-GOVERNANCE — canonical artifact policy and agent run/handoff contracts.
+- WS-GTCSA — existing global technology systems atlas on main; extend rather than duplicate.
+- WS-NCEA — existing NVIDIA deep engineering atlas on main; reconcile with GTCSA.
+- WS-APPLE, WS-INTEL, WS-MICROSOFT, WS-GOOGLE — vendor dossiers initiated as drafts in the current orchestration branch.
+
+Current branch: `orchestration/ekta-canonical-artifact-governance-2026-12-09`.  
+Plan: `docs/ORCHESTRATION/plans/2026-12-09-canonical-artifact-and-vendor-atlas.md`.  
+CI: NOT RUN at snapshot authoring time; PR-triggered checks must be inspected on the exact final head.  
+Merge: NOT PERFORMED. Existing open PRs, including PR #44, remain untouched.
+
+The previous active-workstream table above is retained as a historical snapshot; this dated section is the current additive update.
