@@ -27,7 +27,7 @@ python tools/engineering_enablement_inventory.py --format json --output build/re
 ```
 
 ## Verified branch snapshot
-Latest successful exact-head CI: revision `22f190cf09dcf1de129c51241caff13af7e4d8a3`, workflow run `48420889667` (2026-12-10). This snapshot includes the enablement package files and is not a claim about a different mainline revision.
+Latest successful exact-head CI: revision `33265cc036df1b484e381a40dee549d9d16911aa`, workflow run `48421376788` (2026-12-10). This snapshot includes the enablement package files and latest mainline continuity reconciliation; it is not a claim about a different mainline revision.
 
 | Measure | Result |
 |---|---:|

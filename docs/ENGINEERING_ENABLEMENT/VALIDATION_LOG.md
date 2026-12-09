@@ -7,7 +7,7 @@
 ## Baseline and reconciliation
 - Original mainline base: `6bf2420022d3d9a479bc69af70f52cf81184eea9`
 - Latest mainline continuity reconciliation incorporated: `06c4a67a48e142d542f413d805e4d4451cd7b3a1`
-- Latest successful package head before reconciliation: `684ca06849bb64fb88634d9da593108dff400ce2`
+- Latest successful package head: `33265cc036df1b484e381a40dee549d9d16911aa`
 
 ## TEIR execution record
 | Stage | Commit / workflow | Result | Finding |
@@ -19,9 +19,10 @@
 | Report schema and maturity evidence | `8a095ff...`, run `48420777227` | FAIL | Unquoted YAML claim containing `#` was parsed as a comment; registry validator rejected the shortened claim |
 | Corrected evidence scalar and report contract | `22f190c...`, run `48420889667` | PASS | Registry, inventory, report schema test and all repository CI checks passed |
 | Latest mainline continuity reconciliation | `06c4a67...` | INCORPORATED | Five continuity/onboarding/architecture paths; 83 additions, zero deletions |
+| Post-reconciliation exact-head validation | `33265cc...`, run `48421376788` | PASS | Full CI rerun after latest mainline reconciliation and CI-gate restoration |
 
 ## Latest exact successful run
-Workflow run: https://github.com/metsam-mastem/EKTA/actions/runs/48421097611
+Workflow run: https://github.com/metsam-mastem/EKTA/actions/runs/48421376788
 
 - Documentation validation: PASS.
 - Identifier declaration/reference audit: PASS.
@@ -32,7 +33,7 @@ Workflow run: https://github.com/metsam-mastem/EKTA/actions/runs/48421097611
 - VES model test suite: 19 tests passed.
 - Frontend validation: PASS.
 - Typed graph export: 35 nodes, 29 edges, 2 resolved edges.
-- Inventory snapshot at verified commit `684ca06849bb64fb88634d9da593108dff400ce2`: 493 tracked paths; 294 generic-search indexed; 35 separate concept-index paths; 164 outside generic search; 35 concept-graph source paths; 458 outside current graph.
+- Inventory snapshot at verified commit `33265cc036df1b484e381a40dee549d9d16911aa`: 493 tracked paths; 294 generic-search indexed; 35 separate concept-index paths; 164 outside generic search; 35 concept-graph source paths; 458 outside current graph.
 
 ## Limitations
 This evidence does not establish semantic completeness, repository-wide dependency analysis, license clearance, production security, plugin code execution, remote worker isolation, backup/restore readiness, hardware safety or commercial readiness. Inventory classifications are path/extension based and the inventory reads no file contents.
