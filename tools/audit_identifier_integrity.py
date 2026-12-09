@@ -31,7 +31,7 @@ TEXT_SUFFIXES = {
     ".toml", ".py", ".rs", ".html", ".js", ".ts", ".xml", ".csv", ".sh",
     ".ps1", ".ini", ".cfg",
 }
-FIXTURE_DIRS = {"tests", "templates", "examples", "staging"}
+FIXTURE_DIRS = {"tests", "templates", "examples"}
 REFERENCE_KEY_RE = re.compile(
     r"(?:^|_)(?:source|target|subject|object|concept|document|evidence|claim|"
     r"requirement|decision|component|test|asset|parent|related|supersedes|"
