@@ -130,10 +130,18 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 ## PAPERFORGE ATLAS — 2026-12-10
 
 - Work branch: `feat/paper-print-color-atlas-v0.1`; base main SHA: `01dcfb4db44886120b742bc2d2938122e579169e`.
-- Status: IMPLEMENTED (documentation baseline on feature branch); PR #65 OPEN; latest exact-head CI run 48406723009 SUCCESS on c230a34846f024e0d268944ffc61e82c357e221f; six PAPERFORGE schema regression tests included.
+- Status: MERGED into main via PR #65; merge commit 53842090f74ad72a34062e5f1ade0fef07f87209. Exact PR-head CI run 48406912032 SUCCESS on e61fc9f23acd245f10faf828151b3dd4fa52a022; six PAPERFORGE schema regression tests included.
 - Added domain documentation for architecture, taxonomy, paper/fiber, printing, color/ink, prepress/postpress, testing/metrology/HSE, research, open source/equipment, commercialization and workplan.
 - Added proposed material and process JSON Schemas and ADR-PF-0001.
 - Added operational domain `paper-print-color-engineering` and mapped it to existing territories without changing existing IDs.
 - Research includes UNECE/FAO, JRC, ISO TC 130 guidance, FOGRA, Nature Portfolio 2025 printed-electronics review, Scientific Reports 2025 lignocellulose PCB-substrate study and open-source tool references.
 - No equipment build, material formulation, physical test, industrial qualification, production runtime, legal standards review or market validation is claimed.
-- Next: merge PR #65 after confirming latest exact-head CI and diff; preserve existing blocked PRs #7/#25 and unrelated PR #64.
+- Next: continue Phase 1 canonical material/process concept records and source-backed research; preserve existing blocked PRs #7/#25 and unrelated PR #64.
+
+
+### Post-merge reconciliation — 2026-12-10
+
+- PR #65 MERGED into `main` as `53842090f74ad72a34062e5f1ade0fef07f87209`.
+- Exact PR-head CI run `48406912032` passed on `e61fc9f23acd245f10faf828151b3dd4fa52a022` before merge.
+- PAPERFORGE domain docs, taxonomy registration, material/process schemas and regression tests are present on main.
+- Post-merge CI for the squash commit: NOT OBSERVED in this workflow; PR-head validation is the available evidence.
