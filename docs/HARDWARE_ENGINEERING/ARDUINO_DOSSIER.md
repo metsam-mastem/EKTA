@@ -88,3 +88,19 @@ Do not automatically update all cores/libraries in a reproducible build. Pin ver
 - Upload command: https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_upload
 
 The source register records the reviewed claims and their scope.
+
+
+## 8. Additional official-source findings — 2026-12-09
+
+Arduino's current CLI documentation describes Arduino CLI as the machine-facing foundation of Arduino IDE and Arduino Web Editor, providing board/library managers, sketch builder, board detection, uploader and gRPC interfaces. The docs also publish specifications for package indexes, platform packages, libraries, sketch layout, pluggable discovery/monitor and backward compatibility.
+
+Important operational distinction: the CLI compile command compiles a sketch; the upload command uploads an already-built sketch and explicitly does not compile it first. EKTA should therefore model compile and upload as different jobs with different capability grants and evidence.
+
+The official docs currently identify CLI v1.6.0 in the getting-started material and v1.5.1 in the command reference pages retrieved during this review. Pin the exact installed version and do not infer one global version from mixed documentation pages.
+
+Primary-source additions:
+- Arduino CLI overview and machine interface: https://docs.arduino.cc/arduino-cli/
+- Getting started and CLI v1.6.0: https://docs.arduino.cc/arduino-cli/getting-started
+- Compile command reference: https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_compile
+- Upload command reference: https://docs.arduino.cc/arduino-cli/commands-reference/arduino-cli_upload
+- Package and platform specifications are linked from the CLI documentation.
