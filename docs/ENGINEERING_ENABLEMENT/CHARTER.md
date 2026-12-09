@@ -47,7 +47,7 @@ Maintainer; researcher; engineer; domain reviewer; operator; adapter maintainer;
 Deterministic fail-closed validators; no silent deletion/ID reassignment/provenance loss; deny-by-default permissions; Git-native source of truth; rebuildable indexes; bounded modules; auditable actions; versioned contracts; WCAG 2.2 AA as accessibility target; no mandatory paid API/model/cloud service.
 
 ## Constraints and assumptions
-EKTA baseline `31aecf332a5921bc967d4f97159ef6f8595bd0cd`; Python 3.11+ per pyproject; existing dependencies only unless ADR; preserve IDs/files/schemas/taxonomy/history; repository license undecided; PR #64 is an unmerged draft; maturity labels describe bounded capabilities, not global product readiness.
+EKTA baseline: `06c4a67a48e142d542f413d805e4d4451cd7b3a1`; Python 3.11+ per pyproject; existing dependencies only unless ADR; preserve IDs/files/schemas/taxonomy/history; repository license undecided; PR #64 is an unmerged draft; maturity labels describe bounded capabilities, not global product readiness.
 
 ## Success measures
-Establish baselines for indexed-file coverage, graph coverage, unresolved references, duplicate IDs, provenance completeness, stale-source rate, candidate review time, workflow failure/retry/rollback, clean-clone and restore success, adapter compatibility, test flakiness and cost per completed task. Set targets only after baseline measurement.
+Establish baselines for indexed-file coverage, graph coverage, unresolved references, duplicate IDs, provenance completeness, stale-source rate, candidate review time, workflow failure/retry/rollback, clean-clone and restore success, adapter compatibility, test flakiness and cost per completed engineering task. Set targets only after baseline measurement.

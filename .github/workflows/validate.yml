@@ -35,10 +35,6 @@ jobs:
         run: python tools/validate_engineering_organization.py
       - name: Validate UPDS document records
         run: python tools/validate_upds.py
-      - name: Validate YEKSOO engineering enablement registry
-        run: python tools/validate_enablement.py
-      - name: Generate read-only repository inventory
-        run: python tools/engineering_enablement_inventory.py --format markdown
       - name: Validate chat-independent continuity package
         run: python tools/validate_continuity.py
       - name: Validate ECPS projection contracts

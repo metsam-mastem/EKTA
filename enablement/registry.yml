@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 registry_id: YEE-REG-0001
-baseline_revision: 6bf2420022d3d9a479bc69af70f52cf81184eea9
+baseline_revision: 06c4a67a48e142d542f413d805e4d4451cd7b3a1
 components:
   - id: YEE-CAP-001
     name: UPDS Project Documentation and Lifecycle

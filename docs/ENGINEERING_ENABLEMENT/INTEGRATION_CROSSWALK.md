@@ -1,5 +1,5 @@
 # YEKSOO Engineering Enablement — EKTA Integration Crosswalk
-**Document ID:** YEE-INT-0001 · **Baseline:** `6bf2420022d3d9a479bc69af70f52cf81184eea9` · **Status:** BASELINE OBSERVATION + PROPOSED INTEGRATION
+**Document ID:** YEE-INT-0001 · **Baseline:** `06c4a67a48e142d542f413d805e4d4451cd7b3a1` · **Status:** BASELINE OBSERVATION + PROPOSED INTEGRATION
 
 | Existing asset | Existing responsibility | Enablement use | Prohibited duplication |
 |---|---|---|---|
@@ -21,6 +21,8 @@ UPDS has a bounded read-only registry foundation; complete lifecycle service rem
 Mainline commit `6bf2420022d3d9a479bc69af70f52cf81184eea9` includes PR #70, which merged HES foundations and a plan-only Plugin Orchestration slice. The mainline plugin control plane has declarative manifests, deny-by-default capability checks, dependency/DAG validation, deterministic plan preview and read-only API endpoints. It does not execute plugin code, provide a persistent queue/event bus, sandbox, remote workers or device operations.
 
 PR #64 remains OPEN/DRAFT/NOT MERGED for separate navigation, continuity and active-work documentation reconciliation. It is not the source of the mainline plugin planner. Do not merge it as-is.
+
+Latest mainline continuity reconciliation `06c4a67a48e142d542f413d805e4d4451cd7b3a1` updates five continuity/onboarding/architecture paths with 83 additions and zero deletions. This reconciliation is included in the YEKSOO feature branch without overwriting those changes.
 
 ## Integration sequence
 1. Inventory existing registries, schemas, services, tests and owners.
