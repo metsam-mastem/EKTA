@@ -78,6 +78,9 @@ Paper/pulp/fibers; paper machine and converting; printing process families; manu
 - GitHub Actions run `48406452975`: SUCCESS on the initial PR head; documentation, global identifier integrity, schemas, taxonomy, continuity, unit/runtime, VES, frontend and graph-export steps all completed successfully.
 - This handoff update changes the branch head; a new exact-head CI run is required before merge.
 
+- Latest branch head after schema regression tests: `c230a34846f024e0d268944ffc61e82c357e221f`.
+- Latest exact-head CI run `48406723009`: SUCCESS; all documentation, identifier, schema/taxonomy, continuity, unit/runtime, VES, frontend and graph-export gates passed. The new PAPERFORGE tests validate both Draft 2020-12 schemas and valid/invalid sample records.
+
 ## 9. Recovery procedure
 
 A future contributor must read, in order:
