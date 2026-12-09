@@ -48,3 +48,10 @@ The proposed `CLM`, `EVT`, and `TRC` prefixes had no indexed-text matches on the
 - Detect IDs in front matter, YAML/JSON registries, Markdown bodies, templates, fixtures and source comments.
 - Report exact file paths, duplicate IDs, prefix collisions, and references without a resolvable record.
 - Preserve raw findings and exact tree SHA as evidence.
+
+
+## Deterministic scan update — 2026-12-09
+
+The proposed namespace scan is no longer pending. The exact candidate head `4615be62c2d90c54f82056f1d03acc30186d5b59` ran `tools/audit_identifier_integrity.py --strict-references` in CI run `48377544646` (SUCCESS): 421 text files scanned, 370 canonical files analyzed, 72 unique declarations, 164 references, zero duplicate declarations, zero unresolved references and zero JSON/YAML parse errors. Staging paths are included; tests/templates/examples are excluded from canonical identity indexing.
+
+The scan implementation is CI-gated. It detects EKTA namespace duplicates and unresolved EKTA references; EID, UPDS, orchestration and organization namespace integrity remains covered by their respective validators. PR #7's staged Operating System ID collision remains separately confirmed and blocked.
