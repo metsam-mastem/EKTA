@@ -81,6 +81,30 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             report = MODULE.scan_repository(root, ["manifest.yml"])
             self.assertIn("EKTA-CONTINUITY-2026", report["declared_ids"])
  
+    def test_staged_record_colliding_with_canonical_id_is_reported(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            canonical = root / "encyclopedia" / "concepts" / "hardware.md"
+            staged = root / "staging" / "operating-system.md"
+            canonical.parent.mkdir(parents=True)
+            staged.parent.mkdir(parents=True)
+            canonical.write_text(
+                "---\nid: EKTA-CON-000008\n---\n# Hardware Knowledge Atlas\n",
+                encoding="utf-8",
+            )
+            staged.write_text(
+                "---\nid: EKTA-CON-000008\n---\n# Operating System\n",
+                encoding="utf-8",
+            )
+            report = MODULE.scan_repository(
+                root,
+                ["encyclopedia/concepts/hardware.md", "staging/operating-system.md"],
+            )
+            self.assertEqual(
+                report["duplicate_declarations"]["EKTA-CON-000008"],
+                ["encyclopedia/concepts/hardware.md", "staging/operating-system.md"],
+            )
+
     def test_source_id_mentions_are_references_not_duplicate_declarations(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
