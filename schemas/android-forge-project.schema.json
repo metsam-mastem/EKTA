@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/android-forge-project.schema.json",
+  "title": "JARYAN Android Forge Project Manifest",
+  "description": "Engine-neutral project identity and build intent. Secrets and signing credentials are forbidden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "name", "package_id", "engine", "scope", "created_at"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "project_id": {"type": "string", "pattern": "^JAF-[A-Z0-9][A-Z0-9-]{2,63}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 80},
+    "description": {"type": "string", "maxLength": 2000},
+    "package_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "adapter_api"],
+      "properties": {
+        "id": {"type": "string", "enum": ["android-native", "flutter", "react-native-expo", "capacitor"]},
+        "adapter_api": {"type": "string", "minLength": 1},
+        "framework_version": {"type": "string"},
+        "template_id": {"type": "string"},
+        "template_revision": {"type": "string"}
+      }
+    },
+    "scope": {"type": "string", "enum": ["personal", "commercial-preparation", "commercial"]},
+    "android": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_sdk": {"type": "integer", "minimum": 21},
+        "target_sdk": {"type": "integer", "minimum": 21},
+        "compile_sdk": {"type": "integer", "minimum": 21},
+        "build_targets": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["apk-debug", "apk-release", "aab", "aar"]}}
+      }
+    },
+    "features": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "java": {"type": "string"},
+        "android_gradle_plugin": {"type": "string"},
+        "gradle": {"type": "string"},
+        "node": {"type": "string"},
+        "flutter": {"type": "string"},
+        "lockfile_required": {"type": "boolean", "default": true}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default_variant": {"type": "string", "enum": ["debug", "release"], "default": "debug"},
+        "allow_network": {"type": "boolean", "default": true},
+        "timeout_seconds": {"type": "integer", "minimum": 30, "maximum": 7200, "default": 1800}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"type": "string", "enum": ["git"]},
+        "repository": {"type": "string"},
+        "branch": {"type": "string"}
+      }
+    },
+    "metadata": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}}
+  },
+  "not": {
+    "anyOf": [
+      {"required": ["password"]},
+      {"required": ["token"]},
+      {"required": ["secret"]},
+      {"required": ["keystore_password"]},
+      {"required": ["signing_key"]}
+    ]
+  }
+}

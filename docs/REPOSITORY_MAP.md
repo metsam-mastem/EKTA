@@ -106,3 +106,10 @@ These locations describe implemented files on this branch, not necessarily compl
 ## Unified architecture and integration contract
 
 The repository-wide architecture and subsystem integration rules are defined in [UNIFIED_ARCHITECTURE.md](UNIFIED_ARCHITECTURE.md). The machine-readable path/ownership map is [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml), and actual search/graph limits are documented in [REPOSITORY_COVERAGE.md](REPOSITORY_COVERAGE.md). The `execution-lab/` directory now contains an additive navigation index only; existing workflows, projects, tools and tests remain in their original locations. See the repository-root [AGENTS.md](../AGENTS.md) for non-destructive contributor/agent rules.
+
+
+## JARYAN Android Forge
+
+Android Forge is documented as an additive software-engineering subsystem. Its project charter, architecture, engine contract, implementation plan, local operator guide and architecture decision are under `docs/ANDROID_FORGE/`. The engine-neutral project manifest contract is under `schemas/android-forge-project.schema.json`.
+
+The V0.1 contribution is a specification/schema baseline only. No CLI, runtime adapter, build runner, APK/AAB generator or automated verification is claimed as implemented. Future executable components must be placed according to repository conventions after inspecting the existing Python runtime, tests and packaging.

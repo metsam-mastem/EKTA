@@ -96,3 +96,17 @@
 | پژوهش و ورود مستندات رسمی GitHub | [GitHub Docs Integration](GITHUB_DOCS_INTEGRATION.md) |
 
 این مجموعه‌ها مکمل معماری موجود هستند؛ وضعیت PROPOSED یا محدودیت هر زیرسامانه را در سند اختصاصی آن بررسی کنید.
+
+
+## JARYAN Android Forge
+
+- [Android Forge — Documentation Index](ANDROID_FORGE/README.md)
+- [Project Charter](ANDROID_FORGE/PROJECT_CHARTER.md)
+- [Architecture](ANDROID_FORGE/ARCHITECTURE.md)
+- [Engine Adapter Contract](ANDROID_FORGE/ENGINE_CONTRACT.md)
+- [V0.1 Implementation Plan](ANDROID_FORGE/V0.1_IMPLEMENTATION_PLAN.md)
+- [Local Setup and Operations](ANDROID_FORGE/LOCAL_SETUP.md)
+- [ADR-0001 — Local-first Multi-engine](ANDROID_FORGE/ADR-0001-LOCAL-MULTI-ENGINE.md)
+- [Project Manifest Schema](../schemas/android-forge-project.schema.json)
+
+**Status:** V0.1 foundation documentation and schema added. CLI, adapters, local builds and APK/AAB generation are not yet implemented.
