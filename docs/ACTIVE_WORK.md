@@ -200,3 +200,15 @@ The separate Plugin Orchestration control plane is a P0 dependency: `docs/PLUGIN
 **Implemented in branch:** declarative plugin registry, JSON Schema validation, deny-by-default capability checks, dependency/cycle validation, deterministic parallel task waves, read-only API endpoints `GET /api/v1/plugins` and `POST /api/v1/plugins/plan`, and regression tests.
 
 **Not implemented:** third-party code loading, job execution, persistent queue/event bus, sandbox, remote workers, real vendor adapters, device flashing, GPIO, power control or physical measurement. The planner is explicitly plan-only.
+
+
+### Exact-head validation update — 2026-12-09
+
+- Latest branch head: `c6129b3bf89b8d3c493fc29d89f586d47ac9441e`.
+- Push CI [48394184290](https://github.com/metsam-mastem/EKTA/actions/runs/48394184290): SUCCESS.
+- Pull-request CI [48394200910](https://github.com/metsam-mastem/EKTA/actions/runs/48394200910): SUCCESS.
+- Unit/runtime suite: 204 tests PASS; VES suite: 19 tests PASS.
+- PR #64 remains OPEN / DRAFT / NOT MERGED.
+- Diff: 35 changed paths, 3,217 additions, one newline-marker deletion, zero removed paths.
+- Plugin planner includes manifest schema validation, DAG cycle detection, parallel-wave planning, approval checks, and read-only API tests. Execution remains disabled.
+- Added contracts: `schemas/plugin-workflow.schema.json` and `schemas/hardware-digital-twin.schema.json`.
