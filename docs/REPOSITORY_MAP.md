@@ -113,3 +113,13 @@ The repository-wide architecture and subsystem integration rules are defined in 
 Android Forge is documented as an additive software-engineering subsystem. Its project charter, architecture, engine contract, implementation plan, local operator guide and architecture decision are under `docs/ANDROID_FORGE/`. The engine-neutral project manifest contract is under `schemas/android-forge-project.schema.json`.
 
 The current V0.1 implementation includes the `jaf` local CLI, environment inspection, engine registry, manifest validation, non-overwriting project initialization and Kotlin source scaffold under `runtime/ekta_runtime/android_forge.py`, with regression coverage in `tests/test_android_forge.py`. Gradle project generation, build execution, APK/AAB packaging, signing and additional engine adapters remain unimplemented. Exact-main CI verifies the current test suite; real Android builds and device validation remain NOT RUN.
+
+
+## PAPERFORGE ATLAS
+
+- `docs/PAPERFORGE_ATLAS/` — paper, pulp, fibers, printing, color, inks, coatings, surfaces, packaging, testing, production and commercialization domain documentation.
+- `schemas/paperforge-material.schema.json` — proposed specialist material record contract.
+- `schemas/paperforge-process.schema.json` — proposed specialist process record contract.
+- `taxonomy/domains.yml` — additive `paper-print-color-engineering` operational domain.
+
+PAPERFORGE reuses the existing territory/layer/knowledge-type registries, canonical identifiers, evidence model, graph, runtime and CI. It does not create a separate repository or duplicate master taxonomy.
