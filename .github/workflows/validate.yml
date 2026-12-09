@@ -20,7 +20,7 @@ jobs:
       - name: Validate documentation
         run: python tools/validate_docs.py
       - name: Audit tracked identifier declarations and references
-        run: python tools/audit_identifier_integrity.py
+        run: python tools/audit_identifier_integrity.py --strict-references
       - name: Validate claim, evidence and traceability schemas
         run: python tools/validate_traceability.py
       - name: Validate EID schemas, taxonomies and case records
