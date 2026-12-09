@@ -10,9 +10,9 @@
 | Metric | Observed | Interpretation |
 |---|---:|---|
 | Commits ahead / behind | 54 / 0 | Reliable compare result |
-| Changed paths | 300 | Maximum entries returned by Compare API; minimum observed, not exhaustive |
-| Additions / deletions | +17,270 / -11 | Partial sums over returned paths only |
-| Current recursive tree entries | 498 | Full tree inventory at this SHA, not a changed-file count |
+| Changed paths | 347 | Complete recursive tree/blob-SHA comparison |
+| File paths added / deleted | 330 / 0 | Complete path-level tree comparison |
+| File paths modified / unchanged | 17 / 73 | Complete path-level tree comparison |
 
 The 300-file Compare API ceiling was identified and documented in merged PR #51. Do not present its path/line counts as complete totals. A complete historical changed-path/line census requires a full Git clone or equivalent complete tree/diff inventory. The low observed deletion count is not proof of semantic preservation.
 
@@ -68,3 +68,8 @@ These are observed repository assets and bounded foundations; not every roadmap 
 6. Extend collaboration/organization modeling through the existing Engineering Organization and EKTA Studio asset models; avoid duplicate schemas or taxonomy axes.
 
 This snapshot is append-only. Later observations should create a new dated snapshot.
+
+
+## Complete tree-diff result
+
+The baseline tree `c5868113dd3044837d840b29a588fd1a59b70e90` contained 90 blobs. The current tree `12ef205ec82b8534a96641461307a842a7313421` contained 420 blobs. Both recursive tree responses were untruncated. Path/blob-SHA comparison found 330 added paths, zero deleted paths, 17 modified paths and 73 unchanged paths: 347 changed file paths. This establishes path-level additions/deletions, not semantic equivalence or complete line counts. The earlier Compare API line sums remain partial. See [the full audit](audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md).
