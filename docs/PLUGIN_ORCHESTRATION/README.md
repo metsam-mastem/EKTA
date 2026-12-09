@@ -107,3 +107,7 @@ Future endpoints for jobs, approvals, events and evidence require separate secur
 ## 12. Relationship to existing orchestration
 
 Do not replace orchestration/WORKSTREAMS.yml, existing PR governance, or the current EKTA Studio adapter contract. This plugin control plane references and extends those systems through explicit versioned contracts.
+
+## 13. Machine-readable workflow contract
+
+Workflow payloads can be validated against `schemas/plugin-workflow.schema.json`. This schema validates structure and basic references; the runtime planner separately validates dependency existence, cycle freedom, plugin status and capability policy. Schema validity does not authorize execution.
