@@ -151,3 +151,15 @@ These documents are additive integration/navigation artifacts. Existing subsyste
 - `runtime/ekta_runtime/plugin_orchestrator.py` and `tests/test_plugin_orchestrator.py` — plan-only registry and deterministic DAG planner.
 
 PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity crosswalk. PR #64 remains a stale draft and is not a safe merge candidate. External plugin execution, authenticated grants, sandboxing, persistent jobs, vendor adapters and physical hardware operations are not implemented.
+
+
+## Instagram Content Intelligence (ICI)
+
+- `projects/instagram-content-intelligence/` — معماری، راهنمای کاربر، مدل امنیت و حقوق، ارزیابی Adapterها، Schemaها، تصمیمات و Agent Skill.
+- `runtime/ekta_runtime/instagram_urls.py` و `instagram_intake.py` — نرمال‌سازی URL و ساخت Manifest محلی.
+- `runtime/ekta_runtime/instagram_acquisition.py` — Adapterهای اختیاری yt-dlp/gallery-dl، کنترل مجوز، محدودیت فایل و هش.
+- `runtime/ekta_runtime/instagram_mcp.py` — MCP محلی stdio برای ثبت لینک، دریافت رسانه و تحویل تصویر/فریم ویدئو.
+- `tools/instagram_content_intake.py` و `tools/instagram_content_acquire.py` — رابط CLI.
+- `tests/test_instagram_content_intake.py` و `tests/test_instagram_content_acquisition.py` — آزمون‌های intake و acquisition.
+
+این موارد روی شاخه PR #77 پیشنهاد شده‌اند؛ وضعیت live acquisition و remote MCP برابر NOT RUN است.
