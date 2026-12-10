@@ -31,3 +31,7 @@
 Phase 0: IN PROGRESS (repository documentation and context crosswalk being established).  
 Phases 1–10: NOT STARTED / NOT VERIFIED.  
 No HES runtime adapter or physical hardware test is claimed in this baseline.
+
+## PESA — Power Electronics & Supply Engineering Atlas
+
+PESA is added as an HES specialization with a complete documentation and competency baseline: fundamentals-to-advanced curriculum, requirements/design workflow, topology atlas, component and magnetic engineering, simulation/measurement/verification, safety/standards, fault diagnosis/repair, practical project ladder, source register and a machine-readable design-record schema. Documentation is IMPLEMENTED on the HES feature branch. Source extraction is partial; schema validation, simulator integration, hardware prototypes and physical verification remain NOT RUN. Next gates: validate schema in CI, expand manufacturer/standards source extraction, create concept records after namespace review, and implement safe calculation/simulation workflows before any hardware execution.
