@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import pytest
 from pathlib import Path
@@ -131,7 +132,7 @@ def test_asset_download_is_record_scoped_and_loopback_only(tmp_path: Path, monke
     record["assets"] = [{
         "asset_id": asset_id,
         "relative_path": "assets/slide-001.jpg",
-        "sha256": "a" * 64,
+        "sha256": hashlib.sha256(payload).hexdigest(),
         "mime_type": "image/jpeg",
         "byte_size": len(payload),
         "rights_status": "AUTHORIZED",
