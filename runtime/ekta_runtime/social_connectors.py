@@ -59,6 +59,10 @@ class TelegramConnector(_JsonHTTPClient):
     @property
     def account_fingerprint(self):
         return hashlib.sha256(self._token.encode("utf-8")).hexdigest()
+    @classmethod
+    def from_vault(cls, vault, *, secret_name: str = "telegram.bot_token",
+                   config: ConnectorConfig | None = None):
+        return cls(vault.get_secret(secret_name), config)
     def get_me(self): return self._call("getMe")
     def get_updates(self,*,offset:int|None=None,timeout:int=0):
         if not 0<=timeout<=50: raise ConfigurationError("Telegram long-poll timeout must be 0..50")
@@ -110,6 +114,12 @@ class InstagramConnector(_JsonHTTPClient):
         result=self._request("GET",f"{self._api_version}/{path}",headers={"Authorization": f"Bearer {self._access_token}"},params={"fields":fields,"limit":limit})
         if "error" in result: raise ProviderAPIError("Instagram Graph API reported an unsuccessful operation")
         return result
+    @classmethod
+    def from_vault(cls, vault, *, user_id: str,
+                   secret_name: str = "instagram.access_token",
+                   api_version: str | None = None,
+                   config: ConnectorConfig | None = None):
+        return cls(vault.get_secret(secret_name), user_id, api_version=api_version, config=config)
     def get_profile(self): return self._graph_get(self._user_id,fields="id,username,account_type,media_count")
     def list_media(self,*,limit:int=25):
         if not 1<=limit<=100: raise ConfigurationError("Instagram media page size must be 1..100")
