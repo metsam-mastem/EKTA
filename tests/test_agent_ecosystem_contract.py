@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 import yaml
-from jsonschema import Draft202012Validator, validate
+from jsonschema import Draft202012Validator, ValidationError, validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +70,7 @@ class AgentEcosystemContractTests(unittest.TestCase):
             "evidence": [],
             "granted_capabilities": ["EDIT"],
         }
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValidationError):
             validate(instance=task, schema=self.task_schema)
 
 
