@@ -1,6 +1,19 @@
 # ICI User Guide (v0.3)
 
-## 1. Android Share Sheet integration\n\nThe ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs into the local EKTA archive; it does not download the media automatically.\n\n1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.\n2. From the EKTA repository root, start the local server: `PYTHONPATH=runtime python -m uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.\n3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.\n4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).\n5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.\n6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.\n\nThe server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target.\n\n## 2. Register an Instagram URL
+## 1. Android Share Sheet integration
+
+The ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs into the local EKTA archive; it does not download the media automatically.
+
+1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.
+2. From the EKTA repository root, start the local server: `PYTHONPATH=runtime python -m uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.
+3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.
+4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).
+5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.
+6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.
+
+The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target.
+
+## 2. Register an Instagram URL
 
 From the EKTA repository root:
 
