@@ -65,9 +65,10 @@ class TelegramConnector(_JsonHTTPClient):
 
 class InstagramConnector(_JsonHTTPClient):
     BASE_URL="https://graph.facebook.com"
-    def __init__(self,access_token:str,user_id:str,*,api_version="v22.0",config:ConnectorConfig|None=None):
+    def __init__(self,access_token:str,user_id:str,*,api_version: str | None = None,config:ConnectorConfig|None=None):
         if not access_token or not access_token.strip(): raise ConfigurationError("A Meta access token is required")
         if not user_id or not user_id.strip() or "/" in user_id: raise ConfigurationError("Instagram professional account ID is required")
+        api_version = api_version or os.environ.get("INSTAGRAM_GRAPH_API_VERSION", "v22.0")
         if not api_version.startswith("v") or not api_version[1:].replace(".","").isdigit(): raise ConfigurationError("Invalid Graph API version")
         self._access_token,self._user_id,self._api_version=access_token.strip(),user_id.strip(),api_version
         super().__init__(self.BASE_URL,config)
@@ -77,7 +78,7 @@ class InstagramConnector(_JsonHTTPClient):
         if not token or not user_id: raise ConfigurationError("INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USER_ID are required")
         return cls(token,user_id,config=config)
     def _graph_get(self,path,*,fields,limit=None):
-        result=self._request("GET",f"{self._api_version}/{path}",params={"fields":fields,"access_token":self._access_token,"limit":limit})
+        result=self._request("GET",f"{self._api_version}/{path}",headers={"Authorization": f"Bearer {self._access_token}"},params={"fields":fields,"limit":limit})
         if "error" in result: raise ProviderAPIError("Instagram Graph API reported an unsuccessful operation")
         return result
     def get_profile(self): return self._graph_get(self._user_id,fields="id,username,account_type,media_count")
