@@ -103,7 +103,6 @@
 
 این مجموعه‌ها مکمل معماری موجود هستند؛ وضعیت PROPOSED یا محدودیت هر زیرسامانه را در سند اختصاصی آن بررسی کنید.
 
-
 ## JARYAN Android Forge
 
 - [Android Forge — Documentation Index](ANDROID_FORGE/README.md)
@@ -116,7 +115,6 @@
 - [Project Manifest Schema](../schemas/android-forge-project.schema.json)
 
 **Status:** V0.1 foundation documentation and schema added. CLI, adapters, local builds and APK/AAB generation are not yet implemented.
-
 
 ## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
 
@@ -133,7 +131,6 @@
 - [Product engineering and commercialization](PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
 - [Workplan](PAPERFORGE_ATLAS/WORKPLAN.md)
 
-
 ## EKTA Universe — Federated Ecosystem Operating Model
 
 - [EKTA Universe — operating model and product purpose](EKTA_UNIVERSE/README.md)
@@ -144,6 +141,9 @@
 
 **Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
 
+## Instagram Content Intelligence (ICI)
+
+برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، نگهداری محلی فایل‌ها و اتصال Agentهای چندوجهی از [راهنمای ICI](../projects/instagram-content-intelligence/README.md) شروع کنید. این قابلیت شامل CLI، MCP محلی و Agent Skill است. اتصال خودکار ChatGPT راه دور به فایل‌های محلی بدون MCP host امن و قابل‌دسترسی تضمین نمی‌شود.
 
 ## EKTA Social Platform Connectors (ESPC)
 
