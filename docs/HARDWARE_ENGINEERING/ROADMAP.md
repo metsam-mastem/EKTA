@@ -28,6 +28,10 @@
 
 ## Current phase status
 
-Phase 0: IN PROGRESS (repository documentation and context crosswalk being established).  
-Phases 1–10: NOT STARTED / NOT VERIFIED.  
-No HES runtime adapter or physical hardware test is claimed in this baseline.
+- Phase 0: IMPLEMENTED for the HES/Embedded Workbench repository crosswalk; broader ecosystem coverage remains subject to audit.
+- Phase 1: RESEARCHED_PARTIAL; four tool dossiers plus official ESP32/ATmega8A/Arduino-ESP32 sources are recorded.
+- Phase 2: PARTIAL IMPLEMENTATION — embedded board/experiment schemas, validated catalogs, read-only API and behavioral GPIO demo are proposed in PR #81; merge and exact-head CI evidence are pending.
+- Phase 3: NOT STARTED — no external tool discovery adapter is implemented.
+- Phases 4–10: NOT STARTED / NOT VERIFIED.
+
+No firmware compilation, physical-device access, flashing, electrical simulation or physical hardware test is claimed.
