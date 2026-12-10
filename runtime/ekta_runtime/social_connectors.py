@@ -44,7 +44,7 @@ class TelegramConnector(_JsonHTTPClient):
     def __init__(self,token:str,config:ConnectorConfig|None=None):
         if not token or not token.strip() or "/" in token: raise ConfigurationError("A valid Telegram bot token is required")
         self._token=token.strip()
-        super().__init__(api_host,config)
+        super().__init__(self.BASE_URL,config)
     @classmethod
     def from_env(cls,config=None):
         token=os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -109,7 +109,7 @@ class InstagramConnector(_JsonHTTPClient):
             raise ConfigurationError("Instagram Graph API host is not allowlisted")
         if not api_version.startswith("v") or not api_version[1:].replace(".","").isdigit(): raise ConfigurationError("Invalid Graph API version")
         self._access_token,self._user_id,self._api_version=access_token.strip(),user_id.strip(),api_version
-        super().__init__(self.BASE_URL,config)
+        super().__init__(api_host,config)
     @classmethod
     def from_env(cls,config=None):
         token,user_id=os.environ.get("INSTAGRAM_ACCESS_TOKEN"),os.environ.get("INSTAGRAM_USER_ID")
@@ -120,7 +120,7 @@ class InstagramConnector(_JsonHTTPClient):
         if "error" in result: raise ProviderAPIError("Instagram Graph API reported an unsuccessful operation")
         return result
     @classmethod
-    def from_vault(cls, vault, *, user_id: str,
+    def from_vault(cls, vault, *, user_id: str | None = None,
                    secret_name: str = "instagram.access_token",
                    api_version: str | None = None, api_host: str | None = None,
                    config: ConnectorConfig | None = None):
