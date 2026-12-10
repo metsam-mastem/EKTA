@@ -87,6 +87,7 @@ def test_share_target_manifest_and_page_are_served():
     assert manifest.json()["share_target"]["action"] == "/ici/share-media"
     assert manifest.json()["share_target"]["method"] == "POST"
     assert manifest.json()["share_target"]["params"]["files"][0]["name"] == "media"
+    assert manifest.json()["share_target"]["params"]["files"][0]["name"] == "media"
     assert client.get("/ici/icon-192.png").headers["content-type"] == "image/png"
     assert client.get("/ici/icon-512.png").headers["content-type"] == "image/png"
     page = client.get("/ici/")
