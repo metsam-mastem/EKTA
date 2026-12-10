@@ -102,3 +102,15 @@ def test_android_share_target_rejects_oversized_http_body():
         headers={"content-type": "application/x-www-form-urlencoded"},
     )
     assert response.status_code == 413
+
+
+def test_android_share_target_accepts_opaque_browser_navigation(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(api, "ICI_ARCHIVE_ROOT", tmp_path)
+    client = TestClient(api.app, client=("127.0.0.1", 12345))
+    response = client.post(
+        "/ici/share",
+        data={"text": "https://www.instagram.com/reel/Opaque123/"},
+        headers={"origin": "null", "sec-fetch-site": "none"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
