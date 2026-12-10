@@ -29,7 +29,16 @@ ICI is a local-first ingestion and evidence-management subsystem under EKTA. It 
 
 ## Quick start
 
-Register a URL:
+On Android with Termux, install EKTA dependencies once and start the local runtime:
+
+```bash
+python -m pip install -e .
+bash tools/start_ici_local.sh
+```
+
+Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone, install the PWA, then share an Instagram post or Reel to `EKTA-ICI` from Instagram's Share menu. The local runtime must remain active. This captures the URL only; it does not fetch media automatically.
+
+Register a URL from the CLI:
 
 ```bash
 python tools/instagram_content_intake.py 'https://www.instagram.com/reel/SHORTCODE/'
@@ -60,13 +69,15 @@ python -m ekta_runtime.instagram_mcp
 - [Portable Agent Skill](skills/instagram-content-ingestion/SKILL.md)
 - [Intake record schema](schemas/intake-record.schema.json)
 - [Acquisition result schema](schemas/acquisition-result.schema.json)
+- [ADR-ICI-0001: acquisition adapters](decisions/ADR-ICI-0001-acquisition-adapters.md)
+- [ADR-ICI-0002: Android Share Target](decisions/ADR-ICI-0002-android-share-target.md)
 
 ## Verification
 
 Run the focused tests:
 
 ```bash
-python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
 ```
 
 These tests use fake subprocess runners and local HTTP requests. They do not prove live Instagram extraction, Android device share-sheet behavior, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
