@@ -65,6 +65,17 @@ if(id){
   fetch("/api/v1/ici/records/"+encodeURIComponent(id)).then(async response=>{if(!response.ok)throw new Error("رکورد پیدا نشد");return response.json()}).then(record=>{
     $("record-panel").classList.remove("hidden");
     $("record").textContent="ID: "+record.record_id+"\nType: "+record.content_type+"\nURL: "+record.source_url+"\nIntake: "+record.intake_status+"\nAcquisition: "+record.acquisition_status+"\nMedia: "+record.media_status;
+    const assets=$("assets"); assets.replaceChildren();
+    if(record.assets && record.assets.length){
+      const heading=document.createElement("strong"); heading.textContent="فایل‌های قابل دریافت"; assets.append(heading);
+      for(const asset of record.assets){
+        const link=document.createElement("a");
+        link.href="/api/v1/ici/records/"+encodeURIComponent(record.record_id)+"/assets/"+encodeURIComponent(asset.asset_id);
+        link.textContent=asset.mime_type+" · "+asset.byte_size+" bytes · "+asset.asset_id;
+        link.style.display="block"; link.style.marginTop="8px"; link.style.overflowWrap="anywhere";
+        assets.append(link);
+      }
+    } else { assets.textContent="هنوز رسانه‌ای به این رکورد متصل نشده است."; }
     $("result").textContent="لینک با موفقیت در آرشیو محلی ثبت شد.";
   }).catch(error=>{$("result").textContent=error.message});
 }
