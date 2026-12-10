@@ -92,7 +92,7 @@ class SecretVault:
 
     def lock(self) -> None:
         self._secrets.clear()
-        self._key = b"\\x00" * len(self._key)
+        self._key = b"\x00" * len(self._key)
         self._locked = True
 
     close = lock
