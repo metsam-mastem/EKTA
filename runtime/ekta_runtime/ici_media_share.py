@@ -87,8 +87,6 @@ def parse_media_share_payload(content_type: str, body: bytes) -> tuple[dict[str,
             value = part.get_content()
             if isinstance(value, str):
                 fields[name] = value[:8192]
-    if not files:
-        raise MediaShareError("MEDIA_FILE_REQUIRED")
     try:
         extract_instagram_url(fields)
     except ShareIntakeError as exc:
@@ -173,9 +171,13 @@ async def ici_android_media_share_target(request: Request):
         fields, files = parse_media_share_payload(
             request.headers.get("content-type", ""), b"".join(chunks)
         )
-        record = register_shared_instagram_media(
-            fields, files, str(request.app.state.ici_archive_root)
-        )
+        if files:
+            record = register_shared_instagram_media(
+                fields, files, str(request.app.state.ici_archive_root)
+            )
+        else:
+            from .instagram_share import register_shared_instagram_url
+            record = register_shared_instagram_url(fields, str(request.app.state.ici_archive_root))
     except MediaShareError as exc:
         status = 413 if str(exc) == "SHARE_PAYLOAD_TOO_LARGE" else 400
         raise HTTPException(status_code=status, detail=str(exc)) from exc
