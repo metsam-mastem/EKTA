@@ -78,8 +78,7 @@ def register_shared_instagram_url(fields: dict[str, str], archive_root: str):
     record = create_intake_record(canonical_url, archive_root)
     record_path = Path(archive_root).expanduser() / "instagram" / record["record_id"] / "record.json"
     record["provenance"]["capture_method"] = "android-web-share-target"
-    record["provenance"]["share_target_version"] = "0.3.0"
     temporary = record_path.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(record_path)
     return record
