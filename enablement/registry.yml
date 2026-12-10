@@ -1,0 +1,154 @@
+schema_version: "1.0.0"
+registry_id: YEE-REG-0001
+baseline_revision: 06c4a67a48e142d542f413d805e4d4451cd7b3a1
+components:
+  - id: YEE-CAP-001
+    name: UPDS Project Documentation and Lifecycle
+    capability: Project document metadata, lifecycle, project records, handoff and a bounded read-only registry foundation.
+    status: PARTIAL
+    owner: UPDS
+    canonical_paths: [docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md, docs/INTEGRATION/UPDS_EKTA_INTEGRATION_DECISION.md, docs/INTEGRATION/UPDS_EXECUTION_BLUEPRINT.md]
+    authority: UPDS
+    summary: Existing schemas, documentation, validator and read-only registry foundation are present; complete lifecycle service and broader traceability remain incomplete.
+    evidence:
+      - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
+        path: docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md
+        claim: The integration index documents a read-only registry slice and explicitly lists the full registry service and traceability engine as incomplete.
+    limitations: [Canonical write and promotion workflow is not established, Clean-clone recovery and restore drill are not established]
+  - id: YEE-CAP-002
+    name: EKTA Studio Workbench
+    capability: Workbench architecture, knowledge asset model, tool adapter strategy and product roadmap.
+    status: PROPOSED
+    owner: EKTA_STUDIO
+    canonical_paths: [docs/EKTA_STUDIO/README.md, docs/EKTA_STUDIO/ARCHITECTURE.md, docs/EKTA_STUDIO/TOOL_ADAPTERS.md]
+    authority: EKTA_STUDIO
+    summary: Workbench architecture and adapter direction are documented; a complete integrated IDE and operational dashboards are not established.
+    limitations: [Full workbench implementation and end-to-end UI verification remain unverified]
+  - id: YEE-CAP-003
+    name: EKTA Universe Federation Model
+    capability: Federated ecosystem topology, project boundaries, integration principles and navigation.
+    status: PROPOSED
+    owner: EKTA_UNIVERSE
+    canonical_paths: [docs/EKTA_UNIVERSE/README.md, docs/EKTA_UNIVERSE/ARCHITECTURE.md, docs/EKTA_UNIVERSE/ROADMAP_AND_MATURITY.md]
+    authority: EKTA_UNIVERSE
+    summary: Federation and independence principles are documented; operational adapters, compatibility negotiation and health isolation are not established.
+    limitations: [Project adapter SDK and compatibility test harness are not implemented]
+  - id: YEE-CAP-004
+    name: Claim Evidence and Traceability
+    capability: Separate claim, evidence and lifecycle link contracts with validation and staged repository-wide rollout.
+    status: PARTIAL
+    owner: EKTA
+    canonical_paths: [docs/TRACEABILITY_MODEL.md, schemas/claim.schema.json, schemas/evidence.schema.json, schemas/traceability-link.schema.json]
+    authority: EKTA
+    summary: Schemas and a traceability model exist; complete referential integrity and end-to-end trace coverage across all project artifacts remain incomplete.
+    evidence:
+      - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
+        path: docs/TRACEABILITY_MODEL.md
+        claim: The traceability model describes initial schema validation and later repository-wide integrity rollout as incomplete.
+    limitations: [Proposed identifier namespaces must not be allocated without collision checks and governance]
+  - id: YEE-CAP-005
+    name: Repository Search and Graph Coverage
+    capability: Existing lexical search and concept graph projections with explicit source coverage limitations.
+    status: PARTIAL
+    owner: EKTA_RUNTIME
+    canonical_paths: [docs/REPOSITORY_COVERAGE.md, runtime/ekta_runtime/search.py, runtime/ekta_runtime/graph.py]
+    authority: EKTA
+    summary: Current search and graph implementations are bounded and their coverage exclusions are documented; repository-wide semantic intelligence is not established.
+    evidence:
+      - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
+        path: docs/REPOSITORY_COVERAGE.md
+        claim: The coverage contract identifies indexed roots, exclusions and the limited concept-graph source set.
+    limitations: [Do not label current search or graph as repository-wide, Semantic retrieval benchmark and full artifact graph are not implemented]
+  - id: YEE-CAP-006
+    name: Mainline Plugin Orchestration
+    capability: Declarative plugin registry, deny-by-default capability checks, DAG validation, deterministic plan preview and read-only API.
+    status: PARTIAL
+    owner: EKTA_PLUGIN_ORCHESTRATION
+    canonical_paths: [docs/PLUGIN_ORCHESTRATION/README.md, orchestration/plugins.yml, schemas/plugin-manifest.schema.json, schemas/plugin-workflow.schema.json, runtime/ekta_runtime/plugin_orchestrator.py, tests/test_plugin_orchestrator.py]
+    authority: EKTA
+    summary: Mainline includes a plan-only plugin control plane merged via PR 70; external code execution, persistent queue, sandbox and remote workers remain unimplemented.
+    evidence:
+      - revision: 6bf2420022d3d9a479bc69af70f52cf81184eea9
+        path: docs/PLUGIN_ORCHESTRATION/README.md
+        claim: The plugin orchestration specification distinguishes implemented registry/planner capabilities from execution features that remain disabled.
+    limitations: [No plugin code is dynamically loaded or executed, No persistent job queue/event bus/sandbox/remote worker is implemented]
+  - id: YEE-CAP-007
+    name: YEKSOO Engineering Enablement Foundation
+    capability: Cross-cutting capability registry, repository intelligence, ingestion, orchestration governance, federation and assurance.
+    status: PARTIAL
+    owner: YEKSOO
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/README.md, docs/ENGINEERING_ENABLEMENT/ARCHITECTURE.md, enablement/registry.yml, tools/validate_enablement.py]
+    authority: YEKSOO
+    summary: Version 0.1.0 establishes architecture, crosswalk, registry validation, repository inventory and governance documentation; full operational capabilities remain staged.
+    evidence:
+      - revision: 731175304472ef57eef6975d19e27eb778fb4c48
+        path: docs/ENGINEERING_ENABLEMENT/README.md
+        claim: "PR #72 exact-head CI run 48421611073 passed registry validation, inventory, core and VES tests, frontend validation and graph export for the bounded 0.1.0 package."
+    limitations: [No production security certification, no full ingestion/orchestration/federation runtime, no commercial license clearance]
+  - id: YEE-CAP-008
+    name: Repository Inventory and Coverage
+    capability: Revision-bound tracked-tree inventory, path classification and documented search/graph coverage snapshot.
+    status: PARTIAL
+    owner: YEKSOO_REPOSITORY_INTELLIGENCE
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md, tools/engineering_enablement_inventory.py, schemas/repository-inventory.schema.json, tests/test_repository_inventory.py]
+    authority: YEKSOO
+    summary: Read-only committed-tree inventory, path-based categories, search/graph coverage and deterministic JSON/Markdown report are implemented and CI-verified.
+    evidence:
+      - revision: 731175304472ef57eef6975d19e27eb778fb4c48
+        path: tools/engineering_enablement_inventory.py
+        claim: CI run 48421611073 executed the inventory command successfully and passed the full 222-test core suite plus 19 VES tests.
+    limitations: [Path and extension heuristics only, No content parsing, semantic dependency graph or historical trend analysis]
+  - id: YEE-CAP-009
+    name: Repository Dependency and Impact Intelligence
+    capability: Typed dependency extraction, reference graph and revision diff impact analysis.
+    status: PROPOSED
+    owner: YEKSOO_REPOSITORY_INTELLIGENCE
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md]
+    authority: YEKSOO
+    summary: Future extension beyond the initial path and metadata inventory.
+    limitations: [Not implemented]
+  - id: YEE-CAP-010
+    name: Evidence-aware Knowledge Ingestion
+    capability: Source capture, extraction, rights/provenance, classification and reviewed candidate staging.
+    status: PROPOSED
+    owner: YEKSOO_INGESTION
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/DATA_AND_EVIDENCE.md, docs/ENGINEERING_ENABLEMENT/WORKFLOWS.md]
+    authority: YEKSOO
+    summary: Reuses EKTA source/evidence and UPDS review boundaries; ingestion pipeline remains future work.
+    limitations: [No automated extraction or canonical promotion pipeline]
+  - id: YEE-CAP-011
+    name: Retrieval and Semantic Integration
+    capability: Adapters to existing search/graph and evaluated hybrid retrieval.
+    status: PROPOSED
+    owner: YEKSOO_RETRIEVAL
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/CAPABILITY_MODEL.md, docs/ENGINEERING_ENABLEMENT/ROADMAP.md]
+    authority: YEKSOO
+    summary: Existing retrieval remains canonical; hybrid retrieval requires benchmark and provenance.
+    limitations: [No semantic index or benchmark implemented]
+  - id: YEE-CAP-012
+    name: Governed Execution Extension
+    capability: Durable job state, approvals, audit, worker isolation and compensation above mainline plan-only orchestration.
+    status: PROPOSED
+    owner: YEKSOO_ORCHESTRATION
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/WORKFLOWS.md, docs/ENGINEERING_ENABLEMENT/SECURITY_MODEL.md]
+    authority: YEKSOO
+    summary: Extends the existing plan-only plugin control plane; no execution service is implemented.
+    limitations: [No durable queue, sandbox or execution worker]
+  - id: YEE-CAP-013
+    name: Project Federation SDK
+    capability: Versioned project identity, capability manifests, compatibility, health and failure isolation.
+    status: PROPOSED
+    owner: YEKSOO_FEDERATION
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/ARCHITECTURE.md, docs/ENGINEERING_ENABLEMENT/ROADMAP.md]
+    authority: YEKSOO
+    summary: Operational federation adapters and compatibility tests remain future work.
+    limitations: [No SDK or adapter implementation]
+  - id: YEE-CAP-014
+    name: Workbench and Assurance Integration
+    capability: Existing Studio integration, security, recovery, SBOM and release controls.
+    status: PROPOSED
+    owner: YEKSOO_ASSURANCE
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/SECURITY_MODEL.md, docs/ENGINEERING_ENABLEMENT/OPERATIONS.md]
+    authority: YEKSOO
+    summary: Integrates assurance and operator views through EKTA Studio; productization gates remain incomplete.
+    limitations: [No production security audit, backup/restore proof or commercial license clearance]
