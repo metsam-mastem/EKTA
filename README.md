@@ -513,3 +513,10 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 - [HES continuity archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
 
 **Maturity:** proposed architecture and initial public-documentation research. Working Altium/Proteus adapters, firmware build/flash, physical device control and hardware verification are not claimed.
+
+
+## UAPGE — Universal Application Packaging & Generation Engine
+
+UAPGE defines a local-first, cross-platform application intake, pack composition, target routing and distribution subsystem. It targets Web/HTML, PWA, Android APK through JARYAN Android Forge, Windows EXE, ZIP and portable bundles. Source recognition does not imply universal conversion: each output requires a compatible adapter, toolchain and validation evidence.
+
+Start with [UAPGE subsystem documentation](docs/UAPGE/README.md) and [ADR-UAPGE-0001](decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md). UAPGE is a proposed foundation; native builds, installer compilation, signing and publishing are not claimed as implemented.
