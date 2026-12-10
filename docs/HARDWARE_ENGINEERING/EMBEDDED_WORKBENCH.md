@@ -72,3 +72,14 @@ The response labels itself `BEHAVIORAL_DEMO`, sets `physical_hardware_accessed=f
 - HES owns lifecycle and hardware-project context.
 - EKTA taxonomy, stable identifiers, source/evidence and graph contracts remain canonical.
 - Simulator/compiler/device tools remain independent engines behind adapters.
+
+
+## Primary technical references
+
+- Espressif, [ESP32-DevKitC-1 board documentation](https://documentation.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-DevKitC-1.html) — board-level pin exposure, strapping pins, flash-connected GPIOs and input-only pins.
+- Espressif, [ESP32 GPIO & RTC GPIO reference](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html) — GPIO capability and restrictions.
+- Espressif, [ESP32 datasheet](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) — silicon-level electrical and pin constraints.
+- Microchip, [ATmega8A data sheet DS40001974B](https://www.microchip.com/content/dam/mchp/documents/MCU08/ProductDocuments/DataSheets/ATmega8A-Data-Sheet-DS40001974B.pdf) — PDIP/TQFP pin configurations and device limits.
+- Espressif, [Arduino-ESP32 LEDC API](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html) — current `ledcAttach` / `ledcWrite` API surface.
+
+The ATmega8A pin numbers in the DIP-28 profile follow the PDIP pin-configuration figure. Package-specific pin numbering must not be inferred from this profile.
