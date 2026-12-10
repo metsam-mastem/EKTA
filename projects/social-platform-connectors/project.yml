@@ -11,13 +11,15 @@ security:
   policy: "operation_bound_single_use_approval"
   secrets: ["TELEGRAM_BOT_TOKEN", "INSTAGRAM_ACCESS_TOKEN"]
   storage: "optional_aes_256_gcm_vault"
+  credential_names: ["telegram.bot_token", "instagram.access_token"]
+  approval_ledger: "sqlite_single_use_payload_bound"
 components:
   - id: "TGC"
     implementation: "ekta_runtime.social_connectors.TelegramConnector"
-    status: "implemented_v0.1"
+    status: "implemented_v0.2"
   - id: "IGC"
     implementation: "ekta_runtime.social_connectors.InstagramConnector"
-    status: "implemented_v0.1_read_only"
+    status: "implemented_v0.2_read_only"
   - id: "SCP"
     implementation: "ekta_runtime.social_connectors"
     status: "implemented_v0.2"
