@@ -2,10 +2,8 @@
 
 Project ID: EKTA-PRJ-ESPC-0001
 
-Project ID: EKTA-PRJ-ESPC-0001
-
 Version 0.3.0 | Project ID: EKTA-PRJ-ESPC-0001  
-Status: IMPLEMENTED — OAuth core and security foundation added; automated workflow verification pending; live provider validation NOT RUN.
+Status: IMPLEMENTED — OAuth core and security foundation added; exact-revision CI evidence is recorded in the pull request; live provider validation NOT RUN.
 
 ESPC provides separate clients for the official Telegram Bot API and Meta Instagram APIs. Shared code is limited to transport, encrypted local credential storage, scoped approvals and normalized errors.
 
