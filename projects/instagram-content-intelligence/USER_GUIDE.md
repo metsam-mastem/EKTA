@@ -1,6 +1,6 @@
-# ICI User Guide
+# ICI User Guide (v0.3)
 
-## 1. Register an Instagram URL
+## 1. Android Share Sheet integration\n\nThe ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs into the local EKTA archive; it does not download the media automatically.\n\n1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.\n2. From the EKTA repository root, start the local server: `PYTHONPATH=runtime python -m uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.\n3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.\n4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).\n5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.\n6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.\n\nThe server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target.\n\n## 2. Register an Instagram URL
 
 From the EKTA repository root:
 
@@ -16,11 +16,11 @@ Default record path:
 .ekta/archive/instagram/ICI-<record-id>/record.json
 ```
 
-## 2. Install optional extractor tools
+## 3. Install optional extractor tools
 
 Install `yt-dlp` and/or `gallery-dl` separately using the upstream installation instructions. ICI does not install software or update external tools. Reel URLs default to yt-dlp; individual post/carousel URLs default to gallery-dl.
 
-## 3. Acquire media after explicit approval
+## 4. Acquire media after explicit approval
 
 ```bash
 python tools/instagram_content_acquire.py \
@@ -38,7 +38,7 @@ python tools/instagram_content_acquire.py --record PATH --adapter yt-dlp \
 
 The two flags are separate gates. Use them only when the intended personal analysis and local retention are authorized and you explicitly accept the risks of unofficial extractors. The command does not accept passwords, cookies or browser profiles.
 
-## 4. Local MCP server for compatible agents
+## 5. Local MCP server for compatible agents
 
 Install the optional SDK and start the stdio server:
 
@@ -58,15 +58,15 @@ Configure your local MCP-compatible agent to launch that command from the EKTA r
 
 For image posts and carousel slides, `read_instagram_image` returns image content. For Reels, `extract_instagram_video_frames` returns up to eight representative frames; it requires ffmpeg. This is not a complete video stream or speech transcript.
 
-A local MCP server can provide media to a compatible local agent. It does not automatically expose your phone or computer files to a remote ChatGPT session. Remote ChatGPT connectivity would require a separately secured, reachable MCP service or a supported file handoff; no such service is deployed by this PR.
+A local MCP server can provide media to a compatible local agent. It does not automatically expose your phone or computer files to a remote ChatGPT session. Custom MCP connections in ChatGPT are currently a web/workspace feature with plan and admin restrictions; the Free mobile app cannot simply attach to this local stdio server. Remote connectivity requires a separately secured reachable MCP endpoint or Secure MCP Tunnel in a supported product surface. No remote endpoint or tunnel is deployed here. For immediate ChatGPT mobile analysis, share the URL to ChatGPT and attach the downloaded image/video or exported screenshots if the URL itself is not accessible.
 
-## 5. Analyze and reuse
+## 6. Analyze and reuse
 
 Use `prepare_instagram_ai_handoff` to retrieve source URL, record status, asset IDs, file hashes, local paths and an analysis instruction. Ask the agent to separate visible/audio evidence from interpretation, preserve asset IDs and identify uncertain claims.
 
 Keep `record.json`, `acquisition.json`, original assets and analysis outputs together. The archive is local and is not committed to Git.
 
-## 6. Supported scope and failures
+## 7. Supported scope and failures
 
 - Automated acquisition supports individual posts and Reels only.
 - Profile and Story URLs can be registered but are not automated download targets in this version.
@@ -75,7 +75,7 @@ Keep `record.json`, `acquisition.json`, original assets and analysis outputs tog
 - EXTRACTION_FAILED means no successful media acquisition is claimed.
 - Unsupported media, path escapes, symlinks and quota violations are rejected.
 
-## 7. Tests
+## 8. Tests
 
 ```bash
 python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
