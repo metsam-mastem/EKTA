@@ -23,7 +23,7 @@ else:
 vault.set_secret("telegram.bot_token", getpass("Telegram bot token: "))
 vault.set_secret("instagram.access_token", getpass("Meta access token: "))
 ~~~
-Use a unique passphrase of at least 12 characters. Do not put it in source code, shell history, environment dumps, Git or screenshots. Store the encrypted vault and passphrase separately. Unlocking the vault loads its contents into process memory.
+Use a unique passphrase of at least 12 characters. Do not put it in source code, shell history, environment dumps, Git or screenshots. Store the encrypted vault and passphrase separately. Unlocking the vault loads its contents into process memory. Call `vault.lock()` when finished; this clears the vault's in-memory references, but Python cannot guarantee cryptographic zeroization of all prior memory copies.
 
 ## Telegram: read operations
 ~~~python
