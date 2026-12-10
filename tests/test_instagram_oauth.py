@@ -64,6 +64,16 @@ class InstagramOAuthFlowTests(unittest.TestCase):
         self.vault.lock()
         self.temp.cleanup()
 
+    def test_oauth_client_loads_app_secret_from_vault(self):
+        self.vault.set_secret("instagram.app_secret", "vaulted-app-secret")
+        client = InstagramLoginOAuth.from_vault(
+            self.vault, app_id="123456789",
+            redirect_uri="https://localhost:8765/instagram/callback",
+            embed_url="https://www.instagram.com/oauth/authorize?client_id=123456789",
+            state_store=self.states,
+        )
+        self.assertEqual(client.app_secret, "vaulted-app-secret")
+
     def test_begin_uses_configured_embed_url_and_random_state(self):
         url, state = self.oauth.begin()
         query = parse_qs(urlsplit(url).query)
