@@ -34,8 +34,8 @@ class SocialConnectorTests(unittest.TestCase):
         with self.assertRaises(ConfigurationError): c.get_updates(timeout=51)
         with self.assertRaises(ConfigurationError): c._call("deleteWebhook")
     def test_instagram_read_methods(self):
-        c=FakeInstagram(); self.assertEqual(c.get_profile()["username"],"demo")
-        c.list_media(limit=10); self.assertEqual(c.calls[1][1],"v22.0/123456789/media")
+        c=FakeInstagram(); self.assertEqual(c._base_url,"https://graph.instagram.com"); self.assertEqual(c.get_profile()["username"],"demo")
+        c.list_media(limit=10); self.assertEqual(c.calls[1][1],"v27.0/123456789/media")
         self.assertEqual(c.calls[1][2]["params"]["limit"],10)
         self.assertEqual(c.calls[0][2]["headers"]["Authorization"],"Bearer fake-meta-token")
         self.assertNotIn("access_token",c.calls[0][2]["params"])
@@ -45,10 +45,16 @@ class SocialConnectorTests(unittest.TestCase):
             vault.set_secret("telegram.bot_token","123456:from-vault")
             vault.set_secret("instagram.access_token","meta-token-from-vault")
             telegram=TelegramConnector.from_vault(vault)
-            instagram=InstagramConnector.from_vault(vault,user_id="998877")
+            vault.set_secret("instagram.user_id","998877")
+            instagram=InstagramConnector.from_vault(vault)
             self.assertEqual(telegram._token,"123456:from-vault")
             self.assertEqual(instagram._access_token,"meta-token-from-vault")
             self.assertEqual(instagram._user_id,"998877")
+    def test_instagram_host_is_allowlisted(self):
+        with self.assertRaises(ConfigurationError):
+            InstagramConnector("token", "123", api_host="https://attacker.example")
+        legacy = InstagramConnector("token", "123", api_host="https://graph.facebook.com")
+        self.assertEqual(legacy._base_url, "https://graph.facebook.com")
     def test_instagram_page_size(self):
         with self.assertRaises(ConfigurationError): FakeInstagram().list_media(limit=0)
     def test_environment_configuration(self):
