@@ -16,7 +16,7 @@ from .repository import AtlasRepository
 from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
-from .instagram_share import ShareIntakeError, parse_share_fields, register_shared_instagram_url
+from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share_fields, register_shared_instagram_url
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -90,7 +90,12 @@ def ici_share_icon():
 @app.post("/ici/share", include_in_schema=False)
 async def ici_android_share_target(request: Request):
     _require_loopback_share_request(request)
+    content_length = request.headers.get("content-length")
+    if content_length and content_length.isdigit() and int(content_length) > MAX_SHARE_BODY_BYTES:
+        raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
     body = await request.body()
+    if len(body) > MAX_SHARE_BODY_BYTES:
+        raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
     try:
         fields = parse_share_fields(request.headers.get("content-type", ""), body)
         record = register_shared_instagram_url(fields, str(ICI_ARCHIVE_ROOT))
