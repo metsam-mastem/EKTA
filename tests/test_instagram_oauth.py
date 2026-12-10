@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from ekta_runtime.instagram_oauth import InstagramLoginOAuth, OAuthStateStore
-from ekta_runtime.security import ApprovalRejected, SecretVault
+from ekta_runtime.instagram_oauth import InstagramLoginOAuth, OAuthStateStore, OAuthError
+from ekta_runtime.security import SecretVault
 
 
 class OAuthStateStoreTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class OAuthStateStoreTests(unittest.TestCase):
             store = OAuthStateStore(Path(directory) / "oauth.sqlite3")
             state = store.issue(app_id="app-1", redirect_uri="https://localhost/callback")
             store.consume(state, app_id="app-1", redirect_uri="https://localhost/callback")
-            with self.assertRaises(ApprovalRejected):
+            with self.assertRaises(OAuthError):
                 store.consume(state, app_id="app-1", redirect_uri="https://localhost/callback")
 
     def test_state_cannot_be_consumed_for_different_redirect_uri(self):
@@ -81,7 +81,7 @@ class InstagramOAuthFlowTests(unittest.TestCase):
         self.assertEqual(self.oauth.form_calls[0][1]["code"], "one-time-code")
         self.assertEqual(self.oauth.form_calls[0][1]["client_secret"], "private-app-secret")
         self.assertEqual(self.oauth.get_calls[0][1]["grant_type"], "ig_exchange_token")
-        with self.assertRaises(ApprovalRejected):
+        with self.assertRaises(OAuthError):
             self.oauth.complete_callback(state=state, code="one-time-code")
 
     def test_refresh_rotates_vault_token(self):
