@@ -1,0 +1,47 @@
+import os, unittest
+from unittest.mock import patch
+from ekta_runtime.social_connectors import ApprovalRequired, ConfigurationError, ConnectorConfig, InstagramConnector, ProviderAPIError, TelegramConnector
+
+class FakeTelegram(TelegramConnector):
+    def __init__(self): super().__init__("123456:fake-token"); self.calls=[]
+    def _request(self,method,path,**kwargs): self.calls.append((method,path,kwargs)); return {"ok":True,"result":{"id":1}}
+class FakeInstagram(InstagramConnector):
+    def __init__(self): super().__init__("fake-meta-token","123456789"); self.calls=[]
+    def _request(self,method,path,**kwargs): self.calls.append((method,path,kwargs)); return {"id":"123456789","username":"demo"}
+
+class SocialConnectorTests(unittest.TestCase):
+    def test_telegram_read_methods(self):
+        c=FakeTelegram(); self.assertTrue(c.get_me()["ok"]); self.assertTrue(c.get_updates()["ok"])
+        self.assertEqual(c.calls[0][1],"bot123456:fake-token/getMe")
+    def test_telegram_write_requires_approval(self):
+        c=FakeTelegram()
+        with self.assertRaises(ApprovalRequired): c.send_message(chat_id=42,text="hello")
+        self.assertEqual(c.calls,[])
+        c.send_message(chat_id=42,text="hello",approved=True); self.assertEqual(c.calls[0][0],"POST")
+    def test_telegram_validates_input_and_method(self):
+        c=FakeTelegram()
+        with self.assertRaises(ConfigurationError): c.send_message(chat_id=42,text=" ")
+        with self.assertRaises(ConfigurationError): c.get_updates(timeout=51)
+        with self.assertRaises(ConfigurationError): c._call("deleteWebhook")
+    def test_instagram_read_methods(self):
+        c=FakeInstagram(); self.assertEqual(c.get_profile()["username"],"demo")
+        c.list_media(limit=10); self.assertEqual(c.calls[1][1],"v22.0/123456789/media")
+        self.assertEqual(c.calls[1][2]["params"]["limit"],10)
+    def test_instagram_page_size(self):
+        with self.assertRaises(ConfigurationError): FakeInstagram().list_media(limit=0)
+    def test_environment_configuration(self):
+        with patch.dict(os.environ,{"TELEGRAM_BOT_TOKEN":"123:abc"}): self.assertIsInstance(TelegramConnector.from_env(),TelegramConnector)
+        with patch.dict(os.environ,{"INSTAGRAM_ACCESS_TOKEN":"meta","INSTAGRAM_USER_ID":"99"}): self.assertIsInstance(InstagramConnector.from_env(),InstagramConnector)
+        with patch.dict(os.environ,{},clear=True):
+            with self.assertRaises(ConfigurationError): TelegramConnector.from_env()
+            with self.assertRaises(ConfigurationError): InstagramConnector.from_env()
+    def test_timeout_bounds(self):
+        with self.assertRaises(ConfigurationError): ConnectorConfig(timeout_seconds=0)
+        with self.assertRaises(ConfigurationError): ConnectorConfig(timeout_seconds=61)
+    def test_provider_error_does_not_echo_token(self):
+        class Failing(TelegramConnector):
+            def _request(self,method,path,**kwargs): raise ProviderAPIError("Provider returned HTTP 401")
+        with self.assertRaises(ProviderAPIError) as caught: Failing("123456:secret-token").get_me()
+        self.assertNotIn("secret-token",str(caught.exception))
+
+if __name__=="__main__": unittest.main()
