@@ -136,3 +136,11 @@ These additions do not replace the repository-level workstream registry or EKTA 
 
 - `schemas/hardware-digital-twin.schema.json`: revision-aware hardware digital twin data contract.
 - `schemas/plugin-workflow.schema.json`: declarative plugin workflow DAG contract.
+
+
+## PESA — Power Electronics & Supply Engineering Atlas
+
+- `docs/HARDWARE_ENGINEERING/POWER_SUPPLY/`: power conversion science, curriculum, design workflow, topology atlas, components/magnetics, simulation/measurement/verification, safety/standards, fault diagnosis, practical projects and source register.
+- `schemas/power-supply-design.schema.json`: revision-aware power supply design record linked to canonical EID component identities.
+
+PESA is a specialist HES domain inside EKTA. It does not create a separate repository, parallel taxonomy or component identity authority.
