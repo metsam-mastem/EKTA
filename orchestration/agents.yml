@@ -1,0 +1,167 @@
+registry_version: "0.1.0"
+repository: "metsam-mastem/EKTA"
+status: "PROPOSED"
+policy:
+  default_autonomy: "plan_only"
+  default_status: "registered"
+  deny_by_default: true
+  execution_enabled: false
+  human_approval_required_for: [EDIT, BUILD, SIMULATE, FLASH, DEVICE_CONTROL, MEASURE, PUBLISH]
+  canonical_write_policy: "single-writer; isolated branch; owner review and exact-head CI required"
+  evidence_policy: "Every material claim and task outcome must reference source or execution evidence."
+  agent_output_is_untrusted: true
+agents:
+  - agent_id: "ekta.orchestrator"
+    version: "0.1.0"
+    name: "EKTA Orchestrator"
+    role: "workflow_coordinator"
+    status: "registered"
+    purpose: "Decompose requests into bounded tasks, select registered specialist agents, construct dependency DAGs, and produce auditable handoffs."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW]
+    plugin_dependencies: ["ekta.knowledge.core", "ekta.hes.workflow-planner"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [canonical_write, external_side_effect, privileged_execution]
+    max_steps: 20
+    timeout_seconds: 120
+  - agent_id: "ekta.research"
+    version: "0.1.0"
+    name: "EKTA Research Agent"
+    role: "source_research"
+    status: "registered"
+    purpose: "Discover primary sources, extract scoped claims, compare source authority, and preserve provenance."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, IMPORT]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [external_network_access, copyrighted_content_ingestion]
+    max_steps: 30
+    timeout_seconds: 300
+  - agent_id: "ekta.knowledge"
+    version: "0.1.0"
+    name: "EKTA Knowledge Agent"
+    role: "knowledge_engineering"
+    status: "registered"
+    purpose: "Structure concepts, taxonomy mappings, typed relations, source records, and knowledge graph change proposals."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, IMPORT]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [canonical_knowledge_write, taxonomy_change]
+    max_steps: 25
+    timeout_seconds: 180
+  - agent_id: "ekta.engineering"
+    version: "0.1.0"
+    name: "EKTA Engineering Agent"
+    role: "engineering_analysis"
+    status: "registered"
+    purpose: "Produce engineering analyses, calculations, design alternatives, constraints, and verification plans grounded in sources and stated assumptions."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, SIMULATE, MEASURE]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [simulation_execution, physical_measurement, safety_critical_decision]
+    max_steps: 30
+    timeout_seconds: 300
+  - agent_id: "ekta.developer"
+    version: "0.1.0"
+    name: "EKTA Software Development Agent"
+    role: "software_implementation"
+    status: "registered"
+    purpose: "Prepare code changes, tests, migration plans, and pull requests in isolated branches."
+    autonomy_mode: "approval_gated"
+    capabilities: [DISCOVER, INSPECT, VIEW, EDIT, BUILD, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [branch_write, dependency_install, canonical_write, merge, deploy]
+    max_steps: 40
+    timeout_seconds: 900
+  - agent_id: "ekta.reviewer"
+    version: "0.1.0"
+    name: "EKTA Technical Review Agent"
+    role: "independent_review"
+    status: "registered"
+    purpose: "Review diffs, schemas, architecture, security boundaries, source quality, and acceptance evidence independently."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [review_submission]
+    max_steps: 30
+    timeout_seconds: 300
+  - agent_id: "ekta.validation"
+    version: "0.1.0"
+    name: "EKTA Validation Agent"
+    role: "verification_and_quality"
+    status: "registered"
+    purpose: "Select and run authorized validators, map results to acceptance criteria, and preserve exact test evidence."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [test_execution, resource_intensive_test]
+    max_steps: 30
+    timeout_seconds: 600
+  - agent_id: "ekta.documentation"
+    version: "0.1.0"
+    name: "EKTA Documentation Agent"
+    role: "technical_documentation"
+    status: "registered"
+    purpose: "Generate and maintain user, developer, API, architecture, operations, and continuity documentation."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, IMPORT, EXPORT]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [canonical_document_write]
+    max_steps: 25
+    timeout_seconds: 180
+  - agent_id: "ekta.data"
+    version: "0.1.0"
+    name: "EKTA Data Quality Agent"
+    role: "data_analysis_and_quality"
+    status: "registered"
+    purpose: "Assess dataset grain, freshness, completeness, duplicates, provenance, schema compatibility, and analytical validity."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, IMPORT, EXPORT]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [sensitive_data_access, external_data_transfer]
+    max_steps: 25
+    timeout_seconds: 300
+  - agent_id: "ekta.operations"
+    version: "0.1.0"
+    name: "EKTA Operations Agent"
+    role: "repository_and_workflow_operations"
+    status: "registered"
+    purpose: "Inspect repository state, CI, issues, pull requests, integration dependencies, and operational handoffs."
+    autonomy_mode: "approval_gated"
+    capabilities: [DISCOVER, INSPECT, VIEW, EDIT, BUILD, TEST, PUBLISH]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [branch_write, pull_request_create, merge, release, publish]
+    max_steps: 30
+    timeout_seconds: 600
+  - agent_id: "ekta.security"
+    version: "0.1.0"
+    name: "EKTA Security and Policy Agent"
+    role: "security_policy_and_supply_chain"
+    status: "registered"
+    purpose: "Evaluate permissions, secrets exposure, dependency and adapter risks, provenance, policy compliance, and approval boundaries."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [security_policy_change, secret_access, privileged_execution]
+    max_steps: 30
+    timeout_seconds: 300
