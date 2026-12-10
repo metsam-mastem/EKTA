@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HES Embedded Lab Experiment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "title",
+    "category",
+    "objective",
+    "difficulty",
+    "status",
+    "safety_notes"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^HES-LAB-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2
+    },
+    "category": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "status": {
+      "enum": [
+        "SIMULATOR_DEMO",
+        "REFERENCE_ONLY",
+        "RESEARCH_REQUIRED"
+      ]
+    },
+    "board_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "code": {
+      "type": "string"
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

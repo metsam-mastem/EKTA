@@ -169,3 +169,8 @@ The seven tracks are recorded as separate but coordinated work packages. Plugin 
 ## 15. Machine-readable digital twin contract
 
 The proposed Hardware Digital Twin data contract is defined in [hardware-digital-twin.schema.json](../../schemas/hardware-digital-twin.schema.json). It is revision-aware and keeps expected behavior, simulation, firmware, physical measurement, deltas and provenance distinct. No canonical HES ID prefix is allocated by this schema.
+
+
+### HES Embedded Workbench
+
+The first executable slice is available at [HES Embedded Workbench](EMBEDDED_WORKBENCH.md): validated ESP32 and ATmega8A reference profiles, a 20-lab catalog, read-only API, pin inspector and a bounded behavioral GPIO demo. It does not compile or flash firmware and does not access physical hardware.
