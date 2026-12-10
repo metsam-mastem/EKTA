@@ -5,5 +5,6 @@
 | Project | Identity | Scope | Status |
 |---|---|---|---|
 | [VES](ves/README.md) | Visual Engineering Studio | Universal visual engineering workbench | Initial development slice |
+| [ESPC](social-platform-connectors/README.md) | EKTA Social Platform Connectors | Telegram and Instagram API connectors | V0.1.0 foundation implemented; live provider validation NOT RUN |
 
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
