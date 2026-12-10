@@ -87,12 +87,14 @@ def test_share_target_manifest_and_page_are_served():
     assert manifest.json()["share_target"]["action"] == "/ici/share-media"
     assert manifest.json()["share_target"]["method"] == "POST"
     assert manifest.json()["share_target"]["params"]["files"][0]["name"] == "media"
-    assert manifest.json()["share_target"]["params"]["files"][0]["name"] == "media"
     assert client.get("/ici/icon-192.png").headers["content-type"] == "image/png"
     assert client.get("/ici/icon-512.png").headers["content-type"] == "image/png"
     page = client.get("/ici/")
     assert page.status_code == 200
     assert "EKTA-ICI" in page.text
+    assert 'id="local-media-form"' in page.text
+    assert 'name="media"' in page.text
+    assert 'action="/ici/share-media"' in page.text
     worker = client.get("/ici/sw.js")
     assert worker.status_code == 200
     assert worker.headers["service-worker-allowed"] == "/ici/"
