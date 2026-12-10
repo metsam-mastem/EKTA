@@ -90,3 +90,13 @@ def test_share_target_manifest_and_page_are_served():
     worker = client.get("/ici/sw.js")
     assert worker.status_code == 200
     assert worker.headers["service-worker-allowed"] == "/ici/"
+
+
+def test_android_share_target_rejects_oversized_http_body():
+    client = TestClient(api.app, client=("127.0.0.1", 12345))
+    response = client.post(
+        "/ici/share",
+        content=b"x" * 70000,
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert response.status_code == 413
