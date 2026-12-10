@@ -145,9 +145,11 @@
 **Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
 
 
-## اتصال‌های خارجی
+## Instagram Content Intelligence (ICI)
 
-| هدف | مستندات |
-|---|---|
-| اتصال ربات تلگرام، دریافت پیام و ارسال تأییدشده | [Telegram Connector 0.1](integrations/TELEGRAM_CONNECTOR/README.md) |
-| راه‌اندازی و استفاده از Telegram Connector در Termux | [راهنمای کاربری تلگرام](integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md) |
+برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، نگهداری محلی فایل‌ها و اتصال Agentهای چندوجهی از [راهنمای ICI](../projects/instagram-content-intelligence/README.md) شروع کنید. این قابلیت شامل CLI، MCP محلی و Agent Skill است. اتصال خودکار ChatGPT راه دور به فایل‌های محلی بدون MCP host امن و قابل‌دسترسی تضمین نمی‌شود.
+
+## Telegram Connector 0.1
+
+- [Architecture and security](integrations/TELEGRAM_CONNECTOR/README.md)
+- [Persian Termux user guide](integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md)
