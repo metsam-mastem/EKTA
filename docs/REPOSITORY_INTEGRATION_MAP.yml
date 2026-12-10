@@ -110,7 +110,7 @@ areas:
     role: "Local-first multi-engine Android application factory specification, engine adapter contract, project manifest and V0.1 execution plan."
     authority: "Subsystem charter and adapter contract; reuses EKTA taxonomy, evidence, governance, workflows and runtime conventions. Partial local CLI foundation implemented; Gradle generation, Android build, APK/AAB, signing and device validation remain unimplemented or NOT RUN."
   - id: "uapge-application-packaging"
-    paths: ["docs/UAPGE/", "schemas/uapge-pack.schema.json", "schemas/uapge-project.schema.json", "decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md"]
+    paths: ["docs/UAPGE/", "schemas/uapge-pack.schema.json", "schemas/uapge-project.schema.json", "decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md", "tests/test_uapge_schemas.py"]
     role: "Cross-platform application intake, pack contracts, target routing, packaging and distribution architecture."
     authority: "Subsystem specification and cross-platform contracts; Android-specific build operations remain with JARYAN Android Forge. Reuses EKTA taxonomy, runtime conventions, evidence, provenance, tests and CI."
 integration_rules:
