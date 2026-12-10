@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a23">
+  <meta name="description" content="ثبت محلی لینک‌های اینستاگرام در EKTA-ICI">
+  <link rel="manifest" href="/ici/manifest.webmanifest">
+  <link rel="icon" href="/ici/icon.svg" type="image/svg+xml">
+  <title>EKTA-ICI | دریافت لینک</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d151d;--panel:#14212b;--line:#2b414d;--text:#e7eef2;--muted:#9aadb7;--accent:#65d6c2;--warn:#edc77d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.8 system-ui,sans-serif}
+    main{max-width:760px;margin:36px auto;padding:0 16px}.head{margin-bottom:20px}.head h1{font-size:25px;margin:0}.head p{color:var(--muted);margin:4px 0}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+    label{display:block;color:var(--muted);margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0c1820;color:var(--text);font:inherit;direction:ltr}
+    button{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:#08211f;font-weight:800;cursor:pointer;margin-top:12px}
+    .muted{color:var(--muted);font-size:12px}.status{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row button{margin:0}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    code{direction:ltr;display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b171f;padding:10px;border-radius:8px;margin-top:8px}
+    a{color:var(--accent)}.hidden{display:none}
+  </style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <h1>EKTA / Instagram Content Intake</h1>
+    <p>دریافت لینک از Android Share Sheet و ثبت در آرشیو محلی ICI</p>
+  </header>
+
+  <section class="panel">
+    <strong>ثبت لینک اینستاگرام</strong>
+    <p class="muted">از داخل Instagram گزینه Share را بزن و EKTA-ICI را انتخاب کن. این برنامه فقط لینک را ثبت می‌کند؛ دریافت رسانه مرحله جداگانه‌ای است.</p>
+    <form method="post" action="/ici/share" enctype="multipart/form-data">
+      <label for="url">یا لینک را دستی وارد کن</label>
+      <input id="url" name="url" type="url" placeholder="https://www.instagram.com/p/..." autocomplete="url" required>
+      <button type="submit">ثبت لینک در آرشیو محلی</button>
+    </form>
+    <div id="result" class="status muted">در انتظار لینک اشتراکی یا ورودی دستی.</div>
+  </section>
+
+  <section class="panel">
+    <strong>وضعیت اتصال</strong>
+    <div id="runtime" class="status muted">در حال بررسی Runtime…</div>
+    <p class="muted">برای دریافت از Share Sheet، این صفحه باید روی همان گوشی و از مبدأ localhost اجرا و به‌صورت PWA نصب شده باشد. Runtime باید در Termux فعال بماند.</p>
+    <div class="row"><button id="install" class="secondary hidden" type="button">نصب EKTA-ICI</button><a href="/">بازگشت به EKTA</a></div>
+  </section>
+
+  <section id="record-panel" class="panel hidden">
+    <strong>رکورد ثبت‌شده</strong>
+    <div id="record" class="status"></div>
+    <p class="muted">برای تحلیل در ChatGPT، در صورت عدم دسترسی مستقیم به لینک، رسانه را از Instagram ذخیره و به گفتگو پیوست کن. مسیر محلی به‌تنهایی برای ChatGPT راه دور قابل دسترسی نیست.</p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;$("install").classList.remove("hidden")});
+$("install").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("install").classList.add("hidden")});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/ici/sw.js",{scope:"/ici/"}).catch(error=>{$("runtime").textContent="Service Worker: "+error.message})}
+fetch("/health").then(r=>r.json()).then(data=>{$("runtime").textContent="Runtime: "+data.status+" | "+data.runtime+" v"+data.version}).catch(()=>$("runtime").textContent="Runtime در دسترس نیست؛ سرویس Termux را اجرا کن.");
+const id=new URLSearchParams(location.search).get("record_id");
+if(id){
+  fetch("/api/v1/ici/records/"+encodeURIComponent(id)).then(async response=>{if(!response.ok)throw new Error("رکورد پیدا نشد");return response.json()}).then(record=>{
+    $("record-panel").classList.remove("hidden");
+    $("record").textContent="ID: "+record.record_id+"\nType: "+record.content_type+"\nURL: "+record.source_url+"\nIntake: "+record.intake_status+"\nAcquisition: "+record.acquisition_status+"\nMedia: "+record.media_status;
+    $("result").textContent="لینک با موفقیت در آرشیو محلی ثبت شد.";
+  }).catch(error=>{$("result").textContent=error.message});
+}
+</script>
+</body>
+</html>
