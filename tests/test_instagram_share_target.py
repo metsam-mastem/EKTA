@@ -84,6 +84,8 @@ def test_share_target_manifest_and_page_are_served():
     assert manifest.status_code == 200
     assert manifest.json()["share_target"]["action"] == "/ici/share"
     assert manifest.json()["share_target"]["method"] == "POST"
+    assert client.get("/ici/icon-192.png").headers["content-type"] == "image/png"
+    assert client.get("/ici/icon-512.png").headers["content-type"] == "image/png"
     page = client.get("/ici/")
     assert page.status_code == 200
     assert "EKTA-ICI" in page.text
