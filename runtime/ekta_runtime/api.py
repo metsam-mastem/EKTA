@@ -93,9 +93,14 @@ async def ici_android_share_target(request: Request):
     content_length = request.headers.get("content-length")
     if content_length and content_length.isdigit() and int(content_length) > MAX_SHARE_BODY_BYTES:
         raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
-    body = await request.body()
-    if len(body) > MAX_SHARE_BODY_BYTES:
-        raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
+    body_chunks = []
+    body_size = 0
+    async for chunk in request.stream():
+        body_size += len(chunk)
+        if body_size > MAX_SHARE_BODY_BYTES:
+            raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
+        body_chunks.append(chunk)
+    body = b"".join(body_chunks)
     try:
         fields = parse_share_fields(request.headers.get("content-type", ""), body)
         record = register_shared_instagram_url(fields, str(ICI_ARCHIVE_ROOT))
