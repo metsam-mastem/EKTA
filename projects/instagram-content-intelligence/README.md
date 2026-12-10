@@ -1,8 +1,8 @@
 # Instagram Content Intelligence (ICI)
 
 Subsystem ID: EKTA-ICI  
-Version: 0.3.0  
-Status: IMPLEMENTED — URL intake, guarded local acquisition, local MCP and Android PWA Share Target; live Instagram acquisition and remote ChatGPT connectivity remain NOT RUN.
+Version: 0.4.0  
+Status: IMPLEMENTED — URL intake, guarded local acquisition, local MCP and Android PWA URL/media Share Target; physical-device acceptance and live Instagram acquisition remain NOT RUN.
 
 ICI is a local-first ingestion and evidence-management subsystem under EKTA. It registers Instagram URLs, optionally acquires eligible post/Reel media through explicitly enabled external extractors, preserves provenance and hashes, and exposes media to compatible local multimodal agents through MCP. It does not create a separate repository or duplicate EKTA taxonomy.
 
@@ -15,7 +15,9 @@ ICI is a local-first ingestion and evidence-management subsystem under EKTA. It 
 - Local media archive, file-count/byte quotas, MIME filtering, SHA-256 asset identities and acquisition manifest.
 - Optional stdio MCP server with URL registration, record inspection, acquisition, image return, bounded video-frame extraction and AI handoff tools.
 - Portable Agent Skill at `skills/instagram-content-ingestion/SKILL.md`.
-- Android-installable PWA Share Target that receives Instagram links from the Android share sheet and registers them through a loopback-only runtime endpoint.
+- Android-installable PWA Share Target that receives Instagram URLs and supported image/video files from the Android share sheet and registers them through a loopback-only runtime endpoint.
+- Media file validation by allowlisted MIME type, file signature, per-file and aggregate size limits, and bounded file count.
+- SHA-256 asset inventory and explicit `USER_PROVIDED` provenance for media received from the device.
 - Local record inspection and loopback-only asset-download endpoints with record-scoped path validation.
 - PWA record view exposes archived media as downloadable files for explicit upload to ChatGPT or other tools.
 
@@ -37,7 +39,7 @@ python -m pip install -e .
 bash tools/start_ici_local.sh
 ```
 
-Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone, install the PWA, then share an Instagram post or Reel to `EKTA-ICI` from Instagram's Share menu. The local runtime must remain active. This captures the URL only; it does not fetch media automatically.
+Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone and install the PWA. Share an Instagram URL to `EKTA-ICI` to register the link. If the Android share flow supplies a supported image/video file together with the URL, v0.4 stores that file in the record's `assets/` directory. URL-only shares remain supported. The local runtime must remain active.
 
 Register a URL from the CLI:
 
@@ -78,7 +80,7 @@ python -m ekta_runtime.instagram_mcp
 Run the focused tests:
 
 ```bash
-python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py tests/test_ici_media_share.py -q
 ```
 
 These tests use fake subprocess runners and local HTTP requests. They do not prove live Instagram extraction, Android device share-sheet behavior, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
