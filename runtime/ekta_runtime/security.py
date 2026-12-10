@@ -244,17 +244,23 @@ class ApprovalLedger:
         token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
         now = time.time()
         with self._connect() as db:
-            db.execute(
-                """INSERT INTO approvals
-                (token_hash,provider,account_id,operation,resource,payload_hash,requester,issued_at,expires_at)
-                VALUES (?,?,?,?,?,?,?,?,?)""",
-                (token_hash, provider, account_id, operation, resource,
-                 self.payload_digest(payload), requester, now, now + ttl_seconds),
-            )
-            db.execute(
-                "INSERT INTO approval_audit(token_hash,event,event_at,requester) VALUES(?,?,?,?)",
-                (token_hash, "issued", now, requester),
-            )
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                db.execute(
+                    """INSERT INTO approvals
+                    (token_hash,provider,account_id,operation,resource,payload_hash,requester,issued_at,expires_at)
+                    VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (token_hash, provider, account_id, operation, resource,
+                     self.payload_digest(payload), requester, now, now + ttl_seconds),
+                )
+                db.execute(
+                    "INSERT INTO approval_audit(token_hash,event,event_at,requester) VALUES(?,?,?,?)",
+                    (token_hash, "issued", now, requester),
+                )
+                db.execute("COMMIT")
+            except Exception:
+                db.execute("ROLLBACK")
+                raise
         return token
 
     def consume(
