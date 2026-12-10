@@ -20,7 +20,7 @@ def make_record(tmp_path: Path, url: str = "https://www.instagram.com/reel/demo1
 
 class FakeRunner:
     def __init__(self, files: dict[str, bytes] | None = None, returncode: int = 0):
-        self.files = files or {"demo.mp4": b"fake-video-content"}
+        self.files = files if files is not None else {"demo.mp4": b"fake-video-content"}
         self.returncode = returncode
         self.calls = []
 
@@ -75,10 +75,11 @@ def test_reel_uses_ytdlp_and_writes_hashed_asset_manifest(tmp_path: Path):
     assert (record_path.parent / record["assets"][0]["relative_path"]).is_file()
     args, kwargs = runner.calls[0]
     assert args[0] == "/usr/bin/yt-dlp"
-    assert "--no-cookies" in args
+    assert "--ignore-config" in args
     assert "--no-cache-dir" in args
     assert kwargs["shell"] is False
     assert kwargs["timeout"] > 0
+    assert not any(item in {"--cookies", "--cookies-from-browser", "--proxy"} for item in args)
 
 
 def test_post_uses_gallery_dl(tmp_path: Path):
@@ -92,15 +93,15 @@ def test_post_uses_gallery_dl(tmp_path: Path):
         executable_resolver=lambda _: "/usr/bin/gallery-dl",
     )
     assert result["adapter"] == "gallery-dl"
-    assert "--no-cookies" in runner.calls[0][0]
+    assert "--config-ignore" in runner.calls[0][0]
 
 
 def test_profile_and_story_are_not_bulk_download_targets(tmp_path: Path):
-    for url in (
+    for index, url in enumerate((
         "https://www.instagram.com/example.user/",
         "https://www.instagram.com/stories/example.user/12345/",
-    ):
-        record_path = make_record(tmp_path / url.split("/")[-2], url)
+    )):
+        record_path = make_record(tmp_path / str(index), url)
         runner = FakeRunner()
         with pytest.raises(AcquisitionError, match="UNSUPPORTED_CONTENT_TYPE"):
             acquire_instagram_media(
@@ -169,14 +170,37 @@ def test_byte_quota_is_enforced(tmp_path: Path):
         )
 
 
-def test_unexpected_files_and_symlinks_are_rejected(tmp_path: Path):
+def test_unexpected_files_are_rejected(tmp_path: Path):
     record_path = make_record(tmp_path)
+
     def runner(args, **kwargs):
         output_dir = Path(args[args.index("--paths") + 1])
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "payload.txt").write_text("not media", encoding="utf-8")
         return type("Completed", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
     with pytest.raises(AcquisitionError, match="UNSUPPORTED_MEDIA_FILE"):
+        acquire_instagram_media(
+            record_path,
+            rights_approved=True,
+            allow_unofficial_extractor=True,
+            runner=runner,
+            executable_resolver=lambda _: "/usr/bin/yt-dlp",
+        )
+
+
+def test_symlinks_are_rejected(tmp_path: Path):
+    record_path = make_record(tmp_path)
+
+    def runner(args, **kwargs):
+        output_dir = Path(args[args.index("--paths") + 1])
+        output_dir.mkdir(parents=True, exist_ok=True)
+        target = output_dir.parent / "outside.mp4"
+        target.write_bytes(b"outside")
+        (output_dir / "linked.mp4").symlink_to(target)
+        return type("Completed", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    with pytest.raises(AcquisitionError, match="UNSAFE_ASSET_PATH"):
         acquire_instagram_media(
             record_path,
             rights_approved=True,
@@ -199,4 +223,4 @@ def test_command_is_passed_as_argument_vector_not_shell(tmp_path: Path):
     args, kwargs = runner.calls[0]
     assert isinstance(args, list)
     assert kwargs["shell"] is False
-    assert not any("cookies" in item.lower() and item != "--no-cookies" for item in args)
+    assert not any(item in {"--cookies", "--cookies-from-browser", "--proxy"} for item in args)
