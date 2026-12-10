@@ -11,7 +11,7 @@ ICI is EKTA's local-first Instagram URL intake, media acquisition and AI handoff
 
 ## Status
 
-ICI v0.2 adds URL intake, opt-in local media acquisition, provenance and hashing, a local stdio MCP interface, image delivery and bounded video-frame extraction. The implementation is proposed on PR #77. Live Instagram access, live MCP interoperability, OCR/ASR, remote ChatGPT connectivity and production deployment are NOT RUN.
+ICI v0.3 adds URL intake, opt-in local media acquisition, provenance and hashing, a local stdio MCP interface, image delivery, bounded video-frame extraction and an Android-installable PWA Share Target. Physical Android share-sheet behavior, live Instagram access, live MCP interoperability, OCR/ASR, remote ChatGPT connectivity and production deployment remain NOT RUN.
 
 ## Integration boundary
 
