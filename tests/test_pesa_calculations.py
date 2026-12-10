@@ -11,7 +11,7 @@ class PesaBuckCalculationTests(unittest.TestCase):
             switching_frequency_hz=100_000.0, inductance_h=100e-6,
         )
         self.assertAlmostEqual(result.duty_cycle_ideal, 5.0 / 12.0)
-        self.assertAlmostEqual(result.inductor_ripple_peak_to_peak_a, 2.9166666667)
+        self.assertAlmostEqual(result.inductor_ripple_peak_to_peak_a, 0.2916666667)
 
     def test_peak_and_rms_inductor_current(self):
         result = buck_ccm_first_order(
