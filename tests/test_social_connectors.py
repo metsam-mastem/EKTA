@@ -1,5 +1,7 @@
-import os, unittest
+import os, tempfile, unittest
+from pathlib import Path
 from unittest.mock import patch
+from ekta_runtime.security import ApprovalLedger
 from ekta_runtime.social_connectors import ApprovalRequired, ConfigurationError, ConnectorConfig, InstagramConnector, ProviderAPIError, TelegramConnector
 
 class FakeTelegram(TelegramConnector):
@@ -13,11 +15,19 @@ class SocialConnectorTests(unittest.TestCase):
     def test_telegram_read_methods(self):
         c=FakeTelegram(); self.assertTrue(c.get_me()["ok"]); self.assertTrue(c.get_updates()["ok"])
         self.assertEqual(c.calls[0][1],"bot123456:fake-token/getMe")
-    def test_telegram_write_requires_approval(self):
+    def test_telegram_write_requires_scoped_single_use_approval(self):
         c=FakeTelegram()
-        with self.assertRaises(ApprovalRequired): c.send_message(chat_id=42,text="hello")
-        self.assertEqual(c.calls,[])
-        c.send_message(chat_id=42,text="hello",approved=True); self.assertEqual(c.calls[0][0],"POST")
+        with tempfile.TemporaryDirectory() as directory:
+            ledger=ApprovalLedger(Path(directory)/"approvals.sqlite3")
+            with self.assertRaises(ApprovalRequired):
+                c.send_message(chat_id=42,text="hello",approval_ledger=ledger,requester="operator")
+            token=c.create_send_approval(ledger,chat_id=42,text="hello",requester="operator")
+            with self.assertRaises(Exception):
+                c.send_message(chat_id=43,text="hello",approval_ledger=ledger,approval_token=token,requester="operator")
+            c.send_message(chat_id=42,text="hello",approval_ledger=ledger,approval_token=token,requester="operator")
+            self.assertEqual(c.calls[0][0],"POST")
+            with self.assertRaises(Exception):
+                c.send_message(chat_id=42,text="hello",approval_ledger=ledger,approval_token=token,requester="operator")
     def test_telegram_validates_input_and_method(self):
         c=FakeTelegram()
         with self.assertRaises(ConfigurationError): c.send_message(chat_id=42,text=" ")
