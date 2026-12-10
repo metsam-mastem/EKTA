@@ -7,7 +7,7 @@ Example secret names:
 - telegram.bot_token
 - instagram.access_token
 
-The passphrase is never written to the vault. The process must obtain it from a trusted local input mechanism. The vault object holds decrypted values in process memory while unlocked. This is not an OS hardware-backed keystore; protect the passphrase and device account. Back up the encrypted vault and passphrase separately.
+The passphrase is never written to the vault. The process must obtain it from a trusted local input mechanism. The vault object holds decrypted values in process memory while unlocked. `lock()` clears its in-memory secret mapping and replaces its key reference; Python does not guarantee cryptographic zeroization of previous immutable bytes or strings. This is not an OS hardware-backed keystore; protect the passphrase and device account. Back up the encrypted vault and passphrase separately.
 
 ## Approval Ledger
 SQLite stores only a hash of the random approval token, operation metadata, payload SHA-256 digest, requester, issue/expiry timestamps and consumption timestamp. Grants expire after at most 900 seconds and are single-use. A grant is bound to provider, account fingerprint, operation, resource, exact payload and requester. Consumption uses an immediate transaction to prevent concurrent reuse. Audit records store issued/consumed events without message content or credentials.
