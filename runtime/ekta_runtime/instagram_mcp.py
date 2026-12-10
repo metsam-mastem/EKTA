@@ -84,7 +84,7 @@ def acquire_instagram_post(
 
 
 @mcp.tool()
-def read_instagram_image(record_id: str, asset_id: str, archive_root: str = ".ekta/archive") -> Image:
+def read_instagram_image(record_id: str, asset_id: str, archive_root: str = ".ekta/archive"):
     """Return one archived image as MCP image content for multimodal model inspection."""
     path, asset = _asset_path(record_id, asset_id, archive_root)
     if not asset.get("mime_type", "").startswith("image/"):
@@ -105,7 +105,7 @@ def extract_instagram_video_frames(
     archive_root: str = ".ekta/archive",
     max_frames: int = 6,
     interval_seconds: int = 5,
-) -> list[Image]:
+):
     """Extract a bounded set of representative video frames and return them as MCP images."""
     if not 1 <= max_frames <= 8 or not 1 <= interval_seconds <= 30:
         raise ValueError("max_frames must be 1..8 and interval_seconds 1..30")
