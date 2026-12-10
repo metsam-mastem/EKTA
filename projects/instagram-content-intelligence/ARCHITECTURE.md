@@ -2,60 +2,86 @@
 
 ## 1. System boundary
 
-ICI is a local-first ingestion and evidence-management subsystem. Its canonical operational records are local JSON manifests and user-controlled media files. EKTA Git stores code, schemas, documentation, tests, and curated research—not private Instagram media or authentication secrets.
+ICI is a local-first ingestion and evidence-management subsystem. Its canonical operational records are local JSON manifests and user-controlled media files. EKTA Git stores code, schemas, documentation, tests and curated research—not private Instagram media or authentication secrets.
 
 ## 2. Processing pipeline
 
     User submits Instagram URL
       -> URL validation and normalization
       -> Local intake manifest
-      -> Acquisition route selection
-      -> Evidence and rights gate
-      -> Media and metadata manifest
-      -> OCR / ASR / visual analysis
-      -> Review and source-linked findings
-      -> ChatGPT handoff package
+      -> Explicit rights and extractor gates
+      -> Adapter selection
+      -> Bounded media acquisition
+      -> File validation, MIME check and SHA-256
+      -> Asset manifest update
+      -> MCP image / video-frame delivery
+      -> Multimodal analysis and source-linked findings
       -> EKTA archive / research / decision workflow
 
-Acquisition routes are independent: official embed preview, authorized Graph API, user-assisted browser capture, optional extractor, and user-uploaded media.
+## 3. Runtime components
 
-## 3. Adapter contracts
+- `instagram_urls.py`: canonical URL validation shared by CLI, runtime and MCP.
+- `instagram_intake.py`: deterministic local record creation.
+- `instagram_acquisition.py`: policy-gated `yt-dlp` and `gallery-dl` subprocess adapters, quotas and asset inventory.
+- `instagram_mcp.py`: optional stdio MCP interface for local agents.
+- `tools/instagram_content_intake.py`: URL intake CLI.
+- `tools/instagram_content_acquire.py`: media acquisition CLI.
+- `skills/instagram-content-ingestion/SKILL.md`: reusable agent operating procedure.
 
-Each adapter must declare adapter ID and version, upstream URL, license, maintenance signal, supported content types, authentication requirements, permitted purpose, output contract, rate-limit and retry behavior, timeout, failure taxonomy, secret handling, data residency, and reproducible test fixtures.
+## 4. Adapter contracts and routing
 
-Adapter selection is capability- and policy-based. A failed adapter may fall back only to another permitted adapter. It must not silently switch to login bypass, proxy rotation, stealth mode, or credential reuse.
+| Content | Default adapter | Scope |
+|---|---|---|
+| Individual Reel | yt-dlp | Best-effort video retrieval |
+| Individual post / carousel | gallery-dl | Best-effort image/media retrieval |
+| Profile / Story | None | Unsupported by initial automated acquisition |
+| Official professional-account data | Future ESPC adapter | Must reuse the separate Social Platform Connectors contract when integrated |
+| User-provided export | Manual/local intake | Preferred when automated access is unavailable |
 
-## 4. Acquisition priority
+The two unofficial extractors are optional external executables. ICI does not install them or pass browser cookies, cookies-from-browser, proxy configuration or credentials. Extractor configuration files are ignored. No automatic fallback changes the access method.
 
-1. Direct user-provided image/video/file: preferred for model analysis.
-2. Official Meta API where the user owns or administers an eligible professional account and requested fields are authorized.
-3. Official oEmbed for an in-product preview only, subject to current Meta permitted-use terms.
-4. User-assisted browser capture for content the user can legitimately view; user exports or uploads the resulting media.
-5. Optional open-source extractor adapters (Instaloader, gallery-dl, yt-dlp) as best-effort tools, only after rights, terms, and account-risk review. They are not enabled by default.
+## 5. Approval model
 
-## 5. Data model
+Acquisition requires both:
+1. `rights_approved=true`: the operator confirms the intended personal-analysis use and local retention are authorized.
+2. `allow_unofficial_extractor=true`: the operator explicitly opts into an unofficial, best-effort extraction tool.
 
-A record identifies one submitted source URL. Assets are separate objects with file hash, MIME type, byte size, origin, capture timestamp, and rights status. Analysis outputs reference asset IDs and source spans; they do not overwrite source evidence.
+These are local operator gates, not a legal determination or platform authorization token. Rights-blocked records are rejected. The MCP client must obtain both approvals from the user before invoking acquisition.
 
-The record ID is derived from the normalized URL and is stable for the same normalized source. It is not an Instagram post ID and does not prove content identity.
+## 6. Asset and provenance model
 
-## 6. Storage
+Each asset records asset ID, relative path, SHA-256, MIME type, byte size and rights status. The record preserves original URL, capture time, selected adapter and acquisition state. Source files are not modified by analysis. The acquisition result has a separate versioned schema.
+
+## 7. Storage
 
 Default local archive:
 
     .ekta/archive/instagram/ICI-<sha256-prefix>/
       record.json
+      acquisition.json
       assets/
       extracted/
       analysis/
       handoff/
 
-Keep .ekta/archive outside Git by default. Do not commit downloaded media, session state, cookies, access tokens, or private content.
+Keep the archive outside Git by default. Never commit downloaded media, session state, cookies, access tokens or private content.
 
-## 7. Failure states
+## 8. MCP interface
 
-INVALID_URL, UNSUPPORTED_URL, NOT_AUTHORIZED, LOGIN_REQUIRED, PRIVATE_CONTENT, RATE_LIMITED, SOURCE_UNAVAILABLE, ADAPTER_UNAVAILABLE, RIGHTS_BLOCKED, MEDIA_NOT_PROVIDED, and EXTRACTION_FAILED must remain distinguishable. A failed fetch is not evidence that the source does not exist.
+The optional stdio server exposes:
+- `register_instagram_url`
+- `inspect_instagram_record`
+- `acquire_instagram_post`
+- `read_instagram_image`
+- `extract_instagram_video_frames`
+- `prepare_instagram_ai_handoff`
 
-## 8. Runtime integration
+Image and representative video-frame tools return MCP image content to compatible multimodal clients. Video frame extraction requires local `ffmpeg`. Local paths in handoff results are meaningful only to the MCP host and its connected agent.
 
-v0.1 exposes a deterministic local CLI intake command. It does not change EKTA's existing read-only runtime contract or introduce a network service. Future API/UI integration requires a separate design, authentication model, storage/retention policy, and acceptance tests.
+## 9. Failure states
+
+INVALID_URL, UNSUPPORTED_URL, UNSUPPORTED_CONTENT_TYPE, NOT_AUTHORIZED, LOGIN_REQUIRED, PRIVATE_CONTENT, RATE_LIMITED, RIGHTS_BLOCKED, RIGHTS_APPROVAL_REQUIRED, EXTRACTOR_OPT_IN_REQUIRED, ADAPTER_UNAVAILABLE, EXTRACTION_FAILED, EXTRACTION_TIMEOUT, UNSUPPORTED_MEDIA_FILE, FILE_QUOTA_EXCEEDED and BYTE_QUOTA_EXCEEDED remain distinguishable.
+
+## 10. Explicit non-goals
+
+No access-control bypass, private-account scraping, browser-session harvesting, public multi-tenant MCP endpoint, remote deployment, automated account mutations, OCR/ASR, full-video model streaming or production readiness claim is included in this implementation slice.
