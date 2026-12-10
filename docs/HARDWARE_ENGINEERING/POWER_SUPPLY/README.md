@@ -17,15 +17,15 @@ It reuses EKTA taxonomy, EID component identity, semiconductor atlas, provenance
 
 ## Document map
 
-1. Knowledge architecture and competency curriculum.
-2. Engineering design workflow.
-3. Power-conversion topology atlas.
-4. Component and magnetic engineering.
-5. Simulation, measurement and verification.
-6. Safety, standards and compliance.
-7. Fault diagnosis and repair.
-8. Practical project sequence.
-9. Primary source register.
+- [01 — Knowledge architecture and competency curriculum](01_KNOWLEDGE_ARCHITECTURE_AND_CURRICULUM.md)
+- [02 — Engineering design workflow](02_ENGINEERING_DESIGN_WORKFLOW.md)
+- [03 — Power-conversion topology atlas](03_TOPOLOGY_ATLAS.md)
+- [04 — Component and magnetic engineering](04_COMPONENT_AND_MAGNETIC_ENGINEERING.md)
+- [05 — Simulation, measurement and verification](05_SIMULATION_MEASUREMENT_VERIFICATION.md)
+- [06 — Safety, standards and compliance](06_SAFETY_STANDARDS_COMPLIANCE.md)
+- [07 — Fault diagnosis and repair](07_FAULT_DIAGNOSIS_AND_REPAIR.md)
+- [08 — Practical project sequence](08_PRACTICAL_PROJECTS.md)
+- [09 — Primary source register](09_SOURCE_REGISTER.md)
 
 ## Teaching method
 
