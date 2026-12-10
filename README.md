@@ -513,3 +513,8 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 - [HES continuity archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
 
 **Maturity:** proposed architecture and initial public-documentation research. Working Altium/Proteus adapters, firmware build/flash, physical device control and hardware verification are not claimed.
+
+
+## Instagram Content Intelligence (ICI)
+
+برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، آرشیو محلی و اتصال Agentهای چندوجهی از [ICI Project Guide](projects/instagram-content-intelligence/README.md) شروع کنید. ICI از CLI، MCP محلی و Agent Skill پشتیبانی می‌کند؛ اتصال ChatGPT راه دور به فایل‌های محلی نیازمند یک MCP host امن و جداگانه است و در این PR میزبانی نشده است.
