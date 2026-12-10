@@ -30,3 +30,12 @@
 - Added MIME allowlisting, file-signature validation, 25 MiB request cap, 20 MiB per-file cap and eight-file maximum.
 - Added record-scoped media persistence, SHA-256 metadata and `USER_PROVIDED` provenance.
 - Added parser, validation, record-persistence and loopback API tests; physical Android device acceptance remains NOT RUN.
+
+## 0.5.0 — 2026-12-10
+
+- Added a local file-attachment form to the ICI PWA for images/videos already stored on the device.
+- Prefills the source URL when opened from an existing ICI record, allowing selected media to be attached to that record.
+- Retains the same loopback, MIME/signature, file-count and size validation used by Android media sharing.
+- Corrected the CI Pytest command to execute `tests/test_ici_media_share.py`; the v0.4 CI run did not include that test module.
+- Added upload quota and local media form assertions.
+- Physical Android/browser acceptance remains NOT RUN.
