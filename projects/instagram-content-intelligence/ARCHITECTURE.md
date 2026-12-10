@@ -23,7 +23,7 @@ ICI is a local-first ingestion and evidence-management subsystem. Its canonical 
 - `instagram_urls.py`: canonical URL validation shared by CLI, runtime and MCP.
 - `instagram_intake.py`: deterministic local record creation.
 - `instagram_acquisition.py`: policy-gated `yt-dlp` and `gallery-dl` subprocess adapters, quotas and asset inventory.
-- `instagram_mcp.py`: optional stdio MCP interface for local agents.
+- `instagram_mcp.py`: optional stdio MCP interface for local agents.\n- `instagram_share.py`: bounded multipart/urlencoded parsing and Instagram-only URL extraction for Android Share Target.\n- `runtime/web/ici/`: installable PWA manifest, share-target declaration, app shell and service worker.\n- `/ici/share`: loopback-only Android Share Target endpoint; `/api/v1/ici/records/{id}` returns the local intake record.
 - `tools/instagram_content_intake.py`: URL intake CLI.
 - `tools/instagram_content_acquire.py`: media acquisition CLI.
 - `skills/instagram-content-ingestion/SKILL.md`: reusable agent operating procedure.
@@ -82,6 +82,6 @@ Image and representative video-frame tools return MCP image content to compatibl
 
 INVALID_URL, UNSUPPORTED_URL, UNSUPPORTED_CONTENT_TYPE, NOT_AUTHORIZED, LOGIN_REQUIRED, PRIVATE_CONTENT, RATE_LIMITED, RIGHTS_BLOCKED, RIGHTS_APPROVAL_REQUIRED, EXTRACTOR_OPT_IN_REQUIRED, ADAPTER_UNAVAILABLE, EXTRACTION_FAILED, EXTRACTION_TIMEOUT, UNSUPPORTED_MEDIA_FILE, FILE_QUOTA_EXCEEDED and BYTE_QUOTA_EXCEEDED remain distinguishable.
 
-## 10. Explicit non-goals
+## 10. Android Share Target boundary\n\nThe PWA Share Target is designed for installation in Android Chrome from `http://127.0.0.1:8000/ici/` while the EKTA runtime runs on the same device. The API binds only to loopback in the documented deployment command; share intake additionally rejects non-loopback clients and cross-origin requests. It captures the shared URL, not Instagram media. Android/browser version support and end-to-end device behavior require physical-device acceptance testing.\n\n## 11. Explicit non-goals
 
 No access-control bypass, private-account scraping, browser-session harvesting, public multi-tenant MCP endpoint, remote deployment, automated account mutations, OCR/ASR, full-video model streaming or production readiness claim is included in this implementation slice.
