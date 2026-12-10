@@ -17,7 +17,7 @@
         "role": "digital / strapping",
         "input_only": false,
         "digital_output": true,
-        "adc": false,
+        "adc": true,
         "pwm": true,
         "notes": "Boot strapping; external level can affect boot."
       },
@@ -313,11 +313,11 @@
       {
         "name": "PD3/INT1/OC2",
         "number": 5,
-        "role": "digital / interrupt / Timer2 output compare",
+        "role": "digital / external interrupt",
         "input_only": false,
         "digital_output": true,
         "adc": false,
-        "pwm": true
+        "pwm": false
       },
       {
         "name": "PD4/T0",
@@ -374,8 +374,26 @@
         "pwm": false
       },
       {
-        "name": "PB0/ICP1",
+        "name": "PD6/AIN0",
         "number": 12,
+        "role": "digital / analog comparator input",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD7/AIN1",
+        "number": 13,
+        "role": "digital / analog comparator input",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB0/ICP1",
+        "number": 14,
         "role": "digital / Timer1 input capture",
         "input_only": false,
         "digital_output": true,
@@ -384,7 +402,7 @@
       },
       {
         "name": "PB1/OC1A",
-        "number": 13,
+        "number": 15,
         "role": "digital / Timer1 PWM",
         "input_only": false,
         "digital_output": true,
@@ -393,7 +411,7 @@
       },
       {
         "name": "PB2/SS/OC1B",
-        "number": 14,
+        "number": 16,
         "role": "digital / SPI SS / Timer1 PWM",
         "input_only": false,
         "digital_output": true,
@@ -402,7 +420,7 @@
       },
       {
         "name": "PB3/MOSI/OC2",
-        "number": 15,
+        "number": 17,
         "role": "digital / SPI MOSI / Timer2 PWM",
         "input_only": false,
         "digital_output": true,
@@ -411,7 +429,7 @@
       },
       {
         "name": "PB4/MISO",
-        "number": 16,
+        "number": 18,
         "role": "digital / SPI MISO",
         "input_only": false,
         "digital_output": true,
@@ -420,7 +438,7 @@
       },
       {
         "name": "PB5/SCK",
-        "number": 17,
+        "number": 19,
         "role": "digital / SPI SCK",
         "input_only": false,
         "digital_output": true,
