@@ -87,6 +87,16 @@ def ici_share_icon():
     return FileResponse(ICI_WEB_ROOT / "icon.svg", media_type="image/svg+xml")
 
 
+@app.get("/ici/icon-192.png", include_in_schema=False)
+def ici_share_icon_192():
+    return FileResponse(ICI_WEB_ROOT / "icon-192.png", media_type="image/png")
+
+
+@app.get("/ici/icon-512.png", include_in_schema=False)
+def ici_share_icon_512():
+    return FileResponse(ICI_WEB_ROOT / "icon-512.png", media_type="image/png")
+
+
 @app.post("/ici/share", include_in_schema=False)
 async def ici_android_share_target(request: Request):
     _require_loopback_share_request(request)
