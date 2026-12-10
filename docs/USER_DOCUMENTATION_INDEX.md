@@ -103,7 +103,6 @@
 
 این مجموعه‌ها مکمل معماری موجود هستند؛ وضعیت PROPOSED یا محدودیت هر زیرسامانه را در سند اختصاصی آن بررسی کنید.
 
-
 ## JARYAN Android Forge
 
 - [Android Forge — Documentation Index](ANDROID_FORGE/README.md)
@@ -116,7 +115,6 @@
 - [Project Manifest Schema](../schemas/android-forge-project.schema.json)
 
 **Status:** V0.1 foundation documentation and schema added. CLI, adapters, local builds and APK/AAB generation are not yet implemented.
-
 
 ## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
 
@@ -133,7 +131,6 @@
 - [Product engineering and commercialization](PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
 - [Workplan](PAPERFORGE_ATLAS/WORKPLAN.md)
 
-
 ## EKTA Universe — Federated Ecosystem Operating Model
 
 - [EKTA Universe — operating model and product purpose](EKTA_UNIVERSE/README.md)
@@ -144,7 +141,20 @@
 
 **Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
 
-
 ## Instagram Content Intelligence (ICI)
 
 برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، نگهداری محلی فایل‌ها و اتصال Agentهای چندوجهی از [راهنمای ICI](../projects/instagram-content-intelligence/README.md) شروع کنید. این قابلیت شامل CLI، MCP محلی و Agent Skill است. اتصال خودکار ChatGPT راه دور به فایل‌های محلی بدون MCP host امن و قابل‌دسترسی تضمین نمی‌شود.
+
+## EKTA Social Platform Connectors (ESPC)
+
+برای اتصال برنامه‌ای به Telegram Bot API و Instagram Graph API از [راهنمای ESPC](../projects/social-platform-connectors/README.md) شروع کنید.
+
+| هدف | سند |
+|---|---|
+| معماری TGC و IGC | [Architecture](../projects/social-platform-connectors/ARCHITECTURE.md) |
+| مدیریت اعتبارنامه و سیاست تأیید | [Security](../projects/social-platform-connectors/SECURITY.md) |
+| نصب و استفاده کاربر | [User Guide](../projects/social-platform-connectors/USER_GUIDE.md) |
+| قابلیت‌های نسخه و محدودیت API | [Capability Matrix](../projects/social-platform-connectors/CAPABILITY_MATRIX.md) |
+| عملیات و عیب‌یابی | [Operations](../projects/social-platform-connectors/OPERATIONS.md) |
+
+**وضعیت نسخه 0.3.0:** کانکتورهای Telegram و Instagram، Vault رمزنگاری‌شده AES-256-GCM، Approval Ledger یک‌بارمصرف و هسته OAuth برای Instagram Business Login اضافه شده‌اند. OAuth شامل state یک‌بارمصرف، تبادل authorization code، دریافت توکن بلندمدت و refresh دستی است. میزبانی callback و رابط مرورگر با برنامه میزبان است و در ESPC پیاده‌سازی نشده است. ارسال پیام Telegram به مجوز متصل به حساب، گیرنده و محتوای دقیق نیاز دارد. Instagram همچنان فقط خواندنی است. انتشار محتوا، Webhook، MCP و REST service هنوز پیاده‌سازی نشده‌اند. آزمون واقعی حساب‌های ارائه‌دهنده NOT RUN است؛ اجرای CI نیز PASS نشده و نیازمند بررسی GitHub Actions است.
