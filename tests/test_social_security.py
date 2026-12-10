@@ -4,7 +4,7 @@ import time
 import unittest
 from pathlib import Path
 
-from ekta_runtime.security import ApprovalLedger, ApprovalRejected, SecretVault
+from ekta_runtime.security import ApprovalLedger, ApprovalRejected, SecretVault, SecurityError
 
 
 class SecretVaultTests(unittest.TestCase):
@@ -22,6 +22,16 @@ class SecretVaultTests(unittest.TestCase):
             vault.delete_secret("telegram.bot_token")
             with self.assertRaises(KeyError):
                 vault.get_secret("telegram.bot_token")
+
+    def test_locked_vault_releases_secret_references_and_rejects_access(self):
+        with tempfile.TemporaryDirectory() as directory:
+            vault = SecretVault.create(Path(directory) / "credentials.vault", "valid passphrase")
+            vault.set_secret("telegram.bot_token", "private-token")
+            vault.lock()
+            with self.assertRaises(SecurityError):
+                vault.get_secret("telegram.bot_token")
+            with self.assertRaises(SecurityError):
+                vault.set_secret("new-secret", "value")
 
     def test_wrong_passphrase_does_not_unlock_vault(self):
         with tempfile.TemporaryDirectory() as directory:
