@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "runtime/ekta_runtime/social_connectors.py"
+      - "runtime/ekta_runtime/security.py"
+      - "pyproject.toml"
       - "tests/test_social_connectors.py"
       - "tests/test_social_security.py"
       - "projects/social-platform-connectors/**"
