@@ -1,6 +1,7 @@
 """FastAPI entry point for the EKTA local-first knowledge runtime."""
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import json
 import os
@@ -167,6 +168,12 @@ def ici_download_asset(record_id: str, asset_id: str, request: Request):
         if not resolved.is_file():
             raise HTTPException(status_code=404, detail="ICI asset not found")
         resolved.relative_to(record_root)
+        if resolved.stat().st_size != asset.get("byte_size"):
+            raise HTTPException(status_code=409, detail="ICI asset size does not match its manifest")
+        with resolved.open("rb") as stream:
+            actual_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual_sha256.lower() != str(asset.get("sha256", "")).lower():
+            raise HTTPException(status_code=409, detail="ICI asset hash verification failed")
         return FileResponse(resolved, media_type=mime_type, filename=resolved.name)
     except HTTPException:
         raise
