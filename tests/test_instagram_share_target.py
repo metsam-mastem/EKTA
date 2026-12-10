@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import pytest
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -37,7 +38,7 @@ def test_parse_urlencoded_share_payload():
 
 
 def test_share_parser_rejects_non_instagram_and_oversized_payload():
-    with __import__("pytest").raises(ShareIntakeError, match="INSTAGRAM_URL_NOT_FOUND"):
+    with pytest.raises(ShareIntakeError, match="INSTAGRAM_URL_NOT_FOUND"):
         extract_instagram_url({"url": "https://example.com/post"})
     with __import__("pytest").raises(ShareIntakeError, match="SHARE_PAYLOAD_TOO_LARGE"):
         parse_share_fields("multipart/form-data; boundary=x", b"x" * 70000)
