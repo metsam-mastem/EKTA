@@ -74,6 +74,7 @@ python -m ekta_runtime.instagram_mcp
 - [Acquisition result schema](schemas/acquisition-result.schema.json)
 - [ADR-ICI-0001: acquisition adapters](decisions/ADR-ICI-0001-acquisition-adapters.md)
 - [ADR-ICI-0002: Android Share Target](decisions/ADR-ICI-0002-android-share-target.md)
+- [ADR-ICI-0003: Android media-file intake](decisions/ADR-ICI-0003-android-media-share-intake.md)
 
 ## Verification
 
