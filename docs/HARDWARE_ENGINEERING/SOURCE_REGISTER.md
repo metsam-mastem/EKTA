@@ -47,3 +47,17 @@
 ## Research metadata addendum
 
 The additional review strengthens the source base but does not change the execution status: no Altium SDK access, Proteus installation, Arduino CLI build, Raspberry Pi GPIO operation, firmware flashing or physical measurement was performed.
+
+
+| HES-SRC-027 | Espressif | https://documentation.espressif.com/projects/arduino-esp32/en/latest/boards/ESP32-DevKitC-1.html | ESP32 DevKitC board pin exposure, strapping-pin functions, flash-connected GPIO6–GPIO11 and input-only GPIO34–GPIO39 | Board-specific; do not assume all DevKit clones share this exact layout |
+| HES-SRC-028 | Espressif | https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html | Classic ESP32 GPIO matrix, pin functions, ADC assignments and restrictions | Chip-family and silicon-revision specific |
+| HES-SRC-029 | Espressif | https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf | ESP32 silicon pin restrictions, electrical limits and input-only GPIO34–GPIO39 | Must be paired with exact module and board documentation |
+| HES-SRC-030 | Microchip | https://www.microchip.com/content/dam/mchp/documents/MCU08/ProductDocuments/DataSheets/ATmega8A-Data-Sheet-DS40001974B.pdf | ATmega8A PDIP pinout, peripheral multiplexing and device electrical characteristics | DIP-28 pin mapping must not be applied to TQFP/VQFN packages |
+| HES-SRC-031 | Espressif Arduino Core | https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html | Arduino-ESP32 LEDC API including `ledcAttach` and `ledcWrite` | API version must be pinned; code snippets are references, not built firmware |
+
+## Embedded Workbench source review
+
+- Source access date: 2026-12-10.
+- The ESP32 and ATmega8A reference records are linked to official vendor documentation.
+- ATmega8A DIP-28 pin numbers were cross-checked against the PDIP pin-configuration figure in DS40001974B.
+- No firmware was compiled, no board was flashed, and no physical electrical measurement was performed.
