@@ -18,6 +18,7 @@
 - Added bounded multipart and URL-encoded share payload parsing.
 - Added loopback-only share intake and record-inspection API routes.
 - Added 192px and 512px PWA raster icons and manifest install metadata.
+- Added loopback-only media download links for explicit handoff to ChatGPT mobile, with asset identity, MIME and path-containment checks.
 - Added same-origin / Fetch Metadata checks and Android PWA app shell.
 - Added API and parser tests; physical Android share-sheet validation remains NOT RUN.
 - Documented the boundary between local MCP and remote ChatGPT connectivity.
