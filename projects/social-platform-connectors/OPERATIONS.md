@@ -1,31 +1,24 @@
-# ESPC Operations — 0.2.0
+# ESPC Operations
 
-## Install
-~~~bash
+ESPC V0.2 requires Python 3.11. The connector transport uses the Python standard library. The optional encrypted vault requires the `security` extra.
+
+## Install and test
+
+```bash
 python -m pip install -e ".[dev,security]"
-~~~
-
-## Test
-Focused:
-~~~bash
 python -m pytest tests/test_social_connectors.py tests/test_social_security.py -q
-~~~
-Full:
-~~~bash
-python -m pytest -q
-~~~
+```
 
-Unit tests use temporary local files and fake provider transport. Real smoke tests are separate. Start with read-only Telegram get_me/get_updates and Instagram get_profile/list_media. A sendMessage test creates a real external side effect and requires a fresh, exact approval grant.
+Full repository validation runs through GitHub Actions.
+
+Unit tests use fake provider transport and temporary local vault/ledger files. They do not contact Instagram or Telegram. Start live smoke tests with read-only Telegram `get_me` / `get_updates` and Instagram `get_profile` / `list_media`. A `sendMessage` test is a real external side effect and requires a fresh operation-bound approval.
 
 ## Local data
-- Encrypted vault: user-selected private path; AES-GCM ciphertext only.
-- Approval ledger: user-selected private SQLite path; contains token hashes and operation metadata, not raw approval tokens or message bodies.
-- Back up encrypted vault and passphrase separately. The passphrase is not recoverable.
-- Restrict local data files to the operating-system account running EKTA.
 
-## Operational constraints
-The vault passphrase is entered by the caller and decrypted secrets reside in process memory while unlocked. The local approval ledger does not authenticate requester identity. Do not expose it directly to untrusted clients or as a public multi-tenant endpoint.
+Keep vault and approval ledger under private application storage. Restrict filesystem permissions, protect backups, and never commit these files. Back up the encrypted vault only with an explicit backup policy; the passphrase must be stored separately.
 
-Automatic retries, rate-limit scheduling, persistent provider queues and distributed locks are not implemented. Telegram long polling must have a single active update owner per bot token.
+## Runtime limitations
 
-Before remote deployment add authenticated principals, per-account authorization, KMS/secret manager, approval UI/service, tenant isolation, rate limiting, webhook verification, monitoring, backup and incident response.
+Automatic retries, rate-limit scheduling, persistent queues, webhook workers and distributed locks are not implemented. Telegram long polling must have a single active update owner per bot token.
+
+Do not deploy as a public multi-tenant endpoint. Before remote deployment add authenticated identities, tenant isolation, remote key management, rate limiting, webhook verification, monitoring, backup and incident response.
