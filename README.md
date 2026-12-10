@@ -517,4 +517,4 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 
 ## Instagram Content Intelligence (ICI)
 
-برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، آرشیو محلی و اتصال Agentهای چندوجهی از [ICI Project Guide](projects/instagram-content-intelligence/README.md) شروع کنید. ICI از CLI، MCP محلی و Agent Skill پشتیبانی می‌کند؛ اتصال ChatGPT راه دور به فایل‌های محلی نیازمند یک MCP host امن و جداگانه است و در این PR میزبانی نشده است.
+برای ثبت لینک Instagram از Android Share Sheet، دریافت کنترل‌شده رسانه‌های پست و Reel، آرشیو محلی و اتصال Agentهای چندوجهی از [ICI Project Guide](projects/instagram-content-intelligence/README.md) شروع کنید. ICI شامل CLI، PWA Share Target، MCP محلی و Agent Skill است. اتصال مستقیم ChatGPT راه دور به آرشیو محلی نیازمند MCP endpoint یا Secure MCP Tunnel امن و سطح دسترسی سازگار است؛ این اتصال در مخزن مستقر نشده است.
