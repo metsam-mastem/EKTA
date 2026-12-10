@@ -5,6 +5,6 @@
 | Project | Identity | Scope | Status |
 |---|---|---|---|
 | [VES](ves/README.md) | Visual Engineering Studio | Universal visual engineering workbench | Initial development slice |
-| [ICI](instagram-content-intelligence/README.md) | Instagram Content Intelligence | Local-first Instagram URL intake, guarded media acquisition, local MCP and multimodal handoff | v0.2 implementation in PR; live provider validation NOT RUN |
+| [ICI](instagram-content-intelligence/README.md) | Instagram Content Intelligence | Local-first Instagram URL intake, guarded media acquisition, local MCP and multimodal handoff | v0.3 Android Share Target and local acquisition; live provider validation NOT RUN |
 
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
