@@ -22,3 +22,11 @@
 - Added same-origin / Fetch Metadata checks and Android PWA app shell.
 - Added API and parser tests; physical Android share-sheet validation remains NOT RUN.
 - Documented the boundary between local MCP and remote ChatGPT connectivity.
+
+## 0.4.0 — 2026-12-10
+
+- Extended the Android PWA Share Target to accept supported image/video files alongside Instagram URLs.
+- Preserved URL-only sharing through the same endpoint for compatibility with existing share flows.
+- Added MIME allowlisting, file-signature validation, 25 MiB request cap, 20 MiB per-file cap and eight-file maximum.
+- Added record-scoped media persistence, SHA-256 metadata and `USER_PROVIDED` provenance.
+- Added parser, validation, record-persistence and loopback API tests; physical Android device acceptance remains NOT RUN.
