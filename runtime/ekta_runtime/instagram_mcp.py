@@ -40,8 +40,11 @@ def _asset_path(record_id: str, asset_id: str, archive_root: str) -> tuple[Path,
         raise FileNotFoundError("Asset ID was not found in this record")
     asset = matches[0]
     root = record_path.parent.resolve()
-    path = (root / asset["relative_path"]).resolve(strict=True)
-    if path.is_symlink() or not path.is_file():
+    candidate = root / asset["relative_path"]
+    if candidate.is_symlink():
+        raise ValueError("Asset is a symbolic link")
+    path = candidate.resolve(strict=True)
+    if not path.is_file():
         raise ValueError("Asset is not a regular file")
     try:
         path.relative_to(root)
@@ -90,9 +93,9 @@ def read_instagram_image(record_id: str, asset_id: str, archive_root: str = ".ek
     payload = path.read_bytes()
     if len(payload) > _MAX_IMAGE_BYTES:
         raise ValueError("Image exceeds the MCP transfer size limit")
-    image_format = mimetypes.guess_type(path.name)[0].split("/", 1)[1]
-    if image_format == "jpeg":
-        image_format = "jpeg"
+    image_format = asset["mime_type"].split("/", 1)[1]
+    if image_format not in {"jpeg", "png", "webp", "gif"}:
+        raise ValueError("MCP image delivery supports JPEG, PNG, WebP and GIF assets")
     return Image(data=payload, format=image_format)
 
 
