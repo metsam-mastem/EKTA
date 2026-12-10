@@ -5,7 +5,7 @@
     "category": "digital",
     "objective": "Drive an LED through a current-limiting resistor using a digital output.",
     "difficulty": "beginner",
-    "status": "SIMULATOR_DEMO",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32",
       "atmega8a-dip28-reference"
@@ -31,7 +31,7 @@
     "category": "digital",
     "objective": "Read a pushbutton with a defined pull-up or pull-down state.",
     "difficulty": "beginner",
-    "status": "SIMULATOR_DEMO",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32",
       "atmega8a-dip28-reference"
@@ -56,7 +56,7 @@
     "category": "signal",
     "objective": "Vary LED brightness using pulse-width modulation.",
     "difficulty": "beginner",
-    "status": "SIMULATOR_DEMO",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32",
       "atmega8a-dip28-reference"
@@ -215,7 +215,7 @@
     "category": "wireless",
     "objective": "Publish sensor readings over a local Wi-Fi network.",
     "difficulty": "intermediate",
-    "status": "RESEARCH_REQUIRED",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32"
     ],
@@ -237,7 +237,7 @@
     "category": "wireless",
     "objective": "Expose a small BLE GATT service.",
     "difficulty": "intermediate",
-    "status": "RESEARCH_REQUIRED",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32"
     ],
@@ -259,7 +259,7 @@
     "category": "wireless",
     "objective": "Exchange small datagrams between ESP-NOW peers.",
     "difficulty": "advanced",
-    "status": "RESEARCH_REQUIRED",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32"
     ],
@@ -351,7 +351,7 @@
     "category": "firmware",
     "objective": "Implement non-blocking button debounce with elapsed-time logic.",
     "difficulty": "intermediate",
-    "status": "SIMULATOR_DEMO",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32",
       "atmega8a-dip28-reference"
@@ -445,7 +445,7 @@
     "category": "robotics",
     "objective": "Decompose a small pick-and-place sequence into sensing, motion and interlocks.",
     "difficulty": "advanced",
-    "status": "RESEARCH_REQUIRED",
+    "status": "REFERENCE_ONLY",
     "board_ids": [
       "esp32-devkit-v1-wroom32"
     ],
