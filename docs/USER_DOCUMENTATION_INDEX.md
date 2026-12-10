@@ -143,3 +143,8 @@
 - [System architecture map (Mermaid)](EKTA_UNIVERSE/SYSTEM_MAP.mmd)
 
 **Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
+
+
+## Instagram Content Intelligence (ICI)
+
+برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، نگهداری محلی فایل‌ها و اتصال Agentهای چندوجهی از [راهنمای ICI](../projects/instagram-content-intelligence/README.md) شروع کنید. این قابلیت شامل CLI، MCP محلی و Agent Skill است. اتصال خودکار ChatGPT راه دور به فایل‌های محلی بدون MCP host امن و قابل‌دسترسی تضمین نمی‌شود.
