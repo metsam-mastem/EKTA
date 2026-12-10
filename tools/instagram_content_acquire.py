@@ -1,11 +1,17 @@
+#!/usr/bin/env python3
 """Command-line entry point for guarded Instagram media acquisition."""
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
-from .instagram_acquisition import AcquisitionError, acquire_instagram_media
+RUNTIME_PATH = Path(__file__).resolve().parents[1] / "runtime"
+if str(RUNTIME_PATH) not in sys.path:
+    sys.path.insert(0, str(RUNTIME_PATH))
+
+from ekta_runtime.instagram_acquisition import AcquisitionError, acquire_instagram_media
 
 
 def main(argv: list[str] | None = None) -> int:
