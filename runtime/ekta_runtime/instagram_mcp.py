@@ -6,7 +6,6 @@ local/stdio by default; it does not create a public network listener.
 from __future__ import annotations
 
 import json
-import mimetypes
 import re
 import shutil
 import subprocess
