@@ -20,7 +20,8 @@ class SecretVaultTests(unittest.TestCase):
             self.assertEqual(reopened.get_secret("telegram.bot_token"), "123456:private-token")
             self.assertEqual(vault.list_secret_names(), ["telegram.bot_token"])
             vault.delete_secret("telegram.bot_token")
-            self.assertIsNone(vault.get_secret("telegram.bot_token"))
+            with self.assertRaises(KeyError):
+                vault.get_secret("telegram.bot_token")
 
     def test_wrong_passphrase_does_not_unlock_vault(self):
         with tempfile.TemporaryDirectory() as directory:
