@@ -7,15 +7,14 @@
     "difficulty": "beginner",
     "status": "REFERENCE_ONLY",
     "board_ids": [
-      "esp32-devkit-v1-wroom32",
-      "atmega8a-dip28-reference"
+      "esp32-devkit-v1-wroom32"
     ],
     "components": [
       "LED",
       "resistor",
       "breadboard"
     ],
-    "code": "pinMode(2, OUTPUT); digitalWrite(2, HIGH);",
+    "code": "pinMode(18, OUTPUT); digitalWrite(18, HIGH);",
     "safety_notes": [
       "Use a series resistor. Never connect an LED directly without current limiting."
     ],
@@ -33,8 +32,7 @@
     "difficulty": "beginner",
     "status": "REFERENCE_ONLY",
     "board_ids": [
-      "esp32-devkit-v1-wroom32",
-      "atmega8a-dip28-reference"
+      "esp32-devkit-v1-wroom32"
     ],
     "components": [
       "Pushbutton",
@@ -58,14 +56,13 @@
     "difficulty": "beginner",
     "status": "REFERENCE_ONLY",
     "board_ids": [
-      "esp32-devkit-v1-wroom32",
-      "atmega8a-dip28-reference"
+      "esp32-devkit-v1-wroom32"
     ],
     "components": [
       "LED",
       "resistor"
     ],
-    "code": "ledcAttach(2, 5000, 8); ledcWrite(2, 128);",
+    "code": "ledcAttach(18, 5000, 8); ledcWrite(18, 128);",
     "safety_notes": [
       "PWM is a logic signal, not a power driver for high-current loads."
     ],
@@ -353,8 +350,7 @@
     "difficulty": "intermediate",
     "status": "REFERENCE_ONLY",
     "board_ids": [
-      "esp32-devkit-v1-wroom32",
-      "atmega8a-dip28-reference"
+      "esp32-devkit-v1-wroom32"
     ],
     "components": [
       "Pushbutton"
@@ -377,8 +373,7 @@
     "difficulty": "advanced",
     "status": "REFERENCE_ONLY",
     "board_ids": [
-      "esp32-devkit-v1-wroom32",
-      "atmega8a-dip28-reference"
+      "esp32-devkit-v1-wroom32"
     ],
     "components": [
       "ESP32 FreeRTOS runtime"
