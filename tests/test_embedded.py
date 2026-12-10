@@ -27,6 +27,12 @@ class EmbeddedWorkbenchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not a digital output"):
             self.workbench.simulate_gpio_output("esp32-devkit-v1-wroom32", "GPIO34", 1)
 
+    def test_board_profiles_retain_source_provenance(self):
+        esp = self.workbench.get_board("esp32-devkit-v1-wroom32")
+        avr = self.workbench.get_board("atmega8a-dip28-reference")
+        self.assertIn("HES-SRC-027", esp["source_ids"])
+        self.assertIn("HES-SRC-030", avr["source_ids"])
+
     def test_atmega8a_dip28_pin_numbers_match_datasheet(self):
         board = self.workbench.get_board("atmega8a-dip28-reference")
         pins = {item["name"]: item.get("number") for item in board["pins"]}
