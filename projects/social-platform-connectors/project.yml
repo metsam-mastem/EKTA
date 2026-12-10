@@ -1,0 +1,28 @@
+schema_version: "1.0"
+project_id: "EKTA-PRJ-ESPC-0001"
+name: "EKTA Social Platform Connectors"
+version: "0.1.0"
+status: "implemented_foundation"
+repository: "metsam-mastem/EKTA"
+runtime:
+  mode: "hybrid"
+  targets: ["local", "android-termux", "linux", "remote-server"]
+security:
+  policy: "explicit_approval_for_mutations"
+  secrets: ["TELEGRAM_BOT_TOKEN", "INSTAGRAM_ACCESS_TOKEN"]
+  storage: "environment_bootstrap_only"
+components:
+  - id: "TGC"
+    implementation: "ekta_runtime.social_connectors.TelegramConnector"
+    status: "implemented_v0.1"
+  - id: "IGC"
+    implementation: "ekta_runtime.social_connectors.InstagramConnector"
+    status: "implemented_v0.1_read_only"
+  - id: "SCP"
+    implementation: "ekta_runtime.social_connectors"
+    status: "implemented_v0.1"
+validation:
+  unit_tests: "added"
+  live_telegram: "NOT_RUN"
+  live_instagram: "NOT_RUN"
+  production_deployment: "NOT_RUN"
