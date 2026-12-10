@@ -101,3 +101,13 @@
 - Added hardware digital-twin, plugin-manifest and workflow schemas; a deny-by-default plugin registry; deterministic DAG plan preview; read-only plugin inventory/plan API; and regression tests.
 - Exact PR-head CI passed in run 48417262833 before PR #70 merge; 23 paths changed, 2,871 additions, 0 deletions.
 - Plugin execution, external tool automation, firmware flashing, device control and physical verification remain unimplemented.
+
+
+## Unreleased — UAPGE application packaging foundation (2026-12-10)
+
+- Added UAPGE project charter, architecture, pack specification, build compatibility matrix, security model, implementation plan and Android Forge integration boundary.
+- Added declarative UAPGE pack and cross-platform project JSON Schemas.
+- Proposed ADR-UAPGE-0001 to keep UAPGE cross-platform and delegate Android-specific project/build operations to the existing JARYAN Android Forge subsystem.
+- Reused existing EKTA taxonomy and repository contracts; no new taxonomy IDs, duplicate Android runtime, or third-party source code was introduced.
+- Prior standalone prototype source was reviewed but not imported as trusted runtime because destructive destination replacement, source mutation during ZIP generation and incomplete process-execution controls require remediation and tests.
+- No APK/EXE compilation, installer compilation, signing, device installation, publishing or external service execution is claimed.
