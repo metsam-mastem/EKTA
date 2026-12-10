@@ -40,6 +40,19 @@
   </section>
 
   <section class="panel">
+    <strong>پیوست رسانه از حافظه دستگاه</strong>
+    <p class="muted">اگر Share Sheet فقط لینک را ارسال کرد، URL همان پست را وارد کن و فایل‌های تصویر یا ویدئوی ذخیره‌شده را انتخاب کن. فایل‌ها به رکورد همان URL متصل می‌شوند.</p>
+    <form id="local-media-form" method="post" action="/ici/share-media" enctype="multipart/form-data">
+      <label for="media-url">لینک رکورد اینستاگرام</label>
+      <input id="media-url" name="url" type="url" placeholder="https://www.instagram.com/p/..." autocomplete="url" required>
+      <label for="media-files">فایل‌های رسانه</label>
+      <input id="media-files" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" multiple required>
+      <p class="muted">حداکثر ۸ فایل؛ حداکثر ۲۰ مگابایت برای هر فایل و ۲۵ مگابایت برای کل درخواست.</p>
+      <button type="submit">پیوست فایل‌ها به رکورد</button>
+    </form>
+  </section>
+
+  <section class="panel">
     <strong>وضعیت اتصال</strong>
     <div id="runtime" class="status muted">در حال بررسی Runtime…</div>
     <p class="muted">برای دریافت از Share Sheet، این صفحه باید روی همان گوشی و از مبدأ localhost اجرا و به‌صورت PWA نصب شده باشد. Runtime باید در Termux فعال بماند.</p>
@@ -64,6 +77,7 @@ const id=new URLSearchParams(location.search).get("record_id");
 if(id){
   fetch("/api/v1/ici/records/"+encodeURIComponent(id)).then(async response=>{if(!response.ok)throw new Error("رکورد پیدا نشد");return response.json()}).then(record=>{
     $("record-panel").classList.remove("hidden");
+    $("media-url").value=record.source_url || "";
     $("record").textContent="ID: "+record.record_id+"\nType: "+record.content_type+"\nURL: "+record.source_url+"\nIntake: "+record.intake_status+"\nAcquisition: "+record.acquisition_status+"\nMedia: "+record.media_status;
     const assets=$("assets"); assets.replaceChildren();
     if(record.assets && record.assets.length){
