@@ -17,10 +17,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0,<9.0", "httpx>=0.27,<1.0"]
+instagram-mcp = ["mcp>=1.0,<2.0"]
 
 [project.scripts]
 ekta = "ekta_runtime.cli:main"
 jaf = "ekta_runtime.android_forge:main"
+ici-mcp = "ekta_runtime.instagram_mcp:main"
 
 [tool.setuptools]
 package-dir = {"" = "runtime"}
