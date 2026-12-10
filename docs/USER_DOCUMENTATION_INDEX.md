@@ -148,3 +148,4 @@
 ## Instagram Content Intelligence (ICI)
 
 برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، نگهداری محلی فایل‌ها و اتصال Agentهای چندوجهی از [راهنمای ICI](../projects/instagram-content-intelligence/README.md) شروع کنید. این قابلیت شامل CLI، MCP محلی و Agent Skill است. اتصال خودکار ChatGPT راه دور به فایل‌های محلی بدون MCP host امن و قابل‌دسترسی تضمین نمی‌شود.
+\n\n## دریافت و تحلیل محتوای Instagram\n\nبرای ثبت لینک‌های Instagram از Android Share Sheet، آرشیو محلی، دریافت کنترل‌شده تصویر/ویدئو و اتصال Agentهای محلی از [راهنمای Instagram Content Intelligence](../projects/instagram-content-intelligence/README.md) و [راهنمای عملیاتی Android Share Target](../projects/instagram-content-intelligence/USER_GUIDE.md) استفاده کنید.\n
