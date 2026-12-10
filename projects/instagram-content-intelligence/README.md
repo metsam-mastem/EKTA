@@ -1,8 +1,8 @@
 # Instagram Content Intelligence (ICI)
 
 Subsystem ID: EKTA-ICI  
-Version: 0.2.0  
-Status: IMPLEMENTED — URL intake, guarded local acquisition and local MCP interfaces; live Instagram acquisition and remote ChatGPT connectivity remain NOT RUN.
+Version: 0.3.0  
+Status: IMPLEMENTED — URL intake, guarded local acquisition, local MCP and Android PWA Share Target; live Instagram acquisition and remote ChatGPT connectivity remain NOT RUN.
 
 ICI is a local-first ingestion and evidence-management subsystem under EKTA. It registers Instagram URLs, optionally acquires eligible post/Reel media through explicitly enabled external extractors, preserves provenance and hashes, and exposes media to compatible local multimodal agents through MCP. It does not create a separate repository or duplicate EKTA taxonomy.
 
@@ -15,6 +15,8 @@ ICI is a local-first ingestion and evidence-management subsystem under EKTA. It 
 - Local media archive, file-count/byte quotas, MIME filtering, SHA-256 asset identities and acquisition manifest.
 - Optional stdio MCP server with URL registration, record inspection, acquisition, image return, bounded video-frame extraction and AI handoff tools.
 - Portable Agent Skill at `skills/instagram-content-ingestion/SKILL.md`.
+- Android-installable PWA Share Target that receives Instagram links from the Android share sheet and registers them through a loopback-only runtime endpoint.
+- Local record inspection endpoint and service-worker-backed app shell.
 
 ## Explicit boundaries
 
@@ -67,4 +69,4 @@ Run the focused tests:
 python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
 ```
 
-These tests use fake subprocess runners. They do not prove live Instagram extraction, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
+These tests use fake subprocess runners and local HTTP requests. They do not prove live Instagram extraction, Android device share-sheet behavior, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
