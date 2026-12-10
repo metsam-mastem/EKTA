@@ -157,4 +157,4 @@
 | قابلیت‌های نسخه و محدودیت API | [Capability Matrix](../projects/social-platform-connectors/CAPABILITY_MATRIX.md) |
 | عملیات و عیب‌یابی | [Operations](../projects/social-platform-connectors/OPERATIONS.md) |
 
-**وضعیت نسخه 0.1.0:** اتصال پایه Telegram و خواندن پروفایل/رسانه Instagram پیاده‌سازی شده است. ارسال پیام Telegram نیازمند تأیید صریح است. انتشار محتوا در Instagram، OAuth، Webhook، MCP، REST service و اجرای دائمی هنوز پیاده‌سازی نشده‌اند. آزمون واقعی حساب‌های ارائه‌دهنده NOT RUN است.
+**وضعیت نسخه 0.2.0:** کانکتورهای Telegram و Instagram، Vault رمزنگاری‌شده AES-256-GCM و Approval Ledger زمان‌دار و یک‌بارمصرف اضافه شده‌اند. ارسال پیام Telegram به مجوز متصل به حساب، گیرنده و محتوای دقیق نیاز دارد. Instagram همچنان فقط خواندنی است. OAuth، انتشار Instagram، Webhook، MCP و REST service هنوز پیاده‌سازی نشده‌اند. آزمون واقعی حساب‌های ارائه‌دهنده NOT RUN است؛ اجرای CI نیز باید از وضعیت GitHub Actions تأیید شود.
