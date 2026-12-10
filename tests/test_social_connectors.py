@@ -1,7 +1,7 @@
 import os, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-from ekta_runtime.security import ApprovalLedger, ApprovalRejected
+from ekta_runtime.security import ApprovalLedger, ApprovalRejected, SecretVault
 from ekta_runtime.social_connectors import ApprovalRequired, ConfigurationError, ConnectorConfig, InstagramConnector, ProviderAPIError, TelegramConnector
 
 class FakeTelegram(TelegramConnector):
@@ -39,6 +39,16 @@ class SocialConnectorTests(unittest.TestCase):
         self.assertEqual(c.calls[1][2]["params"]["limit"],10)
         self.assertEqual(c.calls[0][2]["headers"]["Authorization"],"Bearer fake-meta-token")
         self.assertNotIn("access_token",c.calls[0][2]["params"])
+    def test_connectors_load_credentials_from_vault(self):
+        with tempfile.TemporaryDirectory() as directory:
+            vault=SecretVault.create(Path(directory)/"vault.json","a sufficiently long passphrase")
+            vault.set_secret("telegram.bot_token","123456:from-vault")
+            vault.set_secret("instagram.access_token","meta-token-from-vault")
+            telegram=TelegramConnector.from_vault(vault)
+            instagram=InstagramConnector.from_vault(vault,user_id="998877")
+            self.assertEqual(telegram._token,"123456:from-vault")
+            self.assertEqual(instagram._access_token,"meta-token-from-vault")
+            self.assertEqual(instagram._user_id,"998877")
     def test_instagram_page_size(self):
         with self.assertRaises(ConfigurationError): FakeInstagram().list_media(limit=0)
     def test_environment_configuration(self):
