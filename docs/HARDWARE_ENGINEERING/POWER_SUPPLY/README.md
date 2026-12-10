@@ -26,7 +26,7 @@ It reuses EKTA taxonomy, EID component identity, semiconductor atlas, provenance
 - [07 — Fault diagnosis and repair](07_FAULT_DIAGNOSIS_AND_REPAIR.md)
 - [08 — Practical project sequence](08_PRACTICAL_PROJECTS.md)
 - [09 — Primary source register](09_SOURCE_REGISTER.md)
-- Machine-readable contract: [power-supply-design.schema.json](../../../schemas/power-supply-design.schema.json)
+- Machine-readable contract: [power-supply-design.schema.json](../../../schemas/power-supply-design.schema.json)\n- Executable first-order buck calculations: `runtime/ekta_runtime/pesa_calculations.py`\n- Calculator and design-record tests: `tests/test_pesa_calculations.py`, `tests/test_pesa_schema.py`
 
 ## Teaching method
 
@@ -38,4 +38,4 @@ Initial practical work is restricted to isolated, current-limited, low-voltage D
 
 ## Maturity
 
-Documentation baseline: IMPLEMENTED. Source register: initial discovery only. Schema: proposed pending CI validation. EDA/simulation adapters: NOT IMPLEMENTED. Hardware build and bench tests: NOT RUN. Product certification: NOT CLAIMED.
+Documentation baseline: IMPLEMENTED. Source register: initial discovery only. Schema and calculator CI validation: pending latest workflow run. Calculator scope: first-order buck estimates only. EDA/simulation adapters: NOT IMPLEMENTED. Hardware build and bench tests: NOT RUN. Product certification: NOT CLAIMED.
