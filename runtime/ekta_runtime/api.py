@@ -18,6 +18,7 @@ from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
 from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share_fields, register_shared_instagram_url
+from .ici_media_share import router as ici_media_share_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -30,6 +31,9 @@ app = FastAPI(
     version="0.2.0",
     description="Local-first EKTA workbench with safe staged workspace operations.",
 )
+app.state.ici_archive_root = ICI_ARCHIVE_ROOT
+app.include_router(ici_media_share_router)
+
 
 
 @app.get("/health", tags=["system"])
