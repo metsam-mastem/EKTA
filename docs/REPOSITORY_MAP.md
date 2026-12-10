@@ -28,6 +28,8 @@ EKTA/
 ├── decision-lab/         # RFCs and ADRs
 ├── execution-lab/        # playbooks, checklists and workflows
 ├── workflows/            # knowledge intake and maintenance procedures
+├── projects/             # project implementations and subsystem specifications
+│   └── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
 ├── runtime/
 │   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
 │   └── web/               # Persian RTL browser workbench, including /eid
