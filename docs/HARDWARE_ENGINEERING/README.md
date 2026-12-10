@@ -169,3 +169,7 @@ The seven tracks are recorded as separate but coordinated work packages. Plugin 
 ## 15. Machine-readable digital twin contract
 
 The proposed Hardware Digital Twin data contract is defined in [hardware-digital-twin.schema.json](../../schemas/hardware-digital-twin.schema.json). It is revision-aware and keeps expected behavior, simulation, firmware, physical measurement, deltas and provenance distinct. No canonical HES ID prefix is allocated by this schema.
+
+## 16. Power Electronics & Supply Engineering Atlas (PESA)
+
+PESA is the power-conversion specialization within HES, not a separate repository or parallel taxonomy. It covers fundamentals through advanced power-electronics design, simulation, construction, measurement, verification, repair and technical education. Its documentation is under [POWER_SUPPLY](POWER_SUPPLY/README.md), with a competency curriculum, topology atlas, component/magnetics engineering, design workflow, safety/standards, verification, diagnostics, practical projects and primary-source register. The machine-readable design record is [power-supply-design.schema.json](../../schemas/power-supply-design.schema.json). Initial source discovery is recorded; full extraction, schema CI validation, adapters and physical testing remain pending.
