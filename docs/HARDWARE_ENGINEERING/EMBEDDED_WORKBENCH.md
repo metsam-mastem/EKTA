@@ -11,7 +11,7 @@ The Embedded Workbench is the microcontroller-focused laboratory within HES. It 
 ## Implemented in this slice
 
 - JSON-schema-validated reference board profiles for ESP32-WROOM-32 DevKit and ATmega8A DIP-28.
-- Twenty structured embedded experiments with objective, difficulty, components, concepts, code excerpt, maturity and safety notes.
+- Twenty structured embedded experiments with objective, difficulty, components, concepts, code excerpt, maturity and safety notes. The current lab set targets the ESP32 reference profile; the ATmega8A profile is catalogued for pinout study, not silently treated as code-compatible.
 - Read-only API for overview, boards, board detail, experiments and experiment detail.
 - Behavioral GPIO output demonstration with board/pin validation and explicit non-physical result metadata.
 - Browser workbench with board selection, pin filtering, experiment browsing and GPIO output demo.
