@@ -44,7 +44,7 @@ class TelegramConnector(_JsonHTTPClient):
     def __init__(self,token:str,config:ConnectorConfig|None=None):
         if not token or not token.strip() or "/" in token: raise ConfigurationError("A valid Telegram bot token is required")
         self._token=token.strip()
-        super().__init__(self.BASE_URL,config)
+        super().__init__(api_host,config)
     @classmethod
     def from_env(cls,config=None):
         token=os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -97,11 +97,16 @@ class TelegramConnector(_JsonHTTPClient):
         return self._call("sendMessage", data=payload, approved=True)
 
 class InstagramConnector(_JsonHTTPClient):
-    BASE_URL="https://graph.facebook.com"
-    def __init__(self,access_token:str,user_id:str,*,api_version: str | None = None,config:ConnectorConfig|None=None):
+    BASE_URL="https://graph.instagram.com"
+    ALLOWED_HOSTS={"https://graph.instagram.com","https://graph.facebook.com"}
+    def __init__(self,access_token:str,user_id:str,*,api_version: str | None = None,
+                 api_host: str | None = None,config:ConnectorConfig|None=None):
         if not access_token or not access_token.strip(): raise ConfigurationError("A Meta access token is required")
         if not user_id or not user_id.strip() or "/" in user_id: raise ConfigurationError("Instagram professional account ID is required")
-        api_version = api_version or os.environ.get("INSTAGRAM_GRAPH_API_VERSION", "v22.0")
+        api_version = api_version or os.environ.get("INSTAGRAM_GRAPH_API_VERSION", "v27.0")
+        api_host = api_host or os.environ.get("INSTAGRAM_GRAPH_HOST", self.BASE_URL)
+        if api_host not in self.ALLOWED_HOSTS:
+            raise ConfigurationError("Instagram Graph API host is not allowlisted")
         if not api_version.startswith("v") or not api_version[1:].replace(".","").isdigit(): raise ConfigurationError("Invalid Graph API version")
         self._access_token,self._user_id,self._api_version=access_token.strip(),user_id.strip(),api_version
         super().__init__(self.BASE_URL,config)
@@ -117,9 +122,11 @@ class InstagramConnector(_JsonHTTPClient):
     @classmethod
     def from_vault(cls, vault, *, user_id: str,
                    secret_name: str = "instagram.access_token",
-                   api_version: str | None = None,
+                   api_version: str | None = None, api_host: str | None = None,
                    config: ConnectorConfig | None = None):
-        return cls(vault.get_secret(secret_name), user_id, api_version=api_version, config=config)
+        resolved_user_id = user_id or vault.get_secret("instagram.user_id")
+        return cls(vault.get_secret(secret_name), resolved_user_id,
+                   api_version=api_version, api_host=api_host, config=config)
     def get_profile(self): return self._graph_get(self._user_id,fields="id,username,account_type,media_count")
     def list_media(self,*,limit:int=25):
         if not 1<=limit<=100: raise ConfigurationError("Instagram media page size must be 1..100")
