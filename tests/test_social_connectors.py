@@ -27,6 +27,8 @@ class SocialConnectorTests(unittest.TestCase):
         c=FakeInstagram(); self.assertEqual(c.get_profile()["username"],"demo")
         c.list_media(limit=10); self.assertEqual(c.calls[1][1],"v22.0/123456789/media")
         self.assertEqual(c.calls[1][2]["params"]["limit"],10)
+        self.assertEqual(c.calls[0][2]["headers"]["Authorization"],"Bearer fake-meta-token")
+        self.assertNotIn("access_token",c.calls[0][2]["params"])
     def test_instagram_page_size(self):
         with self.assertRaises(ConfigurationError): FakeInstagram().list_media(limit=0)
     def test_environment_configuration(self):
