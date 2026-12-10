@@ -259,6 +259,11 @@
       "ADC2 availability is constrained while Wi-Fi is active; exact ADC behavior depends on chip revision and core.",
       "Strapping, flash, UART and board-specific LED/reset wiring must be checked against the exact board schematic.",
       "This profile is a reference, not a verified pinout for every clone."
+    ],
+    "source_ids": [
+      "HES-SRC-027",
+      "HES-SRC-028",
+      "HES-SRC-029"
     ]
   },
   {
@@ -533,6 +538,9 @@
       "PWM availability is tied to timer output-compare pins, not arbitrary GPIOs.",
       "The device has limited RAM/Flash compared with modern ESP32-class MCUs.",
       "This reference profile does not encode fuse bytes, clock source, bootloader or board-level circuitry."
+    ],
+    "source_ids": [
+      "HES-SRC-030"
     ]
   }
 ]
