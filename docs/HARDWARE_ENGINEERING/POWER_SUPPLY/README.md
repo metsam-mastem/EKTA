@@ -26,6 +26,7 @@ It reuses EKTA taxonomy, EID component identity, semiconductor atlas, provenance
 - [07 — Fault diagnosis and repair](07_FAULT_DIAGNOSIS_AND_REPAIR.md)
 - [08 — Practical project sequence](08_PRACTICAL_PROJECTS.md)
 - [09 — Primary source register](09_SOURCE_REGISTER.md)
+- Machine-readable contract: [power-supply-design.schema.json](../../../schemas/power-supply-design.schema.json)
 
 ## Teaching method
 
