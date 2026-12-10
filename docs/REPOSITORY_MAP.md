@@ -149,3 +149,11 @@ These documents are additive integration/navigation artifacts. Existing subsyste
 - `runtime/ekta_runtime/plugin_orchestrator.py` and `tests/test_plugin_orchestrator.py` — plan-only registry and deterministic DAG planner.
 
 PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity crosswalk. PR #64 remains a stale draft and is not a safe merge candidate. External plugin execution, authenticated grants, sandboxing, persistent jobs, vendor adapters and physical hardware operations are not implemented.
+
+
+## UAPGE — Universal Application Packaging & Generation Engine
+
+- `docs/UAPGE/` — cross-platform application intake, pack specification, route planning, build matrix, security model and JAF integration boundary.
+- `schemas/uapge-pack.schema.json` and `schemas/uapge-project.schema.json` — declarative pack and project contracts.
+- `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md` — proposed UAPGE/JAF responsibility split.
+- UAPGE reuses EKTA taxonomy, evidence/provenance, runtime conventions and CI. JARYAN Android Forge remains the Android-specific build subsystem. No UAPGE runtime adapter or native package build is claimed by this documentation/schema foundation.
