@@ -5,13 +5,13 @@
 The ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs into the local EKTA archive; it does not download the media automatically.
 
 1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.
-2. From the EKTA repository root, start the local server: `PYTHONPATH=runtime python -m uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.
+2. From the EKTA repository root, start the local server: `bash tools/start_ici_local.sh`.
 3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.
 4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).
 5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.
 6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.
 
-The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target.
+The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Android Chrome supports this feature; Firefox for Android and Safari do not.
 
 ## 2. Register an Instagram URL
 
@@ -91,7 +91,7 @@ Keep `record.json`, `acquisition.json`, original assets and analysis outputs tog
 ## 8. Tests
 
 ```bash
-python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
 ```
 
 Tests use fake subprocess runners and do not contact Instagram. Live provider tests, MCP client interoperability, OCR/ASR and remote ChatGPT connectivity remain NOT RUN.
