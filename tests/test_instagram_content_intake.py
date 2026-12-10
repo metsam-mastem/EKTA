@@ -57,3 +57,12 @@ def test_repeated_intake_is_idempotent(tmp_path: Path):
     second = create_intake_record("https://www.instagram.com/p/abc123/", tmp_path)
     assert first["record_id"] == second["record_id"]
     assert len(list((tmp_path / "instagram").iterdir())) == 1
+
+def test_intake_manifest_matches_schema(tmp_path: Path):
+    from jsonschema import Draft202012Validator
+
+    schema_path = Path("projects/instagram-content-intelligence/schemas/intake-record.schema.json")
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    record = create_intake_record("instagram.com/reel/schema123/", tmp_path)
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(record)
