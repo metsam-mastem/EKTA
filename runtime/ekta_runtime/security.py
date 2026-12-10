@@ -6,6 +6,7 @@ import json
 import os
 import secrets
 import sqlite3
+import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -102,8 +103,10 @@ class SecretVault:
             "nonce": nonce.hex(),
             "ciphertext": ciphertext.hex(),
         }
-        temp = self.path.with_name(self.path.name + ".tmp")
-        fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        fd, temp_name = tempfile.mkstemp(
+            prefix=self.path.name + ".", suffix=".tmp", dir=self.path.parent
+        )
+        temp = Path(temp_name)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
                 json.dump(envelope, stream, separators=(",", ":"))
@@ -112,6 +115,11 @@ class SecretVault:
             os.replace(temp, self.path)
             try:
                 os.chmod(self.path, 0o600)
+                dir_fd = os.open(self.path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(dir_fd)
+                finally:
+                    os.close(dir_fd)
             except OSError:
                 pass
         finally:
@@ -147,6 +155,12 @@ class ApprovalLedger:
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
+        os.close(fd)
+        try:
+            os.chmod(self.path, 0o600)
+        except OSError:
+            pass
         with self._connect() as db:
             db.executescript(
                 """
