@@ -100,6 +100,14 @@ def _build_command(adapter: str, executable: str, url: str, output_dir: Path, co
     ]
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _inventory_assets(record_dir: Path, output_dir: Path, config: AcquisitionConfig) -> list[dict[str, Any]]:
     assets: list[dict[str, Any]] = []
     total_bytes = 0
@@ -125,7 +133,7 @@ def _inventory_assets(record_dir: Path, output_dir: Path, config: AcquisitionCon
             total_bytes += size
             if total_bytes > config.max_total_bytes:
                 raise AcquisitionError("BYTE_QUOTA_EXCEEDED", "Extracted media exceeds the total byte quota")
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            digest = _sha256_file(path)
             assets.append({
                 "asset_id": "ICI-ASSET-" + digest[:16].upper(),
                 "relative_path": path.relative_to(record_dir).as_posix(),
@@ -171,8 +179,8 @@ def acquire_instagram_media(
     if output_dir.exists():
         if output_dir.is_symlink() or any(output_dir.iterdir()):
             raise AcquisitionError("ASSET_DIRECTORY_NOT_EMPTY", "Refusing to overwrite an existing asset directory")
-    else:
-        output_dir.mkdir(parents=True, exist_ok=False)
+        output_dir.rmdir()
+    output_dir.mkdir(parents=True, exist_ok=False)
 
     command = _build_command(selected, executable, record["source_url"], output_dir, limits)
     try:
@@ -181,12 +189,14 @@ def acquire_instagram_media(
             shell=False, check=False,
         )
     except subprocess.TimeoutExpired:
+        shutil.rmtree(output_dir, ignore_errors=True)
         record["acquisition_status"] = "FAIL"
         record["media_status"] = "NOT_PRESENT"
         record.setdefault("notes", []).append("Acquisition failed: TIMEOUT")
         _write_json_atomic(path, record)
         raise AcquisitionError("EXTRACTION_TIMEOUT", "The extractor exceeded its configured timeout") from None
     except OSError:
+        shutil.rmtree(output_dir, ignore_errors=True)
         record["acquisition_status"] = "FAIL"
         record["media_status"] = "NOT_PRESENT"
         record.setdefault("notes", []).append("Acquisition failed: EXECUTION_ERROR")
@@ -194,13 +204,22 @@ def acquire_instagram_media(
         raise AcquisitionError("EXTRACTION_EXECUTION_FAILED", "The extractor could not be started") from None
 
     if completed.returncode != 0:
+        shutil.rmtree(output_dir, ignore_errors=True)
         record["acquisition_status"] = "FAIL"
         record["media_status"] = "NOT_PRESENT"
         record.setdefault("notes", []).append("Acquisition failed: extractor returned a non-zero exit status")
         _write_json_atomic(path, record)
         raise AcquisitionError("EXTRACTION_FAILED", "The extractor returned a non-zero exit status; diagnostics were not copied into the archive")
 
-    assets = _inventory_assets(record_dir, output_dir, limits)
+    try:
+        assets = _inventory_assets(record_dir, output_dir, limits)
+    except AcquisitionError as exc:
+        shutil.rmtree(output_dir, ignore_errors=True)
+        record["acquisition_status"] = "FAIL"
+        record["media_status"] = "NOT_PRESENT"
+        record.setdefault("notes", []).append(f"Acquisition failed: {exc.code}")
+        _write_json_atomic(path, record)
+        raise
     record["assets"] = assets
     record["acquisition_status"] = "PASS"
     record["media_status"] = "PRESENT"
