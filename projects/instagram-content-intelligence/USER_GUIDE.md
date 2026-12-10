@@ -13,6 +13,10 @@ The ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome.
 
 The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. v0.4 accepts JPEG, PNG, WebP, GIF, AVIF, MP4, WebM and QuickTime files. Request body maximum is 25 MiB, each file maximum is 20 MiB, and up to eight files are accepted. Files are signature-checked; unsupported or mismatched content is rejected. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Android Chrome supports this feature; Firefox for Android and Safari do not.
 
+### 1.1 Attach files manually
+
+If Instagram shares only the URL, open the ICI record page. The source URL is prefilled in the local media attachment form. Select one or more files already saved on the device and submit the form. To attach files to a different or new record, paste that Instagram URL into the same field. Files are stored under that URL's record after the same MIME, signature, size and loopback checks used by Android media sharing.
+
 ## 2. Register an Instagram URL
 
 From the EKTA repository root:
