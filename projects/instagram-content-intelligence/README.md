@@ -1,7 +1,7 @@
 # Instagram Content Intelligence (ICI)
 
 Subsystem ID: EKTA-ICI  
-Version: 0.4.0  
+Version: 0.5.0  
 Status: IMPLEMENTED — URL intake, guarded local acquisition, local MCP and Android PWA URL/media Share Target; physical-device acceptance and live Instagram acquisition remain NOT RUN.
 
 ICI is a local-first ingestion and evidence-management subsystem under EKTA. It registers Instagram URLs, optionally acquires eligible post/Reel media through explicitly enabled external extractors, preserves provenance and hashes, and exposes media to compatible local multimodal agents through MCP. It does not create a separate repository or duplicate EKTA taxonomy.
@@ -16,6 +16,7 @@ ICI is a local-first ingestion and evidence-management subsystem under EKTA. It 
 - Optional stdio MCP server with URL registration, record inspection, acquisition, image return, bounded video-frame extraction and AI handoff tools.
 - Portable Agent Skill at `skills/instagram-content-ingestion/SKILL.md`.
 - Android-installable PWA Share Target that receives Instagram URLs and supported image/video files from the Android share sheet and registers them through a loopback-only runtime endpoint.
+- Local file-attachment form for selecting images/videos already saved on the device and attaching them to the matching URL record.
 - Media file validation by allowlisted MIME type, file signature, per-file and aggregate size limits, and bounded file count.
 - SHA-256 asset inventory and explicit `USER_PROVIDED` provenance for media received from the device.
 - Local record inspection and loopback-only asset-download endpoints with record-scoped path validation.
@@ -39,7 +40,7 @@ python -m pip install -e .
 bash tools/start_ici_local.sh
 ```
 
-Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone and install the PWA. Share an Instagram URL to `EKTA-ICI` to register the link. If the Android share flow supplies a supported image/video file together with the URL, v0.4 stores that file in the record's `assets/` directory. URL-only shares remain supported. The local runtime must remain active.
+Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone and install the PWA. Share an Instagram URL to `EKTA-ICI` to register the link. If the Android share flow supplies a supported image/video file together with the URL, v0.4 stores that file in the record's `assets/` directory. URL-only shares remain supported. The local runtime must remain active. If Instagram shares only a URL, open its ICI record page and use the local media attachment form to select files already saved on the device.
 
 Register a URL from the CLI:
 
