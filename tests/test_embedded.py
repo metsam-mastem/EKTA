@@ -8,6 +8,8 @@ sys.path.insert(0, str(ROOT / "runtime"))
 from fastapi.testclient import TestClient
 from ekta_runtime.api import app
 from ekta_runtime.embedded import EmbeddedWorkbench
+sys.path.insert(0, str(ROOT / "tools"))
+from validate_frontend import validate_frontend
 
 
 class EmbeddedWorkbenchTests(unittest.TestCase):
@@ -24,6 +26,14 @@ class EmbeddedWorkbenchTests(unittest.TestCase):
     def test_esp32_input_only_pins_are_not_outputs(self):
         with self.assertRaisesRegex(ValueError, "not a digital output"):
             self.workbench.simulate_gpio_output("esp32-devkit-v1-wroom32", "GPIO34", 1)
+
+    def test_atmega8a_dip28_pin_numbers_match_datasheet(self):
+        board = self.workbench.get_board("atmega8a-dip28-reference")
+        pins = {item["name"]: item.get("number") for item in board["pins"]}
+        self.assertEqual(pins["PD6/AIN0"], 12)
+        self.assertEqual(pins["PD7/AIN1"], 13)
+        self.assertEqual(pins["PB0/ICP1"], 14)
+        self.assertEqual(pins["PB5/SCK"], 19)
 
     def test_gpio_behavioral_demo_is_explicitly_non_physical(self):
         result = self.workbench.simulate_gpio_output("esp32-devkit-v1-wroom32", "GPIO2", 1)
@@ -46,6 +56,10 @@ class EmbeddedWorkbenchTests(unittest.TestCase):
         self.assertEqual(bad_pin.status_code, 400)
         self.assertEqual(self.client.get("/api/v1/hes/embedded/boards/not-a-board").status_code, 404)
         self.assertEqual(self.client.get("/api/v1/hes/embedded/experiments/not-a-lab").status_code, 404)
+
+    def test_embedded_frontend_has_valid_rtl_and_javascript(self):
+        errors = validate_frontend(ROOT / "runtime" / "web" / "embedded.html", require_node=False, required_ids={"maturity", "summary", "board-select", "pin-filter", "pin-list", "gpio-pin", "gpio-simulate", "gpio-low", "gpio-result", "lab-filter", "lab-list", "lab-detail"})
+        self.assertEqual(errors, [])
 
     def test_embedded_workbench_page_is_served(self):
         response = self.client.get("/embedded")
