@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Any
 
-from .instagram_content_intake import normalize_instagram_url
+from .instagram_urls import normalize_instagram_url
 
 
 class AcquisitionError(RuntimeError):
@@ -42,12 +42,8 @@ class AcquisitionConfig:
             raise ValueError("file and byte quotas must be positive")
 
 
-_IMAGE_MIME_TYPES = {
-    "image/jpeg", "image/png", "image/webp", "image/gif", "image/avif",
-}
-_VIDEO_MIME_TYPES = {
-    "video/mp4", "video/webm", "video/quicktime", "video/mpeg",
-}
+_IMAGE_MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
+_VIDEO_MIME_TYPES = {"video/mp4", "video/webm", "video/quicktime", "video/mpeg"}
 
 
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
@@ -92,30 +88,15 @@ def _select_adapter(content_type: str, requested: str) -> str:
 def _build_command(adapter: str, executable: str, url: str, output_dir: Path, config: AcquisitionConfig) -> list[str]:
     if adapter == "yt-dlp":
         return [
-            executable,
-            "--ignore-config",
-            "--no-cache-dir",
-            "--no-warnings",
-            "--no-progress",
-            "--no-playlist",
-            "--no-part",
-            "--no-write-info-json",
-            "--no-write-thumbnail",
-            "--no-write-subs",
-            "--no-write-auto-subs",
-            "--max-filesize", str(config.max_single_file_bytes),
-            "--paths", str(output_dir),
-            "--output", "%(id)s.%(ext)s",
-            url,
+            executable, "--ignore-config", "--no-cache-dir", "--no-warnings", "--no-progress",
+            "--no-playlist", "--no-part", "--no-write-info-json", "--no-write-thumbnail",
+            "--no-write-subs", "--no-write-auto-subs", "--max-filesize",
+            str(config.max_single_file_bytes), "--paths", str(output_dir),
+            "--output", "%(id)s.%(ext)s", url,
         ]
     return [
-        executable,
-        "--config-ignore",
-        "--no-mtime",
-        "--no-part",
-        "--directory", str(output_dir),
-        "--filename", "{num:>03}.{extension}",
-        url,
+        executable, "--config-ignore", "--no-mtime", "--no-part",
+        "--directory", str(output_dir), "--filename", "{num:>03}.{extension}", url,
     ]
 
 
@@ -145,10 +126,9 @@ def _inventory_assets(record_dir: Path, output_dir: Path, config: AcquisitionCon
             if total_bytes > config.max_total_bytes:
                 raise AcquisitionError("BYTE_QUOTA_EXCEEDED", "Extracted media exceeds the total byte quota")
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            relative_path = path.relative_to(record_dir).as_posix()
             assets.append({
                 "asset_id": "ICI-ASSET-" + digest[:16].upper(),
-                "relative_path": relative_path,
+                "relative_path": path.relative_to(record_dir).as_posix(),
                 "sha256": digest,
                 "mime_type": mime_type,
                 "byte_size": size,
@@ -181,10 +161,9 @@ def acquire_instagram_media(
         raise AcquisitionError("EXTRACTOR_OPT_IN_REQUIRED", "Unofficial extraction requires a separate explicit opt-in")
 
     selected = _select_adapter(record["content_type"], adapter)
-    executable_name = selected
-    executable = executable_resolver(executable_name)
+    executable = executable_resolver(selected)
     if not executable:
-        raise AcquisitionError("ADAPTER_UNAVAILABLE", f"{executable_name} is not installed; no installation was attempted")
+        raise AcquisitionError("ADAPTER_UNAVAILABLE", f"{selected} is not installed; no installation was attempted")
 
     limits = config or AcquisitionConfig()
     record_dir = path.parent.resolve()
@@ -198,12 +177,8 @@ def acquire_instagram_media(
     command = _build_command(selected, executable, record["source_url"], output_dir, limits)
     try:
         completed = runner(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=limits.timeout_seconds,
-            shell=False,
-            check=False,
+            command, capture_output=True, text=True, timeout=limits.timeout_seconds,
+            shell=False, check=False,
         )
     except subprocess.TimeoutExpired:
         record["acquisition_status"] = "FAIL"
