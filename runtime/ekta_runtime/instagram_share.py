@@ -7,6 +7,7 @@ from email.policy import default
 from urllib.parse import parse_qs, urlsplit
 
 from .instagram_urls import IntakeError, normalize_instagram_url
+from .instagram_intake import create_intake_record
 
 MAX_SHARE_BODY_BYTES = 64 * 1024
 _URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
@@ -66,3 +67,19 @@ def extract_instagram_url(fields: dict[str, str]) -> str:
         except (ValueError, IntakeError):
             continue
     raise ShareIntakeError("INSTAGRAM_URL_NOT_FOUND")
+
+
+def register_shared_instagram_url(fields: dict[str, str], archive_root: str):
+    """Create an ICI record from an Android share payload and mark its capture path."""
+    import json
+    from pathlib import Path
+
+    canonical_url = extract_instagram_url(fields)
+    record = create_intake_record(canonical_url, archive_root)
+    record_path = Path(archive_root).expanduser() / "instagram" / record["record_id"] / "record.json"
+    record["provenance"]["capture_method"] = "android-web-share-target"
+    record["provenance"]["share_target_version"] = "0.3.0"
+    temporary = record_path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temporary.replace(record_path)
+    return record
