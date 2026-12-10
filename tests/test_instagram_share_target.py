@@ -7,6 +7,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from ekta_runtime import api
+from ekta_runtime.instagram_intake import create_intake_record
 from ekta_runtime.instagram_share import (
     ShareIntakeError,
     extract_instagram_url,
@@ -118,7 +119,7 @@ def test_android_share_target_accepts_opaque_browser_navigation(tmp_path: Path, 
 
 def test_asset_download_is_record_scoped_and_loopback_only(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(api, "ICI_ARCHIVE_ROOT", tmp_path)
-    record = __import__("ekta_runtime.instagram_intake", fromlist=["create_intake_record"]).create_intake_record(
+    record = create_intake_record(
         "https://www.instagram.com/p/Asset123/", str(tmp_path)
     )
     record_dir = tmp_path / "instagram" / record["record_id"]
