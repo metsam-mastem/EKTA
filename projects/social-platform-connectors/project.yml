@@ -1,16 +1,16 @@
 schema_version: "1.0"
 project_id: "EKTA-PRJ-ESPC-0001"
 name: "EKTA Social Platform Connectors"
-version: "0.1.0"
-status: "implemented_foundation"
+version: "0.2.0"
+status: "implemented_security_foundation"
 repository: "metsam-mastem/EKTA"
 runtime:
   mode: "hybrid"
   targets: ["local", "android-termux", "linux", "remote-server"]
 security:
-  policy: "explicit_approval_for_mutations"
+  policy: "operation_bound_single_use_approval"
   secrets: ["TELEGRAM_BOT_TOKEN", "INSTAGRAM_ACCESS_TOKEN"]
-  storage: "environment_bootstrap_only"
+  storage: "optional_aes_256_gcm_vault"
 components:
   - id: "TGC"
     implementation: "ekta_runtime.social_connectors.TelegramConnector"
@@ -20,7 +20,13 @@ components:
     status: "implemented_v0.1_read_only"
   - id: "SCP"
     implementation: "ekta_runtime.social_connectors"
-    status: "implemented_v0.1"
+    status: "implemented_v0.2"
+  - id: "CV"
+    implementation: "ekta_runtime.security.SecretVault"
+    status: "implemented_aes_256_gcm"
+  - id: "APL"
+    implementation: "ekta_runtime.security.ApprovalLedger"
+    status: "implemented_sqlite_single_use"
 validation:
   unit_tests: "added"
   live_telegram: "NOT_RUN"
