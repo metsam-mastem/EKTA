@@ -25,6 +25,13 @@ Users commonly share Instagram URLs from the Android Instagram app. Requiring co
 - Public remote MCP endpoint: enables remote ChatGPT integration but requires a secured host, authentication, deployment approval and a compatible ChatGPT plan/surface.
 - Manual URL paste: simplest but creates unnecessary friction.
 
+## Platform behavior and references
+
+Android share integrations may place the shared URL in the `text` or `title` fields rather than the dedicated `url` field. The parser therefore inspects all three fields and validates candidates through the canonical Instagram URL parser. The PWA must be installed before it appears as a system share target.
+
+- Chrome for Developers: https://developer.chrome.com/docs/capabilities/web-apis/web-share-target
+- MDN `share_target` manifest reference: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/share_target
+
 ## Consequences
 
 - Android Chrome must support Web Share Target and the PWA must be installed.
