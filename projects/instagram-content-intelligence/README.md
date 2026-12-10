@@ -1,52 +1,70 @@
 # Instagram Content Intelligence (ICI)
 
 Subsystem ID: EKTA-ICI  
-Version: 0.1.0  
-Status: IMPLEMENTED for URL intake and local manifests only. Media acquisition and multimodal analysis adapters remain NOT RUN / planned.
+Version: 0.2.0  
+Status: IMPLEMENTED — URL intake, guarded local acquisition and local MCP interfaces; live Instagram acquisition and remote ChatGPT connectivity remain NOT RUN.
 
-ICI provides a reusable, local-first workflow for registering Instagram URLs, tracking permitted acquisition attempts, attaching user-provided media, preserving provenance, and preparing an AI analysis handoff. It is an EKTA subsystem under projects; it does not create a separate repository or duplicate EKTA taxonomy.
+ICI is a local-first ingestion and evidence-management subsystem under EKTA. It registers Instagram URLs, optionally acquires eligible post/Reel media through explicitly enabled external extractors, preserves provenance and hashes, and exposes media to compatible local multimodal agents through MCP. It does not create a separate repository or duplicate EKTA taxonomy.
 
-## Scope
+## Implemented capabilities
 
-- Accept Instagram post, Reel, Story, profile, and share URLs.
-- Normalize supported URLs and derive deterministic record IDs.
-- Create local JSON intake manifests without network access.
-- Track acquisition, analysis, rights, and asset states independently.
-- Define replaceable adapters for official Meta interfaces, user-assisted browser capture, optional open-source extractors, and direct file upload.
-- Prepare traceable evidence for ChatGPT or another multimodal model.
+- HTTPS Instagram URL validation and canonicalization.
+- Deterministic, idempotent local intake records.
+- Best-effort acquisition for individual post and Reel URLs through optional `gallery-dl` and `yt-dlp` executables.
+- Separate rights approval and unofficial-extractor opt-in gates.
+- Local media archive, file-count/byte quotas, MIME filtering, SHA-256 asset identities and acquisition manifest.
+- Optional stdio MCP server with URL registration, record inspection, acquisition, image return, bounded video-frame extraction and AI handoff tools.
+- Portable Agent Skill at `skills/instagram-content-ingestion/SKILL.md`.
 
-## Non-goals in v0.1
+## Explicit boundaries
 
-- No automated Instagram scraping or media download.
-- No credential, cookie, or session-token storage.
-- No bypass of authentication, access controls, rate limits, or private-account restrictions.
-- No automated publishing, commenting, following, or account actions.
-- No claim that a URL alone makes media available to ChatGPT.
+- No extractor installation, login, cookies, browser profiles, token storage, proxy rotation, stealth mode or access-control bypass.
+- No bulk profile or Story downloads in the initial acquisition slice.
+- No automated posting, commenting, following, messaging or account mutations.
+- No guarantee that unofficial extractors work for every URL or remain compatible with future Instagram changes.
+- No claim that a local MCP server automatically gives a remote ChatGPT session access to local files. Remote access requires a separately secured, reachable MCP host and is not deployed here.
+- No OCR/ASR pipeline or full-video model transfer yet; MCP can return images and representative video frames.
 
 ## Quick start
 
-From the EKTA repository root:
+Register a URL:
 
-    python tools/instagram_content_intake.py 'https://www.instagram.com/p/SHORTCODE/'
+```bash
+python tools/instagram_content_intake.py 'https://www.instagram.com/reel/SHORTCODE/'
+```
 
-The command writes .ekta/archive/instagram/<record-id>/record.json. To select another archive location:
+Find the resulting `record.json` path under `.ekta/archive/instagram/`. Install an extractor separately using its official project instructions, then run only after both approvals:
 
-    python tools/instagram_content_intake.py 'https://www.instagram.com/reel/SHORTCODE/' --archive-root ~/EKTA-DATA
+```bash
+python tools/instagram_content_acquire.py \
+  --record '.ekta/archive/instagram/ICI-REPLACE/record.json' \
+  --approve-rights-for-personal-analysis \
+  --enable-unofficial-extractor
+```
 
-This registers the link only. It does not fetch remote content.
+Optional MCP server:
+
+```bash
+python -m pip install -e ".[instagram-mcp]"
+python -m ekta_runtime.instagram_mcp
+```
 
 ## Documentation
 
-- Architecture and acquisition routing: ARCHITECTURE.md
-- Acquisition method assessment: ACQUISITION_METHODS.md
-- User operating guide: USER_GUIDE.md
-- Security, privacy, and rights controls: SECURITY_AND_RIGHTS.md
-- Intake record schema: schemas/intake-record.schema.json
+- [Architecture](ARCHITECTURE.md)
+- [Acquisition method assessment](ACQUISITION_METHODS.md)
+- [User guide](USER_GUIDE.md)
+- [Security, privacy and rights](SECURITY_AND_RIGHTS.md)
+- [Portable Agent Skill](skills/instagram-content-ingestion/SKILL.md)
+- [Intake record schema](schemas/intake-record.schema.json)
+- [Acquisition result schema](schemas/acquisition-result.schema.json)
 
 ## Verification
 
-Run:
+Run the focused tests:
 
-    python -m pytest tests/test_instagram_content_intake.py -q
+```bash
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
+```
 
-Status is limited to URL normalization and local manifest creation. External Instagram access, media extraction, OCR/ASR, and ChatGPT handoff have not been integration-tested.
+These tests use fake subprocess runners. They do not prove live Instagram extraction, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
