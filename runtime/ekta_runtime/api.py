@@ -12,12 +12,14 @@ from .repository import AtlasRepository
 from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
+from .embedded import EmbeddedWorkbench, EmbeddedDataError
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
 eid_repository = EIDRepository(DEFAULT_ROOT)
 workspace = Workspace(DEFAULT_ROOT)
 upds_registry = DocumentRegistry(DEFAULT_ROOT)
+embedded_workbench = EmbeddedWorkbench(DEFAULT_ROOT)
 
 app = FastAPI(
     title="EKTA Knowledge Runtime",
@@ -227,6 +229,13 @@ if CESA_PAGE.exists():
         return FileResponse(CESA_PAGE)
 
 
+EMBEDDED_PAGE = WEB_ROOT / "embedded.html"
+if EMBEDDED_PAGE.exists():
+    @app.get("/embedded", include_in_schema=False)
+    def embedded_home():
+        return FileResponse(EMBEDDED_PAGE)
+
+
 WORKSPACE_PAGE = WEB_ROOT / "workspace.html"
 if WORKSPACE_PAGE.exists():
     @app.get("/workspace", include_in_schema=False)
@@ -239,6 +248,59 @@ def workspace_download_backup(filename: str):
     if target.parent != workspace.backup_root.resolve() or target.suffix != ".zip" or not target.is_file():
         raise HTTPException(status_code=404, detail="Backup not found")
     return FileResponse(target, filename=target.name, media_type="application/zip")
+
+
+
+# HES Embedded Workbench — catalog and bounded behavioral demonstration.
+@app.get("/api/v1/hes/embedded/overview", tags=["hes-embedded"])
+def hes_embedded_overview() -> dict:
+    try:
+        return embedded_workbench.overview()
+    except EmbeddedDataError as exc:
+        raise HTTPException(status_code=503, detail="HES embedded catalog is invalid") from exc
+
+
+@app.get("/api/v1/hes/embedded/boards", tags=["hes-embedded"])
+def hes_embedded_boards() -> dict:
+    items = embedded_workbench.list_boards()
+    return {"items": items, "count": len(items)}
+
+
+@app.get("/api/v1/hes/embedded/boards/{board_id}", tags=["hes-embedded"])
+def hes_embedded_board(board_id: str) -> dict:
+    item = embedded_workbench.get_board(board_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="HES board profile not found")
+    return item
+
+
+@app.get("/api/v1/hes/embedded/experiments", tags=["hes-embedded"])
+def hes_embedded_experiments(category: str | None = Query(default=None, max_length=40)) -> dict:
+    items = embedded_workbench.list_experiments(category=category)
+    return {"items": items, "count": len(items)}
+
+
+@app.get("/api/v1/hes/embedded/experiments/{experiment_id}", tags=["hes-embedded"])
+def hes_embedded_experiment(experiment_id: str) -> dict:
+    item = embedded_workbench.get_experiment(experiment_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="HES experiment not found")
+    return item
+
+
+@app.post("/api/v1/hes/embedded/simulate/gpio", tags=["hes-embedded"])
+def hes_embedded_simulate_gpio(payload: dict) -> dict:
+    try:
+        board_id = str(payload.get("board_id", ""))
+        pin = str(payload.get("pin", ""))
+        value = payload.get("value")
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError("GPIO output value must be integer 0 or 1")
+        return embedded_workbench.simulate_gpio_output(board_id, pin, value)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc).strip("'")) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 # Plugin orchestration — read-only registry and deterministic plan preview.
