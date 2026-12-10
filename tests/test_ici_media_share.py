@@ -65,7 +65,7 @@ def test_media_share_parser_rejects_unsupported_or_mismatched_file(mime: str, pa
         parse_media_share_payload(content_type, body)
 
 
-def test_media_share_parser_requires_instagram_url_and_media_file():
+def test_media_share_parser_rejects_invalid_instagram_url_even_with_media():
     content_type, body = multipart_payload([
         ("url", "text/plain", "https://example.com/post", None),
         ("media", "image/jpeg", valid_jpeg(), "photo.jpg"),
@@ -137,3 +137,23 @@ def test_media_share_endpoint_preserves_url_only_compatibility(tmp_path: Path, m
     )
     assert record["source_url"] == "https://www.instagram.com/p/Media128/"
     assert record.get("assets", []) == []
+
+
+def test_media_share_parser_enforces_per_file_size_limit():
+    content_type, body = multipart_payload([
+        ("url", "text/plain", "https://www.instagram.com/p/Media129/", None),
+        ("media", "image/jpeg", b"\\xff\\xd8\\xff" + b"x" * (20 * 1024 * 1024), "large.jpg"),
+    ])
+    with pytest.raises(MediaShareError, match="INVALID_MEDIA_FILE_SIZE"):
+        parse_media_share_payload(content_type, body)
+
+
+def test_media_share_parser_enforces_file_count_limit():
+    parts = [("url", "text/plain", "https://www.instagram.com/p/Media130/", None)]
+    parts.extend(
+        ("media", "image/jpeg", valid_jpeg(), f"photo-{index}.jpg")
+        for index in range(9)
+    )
+    content_type, body = multipart_payload(parts)
+    with pytest.raises(MediaShareError, match="TOO_MANY_MEDIA_FILES"):
+        parse_media_share_payload(content_type, body)
