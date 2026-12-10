@@ -20,7 +20,7 @@ class OAuthStateStoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             store = OAuthStateStore(Path(directory) / "oauth.sqlite3")
             state = store.issue(app_id="app-1", redirect_uri="https://localhost/callback")
-            with self.assertRaises(ApprovalRejected):
+            with self.assertRaises(OAuthError):
                 store.consume(state, app_id="app-1", redirect_uri="https://evil.example/callback")
             store.consume(state, app_id="app-1", redirect_uri="https://localhost/callback")
 
@@ -93,7 +93,7 @@ class InstagramOAuthFlowTests(unittest.TestCase):
         self.assertEqual(self.oauth.get_calls[-1][1]["grant_type"], "ig_refresh_token")
 
     def test_invalid_state_does_not_exchange_code(self):
-        with self.assertRaises(ApprovalRejected):
+        with self.assertRaises(OAuthError):
             self.oauth.complete_callback(state="forged-state", code="one-time-code")
         self.assertEqual(self.oauth.form_calls, [])
 
