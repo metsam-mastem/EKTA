@@ -77,6 +77,8 @@ A local MCP server can provide media to a compatible local agent. It does not au
 
 Use `prepare_instagram_ai_handoff` to retrieve source URL, record status, asset IDs, file hashes, local paths and an analysis instruction. Ask the agent to separate visible/audio evidence from interpretation, preserve asset IDs and identify uncertain claims.
 
+For ChatGPT mobile, open the local ICI record page after acquisition and use the media links under the record to download the image/video files. Then attach the downloaded files to the ChatGPT conversation. This is an explicit file handoff; the ChatGPT app does not directly read the Termux archive. For a Reel, use representative frames or screenshots if the chat surface does not accept or analyze the video file.
+
 Keep `record.json`, `acquisition.json`, original assets and analysis outputs together. The archive is local and is not committed to Git.
 
 ## 7. Supported scope and failures
