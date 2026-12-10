@@ -107,9 +107,33 @@ def test_media_share_endpoint_is_loopback_only_and_stores_media(tmp_path: Path, 
     record = json.loads(record_path.read_text(encoding="utf-8"))
     assert record["media_intake"]["file_count"] == 1
     assert len(record["assets"]) == 1
+    asset = record["assets"][0]
+    download = local.get(f"/api/v1/ici/records/{record_id}/assets/{asset['asset_id']}")
+    assert download.status_code == 200
+    assert download.content == valid_jpeg()
 
     remote = TestClient(api.app, client=("10.0.0.4", 12345))
     blocked = remote.post(
         "/ici/share-media", content=body, headers={"content-type": content_type},
     )
     assert blocked.status_code == 403
+
+
+def test_media_share_endpoint_preserves_url_only_compatibility(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(api, "ICI_ARCHIVE_ROOT", tmp_path)
+    api.app.state.ici_archive_root = tmp_path
+    content_type, body = multipart_payload([
+        ("url", "text/plain", "https://www.instagram.com/p/Media128/", None),
+    ])
+    client = TestClient(api.app, client=("127.0.0.1", 12345))
+    response = client.post(
+        "/ici/share-media", content=body,
+        headers={"content-type": content_type}, follow_redirects=False,
+    )
+    assert response.status_code == 303
+    record_id = response.headers["location"].split("record_id=", 1)[1]
+    record = json.loads(
+        (tmp_path / "instagram" / record_id / "record.json").read_text(encoding="utf-8")
+    )
+    assert record["source_url"] == "https://www.instagram.com/p/Media128/"
+    assert record.get("assets", []) == []
