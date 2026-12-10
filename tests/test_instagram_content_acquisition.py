@@ -80,6 +80,13 @@ def test_reel_uses_ytdlp_and_writes_hashed_asset_manifest(tmp_path: Path):
     assert kwargs["shell"] is False
     assert kwargs["timeout"] > 0
     assert not any(item in {"--cookies", "--cookies-from-browser", "--proxy"} for item in args)
+    from jsonschema import Draft202012Validator
+
+    acquisition_schema = json.loads(Path("projects/instagram-content-intelligence/schemas/acquisition-result.schema.json").read_text(encoding="utf-8"))
+    intake_schema = json.loads(Path("projects/instagram-content-intelligence/schemas/intake-record.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(acquisition_schema)
+    Draft202012Validator(acquisition_schema).validate(json.loads((record_path.parent / "acquisition.json").read_text(encoding="utf-8")))
+    Draft202012Validator(intake_schema).validate(json.loads(record_path.read_text(encoding="utf-8")))
 
 
 def test_post_uses_gallery_dl(tmp_path: Path):
@@ -140,6 +147,7 @@ def test_extractor_failure_does_not_claim_media_present(tmp_path: Path):
     record = json.loads(record_path.read_text(encoding="utf-8"))
     assert record["acquisition_status"] == "FAIL"
     assert record["media_status"] == "NOT_PRESENT"
+    assert not (record_path.parent / "assets").exists()
 
 
 def test_file_quota_is_enforced(tmp_path: Path):
