@@ -41,8 +41,14 @@ class EmbeddedWorkbenchTests(unittest.TestCase):
         self.assertEqual(pins["PB0/ICP1"], 14)
         self.assertEqual(pins["PB5/SCK"], 19)
 
-    def test_gpio_behavioral_demo_is_explicitly_non_physical(self):
+    def test_strapping_pin_warning_and_safe_default(self):
         result = self.workbench.simulate_gpio_output("esp32-devkit-v1-wroom32", "GPIO2", 1)
+        self.assertTrue(any("Strapping pin" in warning for warning in result["warnings"]))
+        page = (ROOT / "runtime" / "web" / "embedded.html").read_text(encoding="utf-8")
+        self.assertIn('const preferred=outs.find(p=>p.name==="GPIO18")', page)
+
+    def test_gpio_behavioral_demo_is_explicitly_non_physical(self):
+        result = self.workbench.simulate_gpio_output("esp32-devkit-v1-wroom32", "GPIO18", 1)
         self.assertEqual(result["modeled_voltage_v"], 3.3)
         self.assertFalse(result["physical_hardware_accessed"])
         self.assertEqual(result["execution_mode"], "BEHAVIORAL_DEMO")
