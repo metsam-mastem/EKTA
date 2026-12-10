@@ -1,17 +1,17 @@
-# ICI User Guide (v0.3)
+# ICI User Guide (v0.4)
 
 ## 1. Android Share Sheet integration
 
-The ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs into the local EKTA archive; it does not download the media automatically.
+The ICI Share Target is a Progressive Web App (PWA) intended for Android Chrome. It registers shared Instagram URLs and, when the Android share payload includes supported media files, stores those files in the local EKTA archive. URL-only shares remain supported.
 
 1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.
 2. From the EKTA repository root, start the local server: `bash tools/start_ici_local.sh`.
 3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.
 4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).
 5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.
-6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.
+6. The share target validates the URL and stores a record under `.ekta/archive/`. If the share payload includes image/video files, supported files are attached under that record's `assets/` directory and indexed with SHA-256.
 
-The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Android Chrome supports this feature; Firefox for Android and Safari do not.
+The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. v0.4 accepts JPEG, PNG, WebP, GIF, AVIF, MP4, WebM and QuickTime files. Request body maximum is 25 MiB, each file maximum is 20 MiB, and up to eight files are accepted. Files are signature-checked; unsupported or mismatched content is rejected. Keep the Termux runtime active while sharing. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Android Chrome supports this feature; Firefox for Android and Safari do not.
 
 ## 2. Register an Instagram URL
 
@@ -93,7 +93,7 @@ Keep `record.json`, `acquisition.json`, original assets and analysis outputs tog
 ## 8. Tests
 
 ```bash
-python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py tests/test_ici_media_share.py -q
 ```
 
 Tests use fake subprocess runners and do not contact Instagram. Live provider tests, MCP client interoperability, OCR/ASR and remote ChatGPT connectivity remain NOT RUN.
