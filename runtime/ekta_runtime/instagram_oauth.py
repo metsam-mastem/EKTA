@@ -159,7 +159,7 @@ class InstagramLoginOAuth:
             raise OAuthError("Instagram OAuth endpoint returned invalid JSON") from None
         if not isinstance(result, dict):
             raise OAuthError("Instagram OAuth endpoint returned an invalid response")
-        if "error" in result or "error_message" in result:
+        if "error" in result or "error_message" in result or "error_type" in result:
             raise OAuthError("Instagram OAuth endpoint rejected the request")
         return result
 
@@ -248,17 +248,19 @@ class InstagramLoginOAuth:
             raise OAuthError("Instagram long-lived token exchange failed")
         expires_in = self._expires_in(long_payload)
         expires_at = int(time.time()) + expires_in
-        self.vault.set_secret("instagram.access_token", long_token)
-        self.vault.set_secret("instagram.user_id", str(user_id))
-        self.vault.set_secret("instagram.token_expires_at", str(expires_at))
         permissions = short_payload.get("permissions", [])
         if isinstance(permissions, str):
             permissions = [p for p in permissions.split(",") if p]
+        stored = {
+            "instagram.access_token": long_token,
+            "instagram.user_id": str(user_id),
+            "instagram.token_expires_at": str(expires_at),
+        }
         if isinstance(permissions, list):
-            self.vault.set_secret(
-                "instagram.granted_permissions",
-                json.dumps(permissions, separators=(",", ":")),
+            stored["instagram.granted_permissions"] = json.dumps(
+                permissions, separators=(",", ":")
             )
+        self.vault.set_secrets(stored)
         return {"user_id": str(user_id), "expires_in": expires_in,
                 "expires_at": expires_at, "permissions": permissions}
 
@@ -273,6 +275,5 @@ class InstagramLoginOAuth:
             raise OAuthError("Instagram token refresh failed")
         expires_in = self._expires_in(payload)
         expires_at = int(time.time()) + expires_in
-        self.vault.set_secret("instagram.access_token", token)
-        self.vault.set_secret("instagram.token_expires_at", str(expires_at))
+        self.vault.set_secrets({"instagram.access_token": token, "instagram.token_expires_at": str(expires_at)})
         return {"expires_in": expires_in, "expires_at": expires_at}
