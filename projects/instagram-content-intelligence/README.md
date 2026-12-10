@@ -16,7 +16,8 @@ ICI is a local-first ingestion and evidence-management subsystem under EKTA. It 
 - Optional stdio MCP server with URL registration, record inspection, acquisition, image return, bounded video-frame extraction and AI handoff tools.
 - Portable Agent Skill at `skills/instagram-content-ingestion/SKILL.md`.
 - Android-installable PWA Share Target that receives Instagram links from the Android share sheet and registers them through a loopback-only runtime endpoint.
-- Local record inspection endpoint and service-worker-backed app shell.
+- Local record inspection and loopback-only asset-download endpoints with record-scoped path validation.
+- PWA record view exposes archived media as downloadable files for explicit upload to ChatGPT or other tools.
 
 ## Explicit boundaries
 
