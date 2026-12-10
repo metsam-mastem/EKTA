@@ -114,3 +114,58 @@ def test_android_share_target_accepts_opaque_browser_navigation(tmp_path: Path, 
         follow_redirects=False,
     )
     assert response.status_code == 303
+
+
+def test_asset_download_is_record_scoped_and_loopback_only(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(api, "ICI_ARCHIVE_ROOT", tmp_path)
+    record = __import__("ekta_runtime.instagram_intake", fromlist=["create_intake_record"]).create_intake_record(
+        "https://www.instagram.com/p/Asset123/", str(tmp_path)
+    )
+    record_dir = tmp_path / "instagram" / record["record_id"]
+    asset_dir = record_dir / "assets"
+    asset_dir.mkdir()
+    payload = b"\xff\xd8\xfftest-jpeg"
+    (asset_dir / "slide-001.jpg").write_bytes(payload)
+    asset_id = "ICI-ASSET-" + "A" * 16
+    record["assets"] = [{
+        "asset_id": asset_id,
+        "relative_path": "assets/slide-001.jpg",
+        "sha256": "a" * 64,
+        "mime_type": "image/jpeg",
+        "byte_size": len(payload),
+        "rights_status": "AUTHORIZED",
+    }]
+    (record_dir / "record.json").write_text(json.dumps(record), encoding="utf-8")
+
+    client = TestClient(api.app, client=("127.0.0.1", 12345))
+    response = client.get(f"/api/v1/ici/records/{record['record_id']}/assets/{asset_id}")
+    assert response.status_code == 200
+    assert response.content == payload
+    assert response.headers["content-type"].startswith("image/jpeg")
+
+    remote = TestClient(api.app, client=("10.0.0.9", 12345))
+    blocked = remote.get(f"/api/v1/ici/records/{record['record_id']}/assets/{asset_id}")
+    assert blocked.status_code == 403
+
+
+def test_asset_download_rejects_path_escape(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(api, "ICI_ARCHIVE_ROOT", tmp_path)
+    record = __import__("ekta_runtime.instagram_intake", fromlist=["create_intake_record"]).create_intake_record(
+        "https://www.instagram.com/p/Escape123/", str(tmp_path)
+    )
+    record_dir = tmp_path / "instagram" / record["record_id"]
+    outside = tmp_path / "outside.jpg"
+    outside.write_bytes(b"not-inside-record")
+    asset_id = "ICI-ASSET-" + "B" * 16
+    record["assets"] = [{
+        "asset_id": asset_id,
+        "relative_path": "../../outside.jpg",
+        "sha256": "b" * 64,
+        "mime_type": "image/jpeg",
+        "byte_size": outside.stat().st_size,
+        "rights_status": "AUTHORIZED",
+    }]
+    (record_dir / "record.json").write_text(json.dumps(record), encoding="utf-8")
+    client = TestClient(api.app, client=("127.0.0.1", 12345))
+    response = client.get(f"/api/v1/ici/records/{record['record_id']}/assets/{asset_id}")
+    assert response.status_code == 404
