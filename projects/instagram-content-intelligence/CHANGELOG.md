@@ -17,6 +17,7 @@
 - Added Android Web Share Target PWA for Instagram URLs.
 - Added bounded multipart and URL-encoded share payload parsing.
 - Added loopback-only share intake and record-inspection API routes.
+- Added 192px and 512px PWA raster icons and manifest install metadata.
 - Added same-origin / Fetch Metadata checks and Android PWA app shell.
 - Added API and parser tests; physical Android share-sheet validation remains NOT RUN.
 - Documented the boundary between local MCP and remote ChatGPT connectivity.
