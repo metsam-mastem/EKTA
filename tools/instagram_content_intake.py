@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic, local-first Instagram URL intake for EKTA.
-
-This module registers a URL and creates a provenance-bearing manifest. It does
-not fetch Instagram pages or media; acquisition is a separate, policy-aware step.
-"""
+"""Deterministic, local-first Instagram URL intake for EKTA."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +8,10 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+RUNTIME_PATH = Path(__file__).resolve().parents[1] / "runtime"
+if str(RUNTIME_PATH) not in sys.path:
+    sys.path.insert(0, str(RUNTIME_PATH))
 
 from ekta_runtime.instagram_urls import IntakeError, normalize_instagram_url
 
