@@ -1,8 +1,10 @@
 """Local-first, approval-gated clients for official social platform APIs."""
 from __future__ import annotations
-import json, os, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, urllib.error, urllib.parse, urllib.request
 from dataclasses import dataclass
 from typing import Any, Mapping
+
+from .security import ApprovalLedger
 
 class ConnectorError(RuntimeError): pass
 class ConfigurationError(ConnectorError): pass
@@ -54,14 +56,41 @@ class TelegramConnector(_JsonHTTPClient):
         result=self._request("POST" if data is not None else "GET",f"bot{self._token}/{method}",params=params,data=data)
         if result.get("ok") is not True: raise ProviderAPIError("Telegram API reported an unsuccessful operation")
         return result
+    @property
+    def account_fingerprint(self):
+        return hashlib.sha256(self._token.encode("utf-8")).hexdigest()
     def get_me(self): return self._call("getMe")
     def get_updates(self,*,offset:int|None=None,timeout:int=0):
         if not 0<=timeout<=50: raise ConfigurationError("Telegram long-poll timeout must be 0..50")
         return self._call("getUpdates",params={"offset":offset,"timeout":timeout})
-    def send_message(self,*,chat_id:str|int,text:str,approved:bool=False):
-        if not str(chat_id).strip() or not text.strip(): raise ConfigurationError("chat_id and text are required")
-        if len(text)>4096: raise ConfigurationError("Telegram message exceeds 4096 characters")
-        return self._call("sendMessage",data={"chat_id":chat_id,"text":text},approved=approved)
+    def create_send_approval(self, ledger: ApprovalLedger, *, chat_id: str | int,
+                             text: str, requester: str, ttl_seconds: int = 120) -> str:
+        if not str(chat_id).strip() or not text.strip():
+            raise ConfigurationError("chat_id and text are required")
+        if len(text) > 4096:
+            raise ConfigurationError("Telegram message exceeds 4096 characters")
+        payload = {"chat_id": chat_id, "text": text}
+        return ledger.issue(
+            provider="telegram", account_id=self.account_fingerprint,
+            operation="sendMessage", resource=f"chat:{chat_id}",
+            payload=payload, requester=requester, ttl_seconds=ttl_seconds,
+        )
+    def send_message(self, *, chat_id: str | int, text: str,
+                     approval_ledger: ApprovalLedger | None = None,
+                     approval_token: str | None = None, requester: str | None = None):
+        if not str(chat_id).strip() or not text.strip():
+            raise ConfigurationError("chat_id and text are required")
+        if len(text) > 4096:
+            raise ConfigurationError("Telegram message exceeds 4096 characters")
+        if approval_ledger is None or not approval_token or not requester:
+            raise ApprovalRequired("A scoped, unexpired, single-use approval is required")
+        payload = {"chat_id": chat_id, "text": text}
+        approval_ledger.consume(
+            approval_token, provider="telegram", account_id=self.account_fingerprint,
+            operation="sendMessage", resource=f"chat:{chat_id}",
+            payload=payload, requester=requester,
+        )
+        return self._call("sendMessage", data=payload, approved=True)
 
 class InstagramConnector(_JsonHTTPClient):
     BASE_URL="https://graph.facebook.com"
