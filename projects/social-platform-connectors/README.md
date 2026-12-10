@@ -1,5 +1,7 @@
 # EKTA Social Platform Connectors (ESPC)
 
+Project ID: EKTA-PRJ-ESPC-0001
+
 Version 0.3.0 | Project ID: EKTA-PRJ-ESPC-0001  
 Status: IMPLEMENTED — OAuth core and security foundation added; automated workflow verification pending; live provider validation NOT RUN.
 
