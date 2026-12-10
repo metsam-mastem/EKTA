@@ -103,6 +103,14 @@
       "items": {
         "type": "string"
       }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HES-SRC-[0-9]{3}$"
+      },
+      "uniqueItems": true
     }
   }
 }
