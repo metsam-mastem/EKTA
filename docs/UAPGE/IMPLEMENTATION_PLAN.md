@@ -9,8 +9,9 @@
 - [x] Define subsystem boundary and relationship to JAF.
 - [x] Define project charter, architecture, pack specification, security model and target build matrix.
 - [x] Add versioned project and pack schemas.
-- [ ] Link subsystem from repository navigation and integration map.
-- [ ] Add schema/contract tests and CI validation.
+- [x] Link subsystem from repository navigation and integration map.
+- [x] Add schema contract tests in `tests/test_uapge_schemas.py`.
+- [ ] Observe exact-head CI and confirm the schema tests execute successfully.
 
 ## Phase 1 — Safe intake and deterministic inspection
 
