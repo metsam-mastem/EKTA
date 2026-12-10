@@ -1106,3 +1106,21 @@ EID v0.2.0 is merged on main at `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`; main
 The EID case store is read-only through the API. Keep EID-CASE-0001 AMBIGUOUS until primary manufacturer evidence and discriminating package/marking observations resolve the candidate. Do not infer pinout or electrical ratings from a partial top-mark alone.
 
 The semiconductor atlas currently indexes 35 canonical concept records through EKTA-CON-000035. Continue source-backed, variant-specific coverage; preserve exact manufacturer, package, datasheet revision, lifecycle and evidence provenance.
+
+## 2026-12-10 — UAPGE integration handoff
+
+UAPGE 0.1.0 is proposed as EKTA's cross-platform application intake, pack specification, route-planning and distribution subsystem. Review the current draft at [PR #75](https://github.com/metsam-mastem/EKTA/pull/75).
+
+Entry points:
+- `docs/UAPGE/README.md`
+- `docs/UAPGE/ARCHITECTURE.md`
+- `docs/UAPGE/PACK_SPECIFICATION.md`
+- `docs/UAPGE/BUILD_MATRIX.md`
+- `docs/UAPGE/SECURITY_MODEL.md`
+- `schemas/uapge-pack.schema.json`
+- `schemas/uapge-project.schema.json`
+- `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md`
+
+Integration boundary: UAPGE owns cross-platform intake, pack contracts and target routing; JARYAN Android Forge remains the Android-specific subsystem. Do not duplicate JAF's Android manifest, CLI or runtime. The prior standalone UAPGE prototype was reviewed but not imported because output replacement, source mutation and process-execution controls require remediation.
+
+PR #75 is DRAFT / OPEN / NOT MERGED. The branch is 20 commits ahead and 0 behind main at the recorded comparison; changed paths are additive (17 files, 673 additions, 0 deletions before the final test-harness adjustment). Exact-head CI and UAPGE test execution remain NOT RUN. Native APK/EXE builds, installers, portable packaging, signing, device installation and publishing are not verified or implemented by this foundation.
