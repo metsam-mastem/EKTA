@@ -139,12 +139,25 @@ class SecretVault:
             if temp.exists():
                 temp.unlink()
 
-    def set_secret(self, name: str, value: str) -> None:
+    def set_secrets(self, values: Mapping[str, str]) -> None:
         self._ensure_unlocked()
-        if not name or not isinstance(name, str) or not isinstance(value, str) or not value:
-            raise ValueError("Secret name and value must be non-empty strings")
-        self._secrets[name] = value
-        self._save()
+        if not isinstance(values, Mapping) or not values:
+            raise ValueError("At least one secret is required")
+        if not all(
+            isinstance(name, str) and name.strip() and isinstance(value, str) and value
+            for name, value in values.items()
+        ):
+            raise ValueError("Secret names and values must be non-empty strings")
+        previous = dict(self._secrets)
+        self._secrets.update(values)
+        try:
+            self._save()
+        except Exception:
+            self._secrets = previous
+            raise
+
+    def set_secret(self, name: str, value: str) -> None:
+        self.set_secrets({name: value})
 
     def get_secret(self, name: str) -> str:
         self._ensure_unlocked()
