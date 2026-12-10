@@ -31,7 +31,6 @@ app = FastAPI(
     version="0.2.0",
     description="Local-first EKTA workbench with safe staged workspace operations.",
 )
-app.state.ici_archive_root = ICI_ARCHIVE_ROOT
 app.include_router(ici_media_share_router)
 
 
@@ -43,6 +42,7 @@ def health() -> dict:
 
 ICI_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "ici"
 ICI_ARCHIVE_ROOT = DEFAULT_ROOT / ".ekta" / "archive"
+app.state.ici_archive_root = ICI_ARCHIVE_ROOT
 ICI_RECORD_ID_RE = re.compile(r"^ICI-[A-F0-9]{16}$")
 ICI_ASSET_ID_RE = re.compile(r"^ICI-ASSET-[A-F0-9]{16}$")
 
