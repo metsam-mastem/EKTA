@@ -420,6 +420,19 @@ EKTA includes a governed electronics initiative for component, module and device
 
 Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md) · EID browser workbench route: `/eid`. EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.
 
+## Universal Knowledge Atlas (UKA)
+
+EKTA is extending its engineering knowledge foundation into a universal, evidence-aware atlas for sciences, humanities, arts, engineering, industry, services, practical skills and situated knowledge. This is an additive layer: the existing 26 engineering territories and canonical registries remain intact.
+
+- [Universal Knowledge Atlas](docs/UNIVERSAL_KNOWLEDGE_ATLAS/README.md)
+- [Implementation Plan](docs/UNIVERSAL_KNOWLEDGE_ATLAS/IMPLEMENTATION_PLAN.md)
+- [Core Glossary](docs/UNIVERSAL_KNOWLEDGE_ATLAS/GLOSSARY.md)
+- [Roadmap and Acceptance Gates](docs/UNIVERSAL_KNOWLEDGE_ATLAS/ROADMAP.md)
+
+**Maturity:** architecture and roadmap proposal; universal corpus population and runtime integration are subsequent implementation phases.
+
+---
+
 ## Integrated engineering foundations
 
 The following bounded foundations are now present on the integration branch. Each retains its own maturity and verification limits; inclusion does not imply full product completion.
