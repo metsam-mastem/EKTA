@@ -114,6 +114,11 @@ class InstagramLoginOAuth:
         embed = urllib.parse.urlsplit(embed_url)
         if embed.scheme != "https" or embed.hostname not in self.AUTH_HOSTS:
             raise ValueError("embed_url must be an HTTPS Instagram Business Login URL")
+        embed_query = dict(urllib.parse.parse_qsl(embed.query, keep_blank_values=True))
+        if embed_query.get("client_id") and embed_query["client_id"] != app_id:
+            raise ValueError("Business Login Embed URL app ID does not match app_id")
+        if embed_query.get("redirect_uri") and embed_query["redirect_uri"] != redirect_uri:
+            raise ValueError("Business Login Embed URL redirect URI does not match redirect_uri")
         if not 0 < timeout_seconds <= 60:
             raise ValueError("timeout_seconds must be > 0 and <= 60")
         self.app_id = app_id.strip()
