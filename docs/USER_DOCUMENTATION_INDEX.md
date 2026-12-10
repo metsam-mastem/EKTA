@@ -143,3 +143,11 @@
 - [System architecture map (Mermaid)](EKTA_UNIVERSE/SYSTEM_MAP.mmd)
 
 **Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
+
+
+## اتصال‌های خارجی
+
+| هدف | مستندات |
+|---|---|
+| اتصال ربات تلگرام، دریافت پیام و ارسال تأییدشده | [Telegram Connector 0.1](integrations/TELEGRAM_CONNECTOR/README.md) |
+| راه‌اندازی و استفاده از Telegram Connector در Termux | [راهنمای کاربری تلگرام](integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md) |
