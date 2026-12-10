@@ -5,11 +5,19 @@
 
 این صفحه نقطه شروع رسمی استفاده از EKTA است. برای نصب، راه‌اندازی و استفاده از برنامه، نیازی به مکالمه قبلی، حساب ChatGPT یا حافظه یک دستیار هوش مصنوعی نیست.
 
-## اطلس مهندسی نیمه‌رسانا، پردازنده و میکروکنترلر
+## EKTA Social Platform Connectors (ESPC)
 
-برای شناسایی قطعات ناشناخته، طبقه‌بندی خانواده‌های IC، مطالعه پردازنده‌ها و MCUها از نسل‌های تاریخی تا معاصر، بررسی چیپست‌ها و مستندسازی شواهد، از [Semiconductor, Processor & Microcontroller Atlas](semiconductor-atlas/README.md) شروع کنید.
+برای اتصال برنامه‌ای به Telegram Bot API و Instagram Graph API از [راهنمای ESPC](../projects/social-platform-connectors/README.md) شروع کنید.
 
-این مجموعه اکنون ۱۶ سند تخصصی درباره دامنه و Taxonomy، شناسایی قطعه ناشناخته، خانواده‌های قطعات، تاریخچه و Lineage پردازنده‌ها، معماری ISA و Microarchitecture، Package و Marking، استخراج Datasheet، آزمون آزمایشگاهی، سازگاری و Obsolescence، ساخت نیمه‌رسانا، سنجش پوشش و کاتالوگ‌های قطعات دارد. همچنین ۳۵ شناسنامه canonical شامل مفاهیم IC/MPU/MCU/SoC، خانواده‌های حافظه، منطق، آنالوگ، چیپست و PLD و نمونه‌های مستند پردازنده، میکروکنترلر، حافظه، قطعات آنالوگ، منطقی و نیمه‌رساناهای گسسته به دانشنامه افزوده شده‌اند. پوشش کامل همه شماره‌قطعات یا تأیید آزمایشگاهی ادعا نمی‌شود.
+| هدف | سند |
+|---|---|
+| معماری TGC و IGC | [Architecture](../projects/social-platform-connectors/ARCHITECTURE.md) |
+| مدیریت اعتبارنامه و سیاست تأیید | [Security](../projects/social-platform-connectors/SECURITY.md) |
+| نصب و استفاده کاربر | [User Guide](../projects/social-platform-connectors/USER_GUIDE.md) |
+| قابلیت‌های نسخه و محدودیت API | [Capability Matrix](../projects/social-platform-connectors/CAPABILITY_MATRIX.md) |
+| عملیات و عیب‌یابی | [Operations](../projects/social-platform-connectors/OPERATIONS.md) |
+
+**وضعیت نسخه 0.1.0:** اتصال پایه Telegram و خواندن پروفایل/رسانه Instagram پیاده‌سازی شده است. ارسال پیام Telegram نیازمند تأیید صریح است. انتشار محتوا در Instagram، OAuth، Webhook، MCP، REST service و اجرای دائمی هنوز پیاده‌سازی نشده‌اند. آزمون واقعی حساب‌های ارائه‌دهنده NOT RUN است.
 
 ## معماری یکپارچه مخزن
 
@@ -35,111 +43,6 @@
 | رفع خطاهای رایج | [Troubleshooting](TROUBLESHOOTING.md) |
 | ادامه توسعه توسط انسان یا AI Agent | [Agent Onboarding](AGENT_ONBOARDING.md) |
 
-## وضعیت قابلیت‌ها در Runtime 0.2 + Workspace 0.4
-
-| قابلیت | وضعیت |
-|---|---|
-| اجرای محلی Python | پیاده‌سازی شده |
-| رابط فارسی و RTL | پیاده‌سازی شده |
-| جست‌وجوی واژگانی در مفاهیم و اسناد منتخب | پیاده‌سازی شده |
-| عبارت دقیق، هشتگ و فیلترهای فیلدی | پیاده‌سازی شده |
-| فیلتر قلمرو، حوزه، لایه، نوع، وضعیت و نوع نتیجه | پیاده‌سازی شده |
-| مشاهده جزئیات مفهوم و سند | پیاده‌سازی شده |
-| API کاوشگر خواندنی و OpenAPI | پیاده‌سازی شده |
-| API میزکار برای staging/draft/backup | پیاده‌سازی شده؛ بدون نوشتن canonical |
-| خروجی JSON گراف | پیاده‌سازی شده؛ پوشش روابط ناقص است |
-| Import متنی Markdown/YAML/JSON به ناحیه staging با سقف ۱ MiB | پیاده‌سازی شده؛ بدون نوشتن canonical |
-| ویرایشگر پیش‌نویس جدا از canonical | پیاده‌سازی شده؛ انتشار دستی است |
-| جست‌وجوی معنایی یا AI | وجود ندارد |
-| ورود مستقیم PDF، Word، تصویر، صوت یا ویدئو | وجود ندارد |
-| حساب کاربری، فضای ابری و همگام‌سازی چندکاربره | وجود ندارد |
-| خودآزمایی و راه‌اندازی اولیه | پیاده‌سازی شده |
-| پشتیبان ZIP و پیش‌نمایش بازیابی | پیاده‌سازی شده؛ بازیابی خودکار وجود ندارد |
-| مرکز مستندات Markdown | پیاده‌سازی شده |
-| نصب‌کننده یک‌کلیکی یا APK | وجود ندارد |
-
-## قراردادهای مهم
-
-- مخزن Git منبع اصلی و قابل بازیابی پروژه است.
-- کاوشگر نسخه 0.2 خواندنی است؛ Workspace 0.4 امکان Import staging و Draft محلی دارد، اما canonical را مستقیماً تغییر نمی‌دهد.
-- جست‌وجو واژگانی و قطعی است، نه معنایی.
-- فقط مسیرهای تعریف‌شده در کد ایندکس می‌شوند؛ کل دیسک اسکن نمی‌شود.
-- مجوز مخزن هنوز تعیین نشده است؛ عمومی بودن مخزن به معنی مجوز بازاستفاده نیست.
-- قابلیت‌های Roadmap را قابلیت موجود تلقی نکنید.
-
 ## نگهداری مستندات
 
 نسخه محصول و نسخه مستندات مستقل‌اند. هر انتشار باید CHANGELOG، فهرست مستندات، راهنمای نصب/کاربری در صورت تغییر رفتار، Context Continuity و آزمون‌های مرتبط را به‌روز کند.
-
-اگر رفتار نسخه نصب‌شده با این راهنما متفاوت است، ابتدا Commit یا نسخه نصب‌شده را مشخص و مستندات همان نسخه را بررسی کنید.
-
-## شناسایی قطعات الکترونیکی و نیمه‌رسانا
-
-- [EID — منشور و راهنمای شناسایی قطعات](../encyclopedia/electronics/eid/README.md)
-- [EID — میزکار تعاملی محلی](../runtime/web/eid.html)؛ در اجرای Runtime از مسیر `/eid` در دسترس است.
-- [پرونده نمونه 7N60C](../encyclopedia/electronics/eid/cases/EID-CASE-0001-7N60C.md)؛ وضعیت هویت همچنان AMBIGUOUS است.
-- [اطلس نیمه‌رسانا، پردازنده و میکروکنترلر](semiconductor-atlas/README.md)
-- [کاتالوگ نمونه قطعات مستند](semiconductor-atlas/15_REPRESENTATIVE_DEVICE_CATALOG.md)
-- [کاتالوگ توسعه‌یافته قطعات](semiconductor-atlas/16_EXTENDED_COMPONENT_CATALOG.md)
-
-## میزکار محاسبات هندسی و مهندسی CESA
-
-- [ورود به CESA Workbench](../runtime/web/cesa.html)؛ در اجرای محلی Runtime از مسیر `/cesa` قابل دسترسی است.
-- ابزارهای نسخهٔ اولیه: بردارهای سه‌بعدی، تبدیل واحد، تبدیل مختصات ۴×۴، منحنی Bézier، تقاطع پرتو و صفحه و تحلیل طیف DFT برای سیگنال کوتاه.
-- محاسبات این محیط در مرورگر انجام می‌شود و به Runtime یا داده‌های canonical چیزی نمی‌نویسد.
-
-## اطلس‌ها و محیط‌های مهندسی تکمیلی
-
-| هدف | سند |
-|---|---|
-| مدل ریاضی، اشیای ریاضی و چارچوب مختصات | [MUA Architecture](MATHEMATICAL_UNIVERSE/ARCHITECTURE.md) |
-| زبان مدل‌سازی بصری مهندسی | [VEL](../projects/vel/README.md) |
-| اطلس ساختار و ابعاد | [USDO](USDO_INDEX.md) |
-| مدیریت و اولویت‌بندی جریان‌های توسعه | [Orchestration](ORCHESTRATION/ACTIVE_WORKSTREAMS.md) |
-| سازمان‌دهی دانش و مستندات مهندسی | [Engineering Knowledge Organization](ENGINEERING_KNOWLEDGE_ORGANIZATION.md) |
-| مدیریت اسناد و تداوم مستقل از چت | [UPDS](INTEGRATION/UPDS_INTEGRATION_INDEX.md) |
-| مهندسی همکاری و کار تیمی | [Collaboration Engineering](../encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md) |
-| پژوهش و ورود مستندات رسمی GitHub | [GitHub Docs Integration](GITHUB_DOCS_INTEGRATION.md) |
-
-این مجموعه‌ها مکمل معماری موجود هستند؛ وضعیت PROPOSED یا محدودیت هر زیرسامانه را در سند اختصاصی آن بررسی کنید.
-
-
-## JARYAN Android Forge
-
-- [Android Forge — Documentation Index](ANDROID_FORGE/README.md)
-- [Project Charter](ANDROID_FORGE/PROJECT_CHARTER.md)
-- [Architecture](ANDROID_FORGE/ARCHITECTURE.md)
-- [Engine Adapter Contract](ANDROID_FORGE/ENGINE_CONTRACT.md)
-- [V0.1 Implementation Plan](ANDROID_FORGE/V0.1_IMPLEMENTATION_PLAN.md)
-- [Local Setup and Operations](ANDROID_FORGE/LOCAL_SETUP.md)
-- [ADR-0001 — Local-first Multi-engine](ANDROID_FORGE/ADR-0001-LOCAL-MULTI-ENGINE.md)
-- [Project Manifest Schema](../schemas/android-forge-project.schema.json)
-
-**Status:** V0.1 foundation documentation and schema added. CLI, adapters, local builds and APK/AAB generation are not yet implemented.
-
-
-## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
-
-- [Domain index](PAPERFORGE_ATLAS/README.md)
-- [Architecture](PAPERFORGE_ATLAS/ARCHITECTURE.md)
-- [Domain taxonomy](PAPERFORGE_ATLAS/DOMAIN_TAXONOMY.md)
-- [Paper and fiber engineering](PAPERFORGE_ATLAS/PAPER_AND_FIBER_ENGINEERING.md)
-- [Printing process engineering](PAPERFORGE_ATLAS/PRINTING_PROCESS_ENGINEERING.md)
-- [Color and ink engineering](PAPERFORGE_ATLAS/COLOR_AND_INK_ENGINEERING.md)
-- [Prepress, postpress and production](PAPERFORGE_ATLAS/PREPRESS_POSTPRESS_PRODUCTION.md)
-- [Testing, metrology and HSE](PAPERFORGE_ATLAS/TESTING_METROLOGY_HSE.md)
-- [Research register](PAPERFORGE_ATLAS/RESEARCH_REGISTER.md)
-- [Open-source software and equipment](PAPERFORGE_ATLAS/OPEN_SOURCE_EQUIPMENT.md)
-- [Product engineering and commercialization](PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
-- [Workplan](PAPERFORGE_ATLAS/WORKPLAN.md)
-
-
-## EKTA Universe — Federated Ecosystem Operating Model
-
-- [EKTA Universe — operating model and product purpose](EKTA_UNIVERSE/README.md)
-- [Federated technical architecture](EKTA_UNIVERSE/ARCHITECTURE.md)
-- [Knowledge addressing, search, forest and graph navigation](EKTA_UNIVERSE/NAVIGATION_AND_ADDRESSING.md)
-- [Roadmap, maturity model and release gates](EKTA_UNIVERSE/ROADMAP_AND_MATURITY.md)
-- [System architecture map (Mermaid)](EKTA_UNIVERSE/SYSTEM_MAP.mmd)
-
-**Status:** additive target architecture and delivery contract. These documents connect existing subsystems; they do not claim that every proposed integration, agent runtime, semantic search, multi-user service, or hardware operation is implemented.
