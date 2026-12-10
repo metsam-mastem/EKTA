@@ -1,6 +1,7 @@
 # EKTA Social Platform Connectors
 
-The ESPC project is registered at projects/social-platform-connectors.
+Project: projects/social-platform-connectors  
+Current implementation: ESPC 0.2.0
 
 - Architecture: ../projects/social-platform-connectors/ARCHITECTURE.md
 - Security: ../projects/social-platform-connectors/SECURITY.md
@@ -8,4 +9,6 @@ The ESPC project is registered at projects/social-platform-connectors.
 - Capability matrix: ../projects/social-platform-connectors/CAPABILITY_MATRIX.md
 - Operations: ../projects/social-platform-connectors/OPERATIONS.md
 
-V0.1.0 provides initial Telegram Bot API methods and read-only Instagram Graph API methods. It is not a complete implementation of either platform. Live provider validation and production deployment remain NOT RUN.
+V0.2.0 includes Telegram Bot API read methods and a sendMessage operation protected by a payload-bound, short-lived, single-use approval ledger. Instagram Graph API supports professional-account profile and media-list reads. Both connectors can load credentials from the encrypted local vault.
+
+Automated test execution, live Telegram validation, live Instagram validation and production deployment must be verified independently. The encrypted vault requires the optional security extra. The local approval ledger does not authenticate requester identity and is not a public multi-user authorization service.
