@@ -49,11 +49,13 @@ def _require_loopback_share_request(request: Request) -> None:
     except ValueError:
         raise HTTPException(status_code=403, detail="ICI share intake is restricted to loopback clients") from None
     origin = request.headers.get("origin")
-    if origin:
+    fetch_site = request.headers.get("sec-fetch-site", "").lower()
+    if origin and origin != "null":
         origin_parts = urlsplit(origin)
         if origin_parts.netloc.lower() != request.headers.get("host", "").lower():
             raise HTTPException(status_code=403, detail="Cross-origin share intake is blocked")
-    fetch_site = request.headers.get("sec-fetch-site", "").lower()
+    elif origin == "null" and fetch_site not in {"none", "same-origin"}:
+        raise HTTPException(status_code=403, detail="Opaque cross-site share intake is blocked")
     if fetch_site and fetch_site not in {"same-origin", "none"}:
         raise HTTPException(status_code=403, detail="Cross-site share intake is blocked")
 
