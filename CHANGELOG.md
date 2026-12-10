@@ -83,3 +83,13 @@
 - Explicitly reused EID, the semiconductor atlas, EKTA's shared taxonomy/evidence model and EKTA Studio adapter strategy; no parallel master taxonomy or component identity system is introduced.
 - Added chat-independent session archive and continuity handoff references.
 - No HES runtime implementation, complete reverse-engineering result, physical-device test or vendor integration is claimed.
+
+
+## Unreleased — PESA power engineering atlas foundation (2026-12-10)
+
+- Added PESA as a power electronics and power-supply engineering specialization within HES and EKTA.
+- Added competency curriculum from electrical fundamentals through advanced converter and product engineering.
+- Added topology, design workflow, component/magnetics, simulation/measurement/verification, safety/standards, fault diagnosis and practical project documentation.
+- Added initial primary-source register and revision-aware power-supply design JSON Schema.
+- Preserved EID as component identity authority; no separate repository or parallel master taxonomy introduced.
+- Documentation status is IMPLEMENTED; source extraction is partial; schema CI validation, runtime adapters and physical hardware validation remain NOT RUN.
