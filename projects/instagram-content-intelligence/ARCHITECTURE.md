@@ -25,6 +25,7 @@ ICI is a local-first ingestion and evidence-management subsystem. Its canonical 
 - `instagram_acquisition.py`: policy-gated `yt-dlp` and `gallery-dl` subprocess adapters, quotas and asset inventory.
 - `instagram_mcp.py`: optional stdio MCP interface for local agents.
 - `instagram_share.py`: bounded multipart/urlencoded parsing and Instagram-only URL extraction for Android Share Target.
+- `/api/v1/ici/records/{id}/assets/{asset_id}`: loopback-only media download with MIME allowlisting, asset-ID validation and resolved-path containment.
 - `runtime/web/ici/`: installable PWA manifest, share-target declaration, app shell and service worker.
 - `/ici/share`: loopback-only Android Share Target endpoint; `/api/v1/ici/records/{id}` returns the local intake record.
 - `tools/instagram_content_intake.py`: URL intake CLI.
