@@ -1,5 +1,7 @@
 # EKTA Social Platform Connectors (ESPC)
 
+Project ID: EKTA-PRJ-ESPC-0001
+
 Version 0.1.0 | Project ID: EKTA-PRJ-ESPC-0001  
 Status: IMPLEMENTED — connector foundation; live provider validation NOT RUN.
 
