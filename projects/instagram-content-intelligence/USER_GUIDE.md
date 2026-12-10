@@ -1,35 +1,84 @@
 # ICI User Guide
 
-## A. Register a link
+## 1. Register an Instagram URL
 
 From the EKTA repository root:
 
-    python tools/instagram_content_intake.py 'https://www.instagram.com/p/SHORTCODE/'
+```bash
+python tools/instagram_content_intake.py 'https://www.instagram.com/reel/SHORTCODE/'
+```
 
-Supported URL forms include post (/p/), Reel (/reel/ or /reels/), TV (/tv/), Story (/stories/), profile (/username), and Instagram share links where an identifier is present.
+The command validates the host and HTTPS scheme, normalizes the URL, derives a deterministic record ID and writes a local `record.json`. Repeating the same normalized URL returns the existing record. The command does not contact Instagram.
 
-The command validates the host and HTTPS scheme, normalizes the URL, derives a deterministic record ID, and writes a local record.json. Repeating the same normalized URL returns the existing record instead of creating a duplicate.
+Default record path:
 
-## B. Provide media for analysis
+```text
+.ekta/archive/instagram/ICI-<record-id>/record.json
+```
 
-If the Instagram page is accessible only inside the app, use Instagram's own Share, Download, Save, screenshot, or export functions where available, then attach the image or video file to the ChatGPT conversation. Keep the original URL in the message. Do not send passwords, session cookies, or access tokens.
+## 2. Install optional extractor tools
 
-For a carousel, attach each relevant image or the original export. For a Reel, attach the video or a user-created transcript. For a Story, capture it while available and only when authorized to access and retain it.
+Install `yt-dlp` and/or `gallery-dl` separately using the upstream installation instructions. ICI does not install software or update external tools. Reel URLs default to yt-dlp; individual post/carousel URLs default to gallery-dl.
 
-## C. Request analysis
+## 3. Acquire media after explicit approval
 
-Example: "Analyze this Instagram post. Separate visible facts from interpretation. Extract text, describe the media, transcribe audible speech where possible, identify claims that need verification, and return source-linked findings."
+```bash
+python tools/instagram_content_acquire.py \
+  --record '.ekta/archive/instagram/ICI-REPLACE/record.json' \
+  --approve-rights-for-personal-analysis \
+  --enable-unofficial-extractor
+```
 
-The assistant can analyze files actually attached or otherwise made accessible in the conversation. A URL alone may expose only a preview, metadata, or public page; access is not guaranteed.
+Optional adapter selection:
 
-## D. Reuse an archived item
+```bash
+python tools/instagram_content_acquire.py --record PATH --adapter yt-dlp \
+  --approve-rights-for-personal-analysis --enable-unofficial-extractor
+```
 
-Keep record.json, original assets, and analysis outputs together under the same record directory. When revisiting, provide the record ID and attach or expose the required media again if it is not available in the active conversation. The record manifest is not a copy of the Instagram content.
+The two flags are separate gates. Use them only when the intended personal analysis and local retention are authorized and you explicitly accept the risks of unofficial extractors. The command does not accept passwords, cookies or browser profiles.
 
-## E. Failure handling
+## 4. Local MCP server for compatible agents
 
-- INVALID_URL: correct the URL.
-- LOGIN_REQUIRED / PRIVATE_CONTENT: use an authorized manual export/upload; do not attempt access-control bypass.
-- RATE_LIMITED: stop retries and wait; do not rotate identities or proxies to evade limits.
-- SOURCE_UNAVAILABLE: retain the source URL and record the time; retry only under a permitted method.
-- MEDIA_NOT_PROVIDED: attach the media or accept a link-only review with explicit limitations.
+Install the optional SDK and start the stdio server:
+
+```bash
+python -m pip install -e ".[instagram-mcp]"
+python -m ekta_runtime.instagram_mcp
+```
+
+Configure your local MCP-compatible agent to launch that command from the EKTA repository root. The server provides:
+
+- `register_instagram_url`
+- `inspect_instagram_record`
+- `acquire_instagram_post`
+- `read_instagram_image`
+- `extract_instagram_video_frames`
+- `prepare_instagram_ai_handoff`
+
+For image posts and carousel slides, `read_instagram_image` returns image content. For Reels, `extract_instagram_video_frames` returns up to eight representative frames; it requires ffmpeg. This is not a complete video stream or speech transcript.
+
+A local MCP server can provide media to a compatible local agent. It does not automatically expose your phone or computer files to a remote ChatGPT session. Remote ChatGPT connectivity would require a separately secured, reachable MCP service or a supported file handoff; no such service is deployed by this PR.
+
+## 5. Analyze and reuse
+
+Use `prepare_instagram_ai_handoff` to retrieve source URL, record status, asset IDs, file hashes, local paths and an analysis instruction. Ask the agent to separate visible/audio evidence from interpretation, preserve asset IDs and identify uncertain claims.
+
+Keep `record.json`, `acquisition.json`, original assets and analysis outputs together. The archive is local and is not committed to Git.
+
+## 6. Supported scope and failures
+
+- Automated acquisition supports individual posts and Reels only.
+- Profile and Story URLs can be registered but are not automated download targets in this version.
+- LOGIN_REQUIRED, PRIVATE_CONTENT and RATE_LIMITED must stop the automated path; do not attempt access-control bypass.
+- ADAPTER_UNAVAILABLE means install the optional executable separately or use a user-provided export.
+- EXTRACTION_FAILED means no successful media acquisition is claimed.
+- Unsupported media, path escapes, symlinks and quota violations are rejected.
+
+## 7. Tests
+
+```bash
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
+```
+
+Tests use fake subprocess runners and do not contact Instagram. Live provider tests, MCP client interoperability, OCR/ASR and remote ChatGPT connectivity remain NOT RUN.
