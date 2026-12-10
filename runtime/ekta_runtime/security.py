@@ -31,6 +31,7 @@ class SecretVault:
         self.path = Path(path)
         self._key = key
         self._secrets = secrets_map
+        self._locked = False
 
     @staticmethod
     def _crypto():
@@ -85,14 +86,26 @@ class SecretVault:
         except Exception as exc:
             raise ApprovalRejected("Unable to unlock vault; passphrase or vault data is invalid") from None
 
+    def _ensure_unlocked(self) -> None:
+        if self._locked:
+            raise SecurityError("Vault is locked")
+
+    def lock(self) -> None:
+        self._secrets.clear()
+        self._key = b"\\x00" * len(self._key)
+        self._locked = True
+
+    close = lock
+
     def _save(self, *, salt: bytes | None = None) -> None:
+        self._ensure_unlocked()
         current_salt = salt
         if current_salt is None:
             envelope = json.loads(self.path.read_text(encoding="utf-8"))
             current_salt = bytes.fromhex(envelope["salt"])
         nonce = secrets.token_bytes(12)
         plaintext = json.dumps(
-            self._secrets, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+            self._secrets, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
         ).encode("utf-8")
         ciphertext = self._crypto()(self._key).encrypt(nonce, plaintext, self._AAD)
         envelope = {
@@ -127,23 +140,27 @@ class SecretVault:
                 temp.unlink()
 
     def set_secret(self, name: str, value: str) -> None:
+        self._ensure_unlocked()
         if not name or not isinstance(name, str) or not isinstance(value, str) or not value:
             raise ValueError("Secret name and value must be non-empty strings")
         self._secrets[name] = value
         self._save()
 
     def get_secret(self, name: str) -> str:
+        self._ensure_unlocked()
         if name not in self._secrets:
             raise KeyError(name)
         return self._secrets[name]
 
     def delete_secret(self, name: str) -> None:
+        self._ensure_unlocked()
         if name not in self._secrets:
             raise KeyError(name)
         del self._secrets[name]
         self._save()
 
     def list_secret_names(self) -> list[str]:
+        self._ensure_unlocked()
         return sorted(self._secrets)
 
 
