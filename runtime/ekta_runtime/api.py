@@ -21,6 +21,8 @@ from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share
 from .ici_media_share import router as ici_media_share_router
 from .creative_projects import CreativeProjectStore
 from .creative_studio_api import router as creative_studio_router
+from .content_operations import ContentStore
+from .content_operations_api import router as content_operations_router
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
 from .ueil import UEILRepository
 
@@ -39,7 +41,9 @@ app = FastAPI(
 )
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
+app.include_router(content_operations_router)
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
+app.state.content_operations_store = ContentStore(DEFAULT_ROOT)
 
 
 @app.get("/health", tags=["system"])
