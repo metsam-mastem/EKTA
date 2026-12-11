@@ -41,3 +41,7 @@ Initial practical work is restricted to isolated, current-limited, low-voltage D
 ## Maturity
 
 Documentation baseline: IMPLEMENTED. Source register: initial discovery only. Schema and calculator CI validation: pending latest workflow run. Calculator scope: first-order buck estimates only. EDA/simulation adapters: NOT IMPLEMENTED. Hardware build and bench tests: NOT RUN. Product certification: NOT CLAIMED.
+
+## Integration validation gate
+
+The PESA schema and first-order calculation tests are included in the repository CI workflow. Their status for this integration commit is pending until the exact-head workflow completes. The calculations are educational first-order estimates only; no physical power-stage verification is implied.
