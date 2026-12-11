@@ -21,6 +21,10 @@ class ExplorerFrontendTests(unittest.TestCase):
         errors = validate_frontend(ROOT / "runtime" / "web" / "workspace.html", require_node=False)
         self.assertEqual(errors, [])
 
+    def test_ekta_world_has_valid_frontend_structure_and_javascript(self):
+        errors = validate_frontend(ROOT / "runtime" / "web" / "world.html", require_node=False)
+        self.assertEqual(errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()
