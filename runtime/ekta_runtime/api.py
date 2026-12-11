@@ -242,6 +242,20 @@ if WORKSPACE_PAGE.exists():
     def workspace_home():
         return FileResponse(WORKSPACE_PAGE)
 
+WORLD_PAGE = WEB_ROOT / "world.html"
+WORLD_MANIFEST = WEB_ROOT / "world-manifest.json"
+if WORLD_PAGE.exists():
+    @app.get("/world", include_in_schema=False)
+    def world_home():
+        return FileResponse(WORLD_PAGE)
+
+
+@app.get("/api/v1/world/manifest", tags=["world"])
+def world_manifest():
+    if not WORLD_MANIFEST.is_file():
+        raise HTTPException(status_code=503, detail="World manifest is unavailable")
+    return FileResponse(WORLD_MANIFEST, media_type="application/json")
+
 @app.get("/api/v1/workspace/backups/{filename}", tags=["workspace"])
 def workspace_download_backup(filename: str):
     target = (workspace.backup_root / filename).resolve()
