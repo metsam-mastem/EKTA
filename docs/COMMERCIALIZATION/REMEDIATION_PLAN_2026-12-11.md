@@ -1,6 +1,6 @@
 # EKTA Commercial Remediation Plan
 
-- Plan ID: EKTA-COMM-REMEDIATION-2026-12-11
+Document ID: EKTA-COMM-REMEDIATION-2026-12-11
 - Status: PROPOSED
 - Applies to: Commercial productization workstream
 - Governing rules: `AGENTS.md`, `GOVERNANCE.md`, TEIR, evidence-state vocabulary.
