@@ -5,7 +5,6 @@ Version: 0.1.0
 Status: PROPOSED / STRUCTURED RESEARCH BASELINE  
 Parent: EKTA  
 Primary integration: Hardware & Embedded Systems Engineering (HES)
-Primary integration: Hardware & Embedded Systems Engineering (HES)
 
 ## Mission
 Create a source-traceable knowledge system for scientific foundations, electrical/electronic systems, digital logic, information representation, computer organization, processor engineering, embedded integration, measurement and verification.
@@ -26,6 +25,7 @@ Create a source-traceable knowledge system for scientific foundations, electrica
 - 05_SYSTEM_DESIGN_AND_VERIFICATION.md — modeling, EDA, firmware, measurement, test, reliability and evidence.
 - 06_STANDARDS_AND_SOURCE_FRAMEWORK.md — standards discovery, source hierarchy and provenance.
 - 07_COVERAGE_AND_EXECUTION_ROADMAP.md — work packages, maturity and acceptance.
+- [08 — Bus and interconnect architecture](08_BUS_AND_INTERCONNECT_ARCHITECTURE.md) — data, address, control, power and interconnect systems.
 
 ## Ownership and integration
 - HES owns the integrated hardware/embedded engineering lifecycle and tool adapters.
@@ -42,3 +42,8 @@ Initial status is PROPOSED / STRUCTURED RESEARCH BASELINE. A document is not evi
 
 ## Engineering rules
 Record source revision, units, conditions, assumptions, uncertainty and applicability. Separate theory, simulation, emulation, bench measurement and production validation. Physical actions require explicit authorization and reviewed safety procedures. Do not reproduce copyrighted standards or vendor documents without permission.
+
+
+## Bus Architecture & Interconnect Engineering (BAIE)
+
+BAIE defines the cross-domain bus and interconnect engineering model. It separates data, address and control transaction functions from electrical power distribution, and classifies shared buses, serial links, switched fabrics, bridges and on-chip interconnects. Start with [BAIE architecture](08_BUS_AND_INTERCONNECT_ARCHITECTURE.md) and its [document index](BUS_ARCHITECTURE/README.md). The machine-readable record contract is [bus-interface.schema.json](../../schemas/bus-interface.schema.json). BAIE reuses HES, EID, Semiconductor Atlas, PESA and UEIL authorities; it does not create a parallel component registry or taxonomy.
