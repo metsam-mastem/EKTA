@@ -1,0 +1,102 @@
+schema_version: "0.1.0"
+project_id: "EKTA-PRJ-PMCS-0001"
+title: "EKTA Project Management and Control System"
+lifecycle_state: "PROPOSED"
+priority: "P0"
+owner: "repository-owner"
+approval_authority: "repository-owner"
+objective: "Establish a deterministic, evidence-based project management, control and evaluation capability inside EKTA."
+scope:
+  included:
+    - "Project record schema and lifecycle semantics"
+    - "Work package, milestone, dependency and acceptance-gate validation"
+    - "Read-only deterministic evaluator"
+    - "CI validation and regression tests"
+  excluded:
+    - "Automatic issue/PR mutation"
+    - "Automatic baseline approval or merge"
+    - "Hosted project-management service"
+    - "Unverified engineering or commercial readiness claims"
+baseline:
+  revision: null
+  status: "NOT_BASELINED"
+  approval_evidence: null
+work_packages:
+  - id: "WP-001"
+    title: "Define PMCS control and evaluation contract"
+    status: "IN_PROGRESS"
+    dependencies: []
+    acceptance_criteria:
+      - "Architecture boundaries and gate semantics are documented"
+    evidence: []
+  - id: "WP-002"
+    title: "Implement schema and deterministic evaluator"
+    status: "IN_PROGRESS"
+    dependencies: ["WP-001"]
+    acceptance_criteria:
+      - "Schema validates the PMCS project record"
+      - "Dependency cycles and unknown dependencies are rejected"
+      - "PASS requires explicit PASS evidence"
+    evidence: []
+  - id: "WP-003"
+    title: "Integrate validation into CI and navigation"
+    status: "READY"
+    dependencies: ["WP-002"]
+    acceptance_criteria:
+      - "Exact-head CI runs PMCS validation and focused tests"
+      - "UPDS integration index links to PMCS"
+    evidence: []
+milestones:
+  - id: "MS-PMCS-001"
+    title: "Contract and evaluator foundation"
+    due_date: "2027-01-15"
+    status: "IN_PROGRESS"
+    evidence: []
+acceptance_gates:
+  - id: "G-PMCS-IDENTITY"
+    dimension: "IDENTITY"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-BASELINE"
+    dimension: "BASELINE"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-SCOPE"
+    dimension: "SCOPE"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-OWNERSHIP"
+    dimension: "OWNERSHIP"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-DEPENDENCIES"
+    dimension: "DEPENDENCIES"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-DELIVERY"
+    dimension: "DELIVERY"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-QUALITY"
+    dimension: "QUALITY"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+  - id: "G-PMCS-GOVERNANCE"
+    dimension: "GOVERNANCE"
+    required: true
+    status: "NOT RUN"
+    evidence: []
+risks:
+  - id: "R-PMCS-001"
+    description: "Existing UPDS, orchestration and YEKSOO responsibilities could be duplicated if boundaries are not maintained."
+    owner: "repository-owner"
+    status: "OPEN"
+    treatment: "Use UPDS as project-record owner, orchestration as workstream queue and YEKSOO as control/approval layer."
+review_date: "2027-01-15"
