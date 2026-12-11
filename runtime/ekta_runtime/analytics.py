@@ -32,7 +32,7 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
             "status": "UNAVAILABLE",
             "method": "git_ls_files",
             "file_count": None,
-            "total_bytes": None,
+            "total_worktree_bytes": None,
             "by_root": {},
             "by_extension": {},
         }
