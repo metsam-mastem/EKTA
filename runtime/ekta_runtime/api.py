@@ -1,17 +1,23 @@
 """FastAPI entry point for the EKTA local-first knowledge runtime."""
 from __future__ import annotations
 
+import hashlib
+import ipaddress
+import json
 import os
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from .repository import AtlasRepository
 from .eid import EIDRepository
 from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
+from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share_fields, register_shared_instagram_url
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
@@ -31,6 +37,154 @@ app = FastAPI(
 @app.get("/health", tags=["system"])
 def health() -> dict:
     return {"status": "ok", "runtime": "ekta", "version": "0.2.0"}
+
+
+ICI_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "ici"
+ICI_ARCHIVE_ROOT = DEFAULT_ROOT / ".ekta" / "archive"
+ICI_RECORD_ID_RE = re.compile(r"^ICI-[A-F0-9]{16}$")
+ICI_ASSET_ID_RE = re.compile(r"^ICI-ASSET-[A-F0-9]{16}$")
+
+
+def _require_loopback_share_request(request: Request) -> None:
+    client_host = request.client.host if request.client else ""
+    try:
+        if not ipaddress.ip_address(client_host).is_loopback:
+            raise HTTPException(status_code=403, detail="ICI share intake is restricted to this device")
+    except ValueError:
+        raise HTTPException(status_code=403, detail="ICI share intake is restricted to loopback clients") from None
+    origin = request.headers.get("origin")
+    fetch_site = request.headers.get("sec-fetch-site", "").lower()
+    if origin and origin != "null":
+        origin_parts = urlsplit(origin)
+        if origin_parts.netloc.lower() != request.headers.get("host", "").lower():
+            raise HTTPException(status_code=403, detail="Cross-origin share intake is blocked")
+    elif origin == "null" and fetch_site not in {"none", "same-origin"}:
+        raise HTTPException(status_code=403, detail="Opaque cross-site share intake is blocked")
+    if fetch_site and fetch_site not in {"same-origin", "none"}:
+        raise HTTPException(status_code=403, detail="Cross-site share intake is blocked")
+
+
+@app.get("/ici", include_in_schema=False)
+def ici_share_home_redirect():
+    return RedirectResponse(url="/ici/", status_code=307)
+
+
+@app.get("/ici/", include_in_schema=False)
+def ici_share_home():
+    return FileResponse(ICI_WEB_ROOT / "index.html")
+
+
+@app.get("/ici/manifest.webmanifest", include_in_schema=False)
+def ici_share_manifest():
+    return FileResponse(ICI_WEB_ROOT / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/ici/sw.js", include_in_schema=False)
+def ici_share_service_worker():
+    return FileResponse(
+        ICI_WEB_ROOT / "sw.js",
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/ici/"},
+    )
+
+
+@app.get("/ici/icon.svg", include_in_schema=False)
+def ici_share_icon():
+    return FileResponse(ICI_WEB_ROOT / "icon.svg", media_type="image/svg+xml")
+
+
+@app.get("/ici/icon-192.png", include_in_schema=False)
+def ici_share_icon_192():
+    return FileResponse(ICI_WEB_ROOT / "icon-192.png", media_type="image/png")
+
+
+@app.get("/ici/icon-512.png", include_in_schema=False)
+def ici_share_icon_512():
+    return FileResponse(ICI_WEB_ROOT / "icon-512.png", media_type="image/png")
+
+
+@app.post("/ici/share", include_in_schema=False)
+async def ici_android_share_target(request: Request):
+    _require_loopback_share_request(request)
+    content_length = request.headers.get("content-length")
+    if content_length and content_length.isdigit() and int(content_length) > MAX_SHARE_BODY_BYTES:
+        raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
+    body_chunks = []
+    body_size = 0
+    async for chunk in request.stream():
+        body_size += len(chunk)
+        if body_size > MAX_SHARE_BODY_BYTES:
+            raise HTTPException(status_code=413, detail="Share payload exceeds the configured size limit")
+        body_chunks.append(chunk)
+    body = b"".join(body_chunks)
+    try:
+        fields = parse_share_fields(request.headers.get("content-type", ""), body)
+        record = register_shared_instagram_url(fields, str(ICI_ARCHIVE_ROOT))
+    except ShareIntakeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=400, detail="Could not register the shared Instagram URL") from exc
+    return RedirectResponse(url=f"/ici/?record_id={record['record_id']}", status_code=303)
+
+
+@app.get("/api/v1/ici/records/{record_id}", tags=["ici"])
+def ici_get_record(record_id: str, request: Request):
+    _require_loopback_share_request(request)
+    if not ICI_RECORD_ID_RE.fullmatch(record_id):
+        raise HTTPException(status_code=404, detail="ICI record not found")
+    record_path = ICI_ARCHIVE_ROOT / "instagram" / record_id / "record.json"
+    if record_path.is_symlink() or not record_path.is_file():
+        raise HTTPException(status_code=404, detail="ICI record not found")
+    try:
+        return json.loads(record_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=503, detail="ICI record is unreadable") from exc
+
+
+@app.get("/api/v1/ici/records/{record_id}/assets/{asset_id}", tags=["ici"])
+def ici_download_asset(record_id: str, asset_id: str, request: Request):
+    _require_loopback_share_request(request)
+    if not ICI_RECORD_ID_RE.fullmatch(record_id) or not ICI_ASSET_ID_RE.fullmatch(asset_id):
+        raise HTTPException(status_code=404, detail="ICI asset not found")
+    record_path = ICI_ARCHIVE_ROOT / "instagram" / record_id / "record.json"
+    if record_path.is_symlink() or not record_path.is_file():
+        raise HTTPException(status_code=404, detail="ICI record not found")
+    try:
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        matches = [item for item in record.get("assets", []) if item.get("asset_id") == asset_id]
+        if len(matches) != 1:
+            raise HTTPException(status_code=404, detail="ICI asset not found")
+        asset = matches[0]
+        mime_type = asset.get("mime_type", "")
+        allowed_types = {
+            "image/jpeg", "image/png", "image/webp", "image/gif", "image/avif",
+            "video/mp4", "video/webm", "video/quicktime", "video/mpeg",
+        }
+        if mime_type not in allowed_types:
+            raise HTTPException(status_code=415, detail="Unsupported ICI asset type")
+        record_root = record_path.parent.resolve(strict=True)
+        candidate = record_path.parent / asset["relative_path"]
+        if candidate.is_symlink():
+            raise HTTPException(status_code=404, detail="ICI asset not found")
+        resolved = candidate.resolve(strict=True)
+        if not resolved.is_file():
+            raise HTTPException(status_code=404, detail="ICI asset not found")
+        resolved.relative_to(record_root)
+        if resolved.stat().st_size != asset.get("byte_size"):
+            raise HTTPException(status_code=409, detail="ICI asset size does not match its manifest")
+        with resolved.open("rb") as stream:
+            actual_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual_sha256.lower() != str(asset.get("sha256", "")).lower():
+            raise HTTPException(status_code=409, detail="ICI asset hash verification failed")
+        return FileResponse(resolved, media_type=mime_type, filename=resolved.name)
+    except HTTPException:
+        raise
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        raise HTTPException(status_code=404, detail="ICI asset not found") from None
+
+
+
+
 
 
 @app.get("/api/v1/eid/taxonomy", tags=["eid"])

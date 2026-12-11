@@ -85,3 +85,8 @@ INVALID_URL, UNSUPPORTED_URL, UNSUPPORTED_CONTENT_TYPE, NOT_AUTHORIZED, LOGIN_RE
 ## 10. Explicit non-goals
 
 No access-control bypass, private-account scraping, browser-session harvesting, public multi-tenant MCP endpoint, remote deployment, automated account mutations, OCR/ASR, full-video model streaming or production readiness claim is included in this implementation slice.
+
+## Android Share Target boundary
+
+The PWA Share Target is designed for installation in Android Chrome from `http://127.0.0.1:8000/ici/` while the EKTA runtime runs on the same device. It captures the shared URL, not Instagram media. Share intake accepts bounded multipart or URL-encoded payloads and is restricted to loopback clients with same-origin checks. Android/browser version support and end-to-end device behavior require physical-device acceptance testing.
+

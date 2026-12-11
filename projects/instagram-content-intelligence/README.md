@@ -68,3 +68,17 @@ python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_con
 ```
 
 These tests use fake subprocess runners. They do not prove live Instagram extraction, platform-policy compliance, MCP client compatibility, OCR/ASR, or remote ChatGPT connectivity.
+
+## Android Share Sheet quick start (v0.3)
+
+On Android with Termux, install EKTA dependencies once and start the local runtime:
+
+```bash
+python -m pip install -e .
+bash tools/start_ici_local.sh
+```
+
+Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone, install the PWA, then share an Instagram post or Reel to EKTA-ICI from Instagram's Share menu. The local runtime must remain active. This captures the URL only; it does not fetch media automatically.
+
+The PWA uses a loopback-only endpoint. Record inspection and asset download are restricted to loopback clients; asset downloads validate record identity, MIME type, file containment, byte size and SHA-256. Physical-device behavior and live Instagram access remain NOT RUN.
+
