@@ -15,6 +15,7 @@ domains:
   - {id: robotics-mechatronics, label: Robotics and Mechatronics, status: proposed}
   - {id: ai-ml-systems, label: AI and Machine Learning Systems, status: proposed}
   - {id: security-privacy, label: Cybersecurity and Privacy Engineering, status: proposed}
+  - {id: identity-biometrics-forensics, label: Identity, Biometrics, and Forensic Engineering, status: proposed}
   - {id: safety-reliability, label: Safety, Reliability, and Resilience Engineering, status: proposed}
   - {id: human-factors-ux, label: Human Factors, UX, UI, and HMI, status: proposed}
   - {id: devops-sre, label: DevOps, SRE, and Operations Engineering, status: proposed}

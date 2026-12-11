@@ -18,11 +18,18 @@ flowchart TD
  ES --- FW
  FW --- CE
  NET[Networking] --- OS
- NET --- SEC[Security]
- UX[Human Factors / UX] --- SYS
+ NET --- SEC[Security & Privacy]
+ ID[Identity / Biometrics / Forensics] --- SEC
+ ID --- AI
+ ID --- CV[Computer Vision & Signal Processing]
+ ID --- UX[Human Factors / UX]
+ ID --- SAFE
+ ID --- MEDIA[Media / Graphics / Simulation]
+ SEC --- SAFE
+ UX --- SYS
  UX --- SE
  OPS[Operations / SRE] --- SE
  OPS --- OS
 ```
 
-Edges indicate meaningful intersections, not strict ownership or dependency. Detailed relationships belong in typed concept records.
+Edges indicate meaningful intersections, not strict ownership or dependency. IBDSA is a specialist domain; shared identity, evidence, graph, taxonomy, search, and execution capabilities remain owned by EKTA platform contracts. Detailed relationships belong in typed concept records.
