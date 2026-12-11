@@ -11,10 +11,6 @@
     {
       "id": "EKTA-CAP-0001",
       "title": "Atlas inventory",
-      "domain": [
-        "knowledge-management",
-        "repository-intelligence"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/cli.py",
       "interface": {
@@ -33,15 +29,23 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "documentation-standards-governance",
+        "data-engineering",
+        "software-engineering"
+      ],
+      "canonical_territory_ids": [
+        "documentation-standards-engineering-governance",
+        "data-engineering-databases",
+        "software-engineering"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0002",
       "title": "Typed knowledge graph export",
-      "domain": [
-        "knowledge-graph",
-        "semantic-engineering"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/graph.py",
       "interface": {
@@ -54,23 +58,31 @@
       "outputs": [
         "Typed graph data; JSON export via ekta graph"
       ],
-      "execution_mode": "read-only",
+      "execution_mode": "local-file-write",
       "side_effects": [
         "Optional output file creation when --output is supplied"
       ],
-      "required_approval": false,
+      "required_approval": true,
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "systems-engineering",
+        "data-engineering",
+        "ai-ml-systems"
+      ],
+      "canonical_territory_ids": [
+        "systems-engineering",
+        "data-engineering-databases",
+        "computer-science"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0003",
       "title": "Electronic component identification",
-      "domain": [
-        "electronics",
-        "component-identification"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/eid.py",
       "interface": {
@@ -89,15 +101,24 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "electrical-electronic",
+        "semiconductor-ic",
+        "embedded-firmware"
+      ],
+      "canonical_territory_ids": [
+        "electronics-semiconductors",
+        "chip-design",
+        "pcb-electronic-systems",
+        "firmware-embedded-systems"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0004",
       "title": "Embedded engineering calculations",
-      "domain": [
-        "embedded-systems",
-        "electronics"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/embedded.py",
       "interface": {
@@ -116,15 +137,22 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "embedded-firmware",
+        "electrical-electronic",
+        "control-automation"
+      ],
+      "canonical_territory_ids": [
+        "firmware-embedded-systems",
+        "automation-engineering"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0005",
       "title": "Computational geometry",
-      "domain": [
-        "computational-engineering",
-        "geometry"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/geometry.py",
       "interface": {
@@ -143,15 +171,23 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "computer-engineering",
+        "systems-engineering",
+        "media-graphics-simulation"
+      ],
+      "canonical_territory_ids": [
+        "engineering-sciences-mathematics",
+        "computer-science",
+        "systems-engineering"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0006",
       "title": "Engineering frames and transformations",
-      "domain": [
-        "mathematics",
-        "spatial-engineering"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/frames.py",
       "interface": {
@@ -170,15 +206,23 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "systems-engineering",
+        "mechanical-engineering",
+        "computer-engineering"
+      ],
+      "canonical_territory_ids": [
+        "engineering-sciences-mathematics",
+        "mechanical-materials-manufacturing",
+        "systems-engineering"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     },
     {
       "id": "EKTA-CAP-0007",
       "title": "Android project generation foundation",
-      "domain": [
-        "android-engineering",
-        "software-tooling"
-      ],
       "status": "IMPLEMENTED",
       "implementation": "runtime/ekta_runtime/android_forge.py",
       "interface": {
@@ -199,7 +243,19 @@
       "verification": {
         "status": "NOT RUN",
         "evidence": []
-      }
+      },
+      "canonical_domain_ids": [
+        "software-engineering",
+        "operating-systems-platforms",
+        "computer-engineering"
+      ],
+      "canonical_territory_ids": [
+        "software-engineering",
+        "operating-systems-platform-engineering",
+        "project-engineering-development-management"
+      ],
+      "mapping_status": "MAPPED",
+      "unmapped_scope": []
     }
   ]
 }

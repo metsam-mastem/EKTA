@@ -18,16 +18,21 @@
       "pattern": "^EKTA-EXEC-CATALOG-[0-9]{4}$"
     },
     "catalog_version": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     "description": {
       "type": "string"
     },
     "status_vocabulary": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "entries": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "$ref": "#/$defs/entry"
       }
@@ -40,7 +45,10 @@
       "required": [
         "id",
         "title",
-        "domain",
+        "canonical_domain_ids",
+        "canonical_territory_ids",
+        "mapping_status",
+        "unmapped_scope",
         "status",
         "implementation",
         "interface",
@@ -60,14 +68,35 @@
           "type": "string",
           "minLength": 1
         },
-        "domain": {
+        "canonical_domain_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "canonical_territory_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "mapping_status": {
+          "enum": [
+            "MAPPED",
+            "PARTIAL",
+            "UNMAPPED"
+          ]
+        },
+        "unmapped_scope": {
           "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
-          },
-          "minItems": 1,
-          "uniqueItems": true
+          }
         },
         "status": {
           "enum": [
@@ -111,23 +140,34 @@
         },
         "inputs": {
           "type": "array",
+          "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "outputs": {
           "type": "array",
+          "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "execution_mode": {
-          "type": "string"
+          "enum": [
+            "read-only",
+            "local-library",
+            "local-file-write",
+            "local-project-write"
+          ]
         },
         "side_effects": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "required_approval": {
@@ -157,7 +197,146 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "enum": [
+                  "MAPPED",
+                  "PARTIAL"
+                ]
+              }
+            },
+            "required": [
+              "mapping_status"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "canonical_domain_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "canonical_territory_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "const": "MAPPED"
+              }
+            },
+            "required": [
+              "mapping_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unmapped_scope": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "const": "PARTIAL"
+              }
+            },
+            "required": [
+              "mapping_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unmapped_scope": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "const": "UNMAPPED"
+              }
+            },
+            "required": [
+              "mapping_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "canonical_domain_ids": {
+                "maxItems": 0
+              },
+              "canonical_territory_ids": {
+                "maxItems": 0
+              },
+              "unmapped_scope": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "side_effects": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "side_effects"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_approval": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_mode": {
+                "enum": [
+                  "local-file-write",
+                  "local-project-write"
+                ]
+              }
+            },
+            "required": [
+              "execution_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "required_approval": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
