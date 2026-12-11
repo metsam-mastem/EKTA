@@ -174,3 +174,10 @@ The proposed Hardware Digital Twin data contract is defined in [hardware-digital
 ### HES Embedded Workbench
 
 The first executable slice is available at [HES Embedded Workbench](EMBEDDED_WORKBENCH.md): validated ESP32 and ATmega8A reference profiles, a 20-lab catalog, read-only API, pin inspector and a bounded behavioral GPIO demo. It does not compile or flash firmware and does not access physical hardware.
+
+## PESA — Power Electronics & Supply Engineering Atlas
+
+PESA is a specialist HES domain for power conversion, power supplies, magnetics, control, simulation, measurement, verification and repair. It reuses EID and the semiconductor atlas for canonical component identity; it does not create a parallel component registry.
+
+Start with [PESA domain map](POWER_SUPPLY/README.md), [engineering workflow](POWER_SUPPLY/02_ENGINEERING_DESIGN_WORKFLOW.md), [topology atlas](POWER_SUPPLY/03_TOPOLOGY_ATLAS.md) and [safety/standards guide](POWER_SUPPLY/06_SAFETY_STANDARDS_COMPLIANCE.md). The first software calculator covers idealized buck CCM estimates only. It is not a substitute for non-ideal simulation, worst-case analysis, measurement or a safety review.
+

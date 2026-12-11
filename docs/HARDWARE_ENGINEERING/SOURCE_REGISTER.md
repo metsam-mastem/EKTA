@@ -61,3 +61,8 @@ The additional review strengthens the source base but does not change the execut
 - The ESP32 and ATmega8A reference records are linked to official vendor documentation.
 - ATmega8A DIP-28 pin numbers were cross-checked against the PDIP pin-configuration figure in DS40001974B.
 - No firmware was compiled, no board was flashed, and no physical electrical measurement was performed.
+
+## PESA source register
+
+Power-electronics-specific primary references and research limitations are tracked in [PESA source register](POWER_SUPPLY/09_SOURCE_REGISTER.md). The PESA register is scoped research evidence, not blanket license approval or proof of simulator/model fidelity.
+

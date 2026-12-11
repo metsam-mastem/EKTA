@@ -21,6 +21,8 @@ jobs:
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Validate documentation
         run: python tools/validate_docs.py
+      - name: Validate PESA design schema and first-order calculations
+        run: python -m unittest discover -s tests -p 'test_pesa_*.py' -v
       - name: Audit tracked identifier declarations and references
         run: python tools/audit_identifier_integrity.py --strict-references
       - name: Validate claim, evidence and traceability schemas

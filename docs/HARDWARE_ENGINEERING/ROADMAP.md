@@ -35,3 +35,8 @@
 - Phases 4–10: NOT STARTED / NOT VERIFIED.
 
 No firmware compilation, physical-device access, flashing, electrical simulation or physical hardware test is claimed.
+
+## PESA specialization
+
+PESA documentation, design-record schema and first-order buck CCM calculation baseline are integrated. Remaining gates: validate schema/calculator CI, expand manufacturer and standards evidence, add non-ideal and additional topology models with independent reference checks, and implement simulation adapters only after tool/license review. Physical prototypes, bench tests, safety certification and product validation remain NOT RUN.
+
