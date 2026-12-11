@@ -188,7 +188,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^EKTA-EVT-[0-9]{6}$"
+              "pattern": "^EKTA-EVD-[0-9]{4}$"
             }
           }
         },
@@ -255,7 +255,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^EKTA-EVT-[0-9]{6}$"
+        "pattern": "^EKTA-EVD-[0-9]{4}$"
       }
     },
     "conflicts": {
@@ -319,7 +319,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^EKTA-EVT-[0-9]{6}$"
+              "pattern": "^EKTA-EVD-[0-9]{4}$"
             }
           }
         }
