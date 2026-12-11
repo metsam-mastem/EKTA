@@ -7,13 +7,26 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "runtime"))
 import validate_docs
 import build_graph
-from ekta_runtime.content import ConceptRecord
+from ekta_runtime.content import ConceptRecord, load_yaml_file
 from ekta_runtime.graph import build_graph as build_typed_graph
 
 
 class EktaToolTests(unittest.TestCase):
     def test_documentation_validation(self):
         self.assertEqual(validate_docs.validate(), [])
+
+    def test_all_operational_domains_have_territory_mapping(self):
+        domains = {
+            item["id"]
+            for item in load_yaml_file(ROOT / "taxonomy" / "domains.yml")["domains"]
+        }
+        territories = load_yaml_file(ROOT / "taxonomy" / "territories.yml")["territories"]
+        mapped = {
+            domain_id
+            for territory in territories
+            for domain_id in territory.get("domain_ids", [])
+        }
+        self.assertEqual(domains - mapped, set())
 
     def test_graph_contains_concepts(self):
         graph = build_graph.build()
