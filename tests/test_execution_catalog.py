@@ -6,6 +6,8 @@ import sys
 import shutil
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 
 TOOL = Path(__file__).parents[1] / "tools" / "validate_execution_catalog.py"
 
@@ -68,8 +70,8 @@ def test_catalog_is_valid_against_published_schema(tmp_path):
 
 
 def test_validator_rejects_unknown_canonical_domain(tmp_path):
-    entry = json.loads(json.dumps(write_fixture(tmp_path).read_text()))
-    payload = json.loads(entry)
+    catalog = write_fixture(tmp_path)
+    payload = json.loads(catalog.read_text())
     payload["entries"][0]["canonical_domain_ids"] = ["not-a-canonical-domain"]
     catalog = tmp_path / "execution-lab" / "execution-capabilities.json"
     catalog.write_text(json.dumps(payload), encoding="utf-8")
