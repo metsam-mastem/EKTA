@@ -23,7 +23,9 @@ def _as_set(value: Any) -> set[str]:
         return set()
     if isinstance(value, str):
         return {value}
-    return {str(item) for item in value}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return {str(item) for item in value}
+    return set()
 
 
 def resolve_fallback(
@@ -71,6 +73,9 @@ def resolve_fallback(
             reasons.append("platform_not_supported")
         if offline_required and candidate.get("offline") is not True:
             reasons.append("offline_requirement_not_met")
+        priority = candidate.get("priority", 0)
+        if type(priority) is not int:
+            reasons.append("invalid_priority")
 
         if reasons:
             rejected[adapter_id] = tuple(reasons)
@@ -82,7 +87,7 @@ def resolve_fallback(
         locality_rank = 0 if mode in {"local_process", "container", "wasm"} else 1
         score = (
             preference_rank.get(adapter_id, len(preference_rank) + 1),
-            -int(candidate.get("priority", 0)),
+            -priority,
             locality_rank,
             adapter_id,
         )
