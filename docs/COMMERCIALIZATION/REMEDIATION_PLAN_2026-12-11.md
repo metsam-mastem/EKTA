@@ -120,6 +120,6 @@ No task is closed solely because code or documentation was added.
 - PR #93 Engineering Fabric and PR #108 EDPA are merged; architecture/documentation presence does not imply runtime capability.
 - PR #111 Engineering Guide operating model is merged; the agent ecosystem remains NOT ENABLED until registry/runtime evidence proves otherwise.
 - PR #7 remains blocked on incomplete archive transfer, provenance/license review and canonical ID collision.
-- PR #95's original branch is stale relative to current main; this reconciliation PR carries the commercial artifacts onto a current-main branch.
+- PR #95 has been merged into mainline. PR #115 carries this current-mainline reconciliation addendum and the updated EV-016 evidence row.
 
 The original priorities remain valid. Re-evaluate only after collecting exact-commit evidence for the corresponding gate.
