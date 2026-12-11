@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d"><meta name="description" content="EKTA World — جهان دوبعدی تعاملی برای کاوش دانش و ابزارهای EKTA">
+<title>EKTA World | جهان زنده دانش</title>
+<link rel="stylesheet" href="/assets/world.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="بازگشت به EKTA"><span class="brand-mark">E</span><span><b>EKTA WORLD</b><small>PLAYABLE KNOWLEDGE ATLAS</small></span></a>
+  <div class="top-status"><i id="runtime-dot"></i><span id="runtime-label">در حال اتصال به EKTA Runtime…</span></div>
+  <nav><a href="/">اطلس</a><a href="/workspace">میزکار</a><button id="help-button" class="icon-button" aria-label="راهنما">؟</button></nav>
+</header>
+<main class="shell">
+  <section class="world-heading">
+    <div><p class="eyebrow">A LIVING KNOWLEDGE UNIVERSE</p><h1>جهان اکتا</h1><p class="subheading">حرکت کن، کشف کن، وارد آزمایشگاه‌ها شو و به دانش واقعی مخزن برس.</p></div>
+    <div class="world-stats"><div><b id="stat-concepts">—</b><span>مفهوم</span></div><div><b id="stat-documents">—</b><span>سند</span></div><div><b id="stat-territories">—</b><span>قلمرو</span></div></div>
+  </section>
+  <section class="game-layout">
+    <div class="scene-frame">
+      <div class="scene-toolbar"><span><i class="live-dot"></i> WORLD MAP <b id="map-state">LIVE</b></span><div><button id="zoom-out" aria-label="کوچک‌نمایی">−</button><button id="zoom-in" aria-label="بزرگ‌نمایی">+</button><button id="reset-view">مرکز</button></div></div>
+      <canvas id="world-canvas" aria-label="نقشه ایزومتریک تعاملی EKTA"></canvas>
+      <div class="scene-hint"><kbd>W A S D</kbd> / <kbd>↑ ↓ ← →</kbd> حرکت <span>·</span><kbd>E</kbd> تعامل <span>·</span> لمس یا کلیک برای انتخاب</div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <aside class="side-panel">
+      <section class="avatar-card"><div class="avatar-pixel" aria-hidden="true"><span>✦</span></div><div><b>Explorer-01</b><small>Hybrid Explorer · EKTA Citizen</small><span class="level">LEVEL 01 · LOCAL SESSION</span></div></section>
+      <section class="panel-section"><div class="section-title"><span>مکان انتخاب‌شده</span><span class="status-pill" id="area-status">LIVE</span></div><h2 id="area-title">Nexus Plaza</h2><p id="area-description">به جهان EKTA خوش آمدی. یک ساختمان را انتخاب کن.</p><div class="area-actions"><button id="enter-area" class="primary-button">ورود به منطقه ↗</button><button id="search-area" class="secondary-button">جست‌وجو در دانش</button></div></section>
+      <section class="panel-section"><div class="section-title"><span>ماموریت‌های کاوش</span><small id="mission-count">۰ / ۳</small></div><div class="mission-list"><label><input type="checkbox" data-mission="library"> کتابخانه دانش را کشف کن</label><label><input type="checkbox" data-mission="electronics"> وارد آزمایشگاه الکترونیک شو</label><label><input type="checkbox" data-mission="graph"> گره‌گاه دانش را پیدا کن</label></div><p class="microcopy">پیشرفت فقط در همین مرورگر ذخیره می‌شود؛ دستاوردها هنوز رکورد canonical نیستند.</p></section>
+      <section class="panel-section"><div class="section-title"><span>وضعیت جهان</span><small id="sync-label">در انتظار داده</small></div><div class="world-status"><span>مناطق روی نقشه</span><b id="region-count">۱۲</b></div><div class="world-status"><span>رابط هسته</span><b id="api-state">در حال بررسی</b></div><div class="world-status"><span>اجرای ایجنت‌ها</span><b>غیرفعال / محدود</b></div></section>
+      <div class="panel-footer"><a href="/docs">API و مستندات</a><span>EKTA WORLD · v0.1</span></div>
+    </aside>
+  </section>
+  <section id="search-drawer" class="search-drawer" hidden><div class="drawer-head"><b>جست‌وجوی دانش EKTA</b><button id="close-search" class="icon-button">×</button></div><form id="world-search-form"><input id="world-search-query" type="search" placeholder="مثلاً runtime، ATmega8، graph…" autocomplete="off"><button class="primary-button">جست‌وجو</button></form><div id="search-results" class="search-results">جست‌وجو مستقیماً از API موجود EKTA انجام می‌شود.</div></section>
+</main>
+<footer>EKTA World is an additive experience layer. Canonical knowledge remains in the EKTA repository.</footer>
+<script src="/assets/world.js" defer></script>
+</body></html>
