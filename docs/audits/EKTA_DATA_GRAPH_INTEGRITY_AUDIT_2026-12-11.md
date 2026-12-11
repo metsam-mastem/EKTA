@@ -195,4 +195,4 @@ The preceding active-queue section is a historical snapshot at inspected revisio
 
 ## 13. Validation addendum
 
-The prior exact-head CI run `48708965275` failed in `runtime/ekta_runtime/graph.py` at the relationship-target stripping expression. The failure caused import errors across 13 test modules; it was a syntax error, not a graph assertion failure. The expression is corrected in this branch and the refreshed exact head must pass CI before merge.
+The prior exact-head CI run `48708965275` failed in `runtime/ekta_runtime/graph.py` at the relationship-target stripping expression. The failure caused import errors across 13 test modules; it was a syntax error, not a graph assertion failure. The expression is corrected in this branch and the refreshed exact head must pass CI before merge. The current corrected merge commit is `60278e2388e9dc343ffce5b2dd94b768b21d1a72`; validation on that revision is PENDING.
