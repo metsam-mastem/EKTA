@@ -29,7 +29,7 @@ A negative result is valid and may trigger pivot or stop.
 - Local command-line interface.
 - Resource inventory for host OS, architecture, logical CPU count, Python/runtime version, and available memory when exposed safely by the operating system.
 - Explicit capability descriptors with source, confidence, and unsupported fields.
-- Workload manifest with input, resource requirements, timeout, and execution profile.
+- Versioned built-in workload profiles with bounded parameters, resource requirements, timeout, and execution profile; no user-supplied executable entrypoints.
 - Local CPU execution adapter.
 - Deterministic simulator adapter for testing placement logic; simulator output must never be reported as physical hardware performance.
 - Two deterministic workloads: bounded matrix multiplication and structured JSON transformation.
@@ -53,7 +53,7 @@ A negative result is valid and may trigger pivot or stop.
 | CLI | Validate commands and present results | No implicit privileged actions |
 | Inventory | Discover explicitly supported host properties | Read-only; unsupported values remain unknown |
 | Capability model | Normalize resource descriptors | Versioned schema; provenance per field |
-| Workload catalog | Validate workload manifests | No arbitrary shell command by default |
+| Workload catalog | Expose allow-listed built-in workload profiles | No arbitrary shell command or user-supplied executable entrypoint |
 | Policy evaluator | Filter eligible execution profiles | Deterministic and explainable |
 | Adapter interface | Execute a bounded workload | Explicit capability declaration and timeout |
 | Benchmark harness | Repeat and measure runs | Raw data retained; no inferred power metric |
@@ -61,40 +61,29 @@ A negative result is valid and may trigger pivot or stop.
 
 The prototype is a single local process. Components are modules, not mandatory services.
 
-## 5. Initial data contracts
+## 5. Existing EKTA contract reuse
 
-### Resource descriptor
+The prototype must not introduce a parallel canonical schema or ID namespace.
 
-Required fields:
-- `resource_id`: stable identifier within one inventory snapshot.
-- `resource_type`: host_cpu, simulator, or a future explicitly supported type.
-- `capabilities`: typed capability list.
-- `limits`: known limits only; unknown values are null, not guessed.
-- `discovery_method`: exact method or API used.
-- `observed_at`: timestamp.
-- `evidence`: source and confidence for each discovered property.
+| Need | Existing authority | Prototype use |
+|---|---|---|
+| Plugin/adapter descriptor | `schemas/plugin-manifest.schema.json` and `orchestration/plugins.yml` | Reference only if/when a reviewed adapter is registered; no registration or execution in this prototype slice |
+| Workflow plan | `schemas/plugin-workflow.schema.json` and Plugin Orchestration planner | Optional plan-preview crosswalk only; the current planner does not execute code |
+| Execution boundary | UEIL architecture and Plugin Orchestration | Keep prototype local and bounded; do not extend the canonical runtime or bypass approval/sandbox gates |
+| Claim provenance | `schemas/claim.schema.json` | Use only for scoped claims that need canonical tracking |
+| Test/benchmark evidence | `schemas/evidence.schema.json` | Emit one evidence record per actual test/benchmark result, bound to exact revision, environment, method, status and artifact |
+| Lifecycle traceability | `schemas/traceability-link.schema.json` | Link requirements to tests/evidence through existing predicates where records are formally registered |
+| Quality and source evaluation | `docs/QUALITY_AND_EVIDENCE.md` and REA | Apply existing evidence classes and source-quality dimensions |
 
-### Workload manifest
+### Prototype-local data
 
-Required fields:
-- `workload_id` and `version`.
-- `entrypoint`: allow-listed internal workload identifier, not arbitrary shell text.
-- `input_digest` and deterministic input parameters.
-- `requirements`: minimum capabilities and resource bounds.
-- `timeout_seconds`.
-- `measurement_profile`: warm-up count, measured repetitions, and metrics requested.
+- Resource inventory is an ephemeral read-only observation, not a new canonical resource registry.
+- Workloads are built-in, versioned fixtures selected by identifier; no arbitrary manifest-defined executable code.
+- Raw per-run measurements are immutable experiment artifacts. They are not promoted to canonical records without review.
+- A concise result summary may be emitted as JSON/Markdown, while canonical test/benchmark evidence must conform to `schemas/evidence.schema.json`.
+- Do not mint `EKTA-CLM`, `EKTA-EVT`, or `EKTA-TRC` identifiers independently. Follow the existing allocation and collision-check process.
 
-### Run record
-
-Required fields:
-- `run_id`, `workload_id`, `resource_id`, `adapter_id`.
-- `configuration_digest`, `input_digest`, and environment fingerprint.
-- Per-repetition duration, status, and captured output digest.
-- Allocation metric only where measured with a documented method.
-- `decision_trace`: eligible, rejected, and selected profiles with reasons.
-- Final status: PASS, FAIL, NOT RUN, or BLOCKED.
-
-Schema ownership must be reconciled with existing EKTA schemas before implementation; these field lists are design requirements, not authorization to create a parallel canonical schema.
+The current Plugin Orchestration implementation supports registry validation and deterministic DAG plan preview only. It does not provide an execution broker, authenticated grants, persistent jobs, sandboxing, or third-party adapter execution. The UHCS prototype must not imply or silently implement those missing capabilities.
 
 ## 6. CLI contract
 
@@ -102,12 +91,12 @@ Proposed commands:
 
 - `uhcs inventory --format json`
 - `uhcs workloads list`
-- `uhcs plan --workload <id> --input <manifest>`
-- `uhcs run --manifest <path> --output <directory>`
+- `uhcs plan --workload <id>`
+- `uhcs run --workload <id> --output <directory>`
 - `uhcs report --run <run-id> --format markdown`
 - `uhcs validate --run <run-id>`
 
-The first release must not accept arbitrary shell commands as workload entrypoints. Output paths must be explicit or use a documented local default. Existing files must not be overwritten without an explicit overwrite flag.
+The first release must not accept arbitrary shell commands, executable manifests, or dynamically loaded plugins. Workload parameters are bounded and validated by the built-in profile. Output paths must be explicit or use a documented local default. Existing files must not be overwritten without an explicit overwrite flag.
 
 ## 7. Acceptance test contract
 
@@ -143,7 +132,7 @@ No test is PASS until executed and its evidence path is recorded.
 
 - Read-only discovery by default.
 - No privilege escalation, arbitrary command execution, network access, package installation, or device writes in MVP.
-- Strict manifest validation and bounded input sizes.
+- Strict built-in parameter validation and bounded input sizes.
 - Per-workload timeout and bounded output capture.
 - Explicit error states; no silent fallback to a different adapter.
 - Local evidence storage; no telemetry upload.
@@ -152,8 +141,8 @@ No test is PASS until executed and its evidence path is recorded.
 ## 10. Implementation sequence
 
 1. Inspect and reuse applicable EKTA schemas, test conventions and runtime boundaries.
-2. Record an architecture decision confirming schema ownership and the initial supported host.
-3. Implement manifest validation and deterministic workload fixtures.
+2. Record an architecture decision confirming that this is a bounded local experiment, not a new runtime or canonical schema.
+3. Implement built-in workload parameter validation and deterministic fixtures.
 4. Implement read-only inventory and capability descriptors.
 5. Implement CPU and simulator adapters behind one narrow interface.
 6. Implement policy evaluation and decision trace.
