@@ -1,8 +1,8 @@
 # JARYAN Creative Studio
 
 **Subsystem ID:** EKTA-JARYAN-CS  
-**Version:** 0.1.0  
-**Status:** IMPLEMENTED — architecture, contracts, registries and read-only validation foundation; media generation/editing execution NOT ENABLED.  
+**Version:** 0.2.0  
+**Status:** IMPLEMENTED — architecture, contracts, registries, read-only model validation and local revision-locked project metadata service; API/runtime execution integration pending.  
 **Delivery target:** Full hybrid creative production environment  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA
 
@@ -28,6 +28,7 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [API and adapter contracts](API_CONTRACTS.md)
 - [Security model](SECURITY_MODEL.md)
 - [Acceptance tests](ACCEPTANCE_TESTS.md)
+- [Project metadata store](PROJECT_STORE.md)
 - [Project manifest](project.json)
 - [Model registry](registries/models.json)
 - [Agent catalog](registries/agents.json)
@@ -38,9 +39,9 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [Model schema](../../schemas/creative-studio-model.schema.json)
 - [Media asset schema](../../schemas/creative-studio-media-asset.schema.json)
 
-## Initial implementation boundary
+## Implementation boundary
 
-The first repository slice adds the subsystem specification, machine-readable project/model/media contracts, a read-only model-registry validator and focused tests. It does not execute models, download weights, install tools, edit media, call paid APIs or publish content. A later execution broker must reuse EKTA Plugin Orchestration and Agent Ecosystem.
+The current runtime includes a read-only model-registry validator and a SQLite-backed local project metadata service with schema validation and transactional revision checks. The project store does not expose network endpoints or execute models. Media ingestion, asset storage, task orchestration, workers, editing, rendering, UI, provider calls and publishing remain NOT ENABLED until separately implemented and verified.
 
 ## Integration boundaries
 
@@ -53,4 +54,4 @@ The first repository slice adds the subsystem specification, machine-readable pr
 
 ## Status semantics
 
-Architecture and contract files are implemented in this branch. Runtime model discovery, provider authentication, local model execution, GPU scheduling, editing automation, human review UI, publishing and physical-device validation remain NOT_RUN or NOT_ENABLED until separately implemented and evidenced.
+The project metadata service is implemented as a Python library and is not yet mounted in FastAPI. Repository CI and API integration evidence must be checked before marking the new acceptance cases PASS. Model execution, media editing, GPU scheduling, human review UI, publishing and physical-device validation remain NOT_RUN or NOT_ENABLED.
