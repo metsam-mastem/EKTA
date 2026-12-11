@@ -26,7 +26,7 @@ def extract_relationships(body: str) -> list[tuple[str, str]]:
             continue
         match = RELATION_LINE.match(line)
         if match:
-            found.append((match.group(1), match.group(2).strip().strip("`'\\\")))
+            found.append((match.group(1), match.group(2).strip().strip('`\'"\\')))
     return found
 
 
