@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,67 @@ def _label_key(value: str) -> str:
 
 def _counts(counter: Counter[str]) -> dict[str, int]:
     return {key: counter[key] for key in sorted(counter)}
+
+
+def _tracked_file_inventory(root: Path) -> dict[str, Any]:
+    """Count Git-tracked files without reading their contents."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z"],
+            check=True,
+            capture_output=True,
+            timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {
+            "status": "UNAVAILABLE",
+            "method": "git_ls_files",
+            "path_count": None,
+            "file_count": None,
+            "tracked_directory_path_count": None,
+            "total_worktree_bytes": None,
+            "by_root": {},
+            "by_extension": {},
+            "missing_worktree_file_count": None,
+        }
+
+    paths = sorted(
+        value.decode("utf-8", errors="surrogateescape")
+        for value in result.stdout.split(bytes([0]))
+        if value
+    )
+    root_counts: Counter[str] = Counter()
+    extension_counts: Counter[str] = Counter()
+    total_bytes = 0
+    tracked_file_count = 0
+    tracked_directory_path_count = 0
+    missing_worktree_files = 0
+    for relative in paths:
+        path = root / relative
+        root_counts[relative.split("/", 1)[0] if "/" in relative else "[root]"] += 1
+        extension_counts[path.suffix.casefold() or "[no_extension]"] += 1
+        try:
+            if path.is_file():
+                tracked_file_count += 1
+                total_bytes += path.stat().st_size
+            elif path.is_dir():
+                tracked_directory_path_count += 1
+            else:
+                missing_worktree_files += 1
+        except OSError:
+            missing_worktree_files += 1
+    return {
+        "status": "AVAILABLE",
+        "method": "git_ls_files",
+        "path_count": len(paths),
+        "file_count": tracked_file_count,
+        "tracked_directory_path_count": tracked_directory_path_count,
+        "total_worktree_bytes": total_bytes,
+        "by_root": _counts(root_counts),
+        "by_extension": _counts(extension_counts),
+        "missing_worktree_file_count": missing_worktree_files,
+        "note": "Git-tracked paths only; generated and untracked files are excluded.",
+    }
 
 
 def analyze_repository(root: Path, source_revision: str | None = None) -> dict[str, Any]:
@@ -89,6 +151,21 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
     )
     relation_counts = Counter(edge.get("predicate", "") for edge in edges)
     missing_edge_source = sum(not edge.get("source_file") for edge in edges)
+    edge_source_ids = {edge.get("source") for edge in edges if edge.get("source")}
+    edge_target_ids = {edge.get("target") for edge in edges if edge.get("target")}
+    dangling_source_ids = sorted(edge_source_ids - node_ids)
+    dangling_target_ids = sorted(edge_target_ids - node_ids)
+    node_id_counts = Counter(
+        node.get("id") for node in graph.get("nodes", []) if node.get("id")
+    )
+    duplicate_node_ids = sorted(
+        identifier for identifier, count in node_id_counts.items() if count > 1
+    )
+    invalid_predicate_count = sum(not edge.get("predicate_valid", True) for edge in edges)
+    resolved_edge_count = sum(
+        edge.get("target_resolution") == "resolved" and edge.get("predicate_valid", True)
+        for edge in edges
+    )
 
     document_kind_counts = Counter(document.kind for document in repository.documents)
     document_root_counts = Counter(
@@ -100,6 +177,13 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
     unclassified_domain_count = sum(not record.domains for record in repository.records)
     unclassified_layer_count = sum(not record.layers for record in repository.records)
     unclassified_type_count = sum(not record.knowledge_types for record in repository.records)
+    concept_id_counts = Counter(record.id for record in repository.records)
+    duplicate_concept_ids = sorted(
+        identifier for identifier, count in concept_id_counts.items() if count > 1
+    )
+    tracked_inventory = _tracked_file_inventory(repository.root)
+    concept_count = len(repository.records)
+    edge_count = len(edges)
 
     return {
         "schema_version": 1,
@@ -114,6 +198,13 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
             "alias_collision_count": len(alias_collisions),
             "unmapped_domain_count": len(unmapped_domains),
             "isolated_graph_node_count": len(isolated_ids),
+            "tracked_path_count": tracked_inventory["path_count"],
+            "tracked_file_count": tracked_inventory["file_count"],
+            "tracked_directory_path_count": tracked_inventory["tracked_directory_path_count"],
+            "tracked_worktree_bytes": tracked_inventory["total_worktree_bytes"],
+            "duplicate_concept_id_count": len(duplicate_concept_ids),
+            "dangling_graph_source_count": len(dangling_source_ids),
+            "dangling_graph_target_count": len(dangling_target_ids),
         },
         "taxonomy": {
             "territory_count": len(territories),
@@ -122,6 +213,18 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
             "knowledge_type_count": len(knowledge_types),
             "relation_predicate_count": len(repository.relations),
             "domains_without_territory": unmapped_domains,
+            "concept_domain_classification_rate": (
+                round((concept_count - unclassified_domain_count) / concept_count, 4)
+                if concept_count else 1.0
+            ),
+            "concept_layer_classification_rate": (
+                round((concept_count - unclassified_layer_count) / concept_count, 4)
+                if concept_count else 1.0
+            ),
+            "concept_knowledge_type_classification_rate": (
+                round((concept_count - unclassified_type_count) / concept_count, 4)
+                if concept_count else 1.0
+            ),
         },
         "concept_coverage": {
             "by_domain": {domain: domain_counts[domain] for domain in domains},
@@ -149,5 +252,18 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
             "duplicate_edge_ids": duplicate_edge_ids,
             "edges_missing_source_file_count": missing_edge_source,
             "alias_collisions": alias_collisions,
+            "duplicate_node_ids": duplicate_node_ids,
+            "duplicate_concept_ids": duplicate_concept_ids,
+            "dangling_source_ids": dangling_source_ids,
+            "dangling_target_ids": dangling_target_ids,
+            "edge_resolution_rate": (
+                round(resolved_edge_count / edge_count, 4) if edge_count else 1.0
+            ),
+            "edge_provenance_completeness_rate": (
+                round((edge_count - missing_edge_source) / edge_count, 4)
+                if edge_count else 1.0
+            ),
+            "invalid_predicate_count_recomputed": invalid_predicate_count,
         },
+        "repository_inventory": tracked_inventory,
     }
