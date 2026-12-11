@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md)
 
 <blockquote>
 EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتنی بر شواهد است؛ برای اینکه دانش مهندسی فقط خوانده و ذخیره نشود، بلکه قابل کشف، فهم، اتصال، ارزیابی، تصمیم‌گیری، اجرا و اعتبارسنجی باشد.
