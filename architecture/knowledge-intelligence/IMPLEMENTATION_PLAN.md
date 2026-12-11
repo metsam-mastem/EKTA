@@ -1,6 +1,6 @@
 # Knowledge Intelligence — Implementation and Validation Plan
 
-**Plan ID:** EKTA-KI-PLAN-0001  
+**ID:** EKTA-KI-PLAN-0001  
 **Status:** PROPOSED — no runtime implementation is claimed  
 **Version:** 0.1.0
 
