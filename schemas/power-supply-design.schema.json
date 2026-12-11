@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/power-supply-design.schema.json",
+  "title": "EKTA PESA Power Supply Design Record",
+  "description": "Revision-aware power-conversion design record. Component identities remain canonical EID references.",
+  "type": "object",
+  "required": ["record_version", "project_key", "revision", "status", "requirements", "topology", "components", "evidence"],
+  "properties": {
+    "record_version": {"const": "0.1.0", "type": "string"},
+    "project_key": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "DESIGNED", "SIMULATED", "PROTOTYPED", "VERIFIED", "VALIDATED", "BLOCKED", "NOT_RUN", "DEPRECATED"]},
+    "requirements": {
+      "type": "object", "required": ["input", "output"],
+      "properties": {
+        "input": {"type": "object", "properties": {"voltage_min_v": {"type": "number", "exclusiveMinimum": 0}, "voltage_nominal_v": {"type": "number", "exclusiveMinimum": 0}, "voltage_max_v": {"type": "number", "exclusiveMinimum": 0}, "type": {"enum": ["AC", "DC", "UNKNOWN"]}, "frequency_hz": {"type": "number", "exclusiveMinimum": 0}}, "additionalProperties": true},
+        "output": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["voltage_v"], "properties": {"rail": {"type": "string"}, "voltage_v": {"type": "number"}, "current_continuous_a": {"type": "number", "minimum": 0}, "current_peak_a": {"type": "number", "minimum": 0}, "ripple_limit_mv_pp": {"type": "number", "minimum": 0}}, "additionalProperties": true}},
+        "efficiency_target_percent": {"type": "number", "minimum": 0, "maximum": 100}, "isolation_required": {"type": "boolean"}, "ambient_temperature_c": {"type": "number"}, "requirements_reference": {"type": "string"}
+      }, "additionalProperties": true
+    },
+    "topology": {"type": "object", "required": ["conversion", "name"], "properties": {"conversion": {"enum": ["AC-DC", "DC-DC", "DC-AC", "AC-AC"]}, "name": {"type": "string"}, "isolated": {"type": "boolean"}, "conduction_mode": {"enum": ["CCM", "DCM", "CRM", "MULTIMODE", "UNKNOWN"]}, "rationale": {"type": "string"}}, "additionalProperties": true},
+    "components": {"type": "array", "items": {"type": "object", "required": ["reference", "function"], "properties": {"reference": {"type": "string"}, "function": {"type": "string"}, "eid_record_id": {"type": "string"}, "manufacturer": {"type": "string"}, "mpn": {"type": "string"}, "datasheet_uri": {"type": "string", "format": "uri"}, "datasheet_revision": {"type": "string"}}, "additionalProperties": true}},
+    "simulation": {"type": "array", "items": {"type": "object", "required": ["tool", "status"], "properties": {"tool": {"type": "string"}, "version": {"type": "string"}, "model_manifest": {"type": "string"}, "input_hash": {"type": "string"}, "output_hash": {"type": "string"}, "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED"]}}, "additionalProperties": true}},
+    "verification": {"type": "array", "items": {"type": "object", "required": ["test_id", "status"], "properties": {"test_id": {"type": "string"}, "requirement_id": {"type": "string"}, "method": {"type": "string"}, "acceptance_criterion": {"type": "string"}, "result": {"type": "string"}, "uncertainty": {"type": "string"}, "evidence_uri": {"type": "string"}, "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED"]}}, "additionalProperties": true}},
+    "hazards": {"type": "array", "items": {"type": "object", "required": ["hazard", "state"], "properties": {"hazard": {"type": "string"}, "risk_assessment_ref": {"type": "string"}, "safeguards": {"type": "array", "items": {"type": "string"}}, "state": {"enum": ["OPEN", "CONTROLLED", "ACCEPTED", "BLOCKED"]}}, "additionalProperties": true}},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["kind", "status"], "properties": {"kind": {"type": "string"}, "uri": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}, "source": {"type": "string"}, "status": {"enum": ["AVAILABLE", "NOT_RUN", "BLOCKED", "UNKNOWN"]}}, "additionalProperties": true}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

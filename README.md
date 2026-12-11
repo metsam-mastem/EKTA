@@ -551,3 +551,8 @@ Start with [UAPGE subsystem documentation](docs/UAPGE/README.md) and [ADR-UAPGE-
 ### Android Share Target for Instagram Content Intelligence
 
 ICI now includes an installable local PWA Share Target at `/ici/` for capturing Instagram URLs from Android's Share Sheet. It records the URL only; media acquisition remains a separate explicit operation. The runtime must run on the same device and remain bound to loopback. See [ICI project guide](projects/instagram-content-intelligence/README.md).
+
+
+## PESA — Power Electronics & Supply Engineering Atlas
+
+PESA is an HES specialization covering power-conversion science, topology selection, magnetics, control, simulation, measurement, verification and repair. Start with [PESA documentation](docs/HARDWARE_ENGINEERING/POWER_SUPPLY/README.md). The first calculator provides idealized first-order buck estimates only; it is not a validated design or safety approval.

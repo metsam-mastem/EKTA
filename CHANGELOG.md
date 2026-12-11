@@ -137,3 +137,10 @@
 - Added bounded URL-plus-media multipart intake with URL-only compatibility, allowlisted file signatures, per-file/request limits and SHA-256 asset metadata.
 - Added explicit USER_PROVIDED provenance and local asset retrieval tests. Received files are not treated as proof of ownership or redistribution rights.
 - Physical Android acceptance and live Instagram provider validation remain NOT RUN.
+
+
+## Unreleased — PESA power electronics foundation
+
+- Added the PESA power electronics and supply engineering curriculum, topology atlas, design workflow, component/magnetics, simulation/verification, safety, fault diagnosis, practical projects and source register.
+- Added a revision-aware power-supply design schema and first-order idealized buck CCM calculation module with regression tests.
+- Calculator outputs are educational estimates only; no EDA integration, hardware build, bench validation or product certification is claimed.

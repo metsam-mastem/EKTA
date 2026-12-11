@@ -171,3 +171,11 @@ PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity 
 - `schemas/uapge-pack.schema.json` and `schemas/uapge-project.schema.json` — declarative pack and project contracts.
 - `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md` — proposed UAPGE/JAF responsibility split.
 - UAPGE reuses EKTA taxonomy, evidence/provenance, runtime conventions and CI. JARYAN Android Forge remains the Android-specific build subsystem. No UAPGE runtime adapter or native package build is claimed by this documentation/schema foundation.
+
+## PESA — Power Electronics & Supply Engineering Atlas
+
+- `docs/HARDWARE_ENGINEERING/POWER_SUPPLY/` — power electronics curriculum, design workflow, topology atlas, component/magnetics, simulation/verification, safety, fault diagnosis, practical projects and source register.
+- `schemas/power-supply-design.schema.json` — revision-aware design record linked to canonical EID component identities.
+- `runtime/ekta_runtime/pesa_calculations.py` — idealized first-order buck CCM calculation aid; no hardware actuation.
+- `tests/test_pesa_calculations.py` and `tests/test_pesa_schema.py` — calculation and schema regression tests.
+
