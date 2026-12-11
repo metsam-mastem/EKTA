@@ -25,3 +25,8 @@ NOT_RUN: not executed.
 BLOCKED: cannot execute due to a recorded blocker.
 
 Source review is not implementation testing. Static inspection is not runtime validation. Passing a test does not prove untested properties.
+
+
+## Repository-wide reference and engineering assurance
+
+The detailed source-authority, claim-support, data-quality, methodological-validity and engineering-correctness assessment contract is maintained in [REA](REFERENCE_ASSURANCE/README.md), with its operational sequence in [Assessment Protocol](REFERENCE_ASSURANCE/ASSESSMENT_PROTOCOL.md) and machine-readable assessment contract in [engineering-assurance.schema.json](../schemas/engineering-assurance.schema.json). REA complements this standard and the existing source/claim/evidence schemas; it does not replace them or imply that unassessed records have passed review.
