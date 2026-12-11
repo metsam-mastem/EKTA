@@ -1,0 +1,23 @@
+{
+  "$schema":"../../schemas/ueil-capability.schema.json",
+  "catalog_version":"0.1.0",
+  "status":"PROPOSED",
+  "authority":"descriptive_catalog_not_authorization",
+  "capabilities":[
+    {"capability_id":"knowledge.search","version":"0.1.0","domain":"knowledge","risk_class":"R0_INFORMATIONAL","implementation_status":"EXISTING_EKTA_FOUNDATION","execution_mode":"READ_ONLY"},
+    {"capability_id":"ai.local_inference","version":"0.1.0","domain":"ai_compute","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"LOCAL_PROCESS"},
+    {"capability_id":"compute.cpu_job","version":"0.1.0","domain":"compute","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"SANDBOX"},
+    {"capability_id":"compute.gpu_job","version":"0.1.0","domain":"compute","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"SANDBOX"},
+    {"capability_id":"cad.inspect","version":"0.1.0","domain":"mechanical_design","risk_class":"R0_INFORMATIONAL","implementation_status":"CANDIDATE","execution_mode":"READ_ONLY"},
+    {"capability_id":"eda.design_check","version":"0.1.0","domain":"electronics","risk_class":"R1_REVERSIBLE_LOCAL","implementation_status":"CANDIDATE","execution_mode":"LOCAL_PROCESS"},
+    {"capability_id":"simulation.run","version":"0.1.0","domain":"simulation","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"SANDBOX"},
+    {"capability_id":"firmware.build","version":"0.1.0","domain":"embedded","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"SANDBOX"},
+    {"capability_id":"device.discover","version":"0.1.0","domain":"device_io","risk_class":"R0_INFORMATIONAL","implementation_status":"CANDIDATE","execution_mode":"READ_ONLY"},
+    {"capability_id":"instrument.measure","version":"0.1.0","domain":"metrology","risk_class":"R3_DEVICE_INTERACTION","implementation_status":"CANDIDATE","execution_mode":"DEVICE_IO"},
+    {"capability_id":"fabrication.preview","version":"0.1.0","domain":"fabrication","risk_class":"R1_REVERSIBLE_LOCAL","implementation_status":"CANDIDATE","execution_mode":"LOCAL_PROCESS"},
+    {"capability_id":"fabrication.execute","version":"0.1.0","domain":"fabrication","risk_class":"R4_PHYSICAL_HAZARD","implementation_status":"BLOCKED_PENDING_SAFETY_CASE","execution_mode":"DEVICE_IO"},
+    {"capability_id":"robotics.simulate","version":"0.1.0","domain":"robotics","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"SANDBOX"},
+    {"capability_id":"robotics.actuate","version":"0.1.0","domain":"robotics","risk_class":"R4_PHYSICAL_HAZARD","implementation_status":"BLOCKED_PENDING_SAFETY_CASE","execution_mode":"DEVICE_IO"},
+    {"capability_id":"cloud.dispatch","version":"0.1.0","domain":"distributed_compute","risk_class":"R2_RESOURCE_CONSUMING","implementation_status":"CANDIDATE","execution_mode":"REMOTE_WORKER"}
+  ]
+}
