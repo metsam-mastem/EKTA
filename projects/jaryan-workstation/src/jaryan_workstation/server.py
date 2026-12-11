@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import os
 import re
+import uuid
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
+
+from .policy import POLICY_VERSION, evaluate_process_request
+from .process_adapter import execute as execute_process, list_commands
 
 MAX_BODY_BYTES = 8192
 SLUG_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$")
@@ -57,6 +62,25 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
             host_header = self.headers.get("Host", "").split(":", 1)[0].strip("[]").lower()
             return host_header in {"127.0.0.1", "localhost", "::1"}
 
+        def _origin_allowed(self) -> bool:
+            origin = self.headers.get("Origin")
+            if origin is None:
+                return True
+            try:
+                parsed = urlsplit(origin)
+                host_header = self.headers.get("Host", "").lower()
+                return (
+                    parsed.scheme == "http"
+                    and parsed.netloc.lower() == host_header
+                    and parsed.path in {"", "/"}
+                    and not parsed.query
+                    and not parsed.fragment
+                    and parsed.username is None
+                    and parsed.password is None
+                )
+            except ValueError:
+                return False
+
         def _read_json(self) -> dict:
             if self.headers.get_content_type() != "application/json":
                 raise TypeError("Content-Type must be application/json.")
@@ -76,13 +100,24 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                 raise ValueError("JSON body must be an object.")
             return value
 
+        def _audit(self, record: dict) -> None:
+            audit_dir = root / "audit"
+            audit_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+            audit_path = audit_dir / "invocations.jsonl"
+            line = _json_bytes(record) + b"\n"
+            descriptor = os.open(audit_path, os.O_APPEND | os.O_CREAT | os.O_WRONLY, 0o600)
+            try:
+                os.write(descriptor, line)
+            finally:
+                os.close(descriptor)
+
         def do_GET(self) -> None:
             if not self._host_allowed():
                 self._send(403, {"error": {"code": "HOST_REJECTED", "message": "Host header is not allowed."}})
                 return
             route = urlparse(self.path).path
             if route == "/api/v1/health":
-                self._send(200, {"product": "JARYAN Workstation", "version": "0.1.0", "status": "LOCAL_RUNTIME_READY", "api_version": "v1"})
+                self._send(200, {"product": "JARYAN Workstation", "version": "0.2.0", "status": "LOCAL_RUNTIME_READY", "api_version": "v1"})
             elif route == "/api/v1/workspaces":
                 items = []
                 for item in sorted(workspaces.iterdir()):
@@ -93,6 +128,8 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                         except (OSError, json.JSONDecodeError):
                             continue
                 self._send(200, {"items": items, "count": len(items)})
+            elif route == "/api/v1/processes/commands":
+                self._send(200, {"policy_version": POLICY_VERSION, "items": list_commands()})
             elif route in {"/", "/ui"}:
                 ui = Path(__file__).resolve().parent / "web" / "index.html"
                 if ui.is_file():
@@ -112,7 +149,12 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
             if not self._host_allowed():
                 self._send(403, {"error": {"code": "HOST_REJECTED", "message": "Host header is not allowed."}})
                 return
-            if urlparse(self.path).path != "/api/v1/workspaces":
+            if not self._origin_allowed():
+                self._send(403, {"error": {"code": "ORIGIN_REJECTED", "message": "Cross-origin requests are not allowed."}})
+                return
+
+            route = urlparse(self.path).path
+            if route not in {"/api/v1/workspaces", "/api/v1/processes/execute"}:
                 self._send(404, {"error": {"code": "NOT_FOUND", "message": "Route not found."}})
                 return
             try:
@@ -125,6 +167,50 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                 return
             except ValueError as exc:
                 self._send(400, {"error": {"code": "INVALID_REQUEST", "message": str(exc)}})
+                return
+
+            if route == "/api/v1/processes/execute":
+                if set(payload) != {"command_id"}:
+                    self._send(400, {"error": {"code": "INVALID_REQUEST", "message": "Only command_id is accepted."}})
+                    return
+                command_id = payload["command_id"]
+                decision = evaluate_process_request(command_id)
+                invocation_id = str(uuid.uuid4())
+                if not decision.allowed:
+                    self._audit({
+                        "timestamp": datetime.now(timezone.utc).isoformat(),
+                        "invocation_id": invocation_id,
+                        "command_id": command_id if isinstance(command_id, str) else None,
+                        "decision": decision.decision,
+                        "policy_version": decision.policy_version,
+                        "status": "BLOCKED",
+                        "peer": self.client_address[0],
+                    })
+                    self._send(403, {"error": {"code": "POLICY_DENIED", "message": decision.reason}})
+                    return
+
+                result = execute_process(command_id, root)
+                self._audit({
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "invocation_id": invocation_id,
+                    "command_id": command_id,
+                    "decision": decision.decision,
+                    "policy_version": decision.policy_version,
+                    "status": result.status,
+                    "return_code": result.return_code,
+                    "duration_ms": result.duration_ms,
+                    "peer": self.client_address[0],
+                })
+                self._send(200, {
+                    "invocation_id": invocation_id,
+                    "command_id": result.command_id,
+                    "status": result.status,
+                    "return_code": result.return_code,
+                    "stdout": result.stdout,
+                    "stderr": result.stderr,
+                    "duration_ms": result.duration_ms,
+                    "policy_version": decision.policy_version,
+                })
                 return
 
             name = payload.get("name")

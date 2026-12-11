@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: JARYAN Workstation Local API
-  version: 0.1.0
+  version: 0.2.0
   description: Local-first workspace control API. MVP binds to loopback only.
 servers:
   - url: http://127.0.0.1:8765/api/v1
@@ -59,6 +59,46 @@ paths:
         '409': { description: Workspace already exists }
         '413': { description: Request body too large }
         '415': { description: Unsupported media type }
+  /processes/commands:
+    get:
+      operationId: listProcessCommands
+      responses:
+        '200':
+          description: Fixed process command registry and active policy version
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [policy_version, items]
+                properties:
+                  policy_version: { type: string }
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProcessCommand' }
+  /processes/execute:
+    post:
+      operationId: executeReadOnlyProcess
+      description: Executes only registered read-only diagnostics. Caller-supplied executables, arguments, cwd and environment are not accepted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [command_id]
+              additionalProperties: false
+              properties:
+                command_id: { type: string, const: python.version }
+      responses:
+        '200':
+          description: Process invocation result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProcessResult' }
+        '400': { description: Invalid request or unexpected fields }
+        '403': { description: Host, Origin or policy rejected the request }
+        '413': { description: Request body too large }
+        '415': { description: Unsupported media type }
 components:
   schemas:
     Workspace:
@@ -70,3 +110,23 @@ components:
         slug: { type: string }
         created_at: { type: string, format: date-time }
         schema_version: { type: string, const: '1.0' }
+    ProcessCommand:
+      type: object
+      required: [id, description, risk, approval_required]
+      properties:
+        id: { type: string }
+        description: { type: string }
+        risk: { type: string, const: READ_ONLY }
+        approval_required: { type: boolean, const: false }
+    ProcessResult:
+      type: object
+      required: [invocation_id, command_id, status, return_code, stdout, stderr, duration_ms, policy_version]
+      properties:
+        invocation_id: { type: string, format: uuid }
+        command_id: { type: string }
+        status: { type: string, enum: [SUCCEEDED, FAILED, BLOCKED, TIMED_OUT] }
+        return_code: { type: [integer, 'null'] }
+        stdout: { type: string, maxLength: 4096 }
+        stderr: { type: string, maxLength: 4096 }
+        duration_ms: { type: integer, minimum: 0 }
+        policy_version: { type: string }

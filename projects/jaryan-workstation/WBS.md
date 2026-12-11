@@ -1,21 +1,22 @@
 # Work Breakdown Structure
 
-**Baseline:** JWSTN 0.1.0 · Future work statuses are not execution claims.
+**Baseline:** JWSTN 0.2.0 · Future work statuses are not execution claims.
 
 | WBS | Work package | Deliverable | Exit evidence | State |
 |---|---|---|---|---|
 | 1.0 | Product/governance | Scope, ADRs, traceability | Reviewed baseline | IMPLEMENTED |
-| 1.1 | Repository integration | Isolated project path/branch | Tree and diff review | IN PROGRESS |
+| 1.1 | Repository integration | Isolated project path/branch | Tree and diff review | IMPLEMENTED |
 | 2.0 | Core API | Health and workspace endpoints | Contract tests | IMPLEMENTED |
 | 2.1 | Workspace persistence | Safe local metadata | Create/list/traversal tests | IMPLEMENTED |
 | 2.2 | Web console | Same-origin workspace UI | Browser acceptance suite | IMPLEMENTED; browser test NOT RUN |
 | 2.3 | CLI/service packaging | Reproducible launch/config | Install/run tests | PARTIAL |
 | 3.0 | Runtime supervisor | Adapter lifecycle/event model | Adapter contract tests | PLANNED |
-| 3.1 | Process adapter | Structured argv, cwd/env allowlist, timeout | Process integration tests | PLANNED |
-| 3.2 | WASM adapter | WASI runtime integration | Isolation tests | PLANNED |
-| 3.3 | OCI adapter | Rootless container backend | Runtime security tests | PLANNED |
-| 4.0 | Policy engine | Default-deny authorization/approvals | Policy matrix tests | PLANNED |
-| 4.1 | Sandbox profiles | Isolation declarations/enforcement | Escape/resource tests | PLANNED |
+| 3.1 | Policy engine | Default-deny decisions for process requests | Policy matrix tests | IMPLEMENTED in feature branch |
+| 3.2 | Process adapter | Fixed read-only Python version command | Timeout/output/argv tests | IMPLEMENTED in feature branch |
+| 3.3 | Invocation evidence | JSONL audit without stdout/stderr | API audit tests | IMPLEMENTED in feature branch |
+| 3.4 | WASM adapter | WASI runtime integration | Isolation tests | PLANNED |
+| 3.5 | OCI adapter | Rootless container backend | Runtime security tests | PLANNED |
+| 4.0 | Sandbox profiles | Isolation declarations/enforcement | Escape/resource tests | PLANNED |
 | 5.0 | Model gateway | Local model discovery/inference | Offline inference tests | PLANNED |
 | 5.1 | MCP gateway | Allowlisted MCP adapters | Scope/approval tests | PLANNED |
 | 6.0 | Android app | Native shell/runtime client | APK and device tests | PLANNED |
