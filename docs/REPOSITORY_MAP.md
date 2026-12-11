@@ -19,7 +19,7 @@ EKTA/
 │   ├── AGENT_ONBOARDING.md
 │   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   └── architecture, governance, continuity, roadmap, handoff
-├── taxonomy/             # 26 territories, 26 operational domains, layers, types, relations
+├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
 ├── encyclopedia/         # canonical concepts and engineering knowledge
 ├── maps/                 # stack, domain, cross-layer and graph maps
 ├── schemas/              # machine-readable data contracts
