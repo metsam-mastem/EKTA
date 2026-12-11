@@ -46,7 +46,7 @@ Each domain should have a balanced source portfolio rather than a raw link quota
 4. At least one standards/safety/regulatory source for safety-critical or regulated domains.
 5. Explicitly record when a source class is not applicable; do not fabricate coverage to satisfy a quota.
 
-A source may support multiple domains, but its domain mappings must be explicit. Count unique canonical sources separately from domain-to-source mappings.
+The 11 entries in `SOURCE_COVERAGE_MATRIX.yml` are **coverage cohorts**, not a second EKTA domain registry. Each cohort must cross-walk to existing `canonical_domain_ids` and/or `canonical_territory_ids`. Use `mapping_status: PARTIAL` with an explicit `unmapped_scope` when a broad science area is not represented in the current taxonomy; do not invent new domain IDs to fill a gap. A source may support multiple cohorts, but its mappings must be explicit. Count unique candidate IDs, unique URLs and domain-to-source mappings separately.
 
 ## 5. Claim-level traceability
 
