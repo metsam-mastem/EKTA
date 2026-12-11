@@ -101,6 +101,8 @@ class EktaToolTests(unittest.TestCase):
         self.assertFalse(edge["predicate_valid"])
         self.assertEqual(edge["status"], "invalid_predicate")
         self.assertEqual(graph["summary"]["invalid_predicate_count"], 1)
+        self.assertEqual(graph["summary"]["unresolved_edge_count"], 1)
+        self.assertEqual(graph["summary"]["unresolved_target_count"], 0)
 
 
 if __name__ == "__main__":
