@@ -75,7 +75,9 @@ Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a d
 
 ## 7. Validation evidence and current execution status
 
-**Validated revision:** `1dbf85e469737e6c583dabb5dbd74e5209ffa430`
+**Prior validated revision (before scorer 0.1.1 hardening):** `1dbf85e469737e6c583dabb5dbd74e5209ffa430`  
+**Current candidate revision:** `c0630f4fa20fb3778884959fe5d2d5213b03c853`  
+**Current exact-head CI:** PENDING at documentation update time.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -83,7 +85,7 @@ Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a d
 | Identifier declaration/reference audit | PASS | Run 48734507652; CSE IDs registered with no unresolved CSE references |
 | All JSON Schema documents | PASS | Run 48734516543; `test_all_schema_documents_are_valid_json_schemas` |
 | Unit/runtime suite | PASS | Run 48734516543; 388 tests, 14.563 s |
-| CSE scorer tests | PASS | Run 48734516543; 9 tests including critical-fact, missing-judgment, evidence and safety-gate cases |
+| CSE scorer tests | PASS on prior revision only | Run 48734516543; 9 tests. Current branch adds category/schema consistency, full-suite scorable fixture and revision-pinning tests; current exact-head CI is pending. |
 | Pytest integration/adapter tests | PASS | Run 48734516543; workflow step completed successfully |
 | Graph export and repository analytics | PASS | Runs 48734507652 and 48734516543 |
 | Local full-repository test suite | NOT_RUN | No local repository checkout was available in this execution environment |
@@ -91,4 +93,4 @@ Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a d
 | Held-out benchmark | NOT IMPLEMENTED | Public development suite only |
 | Agent runtime execution | NOT ENABLED | Agent Ecosystem remains explicitly NOT ENABLED |
 
-PR #159 remains open as a Draft. CI success verifies the exact revision and listed checks; it does not establish benchmark performance or product readiness.
+PR #159 remains open as a Draft. Earlier CI success does not validate the current candidate revision. Recheck exact-head CI after every branch update. CI success does not establish benchmark performance or product readiness.
