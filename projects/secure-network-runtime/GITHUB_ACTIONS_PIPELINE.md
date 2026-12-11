@@ -17,7 +17,7 @@ Current job:
 - required-file presence checks;
 - Ruby YAML parsing and structural checks for `config.example.yaml`;
 - private-key pattern rejection in tracked non-document files;
-- guard against infrastructure create/apply commands in the validation workflow.
+- guard against infrastructure create/apply commands and cloud credential references in the validation workflow.
 
 The workflow contains no cloud credentials, Terraform apply, VM creation, or VPN process. It is a static validation baseline, not a cloud deployment pipeline.
 
@@ -46,8 +46,15 @@ The workflow contains no cloud credentials, Terraform apply, VM creation, or VPN
 - Failed endpoint checks mark the endpoint unhealthy but do not silently create paid resources.
 - Budget/quota checks fail closed when cost status cannot be established.
 
+## TEIR evidence
+- First execution: FAIL — safe YAML parsing rejected a symbol scalar; corrected by explicitly permitting Ruby Symbol during safe parsing.
+- Second execution: FAIL — the guard matched its own grep expression; corrected with anchored command matching. The private-key scan was also hardened to use explicit grep expressions and distinguish no-match from scanner errors.
+- Third execution: PASS — run 8, job `Validate ESNR contracts`, all six steps completed successfully.
+- Verified commit: `2ffd9e33e187e5d95b9429ff695577cfff8f7264`.
+- Evidence URL: https://github.com/metsam-mastem/EKTA/actions/runs/48822096769
+
 ## Current status
-- Validation workflow file: IMPLEMENTED on the ESNR feature branch.
-- Workflow execution: NOT RUN / no run evidence returned during this review.
+- Validation workflow: IMPLEMENTED and CI-VALIDATED for the checked commit above.
 - Terraform validation, cloud plan/apply, endpoint tests, and scheduled monitoring: NOT IMPLEMENTED.
 - No cloud credential or provider account has been connected.
+- No VPN server has been provisioned; production readiness is NOT ESTABLISHED.
