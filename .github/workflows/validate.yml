@@ -50,6 +50,8 @@ jobs:
         run: python -m pytest tests/test_reference_coverage.py -q
       - name: Validate PESA design schema and first-order calculations
         run: python -m unittest discover -s tests -p 'test_pesa_*.py' -v
+      - name: Validate BAIE bus interface schema and engineering calculators
+        run: python -m unittest discover -s tests -p 'test_bus_*.py' -v
       - name: Audit tracked identifier declarations and references
         run: python tools/audit_identifier_integrity.py --strict-references
       - name: Validate canonical semantic identities and relations
