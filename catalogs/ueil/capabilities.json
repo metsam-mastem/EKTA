@@ -1,5 +1,5 @@
 {
-  "$schema":"../../schemas/ueil-capability.schema.json",
+  "schema_ref":"../../schemas/ueil-capability.schema.json",
   "catalog_version":"0.1.0",
   "status":"PROPOSED",
   "authority":"descriptive_catalog_not_authorization",
