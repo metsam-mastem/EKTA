@@ -49,6 +49,7 @@ Every stage emits durable artifacts linked to the canonical knowledge and source
 - No PASS, build, test, deployment or release claim without machine-readable evidence.
 
 ## Start here
+- [Artifact Workbench](../ARTIFACT_WORKBENCH/README.md) — import, edit, preview and export AI-generated artifacts.
 - [Universal Workbench Integration Architecture (UWIA)](../UNIVERSAL_WORKBENCH/README.md) — cross-domain workspace and toolbox composition.
 
 - [Architecture](ARCHITECTURE.md)
