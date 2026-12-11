@@ -56,7 +56,7 @@ The project is intentionally small-batch and evidence-led. It starts with existi
 | Paper, pulp, fibers and coatings | [PAPERFORGE](../../docs/PAPERFORGE_ATLAS/README.md) | Material/process knowledge, finishing and testing |
 | Electronics and embedded lifecycle | [HES](../../docs/HARDWARE_ENGINEERING/README.md) | Circuit, firmware, component and verification practices |
 | Engineering workshop architecture | [UEIL](../../docs/UNIVERSAL_ENGINEERING_LAB/README.md) | Tool and lab boundaries |
-| Product strategy and capital gates | [TP2040](../../docs/TECHNOLOGY_POWERHOUSE_2040/README.md) | Portfolio discipline and staged investment |
+| Product strategy and capital gates | CPL portfolio and execution gates | Portfolio discipline and staged investment |
 | Commercial readiness of EKTA itself | [Commercialization assessment](../../docs/COMMERCIALIZATION/README.md) | Kept distinct from CPL product commercialization |
 
 CPL is an execution project, not a new taxonomy, evidence authority, knowledge graph, runtime or laboratory control plane.
