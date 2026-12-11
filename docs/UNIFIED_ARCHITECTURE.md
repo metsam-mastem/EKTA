@@ -214,3 +214,12 @@ HES is a specialist engineering workstream over the shared EKTA semantic, taxono
 Plugin orchestration is a separate capability-aware control plane from repository/workstream orchestration. The merged implementation provides declarative registry validation, workflow schema validation, DAG/cycle checks, deterministic parallel-wave planning and read-only inventory/plan APIs. It does not execute external code. No authenticated grant service, sandbox, persistent queue/event journal, vendor adapter execution, firmware flashing, GPIO, power control or physical measurement is currently enabled.
 
 The HES/plugin documentation baseline was merged through PR #70 and PR #71. Exact-head CI passed for both PR heads; this does not establish post-merge main CI or production readiness. Preserve these maturity distinctions in product and operator documentation.
+
+
+## 15. Engineering Fabric integration contracts
+
+The [EKTA Engineering Fabric (EEF)](../architecture/engineering-fabric/README.md) defines the cross-cutting participant, capability, interface, dependency, data-exchange, permission, execution, evidence and delivery contracts used to connect existing subsystems.
+
+EEF is the contract realization of this document's Shared Knowledge Control Plane. It is not a new service, database, canonical store or competing registry. The existing Modular Monolith remains the initial runtime boundary; subsystem-owned schemas and records remain authoritative. EEF adoption is incremental and adapter-based.
+
+The EEF 0.1 participant descriptor is defined in [engineering-fabric-participant.schema.json](../schemas/engineering-fabric-participant.schema.json). Its architecture and ADR are PROPOSED pending owner approval. Schema presence does not mean participants are registered, integrated, authorized or validated.
