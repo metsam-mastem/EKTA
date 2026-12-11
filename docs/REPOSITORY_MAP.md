@@ -206,5 +206,7 @@ UEIL is a specialist EKTA domain. It reuses existing Engineering Enablement, CES
 - `orchestration/robotics_engines.yml` and `schemas/robotics-engine-manifest.schema.json` — declarative engine catalog and manifest contract.
 - `runtime/robotics_factory/engine_registry.py` — read-only registry loader and deny-by-default plan-only coordinator.
 - `tests/test_robotics_engine_registry.py` — registry and authorization-gate tests.
+- `runtime/robotics_factory/robot_model.py` — first deterministic URDF subset parser and forward-kinematics engine.
+- `tests/test_robot_model.py` — model topology, joint limits and transform tests.
 
 The initial coordinator does not execute models, adapters, external processes or physical devices. HES remains authoritative for electronics/embedded systems; UEIL remains the lab infrastructure.
