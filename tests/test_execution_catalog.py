@@ -39,6 +39,16 @@ def write_fixture(tmp_path: Path, *, entries=None):
     catalog = tmp_path / "execution-lab" / "execution-capabilities.json"
     catalog.parent.mkdir()
     catalog.write_text(json.dumps(payload), encoding="utf-8")
+    orchestration_dir = tmp_path / "orchestration"
+    orchestration_dir.mkdir()
+    engine_registry = {
+        "catalog_version": "0.1.0",
+        "engines": [{
+            "engine_id": "EKTA-ENG-TEST",
+            "implementation": {"status": "PARTIAL", "modules": ["runtime/engine.py"]},
+        }],
+    }
+    (orchestration_dir / "processing-engines.yml").write_text(json.dumps(engine_registry), encoding="utf-8")
     schema_dir = tmp_path / "schemas"
     schema_dir.mkdir()
     schema_source = Path(__file__).parents[1] / "schemas" / "execution-capability-catalog.schema.json"
@@ -99,3 +109,25 @@ def test_json_schema_rejects_unknown_fields(tmp_path):
     result = run_validator(tmp_path, catalog)
     assert result.returncode == 1
     assert "schema_validation" in result.stdout
+
+
+def test_unknown_processing_engine_reference_fails(tmp_path):
+    entry = valid_entry(processing_engine_ids=["EKTA-ENG-MISSING"])
+    catalog = write_fixture(tmp_path, entries=[entry])
+    result = run_validator(tmp_path, catalog)
+    assert result.returncode == 1
+    assert "unknown_processing_engine" in result.stdout
+
+
+def test_processing_engine_mapping_requires_shared_implementation_module(tmp_path):
+    entry = valid_entry(processing_engine_ids=["EKTA-ENG-TEST"])
+    catalog = write_fixture(tmp_path, entries=[entry])
+    # Change the engine module to a different file while preserving the capability target.
+    registry_path = tmp_path / "orchestration" / "processing-engines.yml"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    registry["engines"][0]["implementation"]["modules"] = ["runtime/other.py"]
+    (tmp_path / "runtime" / "other.py").write_text("# other\\n", encoding="utf-8")
+    registry_path.write_text(json.dumps(registry), encoding="utf-8")
+    result = run_validator(tmp_path, catalog)
+    assert result.returncode == 1
+    assert "implementation_mapping_mismatch" in result.stdout
