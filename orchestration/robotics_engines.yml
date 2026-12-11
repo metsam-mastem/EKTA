@@ -1,0 +1,208 @@
+registry_version: "0.1.0"
+domain: "robotics-intelligent-manufacturing"
+policy:
+  default_status: "research_only"
+  execution_default: "deny"
+  model_network_access_default: "deny"
+  physical_actuation_default: "deny"
+  require_explicit_capability_grants: true
+  require_human_review_for:
+    - DESIGN_RELEASE
+    - MACHINE_OPERATION
+    - ROBOT_MOTION
+    - DEVICE_FLASH
+    - PRODUCTION_CHANGE
+    - PUBLISH
+engines:
+  - engine_id: "rimf.ai.model-router"
+    version: "0.1.0"
+    name: "Model Router & Runtime Selector"
+    status: "proposed"
+    modalities: [text, image, structured_data]
+    execution_class: "policy_controlled"
+    capabilities: [INSPECT, PLAN]
+    permissions: []
+    backend_adapters: [ollama, llama_cpp, remote_api]
+    network: "deny_by_default"
+    outputs: [model_selection, resource_estimate, policy_decision]
+    evidence_required: true
+  - engine_id: "rimf.ai.requirement-analyzer"
+    version: "0.1.0"
+    name: "Engineering Requirement Analyzer"
+    status: "proposed"
+    modalities: [text, structured_data]
+    execution_class: "advisory"
+    capabilities: [INSPECT, PLAN]
+    permissions: []
+    backend_adapters: [local_llm, remote_api]
+    network: "deny_by_default"
+    outputs: [requirement_candidates, ambiguity_report, traceability_candidates]
+    evidence_required: true
+  - engine_id: "rimf.ai.geometry-intelligence"
+    version: "0.1.0"
+    name: "CAD & Geometry Intelligence"
+    status: "proposed"
+    modalities: [geometry, mesh, drawing, structured_data]
+    execution_class: "numerical_worker"
+    capabilities: [INSPECT, PLAN]
+    permissions: [filesystem.read]
+    backend_adapters: [freecad, opencascade, trimesh]
+    network: "deny_by_default"
+    outputs: [geometry_features, assembly_graph, validation_findings]
+    evidence_required: true
+  - engine_id: "rimf.ai.kinematics-dynamics"
+    version: "0.1.0"
+    name: "Kinematics & Dynamics Analyzer"
+    status: "proposed"
+    modalities: [robot_description, numeric_arrays]
+    execution_class: "deterministic_numerical"
+    capabilities: [INSPECT, PLAN, TEST]
+    permissions: []
+    backend_adapters: [pinocchio, roboticstoolbox, scipy]
+    network: "deny_by_default"
+    outputs: [kinematics, jacobian, singularity_report, dynamics_report]
+    evidence_required: true
+  - engine_id: "rimf.ai.motion-task-planner"
+    version: "0.1.0"
+    name: "Motion & Task Planning Assistant"
+    status: "proposed"
+    modalities: [robot_description, scene_graph, structured_data]
+    execution_class: "advisory_planner"
+    capabilities: [INSPECT, PLAN]
+    permissions: []
+    backend_adapters: [moveit2, nav2, ompl]
+    network: "deny_by_default"
+    outputs: [candidate_trajectories, task_graph, constraint_report]
+    evidence_required: true
+  - engine_id: "rimf.ai.vision-spatial"
+    version: "0.1.0"
+    name: "Vision & Spatial Perception"
+    status: "proposed"
+    modalities: [image, video, depth, point_cloud]
+    execution_class: "model_worker"
+    capabilities: [INSPECT, ANALYZE]
+    permissions: [filesystem.read]
+    backend_adapters: [opencv, open3d, pytorch, onnxruntime]
+    network: "deny_by_default"
+    outputs: [detections, segmentation, pose_estimates, scene_graph]
+    evidence_required: true
+  - engine_id: "rimf.ai.sensor-fusion"
+    version: "0.1.0"
+    name: "Sensor Fusion & State Estimation"
+    status: "proposed"
+    modalities: [time_series, sensor_stream]
+    execution_class: "deterministic_numerical"
+    capabilities: [INSPECT, ANALYZE]
+    permissions: []
+    backend_adapters: [robot_localization, filterpy, scipy]
+    network: "deny_by_default"
+    outputs: [state_estimate, covariance, health_flags]
+    evidence_required: true
+  - engine_id: "rimf.ai.simulation-planner"
+    version: "0.1.0"
+    name: "Simulation & Synthetic Data Planner"
+    status: "proposed"
+    modalities: [scene, robot_description, structured_data]
+    execution_class: "advisory_planner"
+    capabilities: [INSPECT, PLAN]
+    permissions: []
+    backend_adapters: [gazebo, webots, mujoco, isaac_sim]
+    network: "deny_by_default"
+    outputs: [scenario_matrix, simulation_manifest, dataset_plan]
+    evidence_required: true
+  - engine_id: "rimf.ai.manufacturing-planner"
+    version: "0.1.0"
+    name: "Manufacturing Process Planner"
+    status: "proposed"
+    modalities: [cad, drawing, bom, structured_data]
+    execution_class: "advisory_planner"
+    capabilities: [INSPECT, PLAN]
+    permissions: [filesystem.read]
+    backend_adapters: [freecad, opencascade, cam_exchange]
+    network: "deny_by_default"
+    outputs: [operation_sequence, tooling_proposal, process_sheet]
+    evidence_required: true
+  - engine_id: "rimf.ai.production-optimizer"
+    version: "0.1.0"
+    name: "Production Scheduling Optimizer"
+    status: "proposed"
+    modalities: [structured_data, time_series]
+    execution_class: "deterministic_optimizer"
+    capabilities: [INSPECT, PLAN, ANALYZE]
+    permissions: []
+    backend_adapters: [ortools, scipy]
+    network: "deny_by_default"
+    outputs: [schedule, feasibility_report, objective_tradeoffs]
+    evidence_required: true
+  - engine_id: "rimf.ai.quality-inspection"
+    version: "0.1.0"
+    name: "Quality Inspection Intelligence"
+    status: "proposed"
+    modalities: [image, point_cloud, measurement]
+    execution_class: "model_worker"
+    capabilities: [INSPECT, ANALYZE]
+    permissions: [filesystem.read]
+    backend_adapters: [opencv, open3d, pytorch]
+    network: "deny_by_default"
+    outputs: [defect_candidates, deviation_report, review_queue]
+    evidence_required: true
+  - engine_id: "rimf.ai.predictive-maintenance"
+    version: "0.1.0"
+    name: "Predictive Maintenance Analyzer"
+    status: "proposed"
+    modalities: [time_series, telemetry, maintenance_history]
+    execution_class: "model_worker"
+    capabilities: [INSPECT, ANALYZE]
+    permissions: []
+    backend_adapters: [scikit_learn, pytorch, river]
+    network: "deny_by_default"
+    outputs: [anomaly_indicators, risk_hypotheses, maintenance_proposals]
+    evidence_required: true
+  - engine_id: "rimf.ai.knowledge-retrieval"
+    version: "0.1.0"
+    name: "Engineering Knowledge Retrieval"
+    status: "reuse_existing"
+    modalities: [text, graph, structured_data]
+    execution_class: "ekta_shared_service"
+    capabilities: [INSPECT, SEARCH]
+    permissions: [filesystem.read]
+    backend_adapters: [ekta_search, ekta_graph, vector_index_optional]
+    network: "deny_by_default"
+    outputs: [grounded_results, citations, knowledge_gaps]
+    evidence_required: true
+  - engine_id: "rimf.ai.design-review"
+    version: "0.1.0"
+    name: "Design Review & Failure Analysis"
+    status: "proposed"
+    modalities: [text, structured_data, test_results]
+    execution_class: "advisory"
+    capabilities: [INSPECT, PLAN, ANALYZE]
+    permissions: []
+    backend_adapters: [local_llm, rule_engine]
+    network: "deny_by_default"
+    outputs: [review_findings, failure_hypotheses, missing_evidence]
+    evidence_required: true
+  - engine_id: "rimf.ai.cost-yield-optimizer"
+    version: "0.1.0"
+    name: "Cost, Yield & Sustainability Optimizer"
+    status: "proposed"
+    modalities: [bom, process_data, energy_data]
+    execution_class: "deterministic_optimizer"
+    capabilities: [INSPECT, PLAN, ANALYZE]
+    permissions: []
+    backend_adapters: [ortools, scipy, pandas]
+    network: "deny_by_default"
+    outputs: [cost_scenarios, yield_estimates, resource_tradeoffs]
+    evidence_required: true
+  - engine_id: "rimf.ai.sim2real-calibration"
+    version: "0.1.0"
+    name: "Sim-to-Real Calibration Assistant"
+    status: "proposed"
+    modalities: [simulation_data, measurement, time_series]
+    execution_class: "deterministic_numerical"
+    capabilities: [INSPECT, ANALYZE]
+    permissions: []
+    backend_adapters: [scipy, numpy, filterpy]
+    network: "deny_by_default"
+    outputs: [parameter_delta, calibration_proposal, uncertainty_report]
+    evidence_required: true
