@@ -1,0 +1,16 @@
+id,domain,claim_or_control,source_path_or_reference,evidence_state,limitation,required_next_evidence
+EV-001,Governance,Repository operating rules require additive changes and no unsupported completion claims,AGENTS.md,RESEARCHED,Document inspected; contributor behavior not exhaustively audited,Review every change against AGENTS.md
+EV-002,Product,EKTA describes an engineering knowledge-to-execution lifecycle,README.md,RESEARCHED,Product intent is not proof of complete workflow,End-to-end acceptance test and user validation
+EV-003,Legal,Root README says repository license is not selected,README.md,OBSERVED,No legal opinion performed,Approved LICENSE and legal review
+EV-004,Commercial,Commercial source baseline is stale at 01dcfb4,docs/COMMERCIALIZATION/README.md,OBSERVED,Current registers require reconciliation,Re-audit at exact current SHA
+EV-005,Commercial,Historical test and readiness metrics are inconsistent,docs/COMMERCIALIZATION/README.md; INTEGRATION_ASSESSMENT.md,OBSERVED,No historical metric is current,Run current test suite and define metric methodology
+EV-006,Security,OAuth/session and API role enforcement listed TODO,EKTA_Checklist.csv,REGISTERED_GAP,Checklist is not source-code proof,Route-level implementation and negative tests
+EV-007,Security,Tenant isolation listed TODO,EKTA_Checklist.csv; INTEGRATION_ASSESSMENT.md,REGISTERED_GAP,No cross-tenant test results inspected,Storage/search/cache/export isolation tests
+EV-008,Operations,Deployment, migrations, backup/restore and observability listed TODO,EKTA_Checklist.csv,REGISTERED_GAP,No environment was deployed or restored,Reproducible deployment and restore drill
+EV-009,Commercial,Billing and entitlement listed TODO,EKTA_Checklist.csv,REGISTERED_GAP,No payment flow tested,Entitlement and billing integration tests
+EV-010,Knowledge,Governed versioned write path listed TODO,EKTA_Checklist.csv,REGISTERED_GAP,No full publishing workflow tested,Review/approve/publish tests and audit trail
+EV-011,Security,PR 94 reports CI hardening changes but says CI pending,PR #94,NOT RUN,PR description is not CI evidence,Inspect checks at exact head and remediate findings
+EV-012,Architecture,PR 93 says EEF adapters and registrations not implemented,PR #93,NOT IMPLEMENTED,Architecture proposal only,Owner ADR decision and adapter tests
+EV-013,Knowledge,PR 7 records 1 of 15 archive records staged and ID collision,PR #7,BLOCKED,PR body is a status report,Reconcile archive hashes and canonical ID
+EV-014,Market,No paid-pilot or unit-economics evidence in inspected artifacts,Inspected commercialization documents,NOT RUN,Absence in inspected set is not proof none exists elsewhere,Collect signed pilot evidence and cost ledger
+EV-015,Security,Independent penetration test not evidenced,EKTA_Checklist.csv; PR #94,NOT RUN,No external security assessment reviewed,Independent test report and remediation verification
