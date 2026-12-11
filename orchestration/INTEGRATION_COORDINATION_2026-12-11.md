@@ -3,7 +3,7 @@
 **Document ID:** EKTA-ORCH-COORD-2026-12-11  
 **Status:** PROPOSED — operational snapshot; refresh before each integration decision  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `a008dae613dcfa3bf39b731709ff8065ec80cc85`  
+**Inspected main:** `5e61130fe24be136dfe77fb2f2eefd73702bef68`  
 **Purpose:** coordinate parallel engineering, science, knowledge and product work without duplicating canonical authorities or losing unmerged work.
 
 ## 1. Integration objective
@@ -39,7 +39,9 @@ The following PRs are merged into main and must be treated as accepted repositor
 | #102 | Robotics and intelligent manufacturing foundation |
 | #103 | Computational intelligence and autonomous systems atlas |
 | #104 | Knowledge library, lexicon and reference system |
+| #105 | Creative Arts & Engineering Atlas |
 | #106 | Identity, biometrics and defensive security atlas |
+| #111 | Engineering Guide team operating model |
 
 PR #98 is CLOSED / NOT MERGED and is a duplicate VIA candidate superseded by #101. Preserve its branch/history; do not merge it.
 
@@ -49,15 +51,12 @@ Snapshot observed from GitHub on 2026-12-11. Mergeability and checks can change;
 
 | PR | Scope | Current condition |
 |---|---|---|
-| #7 | Concept-series archive intake | BLOCKED: incomplete transfer, provenance/license review, canonical ID collision and stale branch. Do not merge until all intake acceptance gates pass. |
-| #94 | CI security hardening and adversarial assessment | Non-draft; CI audit fix and identifier declaration correction are in progress. Mainline base is stale; require refreshed checks and security review. |
-| #95 | Commercial adjudication and remediation | Non-draft; CI passed on recorded head, but base is stale and mergeability is false. Root README integration must be reconciled. |
-| #100 | Knowledge Intelligence: graph/vector/forest/interpretation | Draft; strict-reference defect fixed on branch and CI rerun passed, but branch is behind main and not mergeable. Port/reconcile before review. |
-| #105 | Creative Arts & Engineering Atlas | Non-draft; CI passed on recorded head, but base is stale and mergeability is false. Root README integration must be reconciled. |
-| #107 | Scientific & Engineering Systems Atlas | Draft; strict-reference declaration corrected; latest push validation passed. Base is stale and mergeability is false. Depends on accepted #99; references #100 only as a proposal. |
-| #108 | Electronics, Digital Logic & Processor Atlas | Non-draft; strict-reference declaration corrected; latest push validation was pending at snapshot. Base is stale and mergeability is false. HES navigation and repository-map edits require current-main reconciliation. |
-| #109 | Integration coordination baseline | Draft; this document is being refreshed because the prior PR snapshot became stale after mainline merges. |
-| #110 | Engineering Guide Agent | Draft; new proposal on current mainline; CI pending at snapshot. |
+| #7 | Concept-series archive intake | BLOCKED: transfer completeness, provenance, licensing and canonical-ID collision remain unresolved. Preserve this PR and branch; no promotion until all intake gates pass. |
+| #94 | CI security hardening and adversarial assessment | Head CI PASS on `d41e058`; 7 commits ahead / 41 behind current main by comparison. GitHub currently reports mergeable, but the base is stale; reconcile and rerun checks. |
+| #95 | Commercial adjudication and remediation | Head CI PASS on `a1d088e`; 7 commits ahead / 41 behind current main. GitHub reports not mergeable. Reconcile shared README navigation and refresh evidence before review. |
+| #107 | Scientific and engineering atlas | Head CI PASS on `90544a7`; 9 commits ahead / 1 behind current main. GitHub reports not mergeable; reconcile current base and review source coverage. |
+| #108 | Electronics, digital logic and processor atlas | Head CI PASS on `1b22299`; 15 commits ahead / 1 behind current main. GitHub reports mergeable; review shared HES/repository-map changes against current main before any integration. |
+| #109 | Integration coordination baseline | This PR; this update corrects its stale snapshot. Branch was 2 commits ahead / 40 behind current main before this update. Re-run validation on the updated head. |
 
 ## 5. Confirmed and resolved collision register
 
@@ -69,10 +68,13 @@ Snapshot observed from GitHub on 2026-12-11. Mergeability and checks can change;
 - **#99 / #102 — processing engines:** #99 and #102 are merged. The robotics registry is a domain specialization; it must conform to the common processing contract and must not become a competing universal registry.
 
 ### Still requiring serialization or porting
-- **Root README:** #95, #105 and #107 all modify `README.md`; compare and apply their independent navigation additions to current main in a serialized integration sequence.
-- **Current-main reconciliation:** #94, #95, #100, #105, #107 and #108 have bases older than current main. A green check on an old merge base is not current-main validation.
-- **Knowledge Intelligence dependency:** #107 references #100 as a proposal. Do not describe graph/vector/forest runtime capabilities as implemented; keep all indexes as rebuildable projections.
-- **Coordination metadata:** #109 and all generated inventories must be refreshed from the resulting main revision after every integration wave.
+- **Root README:** #95, #107 and #108 all modify `README.md`; serialize navigation integration and preserve every current-main section.
+- **Current-main reconciliation:** #94 and #95 are substantially behind main; #107 and #108 are one commit behind by compare results. Re-evaluate each exact head/base pair before integration.
+- **Shared documentation:** #108 also touches HES and repository navigation; compare its full changed-file set with merged #97 and #102 content before applying.
+- **Security hardening:** #94 has successful CI on its recorded head, but its branch is stale relative to main; rebase/port and rerun all checks before considering merge.
+- **Commercial evidence:** #95 is an evidence-scoped readiness assessment, not a production certification or market validation.
+- **Archive intake:** #7 remains blocked on provenance, license and identity checks; no automatic canonical promotion.
+- **Coordination metadata:** regenerate this snapshot after every integration wave and record the exact inspected main SHA.
 
 ## 6. Specialist integration contracts
 
@@ -123,8 +125,10 @@ Repository-wide coherence remains **IN PROGRESS**. No claim of complete integrat
 
 ## 10. Evidence snapshot
 
-- Current main: `a008dae613dcfa3bf39b731709ff8065ec80cc85`
-- Merged PR history: #93, #96, #97, #99, #101, #102, #103, #104, #106.
-- Open PR inventory: #7, #94, #95, #100, #105, #107, #108, #109, #110.
-- Closed duplicate candidate: #98.
+- Current main at inspection: `5e61130fe24be136dfe77fb2f2eefd73702bef68`.
+- Merged PR history confirmed: #93, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #111.
+- Open PR inventory confirmed: #7, #94, #95, #107, #108, #109.
+- Closed, not merged duplicate candidate: #98; preserve its history and do not reintroduce its VIA content.
+- Mainline GitHub Actions run `48707936455`: PASS, including all listed validation, unit, integration, frontend and graph-export steps.
+- PR-head CI observed PASS: #94 (two workflows), #95, #107, #108 and #109 (before this document update). #7 was not independently revalidated in this inspection.
 - This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
