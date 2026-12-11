@@ -5,6 +5,15 @@
 
 Execution Lab is a product workspace and navigational home. It does not replace or relocate existing canonical assets.
 
+## Executable knowledge entry point
+
+- [Executable Knowledge Contract](EXECUTABLE_KNOWLEDGE.md) — capability lifecycle, safety boundary, and evidence requirements.
+- [Execution Capability Catalog](execution-capabilities.json) — machine-readable mapping from selected knowledge areas to existing implementation interfaces.
+- [Catalog JSON Schema](../schemas/execution-capability-catalog.schema.json) — structural contract.
+- Validator: `python tools/validate_execution_catalog.py` from the repository root.
+
+The catalog is a partial initial inventory. `IMPLEMENTED` means an implementation path exists; it does not imply runtime verification or production readiness. Initial verification states remain `NOT RUN`.
+
 ## Connected sources
 
 - `workflows/` — knowledge intake, maintenance, and publishing workflows.
@@ -42,3 +51,4 @@ Do not copy an existing workflow, project implementation, tool, or test into thi
 - This index exists and is linked from the unified architecture.
 - Existing assets remain in their current paths.
 - No execution procedure is claimed to be complete merely because this index exists.
+- The executable capability catalog and its read-only validator are linked from this index.
