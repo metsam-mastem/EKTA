@@ -81,7 +81,7 @@ EKTA سه محور طبقه‌بندی مستقل دارد؛ در کنار آن�
 | محور | پرسش | نمونه |
 |---|---|---|
 | **Engineering Territory** | در کدام قلمرو کلان و مسیر ناوبری قرار داریم؟ | ۲۶ قلمرو مصوب در `taxonomy/territories.yml` |
-| **Engineering Domain** | کدام حوزه تخصصی دانش را توصیف می‌کند؟ | Software، Hardware، Systems، Robotics؛ ۲۵ شناسه عملیاتی در `taxonomy/domains.yml` |
+| **Engineering Domain** | کدام حوزه تخصصی دانش را توصیف می‌کند؟ | Software، Hardware، Systems، Robotics؛ ۲۸ شناسه عملیاتی در `taxonomy/domains.yml` |
 | **Engineering Layer** | مفهوم در کدام لایه سیستم قرار دارد؟ | Physical، Firmware، OS، Platform، Application، Workflow |
 | **Knowledge / Technique Type** | با چه نوع دانشی روبه‌رو هستیم؟ | Concept، Architecture، Mechanism، Algorithm، Pattern، Method، Standard، Tool |
 
@@ -415,7 +415,7 @@ Multiple words are AND-matched. Query fields can be combined, for example:
 
 ### Taxonomy clarification
 
-EKTA now separates **26 top-level Engineering Territories** from **26 operational domain tags**. Territories are the navigation/portfolio layer; operational domains are more granular classification values. The explicit mapping is in [taxonomy/territories.yml](taxonomy/territories.yml), and domain identifiers remain in [taxonomy/domains.yml](taxonomy/domains.yml). This removes the earlier 22-vs-26 ambiguity without treating the two lists as interchangeable.
+EKTA now separates **26 top-level Engineering Territories** from **28 operational domain tags**. Territories are the navigation/portfolio layer; operational domains are more granular classification values. The explicit mapping is in [taxonomy/territories.yml](taxonomy/territories.yml), and domain identifiers remain in [taxonomy/domains.yml](taxonomy/domains.yml). This removes the earlier 22-vs-26 ambiguity without treating the two lists as interchangeable.
 
 
 ## Electronics Identification & Intelligence (EID)

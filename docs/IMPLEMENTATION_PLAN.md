@@ -59,7 +59,7 @@ Deliverables in this slice:
 Safety boundary: no direct canonical writes, Git operations, archive extraction, authentication, or network exposure hardening. See `docs/WORKSPACE_GUIDE.md` and `docs/SECURITY_AND_STAGING_MODEL.md`.
 
 ### Stage 1 — Knowledge integrity (v0.2)
-Status: IN PROGRESS. The canonical 26-territory navigation registry and 25 operational domain tags are published and CI-validated, with explicit territory-to-domain mappings. The concept JSON Schema, duplicate-ID check, taxonomy and territory mapping validation, and local link validation are active. Remaining work includes broader record schemas, a canonical ID registry, canonical relationship target IDs, and graph integrity enforcement.
+Status: IN PROGRESS. The canonical 26-territory navigation registry and 28 operational domain tags are published and CI-validated, with explicit territory-to-domain mappings. The concept JSON Schema, duplicate-ID check, taxonomy and territory mapping validation, and local link validation are active. Remaining work includes broader record schemas, a canonical ID registry, canonical relationship target IDs, and graph integrity enforcement.
 
 Deliverables:
 - Machine-readable JSON Schema for concepts, sources, techniques, decisions, and workflows.

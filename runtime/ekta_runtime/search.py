@@ -3,12 +3,12 @@ from __future__ import annotations
 
 import hashlib
 import re
-import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
 from .content import ConceptRecord
+from .normalization import normalize_label
 
 
 FIELD_PATTERN = re.compile(
@@ -49,11 +49,8 @@ class DocumentRecord:
 
 
 def normalize(value: str) -> str:
-    """Normalize Arabic/Persian glyph variants and Unicode for stable matching."""
-    value = unicodedata.normalize("NFKC", str(value)).casefold()
-    value = value.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
-    value = "".join(char for char in value if not unicodedata.combining(char))
-    return re.sub(r"\s+", " ", value).strip()
+    """Normalize search labels through the shared Unicode identity policy."""
+    return normalize_label(value)
 
 
 def slug(value: str) -> str:

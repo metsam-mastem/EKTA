@@ -5,7 +5,7 @@
 EKTA separates two classification purposes:
 
 1. **Engineering Territories (26):** the approved top-level navigation and portfolio map. These are the major engineering territories a user browses from the home surface.
-2. **Operational Domains (25):** more granular tags used to classify concepts, implementations, techniques, sources, and workflows. A domain may contribute to more than one territory.
+2. **Operational Domains (28):** more granular tags used to classify concepts, implementations, techniques, sources, and workflows. A domain may contribute to more than one territory.
 
 The authoritative registries are:
 - `taxonomy/territories.yml` — 26 top-level territories and their current domain mappings.
@@ -28,7 +28,7 @@ Territory membership is therefore derived from a concept's domain tags through t
 ## Current counts
 
 - Engineering territories: 26
-- Operational domain tags: 25
+- Operational domain tags: 28
 - Engineering layers: 10
 - Relation predicates: 20
 - Knowledge types: 30

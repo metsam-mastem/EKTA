@@ -1,0 +1,40 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+
+from ekta_runtime.analytics import _label_key, analyze_repository
+from ekta_runtime.processing import ProcessingEngineRegistry
+
+
+class RepositoryAnalyticsTests(unittest.TestCase):
+    def test_repository_analytics_reports_registry_and_projection_counts(self):
+        report = analyze_repository(ROOT, "test-revision")
+        self.assertEqual(report["source_revision"], "test-revision")
+        self.assertEqual(report["taxonomy"]["territory_count"], 26)
+        self.assertEqual(report["taxonomy"]["domain_count"], 28)
+        self.assertEqual(report["taxonomy"]["layer_count"], 10)
+        self.assertEqual(report["taxonomy"]["knowledge_type_count"], 30)
+        self.assertEqual(report["taxonomy"]["domains_without_territory"], [])
+        self.assertEqual(report["summary"]["unmapped_domain_count"], 0)
+        self.assertEqual(
+            report["summary"]["graph_node_count"],
+            report["summary"]["concept_count"],
+        )
+        self.assertIn("ambiguous_edge_count", report["graph_integrity"])
+        self.assertIn("alias_collisions", report["graph_integrity"])
+        self.assertIn("coverage_note", report["document_coverage"])
+        analytics_engine = ProcessingEngineRegistry(ROOT).get_engine("EKTA-ENG-ANALYTICS")
+        self.assertEqual(analytics_engine["implementation"]["status"], "PARTIAL")
+        self.assertIn("runtime/ekta_runtime/analytics.py", analytics_engine["implementation"]["modules"])
+
+
+    def test_analytics_alias_key_uses_shared_unicode_identity_policy(self):
+        self.assertEqual(_label_key("كيبورد"), _label_key("کیبورد"))
+        self.assertEqual(_label_key("  ＥＫＴＡ  "), _label_key("ekta"))
+
+
+if __name__ == "__main__":
+    unittest.main()

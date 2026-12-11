@@ -39,11 +39,41 @@ def validate() -> list[str]:
     domain_items = load_yaml_file(ROOT / "taxonomy" / "domains.yml").get("domains", [])
     layer_items = load_yaml_file(ROOT / "taxonomy" / "layers.yml").get("layers", [])
     territory_items = load_yaml_file(ROOT / "taxonomy" / "territories.yml").get("territories", [])
+    knowledge_type_items = load_yaml_file(ROOT / "taxonomy" / "knowledge-types.yml").get("knowledge_types", [])
+    relation_items = load_yaml_file(ROOT / "taxonomy" / "relations.yml").get("relations", [])
     taxonomy = {
         "domains": {item["id"] for item in domain_items if isinstance(item, dict) and "id" in item},
         "layers": {item["id"] for item in layer_items if isinstance(item, dict) and "id" in item},
-        "knowledge_types": set(load_yaml_file(ROOT / "taxonomy" / "knowledge-types.yml").get("knowledge_types", [])),
+        "knowledge_types": set(knowledge_type_items),
     }
+
+    registry_values = {
+        "operational domain IDs": [
+            item["id"] for item in domain_items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        ],
+        "engineering layer IDs": [
+            item["id"] for item in layer_items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        ],
+        "knowledge type IDs": knowledge_type_items,
+        "relationship predicates": relation_items,
+    }
+    for registry_name, values in registry_values.items():
+        if len(values) != len(set(values)):
+            errors.append(f"taxonomy registry: duplicate values in {registry_name}")
+
+    expected_counts = {
+        "operational domains": (len(domain_items), 28),
+        "engineering layers": (len(layer_items), 10),
+        "knowledge types": (len(knowledge_type_items), 30),
+        "relationship predicates": (len(relation_items), 20),
+    }
+    for registry_name, (actual, expected) in expected_counts.items():
+        if actual != expected:
+            errors.append(
+                f"taxonomy registry: expected {expected} {registry_name}, found {actual}"
+            )
 
     if len(territory_items) != 26:
         errors.append(f"taxonomy/territories.yml: expected exactly 26 approved territories, found {len(territory_items)}")
@@ -56,9 +86,31 @@ def validate() -> list[str]:
         if territory_id in seen_territories:
             errors.append(f"taxonomy/territories.yml: duplicate territory ID {territory_id}")
         seen_territories.add(territory_id)
-        for domain_id in territory.get("domain_ids", []):
+        domain_ids = territory.get("domain_ids", [])
+        if not isinstance(domain_ids, list):
+            errors.append(f"taxonomy/territories.yml: {territory_id} domain_ids must be a list")
+            continue
+        if any(not isinstance(domain_id, str) or not domain_id for domain_id in domain_ids):
+            errors.append(f"taxonomy/territories.yml: {territory_id} domain_ids must contain non-empty strings")
+            continue
+        if len(domain_ids) != len(set(domain_ids)):
+            errors.append(f"taxonomy/territories.yml: {territory_id} contains duplicate domain mappings")
+        for domain_id in domain_ids:
             if domain_id not in taxonomy["domains"]:
                 errors.append(f"taxonomy/territories.yml: {territory_id} references unknown domain {domain_id}")
+
+    mapped_domains: set[str] = set()
+    for territory in territory_items:
+        if not isinstance(territory, dict):
+            continue
+        domain_ids = territory.get("domain_ids", [])
+        if isinstance(domain_ids, list):
+            mapped_domains.update(
+                domain_id for domain_id in domain_ids
+                if isinstance(domain_id, str) and domain_id
+            )
+    for domain_id in sorted(taxonomy["domains"] - mapped_domains):
+        errors.append(f"taxonomy/territories.yml: operational domain {domain_id} is not mapped to any territory")
 
     for path in sorted(CONCEPT_DIR.glob("*.md")):
         text = path.read_text(encoding="utf-8")
