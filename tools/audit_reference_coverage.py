@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "references" / "SOURCE_COVERAGE_MATRIX.yml"
 REQUIRED_CLASSES = {"A", "B", "C", "D"}
 MIN_SOURCES_PER_DOMAIN = 4
+MAPPING_STATUSES = {"MAPPED", "PARTIAL", "UNMAPPED"}
+
+
+def _canonical_taxonomy_ids() -> tuple[set[str], set[str]]:
+    domains = yaml.safe_load((ROOT / "taxonomy" / "domains.yml").read_text(encoding="utf-8"))
+    territories = yaml.safe_load((ROOT / "taxonomy" / "territories.yml").read_text(encoding="utf-8"))
+    domain_ids = {item["id"] for item in domains.get("domains", []) if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    territory_ids = {item["id"] for item in territories.get("territories", []) if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    return domain_ids, territory_ids
 
 
 def audit(data: dict) -> list[str]:
@@ -25,12 +34,34 @@ def audit(data: dict) -> list[str]:
 
     seen_domain_ids: set[str] = set()
     seen_source_ids: set[str] = set()
-    seen_urls: dict[str, str] = {}
+    canonical_domain_ids, canonical_territory_ids = _canonical_taxonomy_ids()
     for domain in domains:
         domain_id = domain.get("id")
         if not domain_id or domain_id in seen_domain_ids:
             errors.append(f"missing or duplicate domain id: {domain_id!r}")
         seen_domain_ids.add(domain_id)
+        mapping_status = domain.get("mapping_status")
+        mapped_domains = domain.get("canonical_domain_ids", [])
+        mapped_territories = domain.get("canonical_territory_ids", [])
+        unmapped_scope = domain.get("unmapped_scope", [])
+        if mapping_status not in MAPPING_STATUSES:
+            errors.append(f"{domain_id}: mapping_status must be one of {sorted(MAPPING_STATUSES)}")
+        if not isinstance(mapped_domains, list) or not isinstance(mapped_territories, list) or not isinstance(unmapped_scope, list):
+            errors.append(f"{domain_id}: canonical mappings and unmapped_scope must be lists")
+            mapped_domains, mapped_territories, unmapped_scope = [], [], []
+        unknown_domains = sorted(set(mapped_domains) - canonical_domain_ids)
+        unknown_territories = sorted(set(mapped_territories) - canonical_territory_ids)
+        if unknown_domains:
+            errors.append(f"{domain_id}: unknown canonical domain IDs {unknown_domains}")
+        if unknown_territories:
+            errors.append(f"{domain_id}: unknown canonical territory IDs {unknown_territories}")
+        has_mapping = bool(mapped_domains or mapped_territories)
+        if mapping_status == "MAPPED" and (not has_mapping or unmapped_scope):
+            errors.append(f"{domain_id}: MAPPED requires canonical IDs and no unmapped_scope")
+        elif mapping_status == "PARTIAL" and (not has_mapping or not unmapped_scope):
+            errors.append(f"{domain_id}: PARTIAL requires canonical IDs and explicit unmapped_scope")
+        elif mapping_status == "UNMAPPED" and (has_mapping or not unmapped_scope):
+            errors.append(f"{domain_id}: UNMAPPED requires no canonical IDs and explicit unmapped_scope")
         sources = domain.get("sources", [])
         if len(sources) < MIN_SOURCES_PER_DOMAIN:
             errors.append(f"{domain_id}: expected at least {MIN_SOURCES_PER_DOMAIN} candidates")
@@ -47,11 +78,6 @@ def audit(data: dict) -> list[str]:
             parsed = urlparse(url or "")
             if parsed.scheme != "https" or not parsed.netloc:
                 errors.append(f"{sid}: canonical URL must be HTTPS")
-            if url in seen_urls:
-                # Shared sources are allowed only as explicit repeated mappings.
-                pass
-            else:
-                seen_urls[url] = sid
         if not REQUIRED_CLASSES.issubset(classes):
             errors.append(f"{domain_id}: missing discovery classes {sorted(REQUIRED_CLASSES - classes)}")
     if len(domains) != 11:
@@ -74,9 +100,16 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    mappings = sum(len(d["sources"]) for d in data["domains"])
-    unique = len({s["id"] for d in data["domains"] for s in d["sources"]})
-    print(f"PASS: {len(data['domains'])} domains; {mappings} domain mappings; {unique} unique candidate IDs")
+    sources = [source for domain in data["domains"] for source in domain["sources"]]
+    mappings = len(sources)
+    unique_ids = len({source["id"] for source in sources})
+    unique_urls = len({source["url"] for source in sources})
+    repeated_url_mappings = mappings - unique_urls
+    print(
+        f"PASS: {len(data['domains'])} coverage groups; {mappings} domain mappings; "
+        f"{unique_ids} unique candidate IDs; {unique_urls} unique URLs; "
+        f"{repeated_url_mappings} repeated URL mappings"
+    )
     print("LIMITATION: URL reachability, current editions, license and claim-level support are not validated.")
     return 0
 
