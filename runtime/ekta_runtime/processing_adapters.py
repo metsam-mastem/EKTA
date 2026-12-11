@@ -75,7 +75,13 @@ def _utc_now() -> str:
 def _normalize_text(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold()
     value = value.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
-    value = "".join(char for char in value if not unicodedata.combining(char))
+    value = "".join(
+        char for char in value
+        if not (
+            unicodedata.category(char).startswith("M")
+            and unicodedata.name(char, "").startswith("ARABIC ")
+        )
+    )
     return re.sub(r"\s+", " ", value).strip()
 
 
@@ -106,10 +112,13 @@ class ProvenanceHashAdapter:
         if not isinstance(content, (str, bytes)):
             raise ProcessingAdapterError("PROVENANCE requires string or bytes field content")
         raw = content.encode("utf-8") if isinstance(content, str) else content
+        source_ref = payload.get("source_ref")
+        if source_ref is not None and not isinstance(source_ref, str):
+            raise ProcessingAdapterError("source_ref must be a string or None")
         return {
             "content_sha256": hashlib.sha256(raw).hexdigest(),
             "byte_length": len(raw),
-            "source_ref": payload.get("source_ref"),
+            "source_ref": source_ref,
         }
 
 
@@ -126,14 +135,25 @@ class ProcessingAdapterRegistry:
             version = getattr(adapter, "version", None)
             if not isinstance(engine_id, str) or not isinstance(version, str):
                 raise ProcessingAdapterError("Adapter must declare engine_id and version")
+            if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", version):
+                raise ProcessingAdapterError("Adapter version must use semantic versioning")
+            if not callable(getattr(adapter, "process", None)):
+                raise ProcessingAdapterError("Adapter must expose a callable process method")
             if engine_id in self._adapters:
                 raise ProcessingAdapterError(f"Duplicate adapter registration: {engine_id}")
             try:
                 declaration = engine_registry.get_engine(engine_id)
             except ProcessingEngineError as exc:
                 raise ProcessingAdapterError(f"Undeclared engine: {engine_id}") from exc
-            if declaration.get("implementation", {}).get("status") == "NOT_IMPLEMENTED":
-                raise ProcessingAdapterError(f"Engine is declared not implemented: {engine_id}")
+            if version != declaration.get("version"):
+                raise ProcessingAdapterError(f"Adapter version does not match engine declaration: {engine_id}")
+            implementation = declaration.get("implementation", {})
+            if implementation.get("status") not in {"PARTIAL", "IMPLEMENTED"}:
+                raise ProcessingAdapterError(f"Engine is not implemented: {engine_id}")
+            if declaration.get("execution_mode") not in {"deterministic", "read_only"}:
+                raise ProcessingAdapterError(f"Engine execution mode is not permitted by this adapter runtime: {engine_id}")
+            if declaration.get("risk_class") != "LOW":
+                raise ProcessingAdapterError(f"Engine risk class is not permitted by this adapter runtime: {engine_id}")
             self._adapters[engine_id] = adapter
 
     def list_adapters(self) -> list[dict[str, str]]:
@@ -147,6 +167,8 @@ class ProcessingAdapterRegistry:
             raise ProcessingAdapterError("Adapter payload must be an object")
         if not isinstance(actor, str) or not actor.strip():
             raise ProcessingAdapterError("Actor must be a non-empty string")
+        if source_ref is not None and not isinstance(source_ref, str):
+            raise ProcessingAdapterError("source_ref must be a string or None")
         adapter = self._adapters.get(engine_id)
         if adapter is None:
             raise ProcessingAdapterError(f"No adapter explicitly registered for {engine_id}")
