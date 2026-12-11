@@ -31,10 +31,13 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
         return {
             "status": "UNAVAILABLE",
             "method": "git_ls_files",
+            "path_count": None,
             "file_count": None,
+            "tracked_directory_path_count": None,
             "total_worktree_bytes": None,
             "by_root": {},
             "by_extension": {},
+            "missing_worktree_file_count": None,
         }
 
     paths = sorted(
