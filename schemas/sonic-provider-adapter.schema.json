@@ -1,0 +1,32 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/sonic-provider-adapter.schema.json",
+  "title":"EKTA Sonic Provider Adapter Manifest",
+  "description":"Declarative capability and safety contract. Registration does not imply execution or approval.",
+  "type":"object","additionalProperties":false,
+  "required":["adapter_id","version","provider","status","capabilities","execution","permissions","cost_control","provenance_output"],
+  "properties":{
+    "adapter_id":{"type":"string","pattern":"^[a-z][a-z0-9.-]{2,63}$"},
+    "version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "provider":{"type":"string","minLength":2},"status":{"enum":["RESEARCH","PROPOSED","APPROVED","DISABLED","DEPRECATED"]},
+    "capabilities":{"type":"array","items":{"enum":["PROMPT_GENERATION","COMPOSITION_PLAN","VOCALS","INSTRUMENTAL","AUDIO_REFERENCE","SECTION_EDIT","MP3_EXPORT","WAV_EXPORT"]},"uniqueItems":true},
+    "execution":{"type":"object","additionalProperties":false,"required":["mode","network_required","timeout_seconds"],"properties":{
+      "mode":{"enum":["MANUAL_UI","API","LOCAL_PROCESS","REMOTE_JOB"]},"network_required":{"type":"boolean"},
+      "timeout_seconds":{"type":"integer","minimum":1,"maximum":3600},"api_base_url":{"type":"string","format":"uri"},
+      "model_allowlist":{"type":"array","items":{"type":"string"}}
+    }},
+    "permissions":{"type":"object","additionalProperties":false,"required":["filesystem","network","secret_store"],"properties":{
+      "filesystem":{"enum":["NONE","READ_STAGING","WRITE_STAGING","READ_WRITE_APPROVED_ASSETS"]},
+      "network":{"enum":["NONE","PROVIDER_ONLY","ALLOWLISTED"]},
+      "secret_store":{"enum":["NONE","OS_KEYCHAIN","SECRET_MANAGER","ENV_INJECTION"]}
+    }},
+    "cost_control":{"type":"object","additionalProperties":false,"required":["may_incur_cost","approval_required","max_attempts_per_job"],"properties":{
+      "may_incur_cost":{"type":"boolean"},"approval_required":{"type":"boolean"},
+      "max_cost_per_job":{"type":"number","minimum":0},"currency":{"type":"string","pattern":"^[A-Z]{3}$"},
+      "max_attempts_per_job":{"type":"integer","minimum":1,"maximum":20}
+    }},
+    "provenance_output":{"type":"array","items":{"type":"string"},"minItems":1},
+    "unsupported_operations":{"type":"array","items":{"type":"string"}},
+    "license_url":{"type":"string","format":"uri"},"documentation_url":{"type":"string","format":"uri"}
+  }
+}
