@@ -141,8 +141,7 @@ def main():
                 fig.text(0.10, 0.055, "Source: GitHub Innovation Graph  ·  CC0-1.0",
                          color=MUTED, fontsize=12)
             writer.grab_frame()
-            plt.close(fig)
-            fig = plt.figure(figsize=(WIDTH / 100, HEIGHT / 100), dpi=100, facecolor=BG)
+            fig.clear()
 
     plt.close(fig)
     print(f"Rendered: {OUT}")
