@@ -55,6 +55,13 @@ class RuntimeRepositoryTests(unittest.TestCase):
         self.assertTrue(any(edge["status"] == "invalid_predicate" for edge in graph["edges"]))
 
 
+    def test_search_removes_arabic_diacritics(self):
+        self.assertEqual(normalize("بِ"), normalize("ب"))
+
+    def test_search_preserves_non_arabic_combining_marks(self):
+        self.assertEqual(normalize("क़"), "क़")
+
+
 class RuntimeApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
