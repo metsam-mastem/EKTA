@@ -10,7 +10,7 @@ from .repository import AtlasRepository
 
 
 def _label_key(value: str) -> str:
-    return re.sub(r"\\s+", " ", value.strip()).casefold()
+    return re.sub(r"\s+", " ", value.strip()).casefold()
 
 
 def _counts(counter: Counter[str]) -> dict[str, int]:
@@ -20,10 +20,11 @@ def _counts(counter: Counter[str]) -> dict[str, int]:
 def analyze_repository(root: Path, source_revision: str | None = None) -> dict[str, Any]:
     """Build an explainable snapshot; never mutate canonical files or derived indexes."""
     repository = AtlasRepository(Path(root))
-    domain_items = repository._domains.get("domains", [])
-    layer_items = repository._layers.get("layers", [])
-    territory_items = repository._territories.get("territories", [])
-    knowledge_types = repository._knowledge_types.get("knowledge_types", [])
+    taxonomy = repository.taxonomy()
+    domain_items = taxonomy["domains"].get("domains", [])
+    layer_items = taxonomy["layers"].get("layers", [])
+    territory_items = taxonomy["territories"].get("territories", [])
+    knowledge_types = taxonomy["knowledge_types"].get("knowledge_types", [])
 
     domains = sorted(
         item["id"] for item in domain_items
