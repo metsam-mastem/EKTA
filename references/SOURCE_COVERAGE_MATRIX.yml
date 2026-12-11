@@ -45,6 +45,7 @@ domains:
       - {id: REF-MPC-003, class: C, organization: arXiv, title: Mathematics and physics preprints, url: "https://arxiv.org/"}
       - {id: REF-MPC-004, class: C, organization: American Physical Society, title: Physical Review journals, url: "https://journals.aps.org/"}
       - {id: REF-MPC-005, class: B, organization: OpenStax, title: OpenStax textbooks, url: "https://openstax.org/subjects"}
+      - {id: REF-MPC-006, class: D, organization: SageMath, title: SageMath documentation, url: "https://doc.sagemath.org/"}
   - id: computing-ai-data
     label: Computing, AI, data and knowledge systems
     sources:
@@ -97,6 +98,7 @@ domains:
       - {id: REF-SEC-003, class: A, organization: OWASP, title: OWASP standards and projects, url: "https://owasp.org/"}
       - {id: REF-SEC-004, class: B, organization: MITRE, title: MITRE ATT&CK knowledge base, url: "https://attack.mitre.org/"}
       - {id: REF-SEC-005, class: B, organization: FIRST, title: CVSS specification, url: "https://www.first.org/cvss/"}
+      - {id: REF-SEC-006, class: C, organization: IEEE, title: IEEE security and privacy research, url: "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8013"}
   - id: space-geospatial-sensing
     label: Space systems, geospatial engineering and sensing
     sources:
