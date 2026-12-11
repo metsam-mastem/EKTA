@@ -53,6 +53,7 @@ The following PRs are merged into mainline and are the current shared baseline:
 | #115 | Commercial evidence reconciliation and EV-016 |
 | #118 | Refreshed integration coordination snapshot |
 | #121 | Data graph integrity, repository analytics and shared Unicode normalization |
+| #124 | Workstream registry and coordination baseline v1.3.0 |
 | #128 | Cross-domain reference coverage discovery matrix |
 | #125 | Processing adapter runtime and provenance result contracts |
 | #130 | Bus architecture and interconnect engineering atlas |
@@ -60,7 +61,7 @@ The following PRs are merged into mainline and are the current shared baseline:
 | #137 | Executable knowledge capability catalog |
 | #138 | Reference and engineering assurance protocol and schema |
 
-PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 was closed as superseded by #133. PR #133 is superseded by PR #139, the current workstream-registry refresh.
+PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 merged as commit 61680d98e8c6f35f638fd28be412e8c070cd4857. PR #133 and #139 were closed without merge; PR #141 is the current merged workstream-registry refresh.
 
 ## 4. Current open work and integration disposition
 
@@ -68,18 +69,12 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 
 | PR | Scope | Disposition |
 |---|---|---|
-| #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
-| #139 | Canonical workstream registry and coordination refresh | OPEN / DRAFT; reconciled against main `3a8d8b`; exact-head CI requires status-schema enum update. |
+| #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for EKTA-CON-000008. Do not merge until the source archive is fully reconciled and validated. |
+| #131 | Project Management, Control and Evaluation System | OPEN / DRAFT; base is stale (d8afbe). Rebase and fix missing-gate/mixed-evidence evaluation gaps before merge. |
+| #140 | Processing adapter side-effect contract correction | OPEN; test-first failures reproduced; runtime/schema fix pushed; exact-head CI pending. |
+| #142 | Workstream registry and integration snapshot refresh | OPEN / DRAFT; updates merged statuses and registers PR #140. |
 
-Current open PR set at this snapshot: #7, #127, #131 and #139. Re-fetch exact heads and checks before any merge.
-
-| #121 | Data graph integrity and identity resolution | MERGED as `d5adeb33827c0ab6c6743cc051ab96aac697c31b`; exact-head CI passed. |
-| #122 | Earlier semantic validator attempt | CLOSED / NOT MERGED; superseded by #127. |
-| #123 | Processing adapter runtime | CLOSED / NOT MERGED; blocked on schema/runtime side-effect agreement. |
-| #133 | Workstream registry and coordination refresh | OPEN; validates current orchestration registry and active-PR inventory. |
-| #127 | Semantic integration and relationship integrity | OPEN / DRAFT; exact-head CI passed; shared normalization review remains. |
-| #128 | Cross-domain reference coverage | MERGED as `8ec094f772fb07f48e6480a51e684e9b04350509`; class-D coverage gate corrected before merge. |
-| #129 | Reference and Engineering Assurance | OPEN / DRAFT; CI passed but base is a non-main processing-adapter stack. |
+Current open PR set at this snapshot: #7, #131, #140 and #142. Re-fetch exact heads and checks before any merge.
 
 ## 5. Confirmed collision and duplication register
 
@@ -96,13 +91,14 @@ Current open PR set at this snapshot: #7, #127, #131 and #139. Re-fetch exact he
 - #109 / #118 coordination history is resolved by this refreshed snapshot.
 
 ### Remaining coordination gates
-- #127 must rebase onto merged #121 and use the shared Unicode/Persian semantic-key implementation; exact-head CI is required.
+- #127 is merged; the semantic validator uses the shared Unicode/Persian normalizer introduced in #121.
 - #123 is closed without merge; replacement #125 is merged with explicit adapter metadata checks, detached output snapshot serialization and descriptive side-effect reporting.
 - #132 is closed as superseded by #136; #134 is closed as superseded by #137; #129 and #135 are closed as superseded by #138; #133 is superseded by #140. Arbitrary custom Python code remains trusted and unsandboxed.
 - #128 class-D coverage and taxonomy crosswalk gates are merged; candidate source verification remains outstanding.
-- #138 must pass exact-head schema and lifecycle tests before merge.
-- #131 must rebase after #140 and preserve a single authoritative workstream registry.
-- #136, #137 and #138 are merged; their outputs remain specifications/catalogs, not proof of deployed runtime capability.
+- #140 corrects the processing adapter side_effects declaration/schema mismatch; no sandbox or isolation is implied.
+- #138 is merged; its schema and protocol do not imply that any existing source or engineering record has been assessed.
+- #131 must rebase onto current main after #140, preserve the single authoritative workstream registry, and fix required-gate completeness and mixed-evidence precedence.
+- #136, #137 and #138 are merged; their outputs remain specifications/catalogs, not proof of deployed runtime capability. #137's catalog still needs canonical taxonomy crosswalks and fail-closed file-write approval semantics.
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
 - Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
 - #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
@@ -148,6 +144,6 @@ Use execution states PASS, FAIL, NOT RUN and BLOCKED. A PR being open, draft-fre
 
 ## 9. Current determination
 
-Mainline contains the shared integration foundations, scientific and electronic atlases, bus/interconnect extension, processing adapter runtime, robotics, knowledge, security and commercial reconciliation artifacts. Remaining work is limited to the blocked archive intake and any future evidence-backed gaps discovered by validation.
+Mainline contains the shared integration foundations, scientific and electronic atlases, bus/interconnect extension, processing adapter runtime, robotics, knowledge, security and commercial reconciliation artifacts. Remaining work includes the blocked archive intake, PMCS rebase and gate corrections, processing side-effect schema consistency, and executable-capability catalog remediation.
 
 Repository-wide coherence remains **IN PROGRESS**. No claim of exhaustive knowledge coverage, production readiness, complete security validation or universal runtime implementation is made.
