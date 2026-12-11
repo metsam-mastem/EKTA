@@ -68,7 +68,7 @@ Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base
 | #115 | Commercial evidence reconciliation | MERGED; addendum and EV-016 are integrated. |
 | #117 | Coordination refresh | OPEN; this PR updates the current snapshot. |
 
-The current open PR set is #7, #115 and #117 at the inspected snapshot.
+The current open PR set is #7 and #117 at the inspected snapshot.
 
 ## 5. Collision register
 
@@ -82,7 +82,7 @@ The current open PR set is #7, #115 and #117 at the inspected snapshot.
 - **Science-atlas navigation:** #113 merged the atlas into `docs/REPOSITORY_MAP.md`; it intentionally avoided a competing root README edit.
 
 ### Remaining
-- **#115 commercial evidence:** validate the addendum and EV-016 against merged PR #94 and current mainline.
+- **#117 coordination snapshot:** validate the exact current-state inventory and exact-head CI before merge.
 - **#117 coordination snapshot:** validate the exact current-state inventory and merge after CI.
 - **#7 archive identity:** reconcile the reported `EKTA-CON-000008` collision through evidence-backed mapping; never renumber or silently overwrite an accepted canonical record.
 - **Security administration:** branch-protection and alert-system status remain BLOCKED where the connected GitHub integration lacks administrative read/write permissions.
