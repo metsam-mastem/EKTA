@@ -1,0 +1,667 @@
+{
+  "catalog_version": "0.1.0",
+  "status": "PROPOSED",
+  "canonical_authority": "Git-native EKTA records; this catalog is a capability declaration, not execution authorization.",
+  "engines": [
+    {
+      "engine_id": "EKTA-ENG-INGEST",
+      "name": "Source Ingestion",
+      "version": "0.1.0",
+      "description": "Capture source bytes and metadata without promoting unreviewed content.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "source_reference",
+        "raw_capture"
+      ],
+      "outputs": [
+        "capture_manifest"
+      ],
+      "execution_mode": "read_only",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/instagram_acquisition.py",
+          "runtime/ekta_runtime/instagram_intake.py",
+          "workflows/knowledge-intake.md"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-NORMALIZE",
+      "name": "Content Normalization",
+      "version": "0.1.0",
+      "description": "Normalize text, identifiers, Unicode and structured source records.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "raw_capture",
+        "structured_record"
+      ],
+      "outputs": [
+        "normalized_record"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/search.py",
+          "runtime/ekta_runtime/content.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-CLASSIFY",
+      "name": "Taxonomy Classification",
+      "version": "0.1.0",
+      "description": "Assign governed territory, domain, layer and knowledge-type classifications.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "normalized_record",
+        "taxonomy"
+      ],
+      "outputs": [
+        "classification_candidate"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-EXTRACT",
+      "name": "Structured Extraction",
+      "version": "0.1.0",
+      "description": "Extract entities, claims, relations and typed fields from source content.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "normalized_record"
+      ],
+      "outputs": [
+        "extraction_candidate"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/content.py",
+          "runtime/ekta_runtime/graph.py"
+        ]
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-INDEX",
+      "name": "Knowledge Indexing",
+      "version": "0.1.0",
+      "description": "Build rebuildable lexical and structured indexes from canonical Git sources.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "canonical_records",
+        "taxonomy"
+      ],
+      "outputs": [
+        "search_index"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/search.py",
+          "runtime/ekta_runtime/repository.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-GRAPH",
+      "name": "Knowledge Graph Projection",
+      "version": "0.1.0",
+      "description": "Resolve typed relationships and produce traceable graph projections.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "canonical_records",
+        "relation_registry"
+      ],
+      "outputs": [
+        "typed_graph"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/graph.py",
+          "tools/build_graph.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-RETRIEVE",
+      "name": "Evidence-aware Retrieval",
+      "version": "0.1.0",
+      "description": "Retrieve canonical records and source passages with stable identifiers and provenance.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "query",
+        "canonical_corpus"
+      ],
+      "outputs": [
+        "ranked_evidence"
+      ],
+      "execution_mode": "read_only",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/search.py",
+          "runtime/ekta_runtime/repository.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-SEMANTIC",
+      "name": "Semantic Retrieval",
+      "version": "0.1.0",
+      "description": "Provide optional embedding-based retrieval behind replaceable local or remote adapters.",
+      "domains": [
+        "ai"
+      ],
+      "inputs": [
+        "query",
+        "embedding_model",
+        "corpus"
+      ],
+      "outputs": [
+        "semantic_candidates"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-REASON",
+      "name": "Reasoning and Synthesis",
+      "version": "0.1.0",
+      "description": "Generate structured analysis and candidate conclusions grounded in retrieved evidence.",
+      "domains": [
+        "ai"
+      ],
+      "inputs": [
+        "task",
+        "ranked_evidence"
+      ],
+      "outputs": [
+        "analysis_candidate",
+        "claim_map"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "HIGH",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-MATH",
+      "name": "Mathematical Computation",
+      "version": "0.1.0",
+      "description": "Execute deterministic mathematical and numerical operations with explicit units and assumptions.",
+      "domains": [
+        "computational-engineering"
+      ],
+      "inputs": [
+        "equations",
+        "quantities",
+        "constraints"
+      ],
+      "outputs": [
+        "computed_result",
+        "calculation_trace"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/mathematics.py",
+          "runtime/ekta_runtime/units.py",
+          "runtime/ekta_runtime/pesa_calculations.py"
+        ]
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-GEOMETRY",
+      "name": "Geometric Computation",
+      "version": "0.1.0",
+      "description": "Transform geometric entities, coordinate frames and spatial representations.",
+      "domains": [
+        "computational-engineering"
+      ],
+      "inputs": [
+        "geometry",
+        "coordinate_frames"
+      ],
+      "outputs": [
+        "transformed_geometry",
+        "spatial_result"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/geometry.py",
+          "runtime/ekta_runtime/frames.py"
+        ]
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-VISION",
+      "name": "Computer Vision",
+      "version": "0.1.0",
+      "description": "Analyze image and video inputs through bounded vision adapters with evidence-linked observations.",
+      "domains": [
+        "vision"
+      ],
+      "inputs": [
+        "image_or_video",
+        "task_specification"
+      ],
+      "outputs": [
+        "observation_set",
+        "measurement_candidates"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-DOCUMENT",
+      "name": "Document Processing",
+      "version": "0.1.0",
+      "description": "Parse, segment and validate engineering documents while preserving source locations.",
+      "domains": [
+        "knowledge"
+      ],
+      "inputs": [
+        "document"
+      ],
+      "outputs": [
+        "document_record",
+        "segments"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/content.py",
+          "runtime/ekta_runtime/repository.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-VALIDATE",
+      "name": "Contract and Quality Validation",
+      "version": "0.1.0",
+      "description": "Validate schemas, identifiers, references, taxonomy, graph integrity and test evidence.",
+      "domains": [
+        "assurance"
+      ],
+      "inputs": [
+        "candidate_artifacts",
+        "contracts"
+      ],
+      "outputs": [
+        "validation_report"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "tools/validate_traceability.py",
+          "tools/validate_orchestration.py",
+          "tests/test_schema.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-PROVENANCE",
+      "name": "Provenance and Evidence",
+      "version": "0.1.0",
+      "description": "Track source identity, revisions, claims, evidence links and transformation lineage.",
+      "domains": [
+        "assurance"
+      ],
+      "inputs": [
+        "source",
+        "transformation_events"
+      ],
+      "outputs": [
+        "provenance_record",
+        "evidence_links"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "schemas/source-record.schema.json",
+          "schemas/evidence.schema.json",
+          "schemas/claim.schema.json"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-WORKFLOW",
+      "name": "Workflow Planning",
+      "version": "0.1.0",
+      "description": "Validate dependency DAGs and produce deterministic, non-executing pipeline plans.",
+      "domains": [
+        "orchestration"
+      ],
+      "inputs": [
+        "pipeline_definition",
+        "engine_registry"
+      ],
+      "outputs": [
+        "execution_plan"
+      ],
+      "execution_mode": "plan_only",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/plugin_orchestrator.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-ANALYTICS",
+      "name": "Engineering Analytics",
+      "version": "0.1.0",
+      "description": "Aggregate quality, coverage, performance and operational metrics from evidence-backed records.",
+      "domains": [
+        "analytics"
+      ],
+      "inputs": [
+        "validated_records",
+        "events"
+      ],
+      "outputs": [
+        "metric_series",
+        "analysis_report"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "LOW",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-SIMULATION",
+      "name": "Engineering Simulation",
+      "version": "0.1.0",
+      "description": "Coordinate external simulation adapters with declared resource and safety constraints.",
+      "domains": [
+        "computational-engineering"
+      ],
+      "inputs": [
+        "model",
+        "boundary_conditions",
+        "solver_profile"
+      ],
+      "outputs": [
+        "simulation_result",
+        "run_evidence"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "HIGH",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-SIGNAL",
+      "name": "Signal and Time-series Analysis",
+      "version": "0.1.0",
+      "description": "Analyze sampled signals, spectra, events and measurement uncertainty.",
+      "domains": [
+        "hardware"
+      ],
+      "inputs": [
+        "sampled_signal",
+        "sampling_metadata"
+      ],
+      "outputs": [
+        "signal_features",
+        "measurement_report"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-HARDWARE",
+      "name": "Hardware and Instrument Integration",
+      "version": "0.1.0",
+      "description": "Discover and communicate with approved instruments through read-only adapters by default.",
+      "domains": [
+        "hardware"
+      ],
+      "inputs": [
+        "device_descriptor",
+        "measurement_request"
+      ],
+      "outputs": [
+        "device_observation",
+        "instrument_evidence"
+      ],
+      "execution_mode": "human_approved",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "CRITICAL",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    },
+    {
+      "engine_id": "EKTA-ENG-EXPORT",
+      "name": "Artifact Export and Packaging",
+      "version": "0.1.0",
+      "description": "Produce versioned exports and delivery packages from validated canonical and derived artifacts.",
+      "domains": [
+        "delivery"
+      ],
+      "inputs": [
+        "validated_artifacts",
+        "export_profile"
+      ],
+      "outputs": [
+        "delivery_package",
+        "manifest"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PROPOSED",
+      "implementation": {
+        "status": "NOT_IMPLEMENTED",
+        "modules": []
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [],
+      "permissions": [],
+      "notes": [
+        "Capability declaration only; implementation status is evidence-scoped.",
+        "No external execution is authorized by catalog registration."
+      ]
+    }
+  ]
+}
