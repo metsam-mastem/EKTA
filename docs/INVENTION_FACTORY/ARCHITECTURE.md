@@ -74,18 +74,16 @@ Each product module exposes, at minimum:
 
 Modules communicate through EKTA IDs and versioned schemas, not hard-coded cross-module file assumptions.
 
-## 6. Proposed API surface (not implemented)
+## 6. API surface and implementation status
 
-Reuse the existing FastAPI application and API conventions. Add endpoints only after contract review and tests.
+The existing FastAPI application exposes read-only, schema-validated projections:
 
-- `/api/v1/discovery/*` — candidate records and source assessments.
-- `/api/v1/inventions/*` — product portfolio and lifecycle.
-- `/api/v1/evidence/*` — provenance and claim support.
-- `/api/v1/experiments/*` — protocols, runs and result metadata.
-- `/api/v1/designs/*` — design revisions, interfaces and BOM metadata.
-- `/api/v1/validation/*` — requirements traceability and verification records.
+- `GET /api/v1/inventions/catalog` — portfolio catalog.
+- `GET /api/v1/inventions/sources` — pinned source records, revision and asset-level license metadata.
+- `GET /api/v1/inventions/claims` — claims using EKTA's existing claim schema, with source/claim cross-reference checks.
+- `GET /inventions` — Persian portfolio explorer.
 
-All write operations require authorization, expected revision, schema validation and audit trail. The initial contribution does not add these routes.
+Git records remain canonical; these endpoints are read-only and do not mutate repository files. Planned, not yet implemented: discovery intake, evidence event/run APIs, experiment writes, design/BOM writes and validation workflows. All future writes require authorization, expected revision, schema validation and audit trail.
 
 ## 7. Adapter contracts
 

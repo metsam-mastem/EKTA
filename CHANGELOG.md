@@ -144,3 +144,11 @@
 - Added the PESA power electronics and supply engineering curriculum, topology atlas, design workflow, component/magnetics, simulation/verification, safety, fault diagnosis, practical projects and source register.
 - Added a revision-aware power-supply design schema and first-order idealized buck CCM calculation module with regression tests.
 - Calculator outputs are educational estimates only; no EDA integration, hardware build, bench validation or product certification is claimed.
+
+## Unreleased — Invention Factory evidence registry
+
+- Added six pinned primary-source records with revision SHAs, asset-level license findings and explicit technical limitations.
+- Added six source-linked claims using EKTA's existing claim schema; added a source-record schema and bidirectional cross-reference checks.
+- Added read-only, schema-validated source and claim APIs; no upstream code or design assets were copied.
+- Corrected Invention Factory architecture and roadmap to distinguish shipped catalog/API capabilities from planned execution and hardware work.
+- Source metadata review is not an independent hardware reproduction or reuse approval; all physical experiments remain NOT RUN.

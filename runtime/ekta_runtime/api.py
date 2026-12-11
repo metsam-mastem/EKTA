@@ -540,3 +540,38 @@ def inventions_catalog() -> dict:
         return catalog
     except (OSError, ValueError, ValidationError) as exc:
         raise HTTPException(status_code=503, detail="Invention catalog or schema validation failed") from exc
+
+
+# Invention Factory — read-only, schema-validated evidence projections.
+def _load_invention_records(filename: str, schema_filename: str) -> dict:
+    data_path = DEFAULT_ROOT / "data" / "inventions" / filename
+    schema_path = DEFAULT_ROOT / "schemas" / schema_filename
+    try:
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        records = data.get("records")
+        if not isinstance(records, list):
+            raise ValueError("Registry records must be a list")
+        for record in records:
+            validate(instance=record, schema=schema)
+        return data
+    except (OSError, ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=503, detail="Invention registry or schema validation failed") from exc
+
+
+@app.get("/api/v1/inventions/sources", tags=["inventions"])
+def inventions_sources() -> dict:
+    return _load_invention_records("source-register.json", "source-record.schema.json")
+
+
+@app.get("/api/v1/inventions/claims", tags=["inventions"])
+def inventions_claims() -> dict:
+    claims = _load_invention_records("claim-register.json", "claim.schema.json")
+    sources = _load_invention_records("source-register.json", "source-record.schema.json")
+    source_ids = {item["id"] for item in sources["records"]}
+    claim_ids = {item["id"] for item in claims["records"]}
+    if any(not set(item.get("source_ids", [])).issubset(source_ids) for item in claims["records"]):
+        raise HTTPException(status_code=503, detail="Invention claim references an unknown source")
+    if any(not set(item.get("claims_supported", [])).issubset(claim_ids) for item in sources["records"]):
+        raise HTTPException(status_code=503, detail="Invention source references an unknown claim")
+    return claims
