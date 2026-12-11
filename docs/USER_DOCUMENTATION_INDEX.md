@@ -179,3 +179,12 @@
 ## دریافت و تحلیل محتوای Instagram از Android
 
 برای ثبت لینک‌های Instagram از Android Share Sheet و آرشیو محلی، از [راهنمای Instagram Content Intelligence](../projects/instagram-content-intelligence/README.md) و [راهنمای عملیاتی Android Share Target](../projects/instagram-content-intelligence/USER_GUIDE.md) استفاده کنید. این قابلیت فقط URL را ثبت می‌کند؛ دریافت رسانه مرحله جداگانه و نیازمند تأیید است.
+
+
+## پروژه‌های مهندسی متصل
+
+| پروژه | محدوده | مسیر |
+|---|---|---|
+| 3DCAP | برداشت چندنمایی Android، Capture Passport، اعتبارسنجی Dataset و تحویل به COLMAP | `integrations/3dcap` · [راهنمای اتصال](integrations/3DCAP_INTEGRATION.md) · [Crosswalk](integrations/3DCAP_KNOWLEDGE_CROSSWALK.md) · [Evidence](integrations/3DCAP_EVIDENCE_REGISTER.md) |
+
+برای دریافت سورس متصل، دستور `git submodule update --init --recursive` را اجرا کنید. وضعیت مجوز، شواهد و محدودیت‌های هر پروژه را در پرونده ممیزی آن بررسی کنید.
