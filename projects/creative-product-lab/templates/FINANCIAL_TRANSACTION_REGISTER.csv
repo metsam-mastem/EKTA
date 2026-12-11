@@ -1,0 +1,1 @@
+transaction_id,transaction_date,posting_date,period_id,transaction_type,counterparty_ref,description,business_purpose,currency,amount_minor_units,tax_jurisdiction,tax_code,taxable_base_minor_units,tax_minor_units,source_document_id,project_key,job_id,cost_center,preparer,approver,status,reconciliation_status,notes
