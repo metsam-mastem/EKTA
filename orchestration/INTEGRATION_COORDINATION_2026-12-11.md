@@ -1,9 +1,10 @@
 # EKTA Integration Coordination Baseline — 2026-12-11
 
 **Document ID:** EKTA-ORCH-COORD-2026-12-11  
-**Status:** PROPOSED — operational integration snapshot  
+**Revision:** 0.3.0  
+**Status:** ACTIVE COORDINATION SNAPSHOT  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `7159ec14ac51b6565bc111c7fda3caed1712ccdd`  
+**Inspected main:** `fb6cce379d17dffdf4dabf6e1a99088ef23cb5c0`  
 **Snapshot:** 2026-12-11 03:45 UTC
 
 ## 1. Integration objective
@@ -32,7 +33,6 @@ The following PRs are merged into main and are part of accepted repository histo
 | PR | Integrated scope |
 |---|---|
 | #93 | Engineering Fabric integration-contract foundation |
-| #95 | Commercial adjudication and remediation baseline |
 | #95 | Commercial adjudication and remediation | MERGED. Evidence-scoped readiness assessment and remediation register are integrated; this is not a production or market certification. |
 | #94 | CI security hardening and evidence-scoped adversarial assessment |
 | #96 | Universal Engineering & Intelligence Laboratory (UEIL) |
@@ -46,7 +46,9 @@ The following PRs are merged into main and are part of accepted repository histo
 | #105 | Creative Arts & Engineering Atlas (CAEA) |
 | #106 | Identity, biometrics and defensive security atlas |
 | #108 | Electronics, Digital Logic & Processor Engineering Atlas (EDPA) |
+| #109 | Integration coordination baseline |
 | #111 | Engineering Guide team operating model |
+| #113 | Scientific & Engineering Systems Atlas reconciliation |
 
 PR #98 is CLOSED / NOT MERGED and is superseded by #101. Do not reintroduce the duplicate VIA change set.
 
@@ -58,10 +60,15 @@ Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base
 |---|---|---|
 | #7 | Concept-series archive intake | DRAFT / BLOCKED. Archive transfer is incomplete; provenance/license review, hash verification, schema/taxonomy validation, relationship resolution and canonical ID collision reconciliation remain required. Do not merge. |
 
-| #107 | Scientific & Engineering Systems Atlas | OPEN / DRAFT. Strict-reference label was corrected and previous branch validation passed. Branch was reconciled with main; require exact integrated-head CI and review before merge. |
-| #109 | Integration coordination baseline | OPEN / DRAFT. This PR refreshes the snapshot after the merged integration set. Require exact-head validation before merge. |
+| #107 | Scientific & Engineering Systems Atlas | CLOSED / NOT MERGED; superseded by merged PR #113. |
+| #109 | Integration coordination baseline | MERGED; this revision refreshes its snapshot. |
+| #112 | Earlier commercial reconciliation | CLOSED / NOT MERGED; superseded after PR #95 merged. |
+| #113 | Scientific & Engineering Systems Atlas reconciliation | MERGED. |
+| #114 | Earlier coordination refresh | CLOSED / NOT MERGED; superseded by this revision. |
+| #115 | Commercial evidence reconciliation | OPEN; exact-head EKTA validation pending. |
+| #117 | Coordination refresh | OPEN; exact-head EKTA validation pending. |
 
-No other open PRs were returned by the repository's current open-PR search at snapshot time.
+The current open PR set is #7, #115 and #117 at the inspected snapshot.
 
 ## 5. Collision register
 
@@ -71,11 +78,12 @@ No other open PRs were returned by the repository's current open-PR search at sn
 - **#97 / #108 — HES navigation:** #97 and #108 are merged; current HES index retains both specialist cross-links.
 - **#102 / #108 — repository map:** both robotics and EDPA entries are integrated.
 - **#99 / #102 — processing engines:** the common processing contract and robotics specialization are integrated. Robotics remains domain-specific and must not become a competing universal engine registry.
-- **Root README:** #105 and #108 are integrated; #107 remains pending. Preserve all current navigation links when adding the science-atlas entry.
+- **Commercial README navigation:** #95 is merged; its commercial links are present in mainline.
+- **Science-atlas navigation:** #113 merged the atlas into `docs/REPOSITORY_MAP.md`; it intentionally avoided a competing root README edit.
 
 ### Remaining
-- **#95 root README:** port its independent commercial-readiness navigation change without replacing current main content.
-- **#107 root README:** add the science-atlas link to the current navigation line; do not restore an older README snapshot.
+- **#115 commercial evidence:** validate the addendum and EV-016 against merged PR #94 and current mainline.
+- **#117 coordination snapshot:** validate the exact current-state inventory and merge after CI.
 - **#7 archive identity:** reconcile the reported `EKTA-CON-000008` collision through evidence-backed mapping; never renumber or silently overwrite an accepted canonical record.
 - **Security administration:** branch-protection and alert-system status remain BLOCKED where the connected GitHub integration lacks administrative read/write permissions.
 
@@ -120,16 +128,16 @@ Evidence states are PASS, FAIL, NOT RUN and BLOCKED. Open, draft-free or mergeab
 
 ## 9. Current determination
 
-The shared integration foundations and major specialist atlases are merged. Remaining work is bounded to commercial-readiness reconciliation, science-atlas final validation, coordination metadata validation and the blocked archive intake.
+The shared integration foundations and major specialist atlases are merged. Remaining work is bounded to commercial-evidence reconciliation (#115), coordination metadata validation (#117) and the blocked archive intake.
 
 Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus coverage, production readiness or complete security validation is made.
 
 ## 10. Evidence snapshot
 
-- Main revision inspected: `7159ec14ac51b6565bc111c7fda3caed1712ccdd`.
-- Merged PRs in this integration wave: #93, #94, #95, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #111.
-- Open PRs: #7, #107, #109.
+- Main revision inspected: `fb6cce379d17dffdf4dabf6e1a99088ef23cb5c0`.
+- Merged PRs in this integration wave: #93, #94, #95, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #109, #111, #113.
+- Open PRs: #7, #115, #117.
 - Closed, not merged duplicate candidate: #98; preserve its history and do not reintroduce its VIA content.
-- Mainline CI after #108 passed on run `48708100538`; #95 then merged cleanly onto the same mainline.
-- Previous exact-head CI for #95 and #107 passed before their mainline reconciliation. Re-run after reconciliation.
+- PR #108 exact-head EKTA validation passed on workflow run `48708074807`; PR #95 then merged into mainline.
+- PR #115 and #117 require exact-head CI after their latest commits.
 - This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
