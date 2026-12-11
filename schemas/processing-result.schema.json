@@ -4,34 +4,117 @@
   "title": "EKTA Processing Result Envelope",
   "type": "object",
   "additionalProperties": false,
-  "required": ["result_id", "engine_id", "engine_version", "status", "created_at", "input_sha256", "output_sha256", "output", "provenance", "execution_mode", "side_effects"],
+  "required": [
+    "result_id",
+    "engine_id",
+    "engine_version",
+    "status",
+    "created_at",
+    "input_sha256",
+    "output_sha256",
+    "output",
+    "provenance",
+    "execution_mode",
+    "side_effects"
+  ],
   "properties": {
-    "result_id": {"type": "string", "minLength": 3, "maxLength": 128},
-    "engine_id": {"type": "string", "pattern": "^EKTA-ENG-[A-Z0-9][A-Z0-9-]{1,48}$"},
-    "engine_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
-    "status": {"const": "SUCCEEDED"},
-    "created_at": {"type": "string", "format": "date-time"},
-    "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "output": {"type": "object"},
+    "result_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "engine_id": {
+      "type": "string",
+      "pattern": "^EKTA-ENG-[A-Z0-9][A-Z0-9-]{1,48}$"
+    },
+    "engine_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "const": "SUCCEEDED"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "output": {
+      "type": "object"
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["event_id", "event_type", "occurred_at", "engine_id", "engine_version", "input_sha256", "output_sha256", "source_ref", "actor", "status"],
+      "required": [
+        "event_id",
+        "event_type",
+        "occurred_at",
+        "engine_id",
+        "engine_version",
+        "input_sha256",
+        "output_sha256",
+        "source_ref",
+        "actor",
+        "status"
+      ],
       "properties": {
-        "event_id": {"type": "string", "minLength": 3},
-        "event_type": {"const": "processing.completed"},
-        "occurred_at": {"type": "string", "format": "date-time"},
-        "engine_id": {"type": "string", "pattern": "^EKTA-ENG-[A-Z0-9][A-Z0-9-]{1,48}$"},
-        "engine_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
-        "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "source_ref": {"type": ["string", "null"], "description": "Opaque caller-supplied reference; not independently verified."},
-        "actor": {"type": "string", "minLength": 1, "description": "Caller-supplied label, not an authenticated identity."},
-        "status": {"const": "SUCCEEDED"}
+        "event_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "event_type": {
+          "const": "processing.completed"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "engine_id": {
+          "type": "string",
+          "pattern": "^EKTA-ENG-[A-Z0-9][A-Z0-9-]{1,48}$"
+        },
+        "engine_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque caller-supplied reference; not independently verified."
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Caller-supplied label, not an authenticated identity."
+        },
+        "status": {
+          "const": "SUCCEEDED"
+        }
       }
     },
-    "execution_mode": {"const": "in_process"},
-    "side_effects": {"const": false}
+    "execution_mode": {
+      "const": "in_process"
+    },
+    "side_effects": {
+      "type": "boolean",
+      "description": "Adapter-declared side-effect metadata. This is not sandbox enforcement; custom adapters are trusted in-process code."
+    }
   }
 }
