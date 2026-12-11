@@ -64,6 +64,18 @@ class PMCSValidationTests(unittest.TestCase):
         errors = validate_projects([record], self.schema)
         self.assertTrue(any("dependency cycle" in error for error in errors))
 
+    def test_rejects_duplicate_work_package_ids(self):
+        record = self.valid_record()
+        record["work_packages"][1]["id"] = "WP-001"
+        errors = validate_projects([record], self.schema)
+        self.assertTrue(any("duplicate work package ID" in error for error in errors))
+
+    def test_malformed_work_package_collection_returns_validation_errors(self):
+        record = self.valid_record()
+        record["work_packages"] = None
+        errors = validate_projects([record], self.schema)
+        self.assertTrue(errors)
+
     def test_pass_requires_pass_evidence(self):
         result = evaluate_gates(self.valid_record())
         self.assertEqual(result["overall"], "NOT RUN")
