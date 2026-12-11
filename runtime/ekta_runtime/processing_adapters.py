@@ -6,7 +6,7 @@ import json
 import re
 import unicodedata
 import uuid
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Protocol
 
@@ -44,9 +44,18 @@ class ProcessingResult:
     provenance: ProvenanceEvent
     execution_mode: str = "in_process"
     side_effects: bool = False
+    _output_snapshot: dict[str, Any] = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        snapshot = json.loads(_canonical_json(self.output))
+        object.__setattr__(self, "_output_snapshot", snapshot)
+        object.__setattr__(self, "output", json.loads(_canonical_json(snapshot)))
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        data.pop("_output_snapshot", None)
+        data["output"] = json.loads(_canonical_json(self._output_snapshot))
+        return data
 
 
 class ProcessingAdapter(Protocol):
@@ -139,6 +148,8 @@ class ProcessingAdapterRegistry:
                 raise ProcessingAdapterError("Adapter version must use semantic versioning")
             if not callable(getattr(adapter, "process", None)):
                 raise ProcessingAdapterError("Adapter must expose a callable process method")
+            if not isinstance(getattr(adapter, "side_effects", False), bool):
+                raise ProcessingAdapterError("Adapter side_effects declaration must be boolean")
             if engine_id in self._adapters:
                 raise ProcessingAdapterError(f"Duplicate adapter registration: {engine_id}")
             try:
@@ -163,6 +174,8 @@ class ProcessingAdapterRegistry:
     def run(self, engine_id: str, payload: dict[str, Any], *,
             source_ref: str | None = None, actor: str = "local-user",
             run_id: str | None = None) -> ProcessingResult:
+        if not isinstance(engine_id, str) or not engine_id.strip():
+            raise ProcessingAdapterError("engine_id must be a non-empty string")
         if not isinstance(payload, dict):
             raise ProcessingAdapterError("Adapter payload must be an object")
         if not isinstance(actor, str) or not actor.strip():
@@ -192,4 +205,5 @@ class ProcessingAdapterRegistry:
             result_id=result_id, engine_id=engine_id, engine_version=adapter.version,
             status="SUCCEEDED", created_at=created_at, input_sha256=input_digest,
             output_sha256=output_digest, output=output, provenance=event,
+            side_effects=getattr(adapter, "side_effects", False),
         )
