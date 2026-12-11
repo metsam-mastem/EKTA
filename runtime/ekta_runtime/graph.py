@@ -93,9 +93,18 @@ def build_graph(records: list[ConceptRecord], relation_registry: set[str]) -> di
         "summary": {
             "node_count": len(nodes),
             "edge_count": len(edges),
-            "resolved_edge_count": status_counts["resolved"],
-            "unresolved_edge_count": status_counts["unresolved_target"],
-            "ambiguous_edge_count": status_counts["ambiguous_target"],
-            "invalid_predicate_count": status_counts["invalid_predicate"],
+            "resolved_edge_count": sum(
+                edge["target_resolution"] == "resolved" and edge["predicate_valid"]
+                for edge in edges
+            ),
+            "unresolved_edge_count": sum(
+                edge["target_resolution"] == "unresolved" for edge in edges
+            ),
+            "ambiguous_edge_count": sum(
+                edge["target_resolution"] == "ambiguous" for edge in edges
+            ),
+            "invalid_predicate_count": sum(
+                not edge["predicate_valid"] for edge in edges
+            ),
         },
     }
