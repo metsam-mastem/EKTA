@@ -188,3 +188,33 @@
 | 3DCAP | برداشت چندنمایی Android، Capture Passport، اعتبارسنجی Dataset و تحویل به COLMAP | `integrations/3dcap` · [راهنمای اتصال](integrations/3DCAP_INTEGRATION.md) · [Crosswalk](integrations/3DCAP_KNOWLEDGE_CROSSWALK.md) · [Evidence](integrations/3DCAP_EVIDENCE_REGISTER.md) |
 
 برای دریافت سورس متصل، دستور `git submodule update --init --recursive` را اجرا کنید. وضعیت مجوز، شواهد و محدودیت‌های هر پروژه را در پرونده ممیزی آن بررسی کنید.
+
+
+## Robotics & Intelligent Manufacturing Factory (RIMF)
+
+- [Domain index and scope](ROBOTICS_MANUFACTURING_FACTORY/README.md)
+- [System architecture](ROBOTICS_MANUFACTURING_FACTORY/ARCHITECTURE.md)
+- [Engineering knowledge atlas](ROBOTICS_MANUFACTURING_FACTORY/KNOWLEDGE_ATLAS.md)
+- [Robot and manufacturing component catalog](ROBOTICS_MANUFACTURING_FACTORY/COMPONENT_CATALOG.md)
+- [AI processing engines](ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md)
+- [Lifecycle workflows](ROBOTICS_MANUFACTURING_FACTORY/WORKFLOWS.md)
+- [Safety and verification](ROBOTICS_MANUFACTURING_FACTORY/SAFETY_AND_VERIFICATION.md)
+- [Implementation roadmap](ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md)
+- [Engine registry](../orchestration/robotics_engines.yml)
+
+**Implementation boundary:** a validated-by-schema declarative catalog and deny-by-default plan-only engine registry/coordinator have been added. Model inference adapters, CAD/CAE/simulation integrations and physical device operations remain NOT_IMPLEMENTED / NOT_RUN.
+
+
+## Robotics & Intelligent Manufacturing Factory (RIMF)
+
+- [Domain index and scope](ROBOTICS_MANUFACTURING_FACTORY/README.md)
+- [System architecture](ROBOTICS_MANUFACTURING_FACTORY/ARCHITECTURE.md)
+- [Engineering knowledge atlas](ROBOTICS_MANUFACTURING_FACTORY/KNOWLEDGE_ATLAS.md)
+- [Robot and manufacturing component catalog](ROBOTICS_MANUFACTURING_FACTORY/COMPONENT_CATALOG.md)
+- [AI processing engines](ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md)
+- [Lifecycle workflows](ROBOTICS_MANUFACTURING_FACTORY/WORKFLOWS.md)
+- [Safety and verification](ROBOTICS_MANUFACTURING_FACTORY/SAFETY_AND_VERIFICATION.md)
+- [Implementation roadmap](ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md)
+- [Engine registry](../orchestration/robotics_engines.yml)
+
+**Implementation boundary:** a declarative engine catalog and deny-by-default plan-only engine registry/coordinator have been added. Model inference adapters, CAD/CAE/simulation integrations and physical device operations remain NOT_IMPLEMENTED / NOT_RUN.

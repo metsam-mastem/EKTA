@@ -561,3 +561,8 @@ PESA is an HES specialization covering power-conversion science, topology select
 ## Connected independent engineering projects
 
 EKTA may connect independently governed engineering projects through exact-commit Git submodules. Their source histories, product identities and licenses remain separate. The 3DCAP source pointer is at `integrations/3dcap`; see [External Project Integrations](integrations/README.md) and the [3DCAP integration dossier](docs/integrations/3DCAP_INTEGRATION.md). Initialize it with `git submodule update --init --recursive`. A source pin does not grant reuse or redistribution rights.
+
+
+## Robotics & Intelligent Manufacturing Factory
+
+RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, production and AI processing domain. Start with [RIMF domain index](docs/ROBOTICS_MANUFACTURING_FACTORY/README.md), [AI processing engine architecture](docs/ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md) and [implementation roadmap](docs/ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md). The engine registry and plan-only coordinator are experimental foundations; physical actuation and model execution are not enabled.

@@ -198,3 +198,15 @@ External project source remains governed by its own repository. A submodule poin
 - `tests/test_ueil_contracts.py`: schema, catalog, safety-default and navigation contract tests.
 
 UEIL is a specialist EKTA domain. It reuses existing Engineering Enablement, CESA, NCEA, HES, EID, semiconductor, Agent Ecosystem, Execution Lab, EKTA Studio, VES and Invention Factory assets. See [UEIL integration crosswalk](UNIVERSAL_ENGINEERING_LAB/INTEGRATION_CROSSWALK.md). The architecture baseline is proposed; device adapters, job scheduling, cloud dispatch and physical actuation are not implemented by these documents.
+
+
+## RIMF — Robotics & Intelligent Manufacturing Factory
+
+- `docs/ROBOTICS_MANUFACTURING_FACTORY/` — domain architecture, knowledge atlas, component catalog, AI engine design, workflows, safety and roadmap.
+- `orchestration/robotics_engines.yml` and `schemas/robotics-engine-manifest.schema.json` — declarative engine catalog and manifest contract.
+- `runtime/robotics_factory/engine_registry.py` — read-only registry loader and deny-by-default plan-only coordinator.
+- `tests/test_robotics_engine_registry.py` — registry and authorization-gate tests.
+- `runtime/robotics_factory/robot_model.py` — first deterministic URDF subset parser and forward-kinematics engine.
+- `tests/test_robot_model.py` — model topology, joint limits and transform tests.
+
+The initial coordinator does not execute models, adapters, external processes or physical devices. HES remains authoritative for electronics/embedded systems; UEIL remains the lab infrastructure.
