@@ -1,0 +1,30 @@
+{
+  "schema_version":"0.1.0",
+  "asset_id":"urn:ekta:sonic-asset:jaryan-brand-bed-0001",
+  "title":"JARYAN — Beyond the Unknown (concept record)",
+  "description":"Planned instrumental brand identity bed. No audio file has been generated or attached.",
+  "asset_class":"brand_identity",
+  "project_refs":["JARYAN"],
+  "tags":["cinematic","ambient","electronic","brand-identity"],
+  "lifecycle":{"status":"PLANNED","created_at":"2026-12-11T00:00:00Z"},
+  "creative_brief":{
+    "purpose":"Create a distinctive sonic identity bed for the JARYAN technology and engineering ecosystem.",
+    "audience":"Technology users, makers and engineering teams","intended_use":"portfolio",
+    "style":["cinematic ambient","organic electronic"],"mood":["curiosity","discovery","restrained optimism"],
+    "vocal_policy":"instrumental",
+    "acceptance_criteria":["No vocals or recognizable borrowed melody.","A clear progression from sparse opening to controlled peak and resolved ending.","Leaves space for a spoken brand introduction.","Final audio artifact must be reviewed before approval."]
+  },
+  "provenance":{
+    "origin":"ai_generated","provider":"ElevenLabs Music Maker","model_id":"NOT_SELECTED",
+    "generated_at":"2026-12-11T00:00:00Z",
+    "prompt":"Create an original cinematic electronic-ambient brand identity piece for JARYAN. Begin with a minimal low-frequency atmosphere and delicate organic textures; gradually introduce evolving synth pulses and a restrained orchestral layer. Build toward a concise original motif and finish with a clean resonant tail. Instrumental only; no borrowed melody or artist imitation.",
+    "operator":"EKTA Sonic Production Lab"
+  },
+  "artifact":{
+    "storage_uri":"NOT_AVAILABLE","media_type":"audio/mpeg",
+    "sha256":"0000000000000000000000000000000000000000000000000000000000000000",
+    "derivative_type":"master"
+  },
+  "review":{"creative_status":"NOT_RUN","technical_status":"NOT_RUN","rights_status":"NOT_REVIEWED","notes":["Planning record only; this is not a generated audio artifact."]},
+  "rights":{"status":"UNKNOWN","intended_use":"portfolio","terms_reviewed":false,"limitations":["No audio exists yet; provider plan and usage terms must be checked before generation and release."]}
+}
