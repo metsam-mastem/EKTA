@@ -49,7 +49,7 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
             self.send_header("Content-Length", str(len(body)))
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'")
             self.end_headers()
             self.wfile.write(body)
 
@@ -99,6 +99,12 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                     self._send(200, ui.read_bytes(), "text/html; charset=utf-8")
                 else:
                     self._send(404, {"error": {"code": "UI_NOT_FOUND", "message": "Web UI asset is missing."}})
+            elif route == "/app.js":
+                script = Path(__file__).resolve().parents[2] / "web" / "app.js"
+                if script.is_file():
+                    self._send(200, script.read_bytes(), "application/javascript; charset=utf-8")
+                else:
+                    self._send(404, {"error": {"code": "ASSET_NOT_FOUND", "message": "Web script is missing."}})
             else:
                 self._send(404, {"error": {"code": "NOT_FOUND", "message": "Route not found."}})
 
