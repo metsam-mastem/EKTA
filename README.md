@@ -566,3 +566,8 @@ EKTA may connect independently governed engineering projects through exact-commi
 ## Robotics & Intelligent Manufacturing Factory
 
 RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, production and AI processing domain. Start with [RIMF domain index](docs/ROBOTICS_MANUFACTURING_FACTORY/README.md), [AI processing engine architecture](docs/ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md) and [implementation roadmap](docs/ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md). The engine registry and plan-only coordinator are experimental foundations; physical actuation and model execution are not enabled.
+
+
+## Robotics & Intelligent Manufacturing Factory
+
+RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, production and AI processing domain. Start with [RIMF domain index](docs/ROBOTICS_MANUFACTURING_FACTORY/README.md), [AI processing engine architecture](docs/ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md) and [implementation roadmap](docs/ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md). The engine registry and plan-only coordinator are experimental foundations; physical actuation and model execution are not enabled.
