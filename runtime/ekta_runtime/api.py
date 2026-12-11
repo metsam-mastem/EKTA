@@ -418,6 +418,7 @@ def world_state() -> dict:
     """Read-only live projection of existing EKTA subsystem health and counts."""
     atlas = repository.overview()
     graph_summary = atlas.get("graph", {})
+    embedded_summary = embedded_workbench.overview()
     systems = [
         {
             "id": "atlas",
@@ -452,8 +453,8 @@ def world_state() -> dict:
             "label": "HES Embedded",
             "status": "ready",
             "metrics": {
-                "boards": embedded_workbench.overview()["board_count"],
-                "experiments": embedded_workbench.overview()["experiment_count"],
+                "boards": embedded_summary["board_count"],
+                "experiments": embedded_summary["experiment_count"],
             },
             "href": "/embedded",
         },
