@@ -24,9 +24,9 @@ def valid_assessment():
             "score": 3,
             "status": "ASSESSED",
             "rationale": "The inspected source revision and checksum are recorded.",
-            "evidence_ids": ["EKTA-EVT-000001"]
+            "evidence_ids": ["EKTA-EVD-0001"]
         }],
-        "evidence_ids": ["EKTA-EVT-000001"],
+        "evidence_ids": ["EKTA-EVD-0001"],
         "limitations": ["Assessment applies only to the inspected revision."],
         "review": {
             "reviewer": "Automated schema fixture",
