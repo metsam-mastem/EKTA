@@ -187,4 +187,4 @@ These PRs must be refreshed against current main and revalidated on their exact 
 - [ ] No destructive deduplication, ID renumbering, bulk moves or unreviewed taxonomy changes.
 - [ ] No vector database or hosted data service is added before baseline quality and retrieval evaluation.
 
-**Determination:** EKTA has a viable Git-native foundation, but it is not yet a complete big-data analytics platform or a complete repository-wide knowledge graph. The immediate work is to harden identity resolution, unify measurable coverage, and build reproducible analytics projections without changing canonical source authority.
+**Determination:** EKTA has a viable Git-native foundation and now includes a first deterministic, read-only analytics projection. It is not yet a complete big-data analytics platform or repository-wide knowledge graph. The immediate next work is to execute the analytics CLI on exact main, review its measured corpus output, extend typed artifact coverage under schemas, and add evidence-grade edge provenance without changing canonical source authority.
