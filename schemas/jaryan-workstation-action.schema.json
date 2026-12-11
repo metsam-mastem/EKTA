@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.invalid/schemas/jaryan-workstation-action.schema.json",
+  "title": "JARYAN Workstation Action Plan Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "action", "target", "reason"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["inspect_workspace", "inspect_runtime", "build_project", "run_tests", "install_dependency", "device_mutation"]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  }
+}
