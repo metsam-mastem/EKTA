@@ -49,6 +49,7 @@ Every stage emits durable artifacts linked to the canonical knowledge and source
 - No PASS, build, test, deployment or release claim without machine-readable evidence.
 
 ## Start here
+- [Universal Workbench Integration Architecture (UWIA)](../UNIVERSAL_WORKBENCH/README.md) — cross-domain workspace and toolbox composition.
 
 - [Architecture](ARCHITECTURE.md)
 - [Knowledge & Asset Identity Model](KNOWLEDGE_ASSET_MODEL.md)
