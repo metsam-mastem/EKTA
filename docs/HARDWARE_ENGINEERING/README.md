@@ -210,3 +210,17 @@ The EDPA bus/interconnect workstream provides the system-bus model and detailed 
 ## AI Computational Storage
 
 The AI Computational Storage workstream is maintained in [AI Computational Storage (AICS)](AI_COMPUTATIONAL_STORAGE/README.md). It defines a modular CSP-first architecture, system requirements, BOM profiles, implementation WBS, source register and verification plan. Its status is PROPOSED/RESEARCHED; no hardware implementation or benchmark is claimed.
+
+
+## HES Specialist Operations — Architect, Worker and Skills
+
+The specialist role and execution boundaries are defined in:
+- [Operating model](OPERATING_MODEL.md)
+- [Hardware Worker contract](WORKER_CONTRACT.md)
+- [Senior Hardware Architect role](SENIOR_HARDWARE_ARCHITECT.md)
+- [Hardware Engineering Agent contract](HARDWARE_ENGINEERING_AGENT.md)
+- [Engineering skill catalog](SKILLS/README.md)
+
+The registered plan-only specialist profiles are `ekta.hardware.architect` and `ekta.hardware.worker` in [agent registry](../../orchestration/agents.yml). Registration is metadata, not runtime availability or permission. Seven versioned skill specifications cover architecture, component intelligence, circuit analysis, PCB review, embedded bring-up, verification and fault diagnosis/repair.
+
+These additions define procedures and control contracts. They do not claim a live Worker runtime, autonomous physical control, firmware flashing, laboratory execution or independent hardware validation.

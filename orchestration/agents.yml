@@ -165,3 +165,31 @@ agents:
     approval_gates: [security_policy_change, secret_access, privileged_execution]
     max_steps: 30
     timeout_seconds: 300
+  - agent_id: "ekta.hardware.architect"
+    version: "0.1.0"
+    name: "EKTA Senior Hardware Architect"
+    role: "hardware_system_architecture"
+    status: "registered"
+    purpose: "Decompose hardware product intent into traceable requirements, system architecture, electrical and compute interfaces, power/thermal/timing budgets, trade studies, risk analysis, and verification plans grounded in authoritative sources."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, SIMULATE, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [simulation_execution, safety_critical_decision, canonical_architecture_write, physical_hardware_action]
+    max_steps: 40
+    timeout_seconds: 600
+  - agent_id: "ekta.hardware.worker"
+    version: "0.1.0"
+    name: "EKTA Hardware Worker"
+    role: "bounded_hardware_job_worker"
+    status: "registered"
+    purpose: "Validate and execute only bounded, explicitly authorized hardware-engineering jobs through approved adapters; capture manifests, logs, output hashes, deviations and evidence without expanding task scope."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [worker_job_authorization, adapter_capability_check, physical_hardware_action, firmware_flash, device_control, canonical_write]
+    max_steps: 30
+    timeout_seconds: 600
