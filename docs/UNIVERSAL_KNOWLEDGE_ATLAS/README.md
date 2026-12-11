@@ -184,3 +184,10 @@ These are product directions, not claims that the current runtime already implem
 ## 14. Relationship to existing EKTA
 
 This package extends the existing engineering atlas toward a universal knowledge atlas. The current 26 engineering territories remain intact and become one specialist branch in the larger map. The universal field registry is a navigation layer; it must not be confused with operational domains, engineering layers, knowledge types or graph predicates.
+
+
+## 15. Specialist domain: Creative Arts & Engineering Atlas (CAEA)
+
+UKA-06 is extended through the [Creative Arts & Engineering Atlas](../CREATIVE_ARTS_ATLAS/README.md). CAEA preserves the seven traditional arts as a historical classification lens while covering contemporary, applied, craft, digital, interactive and computational practices. It adds explicit maps for [discipline taxonomy](../CREATIVE_ARTS_ATLAS/DISCIPLINE_TAXONOMY.md), [mathematics in art](../CREATIVE_ARTS_ATLAS/MATHEMATICS_IN_ART.md), [theory, history and criticism](../CREATIVE_ARTS_ATLAS/THEORY_HISTORY_AND_CRITICISM.md), [practice, materials and production](../CREATIVE_ARTS_ATLAS/PRACTICE_MATERIALS_AND_PRODUCTION.md), and [research sources](../CREATIVE_ARTS_ATLAS/RESEARCH_REGISTER.md).
+
+CAEA is a specialist knowledge package, not a new universal taxonomy authority. It reuses UKA record families, lexical senses, claim-level evidence, provenance, graph predicates and governance. Its initial status is PROPOSED; structural documentation does not imply populated or validated coverage.
