@@ -21,7 +21,7 @@ Additive-only feature branch; no changes to main, existing registries, shared CI
 - Schema is strict and versioned.
 - Example graph validates structurally.
 - Invalid IDs/references/edge types/cycles are rejected.
-- Topology metrics are deterministic and include disconnected/unreachable nodes.
+- Topology metrics are deterministic and include disconnected/unreachable nodes.\n- Failure scenarios preserve baseline sources, distinguish reachability loss from lost join inputs, and never authorize execution.
 - Validator and analyzer are read-only and do not authorize execution.
 - Tests run against exact branch revision.
 - Every physical-to-software mapping states its limitations.
@@ -30,6 +30,6 @@ Additive-only feature branch; no changes to main, existing registries, shared CI
 ## Current status
 - Architecture, domain model, mapping, workflow and WBS: authored.
 - Schema, example, validator and topology analyzer: authored in feature branch.
-- Unit tests: authored; execution pending.
+- Unit tests: authored; execution pending.\n- Failure scenario analyzer and tests: authored; execution pending.
 - Runtime execution, graph simulation, UI and adapters: NOT_IMPLEMENTED.
 - CI: existing repository validation workflow applies to pull requests; run status pending.
