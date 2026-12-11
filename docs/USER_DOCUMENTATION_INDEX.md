@@ -168,3 +168,9 @@
 - [راهنمای فارسی نصب و استفاده در Termux](integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md)
 
 توکن فقط از متغیر محیطی خوانده می‌شود؛ هرگز آن را در مخزن یا گزارش‌ها ذخیره نکنید. اتصال زنده تا زمان پیکربندی امن توکن توسط کاربر اجرا نشده است.
+
+
+## Application generation and packaging
+
+- [UAPGE — Universal Application Packaging & Generation Engine](UAPGE/README.md): cross-platform project intake, pack contracts, target compatibility, security and distribution.
+- [UAPGE implementation plan](UAPGE/IMPLEMENTATION_PLAN.md): phased implementation and verification gates.

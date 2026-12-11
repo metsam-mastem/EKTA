@@ -1106,3 +1106,21 @@ EID v0.2.0 is merged on main at `7b98e50ee6f57e59af9e7e310f7dee73c3802aa9`; main
 The EID case store is read-only through the API. Keep EID-CASE-0001 AMBIGUOUS until primary manufacturer evidence and discriminating package/marking observations resolve the candidate. Do not infer pinout or electrical ratings from a partial top-mark alone.
 
 The semiconductor atlas currently indexes 35 canonical concept records through EKTA-CON-000035. Continue source-backed, variant-specific coverage; preserve exact manufacturer, package, datasheet revision, lifecycle and evidence provenance.
+
+## 2026-12-11 — UAPGE integration handoff
+
+UAPGE 0.1.0 is integrated as a documentation- and schema-first foundation for cross-platform application intake, pack contracts, route planning and distribution.
+
+Entry points:
+- `docs/UAPGE/README.md`
+- `docs/UAPGE/ARCHITECTURE.md`
+- `docs/UAPGE/PACK_SPECIFICATION.md`
+- `docs/UAPGE/BUILD_MATRIX.md`
+- `docs/UAPGE/SECURITY_MODEL.md`
+- `schemas/uapge-pack.schema.json`
+- `schemas/uapge-project.schema.json`
+- `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md`
+
+Integration boundary: UAPGE owns cross-platform intake, pack contracts and target routing; JARYAN Android Forge remains the Android-specific subsystem. Do not duplicate JAF's Android manifest, CLI or runtime. The prior standalone UAPGE prototype was reviewed but not imported because output replacement, source mutation and process-execution controls require remediation.
+
+Native APK/EXE builds, installer compilation, portable packaging, signing, device installation and publishing remain NOT RUN or unimplemented. A schema-valid pack is not proof of a working package.

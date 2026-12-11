@@ -540,3 +540,9 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 ## Agent Ecosystem — Multi-agent Engineering Runtime
 
 The additive agent profile catalog and task contracts are documented in [EKTA Agent Ecosystem](docs/AGENT_ECOSYSTEM/README.md), with the [security model](docs/AGENT_ECOSYSTEM/SECURITY_MODEL.md). Initial profiles are registered metadata only; autonomous execution is not enabled. The ecosystem reuses the existing Plugin Orchestration control plane.
+
+## UAPGE — Universal Application Packaging & Generation Engine
+
+UAPGE defines a local-first, cross-platform application intake, pack composition, target routing and distribution subsystem. It targets Web/HTML, PWA, Android APK through JARYAN Android Forge, Windows EXE, ZIP and portable bundles. Source recognition does not imply universal conversion: each output requires a compatible adapter, toolchain and validation evidence.
+
+Start with [UAPGE subsystem documentation](docs/UAPGE/README.md) and [ADR-UAPGE-0001](decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md). UAPGE is a proposed foundation; native builds, installer compilation, signing and publishing are not claimed as implemented.

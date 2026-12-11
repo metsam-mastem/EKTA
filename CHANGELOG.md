@@ -114,3 +114,12 @@
 - Added a local-first Telegram Bot API client with environment-only token loading, deterministic response handling, and explicit outbound-message approval guard.
 - Added Persian Termux setup guidance and mocked unit tests; no live bot token or provider round-trip is included.
 - Long-poll network timeout now exceeds the Telegram server polling timeout by a safety margin.
+
+## Unreleased — UAPGE application packaging foundation
+
+- Added UAPGE project charter, architecture, pack specification, build compatibility matrix, security model, implementation plan and Android Forge integration boundary.
+- Added declarative UAPGE pack and cross-platform project JSON Schemas with schema contract tests.
+- Proposed ADR-UAPGE-0001 to keep UAPGE cross-platform and delegate Android-specific project/build operations to JARYAN Android Forge.
+- Reused existing EKTA taxonomy and repository contracts; no duplicate Android runtime or third-party source code was introduced.
+- Prior standalone prototype source was not imported as trusted runtime because destructive output replacement, source mutation during ZIP generation and incomplete process-execution controls require remediation.
+- No APK/EXE compilation, installer compilation, signing, device installation, publishing or external service execution is claimed.
