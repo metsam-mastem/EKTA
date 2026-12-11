@@ -40,7 +40,7 @@ VIA is an EKTA project subsystem, not a separate repository, taxonomy, agent run
 - Reuse EKTA taxonomy, stable identifiers, source/provenance model, typed relationships, schemas and quality gates.
 - Reuse ICI for its existing authorized Instagram URL intake, local media archive, bounded video-frame extraction and MCP handoff. VIA owns downstream visual interpretation and dataset workflows, not a second social-media downloader.
 - Reuse VES for visual workbench concepts and visual presentation; VIA owns visual inference and evidence-backed analysis, not a second general-purpose canvas.
-- Reconcile with the proposed UEIL workstream (PR #96) for compute nodes, instrument adapters and lab deployment. Do not duplicate its capability catalog or device execution plane.
+- Reuse the now-integrated UEIL capability and deployment catalogs for compute-node discovery and deployment topology. VIA does not create a second compute/device registry or execution plane.
 - Reuse Agent Ecosystem contracts and Plugin Orchestration. The Agent Ecosystem execution status is currently NOT ENABLED; VIA does not claim an active autonomous agent runtime.
 - Do not depend on the proposed Engineering Fabric (PR #93) until its decision is approved.
 
