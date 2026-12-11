@@ -101,3 +101,9 @@
 - Added hardware digital-twin, plugin-manifest and workflow schemas; a deny-by-default plugin registry; deterministic DAG plan preview; read-only plugin inventory/plan API; and regression tests.
 - Exact PR-head CI passed in run 48417262833 before PR #70 merge; 23 paths changed, 2,871 additions, 0 deletions.
 - Plugin execution, external tool automation, firmware flashing, device control and physical verification remain unimplemented.
+
+## Unreleased — EKTA Invention Factory integration
+
+- Added the evidence-governed Invention Factory portfolio, 12-record catalog, schema, research register, experiment governance and provenance policy.
+- Added read-only catalog API and responsive Persian portfolio explorer; integrated navigation with EKTA Atlas and World.
+- Existing canonical knowledge, EKTA World, KAI Companion and Agent Ecosystem sections are preserved. Validation is pending GitHub Actions on this integration commit.

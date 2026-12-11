@@ -359,3 +359,27 @@ def preview_plugin_workflow(payload: dict) -> dict:
         raise HTTPException(status_code=400, detail="Invalid plugin workflow or workflow schema") from exc
     except PluginRegistryError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# Invention Factory — read-only catalog projection. Git remains canonical.
+INVENTIONS_PAGE = WEB_ROOT / "inventions.html"
+if INVENTIONS_PAGE.exists():
+    @app.get("/inventions", include_in_schema=False)
+    def inventions_home():
+        return FileResponse(INVENTIONS_PAGE)
+
+
+@app.get("/api/v1/inventions/catalog", tags=["inventions"])
+def inventions_catalog() -> dict:
+    catalog_path = DEFAULT_ROOT / "data" / "inventions" / "catalog.json"
+    schema_path = DEFAULT_ROOT / "schemas" / "invention-record.schema.json"
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        if not isinstance(catalog.get("records"), list):
+            raise ValueError("Catalog records must be a list")
+        for record in catalog["records"]:
+            validate(instance=record, schema=schema)
+        return catalog
+    except (OSError, ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=503, detail="Invention catalog or schema validation failed") from exc

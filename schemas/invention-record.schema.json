@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/invention-record.schema.json",
+  "title": "EKTA Invention Record",
+  "description": "A source-traceable product, invention or research-track record. Canonical identities and taxonomy remain governed by EKTA registries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "kind", "status", "summary", "evidence_state", "created_on"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^IF-[A-Z]{3}-[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 2},
+    "kind": {"enum": ["platform", "product", "research_track", "experiment"]},
+    "status": {"enum": ["DISCOVERED", "RESEARCHED", "PROPOSED", "IMPLEMENTED", "EXPERIMENTED", "VALIDATED", "BLOCKED", "NOT_RUN", "SUPERSEDED"]},
+    "summary": {"type": "string", "minLength": 10},
+    "hypothesis": {"type": "string"},
+    "first_deliverable": {"type": "string"},
+    "evidence_state": {"enum": ["UNVERIFIED_LEADS", "PRIMARY_SOURCES_REVIEWED", "REPRODUCED", "INDEPENDENTLY_VALIDATED"]},
+    "source_urls": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true},
+    "related_ekta_paths": {"type": "array", "items": {"type": "string"}},
+    "related_ids": {"type": "array", "items": {"type": "string"}},
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "license_state": {"enum": ["UNKNOWN", "REFERENCE_ONLY", "REUSE_REVIEW_REQUIRED", "APPROVED_FOR_ADAPTATION", "INCOMPATIBLE"]},
+    "created_on": {"type": "string", "format": "date"},
+    "updated_on": {"type": "string", "format": "date"},
+    "notes": {"type": "string"}
+  }
+}
