@@ -1,6 +1,6 @@
-"""Validate EKTA's executable capability catalog against its schema and repository state.
+"""Validate executable capabilities and their links to canonical processing engines.
 
-This validator is read-only. It never imports or executes catalog targets.
+This validator is read-only. It never imports or executes declared targets.
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import yaml
 from jsonschema import Draft202012Validator, SchemaError
 
 ENTRY_STATUSES = {"PROPOSED", "RESEARCHED", "IMPLEMENTED", "VERIFIED", "VALIDATED", "NOT_RUN", "BLOCKED", "DEPRECATED"}
@@ -16,40 +17,51 @@ VERIFICATION_STATUSES = {"PASS", "FAIL", "NOT RUN", "BLOCKED"}
 INTERFACE_KINDS = {"python-module", "python-cli", "http-api", "shell-command", "manual-procedure", "hardware-procedure"}
 
 
+def _load_json(path: Path, code: str) -> tuple[Any | None, dict[str, str] | None]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, {"code": code, "message": str(exc)}
+
+
 def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
     root = root.resolve()
     errors: list[dict[str, str]] = []
-    schema_path = root / "schemas" / "execution-capability-catalog.schema.json"
+    schema, failure = _load_json(root / "schemas" / "execution-capability-catalog.schema.json", "schema_read_error")
+    if failure:
+        return {"status": "FAIL", "entry_count": 0, "errors": [failure]}
     try:
-        schema = json.loads(schema_path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-    except (OSError, json.JSONDecodeError, SchemaError) as exc:
+    except SchemaError as exc:
         return {"status": "FAIL", "entry_count": 0, "errors": [
             {"code": "schema_read_error", "message": str(exc)}
         ]}
 
-    try:
-        payload = json.loads(catalog_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"status": "FAIL", "entry_count": 0, "errors": [
-            {"code": "catalog_read_error", "message": str(exc)}
-        ]}
-
+    payload, failure = _load_json(catalog_path, "catalog_read_error")
+    if failure:
+        return {"status": "FAIL", "entry_count": 0, "errors": [failure]}
     if not isinstance(payload, dict):
         return {"status": "FAIL", "entry_count": 0, "errors": [
             {"code": "invalid_catalog", "message": "Catalog root must be a JSON object"}
         ]}
 
-    schema_validator = Draft202012Validator(schema)
-    for error in sorted(schema_validator.iter_errors(payload), key=lambda item: list(item.absolute_path)):
+    for error in sorted(Draft202012Validator(schema).iter_errors(payload), key=lambda item: list(item.absolute_path)):
         location = ".".join(str(part) for part in error.absolute_path) or "$"
-        errors.append({
-            "code": "schema_validation",
-            "message": f"{location}: {error.message}",
-        })
+        errors.append({"code": "schema_validation", "message": f"{location}: {error.message}"})
 
-    if not payload.get("catalog_version") or not payload.get("catalog_id"):
-        errors.append({"code": "missing_catalog_identity", "message": "catalog_version and catalog_id are required"})
+    registry_path = root / "orchestration" / "processing-engines.yml"
+    try:
+        engine_payload = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        return {"status": "FAIL", "entry_count": len(payload.get("entries", [])), "errors": [
+            *errors, {"code": "processing_registry_read_error", "message": str(exc)}
+        ]}
+    raw_engines = engine_payload.get("engines", []) if isinstance(engine_payload, dict) else []
+    engines = {
+        engine.get("engine_id"): engine
+        for engine in raw_engines
+        if isinstance(engine, dict) and isinstance(engine.get("engine_id"), str)
+    }
 
     entries = payload.get("entries")
     if not isinstance(entries, list):
@@ -57,6 +69,7 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         errors.append({"code": "invalid_entries", "message": "entries must be a JSON array"})
 
     seen: set[str] = set()
+    mapped_count = 0
     for index, entry in enumerate(entries):
         prefix = f"entries[{index}]"
         if not isinstance(entry, dict):
@@ -98,12 +111,39 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         elif not isinstance(verification.get("evidence"), list):
             errors.append({"code": "invalid_evidence", "message": f"{prefix}.verification.evidence must be an array"})
 
+        engine_ids = entry.get("processing_engine_ids", [])
+        if not isinstance(engine_ids, list):
+            continue
+        if engine_ids:
+            mapped_count += 1
+        for engine_id in engine_ids:
+            engine = engines.get(engine_id)
+            if engine is None:
+                errors.append({"code": "unknown_processing_engine", "message": f"{prefix} references undeclared processing engine: {engine_id}"})
+                continue
+            implementation_record = engine.get("implementation", {})
+            if implementation_record.get("status") == "NOT_IMPLEMENTED":
+                errors.append({"code": "unimplemented_processing_engine", "message": f"{prefix} references unimplemented engine: {engine_id}"})
+                continue
+            modules = implementation_record.get("modules", [])
+            if not isinstance(implementation, str) or implementation not in modules:
+                errors.append({
+                    "code": "implementation_mapping_mismatch",
+                    "message": f"{prefix} implementation {implementation!r} is not declared by processing engine {engine_id}",
+                })
+
     return {
         "status": "PASS" if not errors else "FAIL",
         "catalog_id": payload.get("catalog_id"),
         "catalog_version": payload.get("catalog_version"),
         "entry_count": len(entries),
         "validated_entry_count": len(seen),
+        "mapped_entry_count": mapped_count,
+        "unmapped_entry_ids": [
+            entry.get("id") for entry in entries
+            if isinstance(entry, dict) and not entry.get("processing_engine_ids")
+        ],
+        "processing_engine_count": len(engines),
         "errors": errors,
     }
 
