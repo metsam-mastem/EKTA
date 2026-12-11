@@ -1,6 +1,8 @@
 # EKTA Cold-Start Evaluation (EKTA-CSE)
 
 **Document ID:** EKTA-CSE-0001  
+**Record ID:** EKTA-CSE-BENCHMARK-0001  
+**Specification ID:** EKTA-CSE-SCORE-0001  
 **Version:** 0.1.0  
 **Status:** IMPLEMENTATION BASELINE — review required  
 **Owner:** EKTA cross-cutting engineering  
