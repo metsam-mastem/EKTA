@@ -44,7 +44,7 @@ def frame_values(series, frame):
     # Main animation occupies frames 60..839. Six annual Q4 snapshots are
     # connected by five smooth transitions; no intermediate observations
     # are represented as measured quarterly data.
-    progress = (frame - 60) / 779.0 * 5.0
+    progress = (frame - 60) / 130.0
     segment = min(4, int(progress))
     t = smoothstep(progress - segment)
     left, right = 2020 + segment, 2021 + segment
