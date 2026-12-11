@@ -1,0 +1,1 @@
+{"product_id":"JARYAN-WORKSTATION","version":"0.1.0","repository":"metsam-mastem/EKTA","delivery":["android-app","web-workbench","linux-runtime","os-track"],"runtime":"local-first","os_track":"parallel","device_target":{"model":"2312DRA50G","codename":"garnet","abi":"arm64-v8a"},"safety":{"wipe":false,"bootloader_unlock":false,"flash":false,"partition_write":false}}
