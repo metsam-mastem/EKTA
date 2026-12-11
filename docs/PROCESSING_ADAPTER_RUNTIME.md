@@ -20,9 +20,9 @@ Adapters are explicitly instantiated and allow-listed. Catalog declarations neve
 ## Result and provenance contracts
 
 - schemas/processing-result.schema.json defines the result envelope and embedded provenance event.
-- Input/output digests use canonical JSON serialization for objects and exact UTF-8 bytes for content hashing.
-- The envelope carries engine ID/version, status, timestamps, input/output SHA-256, output payload and provenance. The actor is a caller-supplied label, not an authenticated principal; source references are opaque and are not independently verified.
-- Bundled adapters declare side_effects=false and are reviewed/tested as pure transformations. Custom adapters must declare a boolean side_effects value; this metadata is descriptive and is not sandbox enforcement.
+- Input digests use canonical JSON serialization with tagged Base64 encoding for nested byte values; content hashes use exact bytes (UTF-8 for strings). Output digests remain finite JSON only.
+- The envelope carries engine ID/version, status, timestamps, input/output SHA-256, output payload and provenance. The actor is a caller-supplied label, not an authenticated principal; source references are opaque and are not independently verified. A payload source_ref and explicit source_ref argument must agree; the provenance event is the single output location for the effective reference.
+- Bundled adapters declare side_effects=false and are reviewed/tested as pure transformations. Custom adapters must explicitly declare a boolean side_effects value; side-effecting adapters are rejected for read_only engines. The metadata is descriptive and is not sandbox enforcement.
 - Provenance events are returned to the caller; this increment does not persist them.
 
 ## Execution limits
