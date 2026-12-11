@@ -87,7 +87,6 @@ def audit_records(records: Iterable[Any], relation_registry: set[str]) -> dict[s
                     "subject": source_id,
                     "detail": f"{predicate} -> {target_label} ({source_file})",
                 })
-                continue
             target_key = semantic_key(target_label.strip().strip("`'").strip(chr(34)))
             candidates = labels.get(target_key, set())
             if not candidates:
