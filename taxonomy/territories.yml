@@ -28,4 +28,4 @@ territories:
   - {id: product-engineering, label: Product Engineering, domain_ids: [product-project-engineering]}
   - {id: project-engineering-development-management, label: Project Engineering and Development Management, domain_ids: [product-project-engineering, workflow-process-engineering]}
   - {id: documentation-standards-engineering-governance, label: Documentation, Standards, and Engineering Governance, domain_ids: [documentation-standards-governance]}
-  - {id: applied-interdisciplinary-engineering, label: Applied and Interdisciplinary Engineering, domain_ids: [energy-power, aerospace-automotive-transport, media-graphics-simulation, paper-print-color-engineering]}
+  - {id: applied-interdisciplinary-engineering, label: Applied and Interdisciplinary Engineering, domain_ids: [energy-power, aerospace-automotive-transport, media-graphics-simulation, paper-print-color-engineering, building-automation]}
