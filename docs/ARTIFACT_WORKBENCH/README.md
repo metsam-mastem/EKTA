@@ -16,11 +16,11 @@ AWB is an additive EKTA Studio capability. It does not replace EKTA Runtime, UAP
 ## 0.1 implementation boundary
 
 Implemented in this slice:
-- Import supported text files and directory selections.
+- Import supported text files, directory selections and exported AWB JSON project packages.
 - Store project files in browser IndexedDB.
 - Edit the active file in a source editor.
 - Preview a self-contained HTML file in a sandboxed iframe.
-- Export a project as a portable JSON package.
+- Export and re-import a project as a portable JSON package.
 - Download the active file.
 - Installable PWA shell with static-asset offline caching.
 - OpenAI-compatible chat-completions gateway connector; endpoint/model configuration is stored locally, API key remains in page memory only.
@@ -37,8 +37,8 @@ Not implemented:
 ## Security model
 
 - Imported files are untrusted data.
-- Preview uses an iframe with `sandbox="allow-scripts"` and no `allow-same-origin`, forms, popups or top-navigation capability.
-- Preview CSP denies network connections, external scripts, objects, forms and base URL changes.
+- Preview uses an iframe with `sandbox="allow-scripts"` and no `allow-same-origin`, forms, popups or top-navigation capability. This is a browser isolation layer, not a hardened hostile-code execution environment; untrusted projects must not be treated as safe production workloads.
+- Preview CSP denies fetch/XHR/WebSocket connections, external scripts, objects, forms and base URL changes. It does not claim to prevent every possible navigation or browser side channel.
 - The model connector uses an explicitly configured OpenAI-compatible gateway. The browser never persists the API key; it remains in page memory and is cleared on reload.
 - Gateway CORS, authentication, rate limiting, provider credentials and outbound-data policy remain the gateway operator's responsibility.
 - Do not import secrets or sensitive data into prompts.
