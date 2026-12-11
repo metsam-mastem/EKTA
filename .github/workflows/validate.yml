@@ -78,6 +78,10 @@ jobs:
         run: python tools/validate_engineering_organization.py
       - name: Validate UPDS document records
         run: python tools/validate_upds.py
+      - name: Validate PMCS project records
+        run: python tools/validate_pmcs.py
+      - name: Test PMCS project-control validator
+        run: python -m pytest tests/test_pmcs_validation.py -q
       - name: Validate YEKSOO engineering enablement registry
         run: python tools/validate_enablement.py
       - name: Generate read-only repository inventory
