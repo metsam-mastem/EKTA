@@ -52,7 +52,7 @@ The previous graph builder used a single-value dictionary for canonical names, a
 
 **Risk:** incorrect edges, false dependency paths, misleading neighborhood queries and contaminated graph analytics.
 
-**Remediation in this branch:** retain all candidate IDs per normalized label; mark collisions as `ambiguous_target`; do not assign a target ID when multiple candidates exist; expose candidate IDs and separate ambiguity counts.
+**Remediation in this branch:** retain all candidate IDs per normalized label; mark collisions as `ambiguous_target`; do not assign a target ID when multiple candidates exist; expose candidate IDs and separate ambiguity counts. The new analytics projection reports alias collision clusters, isolated nodes, self-loops, duplicate edge IDs and taxonomy coverage.
 
 ### G-04 — Domain-to-territory crosswalk omitted an operational domain
 
