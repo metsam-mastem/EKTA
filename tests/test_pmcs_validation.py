@@ -3,7 +3,9 @@ import unittest
 from pathlib import Path
 
 import yaml
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from pmcs_validation import evaluate_gates, validate_projects
 
 ROOT = Path(__file__).resolve().parents[1]
