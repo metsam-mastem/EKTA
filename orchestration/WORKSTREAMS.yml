@@ -1,4 +1,4 @@
-registry_version: "1.6.0"
+registry_version: "1.7.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
 updated_at: "2026-12-11"
@@ -318,15 +318,15 @@ workstreams:
     name: "Semantic Integration and Relationship Integrity"
     pr: 127
     source_prs: [127]
-    branch: "integration/semantic-integrity-final-v2"
-    status: REBASE_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: semantic-validation
     owner_gate: true
     dependencies: [WS-DGI]
     outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
-    next: "Rebase onto current main, use the shared Unicode normalizer from WS-DGI, and pass exact-head CI before merge."
-    evidence: "PR #127 includes the read-only canonical-concept validator and corrected invalid-predicate fixture. The branch has been updated to import the shared normalizer but remains based on pre-WS-DGI main; current exact-head CI is not yet recorded."
+    next: "Maintain the semantic validator and shared-normalizer contract; expand relationship coverage only with typed predicates and evidence-backed records."
+    evidence: "PR #127 merged as commit 3a8d8b87d139030144079f8ff8316d96c68c44f8. Exact-head CI passed after the validator reused the shared Unicode/Persian normalizer and the invalid-predicate fixture was corrected."
     risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
   - id: WS-PAR
     name: "Processing Adapter Runtime"
@@ -339,9 +339,9 @@ workstreams:
     owner_gate: true
     dependencies: []
     outputs: [adapter_registry, processing_result_envelope, provenance_event, result_schema, adapter_tests, execution_boundary]
-    next: "Maintain the merged adapter runtime; add new adapters only through explicit allow-list registration, version/risk/execution-mode checks and exact-head tests."
+    next: "Merge PR #140 after exact-head tests confirm explicit side_effects declarations, schema acceptance of true/false, and rejection of undeclared custom adapters; preserve the trusted in-process/no-sandbox boundary."
     evidence: "PR #125 merged into main as commit d8afbe9e24dfe2331b96972dc4a1971870e06c65. Exact-head CI passed after engine-ID validation, adapter-version matching, source-reference typing, detached output snapshot serialization and side-effect declaration reporting."
-    risk: "Bundled adapters are pure in-process transformations. Custom adapters are trusted Python code, not sandboxed; side_effects is descriptive, not enforcement. Provenance events are returned, not durably persisted."
+    risk: "Bundled adapters are pure in-process transformations. Custom adapters are trusted Python code, not sandboxed; side_effects is descriptive, not enforcement. PR #140 corrects schema/runtime consistency; provenance events are returned, not durably persisted."
   - id: WS-REF-COV
     name: "Cross-Domain Reference Coverage"
     pr: 128
@@ -375,14 +375,14 @@ workstreams:
     pr: 131
     source_prs: [131]
     branch: "feat/pmcs-project-control-evaluation-0.1.0"
-    status: INTEGRATION_PENDING
+    status: REBASE_REQUIRED
     priority: P1
     lane: project-governance
     owner_gate: true
     dependencies: [WS-UPDS, WS-DGI, WS-SII]
     outputs: [project_record_schema, decision_log, risk_register, evaluation_engine, governance_validator, tests]
-    next: "Rebase after the registry owner PR; remove duplicate WORKSTREAMS.yml edits and pass schema, lifecycle and exact-head CI checks."
-    evidence: "PR #131 is a draft based on d8afbe9e24dfe2331b96972dc4a1971870e06c65 and overlaps this registry file. Registry ownership is serialized through PR #140."
+    next: "Rebase onto current main after PR #140; remove stale registry/README edits, add required-gate completeness and mixed-evidence precedence tests, and pass exact-head CI."
+    evidence: "PR #131 remains a draft based on d8afbe9e24dfe2331b96972dc4a1971870e06c65, behind current main. Review identified missing required-gate completeness and mixed PASS/FAIL evidence precedence; registry ownership is now in main via PR #141."
     risk: "Project-control specification and validator only; no automatic task execution, budgets or external integrations are enabled."
   - id: WS-DARBAST
     name: "Context and Meta-Context Architecture"
@@ -409,6 +409,21 @@ workstreams:
     owner_gate: true
     dependencies: [WS-PAR, WS-DGI, WS-SII]
     outputs: [capability_catalog, catalog_schema, validator, tests]
-    next: "Maintain the capability catalog; keep registration separate from permission, authorization and execution."
+    next: "Maintain the catalog; add canonical taxonomy crosswalks, schema-backed validation and fail-closed approval rules for file-writing capabilities before extending the catalog."
     evidence: "PR #137 merged as commit fc7025f512fdd4a4fdaf7747694cf4368289ef45. Exact-head CI passed; registration does not grant execution permission."
-    risk: "Catalog and validation only; no arbitrary code execution, external provider, deployment, device I/O or actuation is enabled."
+    risk: "Catalog and validation only; current free-form domain labels and graph-export file-write approval semantics require remediation. No arbitrary code execution, external provider, deployment, device I/O or actuation is enabled."
+
+  - id: WS-PROC-SIDEFX
+    name: "Processing Adapter Side-Effect Contract Correction"
+    pr: 140
+    source_prs: [140]
+    branch: "fix/processing-adapter-side-effects-contract-2026-12-11"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: [WS-PAR]
+    outputs: [explicit_side_effects_protocol, result_schema_boolean, adapter_registration_guard, custom_adapter_schema_tests, runtime_documentation]
+    next: "Pass exact-head and full EKTA CI; verify built-in adapters declare false, custom true envelopes validate, and missing/non-boolean declarations fail closed."
+    evidence: "PR #140 adds test-first regressions for undeclared adapters and schema/runtime mismatch. The initial exact-head test run failed on both expected cases; the implementation and schema correction are now pushed and exact-head CI is running."
+    risk: "side_effects remains declarative metadata, not sandbox enforcement. Custom adapters are trusted in-process Python code and must not be described as isolated."
