@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/tool-invocation.schema.json",
+  "title": "EKTA Tool Invocation Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "invocation_id",
+    "workspace_id",
+    "task_id",
+    "adapter_ref",
+    "requested_capability",
+    "inputs",
+    "timeout_seconds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "invocation_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,100}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{1,100}$"
+    },
+    "adapter_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plugin_id",
+        "version"
+      ],
+      "properties": {
+        "plugin_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{2,79}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "requested_capability": {
+      "enum": [
+        "DISCOVER",
+        "INSPECT",
+        "VIEW",
+        "IMPORT",
+        "EXPORT",
+        "EDIT",
+        "BUILD",
+        "SIMULATE",
+        "TEST",
+        "FLASH",
+        "DEVICE_CONTROL",
+        "MEASURE",
+        "PUBLISH"
+      ]
+    },
+    "input_revision": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "input_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uri",
+          "sha256"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "resource_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_millis": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "storage_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wall_time_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400
+    },
+    "policy_evaluation_ref": {
+      "type": "string",
+      "description": "Audit reference only; never an authorization token or caller-controlled grant."
+    }
+  }
+}

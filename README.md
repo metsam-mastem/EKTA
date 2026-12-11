@@ -25,6 +25,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای نقشه واحد معماری، مرزبندی زیرسامانه‌ها، قرارداد ساختار مخزن و قواعد یکپارچه‌سازی، از [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) شروع کنید. [EKTA Engineering Fabric](architecture/engineering-fabric/README.md) قراردادهای مشترک اتصال زیرسامانه‌ها را تعریف می‌کند؛ این لایه جایگزین Runtime یا رجیستری‌های تخصصی نیست. نقشه ماشین‌خوان در [Repository Integration Map](docs/REPOSITORY_INTEGRATION_MAP.yml)، محدودیت پوشش جست‌وجو و گراف در [Repository Coverage](docs/REPOSITORY_COVERAGE.md)، و قواعد عامل‌ها در [AGENTS.md](AGENTS.md) نگهداری می‌شوند.
 
+## Universal Workbench Integration Architecture (UWIA)
+
+برای ترکیب محیط‌های کاری، جعبه‌ابزارها و پروفایل‌های چندحوزه‌ای، [معماری UWIA](docs/UNIVERSAL_WORKBENCH/README.md) را ببینید. این معماری EKTA Studio، Plugin Orchestration و موتورهای تخصصی را به‌صورت افزایشی ترکیب می‌کند و رجیستری موازی ایجاد نمی‌کند.
+
 ## Invention Factory
 
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
