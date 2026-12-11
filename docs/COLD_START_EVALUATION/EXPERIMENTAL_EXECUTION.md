@@ -76,8 +76,8 @@ Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a d
 ## 7. Validation evidence and current execution status
 
 **Prior validated revision (before scorer 0.1.1 hardening):** `1dbf85e469737e6c583dabb5dbd74e5209ffa430`  
-**Current validated candidate revision:** `0357723c4e813d5eccfb95682b28bad9c5031d22`  
-**Current exact-head CI:** PASS — workflow run [48735737530](https://github.com/metsam-mastem/EKTA/actions/runs/48735737530).
+**Last completed exact-head validation:** `0357723c4e813d5eccfb95682b28bad9c5031d22` — PASS, workflow run [48735737530](https://github.com/metsam-mastem/EKTA/actions/runs/48735737530).  
+**Subsequent integration sync:** `b690717e6b00eb3af86beb5c7ebeb069f0b88702` merges the latest `main` without changing the ten CSE paths; exact-head CI is pending.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -93,4 +93,4 @@ Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a d
 | Held-out benchmark | NOT IMPLEMENTED | Public development suite only |
 | Agent runtime execution | NOT ENABLED | Agent Ecosystem remains explicitly NOT ENABLED |
 
-PR #159 remains open as a Draft. Exact-head run 48735737530 passed on the validated candidate revision. Recheck exact-head CI after every branch update. CI success does not establish benchmark performance or product readiness.
+PR #159 remains open as a Draft. Exact-head run 48735737530 passed before the latest-main integration sync; the sync revision requires its own CI result. Recheck exact-head CI after every branch update. CI success does not establish benchmark performance or product readiness.
