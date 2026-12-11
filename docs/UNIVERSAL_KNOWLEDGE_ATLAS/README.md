@@ -24,7 +24,7 @@ A user can:
 
 ## 3. Preserve the existing EKTA model
 
-This atlas is an additive universal layer, not a replacement for EKTA's 26 engineering territories, 25 operational engineering domains, layers, knowledge types, predicates, UMSF or specialist atlases. Do not rename, renumber, merge or silently reinterpret existing IDs.
+This atlas is an additive universal layer, not a replacement for EKTA's 26 engineering territories, 28 operational engineering domains, layers, knowledge types, predicates, UMSF or specialist atlases. Do not rename, renumber, merge or silently reinterpret existing IDs.
 
 Use separate, orthogonal dimensions:
 1. **Knowledge field:** what broad area or discipline the record belongs to.
