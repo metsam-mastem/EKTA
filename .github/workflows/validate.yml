@@ -82,3 +82,14 @@ jobs:
         run: python tools/validate_frontend.py
       - name: Export typed knowledge graph
         run: python tools/build_graph.py
+      - name: Generate deterministic repository analytics
+        run: python tools/analyze_repository.py --output build/repository-analytics.json --revision "$GITHUB_SHA"
+      - name: Upload graph and analytics projections
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-graph-analytics-${{ github.sha }}
+          path: |
+            build/knowledge-graph.json
+            build/repository-analytics.json
+          if-no-files-found: error
+          retention-days: 14
