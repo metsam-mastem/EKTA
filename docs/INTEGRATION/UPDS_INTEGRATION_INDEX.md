@@ -17,6 +17,15 @@ This is the entry point for the Universal Project Documentation System (UPDS) pr
 - [Implementation roadmap](UPDS_IMPLEMENTATION_ROADMAP.md)
 - [Project memory and chat independence](UPDS_PROJECT_MEMORY_AND_CHAT_INDEPENDENCE.md)
 
+## Project management and control
+- [PMCS architecture and boundaries](../PROJECT_CONTROL/README.md)
+- [PMCS control and evaluation protocol](../PROJECT_CONTROL/CONTROL_AND_EVALUATION_PROTOCOL.md)
+- Project record contract: `schemas/pmcs-project.schema.json`
+- Deterministic evaluator: `tools/pmcs_validation.py`, `tools/validate_pmcs.py`
+- Project record template: `templates/project-control/project-record.yml`
+
+PMCS extends UPDS project control. It does not replace the UPDS project record owner or duplicate the workstream queue in `orchestration/WORKSTREAMS.yml`.
+
 ## Executable foundation
 - `schemas/upds-document.schema.json`
 - `tools/upds_validation.py`
