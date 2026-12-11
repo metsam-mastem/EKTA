@@ -56,14 +56,8 @@ acceptance_gates:
   - id: "G-PMCS-IDENTITY"
     dimension: "IDENTITY"
     required: true
-    status: "PASS"
-    evidence:
-      - ref: "branch:feat/pmcs-project-control-evaluation-0.1.0"
-        type: "OTHER"
-        status: "PASS"
-        revision: null
-        observed_at: null
-        producer: "GitHub"
+    status: "NOT RUN"
+    evidence: []
   - id: "G-PMCS-BASELINE"
     dimension: "BASELINE"
     required: true
@@ -72,19 +66,13 @@ acceptance_gates:
   - id: "G-PMCS-SCOPE"
     dimension: "SCOPE"
     required: true
-    status: "PASS"
-    evidence:
-      - ref: "docs/PROJECT_CONTROL/README.md"
-        type: "ARTIFACT"
-        status: "PASS"
+    status: "NOT RUN"
+    evidence: []
   - id: "G-PMCS-OWNERSHIP"
     dimension: "OWNERSHIP"
     required: true
-    status: "PASS"
-    evidence:
-      - ref: "repository governance owner gate"
-        type: "REVIEW"
-        status: "PASS"
+    status: "NOT RUN"
+    evidence: []
   - id: "G-PMCS-DEPENDENCIES"
     dimension: "DEPENDENCIES"
     required: true
