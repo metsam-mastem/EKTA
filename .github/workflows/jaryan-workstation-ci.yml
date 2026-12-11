@@ -5,6 +5,8 @@ on:
     paths:
       - "docs/JARYAN_WORKSTATION/**"
       - "schemas/jaryan-workstation-action.schema.json"
+      - "schemas/jaryan-workstation-product.schema.json"
+      - "docs/JARYAN_WORKSTATION/product-manifest.json"
       - "runtime/ekta_runtime/jaryan_workstation.py"
       - "tests/test_jaryan_workstation.py"
       - ".github/workflows/jaryan-workstation-ci.yml"
@@ -14,6 +16,8 @@ on:
     paths:
       - "docs/JARYAN_WORKSTATION/**"
       - "schemas/jaryan-workstation-action.schema.json"
+      - "schemas/jaryan-workstation-product.schema.json"
+      - "docs/JARYAN_WORKSTATION/product-manifest.json"
       - "runtime/ekta_runtime/jaryan_workstation.py"
       - "tests/test_jaryan_workstation.py"
       - ".github/workflows/jaryan-workstation-ci.yml"
