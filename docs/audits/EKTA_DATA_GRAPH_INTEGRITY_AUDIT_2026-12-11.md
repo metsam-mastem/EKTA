@@ -54,6 +54,12 @@ The previous graph builder used a single-value dictionary for canonical names, a
 
 **Remediation in this branch:** retain all candidate IDs per normalized label; mark collisions as `ambiguous_target`; do not assign a target ID when multiple candidates exist; expose candidate IDs and separate ambiguity counts.
 
+### G-04 — Domain-to-territory crosswalk omitted an operational domain
+
+The 28-domain registry included `identity-biometrics-forensics`, but no territory referenced it. The documentation and existing validator checked only that referenced domains existed; they did not check that every operational domain was mapped at least once.
+
+**Remediation in this branch:** map the identity/biometrics/forensics domain to `security-safety-resilience`; extend the documentation validator and regression tests to reject unmapped domains. No domain ID was added, removed or renamed.
+
 ### G-02 — Invalid predicates and target resolution were conflated
 
 The previous status selection could report only one failure class. It did not expose predicate validity and target-resolution state as separate fields.
@@ -78,6 +84,7 @@ Current node and edge projections carry source file paths, but do not yet bind e
 | D-04 | Graph edge provenance is not evidence-grade | High | Version the edge contract and preserve source/evidence references |
 | D-05 | Runtime graph summary did not distinguish ambiguous targets and invalid predicates | High | Corrected in this branch |
 | D-06 | Search index and graph are independent projections with no shared coverage receipt | Medium | Generate a common repository snapshot manifest and per-projection coverage receipts |
+| D-07 | `identity-biometrics-forensics` existed in the domain registry but was not mapped to a territory | Medium | Mapped to `security-safety-resilience`; validator now rejects unmapped domains |
 
 ## 6. Target data architecture
 
