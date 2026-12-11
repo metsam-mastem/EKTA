@@ -156,6 +156,16 @@
               }
             }
           }
+        },
+        "processing_engine_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EKTA-ENG-[A-Z0-9-]+$"
+          },
+          "description": "References to canonical processing engine declarations. A reference is valid only when the engine declares the same implementation module."
         }
       }
     }
