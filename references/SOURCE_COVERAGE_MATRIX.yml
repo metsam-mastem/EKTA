@@ -2,7 +2,7 @@ schema_version: "1.0"
 status: DISCOVERY_BASELINE
 as_of: "2026-12-11"
 description: >-
-  Curated discovery candidates for balanced EKTA source coverage. These are not
+  Curated discovery candidates grouped by coverage cohort and cross-walked to canonical EKTA taxonomy IDs. These are not
   canonical EKTA-SRC records and have not all undergone primary-source review.
 source_classes:
   A: normative_or_issuing_authority
@@ -13,6 +13,9 @@ source_classes:
 domains:
   - id: software-engineering
     label: Software engineering and lifecycle
+    mapping_status: MAPPED
+    canonical_domain_ids: [software-engineering, devops-sre, testing-verification-validation-quality, workflow-process-engineering, product-project-engineering]
+    canonical_territory_ids: [software-engineering, distributed-systems-cloud-infrastructure, testing-verification-validation-quality, workflow-process-engineering, product-engineering, project-engineering-development-management]
     sources:
       - {id: REF-SWE-001, class: A, organization: ISO, title: ISO standards catalogue, url: "https://www.iso.org/standards.html"}
       - {id: REF-SWE-002, class: A, organization: IEEE Computer Society, title: SWEBOK Guide, url: "https://www.computer.org/education/bodies-of-knowledge/software-engineering"}
@@ -21,6 +24,9 @@ domains:
       - {id: REF-SWE-005, class: C, organization: ACM, title: ACM Digital Library, url: "https://dl.acm.org/"}
   - id: systems-architecture
     label: Systems engineering and architecture
+    mapping_status: MAPPED
+    canonical_domain_ids: [systems-engineering, computer-engineering, operating-systems-platforms, documentation-standards-governance]
+    canonical_territory_ids: [systems-engineering, computer-science, operating-systems-platform-engineering, documentation-standards-engineering-governance]
     sources:
       - {id: REF-SYS-001, class: A, organization: ISO, title: ISO 15288 and systems standards discovery, url: "https://www.iso.org/standards.html"}
       - {id: REF-SYS-002, class: B, organization: NASA, title: NASA Systems Engineering Handbook, url: "https://www.nasa.gov/reference/systems-engineering-handbook/"}
@@ -29,6 +35,9 @@ domains:
       - {id: REF-SYS-005, class: D, organization: SEBoK, title: Systems Engineering Body of Knowledge, url: "https://sebokwiki.org/"}
   - id: electronics-semiconductors
     label: Electronics, digital logic and semiconductors
+    mapping_status: MAPPED
+    canonical_domain_ids: [electrical-electronic, semiconductor-ic, embedded-firmware]
+    canonical_territory_ids: [electronics-semiconductors, chip-design, pcb-electronic-systems, firmware-embedded-systems]
     sources:
       - {id: REF-ELC-001, class: A, organization: IEC, title: IEC standards catalogue, url: "https://www.iec.ch/standards"}
       - {id: REF-ELC-002, class: A, organization: IEEE, title: IEEE standards catalogue, url: "https://standards.ieee.org/"}
@@ -39,6 +48,10 @@ domains:
       - {id: REF-ELC-007, class: C, organization: IEEE, title: IEEE Xplore electronics research, url: "https://ieeexplore.ieee.org/"}
   - id: mathematics-physics-chemistry
     label: Mathematics, physics and chemistry
+    mapping_status: PARTIAL
+    canonical_domain_ids: []
+    canonical_territory_ids: [engineering-sciences-mathematics]
+    unmapped_scope: [physics, chemistry]
     sources:
       - {id: REF-MPC-001, class: A, organization: NIST, title: NIST Chemistry WebBook, url: "https://webbook.nist.gov/chemistry/"}
       - {id: REF-MPC-002, class: B, organization: NIST, title: NIST reference data, url: "https://www.nist.gov/srd"}
@@ -48,6 +61,9 @@ domains:
       - {id: REF-MPC-006, class: D, organization: SageMath, title: SageMath documentation, url: "https://doc.sagemath.org/"}
   - id: computing-ai-data
     label: Computing, AI, data and knowledge systems
+    mapping_status: MAPPED
+    canonical_domain_ids: [computer-engineering, operating-systems-platforms, data-engineering, ai-ml-systems]
+    canonical_territory_ids: [computer-science, operating-systems-platform-engineering, data-engineering-databases, ai-ml-agents]
     sources:
       - {id: REF-AID-001, class: A, organization: NIST, title: AI Risk Management Framework, url: "https://www.nist.gov/itl/ai-risk-management-framework"}
       - {id: REF-AID-002, class: B, organization: W3C, title: W3C standards, url: "https://www.w3.org/standards/"}
@@ -57,6 +73,9 @@ domains:
       - {id: REF-AID-006, class: D, organization: Apache Software Foundation, title: Apache projects, url: "https://projects.apache.org/"}
   - id: networking-telecommunications
     label: Networking, communications and telecommunications
+    mapping_status: MAPPED
+    canonical_domain_ids: [networking-telecommunications, devops-sre]
+    canonical_territory_ids: [networking-telecommunications, distributed-systems-cloud-infrastructure]
     sources:
       - {id: REF-NET-001, class: A, organization: ITU, title: ITU recommendations, url: "https://www.itu.int/rec/T-REC"}
       - {id: REF-NET-002, class: A, organization: IETF, title: RFC Editor, url: "https://www.rfc-editor.org/"}
@@ -67,6 +86,9 @@ domains:
       - {id: REF-NET-007, class: D, organization: Wireshark, title: Wireshark documentation, url: "https://www.wireshark.org/docs/"}
   - id: robotics-control-manufacturing
     label: Robotics, control and manufacturing
+    mapping_status: MAPPED
+    canonical_domain_ids: [mechanical-engineering, materials-manufacturing, control-automation, robotics-mechatronics]
+    canonical_territory_ids: [mechanical-materials-manufacturing, robotics-control-mechatronics, automation-engineering]
     sources:
       - {id: REF-RCM-001, class: A, organization: ISO, title: ISO robotics and automation standards discovery, url: "https://www.iso.org/standards.html"}
       - {id: REF-RCM-002, class: A, organization: IEC, title: IEC industrial automation standards discovery, url: "https://www.iec.ch/standards"}
@@ -76,6 +98,10 @@ domains:
       - {id: REF-RCM-006, class: C, organization: ScienceDirect, title: Robotics and autonomous systems research, url: "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems"}
   - id: energy-environment
     label: Energy, power and environmental engineering
+    mapping_status: PARTIAL
+    canonical_domain_ids: [energy-power, safety-reliability]
+    canonical_territory_ids: [applied-interdisciplinary-engineering]
+    unmapped_scope: [environmental engineering]
     sources:
       - {id: REF-ENE-001, class: A, organization: IEC, title: IEC electrical and energy standards, url: "https://www.iec.ch/standards"}
       - {id: REF-ENE-002, class: B, organization: NREL, title: National Renewable Energy Laboratory publications, url: "https://www.nrel.gov/research/publications.html"}
@@ -84,6 +110,9 @@ domains:
       - {id: REF-ENE-005, class: D, organization: Open Energy Modelling Initiative, title: Open energy modelling projects, url: "https://openmod.org/"}
   - id: arts-design-media
     label: Arts, design, printing and media production
+    mapping_status: MAPPED
+    canonical_domain_ids: [human-factors-ux, media-graphics-simulation, paper-print-color-engineering]
+    canonical_territory_ids: [ux-ui-human-machine-interaction, applied-interdisciplinary-engineering, mechanical-materials-manufacturing]
     sources:
       - {id: REF-ART-001, class: A, organization: ICC, title: ICC color management resources, url: "https://www.color.org/"}
       - {id: REF-ART-002, class: B, organization: W3C, title: SVG specification, url: "https://www.w3.org/TR/SVG2/"}
@@ -92,6 +121,9 @@ domains:
       - {id: REF-ART-005, class: D, organization: Blender Foundation, title: Blender manual, url: "https://docs.blender.org/manual/en/latest/"}
   - id: security-safety-reliability
     label: Security, safety, risk and reliability
+    mapping_status: MAPPED
+    canonical_domain_ids: [security-privacy, identity-biometrics-forensics, safety-reliability, testing-verification-validation-quality, devops-sre]
+    canonical_territory_ids: [security-safety-resilience, testing-verification-validation-quality, operations-reliability-engineering]
     sources:
       - {id: REF-SEC-001, class: A, organization: NIST, title: NIST Cybersecurity Framework, url: "https://www.nist.gov/cyberframework"}
       - {id: REF-SEC-002, class: A, organization: CISA, title: CISA advisories and guidance, url: "https://www.cisa.gov/news-events/cybersecurity-advisories"}
@@ -99,8 +131,13 @@ domains:
       - {id: REF-SEC-004, class: B, organization: MITRE, title: MITRE ATT&CK knowledge base, url: "https://attack.mitre.org/"}
       - {id: REF-SEC-005, class: B, organization: FIRST, title: CVSS specification, url: "https://www.first.org/cvss/"}
       - {id: REF-SEC-006, class: C, organization: IEEE, title: IEEE security and privacy research, url: "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=8013"}
+      - {id: REF-SEC-007, class: D, organization: OWASP ZAP, title: ZAP documentation and automation framework, url: "https://www.zaproxy.org/docs/"}
   - id: space-geospatial-sensing
     label: Space systems, geospatial engineering and sensing
+    mapping_status: PARTIAL
+    canonical_domain_ids: [aerospace-automotive-transport, systems-engineering, embedded-firmware, computer-engineering]
+    canonical_territory_ids: [applied-interdisciplinary-engineering, systems-engineering, firmware-embedded-systems]
+    unmapped_scope: [geospatial information systems]
     sources:
       - {id: REF-SPC-001, class: A, organization: CCSDS, title: CCSDS publications, url: "https://public.ccsds.org/publications/"}
       - {id: REF-SPC-002, class: B, organization: NASA, title: NASA technical reports server, url: "https://ntrs.nasa.gov/"}
