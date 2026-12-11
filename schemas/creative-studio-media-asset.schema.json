@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/creative-studio-media-asset.schema.json",
+  "title": "EKTA Creative Studio Media Asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_id", "project_id", "media_type", "storage_uri", "sha256", "created_at", "source_kind", "rights_status", "lineage", "review_status"],
+  "properties": {
+    "asset_id": {"type": "string", "pattern": "^asset_[a-f0-9]{16,64}$"},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"},
+    "media_type": {"enum": ["image", "video", "audio", "text", "project", "3d", "subtitle"]},
+    "storage_uri": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "mime_type": {"type": "string", "minLength": 3},
+    "byte_size": {"type": "integer", "minimum": 0},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_kind": {"enum": ["USER_PROVIDED", "MODEL_GENERATED", "DERIVED", "IMPORTED", "STOCK_LICENSED"]},
+    "rights_status": {"enum": ["UNKNOWN", "PENDING_REVIEW", "CLEARED", "RESTRICTED", "DENIED"]},
+    "lineage": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"enum": ["UNREVIEWED", "ACCEPTED", "REJECTED", "NEEDS_REVISION"]},
+    "model_id": {"type": "string"},
+    "model_version": {"type": "string"},
+    "prompt_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
