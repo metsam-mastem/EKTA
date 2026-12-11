@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820"><meta name="description" content="JARYAN Intelligent Browser Runtime — Android-first, local-first browser workspace">
+<link rel="manifest" href="/jbr/manifest.webmanifest"><link rel="icon" href="/jbr/icon.svg" type="image/svg+xml">
+<title>JARYAN Intelligent Browser</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1218;--panel:#121e27;--panel2:#182833;--line:#2b414d;--text:#e8f0f3;--muted:#91a5af;--accent:#69d7c3;--blue:#85b9ef;--danger:#ff9e9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:9px 12px}button.primary{background:var(--accent);border-color:var(--accent);color:#08211d;font-weight:750}button:disabled{opacity:.45;cursor:not-allowed}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0a151d;color:var(--text);padding:10px;min-width:0}textarea{min-height:96px;resize:vertical}a{color:var(--accent)}header{position:sticky;top:0;z-index:5;background:#0b1218ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.03em}.brand small{display:block;color:var(--muted);font-weight:450;font-size:11px}.status{font-size:11px;color:var(--muted);direction:ltr;text-align:left}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c9a66b;margin-inline-end:6px}.led.ok{background:var(--accent)}main{max-width:1180px;margin:auto;padding:16px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:#17302f}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.panel h2{font-size:15px;margin:0 0 9px}.muted{color:var(--muted);font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.field{margin:9px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.out{background:#09141b;border:1px solid var(--line);border-radius:9px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;direction:ltr;text-align:left;font:12px/1.6 ui-monospace,monospace}.list{display:grid;gap:6px;margin-top:10px}.item{padding:9px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}.item span{overflow-wrap:anywhere}.item button{font-size:11px}.chat{display:grid;gap:8px;max-height:45vh;overflow:auto;margin:10px 0}.msg{padding:10px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{background:#1b3441;margin-right:12%}.msg.assistant{background:#172a27;margin-left:12%}.notice{border-inline-start:3px solid var(--blue);padding:8px 10px;background:#152630;color:var(--muted);font-size:12px;margin:10px 0}.danger{color:var(--danger)}.hidden{display:none!important}.wide{grid-column:1/-1}.small{font-size:11px}.file{cursor:pointer}.file:hover{border-color:var(--accent)}footer{color:var(--muted);font-size:11px;text-align:center;padding:24px}
+@media(max-width:720px){main{padding:11px}.grid{grid-template-columns:1fr}header{padding:9px 11px}.user{margin-right:4%}.assistant{margin-left:4%}}
+</style>
+</head>
+<body>
+<header><div class="brand">JARYAN / INTELLIGENT BROWSER<small>EKTA Runtime · Android-first · Offline-first</small></div><div class="status"><span id="led" class="led"></span><span id="runtimeState">CHECKING RUNTIME</span></div></header>
+<main>
+<nav class="tabs" aria-label="Workspace">
+<button class="tab" data-tab="browser" aria-selected="true">مرورگر و Git</button>
+<button class="tab" data-tab="ai" aria-selected="false">مدل هوشمند</button>
+<button class="tab" data-tab="tools" aria-selected="false">MCP و ابزارها</button>
+<button class="tab" data-tab="offline" aria-selected="false">آفلاین و وضعیت</button>
+</nav>
+<section id="browser" class="view active">
+<div class="grid">
+<article class="panel wide"><h2>ناوبری وب</h2><div class="row"><input id="address" type="url" placeholder="https://example.com" inputmode="url"><button id="navigate" class="primary">بازکردن</button></div><p class="muted">این PWA یک محیط همراه مرورگر است؛ صفحه‌های وب خارجی را در تب مستقل مرورگر Android باز می‌کند و جایگزین موتور Chromium/WebView نیست.</p></article>
+<article class="panel wide"><h2>اتصال مخزن GitHub عمومی</h2><div class="row"><input id="repoUrl" placeholder="https://github.com/owner/repository" dir="ltr"><button id="connectRepo" class="primary">اتصال</button></div><div id="repoMeta" class="muted">برای شروع یک نشانی مخزن عمومی وارد کن.</div><div class="row field"><input id="repoFilter" placeholder="فیلتر مسیر فایل‌ها" dir="ltr"><button id="refreshRepo">بازخوانی</button></div><div id="repoTree" class="list"></div></article>
+<article class="panel wide"><h2 id="fileTitle">پیش‌نمایش فایل</h2><div id="fileContent" class="out">یک فایل را از درخت مخزن انتخاب کن.</div></article>
+</div></section>
+<section id="ai" class="view">
+<div class="grid">
+<article class="panel"><h2>اتصال مدل OpenAI-compatible</h2>
+<div class="field"><label for="aiBase">Base URL</label><input id="aiBase" value="http://127.0.0.1:11434/v1" dir="ltr"></div>
+<div class="field"><label for="aiModel">Model ID</label><input id="aiModel" placeholder="نام دقیق مدل در provider" dir="ltr"></div>
+<div class="field"><label for="aiKey">API Key (اختیاری)</label><input id="aiKey" type="password" autocomplete="off" placeholder="فقط برای همین نشست؛ ذخیره نمی‌شود" dir="ltr"></div>
+<div class="row"><button id="saveAi">ذخیره تنظیمات غیرمحرمانه</button><button id="testAi" class="primary">آزمون اتصال</button></div>
+<div class="notice">کلید فقط در حافظه صفحه باقی می‌ماند. برای اتصال مستقیم مرورگر به مدل محلی، CORS در سرویس مدل باید مبدأ EKTA را مجاز کند. هیچ پراکسی یا اجرای مدل در این PWA ادعا نمی‌شود.</div><div id="aiStatus" class="muted">مدل هنوز آزمایش نشده است.</div>
+</article>
+<article class="panel"><h2>گفت‌وگو با مدل</h2><div id="chat" class="chat"></div><textarea id="prompt" placeholder="درخواست خود را بنویس…"></textarea><div class="row field"><button id="sendChat" class="primary">ارسال به مدل</button><button id="clearChat">پاک‌کردن گفتگو</button></div></article>
+</div></section>
+<section id="tools" class="view">
+<div class="grid">
+<article class="panel"><h2>رجیستری ابزارهای EKTA</h2><p class="muted">فهرست از API واقعی Plugin Orchestration خوانده می‌شود.</p><button id="loadPlugins" class="primary">بارگذاری ابزارها</button><div id="pluginList" class="list"></div></article>
+<article class="panel"><h2>پیش‌نمایش Workflow</h2><div class="field"><label>Plugin ID</label><select id="pluginId"><option value="">ابتدا رجیستری را بارگذاری کن</option></select></div><div class="field"><label>Capability</label><select id="capability"><option>INSPECT</option><option>DISCOVER</option><option>VIEW</option><option>IMPORT</option><option>EXPORT</option><option>EDIT</option><option>BUILD</option><option>TEST</option></select></div><button id="planWorkflow" class="primary">ساخت پیش‌نمایش</button><div id="planResult" class="out" style="margin-top:10px">هنوز Workflow ساخته نشده است.</div><p class="notice">این عملیات فقط Plan Preview است. اجرای ابزار، مجوزدهی، نصب افزونه یا دسترسی به دستگاه فعال نیست.</p></article>
+</div></section>
+<section id="offline" class="view">
+<div class="grid">
+<article class="panel"><h2>وضعیت Runtime</h2><div id="health" class="out">در حال بررسی…</div><button id="checkHealth">بررسی مجدد</button></article>
+<article class="panel"><h2>وضعیت PWA</h2><div id="pwaState" class="out"></div><button id="installPwa" class="hidden">نصب روی Android</button><button id="clearCache">پاک‌سازی Cache برنامه</button></article>
+<article class="panel wide"><h2>مرزهای اجرایی نسخه MVP</h2><ul class="muted"><li>رابط PWA و پوسته آفلاین: فعال.</li><li>GitHub عمومی: خواندن مخزن و فایل‌ها؛ بدون Push و Token.</li><li>مدل هوشمند: اتصال مستقیم اختیاری به API سازگار؛ وابسته به CORS و دسترس‌پذیری Provider.</li><li>MCP: فهرست ابزارها و Plan Preview از Runtime؛ اجرای ابزارها غیرفعال.</li><li>Android Native Bridge، موتور مرورگر اختصاصی و اجرای Agent: در این نسخه پیاده‌سازی نشده‌اند.</li></ul></article>
+</div></section>
+<footer>JBR MVP · EKTA · local-first · no automatic installs, writes, publishing or device actions</footer>
+</main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);let activeRepo=null,treeItems=[],installEvent=null,plugins=[];
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===button)));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===button.dataset.tab));}));
+function status(text,ok=false){$("runtimeState").textContent=text;$("led").classList.toggle("ok",ok)}
+async function api(path,options){const response=await fetch(path,options);if(!response.ok)throw new Error("HTTP "+response.status+" "+(await response.text()).slice(0,250));return response.json()}
+async function checkHealth(){try{const health=await api("/health");status("EKTA "+health.version,true);$("health").textContent=JSON.stringify(health,null,2)}catch(error){status("RUNTIME UNAVAILABLE");$("health").textContent=error.message}}
+$("checkHealth").addEventListener("click",checkHealth);checkHealth();
+function repoParts(value){const url=new URL(value);if(url.hostname!=="github.com")throw new Error("فقط نشانی github.com پشتیبانی می‌شود.");const parts=url.pathname.split("/").filter(Boolean);if(parts.length<2)throw new Error("نشانی باید شامل owner/repository باشد.");return {owner:parts[0],name:parts[1].replace(/\.git$/,"")}}
+async function gh(path){const r=await fetch("https://api.github.com"+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub API "+r.status+" — محدودیت نرخ یا مخزن نامعتبر");return r.json()}
+function renderTree(){const host=$("repoTree");host.replaceChildren();const q=$("repoFilter").value.toLowerCase();const list=treeItems.filter(x=>x.type==="blob"&&x.path.toLowerCase().includes(q)).slice(0,250);if(!list.length){host.textContent="فایلی مطابق فیلتر نیست.";return}for(const item of list){const row=document.createElement("div");row.className="item file";const label=document.createElement("span");label.textContent=item.path;const button=document.createElement("button");button.textContent="خواندن";button.addEventListener("click",()=>openFile(item));row.append(label,button);host.append(row)}}
+async function connectRepo(){try{const p=repoParts($("repoUrl").value.trim());$("repoMeta").textContent="در حال دریافت اطلاعات مخزن…";const meta=await gh("/repos/"+encodeURIComponent(p.owner)+"/"+encodeURIComponent(p.name));if(meta.private)throw new Error("این MVP فقط مخازن عمومی را می‌خواند.");const tree=await gh("/repos/"+p.owner+"/"+p.name+"/git/trees/"+encodeURIComponent(meta.default_branch)+"?recursive=1");activeRepo={...p,meta};treeItems=tree.tree||[];$("repoMeta").textContent=meta.full_name+" · "+meta.default_branch+" · "+(tree.truncated?"درخت ناقص":"درخت کامل");renderTree();if(tree.truncated)$("repoMeta").textContent+=" · GitHub tree truncated";}catch(e){$("repoMeta").textContent=e.message}}
+$("connectRepo").addEventListener("click",connectRepo);$("refreshRepo").addEventListener("click",connectRepo);$("repoFilter").addEventListener("input",renderTree);
+async function openFile(item){$("fileTitle").textContent=item.path;$("fileContent").textContent="در حال دریافت…";try{if(item.size>350000)throw new Error("فایل بزرگ‌تر از حد پیش‌نمایش است.");const data=await gh("/repos/"+activeRepo.owner+"/"+activeRepo.name+"/contents/"+item.path.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(activeRepo.meta.default_branch));if(data.encoding!=="base64")throw new Error("فایل متنی قابل نمایش نیست.");const binary=atob(data.content.replace(/\s/g,""));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));$("fileContent").textContent=new TextDecoder().decode(bytes)}catch(e){$("fileContent").textContent=e.message}}
+$("navigate").addEventListener("click",()=>{try{const u=new URL($("address").value);if(!["http:","https:"].includes(u.protocol))throw new Error("فقط HTTP و HTTPS");window.open(u.href,"_blank","noopener,noreferrer")}catch(e){$("address").setCustomValidity(e.message);$("address").reportValidity();$("address").setCustomValidity("")}});
+$("address").addEventListener("keydown",e=>{if(e.key==="Enter")$("navigate").click()});
+function aiConfig(){return {base:$("aiBase").value.trim().replace(/\/+$/,""),model:$("aiModel").value.trim(),key:$("aiKey").value}}
+function saveAi(){localStorage.setItem("jbr.ai.base",$("aiBase").value.trim());localStorage.setItem("jbr.ai.model",$("aiModel").value.trim());$("aiStatus").textContent="تنظیمات Base URL و Model ذخیره شد؛ کلید ذخیره نمی‌شود."}
+$("saveAi").addEventListener("click",saveAi);
+$("aiBase").value=localStorage.getItem("jbr.ai.base")||"http://127.0.0.1:11434/v1";$("aiModel").value=localStorage.getItem("jbr.ai.model")||"";
+async function aiRequest(messages){const c=aiConfig();if(!c.base||!c.model)throw new Error("Base URL و Model ID را کامل کن.");const headers={"Content-Type":"application/json"};if(c.key)headers.Authorization="Bearer "+c.key;const response=await fetch(c.base+"/chat/completions",{method:"POST",headers,body:JSON.stringify({model:c.model,messages,temperature:0.2})});if(!response.ok)throw new Error("Model API "+response.status+" "+(await response.text()).slice(0,300));return response.json()}
+$("testAi").addEventListener("click",async()=>{try{$("aiStatus").textContent="در حال آزمون…";const r=await aiRequest([{role:"user",content:"Reply with exactly: JBR_OK"}]);$("aiStatus").textContent=r.choices?.[0]?.message?.content||"پاسخ دریافت شد."}catch(e){$("aiStatus").textContent=e.message+" — بررسی کن Provider فعال و CORS تنظیم باشد."}});
+let chatMessages=[];function addMessage(role,content){const item=document.createElement("div");item.className="msg "+role;item.textContent=content;$("chat").append(item);$("chat").scrollTop=$("chat").scrollHeight}
+$("sendChat").addEventListener("click",async()=>{const text=$("prompt").value.trim();if(!text)return;chatMessages.push({role:"user",content:text});addMessage("user",text);$("prompt").value="";$("sendChat").disabled=true;try{const result=await aiRequest(chatMessages);const answer=result.choices?.[0]?.message?.content||"پاسخ خالی";chatMessages.push({role:"assistant",content:answer});addMessage("assistant",answer)}catch(e){addMessage("assistant","خطا: "+e.message)}finally{$("sendChat").disabled=false}});
+$("clearChat").addEventListener("click",()=>{chatMessages=[];$("chat").replaceChildren()});
+async function loadPlugins(){try{const result=await api("/api/v1/plugins");plugins=result.items||[];$("pluginList").replaceChildren();$("pluginId").replaceChildren();for(const p of plugins){const row=document.createElement("div");row.className="item";const label=document.createElement("span");label.textContent=p.plugin_id+" · "+p.status+" · "+(p.capabilities||[]).join(", ");row.append(label);$("pluginList").append(row);const option=document.createElement("option");option.value=p.plugin_id;option.textContent=p.plugin_id+" ("+p.status+")";$("pluginId").append(option)}if(!plugins.length)$("pluginList").textContent="رجیستری خالی است."}catch(e){$("pluginList").textContent=e.message}}
+$("loadPlugins").addEventListener("click",loadPlugins);
+$("planWorkflow").addEventListener("click",async()=>{const plugin=$("pluginId").value;if(!plugin){$("planResult").textContent="Plugin ID انتخاب نشده است.";return}const payload={workflow_id:"jbr.preview",version:"0.1.0",description:"JBR read-only capability preview",tasks:[{task_id:"inspect.capability",plugin_id:plugin,capability:$("capability").value}]};try{const result=await api("/api/v1/plugins/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});$("planResult").textContent=JSON.stringify(result,null,2)}catch(e){$("planResult").textContent=e.message}});
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installEvent=event;$("installPwa").classList.remove("hidden")});
+$("installPwa").addEventListener("click",async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;$("installPwa").classList.add("hidden")});
+$("pwaState").textContent="Service Worker: "+("serviceWorker" in navigator?"supported":"unsupported")+"\nDisplay mode: "+(matchMedia("(display-mode: standalone)").matches?"standalone":"browser")+"\nOnline: "+navigator.onLine;
+window.addEventListener("online",()=>{$("pwaState").textContent+="\nNetwork: online"});window.addEventListener("offline",()=>{$("pwaState").textContent+="\nNetwork: offline"});
+$("clearCache").addEventListener("click",async()=>{if(!("caches" in window))return;const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("jbr-")).map(k=>caches.delete(k)));$("pwaState").textContent+="\nJBR cache cleared."});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/jbr/sw.js",{scope:"/jbr/"}).catch(e=>{$("pwaState").textContent+="\nService Worker error: "+e.message});
+})();
+</script>
+</body></html>
