@@ -1,16 +1,16 @@
 """Deterministic, read-only analytics over EKTA canonical records and projections."""
 from __future__ import annotations
 
-import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from .normalization import normalize_label
 from .repository import AtlasRepository
 
 
 def _label_key(value: str) -> str:
-    return re.sub(r"\s+", " ", value.strip()).casefold()
+    return normalize_label(value)
 
 
 def _counts(counter: Counter[str]) -> dict[str, int]:
