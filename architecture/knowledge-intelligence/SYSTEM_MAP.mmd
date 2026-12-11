@@ -1,0 +1,16 @@
+flowchart TB
+  C[Canonical Git Records] --> I[Ingestion and Identity Resolution]
+  I --> R[Review and Acceptance Boundary]
+  R --> P[Revision-bound Projection Builder]
+  P --> F[Knowledge Forest]
+  P --> G[Typed Directed Graph]
+  P --> V[Vector Index]
+  C --> L[Lexical Index]
+  F --> H[Hybrid Retrieval Orchestrator]
+  G --> H
+  V --> H
+  L --> H
+  H --> K[Evidence-aware Interpretation]
+  K --> O[Answer, Comparison, Route]
+  O --> U[Human Review and Decision]
+  U --> R

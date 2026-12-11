@@ -131,6 +131,15 @@
 - [Product engineering and commercialization](PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md)
 - [Workplan](PAPERFORGE_ATLAS/WORKPLAN.md)
 
+## Knowledge Intelligence Architecture
+
+- [Knowledge Intelligence Architecture](../architecture/knowledge-intelligence/README.md)
+- [Data and Interface Contracts](../architecture/knowledge-intelligence/DATA_CONTRACTS.md)
+- [Implementation and Validation Plan](../architecture/knowledge-intelligence/IMPLEMENTATION_PLAN.md)
+- [System Map](../architecture/knowledge-intelligence/SYSTEM_MAP.mmd)
+
+**Status:** PROPOSED architecture and delivery plan. Forest/graph/vector projections and interpretation pipeline are not thereby implemented.
+
 ## EKTA Universe — Federated Ecosystem Operating Model
 
 - [EKTA Universe — operating model and product purpose](EKTA_UNIVERSE/README.md)
