@@ -61,3 +61,14 @@ Each stage records inputs, outputs, responsible actor, tool/model version, statu
 3. Revisions preserve parent/derivative relationships and checksums.
 4. Review criteria distinguish creative quality, technical quality and rights status.
 5. The workflow can operate manually without assuming that a plugin call or paid API is available.
+
+
+## 4. Asset and adapter contracts
+
+- [Asset registry](ASSET_REGISTRY.md)
+- [Asset record schema](../../../schemas/sonic-asset-record.schema.json)
+- [Provider adapter schema](../../../schemas/sonic-provider-adapter.schema.json)
+- [Asset record fixture](ASSET_RECORD_EXAMPLE.json)
+- [Provider manifest fixture](PROVIDER_MANIFEST_EXAMPLE.json)
+- [Acceptance tests](ACCEPTANCE_TESTS.md)
+- [Runtime implementation plan](IMPLEMENTATION_PLAN.md)
