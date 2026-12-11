@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate EKTA claim, evidence, and traceability JSON Schema contracts."""
+"""Validate EKTA cross-cutting claim, evidence, traceability and fabric schemas."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,7 @@ SCHEMA_FILES = (
     "claim.schema.json",
     "evidence.schema.json",
     "traceability-link.schema.json",
+    "engineering-fabric-participant.schema.json",
 )
 
 
@@ -37,4 +38,4 @@ if __name__ == "__main__":
     if problems:
         print("\n".join(f"ERROR: {problem}" for problem in problems))
         sys.exit(1)
-    print(f"PASS: {len(SCHEMA_FILES)} EKTA traceability schemas are valid Draft 2020-12 contracts")
+    print(f"PASS: {len(SCHEMA_FILES)} EKTA cross-cutting schemas are valid Draft 2020-12 contracts")
