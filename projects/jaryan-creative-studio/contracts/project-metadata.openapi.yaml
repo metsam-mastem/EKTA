@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: JARYAN Creative Studio Project Metadata API
+  version: 0.3.0
+  description: >
+    Implemented loopback-only project metadata endpoints. The API does not
+    import media, schedule jobs, invoke models, access remote providers or publish.
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /api/v1/creative-studio/projects:
+    post:
+      operationId: createCreativeStudioProject
+      description: Creates a schema-validated project at revision 1.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [project]
+              properties:
+                project:
+                  $ref: "#/components/schemas/CreativeProject"
+      responses:
+        "201":
+          description: Project created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectRecord" }
+        "403": { description: Non-loopback or cross-origin request rejected }
+        "409": { description: Project ID already exists }
+        "422": { description: Project schema validation failed }
+  /api/v1/creative-studio/projects/{project_id}:
+    parameters:
+      - in: path
+        name: project_id
+        required: true
+        schema: { type: string, pattern: "^[a-z0-9][a-z0-9._-]{2,79}$" }
+    get:
+      operationId: readCreativeStudioProject
+      responses:
+        "200":
+          description: Project and current revision
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectRecord" }
+        "403": { description: Non-loopback or cross-origin request rejected }
+        "404": { description: Project not found }
+    patch:
+      operationId: updateCreativeStudioProject
+      description: Updates project metadata using optimistic revision locking.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expected_revision, changes]
+              properties:
+                expected_revision: { type: integer, minimum: 1 }
+                changes: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Project updated and revision incremented
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectRecord" }
+        "403": { description: Non-loopback or cross-origin request rejected }
+        "404": { description: Project not found }
+        "409": { description: Revision conflict }
+        "422": { description: Invalid update or immutable field modification }
+components:
+  schemas:
+    CreativeProject:
+      $ref: "../../../schemas/creative-studio-project.schema.json"
+    ProjectRecord:
+      type: object
+      required: [revision, project]
+      properties:
+        revision: { type: integer, minimum: 1 }
+        project:
+          $ref: "#/components/schemas/CreativeProject"
