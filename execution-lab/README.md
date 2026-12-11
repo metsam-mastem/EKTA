@@ -7,12 +7,14 @@ Execution Lab is a product workspace and navigational home. It does not replace 
 
 ## Executable knowledge entry point
 
-- [Executable Knowledge Contract](EXECUTABLE_KNOWLEDGE.md) — capability lifecycle, safety boundary, and evidence requirements.
-- [Execution Capability Catalog](execution-capabilities.json) — machine-readable mapping from selected knowledge areas to existing implementation interfaces.
-- [Catalog JSON Schema](../schemas/execution-capability-catalog.schema.json) — structural contract.
-- Validator: `python tools/validate_execution_catalog.py` from the repository root.
+- [Executable Knowledge Integration](EXECUTABLE_KNOWLEDGE.md) — maps knowledge to existing engine contracts, implementation interfaces, tests and evidence.
+- Canonical engine contract: `schemas/processing-engine.schema.json`.
+- Canonical engine catalog: `orchestration/processing-engines.yml`.
+- Runtime planner and registry: `runtime/ekta_runtime/processing.py`.
+- Explicit adapter protocol and provenance result: `runtime/ekta_runtime/processing_adapters.py`.
+- Cross-cutting capability registry: `enablement/registry.yml`.
 
-The catalog is a partial initial inventory. `IMPLEMENTED` means an implementation path exists; it does not imply runtime verification or production readiness. Initial verification states remain `NOT RUN`.
+No parallel capability or engine registry is introduced. Execution Lab links to the canonical owners above.
 
 ## Connected sources
 
@@ -51,4 +53,4 @@ Do not copy an existing workflow, project implementation, tool, or test into thi
 - This index exists and is linked from the unified architecture.
 - Existing assets remain in their current paths.
 - No execution procedure is claimed to be complete merely because this index exists.
-- The executable capability catalog and its read-only validator are linked from this index.
+- Executable knowledge links resolve to the canonical processing and enablement registries.
