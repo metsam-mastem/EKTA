@@ -6,13 +6,22 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docs-and-runtime:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -27,6 +36,10 @@ jobs:
           fi
       - name: Install runtime and test dependencies
         run: python -m pip install -e ".[dev,instagram-mcp,security]"
+      - name: Audit installed Python dependencies
+        run: |
+          python -m pip install --upgrade "setuptools>=84.1.0,<85.0.0" pip-audit
+          pip-audit
       - name: Validate optional Instagram MCP runtime
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Validate documentation

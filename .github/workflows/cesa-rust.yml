@@ -12,11 +12,17 @@ on:
       - ".github/workflows/cesa-rust.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   rust-geometry:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - name: Run ekta-geometry tests
         run: cargo test --manifest-path rust/crates/ekta-geometry/Cargo.toml
