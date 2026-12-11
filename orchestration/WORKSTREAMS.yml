@@ -211,7 +211,7 @@ workstreams:
     owner_gate: true
     dependencies: []
     outputs: [source_manifest, SHA256_inventory, staged_operating_system_record]
-    next: "Recover all 15 source records and verify original hashes first. The source IDs EKTA-CON-000008–000022 collide with canonical IDs; after owner review, propose unused canonical IDs EKTA-CON-000036–000050. Transfer and validate the 14 missing records before any promotion."
+    next: "Recover all 15 source records and verify original hashes first. The source IDs EKTA-CON-000008–000022 collide with canonical IDs; after owner review, propose the next 15 unused canonical IDs after the current allocated range. Transfer and validate the 14 missing records before any promotion."
     evidence: "Main contains canonical IDs EKTA-CON-000001–000035. PR #7 stages only the Operating System record (1 of 15); its source ID EKTA-CON-000008 collides with Hardware Knowledge Atlas. The manifest lists hashes for all 15 source records, but the other 14 files are absent from the branch and source provenance is empty."
     risk: "Do not promote records until ID allocation, source provenance, licensing and hashes are reconciled."
 
