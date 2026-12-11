@@ -44,3 +44,12 @@ PESA documentation, design-record schema and first-order buck CCM calculation ba
 ## SBHAE specialization
 
 Smart Home & Building Automation Engineering is registered as a P1 HES knowledge workstream in PR #97. The domain baseline covers sensors, actuators, embedded controllers, gateways, protocols, lighting, HVAC, water, energy, access, safety, local automation and productization. The workstream is documentation/taxonomy only; a read-only device inventory pilot is the next proposed implementation gate. See [SBHAE domain index](SMART_BUILDING_AUTOMATION/README.md).
+
+
+## BAIE — Bus Architecture & Interconnect Engineering
+
+- Architecture baseline and schema: IMPLEMENTED and merged in PR #130.
+- First-order bus throughput, address-capacity, DC power-path and capacitor transient calculators: implemented on the BAIE v0.2 work branch; exact-head CI pending.
+- Protocol family matrix: RESEARCHED_PARTIAL; exact revision-level protocol coverage remains an ongoing source-review task.
+- Remaining gates: validate exact-head CI, expand protocol revision/source records, add address-map/register-map validation, and independently review equations against primary engineering references.
+- Signal-integrity/power-integrity simulation, physical interface measurements, hardware tests and product compliance: NOT RUN / NOT CLAIMED.

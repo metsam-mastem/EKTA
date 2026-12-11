@@ -1,6 +1,6 @@
 # Bus Architecture & Interconnect Engineering
 
-**Workstream:** BAIE 0.1.0  
+**Workstream:** BAIE 0.2.0  
 **Status:** PROPOSED / ENGINEERING BASELINE  
 **Parent:** EDPA  
 **Integration:** HES, Semiconductor Atlas, PESA, UEIL
@@ -18,7 +18,20 @@ BAIE specifies bus and interconnect concepts across processor, memory, embedded,
 - [Control and timing engineering](05_CONTROL_AND_TIMING_BUS.md)
 - [Interconnect topologies and protocol families](06_INTERCONNECT_TOPOLOGIES.md)
 - [Verification, safety and fault analysis](07_VERIFICATION_AND_SAFETY.md)
+- [Protocol family engineering matrix](08_PROTOCOL_FAMILY_MATRIX.md)
+- [Bus and PDN calculators](09_CALCULATORS_AND_MODEL_LIMITS.md)
 - [Primary source register](SOURCE_REGISTER.md)
+
+## Executable calculation layer
+
+- `runtime/ekta_runtime/bus_calculations.py` — deterministic first-order bus throughput, address capacity, DC power-path and capacitor transient estimates.
+- `tests/test_bus_calculations.py` — numerical and invalid-input regression tests.
+- `schemas/bus-interface.schema.json` — machine-readable interface record contract.
+- `examples/bus-interface-record.example.json` — schema-valid illustrative record; not a real hardware specification.
+
+Focused tests: `python -m unittest discover -s tests -p 'test_bus_*.py' -v`.
+
+The calculators are non-actuating estimates. They do not prove protocol compatibility, SI/PI closure, electrical safety or standards compliance.
 
 ## Core distinction
 
