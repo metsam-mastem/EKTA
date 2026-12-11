@@ -1,5 +1,6 @@
 """Deterministic, read-only topology metrics for EKTA KNOT graphs."""
 from __future__ import annotations
+
 from collections import deque
 
 
@@ -7,25 +8,31 @@ def analyze_topology(graph: dict) -> dict:
     """Return structural metrics for a graph; does not execute graph payloads."""
     nodes = graph.get("nodes", [])
     edges = graph.get("edges", [])
-    node_ids = sorted(n["id"] for n in nodes if isinstance(n, dict) and isinstance(n.get("id"), str))
-    directed = {n: set() for n in node_ids}
-    undirected = {n: set() for n in node_ids}
-    indegree = {n: 0 for n in node_ids}
-    outdegree = {n: 0 for n in node_ids}
-    for edge in edges:
+    node_ids = sorted(
+        n["id"] for n in nodes
+        if isinstance(n, dict) and isinstance(n.get("id"), str)
+    )
+    directed = {node_id: set() for node_id in node_ids}
+    undirected: dict[str, list[tuple[str, int]]] = {node_id: [] for node_id in node_ids}
+    indegree = {node_id: 0 for node_id in node_ids}
+    outdegree = {node_id: 0 for node_id in node_ids}
+
+    for edge_index, edge in enumerate(edges):
         if not isinstance(edge, dict):
             continue
         src, dst = edge.get("from"), edge.get("to")
         if src not in directed or dst not in directed:
             continue
         directed[src].add(dst)
-        undirected[src].add(dst)
-        undirected[dst].add(src)
+        # Keep edge identity: KNOT is a multigraph, so parallel edges must not
+        # collapse when computing bridges.
+        undirected[src].append((dst, edge_index))
+        undirected[dst].append((src, edge_index))
         outdegree[src] += 1
         indegree[dst] += 1
 
     reachable_from_sources: set[str] = set()
-    sources = [n for n in node_ids if indegree[n] == 0]
+    sources = [node_id for node_id in node_ids if indegree[node_id] == 0]
     queue = deque(sources)
     while queue:
         current = queue.popleft()
@@ -46,44 +53,52 @@ def analyze_topology(graph: dict) -> dict:
                 continue
             component.add(current)
             unseen.discard(current)
-            queue.extend(sorted(undirected[current] - component))
+            queue.extend(sorted(
+                neighbor for neighbor, _ in undirected[current]
+                if neighbor not in component
+            ))
         components.append(sorted(component))
 
-    discovery, low, parent = {}, {}, {}
-    articulation, bridges = set(), []
+    discovery: dict[str, int] = {}
+    low: dict[str, int] = {}
+    parent: dict[str, str] = {}
+    articulation: set[str] = set()
+    bridges: list[list[str]] = []
     clock = 0
 
-    def dfs(node: str) -> None:
+    def dfs(node: str, parent_edge: int | None = None) -> None:
         nonlocal clock
         clock += 1
         discovery[node] = low[node] = clock
         children = 0
-        for neighbor in sorted(undirected[node]):
+        for neighbor, edge_index in sorted(undirected[node], key=lambda item: (item[0], item[1])):
+            if edge_index == parent_edge:
+                continue
             if neighbor not in discovery:
                 parent[neighbor] = node
                 children += 1
-                dfs(neighbor)
+                dfs(neighbor, edge_index)
                 low[node] = min(low[node], low[neighbor])
                 if node not in parent and children > 1:
                     articulation.add(node)
                 if node in parent and low[neighbor] >= discovery[node]:
                     articulation.add(node)
                 if low[neighbor] > discovery[node]:
-                    bridges.append([node, neighbor] if node < neighbor else [neighbor, node])
-            elif parent.get(node) != neighbor:
+                    bridges.append(sorted([node, neighbor]))
+            else:
                 low[node] = min(low[node], discovery[neighbor])
 
-    for node in node_ids:
-        if node not in discovery:
-            dfs(node)
+    for node_id in node_ids:
+        if node_id not in discovery:
+            dfs(node_id)
 
     return {
         "node_count": len(node_ids),
         "edge_count": len(edges),
         "source_nodes": sources,
-        "sink_nodes": [n for n in node_ids if outdegree[n] == 0],
-        "in_degree": {n: indegree[n] for n in node_ids},
-        "out_degree": {n: outdegree[n] for n in node_ids},
+        "sink_nodes": [node_id for node_id in node_ids if outdegree[node_id] == 0],
+        "in_degree": {node_id: indegree[node_id] for node_id in node_ids},
+        "out_degree": {node_id: outdegree[node_id] for node_id in node_ids},
         "reachable_from_sources": sorted(reachable_from_sources),
         "unreachable_from_sources": sorted(set(node_ids) - reachable_from_sources),
         "weakly_connected_components": components,
