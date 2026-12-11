@@ -10,7 +10,7 @@ KNOT is a domain-specific modeling and validation layer inside EKTA. It consumes
 4. **Pattern Registry** — reusable software architecture hypotheses with applicability and anti-patterns.
 5. **Workflow Model** — dependency graph, gates, retries, branches, joins and compensation declarations.
 6. **Static Validator** — deterministic, read-only structural checks.
-7. **Scenario Analyzer** — planned fault injection and graph reachability simulation; not implemented.
+7. **Scenario Analyzer** — deterministic node/edge failure reachability analysis; semantic join, retry and compensation simulation remain unimplemented.
 8. **Workbench Adapter** — planned import/export and visual editing surface.
 
 ## 3. Data flow
@@ -34,7 +34,7 @@ Static Validation
         +----> Findings / Diagnostics
         |
         v
-Scenario Model (planned)
+Scenario Analyzer (deterministic, read-only)
         |
         v
 Reviewed Workflow / Architecture Artifact
