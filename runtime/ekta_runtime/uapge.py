@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,9 +19,8 @@ def validate_brief(data: dict[str, Any]) -> list[str]:
     return [e.message for e in sorted(validator.iter_errors(data), key=lambda x: list(x.absolute_path))]
 
 
-def _slug(value: str) -> str:
-    slug = re.sub(r"[^a-z0-9-]+", "-", value.lower()).strip("-")
-    return slug or "uapge-app"
+def _html_escape(value: str) -> str:
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 def generate_web(brief: dict[str, Any], destination: Path) -> list[str]:
@@ -40,9 +38,12 @@ def generate_web(brief: dict[str, Any], destination: Path) -> list[str]:
     description = brief.get("description", "")
     features = brief.get("features", [])
     items = "".join(f"<li>{_html_escape(item)}</li>" for item in features)
+    language = _html_escape(brief.get("ui_locale", "fa-IR"))
+    direction = _html_escape(brief.get("direction", "auto"))
     destination.mkdir(parents=True)
     (destination / "index.html").write_text(
-        "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<!doctype html>\n"
+        f"<html lang=\"{language}\" dir=\"{direction}\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
         f"<meta name=\"description\" content=\"{_html_escape(description)}\">"
         f"<title>{_html_escape(name)}</title><link rel=\"stylesheet\" href=\"styles.css\">"
@@ -56,8 +57,10 @@ def generate_web(brief: dict[str, Any], destination: Path) -> list[str]:
         "*,*::before,*::after{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;"
         "background:#101820;color:#f2f5f7}main{max-width:900px;margin:10vh auto;padding:2rem}"
         "h1{font-size:clamp(2rem,6vw,4rem)}li{margin:.5rem 0}\n", encoding="utf-8")
-    (destination / "app.js").write_text(
-        '"use strict";\ndocument.documentElement.dataset.appReady = "true";\n', encoding="utf-8")
+    app_js = '"use strict";\ndocument.documentElement.dataset.appReady = "true";\n'
+    if "pwa" in targets:
+        app_js += 'if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js")); }\n'
+    (destination / "app.js").write_text(app_js, encoding="utf-8")
     if "pwa" in targets:
         (destination / "manifest.webmanifest").write_text(json.dumps({
             "name": name, "short_name": name[:24], "start_url": "./",
@@ -76,16 +79,12 @@ def generate_web(brief: dict[str, Any], destination: Path) -> list[str]:
     return sorted(p.name for p in destination.iterdir())
 
 
-def _html_escape(value: str) -> str:
-    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="uapge", description="EKTA Universal Application Generation Engine")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("engines", help="show current generation capabilities")
     validate = sub.add_parser("validate", help="validate an application brief JSON")
-    validate.add_argument("brief", type=Path)
+    validate.add_argument("--brief", required=True, type=Path)
     build = sub.add_parser("generate", help="generate a deterministic web/PWA starter")
     build.add_argument("--brief", required=True, type=Path)
     build.add_argument("--output", required=True, type=Path)
