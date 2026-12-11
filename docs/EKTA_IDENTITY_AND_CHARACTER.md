@@ -45,5 +45,10 @@ Pixel-art is the character language; industrial geometry keeps it credible in en
 ## Asset governance
 Persona tokens live in config/ekta-persona.yml. Keep original assets and record provenance/license for external assets. Preserve superseded assets and decisions with dated mappings.
 
+## KAI in EKTA World
+The KAI companion panel is integrated into the existing `runtime/web/world.html` and `world.js` experience. It exposes the current selected region, contextual guidance, visible state labels, and live lexical search through `GET /api/v1/search`. The KAI SVG is reused as the avatar; subtle motion is disabled when the operating system requests reduced motion.
+
+Implemented states in this prototype: idle, thinking, researching, guide and blocked. Building, review, success and persistent agent-job states are reserved for a future orchestrator integration and must not be presented as live execution until backed by runtime evidence.
+
 ## Maturity
-Name/persona and visual tokens: PROPOSED. SVG: IMPLEMENTED initial placeholder. Companion page: IMPLEMENTED prototype. Sprite animation, legal clearance, accessibility and device validation: NOT RUN.
+Name/persona and visual tokens: PROPOSED. SVG: IMPLEMENTED initial placeholder. Companion page: IMPLEMENTED prototype. KAI World panel and live search: IMPLEMENTED prototype. Sprite animation beyond subtle CSS float, legal clearance, accessibility audit, browser/device validation and end-to-end API verification: NOT RUN.
