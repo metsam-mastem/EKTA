@@ -35,6 +35,16 @@ class SemanticIntegrityTests(unittest.TestCase):
         self.assertEqual(report["resolved_edge_count"], 1)
         self.assertEqual(report["errors"], [])
 
+
+    def test_relation_target_resolves_by_stable_id(self):
+        report = MODULE.audit_records(
+            [record("EKTA-CON-000001", "Runtime", relations="- DEPENDS_ON: EKTA-CON-000002"),
+             record("EKTA-CON-000002", "Scheduler")],
+            {"DEPENDS_ON"},
+        )
+        self.assertEqual(report["resolved_edge_count"], 1)
+        self.assertEqual(report["unresolved_edge_count"], 0)
+
     def test_unknown_predicate_is_an_error(self):
         report = MODULE.audit_records(
             [record("EKTA-CON-000001", "Runtime", relations="- OWNS: Scheduler"),
