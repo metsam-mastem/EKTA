@@ -25,7 +25,7 @@ A graph export must be described as a concept graph over its actual source set, 
 The deterministic analytics projection now includes:
 - caller-supplied source revision (CI supplies the full Git SHA);
 - generator and schema version;
-- Git-tracked file count, working-tree byte total, root distribution and extension distribution;
+- Git-tracked file and path counts, tracked directory/submodule-path count, missing worktree paths, working-tree byte total, root distribution and extension distribution;
 - indexed document count and canonical concept count, with an explicit note that document indexing remains selective;
 - graph node/edge counts, resolved-edge rate, unresolved/ambiguous/invalid-predicate counts;
 - dangling source/target IDs, duplicate concept/node/edge IDs, isolated nodes and self-loops;
