@@ -17,6 +17,7 @@ UEIL coordinates mature tools; it does not rebuild every CAD package, compiler, 
 | Embedded | GCC/Clang, PlatformIO, Arduino CLI, Zephyr, ESP-IDF, OpenOCD | Build, static analysis, test and gated flash |
 | FPGA | Verilator, Yosys, nextpnr and vendor tools | RTL simulation, synthesis and timing |
 | Computer vision | OpenCV, ONNX Runtime | Capture, calibration, detection and tracking |
+| XR / spatial computing | OpenXR, WebXR, Godot, Blender, glTF/USD; optional Meta Horizon SDK adapter | Spatial interfaces, immersive visualization, digital-twin review and interaction |
 | Fabrication | PrusaSlicer, Cura, FreeCAD Path, LinuxCNC where supported | Prepare, preview and controlled machine handoff |
 | Documentation | Markdown, Mermaid, Jupyter, Sphinx | Engineering records and reproducible reports |
 | Versioning / CI | Git, Gitea, GitHub Actions, local runners | Revision, review, build and test evidence |
