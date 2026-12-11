@@ -42,7 +42,7 @@ def audit_records(records: Iterable[Any], relation_registry: set[str]) -> dict[s
         source_file = str(getattr(record, "source_file", ""))
         record_id = str(getattr(record, "id", ""))
         ids[record_id].append(source_file)
-        for label in (getattr(record, "canonical_name", ""), *getattr(record, "aliases", ())):
+        for label in (record_id, getattr(record, "canonical_name", ""), *getattr(record, "aliases", ())):
             key = semantic_key(str(label))
             if key:
                 labels[key].add(record_id)
