@@ -73,12 +73,22 @@ Stop and mark the run `BLOCKED` if:
 
 Mark a specific test `NOT_RUN` if it was not executed. Mark `FAIL` only when a defined check was executed and failed.
 
-## 7. Current execution status
+## 7. Validation evidence and current execution status
 
-- Branch and PR packaging: in progress.
-- Schema validation on the repository's CI: pending.
-- Local full-repository test suite: NOT_RUN in this execution environment.
-- CSE unit tests: planned for execution after implementation; results must be recorded from actual execution.
-- Model benchmark runs: NOT_RUN.
-- Held-out benchmark: NOT IMPLEMENTED.
-- Agent runtime execution: NOT ENABLED in the current Agent Ecosystem.
+**Validated revision:** `1dbf85e469737e6c583dabb5dbd74e5209ffa430`
+
+| Check | Result | Evidence |
+|---|---|---|
+| Repository documentation validation | PASS | GitHub Actions run [48734507652](https://github.com/metsam-mastem/EKTA/actions/runs/48734507652) |
+| Identifier declaration/reference audit | PASS | Run 48734507652; CSE IDs registered with no unresolved CSE references |
+| All JSON Schema documents | PASS | Run 48734516543; `test_all_schema_documents_are_valid_json_schemas` |
+| Unit/runtime suite | PASS | Run 48734516543; 388 tests, 14.563 s |
+| CSE scorer tests | PASS | Run 48734516543; 9 tests including critical-fact, missing-judgment, evidence and safety-gate cases |
+| Pytest integration/adapter tests | PASS | Run 48734516543; workflow step completed successfully |
+| Graph export and repository analytics | PASS | Runs 48734507652 and 48734516543 |
+| Local full-repository test suite | NOT_RUN | No local repository checkout was available in this execution environment |
+| Model benchmark runs | NOT_RUN | No independent cold-start model runs or reviewer adjudications have been collected |
+| Held-out benchmark | NOT IMPLEMENTED | Public development suite only |
+| Agent runtime execution | NOT ENABLED | Agent Ecosystem remains explicitly NOT ENABLED |
+
+PR #159 remains open as a Draft. CI success verifies the exact revision and listed checks; it does not establish benchmark performance or product readiness.
