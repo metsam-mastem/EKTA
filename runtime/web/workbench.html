@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11151b">
+  <meta name="description" content="EKTA Workbench — محیط وب برای کار با مخزن EKTA و مخازن عمومی GitHub">
+  <title>EKTA Workbench</title>
+  <link rel="stylesheet" href="/assets/workbench.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/workbench" aria-label="EKTA Workbench">
+      <span class="brand-mark">E</span><span><b>EKTA WORKBENCH</b><small>REPOSITORY OPERATING ENVIRONMENT</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="connection"><i></i><span id="runtime-status">در حال بررسی Runtime…</span></span>
+      <a class="mode active" href="/workbench">Studio</a>
+      <a class="mode" href="/world">World</a>
+      <a class="github-link" href="https://github.com/metsam-mastem/EKTA" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACES</div>
+      <a class="nav-item selected" href="/workbench"><span>▦</span> میزکار مخازن</a>
+      <a class="nav-item" href="/workspace"><span>▤</span> میزکار عملیاتی EKTA</a>
+      <a class="nav-item" href="/"><span>⌂</span> اطلس دانش</a>
+      <a class="nav-item" href="/world"><span>◈</span> جهان EKTA</a>
+      <a class="nav-item" href="/embedded"><span>⌁</span> آزمایشگاه Embedded</a>
+      <div class="side-label repo-label">REPOSITORIES <button id="add-repo-shortcut" title="افزودن مخزن">+</button></div>
+      <div id="repo-list" class="repo-list"></div>
+      <div class="sidebar-foot">
+        <span class="safe-dot"></span>
+        <span>حالت امن · مرور فقط‌خواندنی</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">ONE CORE · TWO EXPERIENCES · MANY REPOSITORIES</div>
+          <h1>همه مخازنت، یک میزکار</h1>
+          <p>مخزن را انتخاب کن، ساختارش را ببین، فایل‌ها را باز کن و از همان‌جا وارد محیط‌های تخصصی EKTA شو.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary" id="open-add">＋ اتصال مخزن</button>
+          <a class="secondary" href="/world">ورود به EKTA World ↗</a>
+        </div>
+      </section>
+
+      <section class="status-grid">
+        <article class="stat-card"><span>وضعیت Runtime</span><b id="runtime-value">—</b><small id="runtime-version">در انتظار پاسخ</small></article>
+        <article class="stat-card"><span>مفاهیم EKTA</span><b id="concept-count">—</b><small>از API اصلی دانش</small></article>
+        <article class="stat-card"><span>اسناد EKTA</span><b id="document-count">—</b><small>نمایه فعلی Runtime</small></article>
+        <article class="stat-card"><span>مخازن متصل</span><b id="repository-count">1</b><small>ذخیره‌شده در همین مرورگر</small></article>
+      </section>
+
+      <section class="repo-workspace">
+        <div class="repo-overview">
+          <div class="section-head">
+            <div><div class="eyebrow">REPOSITORY EXPLORER</div><h2 id="active-repo-name">EKTA</h2><p id="active-repo-description">Engineering Knowledge &amp; Techniques Atlas</p></div>
+            <div class="repo-actions"><a id="open-repo-github" href="https://github.com/metsam-mastem/EKTA" target="_blank" rel="noopener">مشاهده در GitHub ↗</a><button id="refresh-repo" class="icon-action" title="بازخوانی">↻</button></div>
+          </div>
+          <div class="repo-meta">
+            <span id="repo-branch">⎇ main</span><span id="repo-language">Public GitHub</span><span id="repo-updated">متصل به API عمومی</span>
+          </div>
+          <div class="browser-layout">
+            <section class="file-panel">
+              <div class="panel-toolbar"><b>ساختار مخزن</b><input id="file-filter" type="search" placeholder="فیلتر فایل‌ها…" aria-label="فیلتر فایل‌ها"></div>
+              <div id="file-tree" class="file-tree"><div class="empty-state">برای بارگذاری ساختار مخزن صبر کنید…</div></div>
+            </section>
+            <section class="preview-panel">
+              <div class="panel-toolbar"><b id="preview-title">پیش‌نمایش فایل</b><span id="preview-kind">READ ONLY</span></div>
+              <div id="file-preview" class="file-preview">
+                <div class="preview-welcome"><div class="preview-icon">⌘</div><h3>یک فایل را انتخاب کن</h3><p>محتوای متنی فایل در این بخش نمایش داده می‌شود. هیچ فایلی از این صفحه تغییر نمی‌کند.</p></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-grid">
+        <a class="quick-card" href="/workspace"><span class="quick-icon">▤</span><div><b>Operational Workspace</b><small>ورود مرحله‌ای، پیش‌نویس، پشتیبان و مستندات</small></div><span class="arrow">↗</span></a>
+        <a class="quick-card" href="/world"><span class="quick-icon">◈</span><div><b>EKTA World</b><small>کاوش تعاملی و ایزومتریک در اکوسیستم</small></div><span class="arrow">↗</span></a>
+        <a class="quick-card" href="/api/docs"><span class="quick-icon">⌘</span><div><b>Runtime API</b><small>مشاهده قراردادهای API و مسیرهای موجود</small></div><span class="arrow">↗</span></a>
+      </section>
+
+      <footer class="footer-note">EKTA Workbench v0.1 · رابط مدیریتی افزایشی · داده canonical همچنان در مخزن Git باقی می‌ماند.</footer>
+    </main>
+  </div>
+
+  <dialog id="add-dialog" class="add-dialog">
+    <form method="dialog" class="dialog-head"><div><div class="eyebrow">CONNECT REPOSITORY</div><h2>افزودن مخزن عمومی</h2></div><button class="close-dialog" aria-label="بستن">×</button></form>
+    <div class="dialog-body">
+      <label for="repo-url">آدرس مخزن GitHub</label>
+      <input id="repo-url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url">
+      <p>در نسخه ۰.۱، اتصال و مرور مخازن عمومی GitHub فعال است. مخازن خصوصی و سایر میزبان‌های Git به آداپتور احراز هویت و اتصال امن نیاز دارند.</p>
+      <div id="connect-error" class="error-message" role="alert"></div>
+      <div class="dialog-actions"><button id="connect-repo" class="primary">اتصال و بارگذاری</button><button id="cancel-add" class="secondary">انصراف</button></div>
+    </div>
+  </dialog>
+  <script src="/assets/workbench.js" defer></script>
+</body>
+</html>
