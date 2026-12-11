@@ -50,6 +50,8 @@ jobs:
         run: python tools/audit_identifier_integrity.py --strict-references
       - name: Validate claim, evidence and traceability schemas
         run: python tools/validate_traceability.py
+      - name: Validate canonical semantic identities and relations
+        run: python tools/validate_semantic_integrity.py
       - name: Validate EID schemas, taxonomies and case records
         run: python tools/validate_eid.py
       - name: Validate VEL models
