@@ -65,7 +65,6 @@ class ProcessingAdapter(Protocol):
     engine_id: str
     version: str
     side_effects: bool
-    side_effects: bool
 
     def process(self, payload: dict[str, Any]) -> dict[str, Any]: ...
 
@@ -122,7 +121,6 @@ class TextNormalizationAdapter:
     """Deterministic Persian/Arabic-aware Unicode and whitespace normalization."""
     engine_id = "EKTA-ENG-NORMALIZE"
     version = "0.1.0"
-    side_effects = False
     side_effects = False
 
     def process(self, payload: dict[str, Any]) -> dict[str, Any]:
