@@ -1,9 +1,42 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),canvas=$("world-canvas"),ctx=canvas.getContext("2d");
-const state={manifest:null,overview:null,taxonomy:null,graph:null,selected:"nexus",player:{x:4,y:4},zoom:1,offset:{x:0,y:0},keys:new Set(),lastMove:0,toastTimer:null,missions:new Set(JSON.parse(localStorage.getItem("ekta-world-missions")||"[]")),dpr:1};
+const state={manifest:null,overview:null,taxonomy:null,graph:null,selected:"nexus",player:{x:4,y:4},zoom:1,offset:{x:0,y:0},keys:new Set(),lastMove:0,toastTimer:null,missions:new Set(JSON.parse(localStorage.getItem("ekta-world-missions")||"[]")),dpr:1,kaiState:"idle"};
 const colors={hub:"#347a72",library:"#547a88",engineering:"#7a728f",lab:"#397d83",observatory:"#566f9d",graph:"#4b7f76",hall:"#98764d",studio:"#8c6385",agents:"#547f89",factory:"#7a8053",archive:"#82735b",creative:"#98705f"};
 const statusFa={implemented:"متصل به قابلیت موجود",partial:"اتصال محدود",proposed:"در حال طراحی"};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function kaiSet(mode,message){
+ state.kaiState=mode;
+ const labels={idle:"آماده کاوش",thinking:"در حال بررسی",researching:"در حال جست‌وجوی دانش",guide:"راهنمای منطقه",blocked:"نیازمند قابلیت بیشتر"};
+ const avatar=$("kai-avatar");if(avatar)avatar.dataset.state=mode;
+ const label=$("kai-state");if(label)label.textContent="حالت: "+(labels[mode]||labels.idle);
+ const msg=$("kai-message");if(msg&&message)msg.textContent=message;
+}
+function kaiGuide(){
+ const r=state.manifest?.regions.find(x=>x.id===state.selected);if(!r)return;
+ const status=statusFa[r.status]||r.status;
+ const hint=r.status==="proposed"?"این منطقه هنوز پیشنهادی است؛ می‌توانیم مستندات و نیازمندی‌هایش را طراحی کنیم، اما قابلیت اجرایی آن را فعال فرض نمی‌کنیم.":r.id==="electronics"?"این منطقه به آزمایشگاه Embedded متصل است؛ برای قطعات و بردها از EID و HES استفاده کن.":r.id==="graph"?"اینجا گراف روابط دانش قرار دارد؛ می‌توانی پیوند مفاهیم و اسناد را از API گراف بررسی کنی.":r.id==="library"?"از جست‌وجوی Atlas برای پیدا کردن مفاهیم canonical، اسناد و taxonomy استفاده کن.":r.id==="agents"?"ناحیه ایجنت‌ها فعلاً برای مشاهده معماری و برنامه‌ریزی است؛ اجرای خودکار عامل‌ها هنوز فعال نیست.":"این منطقه بخشی از نقشه EKTA است. وضعیت آن: "+status+"؛ برای ورود از دکمه منطقه استفاده کن.";
+ kaiSet("guide",r.fa+" — "+hint);
+}
+async function kaiAsk(query){
+ const q=String(query||"").trim();if(!q)return;
+ kaiSet("thinking","دارم درخواستت را بررسی می‌کنم…");
+ const results=$("kai-results");results.hidden=true;results.replaceChildren();
+ const normalized=q.toLowerCase();
+ if(/راهنما|کجا|منطقه|این بخش|این قسمت/.test(q)){kaiGuide();return}
+ if(/ایجنت|agent|خودکار|اتوماسیون/.test(normalized)){
+  kaiSet("blocked","می‌توانم معماری، نقش‌ها و یک برنامه قابل بازبینی برای ایجنت‌ها آماده کنم؛ اما در این نسخه اجرای واقعی Agent Orchestrator فعال نیست. سیاست فعلی PLAN ONLY است.");
+  return;
+ }
+ try{
+  kaiSet("researching","در حال جست‌وجو در نمایه واقعی EKTA…");
+  const data=await getJSON("/api/v1/search?q="+encodeURIComponent(q)+"&limit=6");
+  const items=data.results||[];
+  if(!items.length){kaiSet("idle","در نمایه فعلی نتیجه‌ای پیدا نکردم. می‌توانی عبارت را کوتاه‌تر یا با شناسه/کلیدواژه انگلیسی امتحان کنی.");return}
+  results.hidden=false;
+  results.innerHTML=items.map(item=>'<a class="kai-result" href="'+(item.kind==="concept"?"/api/v1/concepts/":"/api/v1/documents/")+encodeURIComponent(item.id)+'" target="_blank" rel="noopener"><b>'+escapeHTML(item.title||item.id)+'</b><small>'+escapeHTML(item.id||"")+" · "+escapeHTML(item.kind||"")+'</small></a>').join("");
+  kaiSet("idle",items.length+" نتیجه از نمایه EKTA پیدا شد. عنوان‌ها و شناسه‌ها را باز کن تا رکورد اصلی را ببینی.");
+ }catch(error){kaiSet("blocked","اتصال به جست‌وجوی EKTA برقرار نشد: "+error.message)}
+}
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 async function getJSON(path){const r=await fetch(path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(path+" · "+r.status);return r.json()}
 async function boot(){
@@ -54,14 +87,14 @@ function frame(){if(!state.manifest)return;const now=performance.now();if(now-st
  ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);drawWorld();requestAnimationFrame(frame)}
 function checkNearby(){const r=nearestArea();if(r&&Math.abs(r.x-state.player.x)+Math.abs(r.y-state.player.y)<=1){selectArea(r.id,false)}}
 function nearestArea(){return state.manifest.regions.reduce((best,r)=>{const d=Math.abs(r.x-state.player.x)+Math.abs(r.y-state.player.y);return !best||d<best.d?{...r,d}:best},null)}
-function selectArea(id,announce=true){const r=state.manifest.regions.find(x=>x.id===id);if(!r)return;state.selected=id;$("area-title").textContent=r.name;$("area-description").textContent=r.summary;$("area-status").textContent=statusFa[r.status]||r.status;$("area-status").className="status-pill "+(r.status==="proposed"?"proposed":"");$("enter-area").textContent=r.status==="proposed"?"مشاهده طرح منطقه ↗":"ورود به منطقه ↗";document.querySelectorAll("[data-mission]").forEach(el=>{el.checked=state.missions.has(el.dataset.mission)});$("mission-count").textContent=state.missions.size+" / 3";if(announce)toast("منطقه انتخاب شد: "+r.fa);if(state.manifest)drawWorld()}
+function selectArea(id,announce=true){const r=state.manifest.regions.find(x=>x.id===id);if(!r)return;state.selected=id;$("area-title").textContent=r.name;$("area-description").textContent=r.summary;$("area-status").textContent=statusFa[r.status]||r.status;$("area-status").className="status-pill "+(r.status==="proposed"?"proposed":"");$("enter-area").textContent=r.status==="proposed"?"مشاهده طرح منطقه ↗":"ورود به منطقه ↗";document.querySelectorAll("[data-mission]").forEach(el=>{el.checked=state.missions.has(el.dataset.mission)});$("mission-count").textContent=state.missions.size+" / 3";if(announce)toast("منطقه انتخاب شد: "+r.fa);kaiSet("guide","منطقه "+r.fa+" انتخاب شد. برای شناخت قابلیت‌ها و وضعیت آن، راهنمای منطقه را بزن.");if(state.manifest)drawWorld()}
 function interact(){const r=state.manifest.regions.find(x=>x.id===state.selected);if(!r)return;if(r.status==="proposed"){toast("این منطقه در نقشه است؛ قابلیت آن هنوز پیاده‌سازی نشده است.");return}if(r.id==="electronics"){location.href="/embedded";return}if(r.id==="archive"||r.id==="factory"||r.id==="studio"||r.id==="observatory"||r.id==="decision"||r.id==="agents"){location.href=r.route;return}if(r.id==="graph"){$("search-drawer").hidden=false;$("world-search-query").value="graph";$("world-search-form").requestSubmit();return}location.href=r.route}
 function canvasPosition(event){const rect=canvas.getBoundingClientRect();return{x:event.clientX-rect.left,y:event.clientY-rect.top}}
 function hitTest(pos){let best=null;for(const r of state.manifest.regions){const p=worldPoint(r.x,r.y);const d=Math.hypot(pos.x-p.x,pos.y-(p.y-5*state.zoom));if(d<55*state.zoom&&(!best||d<best.d))best={id:r.id,d}}return best}
 canvas.addEventListener("pointerdown",e=>{const hit=hitTest(canvasPosition(e));if(hit){const r=state.manifest.regions.find(x=>x.id===hit.id);state.player.x=r.x;state.player.y=r.y;selectArea(r.id)}});
 window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(key)&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();state.keys.add(key)}if(key==="e")interact();if(key==="escape")$("search-drawer").hidden=true});
 window.addEventListener("keyup",e=>state.keys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>state.keys.clear());
-$("enter-area").addEventListener("click",interact);$("search-area").addEventListener("click",()=>{$("search-drawer").hidden=false;$("world-search-query").focus()});$("close-search").addEventListener("click",()=>$("search-drawer").hidden=true);
+$("kai-guide").addEventListener("click",kaiGuide);$("kai-form").addEventListener("submit",e=>{e.preventDefault();const input=$("kai-input");kaiAsk(input.value);input.value="";});$("enter-area").addEventListener("click",interact);$("search-area").addEventListener("click",()=>{$("search-drawer").hidden=false;$("world-search-query").focus()});$("close-search").addEventListener("click",()=>$("search-drawer").hidden=true);
 $("world-search-form").addEventListener("submit",async e=>{e.preventDefault();const q=$("world-search-query").value.trim();if(!q)return;const out=$("search-results");out.textContent="در حال جست‌وجو…";try{const data=await getJSON("/api/v1/search?q="+encodeURIComponent(q)+"&limit=8");if(!data.results?.length){out.textContent="نتیجه‌ای در نمایه فعلی پیدا نشد.";return}out.innerHTML=data.results.map(item=>'<article class="result-item"><b>'+escapeHTML(item.title||item.id)+'</b><small>'+escapeHTML(item.id||"")+" · "+escapeHTML(item.kind||"")+'</small><small>'+escapeHTML(item.excerpt||item.summary||"")+'</small><a href="'+(item.kind==="concept"?"/api/v1/concepts/":"/api/v1/documents/")+encodeURIComponent(item.id)+'" target="_blank" rel="noopener">مشاهده رکورد API ↗</a></article>').join("")}catch(err){out.textContent="خطا در جست‌وجو: "+err.message}});
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll("[data-mission]").forEach(el=>{el.checked=state.missions.has(el.dataset.mission);el.addEventListener("change",()=>{if(el.checked){state.missions.add(el.dataset.mission);const r=state.manifest.regions.find(x=>x.id===el.dataset.mission);if(r){state.player.x=r.x;state.player.y=r.y;selectArea(r.id)}toast("ماموریت کاوش ثبت شد.")}else state.missions.delete(el.dataset.mission);localStorage.setItem("ekta-world-missions",JSON.stringify([...state.missions]));$("mission-count").textContent=state.missions.size+" / 3"})});
