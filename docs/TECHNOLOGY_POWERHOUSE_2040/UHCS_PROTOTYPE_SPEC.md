@@ -2,22 +2,22 @@
 
 **Document ID:** EKTA-TP2040-UHCS-SPEC-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED — implementation not started  
+**Status:** IMPLEMENTED — bounded local prototype source; validation incomplete  
 **Related program:** Technology Powerhouse 2040  
 **Product status:** Candidate hypothesis; not an approved product commitment
 
 ## 1. Objective
 
-Define the smallest falsifiable software prototype for the Universal Heterogeneous Compute System (UHCS) hypothesis. The prototype tests whether a local tool can describe available compute resources, execute bounded workloads, capture reproducible measurements, and produce evidence suitable for workload-placement decisions.
+Define the smallest falsifiable software prototype for the Universal Heterogeneous Compute System (UHCS) hypothesis. The prototype tests read-only host inventory, bounded deterministic CPU workloads, reproducible run metadata, and local result export. It does not yet test heterogeneous placement or real accelerator execution.
 
 This is not a universal scheduler, compiler, device driver, hardware fabric, cloud service, or production runtime.
 
 ## 2. Validation questions
 
 1. Can the tool inventory a documented subset of local compute resources without privileged access?
-2. Can it execute the same workload through at least two execution profiles and preserve the exact configuration?
+2. Can it execute deterministic workloads and preserve exact input/configuration digests and per-run measurements?
 3. Can it produce repeatable measurements with raw results and explicit limitations?
-4. Can a user understand why a placement was selected or rejected?
+4. Can the local evidence support a later, separately gated workload-placement experiment?
 5. Does the evidence improve a real workload decision enough to justify further product discovery?
 
 A negative result is valid and may trigger pivot or stop.
@@ -36,7 +36,7 @@ A negative result is valid and may trigger pivot or stop.
 - Benchmark repetitions, warm-up control, wall-clock duration, Python allocation peak where measurable, exit status, and raw output capture.
 - Machine-readable JSON result plus a concise Markdown report.
 - Reproducible run manifest with software versions, configuration, workload/input hashes, and timestamp.
-- Explainable policy decision: eligible targets, rejected targets, reasons, and selected target.
+- Explicitly bounded parameters and deterministic output digests; workload-placement policy is deferred.
 
 ### Excluded
 
@@ -59,7 +59,7 @@ A negative result is valid and may trigger pivot or stop.
 | Benchmark harness | Repeat and measure runs | Raw data retained; no inferred power metric |
 | Evidence exporter | Emit JSON and Markdown artifacts | Stable IDs, hashes, environment and status |
 
-The prototype is a single local process. Components are modules, not mandatory services.
+The prototype is a single local process. Components are modules, not mandatory services. Current source implements inventory, built-in workload execution, measurement capture and local export only; the policy evaluator, adapter framework, target selection and simulator are not implemented.
 
 ## 5. Existing EKTA contract reuse
 
@@ -80,7 +80,7 @@ The prototype must not introduce a parallel canonical schema or ID namespace.
 - Resource inventory is an ephemeral read-only observation, not a new canonical resource registry.
 - Workloads are built-in, versioned fixtures selected by identifier; no arbitrary manifest-defined executable code.
 - Raw per-run measurements are immutable experiment artifacts. They are not promoted to canonical records without review.
-- A concise result summary may be emitted as JSON/Markdown, while canonical test/benchmark evidence must conform to `schemas/evidence.schema.json`.
+- A local run record and Markdown summary are emitted. Canonical test/benchmark evidence must be separately reviewed and conform to `schemas/evidence.schema.json`; automatic canonical evidence registration is not implemented.
 - Do not mint `EKTA-CLM`, `EKTA-EVT`, or `EKTA-TRC` identifiers independently. Follow the existing allocation and collision-check process.
 
 The current Plugin Orchestration implementation supports registry validation and deterministic DAG plan preview only. It does not provide an execution broker, authenticated grants, persistent jobs, sandboxing, or third-party adapter execution. The UHCS prototype must not imply or silently implement those missing capabilities.
@@ -96,24 +96,24 @@ Proposed commands:
 - `uhcs report --run <run-id> --format markdown`
 - `uhcs validate --run <run-id>`
 
-The first release must not accept arbitrary shell commands, executable manifests, or dynamically loaded plugins. Workload parameters are bounded and validated by the built-in profile. Output paths must be explicit or use a documented local default. Existing files must not be overwritten without an explicit overwrite flag.
+The current prototype does not accept arbitrary shell commands, executable manifests, or dynamically loaded plugins. Workload parameters are bounded and validated by the built-in profile. Output paths are explicit. Existing run artifacts are not overwritten unless the explicit `--overwrite` option is supplied.
 
 ## 7. Acceptance test contract
 
 | Test ID | Requirement | Expected result |
 |---|---|---|
-| UHCS-AT-001 | Inventory on supported host | Required host fields reported; unavailable fields marked unknown |
-| UHCS-AT-002 | Inventory without elevated privileges | Completes without requesting root or changing system state |
-| UHCS-AT-003 | Deterministic workload repeat | Same input and configuration produce equivalent output digest |
-| UHCS-AT-004 | Workload timeout | Run terminates within configured bound and records timeout |
-| UHCS-AT-005 | Unsupported resource | Planner rejects it with a specific reason; no fallback claim |
-| UHCS-AT-006 | Reference profile | Result is explicitly labelled as a host reference run, not a simulator or target-hardware benchmark |
-| UHCS-AT-007 | Benchmark record | Raw repetitions, environment, hashes, configuration and metrics are preserved |
-| UHCS-AT-008 | Explainable placement | Eligible/rejected targets and selection reason are exported |
-| UHCS-AT-009 | Reproducibility | A second run can be reconstructed from the saved manifest and fixture |
-| UHCS-AT-010 | Failure handling | Adapter error is recorded; partial output is not marked PASS |
-| UHCS-AT-011 | Safe output handling | Existing output is not silently overwritten |
-| UHCS-AT-012 | Schema validation | Invalid manifests fail before workload execution |
+| UHCS-AT-001 | Inventory on supported host | Required host fields reported; unavailable fields marked unknown | NOT RUN |
+| UHCS-AT-002 | Inventory without elevated privileges | Completes without requesting root or changing system state | NOT RUN |
+| UHCS-AT-003 | Deterministic workload repeat | Same input and configuration produce equivalent output digest | NOT RUN |
+| UHCS-AT-004 | Workload timeout | Run terminates within configured bound and records timeout | NOT RUN |
+| UHCS-AT-005 | Unsupported resource | Planner rejects it with a specific reason; no fallback claim | NOT RUN |
+| UHCS-AT-006 | Reference profile | Result is explicitly labelled as a host reference run, not a simulator or target-hardware benchmark | NOT RUN |
+| UHCS-AT-007 | Benchmark record | Raw repetitions, environment, hashes, configuration and metrics are preserved | NOT RUN |
+| UHCS-AT-008 | Explainable placement | Eligible/rejected targets and selection reason are exported | NOT RUN |
+| UHCS-AT-009 | Reproducibility | A second run can be reconstructed from the saved manifest and fixture | NOT RUN |
+| UHCS-AT-010 | Failure handling | Adapter error is recorded; partial output is not marked PASS | NOT RUN |
+| UHCS-AT-011 | Safe output handling | Existing output is not silently overwritten | NOT RUN |
+| UHCS-AT-012 | Schema validation | Invalid manifests fail before workload execution | NOT RUN |
 
 No test is PASS until executed and its evidence path is recorded.
 
@@ -122,7 +122,7 @@ No test is PASS until executed and its evidence path is recorded.
 - Record host and software environment before each benchmark batch.
 - Use deterministic fixtures and publish their generation parameters.
 - Perform configurable warm-up runs separately from measured repetitions.
-- Preserve every raw repetition; report median, minimum, maximum, and sample count.
+- Preserve per-repetition wall-clock duration, allocation peak and output digest; the current prototype does not preserve full workload payloads.\n- Report median, minimum, maximum, and sample count when the report implementation is extended; current Markdown report reports median only.
 - Report wall-clock time and memory-allocation measurements separately.
 - Do not infer watts, joules, thermal behavior, or total system memory use from process allocation data.
 - Compare profiles only when workload, input, environment and measurement procedure are equivalent.
@@ -133,7 +133,7 @@ No test is PASS until executed and its evidence path is recorded.
 - Read-only discovery by default.
 - No privilege escalation, arbitrary command execution, network access, package installation, or device writes in MVP.
 - Strict built-in parameter validation and bounded input sizes.
-- Per-workload timeout and bounded output capture.
+- Built-in workload size bounds; explicit timeout and bounded raw-output capture are not implemented yet.
 - Explicit error states; no silent fallback to a different adapter.
 - Local evidence storage; no telemetry upload.
 - Dependency and license review before adding third-party packages.
@@ -165,7 +165,7 @@ Passing this gate does not establish product-market fit, production readiness, o
 
 ## 12. Current status
 
-All implementation and acceptance tests: **NOT RUN**.  
+Prototype source: **IMPLEMENTED**.\nFocused isolated local harness: **8/8 PASS** for the test harness copy; this is not repository CI evidence.\nExact repository test execution and latest-head CI: **NOT RUN**.\nFull UHCS acceptance contract: **NOT RUN / PARTIAL IMPLEMENTATION**.  
 Customer validation: **NOT RUN**.  
 Hardware acceleration adapters: **OUT OF SCOPE**.  
 Product approval: **PENDING EVIDENCE**.
