@@ -135,5 +135,29 @@ class KnotFailureScenarioTests(unittest.TestCase):
 
 
 
+    def test_join_policy_target_failure_is_blocked(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_nodes": ["JOIN"],
+                "join_policies": {"JOIN": {"mode": "ANY", "required_edge_ids": ["IN_A", "IN_B"]}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "BLOCKED")
+        self.assertTrue(result["join_analysis"][0]["target_failed"])
+
+    def test_malformed_edge_endpoint_is_rejected(self):
+        graph = {"nodes": [{"id": "A"}, {"id": "B"}], "edges": [{"id": "E", "from": [], "to": "B"}]}
+        with self.assertRaisesRegex(ValueError, "endpoints must be strings"):
+            simulate_failure_scenario(graph, {})
+
+    def test_join_policy_mode_must_be_a_string(self):
+        with self.assertRaisesRegex(ValueError, "invalid mode"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": [], "required_edge_ids": ["IN_A"]}}},
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
