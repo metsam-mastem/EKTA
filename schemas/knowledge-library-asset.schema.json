@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/knowledge-library-asset.schema.json",
+  "title": "EKTA Knowledge Library Asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_class",
+    "title",
+    "canonical_locator",
+    "lifecycle_status"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_class": {
+      "enum": [
+        "DOCUMENT",
+        "CONCEPT",
+        "TAXONOMY",
+        "STANDARD",
+        "SOURCE",
+        "DATASET",
+        "METHOD",
+        "IMPLEMENTATION",
+        "EVIDENCE",
+        "DECISION",
+        "PROJECT",
+        "MAP"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string"
+    },
+    "domain_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "taxonomy_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "concept_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "lifecycle_status": {
+      "enum": [
+        "PROPOSED",
+        "RESEARCHED",
+        "VERIFIED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "NOT_RUN",
+        "BLOCKED",
+        "DEPRECATED"
+      ]
+    },
+    "revision": {
+      "type": "string"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "predicate",
+          "target"
+        ],
+        "properties": {
+          "predicate": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
