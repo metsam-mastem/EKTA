@@ -181,3 +181,8 @@ PESA is a specialist HES domain for power conversion, power supplies, magnetics,
 
 Start with [PESA domain map](POWER_SUPPLY/README.md), [engineering workflow](POWER_SUPPLY/02_ENGINEERING_DESIGN_WORKFLOW.md), [topology atlas](POWER_SUPPLY/03_TOPOLOGY_ATLAS.md) and [safety/standards guide](POWER_SUPPLY/06_SAFETY_STANDARDS_COMPLIANCE.md). The first software calculator covers idealized buck CCM estimates only. It is not a substitute for non-ideal simulation, worst-case analysis, measurement or a safety review.
 
+
+
+## EDPA — Electronics, Digital Logic & Processor Engineering Atlas
+
+The cross-domain scientific and engineering foundations are indexed in [EDPA](../ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md): mathematics/physics/materials/information theory, circuit and analog systems, digital logic and timing, computer/processor architecture, system verification and standards provenance. EDPA complements HES and does not replace the Semiconductor Atlas, EID, PESA or UEIL authorities.
