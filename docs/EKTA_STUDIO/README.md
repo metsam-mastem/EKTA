@@ -50,6 +50,10 @@ Every stage emits durable artifacts linked to the canonical knowledge and source
 
 ## Start here
 
+## Cross-domain composition
+
+Use [Universal Workbench Integration Architecture (UWIA)](../UNIVERSAL_WORKBENCH/README.md) for cross-domain workspace profiles, toolbox composition and execution boundaries. EKTA Studio remains the user-facing engineering workbench architecture; UWIA defines how specialist workspaces are composed without duplicating Studio or plugin orchestration.
+
 - [Architecture](ARCHITECTURE.md)
 - [Knowledge & Asset Identity Model](KNOWLEDGE_ASSET_MODEL.md)
 - [Tool and Engine Adapter Strategy](TOOL_ADAPTERS.md)
