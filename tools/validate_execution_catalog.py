@@ -46,7 +46,7 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         for error in schema_validator.iter_errors(payload):
             location = "/".join(str(part) for part in error.absolute_path) or "$"
             errors.append({"code": "schema_validation", "message": f"{location}: {error.message}"})
-    except (OSError, json.JSONDecodeError, Exception) as exc:
+    except Exception as exc:
         errors.append({"code": "schema_load_error", "message": str(exc)})
 
     try:
@@ -92,6 +92,8 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         if not isinstance(mapped_domains, list) or not isinstance(mapped_territories, list) or not isinstance(unmapped_scope, list):
             errors.append({"code": "invalid_taxonomy_mapping", "message": f"{prefix} taxonomy mappings and unmapped_scope must be arrays"})
             mapped_domains, mapped_territories, unmapped_scope = [], [], []
+        mapped_domains = [value for value in mapped_domains if isinstance(value, str)]
+        mapped_territories = [value for value in mapped_territories if isinstance(value, str)]
         unknown_domains = sorted(set(mapped_domains) - canonical_domain_ids)
         unknown_territories = sorted(set(mapped_territories) - canonical_territory_ids)
         if unknown_domains:
