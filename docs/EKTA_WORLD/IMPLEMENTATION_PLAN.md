@@ -13,3 +13,12 @@
 8. **0.8 Governed agent presence:** display agent status as read-only events; any execution remains behind existing policy and approval gates.
 
 Acceptance for each phase requires exact-head tests, asset/license review, stable identity, no canonical writes from presentation state, and documented limitations.
+
+## Phase 0.2 — Live World Intelligence (implementation slice)
+- [x] Add read-only world state API over existing EKTA subsystem services.
+- [x] Render live Atlas, graph, EID, Embedded and UPDS subsystem metrics.
+- [x] Expose graph edge count in the world HUD.
+- [x] Assert world execution boundaries in API tests.
+- [ ] Add periodic refresh with backoff and visible stale-data timestamp.
+- [ ] Add deep links from every system indicator to its actual workbench/API view.
+- [ ] Add world-local quest definitions sourced from existing project/task registries only when a validated registry is available.
