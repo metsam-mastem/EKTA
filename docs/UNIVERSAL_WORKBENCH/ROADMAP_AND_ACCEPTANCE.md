@@ -62,3 +62,20 @@ Schema validation; manifest compatibility; profile resolution; dependency graph 
 ## 5. Current evidence status
 
 This documentation package is an architecture proposal. No runtime, schema validator, plugin sandbox, Android integration, browser automation, domain adapter or performance benchmark is implemented by this change. Those gates are `NOT RUN` until a corresponding implementation and exact-revision evidence exist.
+
+## 6. P1 contract implementation state
+
+The following machine-readable contracts have been added:
+- `schemas/workspace-manifest.schema.json`
+- `schemas/domain-profile.schema.json`
+- `schemas/toolbox.schema.json`
+- `schemas/tool-invocation.schema.json`
+- `schemas/tool-result.schema.json`
+
+The existing `plugin-manifest.schema.json`, `plugin-workflow.schema.json` and execution capability catalog remain authoritative for plugin identity, workflow task structure and capability vocabulary. UWIA contracts reference plugin IDs and capability semantics without introducing a second plugin registry or permission-grant mechanism.
+
+Automated tests cover Draft 2020-12 schema validity, positive fixtures, invalid/unknown capabilities, rejection of embedded workspace grants and auto-execution flags, required result envelope fields, and parity with the canonical plugin capability list.
+
+**Implementation boundary:** These are declarative contracts and tests. They do not yet implement a workspace/profile/toolbox resolver, runtime manifest loader, authorization service, execution broker or persistence migration.
+
+**Evidence state:** schema/test execution is pending the exact-head GitHub Actions run. Until the run completes successfully, schema validation is NOT RUN from the repository CI perspective.
