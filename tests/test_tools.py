@@ -4,8 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "runtime"))
 import validate_docs
 import build_graph
+from ekta_runtime.content import ConceptRecord
+from ekta_runtime.graph import build_graph as build_typed_graph
+
 
 class EktaToolTests(unittest.TestCase):
     def test_documentation_validation(self):
@@ -17,6 +21,74 @@ class EktaToolTests(unittest.TestCase):
         ids = {node["id"] for node in graph["nodes"]}
         self.assertIn("EKTA-CON-000001", ids)
         self.assertIn("EKTA-CON-000003", ids)
+
+    def test_graph_does_not_silently_resolve_ambiguous_alias(self):
+        def record(identifier, name, aliases=(), body=""):
+            return ConceptRecord(
+                id=identifier,
+                canonical_name=name,
+                status="PROPOSED",
+                revision="0.1.0",
+                domains=(),
+                layers=(),
+                knowledge_types=(),
+                aliases=tuple(aliases),
+                source_file=f"encyclopedia/concepts/{identifier}.md",
+                body=body,
+                metadata={},
+            )
+
+        records = [
+            record("EKTA-CON-000101", "Alpha Controller", aliases=("Controller",)),
+            record("EKTA-CON-000102", "Beta Controller", aliases=("Controller",)),
+            record("EKTA-CON-000103", "Control System", body=(
+                "## Relationships\n- USES: Controller\n"
+            )),
+        ]
+        graph = build_typed_graph(records, {"USES"})
+        edge = next(item for item in graph["edges"] if item["source"] == "EKTA-CON-000103")
+        self.assertIsNone(edge["target"])
+        self.assertEqual(edge["status"], "ambiguous_target")
+        self.assertEqual(
+            edge["candidate_target_ids"],
+            ["EKTA-CON-000101", "EKTA-CON-000102"],
+        )
+        self.assertEqual(graph["summary"]["ambiguous_edge_count"], 1)
+
+    def test_graph_reports_invalid_predicate_independently_of_target(self):
+        record = ConceptRecord(
+            id="EKTA-CON-000104",
+            canonical_name="Known Concept",
+            status="PROPOSED",
+            revision="0.1.0",
+            domains=(),
+            layers=(),
+            knowledge_types=(),
+            aliases=(),
+            source_file="encyclopedia/concepts/known.md",
+            body="",
+            metadata={},
+        )
+        source = ConceptRecord(
+            id="EKTA-CON-000105",
+            canonical_name="Source Concept",
+            status="PROPOSED",
+            revision="0.1.0",
+            domains=(),
+            layers=(),
+            knowledge_types=(),
+            aliases=(),
+            source_file="encyclopedia/concepts/source.md",
+            body="## Relationships\n- UNKNOWN_RELATION: Known Concept\n",
+            metadata={},
+        )
+        graph = build_typed_graph([record, source], {"USES"})
+        edge = next(item for item in graph["edges"] if item["source"] == source.id)
+        self.assertEqual(edge["target"], record.id)
+        self.assertFalse(edge["predicate_valid"])
+        self.assertEqual(edge["status"], "invalid_predicate")
+        self.assertEqual(graph["summary"]["invalid_predicate_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
