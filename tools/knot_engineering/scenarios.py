@@ -93,6 +93,72 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
         and (edge["id"] in failed_edge_set or edge["from"] in failed_node_set)
     }
 
+    join_policies = scenario.get("join_policies", {})
+    if not isinstance(join_policies, dict):
+        raise ValueError("join_policies must be an object keyed by target node id")
+    join_results = []
+    edges_by_id = {edge["id"]: edge for edge in edges}
+    for target_id in sorted(join_policies):
+        if target_id not in node_set:
+            raise ValueError(f"join policy references unknown target node: {target_id}")
+        policy = join_policies[target_id]
+        if not isinstance(policy, dict):
+            raise ValueError(f"join policy for {target_id} must be an object")
+        if set(policy) - {"mode", "required_edge_ids", "quorum"}:
+            raise ValueError(f"join policy for {target_id} contains unsupported fields")
+        mode = policy.get("mode")
+        required = policy.get("required_edge_ids")
+        if mode not in {"ALL", "ANY", "QUORUM"}:
+            raise ValueError(f"join policy for {target_id} has invalid mode")
+        if not isinstance(required, list) or not required:
+            raise ValueError(f"join policy for {target_id} requires non-empty required_edge_ids")
+        if any(not isinstance(edge_id, str) for edge_id in required):
+            raise ValueError(f"join policy for {target_id} edge references must be strings")
+        if len(required) != len(set(required)):
+            raise ValueError(f"join policy for {target_id} has duplicate edge references")
+        unknown = set(required) - edge_set
+        if unknown:
+            raise ValueError(f"join policy for {target_id} references unknown edges: {sorted(unknown)}")
+        wrong_target = [edge_id for edge_id in required if edges_by_id[edge_id]["to"] != target_id]
+        if wrong_target:
+            raise ValueError(f"join policy for {target_id} includes edges targeting another node: {sorted(wrong_target)}")
+
+        if mode == "QUORUM":
+            quorum = policy.get("quorum")
+            if isinstance(quorum, bool) or not isinstance(quorum, int) or not 1 <= quorum <= len(required):
+                raise ValueError(f"join policy for {target_id} quorum must be between 1 and required edge count")
+        else:
+            if "quorum" in policy:
+                raise ValueError(f"join policy for {target_id} may set quorum only in QUORUM mode")
+            quorum = len(required) if mode == "ALL" else 1
+
+        available = sorted(
+            edge_id for edge_id in required
+            if target_id in active_nodes
+            and edges_by_id[edge_id]["from"] in after_set
+            and edge_id not in failed_edge_set
+        )
+        unavailable_inputs = sorted(set(required) - set(available))
+        threshold_met = len(available) >= quorum
+        if not threshold_met or target_id not in active_nodes:
+            join_status = "BLOCKED"
+        elif len(available) == len(required):
+            join_status = "SATISFIED"
+        else:
+            join_status = "DEGRADED"
+        join_results.append({
+            "target_node": target_id,
+            "mode": mode,
+            "status": join_status,
+            "required_edge_ids": sorted(required),
+            "available_edge_ids": available,
+            "unavailable_edge_ids": unavailable_inputs,
+            "required_input_count": len(required),
+            "available_input_count": len(available),
+            "threshold": quorum,
+            "target_failed": target_id not in active_nodes,
+        })
+
     return {
         "scenario_id": str(scenario.get("scenario_id", "unnamed")),
         "status": "ANALYZED",
@@ -104,6 +170,7 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
         "unavailable_nodes": unavailable,
         "newly_unreachable_nodes": sorted(set(unavailable) - failed_node_set),
         "nodes_with_lost_inputs": sorted(lost_input_targets),
+        "join_analysis": join_results,
         "baseline_unreachable_nodes": sorted(all_nodes - baseline_set),
         "execution_authorized": False,
         "probability_model_applied": False,
