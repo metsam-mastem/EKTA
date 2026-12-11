@@ -26,5 +26,8 @@
 | UEIL-SRC-020 | https://www.osha.gov/machine-guarding | Machine safety | Public machine guarding guidance; jurisdiction-specific | RESEARCH_REQUIRED |
 | UEIL-SRC-021 | https://www.nist.gov/pml/owm | Metrology | Measurement traceability and metrology | RESEARCH_REQUIRED |
 | UEIL-SRC-022 | https://www.nist.gov/pml/owm/metric-si/si-units | Units | SI units and conventions | RESEARCH_REQUIRED |
+| UEIL-SRC-023 | https://www.khronos.org/openxr/ | XR / spatial computing | OpenXR interface and runtime interoperability | RESEARCH_REQUIRED |
+| UEIL-SRC-024 | https://developers.meta.com/horizon/ | XR / spatial computing | Meta Horizon developer platform and device-specific SDK boundaries | RESEARCH_REQUIRED |
+| UEIL-SRC-025 | https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API | Web XR | Browser XR API surface and compatibility limits | RESEARCH_REQUIRED |
 
 For each source record exact title, publisher, edition/version, publication date, access date, relevant section, supported claim, source type, license/access terms and limitations. Prefer standards bodies, official vendor documentation, primary research and reproducible tests. Do not copy restricted standards text into EKTA.
