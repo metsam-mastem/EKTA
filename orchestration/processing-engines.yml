@@ -57,7 +57,8 @@
         "status": "PARTIAL",
         "modules": [
           "runtime/ekta_runtime/search.py",
-          "runtime/ekta_runtime/content.py"
+          "runtime/ekta_runtime/content.py",
+          "runtime/ekta_runtime/processing_adapters.py"
         ]
       },
       "risk_class": "LOW",
@@ -470,7 +471,8 @@
         "modules": [
           "schemas/source-record.schema.json",
           "schemas/evidence.schema.json",
-          "schemas/claim.schema.json"
+          "schemas/claim.schema.json",
+          "runtime/ekta_runtime/processing_adapters.py"
         ]
       },
       "risk_class": "LOW",
