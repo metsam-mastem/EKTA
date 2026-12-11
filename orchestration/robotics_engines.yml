@@ -53,14 +53,14 @@ engines:
   - engine_id: "rimf.ai.kinematics-dynamics"
     version: "0.1.0"
     name: "Kinematics & Dynamics Analyzer"
-    status: "proposed"
+    status: "registered"
     modalities: [robot_description, numeric_arrays]
     execution_class: "deterministic_numerical"
     capabilities: [INSPECT, PLAN, TEST]
     permissions: []
     backend_adapters: [pinocchio, roboticstoolbox, scipy]
     network: "deny_by_default"
-    outputs: [kinematics, jacobian, singularity_report, dynamics_report]
+    outputs: [forward_kinematics, jacobian, singularity_report, dynamics_report]
     evidence_required: true
   - engine_id: "rimf.ai.motion-task-planner"
     version: "0.1.0"
