@@ -32,14 +32,14 @@ The repository has useful security design work: default-deny capability language
 - **Evidence:** Both checked-in workflows omitted a top-level `permissions` declaration.
 - **Impact:** Effective token permissions depend on repository/organization defaults and may exceed the read-only needs of validation jobs.
 - **Correction:** Added explicit `permissions: contents: read` to both workflows on the assessment branch.
-- **Verification:** Configuration change committed to the assessment branch; GitHub Actions execution pending.
+- **Verification:** PASS — exact PR head `f91a1028c769096d29db86a20ead2c2a57375e15`; EKTA validation run `48707525227` completed successfully.
 
 ### F-03 — Checkout credentials persisted in the job workspace by default
 - **Severity:** MEDIUM
 - **Evidence:** Workflow checkout steps did not set `persist-credentials: false`.
 - **Impact:** The checkout action may persist the workflow token in local Git configuration for subsequent steps. Validation jobs do not require authenticated Git pushes.
 - **Correction:** Set `persist-credentials: false` for both workflow checkout steps.
-- **Verification:** Configuration change committed to the assessment branch; execution pending.
+- **Verification:** PASS — exact PR head `f91a1028c769096d29db86a20ead2c2a57375e15`; EKTA validation run `48707525227` completed successfully.
 
 ### F-04 — CI jobs had no explicit maximum execution time
 - **Severity:** MEDIUM
@@ -53,8 +53,8 @@ The repository has useful security design work: default-deny capability language
 - **Evidence:** The Python workflow installed editable extras and ran validators/tests but did not run a dependency vulnerability audit. No dependency lockfile was found in the repository tree reviewed.
 - **Impact:** Known vulnerabilities in the resolved environment may not be surfaced by the current validation gate; unconstrained compatible ranges can resolve to different versions over time.
 - **Correction:** Added a `pip-audit` step against the installed CI environment.
-- **Residual:** Dependency lock/constraints and hash verification are still required for reproducible builds. The audit result is pending CI.
-- **Verification:** NOT RUN locally; CI pending.
+- **Residual:** Dependency lock/constraints and hash verification are still required for reproducible builds. The audit covers the installed CI environment, not every optional or future resolution.
+- **Verification:** PASS — exact PR head `f91a1028c769096d29db86a20ead2c2a57375e15`; `pip-audit` reported `No known vulnerabilities found` in run `48707525227`.
 
 ### F-06 — Third-party GitHub Actions are referenced by mutable version tags
 - **Severity:** MEDIUM
@@ -119,11 +119,11 @@ The repository has useful security design work: default-deny capability language
 | Selected security code/tests review | PASS | `security.py`, API/workspace modules, focused tests |
 | Branch-protection mutation | BLOCKED | GitHub connection lacks administration access |
 | Secret/dependency/code scanning alert review | BLOCKED | Alert endpoints unavailable through current connection |
-| Python full test suite | NOT RUN | No repository execution environment in this review |
-| `pip-audit` result | NOT RUN | Awaiting CI on the assessment branch |
-| Rust test suite | NOT RUN | Awaiting CI on the assessment branch |
+| Python full test suite | PASS | EKTA validation run `48707525227` completed successfully on exact PR head |
+| `pip-audit` result | PASS | Run `48707525227`: no known vulnerabilities found in the installed CI environment |
+| Rust test suite | PASS | CESA Rust validation run `48707525457` completed successfully on exact PR head |
 | Runtime penetration testing | NOT RUN | Requires isolated test deployment and approved test plan |
-| Mainline merge | NOT AUTHORIZED | Repository operating contract requires explicit owner authorization |
+| Mainline merge | NOT RUN | Pending maintainer review and owner-side branch-protection/security-alert checks |
 
 ## 7. Acceptance criteria for closure
 
