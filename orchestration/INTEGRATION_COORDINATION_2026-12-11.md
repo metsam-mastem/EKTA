@@ -4,7 +4,7 @@
 **Revision:** 0.3.1  
 **Status:** ACTIVE COORDINATION SNAPSHOT — refresh before each merge decision  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `84f90c7d9d8c7ff78c8dfdc056c42476f5c06b17`
+**Inspected main:** `1437143a965d863783cf622c87c784dfc4764568`
 
 ## 1. Integration objective
 
@@ -61,9 +61,13 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | PR | Scope | Disposition |
 |---|---|---|
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
-| #118 | This coordination refresh | OPEN / DRAFT. Refreshes merged/open PR state and current main SHA. Require exact-head validation before merge. |
+| #118 | This coordination refresh | MERGED. Exact-head EKTA validation passed. |
 
-No other open PRs were returned by the repository's current open-PR search at snapshot time.
+Current open PR set at this snapshot: #7, #121, #122 and #123. Re-fetch exact heads and checks before any merge.
+
+| #121 | Data graph integrity and identity resolution | OPEN / DRAFT; normalize graph identity consistently and validate quoted relationship parsing. |
+| #122 | Semantic integration and relationship integrity | OPEN / DRAFT; converge on the shared normalization contract with #121. |
+| #123 | Processing adapter runtime | OPEN / DRAFT; resolve side-effect declaration and output immutability findings. |
 
 ## 5. Confirmed collision and duplication register
 
@@ -80,6 +84,8 @@ No other open PRs were returned by the repository's current open-PR search at sn
 - #109 / #118 coordination history is resolved by this refreshed snapshot.
 
 ### Remaining coordination gates
+- #121 and #122 must share one Unicode/Persian semantic-key implementation; graph, search and semantic validation must not diverge.
+- #123 must not claim side-effect-free execution for arbitrary in-process adapters and must preserve digest/output consistency.
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
 - Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
 - #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
