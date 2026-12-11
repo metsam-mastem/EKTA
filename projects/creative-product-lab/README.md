@@ -48,6 +48,16 @@ The project is intentionally small-batch and evidence-led. It starts with existi
 - [Unit economics and validation protocol](UNIT_ECONOMICS_AND_VALIDATION.md)
 - [30-day execution plan](EXECUTION_PLAN_30D.md)
 
+### Financial management, accounting and audit
+- [Financial control system](FINANCIAL_CONTROL_SYSTEM.md)
+- [Accounting policy and chart of accounts](ACCOUNTING_POLICY_AND_CHART_OF_ACCOUNTS.md)
+- [Bookkeeping, journal and evidence schema](BOOKKEEPING_JOURNAL_AND_EVIDENCE_SCHEMA.md)
+- [Cash flow, budget and forecast](CASH_FLOW_BUDGET_AND_FORECAST.md)
+- [Costing, pricing and tax control](COSTING_PRICING_AND_TAX_CONTROL.md)
+- [Inventory, fixed assets and depreciation](INVENTORY_FIXED_ASSETS_AND_DEPRECIATION.md)
+- [Internal controls and audit protocol](INTERNAL_CONTROLS_AND_AUDIT.md)
+- [Period close and financial reporting](FINANCIAL_CLOSE_AND_REPORTING.md)
+
 ## EKTA integration
 
 | Concern | Existing authority | CPL usage |
