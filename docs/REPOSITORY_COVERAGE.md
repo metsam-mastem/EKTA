@@ -32,7 +32,7 @@ A future generated report should include:
 - dangling IDs, duplicate IDs, and missing provenance counts;
 - coverage denominator and measurable acceptance threshold.
 
-## Current registry baseline (2026-12-11)\n\nDirect counts from canonical registries: 26 territories, 28 operational domains, 10 layers, 30 knowledge types and 20 relationship predicates. These counts describe independent vocabularies, not a single additive hierarchy. The current generic search and concept graph remain selective projections. See [Data and Graph Integrity Audit](audits/EKTA_DATA_GRAPH_INTEGRITY_AUDIT_2026-12-11.md) for measured defects, limitations and the staged analytics architecture.\n\n## Current registry baseline (2026-12-11)
+## Current registry baseline (2026-12-11)
 
 Direct counts from canonical registries: 26 territories, 28 operational domains, 10 layers, 30 knowledge types and 20 relationship predicates. These are independent vocabularies, not one additive hierarchy. Search and graph remain selective projections. See [Data and Graph Integrity Audit](audits/EKTA_DATA_GRAPH_INTEGRITY_AUDIT_2026-12-11.md) for the measured limits and staged analytics architecture.
 
