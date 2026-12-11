@@ -1,9 +1,10 @@
 # Electronics, Digital Logic & Processor Engineering Atlas
 
-ID: EKTA-ATLAS-EDPA-0001  
+Document ID: EKTA-ATLAS-EDPA-0001  
 Version: 0.1.0  
 Status: PROPOSED / STRUCTURED RESEARCH BASELINE  
 Parent: EKTA  
+Primary integration: Hardware & Embedded Systems Engineering (HES)
 Primary integration: Hardware & Embedded Systems Engineering (HES)
 
 ## Mission
