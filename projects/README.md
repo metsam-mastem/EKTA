@@ -11,3 +11,8 @@
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
 
 ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL capture. Physical Android share-sheet behavior and live provider validation remain NOT RUN.
+
+
+## Additional project
+
+- [CPL — Creative Product Lab](creative-product-lab/README.md): service-first development of low-capital products combining craft, papier-mâché, electronics, embedded software and smart automation. Documentation baseline only; prototypes, customer validation and commercial evidence remain NOT RUN.
