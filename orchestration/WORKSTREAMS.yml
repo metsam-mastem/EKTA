@@ -1,4 +1,4 @@
-registry_version: "1.3.0"
+registry_version: "1.4.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
 updated_at: "2026-12-11"
@@ -212,7 +212,7 @@ workstreams:
     dependencies: []
     outputs: [source_manifest, SHA256_inventory, staged_operating_system_record]
     next: "Recover all 15 source records and verify original hashes first. The source IDs EKTA-CON-000008–000022 collide with canonical IDs; after owner review, propose the next 15 unused canonical IDs after the current allocated range. Transfer and validate the 14 missing records before any promotion."
-    evidence: "Main contains canonical IDs EKTA-CON-000001–000035. PR #7 stages only the Operating System record (1 of 15); its source ID EKTA-CON-000008 collides with Hardware Knowledge Atlas. The manifest lists hashes for all 15 source records, but the other 14 files are absent from the branch and source provenance is empty."
+    evidence: "Main contains canonical IDs EKTA-CON-000001–000035. PR #7 stages only the Operating System record (1 of 15); its source ID EKTA-CON-000008 collides with Hardware Knowledge Atlas. The manifest lists hashes for 15 source records, but the other 14 files are absent from the branch and source provenance is incomplete. Only the #000008 collision is confirmed; the remaining source IDs require individual reconciliation."
     risk: "Do not promote records until ID allocation, source provenance, licensing and hashes are reconciled."
 
   - id: WS-GTCSA
@@ -272,6 +272,34 @@ workstreams:
     evidence: "PR #97 merged as commit 159f518cba1f0b425b64333eef5992cdbe8899cc on 2026-12-11. The SBHAE domain and seven specialist documents are in main; this does not verify physical devices, firmware, protocol adapters or installation."
     risk: "No physical devices, firmware, protocol adapters, installation, certification or product-market validation are implemented or verified."
 
+  - id: WS-EDPA
+    name: "Electronics, Digital Logic and Processor Engineering Atlas"
+    pr: 108
+    source_prs: [108]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR, WS-EID]
+    outputs: [scientific_foundations, electronic_systems, digital_logic, processor_engineering, system_design, verification, standards_register]
+    next: "Maintain the merged EDPA atlas; deepen variant-specific engineering records with primary datasheets and reproducible validation."
+    evidence: "PR #108 merged; EDPA specialist documents and HES/repository-map cross-links are integrated."
+    risk: "Documentation baseline only; physical circuit, processor, timing, power and EMC validation remain NOT_RUN."
+  - id: WS-BAIE
+    name: "Bus Architecture and Interconnect Engineering"
+    pr: 130
+    source_prs: [130]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-EDPA, WS-SEMICONDUCTOR, WS-EID]
+    outputs: [bus_interface_schema, system_bus_model, data_address_power_control_bus, interconnect_topologies, verification_safety, source_register]
+    next: "Maintain the bus architecture extension; add protocol-specific implementations only with revision-pinned sources and executable conformance tests."
+    evidence: "PR #130 merged as commit 16b201f1ac620f8a640941e67b36b3ef0a179642; exact-head CI run 48710027930 passed."
+    risk: "Atlas and schema only; no physical bus implementation, electrical validation, protocol interoperability test or hardware safety certification is claimed."
   - id: WS-DGI
     name: "Data Graph Integrity and Repository Analytics"
     pr: 121
@@ -284,7 +312,7 @@ workstreams:
     dependencies: []
     outputs: [alias_collision_resolution, graph_integrity_metrics, repository_analytics_engine, domain_territory_coverage, corpus_inventory, audit_report, regression_tests]
     next: "Converge graph and analytics label identity with the shared EKTA Unicode/Persian normalizer; validate quoted-target parsing; pass exact-head CI and verify all coverage denominators."
-    evidence: "PR #121 is based on main 1437143a965d863783cf622c87c784dfc4764568. It adds multi-candidate alias resolution, separate predicate/target states, domain-territory completeness, deterministic repository analytics and coverage metrics. Latest head changed during review; exact-head CI is pending. Review still requires shared normalization parity."
+    evidence: "PR #121 latest reviewed head is 338b6cae5223502e4d58625257ff8e6c6dda4c18. It adds multi-candidate alias resolution, separate predicate/target states, domain-territory completeness, deterministic repository analytics, coverage metrics and a shared Unicode normalizer used by search and graph. The prior exact-head test run failed because two relationship fixtures contained escaped rather than real line breaks; fixtures were corrected and a fresh exact-head CI run is required."
     risk: "Analytics covers canonical concepts and the selective document index, not every tracked file or artifact. Graph edge provenance is not yet evidence-grade; no complete repository graph or semantic corpus coverage is claimed."
   - id: WS-SII
     name: "Semantic Integration and Relationship Integrity"
@@ -298,22 +326,22 @@ workstreams:
     dependencies: [WS-DGI]
     outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
     next: "Reuse the shared graph/search semantic normalizer; preserve separate concept and traceability predicate vocabularies; rerun exact-head CI after WS-DGI normalization is aligned."
-    evidence: "PR #127 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI passed on head e6100aa09a88e5363ac5ac3651da038573108636. Review remains pending because semantic_key still duplicates graph/search normalization."
+    evidence: "PR #127 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI passed on head e6100aa09a88e5363ac5ac3651da038573108636. It still duplicates graph/search normalization and must be rebased to consume the shared normalizer after WS-DGI is integrated."
     risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
   - id: WS-PAR
     name: "Processing Adapter Runtime"
-    pr: 123
-    source_prs: [123]
-    branch: "integration/processing-adapter-runtime-mainline"
-    status: BLOCKED
+    pr: 125
+    source_prs: [125]
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: processing-runtime
     owner_gate: true
     dependencies: []
     outputs: [adapter_registry, processing_result_envelope, provenance_event, result_schema, adapter_tests, execution_boundary]
-    next: "Reopen on a current-main branch after the result schema accepts declared side_effects, undeclared adapter effects fail closed, and output digest immutability tests pass."
-    evidence: "PR #123 was closed without merge after review. The branch contains an output snapshot improvement and boundary validation, but the result schema still fixes side_effects=false while runtime custom adapters may report true; adapter declarations are not yet mandatory."
-    risk: "In-process adapters execute trusted Python code and are not sandboxed. No network, subprocess, persistence, hardware I/O or physical actuation is authorized by this increment."
+    next: "Maintain the merged adapter runtime; add new adapters only through explicit allow-list registration, version/risk/execution-mode checks and exact-head tests."
+    evidence: "PR #125 merged into main as commit d8afbe9e24dfe2331b96972dc4a1971870e06c65. Exact-head CI passed after engine-ID validation, adapter-version matching, source-reference typing, detached output snapshot serialization and side-effect declaration reporting."
+    risk: "Bundled adapters are pure in-process transformations. Custom adapters are trusted Python code, not sandboxed; side_effects is descriptive, not enforcement. Provenance events are returned, not durably persisted."
   - id: WS-REF-COV
     name: "Cross-Domain Reference Coverage"
     pr: 128
@@ -340,5 +368,5 @@ workstreams:
     dependencies: []
     outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model]
     next: "Rebase onto current main, add schema-validity tests and valid/invalid assessment fixtures, and declare the new assessment ID namespace before creating records."
-    evidence: "PR #129 adds an assurance protocol and JSON Schema; its CI passed, but its base d8afbe9e24dfe2331b96972dc4a1971870e06c65 is 18 commits ahead of main and carries the unmerged processing-adapter stack."
+    evidence: "PR #129 adds an assurance protocol and JSON Schema; its recorded CI passed. Its base d8afbe9e24dfe2331b96972dc4a1971870e06c65 predates the BAIE merge by one mainline commit; rebase and schema-validity fixtures remain required."
     risk: "Specification and schema only; no existing source, claim, dataset or engineering record has been assessed or promoted by this PR."
