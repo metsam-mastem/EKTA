@@ -63,11 +63,12 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
 | #118 | This coordination refresh | MERGED. Exact-head EKTA validation passed. |
 
-Current open PR set at this snapshot: #7, #121, #122 and #123. Re-fetch exact heads and checks before any merge.
+Current open PR set at this snapshot: #7, #121, #122, #123 and #124. Re-fetch exact heads and checks before any merge.
 
 | #121 | Data graph integrity and identity resolution | OPEN / DRAFT; normalize graph identity consistently and validate quoted relationship parsing. |
 | #122 | Semantic integration and relationship integrity | OPEN / DRAFT; converge on the shared normalization contract with #121. |
 | #123 | Processing adapter runtime | OPEN / DRAFT; resolve side-effect declaration and output immutability findings. |
+| #124 | Workstream registry and coordination refresh | OPEN / DRAFT; validates the current orchestration registry and active-PR inventory. |
 
 ## 5. Confirmed collision and duplication register
 
