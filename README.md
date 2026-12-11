@@ -25,6 +25,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای نقشه واحد معماری، مرزبندی زیرسامانه‌ها، قرارداد ساختار مخزن و قواعد یکپارچه‌سازی، از [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) شروع کنید. [EKTA Engineering Fabric](architecture/engineering-fabric/README.md) قراردادهای مشترک اتصال زیرسامانه‌ها را تعریف می‌کند؛ این لایه جایگزین Runtime یا رجیستری‌های تخصصی نیست. نقشه ماشین‌خوان در [Repository Integration Map](docs/REPOSITORY_INTEGRATION_MAP.yml)، محدودیت پوشش جست‌وجو و گراف در [Repository Coverage](docs/REPOSITORY_COVERAGE.md)، و قواعد عامل‌ها در [AGENTS.md](AGENTS.md) نگهداری می‌شوند.
 
+## Project Management and Control System (PMCS)
+
+PMCS provides evidence-based project lifecycle control and non-compensatory evaluation on top of UPDS, orchestration, YEKSOO and GitHub records. Start with [PMCS architecture](docs/PROJECT_CONTROL/README.md) and its [control/evaluation protocol](docs/PROJECT_CONTROL/CONTROL_AND_EVALUATION_PROTOCOL.md). V0.1 is read-only and does not approve, merge, deploy or mutate issues automatically.
+
 ## Invention Factory
 
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
