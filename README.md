@@ -556,3 +556,8 @@ ICI now includes an installable local PWA Share Target at `/ici/` for capturing 
 ## PESA — Power Electronics & Supply Engineering Atlas
 
 PESA is an HES specialization covering power-conversion science, topology selection, magnetics, control, simulation, measurement, verification and repair. Start with [PESA documentation](docs/HARDWARE_ENGINEERING/POWER_SUPPLY/README.md). The first calculator provides idealized first-order buck estimates only; it is not a validated design or safety approval.
+
+
+## Connected independent engineering projects
+
+EKTA may connect independently governed engineering projects through exact-commit Git submodules. Their source histories, product identities and licenses remain separate. The 3DCAP source pointer is at `integrations/3dcap`; see [External Project Integrations](integrations/README.md) and the [3DCAP integration dossier](docs/integrations/3DCAP_INTEGRATION.md). Initialize it with `git submodule update --init --recursive`. A source pin does not grant reuse or redistribution rights.
