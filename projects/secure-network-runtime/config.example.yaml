@@ -1,0 +1,40 @@
+schema_version: "1.0"
+runtime:
+  platform: android
+  tunnel_adapter: wireguard
+  reconnect:
+    enabled: true
+    initial_delay_seconds: 2
+    max_delay_seconds: 60
+    max_attempts: 8
+    jitter_percent: 25
+  health:
+    handshake_max_age_seconds: 180
+    probe_timeout_seconds: 5
+    consecutive_failures_before_degraded: 2
+policy:
+  mode: full_tunnel
+  fail_closed: false
+  ipv4: tunnel
+  ipv6: tunnel_or_block
+  dns: tunnel
+endpoints:
+  - id: eu-primary
+    label: Primary endpoint
+    type: wireguard
+    address: vpn.example.invalid:51820
+    public_key: REPLACE_WITH_SERVER_PUBLIC_KEY
+    allowed_ips:
+      - 0.0.0.0/0
+      - ::/0
+    private_key_ref: android-keystore://esnr/eu-primary
+  - id: eu-secondary
+    label: Secondary endpoint
+    type: wireguard
+    address: backup.example.invalid:51820
+    public_key: REPLACE_WITH_BACKUP_SERVER_PUBLIC_KEY
+    allowed_ips:
+      - 0.0.0.0/0
+      - ::/0
+    private_key_ref: android-keystore://esnr/eu-secondary
+# This file is illustrative. Do not put real keys, credentials, or provider profiles here.
