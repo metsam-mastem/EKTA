@@ -18,3 +18,5 @@ ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL ca
 ## Additional project
 
 - [CPL — Creative Product Lab](creative-product-lab/README.md): service-first development of low-capital products combining craft, papier-mâché, electronics, embedded software and smart automation. Documentation baseline only; prototypes, customer validation and commercial evidence remain NOT RUN.
+
+- [JARYAN Workstation](jaryan-workstation/README.md): Local-first engineering workstation delivered through shared contracts across Web, Android, Linux Runtime and a parallel OS track. MVP foundation includes a loopback-only workspace API and Web console; Android packaging, process/container/MCP adapters and OS deployment remain planned or blocked.
