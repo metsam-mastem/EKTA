@@ -10,7 +10,7 @@
 | Intended runtime | 30 seconds, 1920×1080, 30 fps, 900 frames |
 | Primary source | GitHub Innovation Graph |
 | Dataset license | CC0-1.0 (upstream dataset) |
-| EKTA implementation status | Specification committed; dataset extraction, analysis, animation and render are not yet complete |
+| EKTA implementation status | Source-derived datasets and animation implementation committed; runtime tests, MP4 render and media QA remain not run |
 
 ## 1. Purpose
 
@@ -182,7 +182,7 @@ No API key or paid data source is required by the documented public dataset work
 | Animation source | `COMMITTED / NOT RUN` | Renderer and FFprobe verifier committed |
 | MP4 render and QA | `NOT_RUN` | Depends on animation source |
 
-**No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to run the committed dataset and rendering scripts in a Python + FFmpeg runtime, then retain the verification report with the MP4.
+**No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to run the unit tests and rendering pipeline in a Python + FFmpeg runtime, then retain the verification report with the MP4.
 
 ## 10. References
 
@@ -261,7 +261,7 @@ The extraction and ranking results were computed from the retrieved source range
 | Motion graphics source | `COMMITTED / NOT RUN` | `scripts/render_animation.py` |
 | 900-frame MP4 render and QA | `NOT RUN` | Next stage |
 
-The next gate is to implement the animation source against the committed Top-10 CSV, then render and verify exactly 900 frames at 30 fps. No MP4 is claimed as delivered.
+The animation source is committed and consumes the complete Q4 series CSV. The next gate is runtime testing, followed by rendering and FFprobe verification. No MP4 is claimed as delivered.
 
 
 ### 12.4 Complete series for interpolation
@@ -291,3 +291,23 @@ python scripts/verify_render.py
 ```
 
 The build script downloads the source at the pinned commit. The render script consumes the committed Q4 series CSV. The verification script must pass before the MP4 is marked `PASS` or distributed.
+
+
+## 15. Engineering validation added (2026-12-11)
+
+A regression test module now covers:
+- six-year Q4 input coverage;
+- rejection of non-Q4 observations;
+- duplicate `(year, language)` keys;
+- negative reported counts;
+- annual transition boundaries and smoothstep midpoint behavior.
+
+The renderer's CSV loader now validates quarter, numeric fields, non-negative counts, non-empty language labels, and duplicate year-language keys before animation. This closes a prior silent-overwrite risk in which duplicate rows could replace one another in memory.
+
+Run the focused suite from this project directory:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Runtime execution has not been performed in this environment. Therefore the tests are **committed / NOT RUN**, not PASS. MP4 rendering and FFprobe acceptance remain **NOT RUN**.
