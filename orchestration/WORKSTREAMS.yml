@@ -1,4 +1,4 @@
-registry_version: "1.5.0"
+registry_version: "1.6.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
 updated_at: "2026-12-11"
@@ -360,15 +360,15 @@ workstreams:
     name: "Reference and Engineering Assurance"
     pr: 138
     source_prs: [138]
-    branch: "integration/reference-assurance-final"
-    status: CI_PENDING
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: assurance-governance
     owner_gate: true
     dependencies: [WS-DGI, WS-SII]
     outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model, regression_tests]
-    next: "Pass exact-head CI; verify schema fixtures for NOT_ASSESSED/null-score and ASSESSED/integer-score; then review maturity and evidence semantics."
-    evidence: "PR #138 replaces the superseded #129 and #135 drafts; the schema and tests are present, but exact-head CI is pending."
+    next: "Maintain the assurance protocol; apply it to source and engineering records only through separately scoped assessments with claim-level evidence."
+    evidence: "PR #138 merged as commit ca08c9706fed59d6544fea37bf795a115fdfb979. Exact-head CI passed, including NOT_ASSESSED/null-score and ASSESSED/integer-score schema tests."
     risk: "Specification and schema only; no existing source, claim, dataset or engineering record has been assessed or promoted by this PR."
   - id: WS-PMCS
     name: "Project Management, Control and Evaluation System"
@@ -388,27 +388,27 @@ workstreams:
     name: "Context and Meta-Context Architecture"
     pr: 136
     source_prs: [136]
-    branch: "integration/darbast-context-mainline"
-    status: CI_PENDING
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: context-architecture
     owner_gate: true
     dependencies: [WS-UPDS, WS-SII]
     outputs: [context_model, meta_context_schema, provenance_contract, scope_resolution, contradiction_resolution]
-    next: "Pass exact-head CI and define read/write permissions, retention and deletion semantics before any runtime implementation."
-    evidence: "PR #136 is a current-mainline replacement for the superseded #132 draft; exact-head CI is pending."
+    next: "Maintain the architecture specification; define read/write permissions, retention and deletion semantics before any runtime implementation."
+    evidence: "PR #136 merged as commit 784edd0623346b6c6a3f810e89f8208500905aaf. Exact-head CI passed; the deliverable remains an architecture specification."
     risk: "Specification only; no persistent memory engine or automatic context mutation is claimed."
   - id: WS-EXEC
     name: "Executable Knowledge Capability Catalog"
     pr: 137
     source_prs: [137]
-    branch: "integration/executable-knowledge-catalog-mainline"
-    status: CI_PENDING
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: processing-runtime
     owner_gate: true
     dependencies: [WS-PAR, WS-DGI, WS-SII]
     outputs: [capability_catalog, catalog_schema, validator, tests]
-    next: "Pass exact-head CI; keep catalog registration separate from permission, authorization and execution."
-    evidence: "PR #137 is a current-mainline replacement for the superseded #134 draft; exact-head CI is pending."
+    next: "Maintain the capability catalog; keep registration separate from permission, authorization and execution."
+    evidence: "PR #137 merged as commit fc7025f512fdd4a4fdaf7747694cf4368289ef45. Exact-head CI passed; registration does not grant execution permission."
     risk: "Catalog and validation only; no arbitrary code execution, external provider, deployment, device I/O or actuation is enabled."
