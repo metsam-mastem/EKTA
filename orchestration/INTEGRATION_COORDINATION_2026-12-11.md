@@ -63,12 +63,15 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
 | #118 | This coordination refresh | MERGED. Exact-head EKTA validation passed. |
 
-Current open PR set at this snapshot: #7, #121, #122, #123 and #124. Re-fetch exact heads and checks before any merge.
+Current open PR set at this snapshot: #7, #121, #124, #127, #128 and #129. Re-fetch exact heads and checks before any merge.
 
 | #121 | Data graph integrity and identity resolution | OPEN / DRAFT; normalize graph identity consistently and validate quoted relationship parsing. |
-| #122 | Semantic integration and relationship integrity | OPEN / DRAFT; converge on the shared normalization contract with #121. |
-| #123 | Processing adapter runtime | OPEN / DRAFT; resolve side-effect declaration and output immutability findings. |
-| #124 | Workstream registry and coordination refresh | OPEN / DRAFT; validates the current orchestration registry and active-PR inventory. |
+| #122 | Earlier semantic validator attempt | CLOSED / NOT MERGED; superseded by #127. |
+| #123 | Processing adapter runtime | CLOSED / NOT MERGED; blocked on schema/runtime side-effect agreement. |
+| #124 | Workstream registry and coordination refresh | OPEN; validates current orchestration registry and active-PR inventory. |
+| #127 | Semantic integration and relationship integrity | OPEN / DRAFT; exact-head CI passed; shared normalization review remains. |
+| #128 | Cross-domain reference coverage | OPEN / DRAFT; CI failed on missing class-D security coverage and missing canonical-domain crosswalk. |
+| #129 | Reference and Engineering Assurance | OPEN / DRAFT; CI passed but base is a non-main processing-adapter stack. |
 
 ## 5. Confirmed collision and duplication register
 
@@ -85,8 +88,10 @@ Current open PR set at this snapshot: #7, #121, #122, #123 and #124. Re-fetch ex
 - #109 / #118 coordination history is resolved by this refreshed snapshot.
 
 ### Remaining coordination gates
-- #121 and #122 must share one Unicode/Persian semantic-key implementation; graph, search and semantic validation must not diverge.
-- #123 must not claim side-effect-free execution for arbitrary in-process adapters and must preserve digest/output consistency.
+- #121 and #127 must share one Unicode/Persian semantic-key implementation; graph, search, analytics and semantic validation must not diverge.
+- #123 is closed without merge; its replacement must not claim side-effect-free execution for arbitrary in-process adapters and must preserve digest/output consistency.
+- #128 must complete the class-D and canonical-domain crosswalk gates.
+- #129 must be rebased to main and schema-tested before merge.
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
 - Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
 - #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
