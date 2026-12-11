@@ -1,7 +1,7 @@
 # Repository Search and Graph Coverage Contract
 
 **Status:** PROPOSED  
-**Updated:** 2026-12-08  
+**Updated:** 2026-12-11  
 **Machine-readable companion:** [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml)
 
 ## Search coverage
@@ -32,7 +32,7 @@ A future generated report should include:
 - dangling IDs, duplicate IDs, and missing provenance counts;
 - coverage denominator and measurable acceptance threshold.
 
-## Expansion policy
+## Current registry baseline (2026-12-11)\n\nDirect counts from canonical registries: 26 territories, 28 operational domains, 10 layers, 30 knowledge types and 20 relationship predicates. These counts describe independent vocabularies, not a single additive hierarchy. The current generic search and concept graph remain selective projections. See [Data and Graph Integrity Audit](audits/EKTA_DATA_GRAPH_INTEGRITY_AUDIT_2026-12-11.md) for measured defects, limitations and the staged analytics architecture.\n\n## Expansion policy
 
 Do not expand indexed roots blindly. Before adding a root, define:
 - whether it contains generated, binary, private, or secret-bearing files;
