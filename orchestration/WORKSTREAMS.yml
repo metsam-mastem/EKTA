@@ -1,7 +1,7 @@
-registry_version: "1.1.0"
+registry_version: "1.2.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
-updated_at: "2026-12-02"
+updated_at: "2026-12-11"
 policy:
   canonical_writes: "single-writer; isolated branches; exact-head CI and review evidence required"
   merge_policy: "Merge only after exact-head CI, scope and security review; owner gate applies to canonical taxonomy, licensing, and governance changes."
@@ -211,8 +211,8 @@ workstreams:
     owner_gate: true
     dependencies: []
     outputs: [source_manifest, SHA256_inventory, staged_operating_system_record]
-    next: "Resolve EKTA-CON-000008 collision with the canonical Hardware Knowledge Atlas, assign a new immutable ID only after owner review, then transfer and verify the remaining 14 records."
-    evidence: "Main already contains EKTA-CON-000008-hardware-knowledge-atlas.md; PR #7 stages the Operating System concept as EKTA-CON-000008-operating-system.md. Same stable ID cannot identify two concepts; 14 records remain untransferred."
+    next: "Recover all 15 source records and verify original hashes first. The source IDs EKTA-CON-000008–000022 collide with canonical IDs; after owner review, propose unused canonical IDs EKTA-CON-000036–000050. Transfer and validate the 14 missing records before any promotion."
+    evidence: "Main contains canonical IDs EKTA-CON-000001–000035. PR #7 stages only the Operating System record (1 of 15); its source ID EKTA-CON-000008 collides with Hardware Knowledge Atlas. The manifest lists hashes for all 15 source records, but the other 14 files are absent from the branch and source provenance is empty."
     risk: "Do not promote records until ID allocation, source provenance, licensing and hashes are reconciled."
 
   - id: WS-GTCSA
@@ -261,13 +261,56 @@ workstreams:
     name: "Smart Home and Building Automation Engineering"
     pr: 97
     source_prs: [97]
-    branch: "feat/hes-smart-building-automation-atlas"
-    status: REVIEW_PENDING
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: hardware-knowledge
     owner_gate: true
     dependencies: [WS-SEMICONDUCTOR, WS-EID]
     outputs: [domain_taxonomy, system_architecture, module_catalog, protocol_matrix, safety_verification_requirements, implementation_roadmap, primary_source_register]
-    next: "Complete exact-head CI and owner review; then define a read-only local device inventory pilot and select exact low-voltage hardware only after datasheet and safety review."
-    evidence: "PR #97 adds the SBHAE domain under HES, seven specialist documents and taxonomy mapping. Documentation, identifier-integrity and EID/taxonomy validators passed on head fbeec1a744b054022b00d272834a74e559de381c; remaining full CI checks are pending."
+    next: "Maintain the merged SBHAE atlas; define a read-only local device inventory pilot and select exact low-voltage hardware only after datasheet and safety review."
+    evidence: "PR #97 merged as commit 159f518cba1f0b425b64333eef5992cdbe8899cc on 2026-12-11. The SBHAE domain and seven specialist documents are in main; this does not verify physical devices, firmware, protocol adapters or installation."
     risk: "No physical devices, firmware, protocol adapters, installation, certification or product-market validation are implemented or verified."
+
+  - id: WS-DGI
+    name: "Data Graph Integrity and Identity Resolution"
+    pr: 121
+    source_prs: [121]
+    branch: "audit/data-graph-integrity-current-main-2026-12-11"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: knowledge-integrity
+    owner_gate: true
+    dependencies: []
+    outputs: [alias_collision_resolution, graph_integrity_metrics, domain_territory_coverage, audit_report, regression_tests]
+    next: "Converge graph identity resolution with the shared EKTA Unicode/Persian normalizer; fix quoted-target parsing; refresh audit evidence and pass exact-head CI."
+    evidence: "PR #121 is based on main 1437143a965d863783cf622c87c784dfc4764568. It adds multi-candidate alias resolution, separate predicate/target states, territory-domain coverage validation and documentation count checks. Exact-head CI is in progress; review identified a normalization mismatch and a quoted-target parser/test discrepancy."
+    risk: "Graph scope remains canonical concepts only. Edge provenance is not yet evidence-grade; no repository-wide graph or complete semantic corpus coverage is claimed."
+  - id: WS-SII
+    name: "Semantic Integration and Relationship Integrity"
+    pr: 122
+    source_prs: [122]
+    branch: "feat/semantic-integrity-integration-v0.1.1"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: semantic-validation
+    owner_gate: true
+    dependencies: [WS-DGI]
+    outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
+    next: "Reuse the shared graph/search semantic normalizer; preserve separate concept and traceability predicate vocabularies; pass exact-head CI after WS-DGI normalization is aligned."
+    evidence: "PR #122 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI is in progress. Review identified duplicated normalization logic relative to graph/search; integration depends on one shared comparison contract."
+    risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
+  - id: WS-PAR
+    name: "Processing Adapter Runtime"
+    pr: 123
+    source_prs: [123]
+    branch: "integration/processing-adapter-runtime-mainline"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: []
+    outputs: [adapter_registry, processing_result_envelope, provenance_event, result_schema, adapter_tests, execution_boundary]
+    next: "Make side-effect metadata truthful, detach/freeze output from the digest source, validate all boundary types, then pass focused and full exact-head CI."
+    evidence: "PR #123 ports the bounded adapter runtime onto current main and adds regression tests. Exact-head CI is in progress; review found side_effects is still hard-coded false for caller-supplied adapters and result.output remains mutable after hashing."
+    risk: "In-process adapters execute trusted Python code and are not sandboxed. No network, subprocess, persistence, hardware I/O or physical actuation is authorized by this increment."
