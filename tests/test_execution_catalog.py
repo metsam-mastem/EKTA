@@ -102,6 +102,23 @@ def test_validator_rejects_schema_missing_required_fields(tmp_path):
     assert "schema_validation" in result.stdout
 
 
+
+def test_unmapped_capability_requires_explicit_scope_and_no_taxonomy_ids(tmp_path):
+    catalog = write_fixture(tmp_path)
+    payload = json.loads(catalog.read_text())
+    entry = payload["entries"][0]
+    entry["canonical_domain_ids"] = []
+    entry["canonical_territory_ids"] = []
+    entry["mapping_status"] = "UNMAPPED"
+    entry["unmapped_scope"] = ["No canonical taxonomy mapping exists yet"]
+    catalog.write_text(json.dumps(payload), encoding="utf-8")
+    schema = json.loads((tmp_path / "schemas" / "execution-capability-catalog.schema.json").read_text())
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    assert list(validator.iter_errors(payload)) == []
+    result = run_validator(tmp_path, catalog)
+    assert result.returncode == 0
+
+
 def test_duplicate_capability_ids_fail(tmp_path):
     entry = {
         "id": "EKTA-CAP-0001", "title": "Engine",
