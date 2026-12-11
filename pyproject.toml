@@ -23,6 +23,7 @@ security = ["cryptography>=50.0.0,<51.0"]
 [project.scripts]
 ekta = "ekta_runtime.cli:main"
 jaf = "ekta_runtime.android_forge:main"
+jaryan-workstation = "ekta_runtime.jaryan_workstation:main"
 ici-mcp = "ekta_runtime.instagram_mcp:main"
 
 [tool.setuptools]
