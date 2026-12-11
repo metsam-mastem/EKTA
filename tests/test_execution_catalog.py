@@ -30,6 +30,7 @@ def write_fixture(tmp_path: Path, *, entries=None):
             "canonical_domain_ids": ["software-engineering"],
             "canonical_territory_ids": ["software-engineering"],
             "mapping_status": "MAPPED",
+            "unmapped_scope": [],
             "status": "IMPLEMENTED",
             "implementation": "runtime/engine.py",
             "interface": {"kind": "python-module", "target": "engine"},
