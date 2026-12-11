@@ -566,3 +566,8 @@ EKTA may connect independently governed engineering projects through exact-commi
 ## Robotics & Intelligent Manufacturing Factory
 
 RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, production and AI processing domain. Start with [RIMF domain index](docs/ROBOTICS_MANUFACTURING_FACTORY/README.md), [AI processing engine architecture](docs/ROBOTICS_MANUFACTURING_FACTORY/AI_PROCESSING_ENGINES.md) and [implementation roadmap](docs/ROBOTICS_MANUFACTURING_FACTORY/ROADMAP.md). The engine registry and plan-only coordinator are experimental foundations; physical actuation and model execution are not enabled.
+
+
+## CAEA — Creative Arts & Engineering Atlas
+
+The additive [Creative Arts & Engineering Atlas](docs/CREATIVE_ARTS_ATLAS/README.md) extends UKA-06 with the seven traditional arts, contemporary and applied disciplines, mathematical foundations, aesthetics and criticism, artistic practice, materials, production, conservation, research provenance and rights controls. It cross-links existing EKTA specialist domains rather than duplicating their technical taxonomies. The package is a proposed architecture and research baseline; exhaustive content population and runtime features are not claimed.
