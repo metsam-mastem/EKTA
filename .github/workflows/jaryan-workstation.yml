@@ -31,3 +31,22 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+      - name: Build wheel
+        run: python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Verify packaged Web assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = next(Path("dist").glob("*.whl"))
+          with ZipFile(wheel) as archive:
+              names = set(archive.namelist())
+          required = {
+              "jaryan_workstation/web/index.html",
+              "jaryan_workstation/web/app.js",
+          }
+          missing = required - names
+          if missing:
+              raise SystemExit(f"Missing wheel assets: {sorted(missing)}")
+          print("Wheel Web assets: PASS")
+          PY
