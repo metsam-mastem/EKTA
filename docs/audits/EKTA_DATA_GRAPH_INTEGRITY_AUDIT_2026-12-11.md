@@ -160,29 +160,34 @@ Every metric must state its denominator, source revision, filters, exclusions an
 |---|---|---|
 | GitHub repository and open PR inspection | PASS | Live repository metadata and PR search |
 | Taxonomy registry entry counts | PASS | Direct inspection of canonical YAML registries |
-| Domain-to-territory mapping completeness validator and regression test | NOT RUN | Implemented in `tools/validate_docs.py` and `tests/test_tools.py`; exact-head CI pending |
+| Domain-to-territory mapping completeness validator and regression test | NOT RUN | Implemented in `tools/validate_docs.py` and `tests/test_tools.py`; current exact-head CI is running |
 | Search coverage inspection | PASS | `runtime/ekta_runtime/search.py`, `docs/REPOSITORY_COVERAGE.md` |
 | Graph resolution defect inspection | PASS | `runtime/ekta_runtime/graph.py` |
-| Alias collision regression tests authored | NOT RUN | Added to `tests/test_tools.py`; exact-head CI pending |
-| Full repository analytics generation | NOT RUN | Requires running the repository toolchain against a clean checkout |
-| Full graph export and edge metrics | NOT RUN | No generated graph output was available in this audit |
+| Alias collision and Unicode-normalization regression tests | NOT RUN | Added to `tests/test_tools.py` and `tests/test_analytics.py`; current exact-head CI is running |
+| Deterministic analytics projection generation | NOT RUN | Added to CI with revision pinning and artifact upload; current exact-head run is in progress; metrics still require human review |
+| Typed graph export and edge metrics | NOT RUN | Added to CI with revision pinning and artifact upload; current exact-head run is in progress |
 | Corpus-wide semantic duplicate analysis | NOT RUN | Requires a measured run and review of candidate clusters |
 
 ## 10. Active integration queue observed
 
-- PR #116: bounded processing adapter runtime; Draft. It is a separate active implementation and must retain its scope and exact-head CI gate.
-- PR #120 and #119: earlier attempts at this audit change set; both are based on stale mainline revisions and are superseded by this current-main branch.
-- PR #7: archive intake; Draft / BLOCKED. Current PR evidence reports 1 of 15 source records transferred, a collision on `EKTA-CON-000008`, empty source metadata, incomplete validation and a branch 217 commits behind. Preserve original bytes and hashes; do not merge or renumber.
+Current mainline snapshot: 1437143a965d863783cf622c87c784dfc4764568. Current open PR inventory at the time of this revision: #7, #121, #124, #127, #128 and #129.
 
-These PRs must be refreshed against current main and revalidated on their exact heads before merge. This audit branch does not merge or close them.
+- **PR #121:** current data-graph integrity and repository-analytics increment; exact-head CI in progress. Scope includes shared Unicode normalization, graph ambiguity states, taxonomy crosswalk checks and deterministic read-only analytics.
+- **PR #127:** semantic relationship integrity validator; exact-head CI passed on its current head, but integration review requires it to reuse the shared normalizer introduced in #121.
+- **PR #128:** source coverage discovery matrix; CI currently fails on missing class-D security coverage and missing canonical-domain/territory crosswalk. Keep open until both are corrected.
+- **PR #124:** workstream registry and coordination refresh; exact-head validation pending after latest registry updates.
+- **PR #129:** reference and engineering assurance schema; CI passed, but its base is a non-main processing-adapter stack and it lacks dedicated schema fixtures. Rebase before merge.
+- **PR #7:** archive intake; Draft / BLOCKED. Only 1 of 15 source records is staged; EKTA-CON-000008 collides with the canonical Hardware Knowledge Atlas ID; source metadata is empty and the branch is stale. Preserve original bytes and hashes; do not merge or renumber.
+
+Earlier attempts #116, #119, #122 and #123 were closed without merge and are superseded by current branches or remain blocked. Re-fetch exact heads and checks before any merge decision. This audit branch does not merge or close them.
 
 ## 11. Acceptance gates for the next implementation increment
 
 - [ ] Exact-head CI passes for graph ambiguity tests and existing graph tests.
 - [ ] Registry-count validation derives counts from canonical YAML rather than duplicated prose.
-- [ ] Alias collisions are surfaced in a repository-wide identity report.
+- [ ] Alias collisions are surfaced in a repository-wide identity report using the shared Unicode/Persian normalization helper across search, graph and analytics.
 - [ ] Every graph edge has traceable provenance or an explicit missing-provenance state.
-- [ ] A deterministic corpus inventory reports counts by root and record family.
+- [ ] A deterministic corpus inventory reports counts by root and record family, with explicit selective-index exclusions.
 - [ ] Search and graph coverage receipts are generated from the same source revision.
 - [ ] No destructive deduplication, ID renumbering, bulk moves or unreviewed taxonomy changes.
 - [ ] No vector database or hosted data service is added before baseline quality and retrieval evaluation.
