@@ -168,3 +168,16 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Integrated navigation from repository README and UKA.
 - Status: documentation and research architecture only; no exhaustive corpus, validated theory, runtime/API/frontend implementation, physical studio qualification or commercial validation is claimed.
 - Acceptance pending: documentation/link validation, repository CI, taxonomy and identifier integrity, and PR review.
+
+
+---
+
+## Additive workstream — CAEA Sonic Production Lab — 2026-12-11
+
+- Branch: `feat/sonic-production-lab-v0.1`; base: `main`.
+- Added `docs/CREATIVE_ARTS_ATLAS/SONIC_PRODUCTION/` with architecture, manual production workflow, prompt library, product/commercialization hypotheses and primary-source register.
+- Linked the workstream from the CAEA index. The package is documentation-only and reuses CAEA's existing sonic/music arts scope.
+- Provider research records the current Eleven Music model guidance, API duration bounds, Audio Reference behavior and the announced `music_v1` deprecation date. Provider/plugin capabilities remain distinct.
+- Plugin generation preflight on 2026-12-11 was BLOCKED by insufficient integration credits (reported USD 1.00 balance; USD 2.00 minimum). No audio was generated.
+- Verification: GitHub file creation/update responses confirm the branch writes; repository CI and local markdown/link validation have NOT RUN. No runtime adapter or commercial validation is claimed.
+- Next gate: inspect PR diff, run repository documentation checks/CI, then review rights and operational boundaries before considering merge.
