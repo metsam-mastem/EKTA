@@ -217,3 +217,10 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` — scientific foundations, circuit/electronic systems, digital logic, computer/processor engineering, system design, verification, standards and execution roadmap.
 - EDPA is an additive knowledge atlas. HES owns integrated hardware/embedded lifecycle; Semiconductor Atlas owns device and processor part-family records; EID owns component identification; PESA owns detailed power conversion; UEIL owns laboratory deployment and execution boundaries.
 - EDPA reuses existing EKTA taxonomy, stable identifiers, source/evidence model and graph. It does not create a duplicate component registry or standards text repository.
+
+
+## Scientific & Engineering Systems Atlas
+
+- `docs/SCIENTIFIC_ENGINEERING_ATLAS/` — cross-disciplinary coverage, laboratory architecture, toolchain crosswalk and phased implementation roadmap.
+- Reuses the existing canonical taxonomy, UEIL laboratory architecture, merged processing-engine contract/registry (PR #99), and Knowledge Intelligence architecture (PR #100).
+- The atlas is a discovery and coverage map. It does not imply that every listed discipline, tool, laboratory or engine is implemented, installed, commissioned or validated.
