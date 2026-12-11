@@ -211,3 +211,75 @@ The deterministic analytics projection now additionally reports:
 The inventory uses `git ls-files -z`; it counts tracked paths only, does not read file contents, and excludes untracked/generated artifacts. The generic document search remains selective and is not represented as full repository search.
 
 CI concurrency now avoids cancelling an in-progress full validation run during successive branch updates. The exact-head workflow and runtime test suite must still pass before the new increment is considered validated. No merge is performed by this addendum.
+
+
+## 13. Measured repository baseline
+
+**Source revision:** `8153001ad93c0e73884b8df39dcb7f286b4ecd4b`  
+**Workflow run:** `48718672006` — successful  
+**Artifact:** `ekta-graph-analytics-8153001ad93c0e73884b8df39dcb7f286b4ecd4b`
+
+### 13.1 Repository inventory
+
+| Metric | Measured value |
+|---|---:|
+| Git-tracked paths | 787 |
+| Regular tracked files | 785 |
+| Tracked directory paths (submodule entries) | 2 |
+| Missing worktree paths | 0 |
+| Working-tree bytes across regular tracked files | 3,741,570 |
+| Indexed documents | 453 |
+| Canonical concepts | 35 |
+| Searchable items (concepts + indexed documents) | 488 |
+
+Largest tracked roots by path count: `docs/` 307, `projects/` 107, `encyclopedia/` 91, `runtime/` 57, `tests/` 53, `schemas/` 43. The inventory includes two submodule directory entries; it does not recursively count their nested repository files. The generic document index remains selective and must not be conflated with all 785 tracked files.
+
+### 13.2 Taxonomy coverage
+
+| Registry / measure | Value |
+|---|---:|
+| Territories | 26 |
+| Operational domains | 28 |
+| Engineering layers | 10 |
+| Knowledge types | 30 |
+| Relationship predicates | 20 |
+| Domains without a territory | 0 |
+| Concept records with domain classification | 100% |
+| Concept records with layer classification | 100% |
+| Concept records with knowledge-type classification | 100% |
+
+Classification rates measure field presence, not semantic correctness of each assignment. Domain/territory mapping completeness is a separate structural check.
+
+### 13.3 Graph integrity
+
+| Metric | Measured value |
+|---|---:|
+| Nodes | 35 |
+| Edges | 28 |
+| Resolved edges | 2 |
+| Unresolved edges | 26 |
+| Ambiguous targets | 0 |
+| Invalid predicates | 0 |
+| Isolated nodes | 28 |
+| Duplicate concept IDs | 0 |
+| Duplicate node IDs | 0 |
+| Duplicate edge IDs | 0 |
+| Alias collision clusters | 0 |
+| Dangling source endpoints | 0 |
+| Dangling target endpoints | 0 |
+| Edges with source-file path | 100% |
+| Resolved-edge rate | 7.14% |
+
+The 26 unresolved targets are not automatically 26 missing concepts. Inspection of the generated graph shows that several relationship values are descriptive phrases (for example, resource/state descriptions or context-dependent roles), while others may represent concepts not yet registered. The next graph increment must classify target intent explicitly before attempting bulk concept creation or changing relationship semantics.
+
+The 100% edge provenance metric here means only that every edge carries a source-file path. It does **not** mean source spans, source revision, evidence references or human review state are complete.
+
+### 13.4 Engineering decision
+
+The measured bottleneck is semantic graph coverage and edge target quality, not raw repository size. Prioritize:
+1. explicit relationship target kinds (canonical concept, external entity, descriptive role/value, unresolved candidate);
+2. source-span and revision-bound edge provenance;
+3. graph expansion to governed artifact types only after schema and identity contracts exist;
+4. measured retrieval evaluation before adding vector infrastructure.
+
+Do not convert descriptive relationship values into canonical concepts by heuristic or bulk generation. Preserve the current canonical source authority and expose unresolved candidates for reviewed classification.
