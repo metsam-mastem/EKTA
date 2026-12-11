@@ -9,7 +9,13 @@
 | [ESPC](social-platform-connectors/README.md) | EKTA Social Platform Connectors | Telegram and Instagram official API connectors, encrypted credential vault, approval ledger and Instagram Business Login OAuth core | v0.3.0 foundation; callback server and live provider validation NOT RUN |
 | [VIA](vision-intelligence-agent/README.md) | Vision Intelligence Agent | Universal multimodal visual analysis, video intelligence, visual retrieval, dataset engineering and controlled learning | v0.1.0 architecture/contracts; runtime NOT IMPLEMENTED |
 | [UDDF](uddf/README.md) | Universal Device Driver Framework | Cross-platform device profiles, protocol runtime, Android/Windows adapters and virtual-device validation | v0.1.0 architecture + simulator prototype; platform adapters NOT IMPLEMENTED |
+| [ULOS](universal-localos/README.md) | Universal LocalOS | Local-first modular personal workbench with optional hybrid SaaS evolution | v0.1.0 MVP staged; browser/device validation NOT RUN |
 
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
 
 ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL capture. Physical Android share-sheet behavior and live provider validation remain NOT RUN.
+
+
+## Additional project
+
+- [CPL — Creative Product Lab](creative-product-lab/README.md): service-first development of low-capital products combining craft, papier-mâché, electronics, embedded software and smart automation. Documentation baseline only; prototypes, customer validation and commercial evidence remain NOT RUN.
