@@ -1,0 +1,94 @@
+"""Deterministic, read-only failure propagation analysis for KNOT graphs."""
+from __future__ import annotations
+
+from collections import deque
+from typing import Any
+
+
+def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -> dict[str, Any]:
+    """Analyze structural reachability after declared node/edge failures.
+
+    This is a deterministic graph analysis, not a reliability model or executor.
+    The input graph must satisfy the KNOT structural contract.
+    """
+    if not isinstance(graph, dict):
+        raise ValueError("graph must be an object")
+    nodes = graph.get("nodes")
+    edges = graph.get("edges")
+    if not isinstance(nodes, list) or not isinstance(edges, list):
+        raise ValueError("graph nodes and edges must be arrays")
+    if not isinstance(scenario, dict):
+        raise ValueError("scenario must be an object")
+
+    node_ids = [node.get("id") for node in nodes if isinstance(node, dict)]
+    if len(node_ids) != len(nodes) or any(not isinstance(node_id, str) for node_id in node_ids):
+        raise ValueError("every node must have a string id")
+    if len(set(node_ids)) != len(node_ids):
+        raise ValueError("node ids must be unique")
+
+    edge_ids = [edge.get("id") for edge in edges if isinstance(edge, dict)]
+    if len(edge_ids) != len(edges) or any(not isinstance(edge_id, str) for edge_id in edge_ids):
+        raise ValueError("every edge must have a string id")
+    if len(set(edge_ids)) != len(edge_ids):
+        raise ValueError("edge ids must be unique")
+
+    node_set, edge_set = set(node_ids), set(edge_ids)
+    for edge in edges:
+        if edge.get("from") not in node_set or edge.get("to") not in node_set:
+            raise ValueError(f"edge {edge['id']} references an unknown endpoint")
+
+    failed_nodes = scenario.get("failed_nodes", [])
+    failed_edges = scenario.get("failed_edges", [])
+    if not isinstance(failed_nodes, list) or not isinstance(failed_edges, list):
+        raise ValueError("failed_nodes and failed_edges must be arrays")
+    if len(failed_nodes) != len(set(failed_nodes)) or len(failed_edges) != len(set(failed_edges)):
+        raise ValueError("failure references must be unique")
+    unknown_nodes = set(failed_nodes) - node_set
+    unknown_edges = set(failed_edges) - edge_set
+    if unknown_nodes or unknown_edges:
+        raise ValueError(
+            f"unknown failure references: nodes={sorted(unknown_nodes)}, edges={sorted(unknown_edges)}"
+        )
+
+    def reachable(active_nodes: set[str], excluded_edges: set[str]) -> tuple[list[str], list[str]]:
+        indegree = {node_id: 0 for node_id in active_nodes}
+        adjacency = {node_id: set() for node_id in active_nodes}
+        for edge in edges:
+            if edge["id"] in excluded_edges:
+                continue
+            src, dst = edge["from"], edge["to"]
+            if src in active_nodes and dst in active_nodes:
+                adjacency[src].add(dst)
+                indegree[dst] += 1
+        sources = sorted(node_id for node_id, degree in indegree.items() if degree == 0)
+        seen: set[str] = set()
+        queue = deque(sources)
+        while queue:
+            current = queue.popleft()
+            if current in seen:
+                continue
+            seen.add(current)
+            queue.extend(sorted(adjacency[current] - seen))
+        return sources, sorted(seen)
+
+    all_nodes = set(node_ids)
+    baseline_sources, baseline_reachable = reachable(all_nodes, set())
+    active_nodes = all_nodes - set(failed_nodes)
+    surviving_sources, after_reachable = reachable(active_nodes, set(failed_edges))
+    baseline_set, after_set = set(baseline_reachable), set(after_reachable)
+    unavailable = sorted(baseline_set - after_set)
+
+    return {
+        "scenario_id": str(scenario.get("scenario_id", "unnamed")),
+        "status": "ANALYZED",
+        "failed_nodes": sorted(failed_nodes),
+        "failed_edges": sorted(failed_edges),
+        "baseline_sources": baseline_sources,
+        "surviving_sources": surviving_sources,
+        "reachable_nodes": after_reachable,
+        "unavailable_nodes": unavailable,
+        "newly_unreachable_nodes": sorted(set(unavailable) - set(failed_nodes)),
+        "baseline_unreachable_nodes": sorted(all_nodes - baseline_set),
+        "execution_authorized": False,
+        "probability_model_applied": False,
+    }
