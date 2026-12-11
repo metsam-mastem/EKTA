@@ -152,6 +152,47 @@ class ProcessingAdapterTests(unittest.TestCase):
             )
 
 
+
+    def test_bytes_content_is_hashable_through_registry(self):
+        first = self.registry.run("EKTA-ENG-PROVENANCE", {"content": b"\\x00\\xff"})
+        second = self.registry.run("EKTA-ENG-PROVENANCE", {"content": b"\\x00\\xff"})
+        different = self.registry.run("EKTA-ENG-PROVENANCE", {"content": b"\\x00\\xfe"})
+        self.assertEqual(first.output["content_sha256"], hashlib.sha256(b"\\x00\\xff").hexdigest())
+        self.assertEqual(first.input_sha256, second.input_sha256)
+        self.assertNotEqual(first.input_sha256, different.input_sha256)
+
+    def test_payload_and_argument_source_refs_must_agree(self):
+        result = self.registry.run(
+            "EKTA-ENG-PROVENANCE",
+            {"content": "EKTA", "source_ref": "fixture:one"},
+        )
+        self.assertEqual(result.provenance.source_ref, "fixture:one")
+        self.assertNotIn("source_ref", result.output)
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run(
+                "EKTA-ENG-PROVENANCE",
+                {"content": "EKTA", "source_ref": "fixture:one"},
+                source_ref="fixture:two",
+            )
+
+    def test_run_id_must_be_a_string(self):
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"}, run_id=123)
+
+    def test_side_effecting_adapter_is_rejected_for_read_only_engine(self):
+        class SideEffectProvenanceAdapter:
+            engine_id = "EKTA-ENG-PROVENANCE"
+            version = "0.1.0"
+            side_effects = True
+
+            def process(self, payload):
+                return {"content_sha256": hashlib.sha256(b"x").hexdigest(), "byte_length": 1}
+
+        with self.assertRaises(ProcessingAdapterError):
+            ProcessingAdapterRegistry(
+                ProcessingEngineRegistry(ROOT), adapters=(SideEffectProvenanceAdapter(),)
+            )
+
     def test_custom_adapter_must_explicitly_declare_side_effects(self):
         class UndeclaredAdapter:
             engine_id = "EKTA-ENG-NORMALIZE"
