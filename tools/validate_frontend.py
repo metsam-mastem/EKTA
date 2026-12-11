@@ -15,6 +15,7 @@ DEFAULT_HTML = ROOT / "runtime" / "web" / "index.html"
 WORKSPACE_HTML = ROOT / "runtime" / "web" / "workspace.html"
 CESA_HTML = ROOT / "runtime" / "web" / "cesa.html"
 EID_HTML = ROOT / "runtime" / "web" / "eid.html"
+WORLD_HTML = ROOT / "runtime" / "web" / "world.html"
 REQUIRED_IDS = {
     "query", "search-button", "result-list", "detail-view",
     "territory-filter", "domain-filter", "layer-filter", "type-filter",
@@ -22,6 +23,7 @@ REQUIRED_IDS = {
 }
 EID_REQUIRED_IDS = {"case-search", "case-query", "case-status", "case-list", "case-detail", "class-list", "package-list"}
 CESA_REQUIRED_IDS = {"overview", "vectors", "units", "matrix", "bezier", "ray", "signal", "vector-run", "unit-run", "matrix-run", "bezier-run", "ray-run", "signal-run"}
+WORLD_REQUIRED_IDS = {"world-canvas", "area-title", "area-description", "enter-area", "search-area", "world-search-form", "search-results"}
 WORKSPACE_REQUIRED_IDS = {
     "onboarding", "health", "import", "editor", "backup", "docs",
     "start-check", "run-health", "import-file", "import-content", "stage-import",
@@ -37,6 +39,7 @@ class ExplorerParser(HTMLParser):
         self.ids: set[str] = set()
         self.duplicates: set[str] = set()
         self.scripts: list[str] = []
+        self.external_scripts: list[str] = []
         self._in_script = False
         self.html_attributes: dict[str, str] = {}
 
@@ -52,6 +55,8 @@ class ExplorerParser(HTMLParser):
         if tag == "script":
             self._in_script = True
             self.scripts.append("")
+            if attributes.get("src"):
+                self.external_scripts.append(attributes["src"])
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script":
@@ -78,11 +83,11 @@ def validate_frontend(path: Path = DEFAULT_HTML, require_node: bool = True, requ
         errors.append("Explorer root must declare lang='fa' and dir='rtl'")
     if parser.duplicates:
         errors.append("Duplicate HTML IDs: " + ", ".join(sorted(parser.duplicates)))
-    missing = (REQUIRED_IDS if path.name == "index.html" else CESA_REQUIRED_IDS if path.name == "cesa.html" else EID_REQUIRED_IDS if path.name == "eid.html" else WORKSPACE_REQUIRED_IDS) - parser.ids if required_ids is None else required_ids - parser.ids
+    missing = (REQUIRED_IDS if path.name == "index.html" else CESA_REQUIRED_IDS if path.name == "cesa.html" else EID_REQUIRED_IDS if path.name == "eid.html" else WORLD_REQUIRED_IDS if path.name == "world.html" else WORKSPACE_REQUIRED_IDS) - parser.ids if required_ids is None else required_ids - parser.ids
     if missing:
         errors.append("Missing required explorer elements: " + ", ".join(sorted(missing)))
-    if not parser.scripts or not any(script.strip() for script in parser.scripts):
-        errors.append("Explorer must contain its inline interaction script")
+    if not parser.external_scripts and (not parser.scripts or not any(script.strip() for script in parser.scripts)):
+        errors.append("Explorer must contain an inline or external interaction script")
 
     node = shutil.which("node")
     if node is None:
@@ -107,6 +112,15 @@ def validate_frontend(path: Path = DEFAULT_HTML, require_node: bool = True, requ
                     f"Inline JavaScript block {index + 1} has a syntax error: "
                     f"{result.stderr.strip() or result.stdout.strip()}"
                 )
+        for source in parser.external_scripts:
+            external_path = ROOT / "runtime" / "web" / Path(source).name
+            if not external_path.is_file():
+                errors.append(f"External JavaScript asset not found: {source}")
+                continue
+            if node is not None:
+                result = subprocess.run([node, "--check", str(external_path)], capture_output=True, text=True, timeout=20, check=False)
+                if result.returncode != 0:
+                    errors.append(f"External JavaScript asset {source} has a syntax error: {result.stderr.strip() or result.stdout.strip()}")
     return errors
 
 
@@ -120,6 +134,7 @@ def main() -> int:
         targets.append((WORKSPACE_HTML, WORKSPACE_REQUIRED_IDS))
         targets.append((CESA_HTML, CESA_REQUIRED_IDS))
         targets.append((EID_HTML, EID_REQUIRED_IDS))
+        targets.append((WORLD_HTML, WORLD_REQUIRED_IDS))
     errors = []
     for path, required in targets:
         errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in validate_frontend(path, require_node=not args.allow_missing_node, required_ids=required))
@@ -127,7 +142,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("PASS: explorer, operational workspace, CESA and EID workbench HTML, RTL contract, required controls, and JavaScript syntax")
+    print("PASS: explorer, operational workspace, CESA, EID and EKTA World HTML, RTL contract, required controls, and JavaScript syntax")
     return 0
 
 

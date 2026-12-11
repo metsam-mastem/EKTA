@@ -1,0 +1,15 @@
+# EKTA World — Implementation Plan
+**Document ID:** EKTA-WORLD-PLAN-0001  
+**Status:** PROPOSED — follow-on roadmap  
+**Initial slice:** 0.1
+
+1. **0.1 Isometric entry surface:** map, player avatar, region selection, keyboard/touch controls, read-only Runtime integration.
+2. **0.2 Typed entity adapters:** project/concept/source/agent views using existing canonical IDs, schemas and permission scopes.
+3. **0.3 Knowledge navigation:** tree/forest/graph/map/timeline projections with breadcrumbs and stable deep links.
+4. **0.4 Asset pipeline:** original pixel-art tilesets, sprite atlas, animation states, attribution and asset license register.
+5. **0.5 Guided routes:** research, hardware and software journeys with evidence-aware progress.
+6. **0.6 Accessibility and mobile:** reduced-motion mode, keyboard focus, touch navigation, text-first fallback and responsive performance.
+7. **0.7 Local-first profile:** optional local persistence with schema/version migration; no cloud account requirement.
+8. **0.8 Governed agent presence:** display agent status as read-only events; any execution remains behind existing policy and approval gates.
+
+Acceptance for each phase requires exact-head tests, asset/license review, stable identity, no canonical writes from presentation state, and documented limitations.

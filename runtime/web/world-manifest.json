@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "id": "EKTA-WORLD-MAP-001",
+  "title": "EKTA World",
+  "projection": "isometric-2d",
+  "tile": {
+    "width": 88,
+    "height": 44
+  },
+  "spawn": {
+    "x": 4,
+    "y": 4
+  },
+  "world": {
+    "columns": 10,
+    "rows": 9
+  },
+  "regions": [
+    {
+      "id": "nexus",
+      "name": "Nexus Plaza",
+      "fa": "میدان مرکزی",
+      "x": 4,
+      "y": 4,
+      "kind": "hub",
+      "glyph": "✦",
+      "status": "implemented",
+      "summary": "مرکز حرکت، وضعیت Runtime و دسترسی سریع به محیط‌های اصلی.",
+      "route": "/"
+    },
+    {
+      "id": "library",
+      "name": "Knowledge Library",
+      "fa": "کتابخانه دانش",
+      "x": 2,
+      "y": 2,
+      "kind": "library",
+      "glyph": "▤",
+      "status": "implemented",
+      "summary": "پیمایش دانشنامه، مفاهیم canonical، Taxonomy و اسناد.",
+      "route": "/"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering District",
+      "fa": "ناحیه مهندسی",
+      "x": 6,
+      "y": 1,
+      "kind": "engineering",
+      "glyph": "⌘",
+      "status": "implemented",
+      "summary": "ورود به جست‌وجوی قلمروها، لایه‌ها و دانش مهندسی.",
+      "route": "/"
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics Lab",
+      "fa": "آزمایشگاه الکترونیک",
+      "x": 8,
+      "y": 3,
+      "kind": "lab",
+      "glyph": "⌁",
+      "status": "implemented",
+      "summary": "ابزارهای EID و HES Embedded برای بردها، قطعات و آزمایش‌ها.",
+      "route": "/embedded"
+    },
+    {
+      "id": "observatory",
+      "name": "Research Observatory",
+      "fa": "رصدخانه پژوهش",
+      "x": 8,
+      "y": 6,
+      "kind": "observatory",
+      "glyph": "◉",
+      "status": "proposed",
+      "summary": "فضای آینده برای پژوهش، منابع، شواهد و مسیرهای تحقیقاتی.",
+      "route": "/workspace"
+    },
+    {
+      "id": "graph",
+      "name": "Graph Nexus",
+      "fa": "گره‌گاه دانش",
+      "x": 6,
+      "y": 7,
+      "kind": "graph",
+      "glyph": "⌘",
+      "status": "implemented",
+      "summary": "نمایش روابط نوع‌دار و ساختار گراف دانش موجود.",
+      "route": "/"
+    },
+    {
+      "id": "decision",
+      "name": "Decision Hall",
+      "fa": "تالار تصمیم",
+      "x": 3,
+      "y": 7,
+      "kind": "hall",
+      "glyph": "◇",
+      "status": "proposed",
+      "summary": "مقایسه گزینه‌ها، ثبت ADR و بررسی trade-offها؛ توسعه تکمیلی لازم است.",
+      "route": "/workspace"
+    },
+    {
+      "id": "studio",
+      "name": "EKTA Studio",
+      "fa": "استودیوی اکتا",
+      "x": 1,
+      "y": 5,
+      "kind": "studio",
+      "glyph": "▧",
+      "status": "proposed",
+      "summary": "محیط توسعه و ابزارهای مهندسی؛ وضعیت هر ابزار از هسته خوانده می‌شود.",
+      "route": "/workspace"
+    },
+    {
+      "id": "agents",
+      "name": "Agent Quarter",
+      "fa": "ناحیه ایجنت‌ها",
+      "x": 1,
+      "y": 1,
+      "kind": "agents",
+      "glyph": "◈",
+      "status": "proposed",
+      "summary": "نمایش رجیستری و برنامه‌ریزی ایجنت‌ها؛ اجرای خودکار در این نسخه فعال نیست.",
+      "route": "/workspace"
+    },
+    {
+      "id": "factory",
+      "name": "Execution Factory",
+      "fa": "کارخانه اجرا",
+      "x": 4,
+      "y": 1,
+      "kind": "factory",
+      "glyph": "⚙",
+      "status": "partial",
+      "summary": "گردش‌کارها و پیش‌نمایش برنامه‌ها؛ اجرای افزونه‌ها همچنان محدود و کنترل‌شده است.",
+      "route": "/workspace"
+    },
+    {
+      "id": "archive",
+      "name": "Archive Vault",
+      "fa": "خزانه آرشیو",
+      "x": 5,
+      "y": 8,
+      "kind": "archive",
+      "glyph": "▣",
+      "status": "implemented",
+      "summary": "اسناد، منابع و تاریخچه نسخه‌پذیر مخزن.",
+      "route": "/workspace"
+    },
+    {
+      "id": "creative",
+      "name": "Creative District",
+      "fa": "ناحیه خلاقیت",
+      "x": 8,
+      "y": 8,
+      "kind": "creative",
+      "glyph": "✧",
+      "status": "proposed",
+      "summary": "فضای توسعه‌پذیر برای هنر، طراحی، PAPERFORGE و محتوای بصری.",
+      "route": "/workspace"
+    }
+  ],
+  "paths": [
+    [
+      "nexus",
+      "library"
+    ],
+    [
+      "nexus",
+      "engineering"
+    ],
+    [
+      "nexus",
+      "electronics"
+    ],
+    [
+      "nexus",
+      "graph"
+    ],
+    [
+      "nexus",
+      "decision"
+    ],
+    [
+      "nexus",
+      "studio"
+    ],
+    [
+      "nexus",
+      "factory"
+    ],
+    [
+      "nexus",
+      "archive"
+    ],
+    [
+      "nexus",
+      "observatory"
+    ],
+    [
+      "nexus",
+      "creative"
+    ],
+    [
+      "library",
+      "agents"
+    ],
+    [
+      "engineering",
+      "factory"
+    ],
+    [
+      "electronics",
+      "observatory"
+    ],
+    [
+      "graph",
+      "archive"
+    ],
+    [
+      "studio",
+      "agents"
+    ]
+  ]
+}
