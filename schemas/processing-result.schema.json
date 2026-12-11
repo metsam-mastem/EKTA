@@ -26,8 +26,8 @@
         "engine_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
         "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "output_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "source_ref": {"type": ["string", "null"]},
-        "actor": {"type": "string", "minLength": 1},
+        "source_ref": {"type": ["string", "null"], "description": "Opaque caller-supplied reference; not independently verified."},
+        "actor": {"type": "string", "minLength": 1, "description": "Caller-supplied label, not an authenticated identity."},
         "status": {"const": "SUCCEEDED"}
       }
     },
