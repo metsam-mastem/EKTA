@@ -43,8 +43,9 @@ class UniversalWorkbenchSchemaTests(unittest.TestCase):
     def find_capability_enums(self, node):
         found = []
         if isinstance(node, dict):
-            if "capability" in node and isinstance(node.get("capability"), dict) and "enum" in node["capability"]:
-                found.append(node["capability"]["enum"])
+            for key in ("capability", "requested_capability"):
+                if key in node and isinstance(node.get(key), dict) and "enum" in node[key]:
+                    found.append(node[key]["enum"])
             if "capability_ceiling" in node and isinstance(node.get("capability_ceiling"), dict):
                 items = node["capability_ceiling"].get("items", {})
                 if "enum" in items:
