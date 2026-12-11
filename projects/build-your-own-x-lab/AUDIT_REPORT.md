@@ -1,19 +1,20 @@
 # Build Your Own X — Upstream Audit Report
 
 **Prepared for EKTA:** 2026-12-11  
-**Upstream snapshot audited:** 2026-11-13  
+**Upstream snapshot audited:** 2026-11-19  
 **Repository:** https://github.com/codecrafters-io/build-your-own-x  
 **Default branch at snapshot:** `master`  
-**README blob:** `bdf16142a9f2050306ef60419100a5e8a55b0829`  
+**Upstream commit:** `94e4be4102452119008fe47199f3cb915abe0c50`  
+**README blob:** `106e5657e728748ecd60682ce27bf571bf3edaab`  
 **Audit status:** STATIC INSPECTION COMPLETED; LIVE LINK AND EXECUTION TESTS NOT RUN
 
-> Freshness warning: this report records a 2026-11-13 upstream snapshot. It must not be interpreted as a live 2026-12-11 inventory. Refresh the upstream README, commits, issues, and PRs before making current-state claims.
+> Freshness boundary: this report uses the latest observed README commit dated 2026-11-19. Repository metadata was checked on 2026-12-11. Link health, all PR states, and tutorial execution were not comprehensively revalidated.
 
 ## 1. Executive conclusion
 
 `codecrafters-io/build-your-own-x` is a high-value, community-curated index of tutorials and projects for reconstructing technologies from first principles. It is not itself a runnable learning platform, framework, test harness, or quality-assured catalogue. Its primary value is discovery and breadth. The missing engineering layer is structured metadata, source-health validation, prerequisite mapping, hardware-fit assessment, reproducibility, and measurable completion evidence.
 
-The audited README snapshot contained **360 resource bullets across 31 sections**, including `Uncategorized`. These counts are parser-derived and must be revalidated against the current README before reuse as live metrics.
+The audited README snapshot contained **383 resource bullets across 31 sections**, including `Uncategorized`. These counts are parser-derived and must be revalidated against the current README before reuse as live metrics.
 
 ## 2. Repository facts observed
 
@@ -29,17 +30,15 @@ The audited README snapshot contained **360 resource bullets across 31 sections*
 
 ## 3. Quantitative inventory
 
-The snapshot parser found 360 resource bullets and 31 section headings. `Uncategorized` contained 62 entries (17.2%). Programming Language contained 41 entries, Game 34, and Blockchain / Cryptocurrency 21.
+The snapshot parser found 383 resource bullets and 31 section headings. `Uncategorized` contained 64 entries (16.7%). Programming Language contained 44 entries, Game 35, and Blockchain / Cryptocurrency 21. The extraction counts list bullets; they do not measure quality, freshness, reproducibility, or implementation completeness.
 
-The four most represented language labels were Python (72), JavaScript (51), C (49), and C++ (33), totalling 205/360 (56.9%). These are labels extracted from the list format, not a measure of code quality, language popularity, or implementation completeness.
-
-The full count is in [CATEGORY_INVENTORY.csv](CATEGORY_INVENTORY.csv).
+The full count is in [CATEGORY_INVENTORY.csv](CATEGORY_INVENTORY.csv). Extraction used the README at the pinned commit above; headings and list bullets were counted separately, with the parser resetting at every Markdown heading.
 
 ## 4. Structural defects and limitations
 
-### 4.1 Navigation drift
+### 4.1 Navigation drift — resolved in refreshed snapshot
 
-The table of contents omitted the `Distributed Systems` section even though it existed in the body.
+The 2026-11-13 audit found that the table of contents omitted `Distributed Systems`. The refreshed 2026-11-19 README includes it in the table of contents. This specific defect is therefore marked resolved in the newer snapshot.
 
 ### 4.2 Contribution taxonomy drift
 
@@ -47,7 +46,7 @@ The issue template did not match the README taxonomy. It omitted categories incl
 
 ### 4.3 Unclassified resources
 
-`Uncategorized` contained 62 entries, including examples such as Nand2Tetris, video player, hash table, terminal emulator, system call, MQTT broker, debugger, module bundler, DNS server, recommender systems, and video encoding. This is a material taxonomy debt, not a negligible remainder.
+`Uncategorized` contained 64 entries, including examples such as Nand2Tetris, video player, hash table, terminal emulator, system call, MQTT broker, debugger, module bundler, DNS server, recommender systems, and video encoding. This is a material taxonomy debt, not a negligible remainder.
 
 ### 4.4 No integrated execution or evidence layer
 
@@ -59,9 +58,9 @@ A listed link is not evidence that the resource is alive, current, free, reprodu
 
 ## 5. Activity and proposed additions observed at snapshot
 
-The latest merged change observed in the audit was the addition of **Vector Database from Scratch (Rust)** to Database on 2026-11-08.
+The latest observed upstream commit is `94e4be4102452119008fe47199f3cb915abe0c50` (2026-11-19), merging PR #2074 and adding **Building a Coding Agent From Scratch (Python)** to AI Model. The refreshed inventory also reflects changes in other sections.
 
-The following pull requests were open in the inspected snapshot and must not be counted as upstream README content until merged:
+The following PR states were recorded in the older 2026-11-13 audit and are historical only; refresh them before relying on their status:
 - PR #2097 — Reasoning Model from Scratch: https://github.com/codecrafters-io/build-your-own-x/pull/2097
 - PR #2098 — Custom LLM Evaluation Harness: https://github.com/codecrafters-io/build-your-own-x/pull/2098
 - PR #2100 — AI Engineering course: https://github.com/codecrafters-io/build-your-own-x/pull/2100
@@ -125,8 +124,8 @@ Hardware fit is not verified by this audit. Assess each tutorial against actual 
 
 - The README and selected repository files were statically inspected.
 - Selected PRs, metadata, and complementary project READMEs were inspected.
-- All 360 upstream links were **not** live-tested.
-- No external tutorial code was cloned or executed as part of this audit.
+- All 383 upstream links were **not** live-tested.
+- No external tutorial code was cloned or executed as part of this audit. The refreshed inventory is static extraction only.
 - No benchmark was run on the user's phone or computer.
 - No legal opinion was produced.
 - No upstream repository content was modified.
