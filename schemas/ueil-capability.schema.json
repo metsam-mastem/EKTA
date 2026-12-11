@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/ueil-capability.schema.json",
+  "title":"UEIL Capability Catalog",
+  "description":"Descriptive capability catalog. Capability presence is not an authorization grant.",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["catalog_version","status","authority","capabilities"],
+  "properties":{
+    "catalog_version":{"const":"0.1.0"},
+    "status":{"enum":["PROPOSED","RESEARCHED","CONTRACTED","IMPLEMENTED","VALIDATED"]},
+    "authority":{"const":"descriptive_catalog_not_authorization"},
+    "capabilities":{"type":"array","items":{
+      "type":"object","additionalProperties":false,
+      "required":["capability_id","version","domain","risk_class","implementation_status","execution_mode"],
+      "properties":{
+        "capability_id":{"type":"string","pattern":"^[a-z][a-z0-9_.-]{2,100}$"},
+        "version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "domain":{"type":"string","minLength":2,"maxLength":80},
+        "risk_class":{"enum":["R0_INFORMATIONAL","R1_REVERSIBLE_LOCAL","R2_RESOURCE_CONSUMING","R3_DEVICE_INTERACTION","R4_PHYSICAL_HAZARD","R5_SAFETY_CRITICAL"]},
+        "implementation_status":{"type":"string","minLength":2,"maxLength":80},
+        "execution_mode":{"enum":["READ_ONLY","LOCAL_PROCESS","SANDBOX","REMOTE_WORKER","DEVICE_IO","MANUAL_HANDOFF"]}
+      }
+    }}
+  }
+}
