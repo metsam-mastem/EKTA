@@ -162,3 +162,11 @@
 - Added read-only, schema-validated source and claim APIs; no upstream code or design assets were copied.
 - Corrected Invention Factory architecture and roadmap to distinguish shipped catalog/API capabilities from planned execution and hardware work.
 - Source metadata review is not an independent hardware reproduction or reuse approval; all physical experiments remain NOT RUN.
+
+
+## Unreleased — BAIE bus architecture v0.2
+
+- Extended the merged Bus Architecture & Interconnect Engineering baseline with a protocol-family engineering matrix covering embedded, industrial, host/expansion, storage, Ethernet, on-chip and memory interconnect families.
+- Added deterministic first-order calculators for parallel and serial link rates, theoretical addressable capacity, DC power-path drop/loss and capacitor transient droop.
+- Added calculator and JSON Schema regression tests, an illustrative schema-valid interface record, and a dedicated GitHub Actions validation step.
+- Documented SI-unit contracts, model assumptions, error handling and non-claims. Physical testing, SI/PI closure and standards compliance remain NOT RUN.

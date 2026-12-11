@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1.0",
+  "interface_id": "EXAMPLE-GENERIC-PARALLEL-001",
+  "name": "Generic parallel interface — schema example only",
+  "status": "PROPOSED",
+  "classification": {
+    "scope": "board",
+    "topology": "shared_multidrop",
+    "signaling": "single_ended",
+    "transfer": "parallel",
+    "direction": "mixed",
+    "timing": "synchronous",
+    "access": "illustrative arbitration model; not a hardware specification",
+    "coherency": "not_applicable"
+  },
+  "protocol": {
+    "name": "generic-example",
+    "revision": "not-applicable",
+    "role_model": "initiator/target",
+    "transaction_model": "illustrative request/response"
+  },
+  "endpoints": [
+    {"role": "initiator", "name": "Example initiator"},
+    {"role": "target", "name": "Example target"}
+  ],
+  "data_path": {
+    "width_bits": 8,
+    "endianness": "unknown"
+  },
+  "addressing": {
+    "address_width_bits": 8,
+    "address_unit_bytes": 1,
+    "addressing_model": "memory_mapped"
+  },
+  "control_timing": {
+    "clock_hz": 1000000,
+    "clock_domains": ["example-clock"],
+    "reset_behavior": "not specified; example only"
+  },
+  "power": {
+    "power_path_type": "independent"
+  },
+  "constraints": [
+    "Schema demonstration only; values do not describe a real or validated interface.",
+    "Do not use as a pinout, voltage, timing, power, or compatibility reference."
+  ],
+  "verification": {
+    "status": "NOT_RUN",
+    "methods": [],
+    "evidence_refs": [],
+    "limitations": ["No physical design exists; no simulation or bench test was performed."]
+  },
+  "provenance": [
+    {
+      "source_type": "ekta-internal-documentation",
+      "title": "BAIE bus interface schema",
+      "publisher": "EKTA",
+      "revision": "0.1.0",
+      "uri": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/bus-interface.schema.json",
+      "accessed": "2026-12-11",
+      "section": "schema example contract"
+    }
+  ]
+}

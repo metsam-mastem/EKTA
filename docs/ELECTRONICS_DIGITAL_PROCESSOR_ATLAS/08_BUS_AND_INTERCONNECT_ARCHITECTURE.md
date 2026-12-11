@@ -70,6 +70,8 @@ Never infer compatibility from connector shape, protocol name or nominal voltage
 - [Power bus and PDN engineering](BUS_ARCHITECTURE/04_POWER_BUS.md)
 - [Control and timing engineering](BUS_ARCHITECTURE/05_CONTROL_AND_TIMING_BUS.md)
 - [Interconnect topologies and protocol families](BUS_ARCHITECTURE/06_INTERCONNECT_TOPOLOGIES.md)
+- [Protocol family engineering matrix](BUS_ARCHITECTURE/08_PROTOCOL_FAMILY_MATRIX.md)
+- [Bus and PDN calculators](BUS_ARCHITECTURE/09_CALCULATORS_AND_MODEL_LIMITS.md)
 
 ## 8. Architecture workflow
 
@@ -92,4 +94,4 @@ Reuse existing taxonomy identifiers and relation predicates. No parallel compone
 
 ## 10. Maturity and acceptance
 
-A conceptual architecture document is not a physical test result. Acceptance requires clear separation of data/address/control from power distribution, explicit classification axes and transaction model, dedicated engineering references, a machine-readable interface contract, cross-links into EDPA/HES and verification requirements that distinguish simulation from measurement.
+A conceptual architecture document or calculator output is not a physical test result. BAIE now includes first-order throughput, address-capacity, DC path-drop and capacitor-transient estimates; their assumptions and limits are explicit. Acceptance requires clear separation of data/address/control from power distribution, explicit classification axes and transaction model, dedicated engineering references, a machine-readable interface contract, cross-links into EDPA/HES and verification requirements that distinguish simulation from measurement.
