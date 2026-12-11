@@ -66,5 +66,16 @@ class ProcessApiTests(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertEqual(json.loads(body)["error"]["code"], "ORIGIN_REJECTED")
 
+    def test_accepts_matching_same_origin_mutation(self):
+        origin = f"http://127.0.0.1:{self.port}"
+        status, body = self.request("POST", "/api/v1/processes/execute", {"command_id": "python.version"}, {"Origin": origin})
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["status"], "SUCCEEDED")
+
+    def test_rejects_malformed_origin_without_handler_error(self):
+        status, body = self.request("POST", "/api/v1/processes/execute", {"command_id": "python.version"}, {"Origin": "http://[::1"})
+        self.assertEqual(status, 403)
+        self.assertEqual(json.loads(body)["error"]["code"], "ORIGIN_REJECTED")
+
 if __name__ == "__main__":
     unittest.main()
