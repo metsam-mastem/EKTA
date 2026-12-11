@@ -64,7 +64,10 @@ class WorkstationApiTests(unittest.TestCase):
         status, body = self.request("GET", "/ui")
         self.assertEqual(status, 200)
         self.assertIn(b"JARYAN Workstation", body)
-        self.assertIn(b"/api/v1", body)
+        self.assertIn(b"/app.js", body)
+        script_status, script_body = self.request("GET", "/app.js")
+        self.assertEqual(script_status, 200)
+        self.assertIn(b"/api/v1", script_body)
 
     def test_rejects_duplicate_workspace(self):
         first_status, _ = self.request("POST", "/api/v1/workspaces", {"name": "Firmware Lab"})
