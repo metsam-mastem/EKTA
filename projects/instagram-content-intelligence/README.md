@@ -53,6 +53,7 @@ python -m ekta_runtime.instagram_mcp
 
 - [Architecture](ARCHITECTURE.md)
 - [Acquisition method assessment](ACQUISITION_METHODS.md)
+- [Multi-platform media acquisition architecture](MULTI_PLATFORM_ACQUISITION.md)
 - [User guide](USER_GUIDE.md)
 - [Security, privacy and rights](SECURITY_AND_RIGHTS.md)
 - [Portable Agent Skill](skills/instagram-content-ingestion/SKILL.md)
