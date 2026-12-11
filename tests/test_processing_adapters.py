@@ -65,11 +65,59 @@ class ProcessingAdapterTests(unittest.TestCase):
 
     def test_unimplemented_engine_cannot_be_registered(self):
         adapter = type("Unimplemented", (), {
-            "engine_id": "EKTA-ENG-VISION", "version": "0.1.0",
+            "engine_id": "EKTA-ENG-VISION", "version": "0.1.0", "side_effects": True,
             "process": lambda self, payload: {},
         })()
         with self.assertRaises(ProcessingAdapterError):
             ProcessingAdapterRegistry(ProcessingEngineRegistry(ROOT), adapters=(adapter,))
+
+
+    def test_custom_adapter_side_effects_are_reported_from_adapter_contract(self):
+        class SideEffectAdapter:
+            engine_id = "EKTA-ENG-NORMALIZE"
+            version = "0.1.0"
+            side_effects = True
+
+            def process(self, payload):
+                return {"written": True}
+
+        registry = ProcessingAdapterRegistry(
+            ProcessingEngineRegistry(ROOT), adapters=(SideEffectAdapter(),)
+        )
+        result = registry.run("EKTA-ENG-NORMALIZE", {"text": "x"})
+        self.assertTrue(result.to_dict()["side_effects"])
+
+    def test_result_output_is_detached_from_digest_source(self):
+        result = self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"})
+        detached = result.output
+        detached["normalized_text"] = "tampered"
+        serialized = result.to_dict()
+        self.assertEqual(serialized["output"]["normalized_text"], "ekta")
+        canonical = json.dumps(
+            serialized["output"], ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False,
+        ).encode("utf-8")
+        self.assertEqual(serialized["output_sha256"], hashlib.sha256(canonical).hexdigest())
+
+    def test_adapter_version_must_match_canonical_declaration(self):
+        class MismatchedAdapter:
+            engine_id = "EKTA-ENG-NORMALIZE"
+            version = "9.9.9"
+            side_effects = False
+
+            def process(self, payload):
+                return {"normalized_text": "x"}
+
+        with self.assertRaises(ProcessingAdapterError):
+            ProcessingAdapterRegistry(
+                ProcessingEngineRegistry(ROOT), adapters=(MismatchedAdapter(),)
+            )
+
+    def test_invalid_engine_id_and_source_ref_fail_at_boundary(self):
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run([], {"text": "EKTA"})
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"}, source_ref=[])
 
 
 if __name__ == "__main__":
