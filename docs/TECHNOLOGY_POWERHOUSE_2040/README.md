@@ -92,6 +92,7 @@ Use the repository vocabulary: PROPOSED, RESEARCHED, SPECIFIED, IMPLEMENTED, VAL
 - [Commercial and capital model](COMMERCIAL_MODEL.md)
 - [Roadmap and stage gates](ROADMAP.md)
 - [Execution plan: first 90 days](EXECUTION_PLAN_90D.md)
+- [UHCS software prototype specification](UHCS_PROTOTYPE_SPEC.md)
 - [Governance, evidence and risk](GOVERNANCE_AND_EVIDENCE.md)
 - [Research and source register](SOURCE_REGISTER.md)
 - [Integration crosswalk](INTEGRATION_CROSSWALK.md)
@@ -99,4 +100,4 @@ Use the repository vocabulary: PROPOSED, RESEARCHED, SPECIFIED, IMPLEMENTED, VAL
 
 ## Current validation state
 
-This package is a documentation and strategy baseline. Repository CI, Markdown link validation, source-by-source claim audit, customer interviews, prototype measurements, market validation, legal review and financial diligence are NOT_RUN unless separately evidenced. No product, market, manufacturing or revenue claim is asserted as validated.
+This package is a documentation and strategy baseline. Repository CI, Markdown link validation, source-by-source claim audit, customer interviews, prototype implementation and measurements, market validation, legal review and financial diligence are NOT_RUN unless separately evidenced. No product, market, manufacturing or revenue claim is asserted as validated.
