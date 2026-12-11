@@ -70,3 +70,10 @@ The current EKTA runtime/workspace capabilities are described in the user docume
 
 ## 14. Runtime registry progress — 2026-11-24
 A first read-only UPDS registry slice was added: repository YAML loader, schema validation, duplicate-ID checks, list/get service methods, GET API routes and focused service/API tests. This is not a write-enabled document management system. CI for the current latest head must pass before this code is marked VERIFIED. The next implementation step is controlled draft creation and immutable revision/audit semantics after contract review.
+
+
+## Project control integration
+- [PMCS control and evaluation protocol](../PROJECT_CONTROL/CONTROL_AND_EVALUATION_PROTOCOL.md)
+- Project record schema: `schemas/pmcs-project.schema.json`
+- Read-only validator: `tools/validate_pmcs.py`
+- Canonical project records: `upds/pmcs/projects/`
