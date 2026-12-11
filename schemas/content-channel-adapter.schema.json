@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/content-channel-adapter.schema.json",
+  "title": "EKTA Content Channel Adapter Manifest",
+  "description": "Declarative adapter metadata. This manifest does not authorize execution or represent provider approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "adapter_id", "version", "provider_id", "status", "operations", "auth", "references", "maintainer"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "adapter_id": { "type": "string", "pattern": "^CODE-ADP-[A-Z0-9][A-Z0-9-]{2,62}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)\\\\.(0|[1-9][0-9]*)$" },
+    "provider_id": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "display_name": { "type": "string", "maxLength": 120 },
+    "status": { "enum": ["proposed", "research", "implemented", "verified", "deprecated", "blocked"] },
+    "account_types": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_url": { "type": "string", "format": "uri" },
+        "version": { "type": "string" },
+        "official": { "type": "boolean" },
+        "checked_at": { "type": "string", "format": "date" }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["read_account", "read_content", "create_draft", "publish_now", "schedule", "read_publication", "read_metrics", "update_content", "delete_content"] }
+    },
+    "content_formats": { "type": "array", "items": { "enum": ["text", "image", "video", "carousel", "story", "short_video", "long_video", "link"] }, "uniqueItems": true },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["constraint_id", "description", "source", "checked_at"],
+        "properties": {
+          "constraint_id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "format": "uri" },
+          "checked_at": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "secret_ref_only", "scopes"],
+      "properties": {
+        "method": { "enum": ["oauth2", "api_key", "bot_token", "none", "manual"] },
+        "secret_ref_only": { "const": true },
+        "scopes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "rate_limits": { "type": "object" },
+    "references": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+    "maintainer": { "type": "string", "minLength": 2 },
+    "license": { "type": "string" },
+    "known_limitations": { "type": "array", "items": { "type": "string" } },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } }
+  }
+}
