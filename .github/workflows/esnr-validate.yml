@@ -52,7 +52,7 @@ jobs:
           ruby -e '
             require "yaml"
             path = "projects/secure-network-runtime/config.example.yaml"
-            config = YAML.safe_load_file(path, permitted_classes: [], aliases: false)
+            config = YAML.safe_load_file(path, permitted_classes: [Symbol], aliases: false)
             abort "schema_version must be present" unless config["schema_version"]
             runtime = config.fetch("runtime")
             abort "tunnel_adapter must be wireguard" unless runtime["tunnel_adapter"] == "wireguard"
