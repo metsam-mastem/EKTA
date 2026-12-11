@@ -55,7 +55,7 @@ The following PRs are merged into mainline and are the current shared baseline:
 | #125 | Processing adapter runtime and provenance result contracts |
 | #130 | Bus architecture and interconnect engineering atlas |
 
-PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 is the current workstream-registry refresh.
+PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 was closed as superseded by #133. PR #133 is the current workstream-registry refresh.
 
 ## 4. Current open work and integration disposition
 
@@ -64,14 +64,14 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | PR | Scope | Disposition |
 |---|---|---|
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
-| #124 | Workstream registry and coordination refresh | OPEN / NON-DRAFT. Exact-head CI passed on the recorded head; current-main reconciliation and stale workstream metadata are being applied. |
+| #133 | Workstream registry and coordination refresh | OPEN / NON-DRAFT. Exact-head CI passed on the recorded head; current-main reconciliation and stale workstream metadata are being applied. |
 
-Current open PR set at this snapshot: #7, #121, #124, #127, #128, #129 and #131. Re-fetch exact heads and checks before any merge.
+Current open PR set at this snapshot: #7, #121, #133, #127, #128, #129 and #131. Re-fetch exact heads and checks before any merge.
 
 | #121 | Data graph integrity and identity resolution | OPEN / DRAFT; normalize graph identity consistently and validate quoted relationship parsing. |
 | #122 | Earlier semantic validator attempt | CLOSED / NOT MERGED; superseded by #127. |
 | #123 | Processing adapter runtime | CLOSED / NOT MERGED; blocked on schema/runtime side-effect agreement. |
-| #124 | Workstream registry and coordination refresh | OPEN; validates current orchestration registry and active-PR inventory. |
+| #133 | Workstream registry and coordination refresh | OPEN; validates current orchestration registry and active-PR inventory. |
 | #127 | Semantic integration and relationship integrity | OPEN / DRAFT; exact-head CI passed; shared normalization review remains. |
 | #128 | Cross-domain reference coverage | OPEN / DRAFT; CI failed on missing class-D security coverage and missing canonical-domain crosswalk. |
 | #129 | Reference and Engineering Assurance | OPEN / DRAFT; CI passed but base is a non-main processing-adapter stack. |
@@ -95,7 +95,7 @@ Current open PR set at this snapshot: #7, #121, #124, #127, #128, #129 and #131.
 - #123 is closed without merge; replacement #125 is merged with explicit adapter metadata checks, detached output snapshot serialization and descriptive side-effect reporting. Arbitrary custom Python code remains trusted and unsandboxed.
 - #128 must complete the class-D and canonical-domain crosswalk gates.
 - #129 must be rebased to the current main and schema-tested before merge.
-- #131 must rebase after #124 and preserve a single authoritative workstream registry.
+- #131 must rebase after #133 and preserve a single authoritative workstream registry.
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
 - Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
 - #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
