@@ -21,7 +21,7 @@ Adapters are explicitly instantiated and allow-listed. Catalog declarations neve
 
 - schemas/processing-result.schema.json defines the result envelope and embedded provenance event.
 - Input/output digests use canonical JSON serialization for objects and exact UTF-8 bytes for content hashing.
-- The envelope carries engine ID/version, status, timestamps, input/output SHA-256, output payload and provenance.
+- The envelope carries engine ID/version, status, timestamps, input/output SHA-256, output payload and provenance. The actor is a caller-supplied label, not an authenticated principal; source references are opaque and are not independently verified.
 - side_effects=false means no external or persistent writes are performed.
 - Provenance events are returned to the caller; this increment does not persist them.
 
