@@ -88,7 +88,7 @@ DARBAST یک چارچوب عرضی (cross-cutting) است؛ نه مخزن دان
 | 9. Resource & Constraint | چه محدودیت‌هایی بر مصرف اثر دارند؟ | compute، memory، energy، cost، licensing، safety_constraints |
 | 10. Epistemic & Evidence | چه می‌دانیم و با چه پشتوانه‌ای؟ | claim_refs، evidence_refs، source_refs، confidence_basis |
 | 11. Normative & Governance | کدام قواعد و مجوزها حاکم‌اند؟ | standard_refs، policy_refs، approval_state، authority |
-| 12. Intent & Use | برای چه هدف و مخاطبی استفاده می‌شود؟ | objective، use_case، audience_role، decision_context |
+| 12. Intent & Use | برای چه هدف و مخاطب استفاده می‌شود؟ | objective، use_case، audience_role، decision_context |
 | 13. Interaction & Process | چه رویداد یا فرایندی آن را تغییر می‌دهد؟ | event_refs، workflow_id، actor_type، transformation |
 | 14. Risk & Impact | خطا یا تغییر چه پیامدی دارد؟ | risk_refs، impact_scope، reversibility، criticality |
 
@@ -351,6 +351,7 @@ context_frame:
 - [UMSF — Universal Multidimensional System Framework](../umsf/README.md)
 - [Engineering Fabric](../engineering-fabric/README.md)
 - [Taxonomy relations registry](../../taxonomy/relations.yml)
+- [DARBAST Registry Integration Contract](INTEGRATION_CONTRACT.md)
 
 ## 17. تاریخچه نسخه
 
