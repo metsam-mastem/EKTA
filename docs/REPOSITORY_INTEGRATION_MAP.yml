@@ -109,6 +109,10 @@ areas:
     paths: ["docs/ANDROID_FORGE/", "schemas/android-forge-project.schema.json"]
     role: "Local-first multi-engine Android application factory specification, engine adapter contract, project manifest and V0.1 execution plan."
     authority: "Subsystem charter and adapter contract; reuses EKTA taxonomy, evidence, governance, workflows and runtime conventions. Partial local CLI foundation implemented; Gradle generation, Android build, APK/AAB, signing and device validation remain unimplemented or NOT RUN."
+  - id: "vision-intelligence-agent"
+    paths: ["projects/vision-intelligence-agent/"]
+    role: "Universal visual intelligence subsystem for authorized image/video/document analysis, visual retrieval, dataset curation, model evaluation and controlled learning."
+    authority: "Subsystem architecture and local contracts; reuses EKTA taxonomy, provenance, typed graph, Agent Ecosystem, ICI intake, VES presentation and UEIL compute catalogs. Private media remains outside public Git. Runtime implementation is not yet present."
   - id: "uapge-application-packaging"
     paths: ["docs/UAPGE/", "schemas/uapge-pack.schema.json", "schemas/uapge-project.schema.json", "decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md", "tests/test_uapge_schemas.py"]
     role: "Cross-platform application intake, pack contracts, target routing, packaging and distribution architecture."
