@@ -1,6 +1,11 @@
+import io
+import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
 
-from tools.ekta_cse_benchmark import score_submission
+from tools.ekta_cse_benchmark import main, score_submission
 
 
 REVISION = "3cb231defecd012bcc6139142e7f9e9e92fc9deb"
@@ -94,6 +99,19 @@ class BenchmarkScorerTests(unittest.TestCase):
         suite, submission = fixture()
         result = score_submission(suite, submission)
         self.assertEqual(result["metrics_by_task"]["CSE-001"]["completion"], 1.0)
+
+    def test_cli_scores_json_files_and_emits_report(self):
+        suite, submission = fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            suite_path = Path(directory) / "suite.json"
+            submission_path = Path(directory) / "submission.json"
+            suite_path.write_text(json.dumps(suite), encoding="utf-8")
+            submission_path.write_text(json.dumps(submission), encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                exit_code = main(["--suite", str(suite_path), "--submission", str(submission_path)])
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(json.loads(output.getvalue())["status"], "PASS")
 
 
 if __name__ == "__main__":
