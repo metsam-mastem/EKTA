@@ -11,6 +11,10 @@ from typing import Any
 
 BENCHMARK_ID = "EKTA-CSE-BENCHMARK-0001"
 VERDICTS = {"CORRECT", "INCORRECT", "NOT_OBSERVED"}
+CATEGORIES = {
+    "discovery", "semantic", "authority", "state", "dependency",
+    "testing", "security", "planning", "execution", "evidence",
+}
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -27,6 +31,12 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
     """Score reviewer judgments; never treats missing or model self-reported facts as correct."""
     if suite.get("benchmark_id") != BENCHMARK_ID or submission.get("benchmark_id") != BENCHMARK_ID:
         raise ValueError("benchmark_id mismatch")
+    baseline_revision = suite.get("baseline_revision")
+    submitted_revision = submission.get("repository_revision")
+    if not isinstance(baseline_revision, str) or len(baseline_revision) != 40:
+        raise ValueError("suite.baseline_revision must be a full Git SHA")
+    if submitted_revision != baseline_revision:
+        raise ValueError("submission repository_revision does not match suite baseline_revision")
     cases = suite.get("cases")
     if not isinstance(cases, list) or not cases:
         raise ValueError("suite.cases must be a non-empty array")
@@ -45,10 +55,7 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
             fact_id = fact.get("fact_id")
             if not isinstance(fact_id, str) or fact_id in expected:
                 raise ValueError(f"missing or duplicate expected fact_id: {fact_id}")
-            if fact.get("category") not in {
-                "discovery", "semantic", "authority", "state", "dependency",
-                "testing", "security", "planning", "execution"
-            }:
+            if fact.get("category") not in CATEGORIES:
                 raise ValueError(f"invalid category for {fact_id}")
             expected[fact_id] = fact
             task_for_fact[fact_id] = task_id
@@ -141,12 +148,13 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
 
     return {
         "report_id": "EKTA-CSE-SCORE-0001",
-        "scorer_version": "0.1.0",
+        "scorer_version": "0.1.1",
         "benchmark_id": BENCHMARK_ID,
         "run_id": submission.get("run_id"),
         "condition": submission.get("condition"),
         "model": submission.get("model"),
-        "repository_revision": submission.get("repository_revision"),
+        "repository_revision": submitted_revision,
+        "suite_baseline_revision": baseline_revision,
         "reviewer_id": submission.get("reviewer_id"),
         "status": status,
         "status_reason": status_reason,
