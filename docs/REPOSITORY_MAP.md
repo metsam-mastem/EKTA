@@ -179,3 +179,12 @@ PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity 
 - `runtime/ekta_runtime/pesa_calculations.py` — idealized first-order buck CCM calculation aid; no hardware actuation.
 - `tests/test_pesa_calculations.py` and `tests/test_pesa_schema.py` — calculation and schema regression tests.
 
+
+
+## Independent project integrations
+
+- `integrations/gtc`: existing pinned GTC submodule.
+- `integrations/3dcap`: pinned 3DCAP source reference; initialize with `git submodule update --init --recursive`.
+- `docs/integrations/`: source inventory, technical crosswalk, evidence, execution handoff and license/dependency review.
+
+External project source remains governed by its own repository. A submodule pointer is not a license grant and does not imply EKTA has validated the external application.
