@@ -18,6 +18,7 @@ class RoboticsEngineRegistryTests(unittest.TestCase):
         self.assertEqual(len(engines), 16)
         self.assertIn("rimf.ai.vision-spatial", engines)
         self.assertEqual(engines["rimf.ai.vision-spatial"]["status"], "proposed")
+        self.assertEqual(engines["rimf.ai.kinematics-dynamics"]["status"], "registered")
 
     def test_proposed_engine_is_blocked_even_when_capability_is_granted(self):
         engines = RoboticsEngineRegistry(ROOT).load()
@@ -28,6 +29,15 @@ class RoboticsEngineRegistryTests(unittest.TestCase):
         self.assertEqual(result["requests"][0]["status"], "BLOCKED")
         self.assertIn("engine_status_proposed", result["requests"][0]["block_reasons"])
         self.assertFalse(result["execution_enabled"])
+
+    def test_registered_engine_is_not_executable_yet(self):
+        engines = RoboticsEngineRegistry(ROOT).load()
+        result = RoboticsEnginePlanner(engines).plan(
+            [{"request_id": "fk-1", "engine_id": "rimf.ai.kinematics-dynamics", "capability": "INSPECT"}],
+            granted_capabilities={"INSPECT"},
+        )
+        self.assertEqual(result["requests"][0]["status"], "BLOCKED")
+        self.assertIn("engine_status_registered", result["requests"][0]["block_reasons"])
 
     def test_available_engine_requires_explicit_capability_grant(self):
         planner = RoboticsEnginePlanner({
