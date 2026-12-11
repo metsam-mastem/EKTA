@@ -1,11 +1,11 @@
-registry_version: "1.4.0"
+registry_version: "1.5.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
 updated_at: "2026-12-11"
 policy:
   canonical_writes: "single-writer; isolated branches; exact-head CI and review evidence required"
   merge_policy: "Merge only after exact-head CI, scope and security review; owner gate applies to canonical taxonomy, licensing, and governance changes."
-  status_vocabulary: [PROPOSED, IMPLEMENTED, CI_PASS, CI_REVALIDATION_REQUIRED, REVIEW_PENDING, INTEGRATION_PENDING, MERGED, BLOCKED, INTAKE_INCOMPLETE]
+  status_vocabulary: [PROPOSED, IMPLEMENTED, CI_PASS, CI_PENDING, CI_REVALIDATION_REQUIRED, REVIEW_PENDING, INTEGRATION_PENDING, REBASE_REQUIRED, MERGED, BLOCKED, INTAKE_INCOMPLETE]
   evidence_rule: "PASS applies only to the exact commit and checks observed; merged status identifies the merge commit."
 integrations:
   - id: INT-GTC
@@ -304,29 +304,29 @@ workstreams:
     name: "Data Graph Integrity and Repository Analytics"
     pr: 121
     source_prs: [121]
-    branch: "audit/data-graph-integrity-current-main-2026-12-11"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: knowledge-integrity
     owner_gate: true
     dependencies: []
-    outputs: [alias_collision_resolution, graph_integrity_metrics, repository_analytics_engine, domain_territory_coverage, corpus_inventory, audit_report, regression_tests]
-    next: "Converge graph and analytics label identity with the shared EKTA Unicode/Persian normalizer; validate quoted-target parsing; pass exact-head CI and verify all coverage denominators."
-    evidence: "PR #121 latest reviewed head is 338b6cae5223502e4d58625257ff8e6c6dda4c18. It adds multi-candidate alias resolution, separate predicate/target states, domain-territory completeness, deterministic repository analytics, coverage metrics and a shared Unicode normalizer used by search and graph. The prior exact-head test run failed because two relationship fixtures contained escaped rather than real line breaks; fixtures were corrected and a fresh exact-head CI run is required."
+    outputs: [alias_collision_resolution, graph_integrity_metrics, repository_analytics_engine, domain_territory_coverage, corpus_inventory, audit_report, regression_tests, shared_unicode_normalizer]
+    next: "Maintain the shared normalizer and graph/analytics projections; extend coverage only with explicit denominators and exact-head regression evidence."
+    evidence: "PR #121 merged as commit d5adeb33827c0ab6c6743cc051ab96aac697c31b. Exact-head CI passed after alias-collision handling, independent predicate/target states, quoted-target parsing, domain-territory completeness, deterministic analytics and shared NFKC/Persian-Arabic normalization across search, graph and analytics."
     risk: "Analytics covers canonical concepts and the selective document index, not every tracked file or artifact. Graph edge provenance is not yet evidence-grade; no complete repository graph or semantic corpus coverage is claimed."
   - id: WS-SII
     name: "Semantic Integration and Relationship Integrity"
     pr: 127
     source_prs: [127]
     branch: "integration/semantic-integrity-final-v2"
-    status: REVIEW_PENDING
+    status: REBASE_REQUIRED
     priority: P1
     lane: semantic-validation
     owner_gate: true
     dependencies: [WS-DGI]
     outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
-    next: "Reuse the shared graph/search semantic normalizer; preserve separate concept and traceability predicate vocabularies; rerun exact-head CI after WS-DGI normalization is aligned."
-    evidence: "PR #127 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI passed on head e6100aa09a88e5363ac5ac3651da038573108636. It still duplicates graph/search normalization and must be rebased to consume the shared normalizer after WS-DGI is integrated."
+    next: "Rebase onto current main, use the shared Unicode normalizer from WS-DGI, and pass exact-head CI before merge."
+    evidence: "PR #127 includes the read-only canonical-concept validator and corrected invalid-predicate fixture. The branch has been updated to import the shared normalizer but remains based on pre-WS-DGI main; current exact-head CI is not yet recorded."
     risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
   - id: WS-PAR
     name: "Processing Adapter Runtime"
@@ -346,27 +346,69 @@ workstreams:
     name: "Cross-Domain Reference Coverage"
     pr: 128
     source_prs: [128]
-    branch: "references/coverage-balance-2026-12-11"
-    status: CI_REVALIDATION_REQUIRED
+    branch: "main"
+    status: MERGED
     priority: P1
     lane: reference-governance
     owner_gate: true
     dependencies: []
     outputs: [reference_coverage_model, discovery_matrix, source_class_coverage_audit, regression_tests]
-    next: "Add a class-D security implementation candidate, cross-walk the 11 coverage groups to canonical EKTA domains, and report unique IDs, URLs and mappings separately."
-    evidence: "PR #128 adds a discovery-only source coverage matrix and validator. Exact-head CI failed because security-safety-reliability lacks class D; review also requires explicit crosswalks to the canonical taxonomy."
+    next: "Maintain the discovery matrix; validate candidate URLs, editions, licenses and claim-level support before promoting any candidate into the canonical source registry."
+    evidence: "PR #128 merged as commit 8ec094f772fb07f48e6480a51e684e9b04350509. The class-D security coverage gap was corrected before merge; the matrix remains discovery-only."
     risk: "Candidates are not verified source records; URL reachability, current editions, license rights and claim-level support are not validated."
   - id: WS-REA
     name: "Reference and Engineering Assurance"
-    pr: 129
-    source_prs: [129]
-    branch: "assurance/reference-engineering-quality-2026-12-11"
-    status: INTEGRATION_PENDING
+    pr: 138
+    source_prs: [138]
+    branch: "integration/reference-assurance-final"
+    status: CI_PENDING
     priority: P1
     lane: assurance-governance
     owner_gate: true
-    dependencies: []
-    outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model]
-    next: "Rebase onto current main, add schema-validity tests and valid/invalid assessment fixtures, and declare the new assessment ID namespace before creating records."
-    evidence: "PR #129 adds an assurance protocol and JSON Schema; its recorded CI passed. Its base d8afbe9e24dfe2331b96972dc4a1971870e06c65 predates the BAIE merge by one mainline commit; rebase and schema-validity fixtures remain required."
+    dependencies: [WS-DGI, WS-SII]
+    outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model, regression_tests]
+    next: "Pass exact-head CI; verify schema fixtures for NOT_ASSESSED/null-score and ASSESSED/integer-score; then review maturity and evidence semantics."
+    evidence: "PR #138 replaces the superseded #129 and #135 drafts; the schema and tests are present, but exact-head CI is pending."
     risk: "Specification and schema only; no existing source, claim, dataset or engineering record has been assessed or promoted by this PR."
+  - id: WS-PMCS
+    name: "Project Management, Control and Evaluation System"
+    pr: 131
+    source_prs: [131]
+    branch: "feat/pmcs-project-control-evaluation-0.1.0"
+    status: INTEGRATION_PENDING
+    priority: P1
+    lane: project-governance
+    owner_gate: true
+    dependencies: [WS-UPDS, WS-DGI, WS-SII]
+    outputs: [project_record_schema, decision_log, risk_register, evaluation_engine, governance_validator, tests]
+    next: "Rebase after the registry owner PR; remove duplicate WORKSTREAMS.yml edits and pass schema, lifecycle and exact-head CI checks."
+    evidence: "PR #131 is a draft based on d8afbe9e24dfe2331b96972dc4a1971870e06c65 and overlaps this registry file. Registry ownership is serialized through PR #140."
+    risk: "Project-control specification and validator only; no automatic task execution, budgets or external integrations are enabled."
+  - id: WS-DARBAST
+    name: "Context and Meta-Context Architecture"
+    pr: 136
+    source_prs: [136]
+    branch: "integration/darbast-context-mainline"
+    status: CI_PENDING
+    priority: P1
+    lane: context-architecture
+    owner_gate: true
+    dependencies: [WS-UPDS, WS-SII]
+    outputs: [context_model, meta_context_schema, provenance_contract, scope_resolution, contradiction_resolution]
+    next: "Pass exact-head CI and define read/write permissions, retention and deletion semantics before any runtime implementation."
+    evidence: "PR #136 is a current-mainline replacement for the superseded #132 draft; exact-head CI is pending."
+    risk: "Specification only; no persistent memory engine or automatic context mutation is claimed."
+  - id: WS-EXEC
+    name: "Executable Knowledge Capability Catalog"
+    pr: 137
+    source_prs: [137]
+    branch: "integration/executable-knowledge-catalog-mainline"
+    status: CI_PENDING
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: [WS-PAR, WS-DGI, WS-SII]
+    outputs: [capability_catalog, catalog_schema, validator, tests]
+    next: "Pass exact-head CI; keep catalog registration separate from permission, authorization and execution."
+    evidence: "PR #137 is a current-mainline replacement for the superseded #134 draft; exact-head CI is pending."
+    risk: "Catalog and validation only; no arbitrary code execution, external provider, deployment, device I/O or actuation is enabled."
