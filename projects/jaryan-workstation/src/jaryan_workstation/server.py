@@ -117,7 +117,7 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                 return
             route = urlparse(self.path).path
             if route == "/api/v1/health":
-                self._send(200, {"product": "JARYAN Workstation", "version": "0.1.0", "status": "LOCAL_RUNTIME_READY", "api_version": "v1"})
+                self._send(200, {"product": "JARYAN Workstation", "version": "0.2.0", "status": "LOCAL_RUNTIME_READY", "api_version": "v1"})
             elif route == "/api/v1/workspaces":
                 items = []
                 for item in sorted(workspaces.iterdir()):
