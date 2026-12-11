@@ -24,9 +24,10 @@ The lab is intended to support resource discovery, taxonomy normalization, prove
 
 - Upstream repository: https://github.com/codecrafters-io/build-your-own-x
 - Upstream default branch observed during the audit: `master`
-- Audit snapshot: 2026-11-13; this is a historical snapshot, not a claim that upstream has not changed since.
-- README blob at snapshot: `bdf16142a9f2050306ef60419100a5e8a55b0829`
-- The snapshot parser counted 360 resource bullets across 31 sections, including `Uncategorized`. Re-run extraction against the current upstream README before using these figures as current metrics.
+- Audit snapshot refreshed: 2026-11-19 (latest observed upstream README commit at review time).
+- Upstream commit: `94e4be4102452119008fe47199f3cb915abe0c50`; README blob: `106e5657e728748ecd60682ce27bf571bf3edaab`.
+- Deterministic heading/bullet extraction: 383 resource bullets across 31 sections, including 64 `Uncategorized` entries. These are snapshot metrics, not live link or quality-validation results.
+- Repository metadata observed 2026-12-11: 568,591 stars and 53,085 forks; volatile counters are informational only.
 
 ## Design principles
 
