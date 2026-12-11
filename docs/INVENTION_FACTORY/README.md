@@ -1,5 +1,6 @@
 # EKTA Invention Factory
 
+**Project ID:** EKTA-IF-001  
 **Subsystem ID:** EKTA-IF-001  
 **Version:** 0.1.0  
 **Status:** PROPOSED / documentation and registry foundation  
