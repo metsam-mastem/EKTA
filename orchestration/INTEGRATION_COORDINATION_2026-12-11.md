@@ -1,7 +1,7 @@
 # EKTA Integration Coordination Baseline — 2026-12-11
 
 **Document ID:** EKTA-ORCH-COORD-2026-12-11  
-**Revision:** 0.3.0  
+**Revision:** 0.3.1  
 **Status:** ACTIVE COORDINATION SNAPSHOT — refresh before each merge decision  
 **Repository:** `metsam-mastem/EKTA`  
 **Inspected main:** `84f90c7d9d8c7ff78c8dfdc056c42476f5c06b17`
