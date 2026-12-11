@@ -195,3 +195,8 @@ The Smart Home & Building Automation specialization is registered as an additive
 - [Primary source register](SMART_BUILDING_AUTOMATION/SOURCE_REGISTER.md)
 
 The documents define a proposed engineering baseline. They do not claim that a controller, device adapter, PCB, or physical installation has been implemented or tested.
+
+
+## EDPA — Electronics, Digital Logic & Processor Engineering Atlas
+
+The cross-domain scientific and engineering foundations are indexed in [EDPA](../ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md): mathematics/physics/materials/information theory, circuit and analog systems, digital logic and timing, computer/processor architecture, system verification and standards provenance. EDPA complements HES and does not replace the Semiconductor Atlas, EID, PESA or UEIL authorities.
