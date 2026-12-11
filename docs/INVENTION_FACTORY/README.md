@@ -74,7 +74,11 @@ A product can have different maturity states for its software, electronics, mech
 
 ## Current implementation boundary
 
-This contribution establishes the subsystem charter, product portfolio, discovery register, research report, experiment governance, provenance policy, roadmap and machine-readable record schema/catalog. It does **not** claim a running UI, API, scheduler, agent executor, simulation engine, PCB generator, hardware compiler or tested prototype. Those require subsequent implementation slices and CI evidence.
+Implemented and merged: subsystem charter, portfolio, 12-record catalog, JSON Schema, read-only portfolio explorer (`/inventions`), schema-validated catalog API (`/api/v1/inventions/catalog`) and navigation integration. The next evidence-registry slice adds pinned primary-source records, claim records that reuse EKTA's canonical claim schema, a source-record schema, and read-only source/claim APIs. These are repository-backed projections; Git remains canonical.
+
+Not implemented or claimed: autonomous agent execution, scheduler, simulation engine, PCB generator, fabrication-ready hardware compiler, physical prototypes or independent hardware validation. Source metadata review does not equal reproduction or approval to reuse upstream assets.
+
+The Invention Factory explorer and catalog API passed the merged PR #84 CI run. The source/claim registry slice is under review and must pass its own CI before being called integrated.
 
 ## Navigation
 
