@@ -1,8 +1,8 @@
 # JARYAN Creative Studio
 
 **Subsystem ID:** EKTA-JARYAN-CS  
-**Version:** 0.2.0  
-**Status:** IMPLEMENTED — architecture, contracts, registries, read-only model validation and local revision-locked project metadata service; API/runtime execution integration pending.  
+**Version:** 0.3.0  
+**Status:** IMPLEMENTED — architecture, registries, read-only model validation, revision-locked project metadata service and loopback-only project CRUD API. Media pipeline and model execution are not implemented.  
 **Delivery target:** Full hybrid creative production environment  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA
 
@@ -26,22 +26,30 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [Architecture](ARCHITECTURE.md)
 - [Work breakdown structure](WBS.md)
 - [API and adapter contracts](API_CONTRACTS.md)
+- [Implemented project metadata API contract](contracts/project-metadata.openapi.yaml)
 - [Security model](SECURITY_MODEL.md)
 - [Acceptance tests](ACCEPTANCE_TESTS.md)
 - [Project metadata store](PROJECT_STORE.md)
 - [Project manifest](project.json)
 - [Model registry](registries/models.json)
 - [Agent catalog](registries/agents.json)
-- [OpenAPI contract](contracts/openapi.yaml)
+- [OpenAPI planning baseline](contracts/openapi.yaml)
 - [Creative task schema](../../schemas/creative-studio-task.schema.json)
 - [Engine adapter schema](../../schemas/creative-studio-adapter.schema.json)
 - [Project schema](../../schemas/creative-studio-project.schema.json)
 - [Model schema](../../schemas/creative-studio-model.schema.json)
 - [Media asset schema](../../schemas/creative-studio-media-asset.schema.json)
 
-## Implementation boundary
+## Implemented runtime boundary
 
-The current runtime includes a read-only model-registry validator and a SQLite-backed local project metadata service with schema validation and transactional revision checks. The project store does not expose network endpoints or execute models. Media ingestion, asset storage, task orchestration, workers, editing, rendering, UI, provider calls and publishing remain NOT ENABLED until separately implemented and verified.
+The current runtime includes:
+- Read-only model-registry validation.
+- SQLite-backed local project metadata persistence with JSON Schema validation and transactional optimistic revision checks.
+- FastAPI project create/read/update routes under `/api/v1/creative-studio/projects`.
+- Loopback-client enforcement and browser Origin / Fetch Metadata checks for project API requests.
+- HTTP conflict, missing-record and validation error mapping.
+
+The project API does not import media, schedule jobs, invoke models, access remote providers or publish artifacts. Media ingestion, content-addressed asset storage, task orchestration integration, workers, editing, rendering, UI and publishing remain NOT ENABLED until separately implemented and verified.
 
 ## Integration boundaries
 
@@ -54,4 +62,4 @@ The current runtime includes a read-only model-registry validator and a SQLite-b
 
 ## Status semantics
 
-The project metadata service is implemented as a Python library and is not yet mounted in FastAPI. Repository CI and API integration evidence must be checked before marking the new acceptance cases PASS. Model execution, media editing, GPU scheduling, human review UI, publishing and physical-device validation remain NOT_RUN or NOT_ENABLED.
+The project metadata service and its loopback-only HTTP routes are implemented. Repository CI evidence must be inspected for the exact commit before marking the new acceptance cases PASS. Model execution, media editing, GPU scheduling, human review UI, publishing and physical-device validation remain NOT_RUN or NOT_ENABLED.

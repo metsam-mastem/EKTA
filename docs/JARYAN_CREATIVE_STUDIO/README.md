@@ -7,6 +7,7 @@ JARYAN Creative Studio is the governed creative-media production subsystem insid
 - [Architecture](../../projects/jaryan-creative-studio/ARCHITECTURE.md)
 - [WBS](../../projects/jaryan-creative-studio/WBS.md)
 - [API contracts](../../projects/jaryan-creative-studio/API_CONTRACTS.md)
+- [Implemented project metadata API](../../projects/jaryan-creative-studio/contracts/project-metadata.openapi.yaml)
 - [Security model](../../projects/jaryan-creative-studio/SECURITY_MODEL.md)
 - [Acceptance tests](../../projects/jaryan-creative-studio/ACCEPTANCE_TESTS.md)
 - [Project metadata store](../../projects/jaryan-creative-studio/PROJECT_STORE.md)
@@ -23,6 +24,7 @@ This project reuses the EKTA Agent Ecosystem, Plugin Orchestration, EKTA Studio 
 - Model/agent registries and JSON Schemas.
 - Read-only model-registry validator.
 - Local SQLite project metadata service with schema validation and revision-checked writes.
-- Focused tests for the above services.
+- Loopback-only FastAPI project create/read/update endpoints with Origin and Fetch Metadata checks.
+- Focused storage and API tests.
 
-The project store is a library service only; it is not yet mounted in the API. Media generation, editing, rendering, UI, GPU profiling and hybrid provider execution remain NOT_ENABLED.
+The project metadata API does not execute media jobs, access model providers or publish. Media generation, editing, rendering, UI, GPU profiling and hybrid provider execution remain NOT_ENABLED.

@@ -1,7 +1,7 @@
 # JARYAN Creative Studio — Acceptance and Verification Plan
 
-**Revision:** 0.1.0  
-**Status:** test specification; execution evidence pending
+**Revision:** 0.2.0  
+**Status:** test specification with project-store and API implementation evidence pending on this branch
 
 Use EKTA status values and TEIR: Test → Evaluate → Identify deviation → Correct → Retest → Re-evaluate. Report PASS, FAIL, NOT RUN or BLOCKED only.
 
@@ -15,7 +15,7 @@ Use EKTA status values and TEIR: Test → Evaluate → Identify deviation → Co
 | CS-006 | Workflow cycle/missing dependency | planner blocks invalid DAG | NOT RUN |
 | CS-007 | Missing human approval | EDIT/BUILD/PUBLISH job remains blocked | NOT RUN |
 | CS-008 | Source asset immutability | edits create new asset; source hash unchanged | NOT RUN |
-| CS-009 | Path traversal/symlink escape | rejected before filesystem write | NOT RUN |
+| CS-009 | Path traversal/symlink escape | rejected before filesystem write | PARTIAL — project-store path guards implemented; media paths not implemented |
 | CS-010 | Output integrity | SHA-256, MIME and media probe match manifest | NOT RUN |
 | CS-011 | Storage quota exceeded | job fails safely; no partial promotion | NOT RUN |
 | CS-012 | Provider unavailable | bounded retry/fallback; no unapproved egress | NOT RUN |
@@ -27,6 +27,13 @@ Use EKTA status values and TEIR: Test → Evaluate → Identify deviation → Co
 | CS-018 | Persian/English captions | encoding, timing and RTL/LTR checks pass | NOT RUN |
 | CS-019 | Crash recovery | interrupted job resumes or fails closed without duplicate charge | NOT RUN |
 | CS-020 | No side effects on setup | no installation, purchase, payment or publication occurs | NOT RUN |
+| CS-021 | Project create/read | valid project persists and is returned at revision 1 | IMPLEMENTED — CI pending |
+| CS-022 | Duplicate project ID | duplicate create returns conflict; original record unchanged | IMPLEMENTED — CI pending |
+| CS-023 | Optimistic update | matching revision updates atomically; stale revision returns conflict | IMPLEMENTED — CI pending |
+| CS-024 | Immutable project identity | project ID and creation timestamp cannot be changed | IMPLEMENTED — CI pending |
+| CS-025 | API network boundary | non-loopback and cross-origin requests are rejected | IMPLEMENTED — CI pending |
+| CS-026 | API error mapping | missing, conflict and schema-invalid requests map to 404/409/422 | IMPLEMENTED — CI pending |
+| CS-027 | Strict revision input | booleans, strings and non-positive revisions are rejected | IMPLEMENTED — CI pending |
 
 ## Required test layers
 

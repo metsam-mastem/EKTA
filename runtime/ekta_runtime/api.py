@@ -21,6 +21,8 @@ from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share
 from .ici_media_share import router as ici_media_share_router
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
 from .ueil import UEILRepository
+from .creative_projects import CreativeProjectStore
+from .creative_studio_api import router as creative_studio_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -36,6 +38,8 @@ app = FastAPI(
     description="Local-first EKTA workbench with safe staged workspace operations.",
 )
 app.include_router(ici_media_share_router)
+app.include_router(creative_studio_router)
+app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 
 
 @app.get("/health", tags=["system"])
