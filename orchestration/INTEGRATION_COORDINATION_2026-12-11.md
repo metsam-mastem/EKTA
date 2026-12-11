@@ -4,7 +4,7 @@
 **Revision:** 0.3.0  
 **Status:** ACTIVE COORDINATION SNAPSHOT  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `fb6cce379d17dffdf4dabf6e1a99088ef23cb5c0`  
+**Inspected main:** `84f90c7d9d8c7ff78c8dfdc056c42476f5c06b17`  
 **Snapshot:** 2026-12-11 03:45 UTC
 
 ## 1. Integration objective
@@ -65,8 +65,8 @@ Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base
 | #112 | Earlier commercial reconciliation | CLOSED / NOT MERGED; superseded after PR #95 merged. |
 | #113 | Scientific & Engineering Systems Atlas reconciliation | MERGED. |
 | #114 | Earlier coordination refresh | CLOSED / NOT MERGED; superseded by this revision. |
-| #115 | Commercial evidence reconciliation | OPEN; exact-head EKTA validation pending. |
-| #117 | Coordination refresh | OPEN; exact-head EKTA validation pending. |
+| #115 | Commercial evidence reconciliation | MERGED; addendum and EV-016 are integrated. |
+| #117 | Coordination refresh | OPEN; this PR updates the current snapshot. |
 
 The current open PR set is #7, #115 and #117 at the inspected snapshot.
 
@@ -128,7 +128,7 @@ Evidence states are PASS, FAIL, NOT RUN and BLOCKED. Open, draft-free or mergeab
 
 ## 9. Current determination
 
-The shared integration foundations and major specialist atlases are merged. Remaining work is bounded to commercial-evidence reconciliation (#115), coordination metadata validation (#117) and the blocked archive intake.
+The shared integration foundations and major specialist atlases are merged. Remaining work is bounded to coordination metadata validation (#117) and the blocked archive intake.
 
 Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus coverage, production readiness or complete security validation is made.
 
@@ -136,8 +136,8 @@ Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus c
 
 - Main revision inspected: `fb6cce379d17dffdf4dabf6e1a99088ef23cb5c0`.
 - Merged PRs in this integration wave: #93, #94, #95, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #109, #111, #113.
-- Open PRs: #7, #115, #117.
+- Open PRs: #7, #117.
 - Closed, not merged duplicate candidate: #98; preserve its history and do not reintroduce its VIA content.
 - PR #108 exact-head EKTA validation passed on workflow run `48708074807`; PR #95 then merged into mainline.
-- PR #115 and #117 require exact-head CI after their latest commits.
+- PR #117 requires exact-head CI after its latest commit.
 - This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
