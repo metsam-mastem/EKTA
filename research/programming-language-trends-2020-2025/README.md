@@ -258,7 +258,7 @@ The extraction and ranking results were computed from the retrieved source range
 | Top-10 rankings calculated | `VERIFIED` | 60 rows in ranked CSV |
 | Reproducibility script committed | `COMMITTED / NOT RUN` | `scripts/build_dataset.py` |
 | Local script test | `NOT RUN` | Python runtime unavailable in this execution |
-| Motion graphics source | `NOT RUN` | Next stage |
+| Motion graphics source | `COMMITTED / NOT RUN` | `scripts/render_animation.py` |
 | 900-frame MP4 render and QA | `NOT RUN` | Next stage |
 
 The next gate is to implement the animation source against the committed Top-10 CSV, then render and verify exactly 900 frames at 30 fps. No MP4 is claimed as delivered.
