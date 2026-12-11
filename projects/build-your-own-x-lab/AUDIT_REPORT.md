@@ -20,9 +20,9 @@ The audited README snapshot contained **383 resource bullets across 31 sections*
 
 - Public repository: https://github.com/codecrafters-io/build-your-own-x
 - Maintainer identity displayed in repository metadata: CodeCrafters; origin attributed to Daniel Stefanovic.
-- Snapshot metadata observed: 562,223 stars; 52,606 forks; 6,814 subscribers. These values are historical and volatile.
+- Repository metadata checked 2026-12-11: 568,591 stars; 53,085 forks; 6,799 subscribers. These counters are volatile and are not quality metrics.
 - Repository created: 2018-05-09.
-- Last observed push in the snapshot: 2026-11-08.
+- Latest observed push at refresh: 2026-11-19 05:32:02 UTC (commit `94e4be4102452119008fe47199f3cb915abe0c50`).
 - Root files observed: `.gitattributes`, `ISSUE_TEMPLATE.md`, `README.md`, `codecrafters-banner.png`.
 - No application source or root `.github/workflows` directory was present in the inspected root listing.
 - README displays a CC0 1.0 declaration. GitHub API metadata did not return a recognized SPDX license value. Treat this as the upstream repository's stated compilation license, not a blanket license for linked books, tutorials, code, images, or videos.
