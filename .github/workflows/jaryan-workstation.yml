@@ -1,0 +1,33 @@
+name: JARYAN Workstation MVP
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - 'projects/jaryan-workstation/**'
+      - '.github/workflows/jaryan-workstation.yml'
+  pull_request:
+    paths:
+      - 'projects/jaryan-workstation/**'
+      - '.github/workflows/jaryan-workstation.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/jaryan-workstation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m compileall -q src tests
+      - name: Unit and integration tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
