@@ -53,6 +53,7 @@ python -m ekta_runtime.instagram_mcp
 
 - [Architecture](ARCHITECTURE.md)
 - [Acquisition method assessment](ACQUISITION_METHODS.md)
+- [Multi-platform media acquisition architecture](MULTI_PLATFORM_ACQUISITION.md)
 - [User guide](USER_GUIDE.md)
 - [Security, privacy and rights](SECURITY_AND_RIGHTS.md)
 - [Portable Agent Skill](skills/instagram-content-ingestion/SKILL.md)
@@ -88,3 +89,17 @@ The Android Share Target now supports URL-only shares and multipart URL-plus-med
 
 URL-only shares remain supported. Physical Android share-sheet behavior and live provider acquisition remain NOT RUN.
 
+
+
+## Dual-actor project execution (EKTA-DAEES)
+
+ICI now defines a shared project-execution contract for both human operators and AI agents. The human and AI operating surfaces remain distinct while sharing work-package, capability, tool, evidence and acceptance contracts.
+
+- [Dual-actor system architecture](DUAL_ACTOR_SYSTEM.md)
+- [Human operator and contractor guide](HUMAN_OPERATOR_GUIDE.md)
+- [AI operator execution contract](AI_OPERATOR_CONTRACT.md)
+- [Capability, skill and plugin registry](CAPABILITY_TOOL_REGISTRY.md)
+- [Portable work-package JSON Schema](WORK_PACKAGE_SCHEMA.json)
+- [Dual-actor project execution Agent Skill](skills/dual-actor-project-execution/SKILL.md)
+
+This is a documentation and contract increment. It does not claim that a general-purpose human workbench, AI orchestration runtime, plugin marketplace or cross-domain execution engine is already implemented.
