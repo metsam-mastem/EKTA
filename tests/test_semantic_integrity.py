@@ -54,6 +54,17 @@ class SemanticIntegrityTests(unittest.TestCase):
         self.assertEqual(report["invalid_predicate_count"], 1)
         self.assertEqual(report["errors"][0]["code"], "UNKNOWN_RELATION_PREDICATE")
 
+    def test_invalid_predicate_and_unresolved_target_are_reported_independently(self):
+        report = MODULE.audit_records(
+            [record("EKTA-CON-000001", "Runtime", relations="- UNKNOWN_RELATION: Missing Engine")],
+            {"IMPLEMENTS"},
+        )
+        self.assertEqual(report["invalid_predicate_count"], 1)
+        self.assertEqual(report["unresolved_edge_count"], 1)
+        codes = {item["code"] for item in report["errors"] + report["warnings"]}
+        self.assertIn("UNKNOWN_RELATION_PREDICATE", codes)
+        self.assertIn("UNRESOLVED_RELATION_TARGET", codes)
+
     def test_unresolved_target_is_visible_without_false_promotion(self):
         report = MODULE.audit_records(
             [record("EKTA-CON-000001", "Runtime", relations="- DEPENDS_ON: Missing Engine")],
