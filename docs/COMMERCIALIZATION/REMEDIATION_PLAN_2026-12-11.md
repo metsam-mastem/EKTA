@@ -112,3 +112,14 @@ A gate passes only when the evidence is reproducible and applies to the exact ca
 6. Re-evaluate and attach evidence.
 
 No task is closed solely because code or documentation was added.
+
+
+## 7. Mainline reconciliation — 2026-12-11
+
+- PR #94 CI hardening is merged; exact PR-head EKTA validation and CESA Rust validation both completed successfully. This closes the repository CI-hardening implementation item, but not branch protection, code scanning, secret scanning, action SHA pinning, independent application security review or runtime authorization tests.
+- PR #93 Engineering Fabric and PR #108 EDPA are merged; architecture/documentation presence does not imply runtime capability.
+- PR #111 Engineering Guide operating model is merged; the agent ecosystem remains NOT ENABLED until registry/runtime evidence proves otherwise.
+- PR #7 remains blocked on incomplete archive transfer, provenance/license review and canonical ID collision.
+- PR #95 has been merged into mainline. PR #115 carries this current-mainline reconciliation addendum and the updated EV-016 evidence row.
+
+The original priorities remain valid. Re-evaluate only after collecting exact-commit evidence for the corresponding gate.

@@ -165,3 +165,20 @@ Reassess at a named commit SHA after:
 - at least one measured pilot workflow is completed.
 
 Use `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED` per control. No aggregate readiness percentage should be published until the gate set, weighting and evidence freshness rules are approved.
+
+
+## 8. Mainline reconciliation addendum — 2026-12-11
+
+This addendum supersedes only the time-sensitive PR and CI status statements above; it does not erase the historical assessment snapshot or upgrade any security/commercial maturity claim.
+
+- Current mainline at reconciliation: `5d81505216996f6a2f2e46d3d20f1f0e44850c1f`.
+- PR #93 (Engineering Fabric foundation) is merged. Its architecture and participant schema remain a foundation; runtime adapters and operational participant registrations are not thereby proven implemented.
+- PR #94 (CI security hardening) is merged. Its exact final PR head `d41e05812e5a314b86e381d5698c3c1d8f10023a` had successful `EKTA validation` and `CESA Rust geometry validation` workflow runs before merge.
+- PR #94's merge does not prove branch protection, code scanning, secret scanning, dependency alert coverage, or independent application security review. Those remain NOT VERIFIED / BLOCKED where the original assessment says so.
+- PR #108 (EDPA) is merged into mainline. The workflow run associated with its final head was still IN PROGRESS at the time of this addendum; post-merge validation is therefore NOT RUN / NOT CONFIRMED here.
+- PR #105 (CAEA) is integrated in mainline and recorded as merged through the stacked integration history.
+- PR #111 (Engineering Guide team operating model) is merged; duplicate PR #110 was closed as superseded, with its role specification included and extended by #111.
+- PR #7 remains BLOCKED: archive intake is incomplete and `EKTA-CON-000008` collides with an existing canonical concept. No promotion or merge is approved by this addendum.
+- PR #95 has since been merged into mainline; its original report and remediation artifacts are present. This addendum and EV-016 are carried by current-mainline PR #115. PR #107 remains stale/diverged; its corrected crosswalk and repository map are carried by current-mainline PR #113.
+
+**Updated determination:** NO-GO for public SaaS/general availability remains unchanged. PR #94 closes a CI-hardening work package, not the broader identity, tenant isolation, legal, deployment, recovery, billing, support, market-validation or independent security gates. The status of each gate must be established with exact-release evidence.
