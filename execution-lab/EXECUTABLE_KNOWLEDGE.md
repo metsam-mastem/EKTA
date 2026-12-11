@@ -1,7 +1,7 @@
 # Executable Knowledge Catalog
 
 **Document ID:** EKTA-EXEC-CATALOG-0001  
-**Version:** `0.1.0`  
+**Version:** `0.2.0`  
 **Status:** Initial implementation inventory; capability-level verification is not yet asserted.
 
 ## Purpose
@@ -52,4 +52,4 @@ Add a capability only after inspecting its canonical implementation, local speci
 - The initial catalog is deliberately a partial inventory, not a complete scan of all EKTA domains or modules.
 - Module interfaces are indexed without importing or probing them; detailed parameter contracts must be extracted from the implementation and its tests before automation.
 - The current engine mapping is intentionally partial: graph export and geometry/frame capabilities are linked; EID, embedded calculations, inventory and Android project generation remain unmapped until a matching canonical engine and implementation contract are established.
-- Capability-specific runtime tests and CI execution for this branch are not available through the current GitHub file-editing session; verification remains `NOT RUN`.
+- Capability verification remains `NOT RUN` until a capability-specific test or controlled runtime check produces evidence. CI validates the catalog contract and traceability references; it does not automatically verify domain-level engineering correctness.
