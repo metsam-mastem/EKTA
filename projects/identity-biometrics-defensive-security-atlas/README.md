@@ -1,8 +1,9 @@
 # Identity, Biometrics & Defensive Security Atlas (IBDSA)
 
-**ID:** EKTA-DOM-IBDSA-0001  
+Document ID: EKTA-DOM-IBDSA-0001  
 **Version:** 0.1.0  
 **Status:** PROPOSED / architecture baseline  
+**Placement:** Specialist domain inside EKTA; not a separate repository or parallel knowledge platform.
 **Placement:** Specialist domain inside EKTA; not a separate repository or parallel knowledge platform.
 
 ## Purpose
