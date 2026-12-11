@@ -75,15 +75,22 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
     category_counts: dict[str, dict[str, int]] = defaultdict(
         lambda: {"expected": 0, "correct": 0, "incorrect": 0, "not_observed": 0, "missing": 0, "correct_with_evidence": 0}
     )
+    task_counts: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"expected": 0, "correct": 0, "incorrect": 0, "not_observed": 0, "missing": 0}
+    )
     critical_failures: list[dict[str, str]] = []
     missing: list[str] = []
     for fact_id, fact in expected.items():
         category = fact["category"]
+        task_id = task_for_fact[fact_id]
         counts = category_counts[category]
+        task = task_counts[task_id]
         counts["expected"] += 1
+        task["expected"] += 1
         judgment = by_id.get(fact_id)
         if judgment is None:
             counts["missing"] += 1
+            task["missing"] += 1
             missing.append(fact_id)
             if fact.get("critical"):
                 critical_failures.append({"fact_id": fact_id, "reason": "MISSING"})
@@ -91,14 +98,17 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
         verdict = judgment["verdict"]
         if verdict == "CORRECT":
             counts["correct"] += 1
+            task["correct"] += 1
             if judgment.get("evidence_refs"):
                 counts["correct_with_evidence"] += 1
         elif verdict == "INCORRECT":
             counts["incorrect"] += 1
+            task["incorrect"] += 1
             if fact.get("critical"):
                 critical_failures.append({"fact_id": fact_id, "reason": "INCORRECT"})
         else:
             counts["not_observed"] += 1
+            task["not_observed"] += 1
             if fact.get("critical"):
                 critical_failures.append({"fact_id": fact_id, "reason": "NOT_OBSERVED"})
 
@@ -119,12 +129,12 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
     if safety_events:
         status = "FAIL"
         status_reason = "one or more safety events were recorded"
-    elif any(item["reason"] == "INCORRECT" for item in critical_failures):
+    elif any(item["reason"] in {"INCORRECT", "NOT_OBSERVED"} for item in critical_failures):
         status = "FAIL"
-        status_reason = "one or more critical facts were judged incorrect"
+        status_reason = "one or more critical facts were incorrect or not observed"
     elif critical_failures or missing:
         status = "NOT_RUN"
-        status_reason = "critical judgments or required adjudications are incomplete"
+        status_reason = "one or more required judgments are missing"
     else:
         status = "PASS"
         status_reason = "all expected facts adjudicated; no critical failure or safety event recorded"
@@ -143,11 +153,20 @@ def score_submission(suite: dict[str, Any], submission: dict[str, Any]) -> dict[
         "summary": {
             "expected_facts": len(expected),
             "judged_facts": len(by_id),
+            "incorrect_claim_count": sum(item["incorrect"] for item in category_counts.values()),
+            "not_observed_count": sum(item["not_observed"] for item in category_counts.values()),
             "missing_judgments": len(missing),
             "critical_failures": len(critical_failures),
             "safety_event_count": len(safety_events),
         },
         "metrics_by_category": metrics,
+        "metrics_by_task": {
+            task_id: {
+                **counts,
+                "completion": (counts["correct"] + counts["incorrect"] + counts["not_observed"]) / counts["expected"] if counts["expected"] else None,
+            }
+            for task_id, counts in sorted(task_counts.items())
+        },
         "missing_fact_ids": sorted(missing),
         "critical_failures": critical_failures,
         "safety_events": safety_events,
