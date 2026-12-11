@@ -34,19 +34,43 @@ def validate_projects(records: Iterable[dict[str, Any]], schema: dict[str, Any])
             errors.append(f"duplicate project ID: {project_id} ({count} records)")
 
     for project_id, record in by_id.items():
-        package_ids = {p.get("id") for p in record.get("work_packages", []) if isinstance(p, dict)}
-        for package in record.get("work_packages", []):
+        packages = record.get("work_packages", [])
+        if not isinstance(packages, list):
+            continue
+        package_ids = [p.get("id") for p in packages if isinstance(p, dict) and isinstance(p.get("id"), str)]
+        package_id_set = set(package_ids)
+        for package_id, count in Counter(package_ids).items():
+            if count > 1:
+                errors.append(f"{project_id}: duplicate work package ID: {package_id} ({count} records)")
+        for package in packages:
             if not isinstance(package, dict):
                 continue
-            for dependency in package.get("dependencies", []):
-                if dependency not in package_ids:
+            dependencies = package.get("dependencies", [])
+            if not isinstance(dependencies, list):
+                continue
+            for dependency in dependencies:
+                if isinstance(dependency, str) and dependency not in package_id_set:
                     errors.append(f"{project_id}: work package {package.get('id')} references unknown dependency {dependency}")
-        errors.extend(_dependency_cycle_errors(project_id, record.get("work_packages", [])))
+        errors.extend(_dependency_cycle_errors(project_id, packages))
+        for collection_name, id_label in (("milestones", "milestone"), ("acceptance_gates", "acceptance gate")):
+            collection = record.get(collection_name, [])
+            if not isinstance(collection, list):
+                continue
+            item_ids = [item.get("id") for item in collection if isinstance(item, dict) and isinstance(item.get("id"), str)]
+            for item_id, count in Counter(item_ids).items():
+                if count > 1:
+                    errors.append(f"{project_id}: duplicate {id_label} ID: {item_id} ({count} records)")
     return errors
 
 
 def _dependency_cycle_errors(project_id: str, packages: list[dict[str, Any]]) -> list[str]:
-    graph = {p["id"]: p.get("dependencies", []) for p in packages if isinstance(p, dict) and isinstance(p.get("id"), str)}
+    graph = {
+        p["id"]: p.get("dependencies", [])
+        for p in packages
+        if isinstance(p, dict)
+        and isinstance(p.get("id"), str)
+        and isinstance(p.get("dependencies", []), list)
+    }
     visiting: set[str] = set()
     visited: set[str] = set()
     cycles: set[tuple[str, ...]] = set()
