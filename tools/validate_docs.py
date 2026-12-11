@@ -56,9 +56,24 @@ def validate() -> list[str]:
         if territory_id in seen_territories:
             errors.append(f"taxonomy/territories.yml: duplicate territory ID {territory_id}")
         seen_territories.add(territory_id)
-        for domain_id in territory.get("domain_ids", []):
+        domain_ids = territory.get("domain_ids", [])
+        if not isinstance(domain_ids, list):
+            errors.append(f"taxonomy/territories.yml: {territory_id} domain_ids must be a list")
+            continue
+        if len(domain_ids) != len(set(domain_ids)):
+            errors.append(f"taxonomy/territories.yml: {territory_id} contains duplicate domain mappings")
+        for domain_id in domain_ids:
             if domain_id not in taxonomy["domains"]:
                 errors.append(f"taxonomy/territories.yml: {territory_id} references unknown domain {domain_id}")
+
+    mapped_domains = {
+        domain_id
+        for territory in territory_items
+        if isinstance(territory, dict)
+        for domain_id in territory.get("domain_ids", [])
+    }
+    for domain_id in sorted(taxonomy["domains"] - mapped_domains):
+        errors.append(f"taxonomy/territories.yml: operational domain {domain_id} is not mapped to any territory")
 
     for path in sorted(CONCEPT_DIR.glob("*.md")):
         text = path.read_text(encoding="utf-8")
