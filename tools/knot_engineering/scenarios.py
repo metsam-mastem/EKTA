@@ -52,7 +52,9 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
             f"unknown failure references: nodes={sorted(unknown_nodes)}, edges={sorted(unknown_edges)}"
         )
 
-    def reachable(active_nodes: set[str], excluded_edges: set[str]) -> tuple[list[str], list[str]]:
+    def reachable(
+        active_nodes: set[str], excluded_edges: set[str], roots: list[str] | None = None
+    ) -> tuple[list[str], list[str]]:
         indegree = {node_id: 0 for node_id in active_nodes}
         adjacency = {node_id: set() for node_id in active_nodes}
         for edge in edges:
@@ -62,7 +64,9 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
             if src in active_nodes and dst in active_nodes:
                 adjacency[src].add(dst)
                 indegree[dst] += 1
-        sources = sorted(node_id for node_id, degree in indegree.items() if degree == 0)
+        sources = sorted(
+            node_id for node_id, degree in indegree.items() if degree == 0
+        ) if roots is None else sorted(set(roots) & active_nodes)
         seen: set[str] = set()
         queue = deque(sources)
         while queue:
@@ -76,7 +80,9 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
     all_nodes = set(node_ids)
     baseline_sources, baseline_reachable = reachable(all_nodes, set())
     active_nodes = all_nodes - set(failed_nodes)
-    surviving_sources, after_reachable = reachable(active_nodes, set(failed_edges))
+    surviving_sources, after_reachable = reachable(
+        active_nodes, set(failed_edges), roots=baseline_sources
+    )
     baseline_set, after_set = set(baseline_reachable), set(after_reachable)
     unavailable = sorted(baseline_set - after_set)
     lost_input_targets = {
