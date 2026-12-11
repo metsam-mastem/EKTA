@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/workspace-manifest.schema.json",
+  "title": "EKTA Universal Workspace Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "name",
+    "workspace_class",
+    "lifecycle_state",
+    "profile_ref",
+    "toolbox_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,100}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "workspace_class": {
+      "enum": [
+        "project",
+        "task",
+        "research",
+        "design",
+        "lab",
+        "operations",
+        "learning"
+      ]
+    },
+    "lifecycle_state": {
+      "enum": [
+        "draft",
+        "configured",
+        "validated",
+        "active",
+        "suspended",
+        "closed",
+        "blocked",
+        "recovery_required",
+        "archived"
+      ]
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "profile_ref": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,100}@[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "toolbox_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]{2,100}@[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "uniqueItems": true
+    },
+    "asset_roots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "uniqueItems": true
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layout_id": {
+          "type": "string"
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "active_panel": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl",
+            "auto"
+          ]
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task_ref": {
+          "type": "string"
+        },
+        "source_revision": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resource_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_millis": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "storage_mb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gpu_memory_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_time_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      }
+    },
+    "capability_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "reason"
+        ],
+        "properties": {
+          "capability": {
+            "enum": [
+              "DISCOVER",
+              "INSPECT",
+              "VIEW",
+              "IMPORT",
+              "EXPORT",
+              "EDIT",
+              "BUILD",
+              "SIMULATE",
+              "TEST",
+              "FLASH",
+              "DEVICE_CONTROL",
+              "MEASURE",
+              "PUBLISH"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
