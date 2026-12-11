@@ -4,7 +4,7 @@
 **Revision:** 0.3.1  
 **Status:** ACTIVE COORDINATION SNAPSHOT — refresh before each merge decision  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `3a8d8b87d139030144079f8ff8316d96c68c44f8`
+**Inspected main:** `fc7025f512fdd4a4fdaf7747694cf4368289ef45`
 
 ## 1. Integration objective
 
@@ -56,8 +56,11 @@ The following PRs are merged into mainline and are the current shared baseline:
 | #128 | Cross-domain reference coverage discovery matrix |
 | #125 | Processing adapter runtime and provenance result contracts |
 | #130 | Bus architecture and interconnect engineering atlas |
+| #136 | DARBAST context and meta-context architecture specification |
+| #137 | Executable knowledge capability catalog |
+| #138 | Reference and engineering assurance protocol and schema |
 
-PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 was closed as superseded by #133. PR #133 is superseded by PR #140, the current workstream-registry refresh.
+PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 and #118 are merged. PR #114 was closed as superseded by #118. PR #124 was closed as superseded by #133. PR #133 is superseded by PR #139, the current workstream-registry refresh.
 
 ## 4. Current open work and integration disposition
 
@@ -66,9 +69,9 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | PR | Scope | Disposition |
 |---|---|---|
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
-| #140 | Canonical workstream registry and coordination refresh | OPEN / DRAFT; reconciled against main `3a8d8b8`; exact-head CI pending. |
+| #139 | Canonical workstream registry and coordination refresh | OPEN / DRAFT; reconciled against main `3a8d8b`; exact-head CI requires status-schema enum update. |
 
-Current open PR set at this snapshot: #7, #127, #131, #136, #137, #138 and #140. Re-fetch exact heads and checks before any merge.
+Current open PR set at this snapshot: #7, #127, #131 and #139. Re-fetch exact heads and checks before any merge.
 
 | #121 | Data graph integrity and identity resolution | MERGED as `d5adeb33827c0ab6c6743cc051ab96aac697c31b`; exact-head CI passed. |
 | #122 | Earlier semantic validator attempt | CLOSED / NOT MERGED; superseded by #127. |
@@ -99,7 +102,7 @@ Current open PR set at this snapshot: #7, #127, #131, #136, #137, #138 and #140.
 - #128 class-D coverage and taxonomy crosswalk gates are merged; candidate source verification remains outstanding.
 - #138 must pass exact-head schema and lifecycle tests before merge.
 - #131 must rebase after #140 and preserve a single authoritative workstream registry.
-- #136 and #137 require exact-head CI and review of their execution and permission boundaries.
+- #136, #137 and #138 are merged; their outputs remain specifications/catalogs, not proof of deployed runtime capability.
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
 - Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
 - #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
