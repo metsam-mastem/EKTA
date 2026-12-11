@@ -1,0 +1,91 @@
+name: ESNR validation
+
+on:
+  pull_request:
+    paths:
+      - "projects/secure-network-runtime/**"
+      - ".github/workflows/esnr-validate.yml"
+  push:
+    branches:
+      - "feature/esnr-v0.1.0"
+    paths:
+      - "projects/secure-network-runtime/**"
+      - ".github/workflows/esnr-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esnr-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate ESNR contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            projects/secure-network-runtime/README.md \
+            projects/secure-network-runtime/ARCHITECTURE.md \
+            projects/secure-network-runtime/API_CONTRACT.md \
+            projects/secure-network-runtime/SECURITY_MODEL.md \
+            projects/secure-network-runtime/IMPLEMENTATION_PLAN.md \
+            projects/secure-network-runtime/config.example.yaml; do
+            test -s "$file" || { echo "::error::Missing or empty file: $file"; exit 1; }
+          done
+
+      - name: Parse and validate example configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e '
+            require "yaml"
+            path = "projects/secure-network-runtime/config.example.yaml"
+            config = YAML.safe_load_file(path, permitted_classes: [], aliases: false)
+            abort "schema_version must be present" unless config["schema_version"]
+            runtime = config.fetch("runtime")
+            abort "tunnel_adapter must be wireguard" unless runtime["tunnel_adapter"] == "wireguard"
+            reconnect = runtime.fetch("reconnect")
+            abort "max_attempts must be positive" unless reconnect.fetch("max_attempts").to_i > 0
+            endpoints = config.fetch("endpoints")
+            abort "at least one endpoint is required" unless endpoints.is_a?(Array) && !endpoints.empty?
+            endpoints.each do |endpoint|
+              %w[id label type address public_key allowed_ips private_key_ref].each do |key|
+                abort "endpoint missing required field: #{key}" if endpoint[key].nil? || endpoint[key].to_s.empty?
+              end
+              abort "endpoint type must be wireguard" unless endpoint["type"] == "wireguard"
+              abort "private_key_ref must reference local key storage" unless endpoint["private_key_ref"].to_s.start_with?("android-keystore://")
+            end
+            puts "ESNR example configuration: structurally valid"
+          '
+
+      - name: Reject committed private-key material
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -n -I -E '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----|^[[:space:]]*PrivateKey[[:space:]]*=' -- ':!*.md' ':!*.lock'; then
+            echo "::error::Potential private-key material found in tracked non-document files"
+            exit 1
+          fi
+          echo "No private-key pattern detected in tracked non-document files"
+
+      - name: Verify no cloud mutation credentials are configured in workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE 'terraform apply|oci .* create|aws .* create|az .* create' .github/workflows/esnr-validate.yml; then
+            echo "::error::Validation workflow must remain non-mutating"
+            exit 1
+          fi
+          echo "Workflow contains no infrastructure apply/create command"
