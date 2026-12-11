@@ -108,7 +108,7 @@ Begin with a modular monolith for the workbench control plane. Separate modules 
 
 UWIA consumes, but does not redefine:
 - EKTA Studio shell, asset model and adapter strategy.
-- ULOS local-first PWA and its persistence limitations.
+- ULOS proposal (PR #153; draft/unmerged) and its documented PWA/persistence boundaries. UWIA does not depend on that PR being merged.
 - Plugin Orchestration manifests, permission vocabulary and deterministic DAG planning.
 - UDDF device framing and device-profile boundaries.
 - UAPGE and Android Forge packaging/build targets.
