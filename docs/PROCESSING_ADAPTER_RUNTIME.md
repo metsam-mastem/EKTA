@@ -22,12 +22,12 @@ Adapters are explicitly instantiated and allow-listed. Catalog declarations neve
 - schemas/processing-result.schema.json defines the result envelope and embedded provenance event.
 - Input/output digests use canonical JSON serialization for objects and exact UTF-8 bytes for content hashing.
 - The envelope carries engine ID/version, status, timestamps, input/output SHA-256, output payload and provenance. The actor is a caller-supplied label, not an authenticated principal; source references are opaque and are not independently verified.
-- side_effects=false means no external or persistent writes are performed.
+- Bundled adapters declare side_effects=false and are reviewed/tested as pure transformations. Custom adapters must declare a boolean side_effects value; this metadata is descriptive and is not sandbox enforcement.
 - Provenance events are returned to the caller; this increment does not persist them.
 
 ## Execution limits
 
-Bundled adapters perform no external or persistent writes. Custom adapters are trusted, statically allow-listed Python code; the registry reports their declared `side_effects` value but does not sandbox or enforce purity. No worker scheduler, queue, subprocess, dynamic plugin loading, network call, provider call, database write, canonical-record mutation, vector database, hardware I/O, instrument control or physical actuation is enabled by the bundled adapters. The existing pipeline planner remains plan-only and separate from this bounded direct adapter API.
+Bundled adapters perform no external or persistent writes. Custom adapters are trusted, statically allow-listed Python code; each must explicitly declare a boolean `side_effects` value. The schema accepts true or false, and the registry reports the declaration but does not sandbox or enforce purity. An undeclared value is rejected. No worker scheduler, queue, subprocess, dynamic plugin loading, network call, provider call, database write, canonical-record mutation, vector database, hardware I/O, instrument control or physical actuation is enabled by the bundled adapters. The existing pipeline planner remains plan-only and separate from this bounded direct adapter API.
 
 ## Validation
 
