@@ -92,6 +92,8 @@ jobs:
         run: python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
       - name: Test Creative Studio project store
         run: python -m pytest tests/test_creative_projects.py -q
+      - name: Test Creative Studio project metadata API
+        run: python -m pytest tests/test_creative_studio_api.py -q
       - name: Run VES model tests
         env:
           PYTHONPATH: projects/ves/src
