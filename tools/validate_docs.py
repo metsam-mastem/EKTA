@@ -47,6 +47,22 @@ def validate() -> list[str]:
         "knowledge_types": set(knowledge_type_items),
     }
 
+    registry_values = {
+        "operational domain IDs": [
+            item["id"] for item in domain_items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        ],
+        "engineering layer IDs": [
+            item["id"] for item in layer_items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        ],
+        "knowledge type IDs": knowledge_type_items,
+        "relationship predicates": relation_items,
+    }
+    for registry_name, values in registry_values.items():
+        if len(values) != len(set(values)):
+            errors.append(f"taxonomy registry: duplicate values in {registry_name}")
+
     expected_counts = {
         "operational domains": (len(domain_items), 28),
         "engineering layers": (len(layer_items), 10),
