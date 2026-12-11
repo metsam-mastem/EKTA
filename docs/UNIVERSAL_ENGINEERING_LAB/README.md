@@ -25,6 +25,7 @@ Lifecycle: Discover → Specify → Model → Design → Simulate → Build → 
 - Additive, subtractive, laser and manual fabrication.
 - Instrumentation, calibration, metrology and data acquisition.
 - Digital twins and model-to-physical traceability.
+- XR/AR/VR, spatial computing and immersive engineering visualization through open interfaces and optional vendor adapters.
 - Local networks, distributed nodes, remote workers and optional cloud.
 - Project, artifact, provenance, security, safety and evidence integration.
 - Product development, manufacturing handoff and commercialization.
