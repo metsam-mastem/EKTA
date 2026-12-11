@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
 
 from ekta_runtime.analytics import analyze_repository
+from ekta_runtime.processing import ProcessingEngineRegistry
 
 
 class RepositoryAnalyticsTests(unittest.TestCase):
@@ -24,6 +25,9 @@ class RepositoryAnalyticsTests(unittest.TestCase):
         self.assertIn("ambiguous_edge_count", report["graph_integrity"])
         self.assertIn("alias_collisions", report["graph_integrity"])
         self.assertIn("coverage_note", report["document_coverage"])
+        analytics_engine = ProcessingEngineRegistry(ROOT).get_engine("EKTA-ENG-ANALYTICS")
+        self.assertEqual(analytics_engine["implementation"]["status"], "PARTIAL")
+        self.assertIn("runtime/ekta_runtime/analytics.py", analytics_engine["implementation"]["modules"])
 
 
 if __name__ == "__main__":
