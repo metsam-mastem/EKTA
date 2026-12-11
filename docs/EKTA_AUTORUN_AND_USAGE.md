@@ -12,9 +12,9 @@ Windows PowerShell: run .\\scripts\\start.ps1 from the repository root.
 Open Companion at http://127.0.0.1:8000/assets/ekta-companion.html. Existing Atlas: http://127.0.0.1:8000/. Health: /health. API docs: /docs.
 
 ## Optional user-level autorun
-Autorun is opt-in. Linux: run ./scripts/install-autostart.sh and confirm. It creates a systemd user service, not a system-wide service. Remove with systemctl --user disable --now ekta.service; rm ~/.config/systemd/user/ekta.service; systemctl --user daemon-reload.
+Autorun is opt-in. Linux: run sh scripts/install-autostart.sh and confirm. It creates a systemd user service, not a system-wide service. Remove with systemctl --user disable --now ekta.service; rm ~/.config/systemd/user/ekta.service; systemctl --user daemon-reload.
 
-Windows: run .\\scripts\\install-autostart.ps1 and type YES. It creates a Scheduled Task for the current user at logon. Remove with Unregister-ScheduledTask -TaskName 'EKTA Local Runtime' -Confirm:$false.
+Windows: run powershell -ExecutionPolicy Bypass -File .\\scripts\\install-autostart.ps1 and type YES. It creates a Scheduled Task for the current user at logon. Remove with Unregister-ScheduledTask -TaskName 'EKTA Local Runtime' -Confirm:$false.
 
 Linux user lingering may be required to start before interactive login; EKTA does not enable lingering. Windows task behavior depends on user logon and local policy.
 
