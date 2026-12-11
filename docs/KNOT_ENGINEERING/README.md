@@ -25,6 +25,7 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 - [Pattern mapping and limitations](PATTERN_MAPPING.md)
 - [Workflow specification](WORKFLOW_SPECIFICATION.md)
 - [Topology analysis](TOPOLOGY_ANALYSIS.md)
+- [Failure scenario analysis](FAILURE_SCENARIOS.md)
 - [WBS and acceptance gates](IMPLEMENTATION_PLAN.md)
 - [Data schema](../../schemas/knot-system.schema.json)
 - [Example graph](../../examples/knot-engineering/parallel-agent-workflow.json)
@@ -40,7 +41,7 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 | JSON data contract | PROPOSED |
 | Example topology | PROPOSED |
 | Structural validator | IMPLEMENTED in source; execution NOT_RUN |
-| Deterministic topology metrics | IMPLEMENTED in source; execution NOT_RUN |
+| Deterministic topology metrics | IMPLEMENTED in source; execution NOT_RUN |\n| Structural failure scenario analysis | IMPLEMENTED in source; execution NOT_RUN |
 | Visual editor / simulator / code generation | NOT_IMPLEMENTED |
 | Physical knot evidence catalog | RESEARCH_REQUIRED |
 
