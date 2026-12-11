@@ -31,5 +31,5 @@ Additive-only feature branch; no changes to main, existing registries, shared CI
 - Architecture, domain model, mapping, workflow and WBS: authored.
 - Schema, example, validator and topology analyzer: authored in feature branch.
 - Unit tests: authored; execution pending.\n- Failure scenario analyzer and tests: authored; execution pending.
-- Runtime execution, graph simulation, UI and adapters: NOT_IMPLEMENTED.
-- CI: existing repository validation workflow applies to pull requests; run status pending.
+- Runtime execution, semantic join simulation, UI and adapters: NOT_IMPLEMENTED.
+- Prior CI run on the pre-scenario revision: SUCCESS.\n- Exact current HEAD CI: NOT RUN / no run observed.\n- Scenario and topology test execution on exact current HEAD: NOT RUN.
