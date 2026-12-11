@@ -1,7 +1,7 @@
 # Repository Search and Graph Coverage Contract
 
 **Status:** PROPOSED  
-**Updated:** 2026-12-08  
+**Updated:** 2026-12-11  
 **Machine-readable companion:** [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml)
 
 ## Search coverage
@@ -31,6 +31,10 @@ A future generated report should include:
 - graph node count, edge count, resolved edge count, unresolved edge count, invalid predicate count;
 - dangling IDs, duplicate IDs, and missing provenance counts;
 - coverage denominator and measurable acceptance threshold.
+
+## Current registry baseline (2026-12-11)
+
+Direct counts from canonical registries: 26 territories, 28 operational domains, 10 layers, 30 knowledge types and 20 relationship predicates. These are independent vocabularies, not one additive hierarchy. Search and graph remain selective projections. See [Data and Graph Integrity Audit](audits/EKTA_DATA_GRAPH_INTEGRITY_AUDIT_2026-12-11.md) for the measured limits and staged analytics architecture.
 
 ## Expansion policy
 
