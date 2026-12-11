@@ -39,6 +39,19 @@ class EKTAWorldTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("concept_count", response.json())
 
+    def test_world_state_is_read_only_projection_of_existing_systems(self):
+        response = self.client.get("/api/v1/world/state")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["status"], "live")
+        self.assertEqual(data["source"], "existing_ekta_runtime")
+        self.assertGreaterEqual(data["world"]["concepts"], 0)
+        self.assertGreaterEqual(data["world"]["graph_edges"], 0)
+        system_ids = {item["id"] for item in data["systems"]}
+        self.assertTrue({"atlas", "graph", "electronics", "embedded"} <= system_ids)
+        self.assertEqual(data["execution_policy"]["physical_io"], "disabled")
+        self.assertEqual(data["execution_policy"]["canonical_writes"], "not_permitted")
+
 
 if __name__ == "__main__":
     unittest.main()
