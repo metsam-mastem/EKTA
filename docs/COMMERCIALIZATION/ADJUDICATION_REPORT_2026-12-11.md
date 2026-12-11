@@ -179,6 +179,6 @@ This addendum supersedes only the time-sensitive PR and CI status statements abo
 - PR #105 (CAEA) is integrated in mainline and recorded as merged through the stacked integration history.
 - PR #111 (Engineering Guide team operating model) is merged; duplicate PR #110 was closed as superseded, with its role specification included and extended by #111.
 - PR #7 remains BLOCKED: archive intake is incomplete and `EKTA-CON-000008` collides with an existing canonical concept. No promotion or merge is approved by this addendum.
-- PR #95 and PR #107 still require current-main reconciliation because their original branches are stale/diverged. Their source material is being ported without retaining stale README/base assumptions.
+- PR #95 has since been merged into mainline; its original report and remediation artifacts are present. This addendum and EV-016 are carried by current-mainline PR #115. PR #107 remains stale/diverged; its corrected crosswalk and repository map are carried by current-mainline PR #113.
 
 **Updated determination:** NO-GO for public SaaS/general availability remains unchanged. PR #94 closes a CI-hardening work package, not the broader identity, tenant isolation, legal, deployment, recovery, billing, support, market-validation or independent security gates. The status of each gate must be established with exact-release evidence.
