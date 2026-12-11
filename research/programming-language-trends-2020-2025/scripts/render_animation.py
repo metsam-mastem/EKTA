@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 from matplotlib.animation import FFMpegWriter
 
@@ -142,7 +143,7 @@ def main():
                     spine.set_visible(False)
                 xmax = max(nums) * 1.24 if nums else 1
                 ax.set_xlim(0, xmax)
-                ax.set_xticklabels([f"{x:,.0f}" for x in ax.get_xticks()])
+                ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _position: f"{value:,.0f}"))
                 for y, value in enumerate(nums):
                     ax.text(value + xmax * 0.012, y, f"{value:,.0f}",
                             va="center", color=FG, fontsize=14,
