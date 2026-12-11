@@ -5,6 +5,8 @@
 
 ## Design objective
 
+**Implemented deterministic slice:** `runtime/robotics_factory/robot_model.py` parses a bounded URDF subset and computes forward kinematics for fixed, revolute, continuous and prismatic joints. This is a numerical engineering engine, not a learned AI model. Its tests are authored but NOT_RUN. Other AI/ML and external numerical backend entries remain proposed or shared-service reuse candidates.
+
 Provide domain-specialist AI processing capabilities across robotics and manufacturing while remaining model-agnostic, local-first and cloud-optional. Reuse EKTA's existing AI/runtime, plugin, agent, evidence and knowledge infrastructure. Engines are logical processing capabilities; they are not automatically separate services or autonomous agents.
 
 ## Processing engines
