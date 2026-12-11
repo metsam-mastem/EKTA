@@ -60,3 +60,8 @@ This 0.1.0 baseline establishes the domain architecture, knowledge coverage mode
 - [Safety and verification](SAFETY_AND_VERIFICATION.md)
 - [Implementation roadmap](ROADMAP.md)
 - [Engine registry](../../orchestration/robotics_engines.yml)
+
+
+## Executable baseline
+
+The first deterministic model-processing slice is `runtime/robotics_factory/robot_model.py`: a standard-library URDF subset parser and forward-kinematics evaluator for fixed, revolute, continuous and prismatic joints. It validates link-tree structure, references, axes, finite joint positions and declared limits. Its focused tests are in `tests/test_robot_model.py`. Collision detection, inverse kinematics, dynamics, mimic joints, transmissions, mesh parsing and physical robot control are outside this slice. Execution tests have not yet been run in this environment.
