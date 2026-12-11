@@ -32,6 +32,7 @@ The following PRs are merged into main and are part of accepted repository histo
 | PR | Integrated scope |
 |---|---|
 | #93 | Engineering Fabric integration-contract foundation |
+| #95 | Commercial adjudication and remediation baseline |
 | #95 | Commercial adjudication and remediation | MERGED. Evidence-scoped readiness assessment and remediation register are integrated; this is not a production or market certification. |
 | #94 | CI security hardening and evidence-scoped adversarial assessment |
 | #96 | Universal Engineering & Intelligence Laboratory (UEIL) |
