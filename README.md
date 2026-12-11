@@ -531,3 +531,8 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 ## Instagram Content Intelligence (ICI)
 
 برای ثبت لینک Instagram، دریافت کنترل‌شده رسانه‌های پست و Reel، آرشیو محلی و اتصال Agentهای چندوجهی از [ICI Project Guide](projects/instagram-content-intelligence/README.md) شروع کنید. ICI از CLI، MCP محلی و Agent Skill پشتیبانی می‌کند؛ اتصال ChatGPT راه دور به فایل‌های محلی نیازمند یک MCP host امن و جداگانه است و در این PR میزبانی نشده است.
+
+
+## Agent Ecosystem — Multi-agent Engineering Runtime
+
+The additive agent profile catalog and task contracts are documented in [EKTA Agent Ecosystem](docs/AGENT_ECOSYSTEM/README.md), with the [security model](docs/AGENT_ECOSYSTEM/SECURITY_MODEL.md). Initial profiles are registered metadata only; autonomous execution is not enabled. The ecosystem reuses the existing Plugin Orchestration control plane.
