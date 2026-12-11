@@ -1,6 +1,6 @@
 # EKTA Adversarial Security Assessment — 2026-12-11
 
-**Assessment ID:** EKTA-SEC-AUD-2026-12-11  
+**ID:** EKTA-SEC-AUD-2026-12-11  
 **Repository:** https://github.com/metsam-mastem/EKTA  
 **Assessment type:** Authorized, repository-scoped defensive adversarial review  
 **Baseline:** `main` at assessment start; current observed main SHA `e60de6ac69fba5d70cd4d0752e6d2dd4e0806deb`  
