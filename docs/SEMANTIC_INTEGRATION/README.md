@@ -125,3 +125,11 @@ The validator is deliberately bounded to `encyclopedia/concepts/*.md` and `taxon
 ## 9. Status
 
 This increment provides a bounded semantic-integrity validator and a shared integration contract. It does not establish full repository-wide semantic reconciliation, universal graph coverage, factual correctness of every claim, or production readiness.
+
+
+## Integration and validation status
+
+- Base refreshed onto main revision `d5adeb33827c0ab6c6743cc051ab96aac697c31b`.
+- Semantic label comparison reuses `ekta_runtime.normalization.normalize_label`; no duplicate normalization algorithm is maintained.
+- Predicate validity and target resolution are evaluated independently. Invalid predicates remain errors; unresolved or ambiguous targets are reported separately.
+- Exact-head CI for the refreshed branch is pending. Do not mark the validator validated until the workflow passes.
