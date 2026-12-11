@@ -60,7 +60,7 @@ Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base
 | PR | Scope | State and required action |
 |---|---|---|
 | #7 | Concept-series archive intake | DRAFT / BLOCKED. Archive transfer is incomplete; provenance/license review, hash verification, schema/taxonomy validation, relationship resolution and canonical ID collision reconciliation remain required. Do not merge. |
-| #116 | Bounded processing adapter runtime and provenance result contracts | OPEN / DRAFT. Exact head `4f17652597fd0dc6625c608ac7b068318979f808`; CI in progress at snapshot. Review findings remain unresolved: bytes payload hashing, nested mutable output, cross-script combining-mark removal and inconsistent source references. Keep Draft; do not merge. |
+| #116 | Bounded processing adapter runtime and provenance result contracts | OPEN / DRAFT. Exact head `4f17652597fd0dc6625c608ac7b068318979f808`; EKTA validation run `48708711877` PASS. Four correctness findings remain unresolved: bytes payload hashing, nested mutable output, cross-script combining-mark removal and inconsistent source references. Keep Draft; do not merge. |
 
 | #107 | Scientific & Engineering Systems Atlas | CLOSED / NOT MERGED; superseded by merged PR #113. |
 | #109 | Integration coordination baseline | MERGED; this revision refreshes its snapshot. |
@@ -144,6 +144,6 @@ Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus c
 - Closed, not merged superseded PRs: #98 (duplicate VIA), #107 (superseded by #113), #110 (superseded by #111), #112 (superseded by #115), #114 (superseded by this coordination refresh). Preserve branch history; do not reintroduce superseded diffs.
 - PR #108 exact-head EKTA validation passed on workflow run `48708074807`.
 - PR #115 exact-head EKTA validation passed on run `48708445147` and was merged at `84f90c7d9d8c7ff78c8dfdc056c42476f5c06b17`.
-- PR #116 exact-head CI is not yet PASS; run `48708711877` was IN PROGRESS at the last poll and prior attempt was cancelled after a head update.
+- PR #116 exact-head EKTA validation run `48708711877` completed PASS; the review findings remain unresolved and CI success does not cover the missing regression cases.
 - PR #117 requires exact-head CI after its latest commit.
 - This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
