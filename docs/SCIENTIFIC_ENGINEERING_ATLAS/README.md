@@ -1,8 +1,9 @@
 # Scientific & Engineering Systems Atlas
 
-**ID:** EKTA-SEA-0001  
+Document ID: EKTA-SEA-0001  
 **Version:** 0.1.0  
 **Status:** PROPOSED — coverage architecture; no universal implementation claim  
+**Scope:** Cross-disciplinary navigation and integration map for scientific knowledge, engineering practice, laboratories, tools, processing engines, datasets and production systems.
 **Scope:** Cross-disciplinary navigation and integration map for scientific knowledge, engineering practice, laboratories, tools, processing engines, datasets and production systems.
 
 ## 1. Purpose
