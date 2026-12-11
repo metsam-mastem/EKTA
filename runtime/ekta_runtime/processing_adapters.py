@@ -1,0 +1,195 @@
+"Bounded in-process processing adapters with result and provenance envelopes."
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+import uuid
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from typing import Any, Protocol
+
+from .processing import ProcessingEngineError, ProcessingEngineRegistry
+
+
+class ProcessingAdapterError(ValueError):
+    """Invalid adapter registration, input, or output."""
+
+
+@dataclass(frozen=True)
+class ProvenanceEvent:
+    event_id: str
+    event_type: str
+    occurred_at: str
+    engine_id: str
+    engine_version: str
+    input_sha256: str
+    output_sha256: str
+    source_ref: str | None
+    actor: str
+    status: str
+
+
+@dataclass(frozen=True)
+class ProcessingResult:
+    result_id: str
+    engine_id: str
+    engine_version: str
+    status: str
+    created_at: str
+    input_sha256: str
+    output_sha256: str
+    output: dict[str, Any]
+    provenance: ProvenanceEvent
+    execution_mode: str = "in_process"
+    side_effects: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class ProcessingAdapter(Protocol):
+    engine_id: str
+    version: str
+
+    def process(self, payload: dict[str, Any]) -> dict[str, Any]: ...
+
+
+def _canonical_json(value: Any) -> bytes:
+    try:
+        return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError) as exc:
+        raise ProcessingAdapterError("Payload must be finite JSON-compatible data") from exc
+
+
+def _sha256(value: Any) -> str:
+    return hashlib.sha256(value if isinstance(value, bytes) else _canonical_json(value)).hexdigest()
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def _normalize_text(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).casefold()
+    value = value.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
+    value = "".join(
+        char for char in value
+        if not (
+            unicodedata.category(char).startswith("M")
+            and unicodedata.name(char, "").startswith("ARABIC ")
+        )
+    )
+    return re.sub(r"\s+", " ", value).strip()
+
+
+class TextNormalizationAdapter:
+    """Deterministic Persian/Arabic-aware Unicode and whitespace normalization."""
+    engine_id = "EKTA-ENG-NORMALIZE"
+    version = "0.1.0"
+
+    def process(self, payload: dict[str, Any]) -> dict[str, Any]:
+        value = payload.get("text")
+        if not isinstance(value, str):
+            raise ProcessingAdapterError("NORMALIZE requires a string field named text")
+        normalized = _normalize_text(value)
+        return {
+            "normalized_text": normalized,
+            "character_count": len(normalized),
+            "normalization": "NFKC+Persian-Arabic-glyphs+whitespace-v1",
+        }
+
+
+class ProvenanceHashAdapter:
+    """Create a content-addressed provenance payload without persisting it."""
+    engine_id = "EKTA-ENG-PROVENANCE"
+    version = "0.1.0"
+
+    def process(self, payload: dict[str, Any]) -> dict[str, Any]:
+        content = payload.get("content")
+        if not isinstance(content, (str, bytes)):
+            raise ProcessingAdapterError("PROVENANCE requires string or bytes field content")
+        raw = content.encode("utf-8") if isinstance(content, str) else content
+        source_ref = payload.get("source_ref")
+        if source_ref is not None and not isinstance(source_ref, str):
+            raise ProcessingAdapterError("source_ref must be a string or None")
+        return {
+            "content_sha256": hashlib.sha256(raw).hexdigest(),
+            "byte_length": len(raw),
+            "source_ref": source_ref,
+        }
+
+
+class ProcessingAdapterRegistry:
+    """Explicit allow-list; catalog metadata never triggers dynamic imports."""
+    def __init__(self, engine_registry: ProcessingEngineRegistry,
+                 adapters: tuple[ProcessingAdapter, ...] | None = None):
+        selected = adapters if adapters is not None else (
+            TextNormalizationAdapter(), ProvenanceHashAdapter()
+        )
+        self._adapters: dict[str, ProcessingAdapter] = {}
+        for adapter in selected:
+            engine_id = getattr(adapter, "engine_id", None)
+            version = getattr(adapter, "version", None)
+            if not isinstance(engine_id, str) or not isinstance(version, str):
+                raise ProcessingAdapterError("Adapter must declare engine_id and version")
+            if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+                raise ProcessingAdapterError("Adapter version must use semantic versioning")
+            if not callable(getattr(adapter, "process", None)):
+                raise ProcessingAdapterError("Adapter must expose a callable process method")
+            if engine_id in self._adapters:
+                raise ProcessingAdapterError(f"Duplicate adapter registration: {engine_id}")
+            try:
+                declaration = engine_registry.get_engine(engine_id)
+            except ProcessingEngineError as exc:
+                raise ProcessingAdapterError(f"Undeclared engine: {engine_id}") from exc
+            if version != declaration.get("version"):
+                raise ProcessingAdapterError(f"Adapter version does not match engine declaration: {engine_id}")
+            implementation = declaration.get("implementation", {})
+            if implementation.get("status") not in {"PARTIAL", "IMPLEMENTED"}:
+                raise ProcessingAdapterError(f"Engine is not implemented: {engine_id}")
+            if declaration.get("execution_mode") not in {"deterministic", "read_only"}:
+                raise ProcessingAdapterError(f"Engine execution mode is not permitted by this adapter runtime: {engine_id}")
+            if declaration.get("risk_class") != "LOW":
+                raise ProcessingAdapterError(f"Engine risk class is not permitted by this adapter runtime: {engine_id}")
+            self._adapters[engine_id] = adapter
+
+    def list_adapters(self) -> list[dict[str, str]]:
+        return [{"engine_id": key, "version": self._adapters[key].version}
+                for key in sorted(self._adapters)]
+
+    def run(self, engine_id: str, payload: dict[str, Any], *,
+            source_ref: str | None = None, actor: str = "local-user",
+            run_id: str | None = None) -> ProcessingResult:
+        if not isinstance(payload, dict):
+            raise ProcessingAdapterError("Adapter payload must be an object")
+        if not isinstance(actor, str) or not actor.strip():
+            raise ProcessingAdapterError("Actor must be a non-empty string")
+        if source_ref is not None and not isinstance(source_ref, str):
+            raise ProcessingAdapterError("source_ref must be a string or None")
+        adapter = self._adapters.get(engine_id)
+        if adapter is None:
+            raise ProcessingAdapterError(f"No adapter explicitly registered for {engine_id}")
+        input_digest = _sha256(payload)
+        output = adapter.process(payload)
+        if not isinstance(output, dict):
+            raise ProcessingAdapterError("Adapter output must be an object")
+        output_digest = _sha256(output)
+        created_at = _utc_now()
+        result_id = run_id or f"EKTA-RUN-{uuid.uuid4().hex[:16].upper()}"
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{2,127}", result_id):
+            raise ProcessingAdapterError("run_id has an invalid format")
+        event = ProvenanceEvent(
+            event_id=f"EKTA-EVT-{uuid.uuid4().hex[:16].upper()}",
+            event_type="processing.completed", occurred_at=created_at,
+            engine_id=engine_id, engine_version=adapter.version,
+            input_sha256=input_digest, output_sha256=output_digest,
+            source_ref=source_ref, actor=actor.strip(), status="SUCCEEDED",
+        )
+        return ProcessingResult(
+            result_id=result_id, engine_id=engine_id, engine_version=adapter.version,
+            status="SUCCEEDED", created_at=created_at, input_sha256=input_digest,
+            output_sha256=output_digest, output=output, provenance=event,
+        )
