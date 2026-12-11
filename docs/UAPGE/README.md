@@ -1,41 +1,56 @@
 # UAPGE — Universal Application Packaging & Generation Engine
 
 **Subsystem ID:** UAPGE  
-**Version:** 0.1.0  
-**Status:** PROPOSED FOUNDATION; standalone prototype reviewed, not imported as trusted runtime  
+**Version:** 0.2.0  
+**Status:** PARTIAL IMPLEMENTATION — deterministic Web/PWA scaffold generator added; automated verification NOT RUN  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA
 
-UAPGE defines a local-first, format-aware engineering pipeline for inspecting source projects, resolving compatible build routes, composing approved packs, invoking platform-specific build adapters, and producing traceable distribution artifacts.
+UAPGE is EKTA's local-first, format-aware application intake, generation, packaging and distribution subsystem. Human requests and AI-agent requests normalize to one versioned application brief. Compatible target routes are selected only through explicit adapter capabilities, host readiness and policy checks.
 
 ## Start here
 
 1. [Project Charter](PROJECT_CHARTER.md)
 2. [Architecture](ARCHITECTURE.md)
-3. [Pack Specification](PACK_SPECIFICATION.md)
-4. [Build Compatibility Matrix](BUILD_MATRIX.md)
-5. [Security Model](SECURITY_MODEL.md)
-6. [Android Forge Integration](ANDROID_FORGE_INTEGRATION.md)
-7. [Implementation Plan](IMPLEMENTATION_PLAN.md)
-8. [Pack Manifest Schema](../../schemas/uapge-pack.schema.json)
-9. [Project Manifest Schema](../../schemas/uapge-project.schema.json)
+3. [Human and AI Input Contract](HUMAN_AI_INPUT_CONTRACT.md)
+4. [Operations Guide](OPERATIONS_GUIDE.md)
+5. [Pack Specification](PACK_SPECIFICATION.md)
+6. [Build Compatibility Matrix](BUILD_MATRIX.md)
+7. [Security Model](SECURITY_MODEL.md)
+8. [Android Forge Integration](ANDROID_FORGE_INTEGRATION.md)
+9. [Implementation Plan](IMPLEMENTATION_PLAN.md)
+10. [Application Brief Schema](../../schemas/uapge-app-brief.schema.json)
+11. [Pack Manifest Schema](../../schemas/uapge-pack.schema.json)
+12. [Project Manifest Schema](../../schemas/uapge-project.schema.json)
 
-## Scope
+## Scope and adapter boundaries
 
-Target outputs: Android APK, Windows EXE, Web/HTML, PWA, ZIP distribution bundle, and portable application bundles. Target inputs include source directories, archives, Git worktrees and recognized project manifests. Input recognition is broader than guaranteed output compatibility: every conversion route must be explicitly supported by an adapter and compatibility check.
+Target formats include Web/HTML, PWA, Android APK, Windows EXE, ZIP distribution and portable bundles. Source recognition is not equivalent to build compatibility. Each route requires a compatible adapter, supported host/toolchain and explicit policy authorization.
 
-## Relationship to existing EKTA capabilities
+JARYAN Android Forge (JAF) remains the Android-specialist subsystem. UAPGE must use a versioned JAF adapter rather than duplicate its Android runtime, CLI, schemas or engine registry.
 
-- UAPGE is a packaging/generation subsystem, not a new taxonomy, runtime platform, dependency registry, plugin executor or CI system.
-- JARYAN Android Forge (JAF) remains the Android-specialist subsystem and its existing Android manifest, CLI and engine contracts remain authoritative for Android-specific work.
-- UAPGE owns the cross-platform project/pack contracts and route-selection policy. Android execution is delegated through a versioned JAF adapter contract; shared runtime services are reused rather than copied.
-- EKTA taxonomy, evidence, provenance, governance, schemas, tests and CI remain canonical.
+## Executable capability added in 0.2
 
-## Current implementation boundary
+The `uapge` CLI is registered in the EKTA Python package:
 
-The prior UAPGE 0.1 prototype demonstrated a small HTML/PWA/ZIP path and an Android WebView scaffold. Its source is not imported as trusted EKTA runtime: review identified destructive output-directory replacement, source-tree mutation during ZIP generation, and build process execution without the complete approval/timeout boundary required by EKTA. These behaviors must be corrected and covered by tests before code integration.
+```bash
+uapge engines
+uapge validate --brief ./application-brief.json
+uapge generate --brief ./application-brief.json --output ./output/my-app
+```
 
-No APK or EXE compilation, signing, installer compilation, device installation, publishing or external service execution is claimed by this foundation.
+The current generator creates a deterministic static Web/PWA starter from the canonical brief. It refuses an existing output path, does not execute generated code, and does not install dependencies or access the network. The PWA scaffold includes a manifest and service-worker registration.
 
-## Status vocabulary
+## Capability status
 
-Use EKTA evidence states precisely: PASS, FAIL, NOT RUN and BLOCKED. A generated scaffold is not a compiled package; a package file is not proof of installation or runtime correctness.
+| Capability | State |
+|---|---|
+| Canonical human/AI application brief | IMPLEMENTED — schema added |
+| Brief validation | IMPLEMENTED — automated verification NOT RUN |
+| Web HTML scaffold | IMPLEMENTED — automated verification NOT RUN |
+| PWA scaffold | IMPLEMENTED — browser verification NOT RUN |
+| Android APK | JAF adapter required; NOT ACTIVE in this generator |
+| Windows EXE / native installers | Adapter required; NOT RUN |
+| ZIP / portable packaging | Existing prototype requires security remediation before trusted activation |
+| Build, signing, install, publish | Approval-gated; NOT ACTIVE |
+
+A generated scaffold is not a production-ready application, compiled package, successful installation or deployment. Promote maturity only after focused tests and exact-revision CI evidence.
