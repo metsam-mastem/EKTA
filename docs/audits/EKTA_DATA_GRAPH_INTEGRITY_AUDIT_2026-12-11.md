@@ -193,3 +193,21 @@ Earlier attempts #116, #119, #122 and #123 were closed without merge and are sup
 - [ ] No vector database or hosted data service is added before baseline quality and retrieval evaluation.
 
 **Determination:** EKTA has a viable Git-native foundation and now includes a first deterministic, read-only analytics projection. It is not yet a complete big-data analytics platform or repository-wide knowledge graph. The immediate next work is to execute the analytics CLI on exact main, review its measured corpus output, extend typed artifact coverage under schemas, and add evidence-grade edge provenance without changing canonical source authority.
+
+
+## 12. Analytics implementation addendum — mainline continuation
+
+**Implementation branch:** `feat/ekta-analytics-inventory-mainline-2026-12-11`  
+**Port base:** current `main` at `3cb231defecd012bcc6139142e7f9e9e92fc9deb`  
+**Scope:** additive continuation after the original data/graph integrity changes were merged in PR #121.
+
+The deterministic analytics projection now additionally reports:
+- Git-tracked file count and working-tree byte total, grouped by repository root and file extension;
+- concept classification rates by domain, layer and knowledge type;
+- duplicate concept/node/edge identifiers and dangling graph endpoints;
+- resolved-edge rate and edge source-file provenance completeness;
+- an explicit tracked-file inventory status and limitation note.
+
+The inventory uses `git ls-files -z`; it counts tracked paths only, does not read file contents, and excludes untracked/generated artifacts. The generic document search remains selective and is not represented as full repository search.
+
+CI concurrency now avoids cancelling an in-progress full validation run during successive branch updates. The exact-head workflow and runtime test suite must still pass before the new increment is considered validated. No merge is performed by this addendum.
