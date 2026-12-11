@@ -17,7 +17,8 @@ Each record declares:
 - implementation path and invocation interface;
 - inputs and outputs at the currently supportable level;
 - execution mode, side effects, and approval requirement;
-- separate implementation and verification states.
+- separate implementation and verification states;
+- optional `processing_engine_ids` references to the canonical `orchestration/processing-engines.yml` registry. A mapping is accepted only when the engine declares the same implementation module.
 
 A record marked `IMPLEMENTED` means an implementation file/interface exists. It does **not** mean the capability has passed runtime validation, is production-ready, or is safe for every environment. The initial verification state is `NOT RUN`.
 
@@ -29,7 +30,7 @@ From the repository root:
 python tools/validate_execution_catalog.py
 ```
 
-The validator is read-only. It checks catalog structure, stable-ID uniqueness, allowed status values, implementation path containment, and implementation-file existence. It does not import, execute, or grant permissions to catalog targets.
+The validator is read-only. It enforces the JSON Schema, checks stable-ID uniqueness, implementation path containment and file existence, and validates every declared processing-engine reference against the canonical engine registry and shared implementation path. Unmapped capabilities are reported as coverage gaps, not silently assigned. It does not import, execute, or grant permissions to catalog targets.
 
 The JSON Schema is at `schemas/execution-capability-catalog.schema.json`.
 
@@ -50,4 +51,5 @@ Add a capability only after inspecting its canonical implementation, local speci
 
 - The initial catalog is deliberately a partial inventory, not a complete scan of all EKTA domains or modules.
 - Module interfaces are indexed without importing or probing them; detailed parameter contracts must be extracted from the implementation and its tests before automation.
+- The current engine mapping is intentionally partial: graph export and geometry/frame capabilities are linked; EID, embedded calculations, inventory and Android project generation remain unmapped until a matching canonical engine and implementation contract are established.
 - Capability-specific runtime tests and CI execution for this branch are not available through the current GitHub file-editing session; verification remains `NOT RUN`.
