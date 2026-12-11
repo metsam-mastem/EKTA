@@ -205,3 +205,8 @@ The cross-domain scientific and engineering foundations are indexed in [EDPA](..
 ## Bus Architecture & Interconnect Engineering (BAIE)
 
 The EDPA bus/interconnect workstream provides the system-bus model and detailed data, address, control/timing and power-distribution references. HES owns lifecycle integration and tool adapters; BAIE owns the cross-domain architecture and classification baseline. See [BAIE architecture](../ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/08_BUS_AND_INTERCONNECT_ARCHITECTURE.md), [BAIE document index](../ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/BUS_ARCHITECTURE/README.md) and [bus interface schema](../../schemas/bus-interface.schema.json). Power distribution remains electrically distinct from data signaling and interfaces with PESA for conversion/supply engineering.
+
+
+## AI Computational Storage
+
+The AI Computational Storage workstream is maintained in [AI Computational Storage (AICS)](AI_COMPUTATIONAL_STORAGE/README.md). It defines a modular CSP-first architecture, system requirements, BOM profiles, implementation WBS, source register and verification plan. Its status is PROPOSED/RESEARCHED; no hardware implementation or benchmark is claimed.
