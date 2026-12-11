@@ -198,3 +198,10 @@ External project source remains governed by its own repository. A submodule poin
 - `tests/test_ueil_contracts.py`: schema, catalog, safety-default and navigation contract tests.
 
 UEIL is a specialist EKTA domain. It reuses existing Engineering Enablement, CESA, NCEA, HES, EID, semiconductor, Agent Ecosystem, Execution Lab, EKTA Studio, VES and Invention Factory assets. See [UEIL integration crosswalk](UNIVERSAL_ENGINEERING_LAB/INTEGRATION_CROSSWALK.md). The architecture baseline is proposed; device adapters, job scheduling, cloud dispatch and physical actuation are not implemented by these documents.
+
+
+## Electronics, Digital Logic & Processor Engineering Atlas (EDPA)
+
+- `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` — scientific foundations, circuit/electronic systems, digital logic, computer/processor engineering, system design, verification, standards and execution roadmap.
+- EDPA is an additive knowledge atlas. HES owns integrated hardware/embedded lifecycle; Semiconductor Atlas owns device and processor part-family records; EID owns component identification; PESA owns detailed power conversion; UEIL owns laboratory deployment and execution boundaries.
+- EDPA reuses existing EKTA taxonomy, stable identifiers, source/evidence model and graph. It does not create a duplicate component registry or standards text repository.
