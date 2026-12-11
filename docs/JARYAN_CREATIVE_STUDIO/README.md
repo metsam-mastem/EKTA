@@ -26,3 +26,6 @@ This project reuses the EKTA Agent Ecosystem, Plugin Orchestration, EKTA Studio 
 - Focused tests for the above services.
 
 The project store is a library service only; it is not yet mounted in the API. Media generation, editing, rendering, UI, GPU profiling and hybrid provider execution remain NOT_ENABLED.
+
+
+The local project metadata service is exposed through a loopback-only FastAPI router for create/read/update operations. The API uses optimistic revision checks and request-origin validation; model execution, media ingestion and publishing remain outside this interface.

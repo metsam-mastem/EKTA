@@ -19,6 +19,8 @@ from .workspace import Workspace, WorkspaceError
 from .upds_registry import DocumentRegistry, RegistryError
 from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share_fields, register_shared_instagram_url
 from .ici_media_share import router as ici_media_share_router
+from .creative_projects import CreativeProjectStore
+from .creative_studio_api import router as creative_studio_router
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
 from .ueil import UEILRepository
 
@@ -36,6 +38,8 @@ app = FastAPI(
     description="Local-first EKTA workbench with safe staged workspace operations.",
 )
 app.include_router(ici_media_share_router)
+app.include_router(creative_studio_router)
+app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 
 
 @app.get("/health", tags=["system"])

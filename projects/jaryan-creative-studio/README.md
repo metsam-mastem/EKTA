@@ -29,6 +29,7 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [Security model](SECURITY_MODEL.md)
 - [Acceptance tests](ACCEPTANCE_TESTS.md)
 - [Project metadata store](PROJECT_STORE.md)
+- [Project metadata OpenAPI contract](contracts/project-metadata.openapi.yaml)
 - [Project manifest](project.json)
 - [Model registry](registries/models.json)
 - [Agent catalog](registries/agents.json)
@@ -41,7 +42,7 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 
 ## Implementation boundary
 
-The current runtime includes a read-only model-registry validator and a SQLite-backed local project metadata service with schema validation and transactional revision checks. The project store does not expose network endpoints or execute models. Media ingestion, asset storage, task orchestration, workers, editing, rendering, UI, provider calls and publishing remain NOT ENABLED until separately implemented and verified.
+The current runtime includes a read-only model-registry validator and a SQLite-backed local project metadata service with schema validation and transactional revision checks. A loopback-only FastAPI router exposes project create/read/update with optimistic revision checks, request validation and same-origin protections. It does not execute models. Media ingestion, asset storage, task orchestration, workers, editing, rendering, UI, provider calls and publishing remain NOT ENABLED until separately implemented and verified.
 
 ## Integration boundaries
 

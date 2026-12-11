@@ -40,3 +40,8 @@ Use EKTA status values and TEIR: Test → Evaluate → Identify deviation → Co
 ## Evidence format
 
 Each result must record test ID, exact command, commit SHA, environment, fixture hashes, start/end timestamps, exit code, logs/artifact references, reviewer and deviations. Documentation review is not a substitute for runtime tests.
+
+
+| CS-028 | Loopback API create/read/update | schema-validated create/read and revision-checked update | IMPLEMENTED — exact-head CI pending |
+| CS-029 | API origin enforcement | cross-origin and non-loopback requests rejected | IMPLEMENTED — exact-head CI pending |
+| CS-030 | API error mapping | missing/conflict/invalid requests map to 404/409/422 | IMPLEMENTED — exact-head CI pending |
