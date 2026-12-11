@@ -24,11 +24,14 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 - [Domain model and ontology](DOMAIN_MODEL.md)
 - [Pattern mapping and limitations](PATTERN_MAPPING.md)
 - [Workflow specification](WORKFLOW_SPECIFICATION.md)
+- [Topology analysis](TOPOLOGY_ANALYSIS.md)
 - [WBS and acceptance gates](IMPLEMENTATION_PLAN.md)
 - [Data schema](../../schemas/knot-system.schema.json)
 - [Example graph](../../examples/knot-engineering/parallel-agent-workflow.json)
 - [Read-only validator](../../tools/knot_engineering/validate.py)
+- [Topology analyzer](../../tools/knot_engineering/topology.py)
 - [Validator tests](../../tests/knot_engineering/test_validate.py)
+- [Topology tests](../../tests/knot_engineering/test_topology.py)
 
 ## Maturity
 | Capability | Status |
@@ -36,11 +39,12 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 | Domain boundary and conceptual architecture | PROPOSED |
 | JSON data contract | PROPOSED |
 | Example topology | PROPOSED |
-| Deterministic structural validator | IMPLEMENTED in source; execution NOT_RUN |
+| Structural validator | IMPLEMENTED in source; execution NOT_RUN |
+| Deterministic topology metrics | IMPLEMENTED in source; execution NOT_RUN |
 | Visual editor / simulator / code generation | NOT_IMPLEMENTED |
 | Physical knot evidence catalog | RESEARCH_REQUIRED |
 
 ## Engineering lifecycle
-Discover → Model → Map → Validate → Simulate → Review → Generate → Verify.
+Discover → Model → Map → Validate → Analyze → Simulate → Review → Generate → Verify.
 
 Every mapping must identify its source property, abstraction step, target software property, assumptions, counterexamples and verification method.
