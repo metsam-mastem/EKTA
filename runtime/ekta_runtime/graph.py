@@ -93,7 +93,8 @@ def build_graph(records: list[ConceptRecord], relation_registry: set[str]) -> di
                 edge["target_resolution"] == "resolved" and edge["predicate_valid"]
                 for edge in edges
             ),
-            "unresolved_edge_count": sum(
+            "unresolved_edge_count": sum(edge["status"] != "resolved" for edge in edges),
+            "unresolved_target_count": sum(
                 edge["target_resolution"] == "unresolved" for edge in edges
             ),
             "ambiguous_edge_count": sum(
