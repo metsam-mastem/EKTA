@@ -18,6 +18,7 @@ class RepositoryAnalyticsTests(unittest.TestCase):
         self.assertEqual(report["taxonomy"]["layer_count"], 10)
         self.assertEqual(report["taxonomy"]["knowledge_type_count"], 30)
         self.assertEqual(report["taxonomy"]["domains_without_territory"], [])
+        self.assertEqual(report["summary"]["unmapped_domain_count"], 0)
         self.assertEqual(
             report["summary"]["graph_node_count"],
             report["summary"]["concept_count"],
