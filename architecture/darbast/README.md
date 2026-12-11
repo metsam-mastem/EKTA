@@ -1,7 +1,7 @@
 # DARBAST — Dynamic Context, Meta-Context & Knowledge-State Framework
 
 **عنوان فارسی:** چارچوب پویای زمینه، فرازمینه و وضعیت دانش  
-**شناسه:** `EKTA-ARCH-DARBAST-0001`  
+**Document ID:** `EKTA-ARCH-DARBAST-0001`  
 **نسخه:** 0.1.0  
 **وضعیت:** PROPOSED — architecture baseline for review  
 **مالکیت معماری:** EKTA cross-cutting architecture  
