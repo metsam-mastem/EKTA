@@ -1,0 +1,10 @@
+profile_id,node_class,minimum_scope,upgrade_path,notes
+P0-CONTROL,control_node,existing laptop or workstation; local Git and runtime,add RAM and NVMe when measured need appears,Do not buy hardware before workload baseline
+P0-EDGE,edge_node,existing phone or SBC plus isolated adapter,add dedicated MCU/SBC per device,Phone is not a safety controller
+P1-COMPUTE,engineering_workstation,multicore CPU; sufficient RAM; SSD; integrated graphics initially,add supported discrete GPU based on measured CAD/AI/simulation demand,Check OS driver and tool compatibility
+P1-INSTRUMENT,instrumentation,one verified DMM and one supported instrument,add scope/function generator/electronic load after use case and safety review,Exact model and calibration evidence required
+P1-NETWORK,network_node,private router and managed switch where segmentation is needed,add VLAN-capable switching and VPN gateway,No public device-control exposure
+P2-AI,ai_gpu_node,supported GPU with adequate VRAM and power/cooling,scale by workload and model benchmarks,Vendor-specific CUDA path is optional
+P2-STORAGE,storage_node,versioned project storage plus independent backup,add NAS/object store and immutable backup,RAID is not backup
+P2-FAB,fabrication,access to safe fabrication service or supervised machine,add printer/CNC/laser only after process hazard review,Include ventilation and maintenance costs
+P3-DISTRIBUTED,distributed_nodes,authenticated worker and artifact transfer,add scheduler and remote workers,No cloud dispatch without cost and data approval

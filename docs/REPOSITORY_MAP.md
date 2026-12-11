@@ -188,3 +188,13 @@ PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity 
 - `docs/integrations/`: source inventory, technical crosswalk, evidence, execution handoff and license/dependency review.
 
 External project source remains governed by its own repository. A submodule pointer is not a license grant and does not imply EKTA has validated the external application.
+
+
+## Universal Engineering & Intelligence Laboratory (UEIL)
+
+- `docs/UNIVERSAL_ENGINEERING_LAB/`: integrated local-first engineering laboratory architecture, deployment profiles, hardware platform, device adapters, AI automation, toolchains, safety, evidence, roadmap and acceptance criteria.
+- `catalogs/ueil/`: descriptive capability and deployment profile catalogs; these do not grant authorization.
+- `schemas/ueil-*.schema.json`: device and capability contracts.
+- `tests/test_ueil_contracts.py`: schema, catalog, safety-default and navigation contract tests.
+
+UEIL is a specialist EKTA domain. It reuses existing Engineering Enablement, CESA, NCEA, HES, EID, semiconductor, Agent Ecosystem, Execution Lab, EKTA Studio, VES and Invention Factory assets. See [UEIL integration crosswalk](UNIVERSAL_ENGINEERING_LAB/INTEGRATION_CROSSWALK.md). The architecture baseline is proposed; device adapters, job scheduling, cloud dispatch and physical actuation are not implemented by these documents.

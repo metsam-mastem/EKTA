@@ -20,6 +20,7 @@ from .upds_registry import DocumentRegistry, RegistryError
 from .instagram_share import MAX_SHARE_BODY_BYTES, ShareIntakeError, parse_share_fields, register_shared_instagram_url
 from .ici_media_share import router as ici_media_share_router
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
+from .ueil import UEILRepository
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -27,6 +28,7 @@ eid_repository = EIDRepository(DEFAULT_ROOT)
 workspace = Workspace(DEFAULT_ROOT)
 upds_registry = DocumentRegistry(DEFAULT_ROOT)
 embedded_workbench = EmbeddedWorkbench(DEFAULT_ROOT)
+ueil_repository = UEILRepository(DEFAULT_ROOT)
 
 app = FastAPI(
     title="EKTA Knowledge Runtime",
@@ -39,6 +41,35 @@ app.include_router(ici_media_share_router)
 @app.get("/health", tags=["system"])
 def health() -> dict:
     return {"status": "ok", "runtime": "ekta", "version": "0.2.0"}
+
+
+@app.get("/api/v1/ueil/capabilities", tags=["ueil"])
+def ueil_capabilities(
+    domain: str | None = Query(default=None, max_length=80),
+    risk_class: str | None = Query(default=None, max_length=40),
+) -> dict:
+    return ueil_repository.list_capabilities(domain=domain, risk_class=risk_class)
+
+
+@app.get("/api/v1/ueil/capabilities/{capability_id}", tags=["ueil"])
+def ueil_capability(capability_id: str) -> dict:
+    item = ueil_repository.get_capability(capability_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="UEIL capability not found")
+    return item
+
+
+@app.get("/api/v1/ueil/deployment-profiles", tags=["ueil"])
+def ueil_deployment_profiles() -> dict:
+    return ueil_repository.list_deployment_profiles()
+
+
+@app.get("/api/v1/ueil/deployment-profiles/{profile_id}", tags=["ueil"])
+def ueil_deployment_profile(profile_id: str) -> dict:
+    item = ueil_repository.get_deployment_profile(profile_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="UEIL deployment profile not found")
+    return item
 
 
 ICI_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "ici"
