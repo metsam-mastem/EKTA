@@ -131,7 +131,7 @@ class EktaToolTests(unittest.TestCase):
             knowledge_types=(),
             aliases=(),
             source_file="encyclopedia/concepts/quoted-source.md",
-            body='## Relationships\\n- USES: "Quoted Target"\\n',
+            body='## Relationships\n- USES: "Quoted Target"\n',
             metadata={},
         )
         graph = build_typed_graph([target, source], {"USES"})
@@ -164,7 +164,7 @@ class EktaToolTests(unittest.TestCase):
             knowledge_types=(),
             aliases=(),
             source_file="encyclopedia/concepts/arabic-label-source.md",
-            body="## Relationships\\n- USES: كيبورد\\n",
+            body="## Relationships\n- USES: كيبورد\n",
             metadata={},
         )
         graph = build_typed_graph([target, source], {"USES"})
