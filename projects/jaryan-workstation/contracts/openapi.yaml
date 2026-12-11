@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: JARYAN Workstation Local API
-  version: 0.1.0
+  version: 0.2.0
   description: Local-first workspace control API. MVP binds to loopback only.
 servers:
   - url: http://127.0.0.1:8765/api/v1
