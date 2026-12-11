@@ -11,3 +11,14 @@
 - Added MCP image delivery and bounded ffmpeg video-frame extraction for multimodal clients.
 - Added reusable Instagram Content Ingestion Agent Skill and operating documentation.
 - Live Instagram acquisition, remote ChatGPT MCP connectivity and production deployment remain NOT RUN.
+
+## 0.3.0 — 2026-12-10
+
+- Added Android Web Share Target PWA for Instagram URLs.
+- Added bounded multipart and URL-encoded share payload parsing.
+- Added loopback-only share intake and record-inspection API routes.
+- Added PWA icons, manifest install metadata, app shell and service worker.
+- Added loopback-only media download links with asset identity, MIME, size, hash and path-containment checks.
+- Added API and parser tests; physical Android share-sheet validation remains NOT RUN.
+- Documented the boundary between local MCP and remote ChatGPT connectivity.
+

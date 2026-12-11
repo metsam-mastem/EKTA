@@ -174,3 +174,8 @@
 
 - [UAPGE — Universal Application Packaging & Generation Engine](UAPGE/README.md): cross-platform project intake, pack contracts, target compatibility, security and distribution.
 - [UAPGE implementation plan](UAPGE/IMPLEMENTATION_PLAN.md): phased implementation and verification gates.
+
+
+## دریافت و تحلیل محتوای Instagram از Android
+
+برای ثبت لینک‌های Instagram از Android Share Sheet و آرشیو محلی، از [راهنمای Instagram Content Intelligence](../projects/instagram-content-intelligence/README.md) و [راهنمای عملیاتی Android Share Target](../projects/instagram-content-intelligence/USER_GUIDE.md) استفاده کنید. این قابلیت فقط URL را ثبت می‌کند؛ دریافت رسانه مرحله جداگانه و نیازمند تأیید است.

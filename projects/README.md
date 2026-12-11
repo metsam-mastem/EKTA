@@ -9,3 +9,5 @@
 | [ESPC](social-platform-connectors/README.md) | EKTA Social Platform Connectors | Telegram and Instagram official API connectors, encrypted credential vault, approval ledger and Instagram Business Login OAuth core | v0.3.0 foundation; callback server and live provider validation NOT RUN |
 
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
+
+ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL capture. Physical Android share-sheet behavior and live provider validation remain NOT RUN.

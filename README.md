@@ -546,3 +546,8 @@ The additive agent profile catalog and task contracts are documented in [EKTA Ag
 UAPGE defines a local-first, cross-platform application intake, pack composition, target routing and distribution subsystem. It targets Web/HTML, PWA, Android APK through JARYAN Android Forge, Windows EXE, ZIP and portable bundles. Source recognition does not imply universal conversion: each output requires a compatible adapter, toolchain and validation evidence.
 
 Start with [UAPGE subsystem documentation](docs/UAPGE/README.md) and [ADR-UAPGE-0001](decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md). UAPGE is a proposed foundation; native builds, installer compilation, signing and publishing are not claimed as implemented.
+
+
+### Android Share Target for Instagram Content Intelligence
+
+ICI now includes an installable local PWA Share Target at `/ici/` for capturing Instagram URLs from Android's Share Sheet. It records the URL only; media acquisition remains a separate explicit operation. The runtime must run on the same device and remain bound to loopback. See [ICI project guide](projects/instagram-content-intelligence/README.md).

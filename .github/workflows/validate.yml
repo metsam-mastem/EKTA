@@ -48,7 +48,7 @@ jobs:
       - name: Run unit and runtime tests
         run: python -m unittest discover -s tests -v
       - name: Run pytest-based integration and adapter tests
-        run: python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py -q
+        run: python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py -q
       - name: Run VES model tests
         env:
           PYTHONPATH: projects/ves/src

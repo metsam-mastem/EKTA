@@ -16,3 +16,10 @@ ICI v0.2 adds URL intake, opt-in local media acquisition, provenance and hashing
 ## Integration boundary
 
 The separate Social Platform Connectors workstream (PR #76) contains an official Instagram Graph API client for eligible professional accounts. ICI does not duplicate that client. An official API adapter can be added after the connector contract is reviewed and merged.
+
+
+## Android Share Target — v0.3
+
+ICI v0.3 adds an installable PWA Share Target for Android Chrome. It accepts bounded multipart or URL-encoded share payloads, validates Instagram URLs, and stores local intake records. It does not automatically download media. The local EKTA runtime must run on the same device and bind to 127.0.0.1; share intake and record/asset inspection reject non-loopback clients and cross-origin requests. Physical Android share-sheet acceptance and live provider acquisition remain NOT RUN.
+
+Start with `bash tools/start_ici_local.sh`, open `http://127.0.0.1:8000/ici/` on the same phone, install the PWA, then share an Instagram post or Reel to EKTA-ICI.

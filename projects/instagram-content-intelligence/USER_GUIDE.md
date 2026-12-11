@@ -82,3 +82,15 @@ python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_con
 ```
 
 Tests use fake subprocess runners and do not contact Instagram. Live provider tests, MCP client interoperability, OCR/ASR and remote ChatGPT connectivity remain NOT RUN.
+
+## Android Share Sheet integration (v0.3)
+
+1. In Termux, install EKTA runtime dependencies once: `python -m pip install -e .`.
+2. From the EKTA repository root, start the local server: `bash tools/start_ici_local.sh`.
+3. On the same phone, open `http://127.0.0.1:8000/ici/` in Chrome.
+4. Install EKTA-ICI using Chrome menu → Install app (or Add to Home screen where offered).
+5. In Instagram, open a post or Reel → Share → choose EKTA-ICI.
+6. The share target validates the URL and stores a record under `.ekta/archive/instagram/`.
+
+The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. This step captures the URL only; media acquisition remains a separate operation requiring explicit approval. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Physical Android acceptance is NOT RUN.
+
