@@ -82,6 +82,18 @@ class BenchmarkScorerTests(unittest.TestCase):
         result = score_submission(suite, submission)
         self.assertEqual(result["metrics_by_category"]["discovery"]["correct"], 0)
         self.assertEqual(result["metrics_by_category"]["discovery"]["recall"], 0.0)
+        self.assertEqual(result["summary"]["not_observed_count"], 1)
+
+    def test_not_observed_critical_fact_fails(self):
+        suite, submission = fixture()
+        submission["judgments"][1]["verdict"] = "NOT_OBSERVED"
+        result = score_submission(suite, submission)
+        self.assertEqual(result["status"], "FAIL")
+
+    def test_task_metrics_are_reported(self):
+        suite, submission = fixture()
+        result = score_submission(suite, submission)
+        self.assertEqual(result["metrics_by_task"]["CSE-001"]["completion"], 1.0)
 
 
 if __name__ == "__main__":
