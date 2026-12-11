@@ -155,9 +155,11 @@
               "PROPOSED",
               "IMPLEMENTED",
               "CI_PASS",
+              "CI_PENDING",
               "CI_REVALIDATION_REQUIRED",
               "REVIEW_PENDING",
               "INTEGRATION_PENDING",
+              "REBASE_REQUIRED",
               "MERGED",
               "BLOCKED",
               "INTAKE_INCOMPLETE"
