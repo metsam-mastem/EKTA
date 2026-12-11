@@ -1,84 +1,91 @@
 # EKTA Integration Coordination Baseline — 2026-12-11
 
 **Document ID:** EKTA-ORCH-COORD-2026-12-11  
-**Status:** PROPOSED — operational integration snapshot  
+**Revision:** 0.3.1  
+**Status:** ACTIVE COORDINATION SNAPSHOT — refresh before each merge decision  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `7159ec14ac51b6565bc111c7fda3caed1712ccdd`  
-**Snapshot:** 2026-12-11 03:45 UTC
+**Inspected main:** `84f90c7d9d8c7ff78c8dfdc056c42476f5c06b17`
 
 ## 1. Integration objective
 
-EKTA is one governed knowledge and engineering environment with multiple specialist domains and independently scoped implementation workstreams. Parallel research and isolated implementation are allowed; competing canonical stores, taxonomies, registries, runtimes and identity authorities are not.
+EKTA is one governed engineering knowledge environment with multiple specialist domains and independently scoped implementations. Parallel work is permitted; competing canonical authorities are not.
 
-The repository and its accepted canonical records remain authoritative. Specialist domains may own bounded models and implementations, but must reuse shared taxonomy, identity, provenance, evidence, graph, search, security, approval and verification contracts.
+The goal is semantic and operational coherence, not forced consolidation of specialist projects. Each domain keeps bounded ownership while reusing shared taxonomy, identity, provenance, evidence, graph, processing, agent, security and verification contracts.
+
+This document is a coordination projection. Existing canonical schemas, taxonomies, subsystem contracts and accepted decisions remain authoritative.
 
 ## 2. Canonical authority map
 
-| Concern | Authority | Integration constraint |
+| Concern | Canonical authority | Integration rule |
 |---|---|---|
 | Classification | `taxonomy/territories.yml`, `domains.yml`, `layers.yml`, `knowledge-types.yml`, `relations.yml` | Preserve orthogonal axes and stable IDs; no parallel master taxonomy. |
-| Canonical knowledge | `encyclopedia/` and specialist canonical record families | One stable identity per concept; specialist documents cross-reference canonical records. |
+| Canonical knowledge | `encyclopedia/` and specialist canonical record families | One stable identity per concept; specialist atlases cross-reference canonical records. |
 | Evidence and provenance | `research/`, `references/`, claim/source/evidence contracts | Material claims require source, version/context, provenance and maturity. |
-| Graph and search | `runtime/ekta_runtime/graph.py`, `search.py`, `maps/` | Projections disclose coverage and remain rebuildable from canonical sources. |
-| Processing engines | `schemas/processing-engine.schema.json`, `orchestration/processing-engines.yml`, `runtime/ekta_runtime/processing.py` | Common plan-only capability contract; domain catalogs extend rather than replace it. |
-| Agents and orchestration | Existing agent/plugin/workflow contracts and `orchestration/` | Registration is not authorization; execution remains policy-gated and fail-closed. |
+| Graph and search | `runtime/ekta_runtime/graph.py`, `search.py`, `maps/` | Projections disclose actual coverage and remain rebuildable. |
+| Processing engines | `schemas/processing-engine.schema.json`, `orchestration/processing-engines.yml`, `runtime/ekta_runtime/processing.py` | Shared registry/planner is canonical; specialist catalogs extend it. |
+| Agent identity and lifecycle | `orchestration/agents.yml`, `schemas/agent-profile.schema.json`, `docs/AGENT_ECOSYSTEM/` | Registration is not availability, authorization or execution. |
+| Orchestration | `orchestration/` and existing plugin/workflow contracts | Dependencies are explicit; execution is policy-gated and fail-closed. |
 | Projects and implementations | `projects/`, `runtime/`, `integrations/` | Keep subsystem ownership local; connect through typed interfaces and crosswalks. |
 | Verification | `tools/`, `tests/`, `.github/workflows/` | Evidence is scoped to exact commit, environment and executed checks. |
 
-## 3. Merged integration set
+## 3. Merged integration baseline
 
-The following PRs are merged into main and are part of accepted repository history:
+The following PRs are merged into mainline and are the current shared baseline:
 
 | PR | Integrated scope |
 |---|---|
 | #93 | Engineering Fabric integration-contract foundation |
-| #95 | Commercial adjudication and remediation | MERGED. Evidence-scoped readiness assessment and remediation register are integrated; this is not a production or market certification. |
 | #94 | CI security hardening and evidence-scoped adversarial assessment |
 | #96 | Universal Engineering & Intelligence Laboratory (UEIL) |
-| #97 | Smart building automation atlas |
+| #97 | Smart Home & Building Automation specialization |
 | #99 | Common processing-engine registry and plan-only pipeline planner |
-| #100 | Knowledge Intelligence architecture: graph, vector, forest and interpretation |
+| #100 | Knowledge Intelligence architecture: graph, vector, forest and interpretation contracts |
 | #101 | Vision Intelligence Agent foundation; canonical VIA change |
-| #102 | Robotics and intelligent manufacturing foundation |
-| #103 | Computational intelligence and autonomous systems atlas |
-| #104 | Knowledge library, lexicon and reference system |
+| #102 | Robotics & Intelligent Manufacturing Factory |
+| #103 | Computational Intelligence Atlas |
+| #104 | Knowledge Library, Lexicon and Reference system |
 | #105 | Creative Arts & Engineering Atlas (CAEA) |
-| #106 | Identity, biometrics and defensive security atlas |
+| #106 | Identity, Biometrics and Defensive Security Atlas |
 | #108 | Electronics, Digital Logic & Processor Engineering Atlas (EDPA) |
-| #111 | Engineering Guide team operating model |
+| #109 | Earlier integration coordination snapshot |
+| #111 | Engineering Guide Agent and specialist-team operating model |
+| #113 | Scientific & Engineering Systems Atlas current-mainline reconciliation |
+| #115 | Commercial evidence reconciliation and EV-016 |
 
-PR #98 is CLOSED / NOT MERGED and is superseded by #101. Do not reintroduce the duplicate VIA change set.
+PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 is merged. PR #114 was closed as superseded; this PR #118 carries the refreshed status snapshot.
 
-## 4. Current open PR inventory
+## 4. Current open work and integration disposition
 
-Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base and checks before any subsequent merge.
+Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before any further merge.
 
-| PR | Scope | State and required action |
+| PR | Scope | Disposition |
 |---|---|---|
-| #7 | Concept-series archive intake | DRAFT / BLOCKED. Archive transfer is incomplete; provenance/license review, hash verification, schema/taxonomy validation, relationship resolution and canonical ID collision reconciliation remain required. Do not merge. |
-
-| #107 | Scientific & Engineering Systems Atlas | OPEN / DRAFT. Strict-reference label was corrected and previous branch validation passed. Branch was reconciled with main; require exact integrated-head CI and review before merge. |
-| #109 | Integration coordination baseline | OPEN / DRAFT. This PR refreshes the snapshot after the merged integration set. Require exact-head validation before merge. |
+| #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
+| #118 | This coordination refresh | OPEN / DRAFT. Refreshes merged/open PR state and current main SHA. Require exact-head validation before merge. |
 
 No other open PRs were returned by the repository's current open-PR search at snapshot time.
 
-## 5. Collision register
+## 5. Confirmed collision and duplication register
 
-### Resolved
-- **#98 / #101 — VIA:** #101 merged; #98 remains closed.
-- **#97 / #106 — taxonomy:** both specialist domain additions are integrated; preserve separate domain identities within the shared taxonomy.
-- **#97 / #108 — HES navigation:** #97 and #108 are merged; current HES index retains both specialist cross-links.
-- **#102 / #108 — repository map:** both robotics and EDPA entries are integrated.
-- **#99 / #102 — processing engines:** the common processing contract and robotics specialization are integrated. Robotics remains domain-specific and must not become a competing universal engine registry.
-- **Root README:** #105 and #108 are integrated; #107 remains pending. Preserve all current navigation links when adding the science-atlas entry.
+### Resolved in merged history
+- #97 / #106 taxonomy edits are integrated into current mainline.
+- #97 / #108 HES navigation overlap is integrated; EDPA is additive and preserves HES specialization.
+- #102 / #108 repository-map overlap is integrated; robotics and EDPA entries coexist.
+- #98 / #101 duplicate VIA paths were resolved by merging #101 only.
+- #99 / #102 processing-engine ownership is resolved by treating robotics engines as a domain specialization of the shared processing contract.
+- #110 / #111 shared Engineering Guide file is resolved by merging #111, which carries the v0.2.0 guide and team operating model.
+- #105's stacked CAEA content is present in mainline and recorded as merged.
+- #107 / #113 science-atlas stale branch is resolved; #113 carries the current-mainline crosswalk and repository-map entry.
+- #95 / #112 / #115 commercial-evidence history is resolved; #115 adds current-mainline evidence without changing the NO-GO determination.
+- #109 / #118 coordination history is resolved by this refreshed snapshot.
 
-### Remaining
-- **#95 root README:** port its independent commercial-readiness navigation change without replacing current main content.
-- **#107 root README:** add the science-atlas link to the current navigation line; do not restore an older README snapshot.
-- **#7 archive identity:** reconcile the reported `EKTA-CON-000008` collision through evidence-backed mapping; never renumber or silently overwrite an accepted canonical record.
-- **Security administration:** branch-protection and alert-system status remain BLOCKED where the connected GitHub integration lacks administrative read/write permissions.
+### Remaining coordination gates
+- #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
+- Branch protection and GitHub code/secret/dependency alert coverage remain unverified where the connected GitHub integration lacks administrative permissions.
+- #94 CI hardening does not establish independent runtime security validation or administrative repository controls.
+- #115 does not establish market validation, production readiness, tenant isolation, legal rights, deployment/recovery, billing or support readiness.
 
-## 6. Specialist integration contract
+## 6. Specialist integration contracts
 
 Every workstream must publish:
 1. Stable identity, owner, canonical path and lifecycle status.
@@ -90,45 +97,34 @@ Every workstream must publish:
 7. Taxonomy, canonical-concept and cross-domain crosswalks.
 8. Maturity distinctions: PROPOSED, RESEARCHED, IMPLEMENTED, VERIFIED, VALIDATED, NOT_RUN and BLOCKED.
 
-## 7. Merge acceptance gates
+## 7. Mandatory merge gates
 
-- [ ] Base and head SHAs are current and recorded.
-- [ ] Scope and affected canonical authorities are explicit.
-- [ ] No duplicate IDs, taxonomies, registries, graph stores or execution authorities are introduced.
-- [ ] Shared-file conflicts are resolved against current main.
-- [ ] Schemas parse and validate against their declared dialect.
-- [ ] Taxonomy, identifier, relationship, source and link validators pass.
-- [ ] Required unit/integration tests and GitHub Actions pass on the exact head.
-- [ ] Security, privacy, safety, license and supply-chain boundaries are reviewed where applicable.
+- [ ] Current base and exact head SHAs recorded.
+- [ ] Scope, exclusions and canonical authorities explicit.
+- [ ] No duplicate IDs, taxonomies, registries, graph stores or execution authorities.
+- [ ] Shared-file conflicts resolved against current main.
+- [ ] Schemas, taxonomy, identifiers, relationships, sources and links validated where applicable.
+- [ ] Required unit/integration tests and GitHub Actions pass on exact head.
+- [ ] Security, privacy, safety, license and supply-chain boundaries reviewed where applicable.
 - [ ] Documentation distinguishes proposed, implemented, tested and validated behavior.
-- [ ] No unrelated paths are deleted, renamed or silently rewritten.
-- [ ] Owner approval is recorded for governance, canonical taxonomy, licensing and other owner-gated changes.
+- [ ] No unrelated paths deleted, renamed or silently rewritten.
+- [ ] Owner approval recorded for owner-gated governance and canonical decisions.
 
-Evidence states are PASS, FAIL, NOT RUN and BLOCKED. Open, draft-free or mergeable PR state is not evidence of correctness.
+Use execution states PASS, FAIL, NOT RUN and BLOCKED. A PR being open, draft-free or mergeable is not proof of correctness.
 
-## 8. Parallel-work operating rules
+## 8. Parallel development rules
 
-1. Parallelize isolated research and specialist documentation; serialize writes to shared taxonomy, root navigation, registries and canonical maps.
-2. Maintain one authoritative owner per shared capability; specialist domains publish extensions and adapters.
-3. Add before replacing. Preserve IDs, provenance, history and existing records.
-4. A proposal is not a dependency until the consuming workstream records the contract and minimum revision.
+1. Parallelize isolated research and specialist implementation; serialize writes to shared taxonomy, root navigation, registries and canonical maps.
+2. One canonical owner per shared capability. Specialist domains publish adapters, extensions and crosswalks.
+3. Add before replacing. Preserve IDs, provenance, source history and accepted records.
+4. A proposal is not a dependency until the consumer records the contract and minimum revision.
 5. A catalog entry is not an implemented engine; a schema is not a running service; simulation is not physical validation.
-6. Generated inventories, graph exports and indexes must record generator and source revision and be reproducible.
-7. Cross-domain relationships must be typed, provenance-backed and reviewable.
+6. Generated inventories, graph exports, search indexes and vector indexes record generator and source revision and are reproducible.
+7. Cross-domain relationships are typed, provenance-backed and reviewable.
 8. Validate dependency cycles, duplicate ownership, incompatible contracts and unresolved references before declaring repository-wide coherence.
 
 ## 9. Current determination
 
-The shared integration foundations and major specialist atlases are merged. Remaining work is bounded to commercial-readiness reconciliation, science-atlas final validation, coordination metadata validation and the blocked archive intake.
+Mainline contains the shared integration foundations and the current scientific, electronic, robotics, knowledge, security and commercial reconciliation artifacts. Remaining work is limited to the blocked archive intake and any future evidence-backed gaps discovered by validation.
 
-Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus coverage, production readiness or complete security validation is made.
-
-## 10. Evidence snapshot
-
-- Main revision inspected: `7159ec14ac51b6565bc111c7fda3caed1712ccdd`.
-- Merged PRs in this integration wave: #93, #94, #95, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #111.
-- Open PRs: #7, #107, #109.
-- Closed, not merged duplicate candidate: #98; preserve its history and do not reintroduce its VIA content.
-- Mainline CI after #108 passed on run `48708100538`; #95 then merged cleanly onto the same mainline.
-- Previous exact-head CI for #95 and #107 passed before their mainline reconciliation. Re-run after reconciliation.
-- This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
+Repository-wide coherence remains **IN PROGRESS**. No claim of exhaustive knowledge coverage, production readiness, complete security validation or universal runtime implementation is made.
