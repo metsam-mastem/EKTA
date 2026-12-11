@@ -44,6 +44,10 @@ jobs:
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Validate documentation
         run: python tools/validate_docs.py
+      - name: Audit cross-domain reference coverage matrix
+        run: python tools/audit_reference_coverage.py
+      - name: Test reference coverage validator
+        run: python -m pytest tests/test_reference_coverage.py -q
       - name: Validate PESA design schema and first-order calculations
         run: python -m unittest discover -s tests -p 'test_pesa_*.py' -v
       - name: Audit tracked identifier declarations and references
