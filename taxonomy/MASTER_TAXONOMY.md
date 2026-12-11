@@ -35,7 +35,7 @@ The approved navigation/portfolio map contains 26 territories. Canonical identif
 
 Territories organize top-level browsing and portfolio completeness. A territory may have zero associated concepts today; this is a content-coverage gap, not a missing taxonomy node.
 
-## B. Operational Engineering Domains — 25
+## B. Operational Engineering Domains — 28
 
 Operational domains are more granular tags for classifying records. The stable IDs and labels below are governed by `taxonomy/domains.yml`.
 
@@ -54,16 +54,19 @@ Operational domains are more granular tags for classifying records. The stable I
 13. Robotics and Mechatronics
 14. Artificial Intelligence and Machine Learning Systems
 15. Cybersecurity and Privacy Engineering
-16. Safety, Reliability, and Resilience Engineering
-17. Human Factors, UX, UI, and HMI
-18. DevOps, SRE, and Operations Engineering
-19. Product and Project Engineering
-20. Energy and Power Systems
-21. Aerospace, Automotive, and Transportation Systems
-22. Media, Graphics, Simulation, and Game Engineering
-23. Testing, Verification, Validation, and Quality Engineering
-24. Workflow and Process Engineering
-25. Documentation, Standards, and Engineering Governance
+16. Identity, Biometrics, and Forensic Engineering
+17. Safety, Reliability, and Resilience Engineering
+18. Human Factors, UX, UI, and HMI
+19. DevOps, SRE, and Operations Engineering
+20. Product and Project Engineering
+21. Energy and Power Systems
+22. Aerospace, Automotive, and Transportation Systems
+23. Media, Graphics, Simulation, and Game Engineering
+24. Testing, Verification, Validation, and Quality Engineering
+25. Workflow and Process Engineering
+26. Documentation, Standards, and Engineering Governance
+27. Paper, Printing, Color, and Surface Engineering
+28. Smart Home and Building Automation Engineering
 
 A single operational domain may map to multiple territories. Those mappings are explicit in `taxonomy/territories.yml`; they must not be inferred from label similarity.
 
