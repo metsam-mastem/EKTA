@@ -42,13 +42,14 @@ class UHCSSoftwarePrototypeTests(unittest.TestCase):
         self.assertEqual(first["status"], "PASS")
         self.assertEqual(first["execution_profile"], "cpu")
 
-    def test_simulator_profile_is_never_reported_as_hardware_measurement(self):
+    def test_reference_profile_is_not_misrepresented_as_simulator_or_hardware_measurement(self):
         result = run_workload(
             "json_transform", {"records": 10}, repetitions=1, warmups=0,
-            execution_profile="simulator",
+            execution_profile="reference",
         )
-        self.assertTrue(result["simulated"])
-        self.assertIn("not hardware performance", result["limitations"][0].lower())
+        self.assertTrue(result["reference_only"])
+        self.assertIn("not a simulator", result["limitations"][0].lower())
+        self.assertIn("not target-hardware performance", " ".join(result["limitations"]).lower())
 
     def test_run_record_contains_reproducibility_and_measurement_fields(self):
         result = run_workload("matrix_multiply", {"size": 4}, repetitions=2, warmups=1)
