@@ -140,5 +140,38 @@ class EktaToolTests(unittest.TestCase):
         self.assertEqual(edge["target_resolution"], "resolved")
 
 
+    def test_graph_resolves_persian_arabic_label_variants(self):
+        target = ConceptRecord(
+            id="EKTA-CON-000108",
+            canonical_name="کیبورد",
+            status="PROPOSED",
+            revision="0.1.0",
+            domains=(),
+            layers=(),
+            knowledge_types=(),
+            aliases=(),
+            source_file="encyclopedia/concepts/keyboard.md",
+            body="",
+            metadata={},
+        )
+        source = ConceptRecord(
+            id="EKTA-CON-000109",
+            canonical_name="Arabic Label Source",
+            status="PROPOSED",
+            revision="0.1.0",
+            domains=(),
+            layers=(),
+            knowledge_types=(),
+            aliases=(),
+            source_file="encyclopedia/concepts/arabic-label-source.md",
+            body="## Relationships\\n- USES: كيبورد\\n",
+            metadata={},
+        )
+        graph = build_typed_graph([target, source], {"USES"})
+        edge = next(item for item in graph["edges"] if item["source"] == source.id)
+        self.assertEqual(edge["target"], target.id)
+        self.assertEqual(edge["target_resolution"], "resolved")
+
+
 if __name__ == "__main__":
     unittest.main()
