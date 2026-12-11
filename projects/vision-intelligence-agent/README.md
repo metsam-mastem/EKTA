@@ -1,0 +1,67 @@
+# VIA — Vision Intelligence Agent
+
+**Identity:** Multimodal Visual Analysis and Dataset Engineering subsystem within EKTA  
+**Version:** 0.1.0-foundation  
+**Maturity:** PROPOSED  
+**Execution status:** Architecture and data-contract foundation only
+
+## Purpose
+
+VIA is a governed vision-intelligence subsystem for image, video, visual-document, scene, spatial and engineering analysis. It converts authorized visual media into traceable observations, hypotheses, annotations, datasets, evaluations and reusable engineering knowledge.
+
+VIA is an EKTA project subsystem, not a separate repository, taxonomy, agent runtime, media archive or knowledge authority.
+
+## Approved configuration
+
+| Dimension | Configuration |
+|---|---|
+| Scope | Universal: images, video, documents, scenes, objects, spatial and engineering analysis |
+| Compute | Hybrid: mobile/edge, local workstation, LAN and explicitly enabled cloud |
+| Learning | Retrieval + incremental human-reviewed learning + controlled fine-tuning |
+| Data policy | Hybrid: local-first; external transfer requires explicit per-source/provider policy |
+| Canonical knowledge | EKTA Git records, taxonomy, typed graph, evidence and provenance |
+| Private media | User-controlled storage; never committed to public EKTA |
+
+## Capability domains
+
+1. Visual perception: classification, detection, segmentation, pose/keypoints where appropriate.
+2. Scene and event understanding: scene graphs, temporal events, interactions and change detection.
+3. Video intelligence: frame sampling, tracking, temporal localization and event summaries.
+4. Visual retrieval: exact/near-duplicate detection, embeddings, similarity search and source-linked retrieval.
+5. Visual geolocation: evidence-ranked public-place/landmark hypotheses; no unsupported exact-location claims.
+6. Engineering analysis: component/assembly recognition, board and connector inspection, diagram/schematic reading, dimensional reasoning and reverse-engineering hypotheses.
+7. Document vision: OCR, layout, tables, charts, diagrams and visual-text alignment.
+8. Spatial reconstruction: camera geometry, multi-view reconstruction and 3D export where input quality permits.
+9. Dataset engineering: ingestion, deduplication, annotation, quality review, split management, versioning and export.
+10. Learning operations: retrieval index refresh, reviewed incremental examples, fine-tuning, model evaluation and rollback.
+
+## Existing EKTA boundaries and reuse
+
+- Reuse EKTA taxonomy, stable identifiers, source/provenance model, typed relationships, schemas and quality gates.
+- Reuse ICI for its existing authorized Instagram URL intake, local media archive, bounded video-frame extraction and MCP handoff. VIA owns downstream visual interpretation and dataset workflows, not a second social-media downloader.
+- Reuse VES for visual workbench concepts and visual presentation; VIA owns visual inference and evidence-backed analysis, not a second general-purpose canvas.
+- Reconcile with the proposed UEIL workstream (PR #96) for compute nodes, instrument adapters and lab deployment. Do not duplicate its capability catalog or device execution plane.
+- Reuse Agent Ecosystem contracts and Plugin Orchestration. The Agent Ecosystem execution status is currently NOT ENABLED; VIA does not claim an active autonomous agent runtime.
+- Do not depend on the proposed Engineering Fabric (PR #93) until its decision is approved.
+
+## Data and privacy boundary
+
+Original media remains immutable in user-controlled storage. EKTA stores source metadata, hashes, schemas, code, documentation and reviewed knowledge—not private gallery contents, private video, faces, credentials or sensitive location traces. Derived media and annotations remain in the configured local archive unless separately authorized for export.
+
+The initial phone integration must use Android's system picker or explicit share/import action. No silent full-gallery crawl, background upload or permission escalation.
+
+## Delivery phases
+
+- P0 — Foundation: architecture, contracts, governance, overlap crosswalk and acceptance criteria.
+- P1 — Local media intake: explicit image/video import, metadata extraction, hashing, duplicate detection and manifest.
+- P2 — Analysis pipeline: VLM + detector + OCR + segmentation + tracking adapters; source-linked report.
+- P3 — Dataset workbench: annotation, review, dataset versions, split validation and export.
+- P4 — Retrieval and learning: visual embeddings, hybrid retrieval, reviewed incremental examples and fine-tuning evaluation.
+- P5 — Geospatial and engineering analysis: public landmark matching, component/diagram analysis and calibrated uncertainty.
+- P6 — Hybrid deployment: Android capture client, local worker, LAN workers and optional cloud adapter.
+
+## Current evidence
+
+Architecture and contract files are being staged on a feature branch. Runtime implementation, model execution, Android gallery integration, training, benchmarks, provider connectivity and security testing are NOT RUN.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [REQUIREMENTS.md](REQUIREMENTS.md), [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md), [ROADMAP.md](ROADMAP.md), [STATUS.md](STATUS.md), and [schemas/](schemas/).
