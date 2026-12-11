@@ -64,7 +64,7 @@ The 28-domain registry included `identity-biometrics-forensics`, but no territor
 
 The previous status selection could report only one failure class. It did not expose predicate validity and target-resolution state as separate fields.
 
-**Remediation in this branch:** add `predicate_valid`, `target_resolution`, `candidate_target_ids` and separate summary counters. A target can remain resolved even when its predicate is invalid, allowing both defects to be diagnosed.
+**Remediation in this branch:** add `predicate_valid`, `target_resolution`, `candidate_target_ids` and independent summary counters. The existing `unresolved_edge_count` retains its prior meaning (all non-resolved edges); `unresolved_target_count`, `ambiguous_edge_count` and `invalid_predicate_count` provide the new breakdown. A target can remain resolved even when its predicate is invalid, allowing both defects to be diagnosed.
 
 ### G-03 — Graph provenance is insufficient for evidence-grade traversal
 
