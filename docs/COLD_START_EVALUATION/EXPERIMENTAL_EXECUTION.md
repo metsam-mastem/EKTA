@@ -56,7 +56,7 @@ python tools/ekta_cse_benchmark.py \
   --suite tests/fixtures/cse/benchmark-suite-v0.1.json \
   --submission path/to/submission.json \
   --output path/to/score.json
-python -m unittest tests.test_cse_benchmark -v
+python -m unittest discover -s tests -p "test_cse_benchmark.py" -v
 ```
 
 The repository's full validation commands remain those declared by its CI and onboarding documentation. The above commands are focused CSE checks only.
