@@ -181,12 +181,12 @@ class ProcessingAdapterTests(unittest.TestCase):
 
     def test_side_effecting_adapter_is_rejected_for_read_only_engine(self):
         class SideEffectProvenanceAdapter:
-            engine_id = "EKTA-ENG-PROVENANCE"
+            engine_id = "EKTA-ENG-RETRIEVE"
             version = "0.1.0"
             side_effects = True
 
             def process(self, payload):
-                return {"content_sha256": hashlib.sha256(b"x").hexdigest(), "byte_length": 1}
+                return {"ranked_evidence": []}
 
         with self.assertRaises(ProcessingAdapterError):
             ProcessingAdapterRegistry(
