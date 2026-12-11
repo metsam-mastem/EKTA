@@ -94,13 +94,13 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
                             continue
                 self._send(200, {"items": items, "count": len(items)})
             elif route in {"/", "/ui"}:
-                ui = Path(__file__).resolve().parents[2] / "web" / "index.html"
+                ui = Path(__file__).resolve().parent / "web" / "index.html"
                 if ui.is_file():
                     self._send(200, ui.read_bytes(), "text/html; charset=utf-8")
                 else:
                     self._send(404, {"error": {"code": "UI_NOT_FOUND", "message": "Web UI asset is missing."}})
             elif route == "/app.js":
-                script = Path(__file__).resolve().parents[2] / "web" / "app.js"
+                script = Path(__file__).resolve().parent / "web" / "app.js"
                 if script.is_file():
                     self._send(200, script.read_bytes(), "application/javascript; charset=utf-8")
                 else:
