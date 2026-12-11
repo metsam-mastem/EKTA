@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/execution-capability-catalog.schema.json",
   "catalog_id": "EKTA-EXEC-CATALOG-0001",
-  "catalog_version": "0.1.0",
+  "catalog_version": "0.2.0",
   "description": "Machine-readable index connecting selected canonical EKTA knowledge areas to existing executable interfaces and verification evidence.",
   "status_vocabulary": {
     "implementation": "Repository implementation presence; not a claim of production readiness.",
