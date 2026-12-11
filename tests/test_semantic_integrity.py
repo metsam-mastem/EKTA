@@ -94,6 +94,7 @@ class SemanticIntegrityTests(unittest.TestCase):
 
     def test_unicode_and_whitespace_variants_share_comparison_key(self):
         self.assertEqual(MODULE.semantic_key("  كيان  "), MODULE.semantic_key("کیان"))
+        self.assertEqual(MODULE.semantic_key("كِتاب"), MODULE.semantic_key("کتاب"))
 
 
 if __name__ == "__main__":
