@@ -571,3 +571,8 @@ RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, prod
 ## CAEA — Creative Arts & Engineering Atlas
 
 The additive [Creative Arts & Engineering Atlas](docs/CREATIVE_ARTS_ATLAS/README.md) extends UKA-06 with the seven traditional arts, contemporary and applied disciplines, mathematical foundations, aesthetics and criticism, artistic practice, materials, production, conservation, research provenance and rights controls. It cross-links existing EKTA specialist domains rather than duplicating their technical taxonomies. The package is a proposed architecture and research baseline; exhaustive content population and runtime features are not claimed.
+
+
+## JARYAN Workstation — Local-first multi-target runtime
+
+JARYAN Workstation establishes a shared contract-based foundation for Android, Web, Linux Runtime and a parallel OS R&D track. The V0.1 local control-plane MVP exposes read-only health/capability APIs and a deny-by-default action planner; it does not execute commands or mutate devices. Start with [JARYAN Workstation documentation](docs/JARYAN_WORKSTATION/README.md).
