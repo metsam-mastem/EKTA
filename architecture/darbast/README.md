@@ -362,6 +362,7 @@ context_frame:
 - [UMSF — Universal Multidimensional System Framework](../umsf/README.md)
 - [Engineering Fabric](../engineering-fabric/README.md)
 - [Taxonomy relations registry](../../taxonomy/relations.yml)
+- [DARBAST Registry Integration Contract](INTEGRATION_CONTRACT.md)
 
 ## 17. تاریخچه نسخه
 
