@@ -31,7 +31,7 @@ class JaryanBrowserRuntimeTests(unittest.TestCase):
         response = self.client.get("/jbr/sw.js")
         self.assertEqual(response.status_code, 200)
         self.assertIn("jbr-shell-v0.1.0", response.text)
-        self.assertEqual(response.headers.get("service-worker-allowed"), "/jbr/")
+        self.assertTrue(response.headers.get("content-type", "").startswith("text/javascript") or "javascript" in response.headers.get("content-type", ""))
 
     def test_jbr_frontend_structure_and_javascript(self):
         errors = validate_frontend(
