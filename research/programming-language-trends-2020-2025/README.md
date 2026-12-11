@@ -262,3 +262,32 @@ The extraction and ranking results were computed from the retrieved source range
 | 900-frame MP4 render and QA | `NOT RUN` | Next stage |
 
 The next gate is to implement the animation source against the committed Top-10 CSV, then render and verify exactly 900 frames at 30 fps. No MP4 is claimed as delivered.
+
+
+### 12.4 Complete series for interpolation
+
+A second extraction pass generated `data/q4-language-series-2020-2025.csv`, containing 1,744 year-language observations across the six Q4 snapshots. This is the complete set of source-classified programming labels with reported values, not only the Top 10. The animation uses this file to calculate the live Top 10 at each interpolated frame.
+
+When a language has no reported row in a particular snapshot, the renderer uses zero **reported count** for interpolation only. This is not an assertion that the true number of developers is zero; suppression and missing reporting remain limitations of the upstream metric.
+
+### 12.5 Animation source and runtime
+
+- `scripts/render_animation.py`: 1920×1080 Matplotlib renderer, 30 fps, 900 frames, 2-second intro, 26-second race, 2-second outro.
+- `scripts/verify_render.py`: FFprobe-based acceptance checks for H.264, dimensions, frame rate, frame count and duration.
+- `requirements.txt`: Python visualization dependencies.
+- External runtime requirement: FFmpeg with H.264 encoding support and FFprobe.
+
+The main animation uses 130 frames per annual snapshot interval; the 2025 state is held for the final 130 frames of the race. Intermediate values are eased visual interpolation between Q4 snapshots, not observed quarterly data.
+
+## 14. Production execution commands
+
+From the project directory:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build_dataset.py
+python scripts/render_animation.py
+python scripts/verify_render.py
+```
+
+The build script downloads the source at the pinned commit. The render script consumes the committed Q4 series CSV. The verification script must pass before the MP4 is marked `PASS` or distributed.
