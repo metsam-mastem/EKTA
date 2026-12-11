@@ -31,7 +31,7 @@ A negative result is valid and may trigger pivot or stop.
 - Explicit capability descriptors with source, confidence, and unsupported fields.
 - Versioned built-in workload profiles with bounded parameters, resource requirements, timeout, and execution profile; no user-supplied executable entrypoints.
 - Local CPU execution adapter.
-- Deterministic simulator adapter for testing placement logic; simulator output must never be reported as physical hardware performance.
+- Deterministic reference profile for checking workload correctness; it is not a simulator and must never be reported as target-hardware performance.
 - Two deterministic workloads: bounded matrix multiplication and structured JSON transformation.
 - Benchmark repetitions, warm-up control, wall-clock duration, Python allocation peak where measurable, exit status, and raw output capture.
 - Machine-readable JSON result plus a concise Markdown report.
@@ -107,7 +107,7 @@ The first release must not accept arbitrary shell commands, executable manifests
 | UHCS-AT-003 | Deterministic workload repeat | Same input and configuration produce equivalent output digest |
 | UHCS-AT-004 | Workload timeout | Run terminates within configured bound and records timeout |
 | UHCS-AT-005 | Unsupported resource | Planner rejects it with a specific reason; no fallback claim |
-| UHCS-AT-006 | Simulator execution | Result is explicitly labelled simulated and excluded from hardware-performance claims |
+| UHCS-AT-006 | Reference profile | Result is explicitly labelled as a host reference run, not a simulator or target-hardware benchmark |
 | UHCS-AT-007 | Benchmark record | Raw repetitions, environment, hashes, configuration and metrics are preserved |
 | UHCS-AT-008 | Explainable placement | Eligible/rejected targets and selection reason are exported |
 | UHCS-AT-009 | Reproducibility | A second run can be reconstructed from the saved manifest and fixture |
