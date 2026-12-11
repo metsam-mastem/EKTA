@@ -1124,3 +1124,8 @@ Entry points:
 Integration boundary: UAPGE owns cross-platform intake, pack contracts and target routing; JARYAN Android Forge remains the Android-specific subsystem. Do not duplicate JAF's Android manifest, CLI or runtime. The prior standalone UAPGE prototype was reviewed but not imported because output replacement, source mutation and process-execution controls require remediation.
 
 Native APK/EXE builds, installer compilation, portable packaging, signing, device installation and publishing remain NOT RUN or unimplemented. A schema-valid pack is not proof of a working package.
+
+
+## Connected independent project — 3DCAP
+
+3DCAP is connected as a commit-pinned Git submodule at `integrations/3dcap`. Its repository remains authoritative for its Android capture application, Passport, dataset export, COLMAP handoff, tests and build. EKTA owns only the integration decision, knowledge crosswalk, evidence register and source/license review. Do not copy, vendor, relicense or redistribute upstream source or assets without an explicit license and ownership review. See `docs/integrations/3DCAP_*.md`.
