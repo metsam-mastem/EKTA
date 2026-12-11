@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/engineering-assurance.schema.json",
+  "title": "EKTA Engineering Assurance Assessment",
+  "description": "A bounded, evidence-linked assessment of source authority, data quality, methodological validity, engineering correctness and intended-use fitness. Scores are ordinal judgments, not probabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "subject_id",
+    "subject_type",
+    "intended_use",
+    "scope",
+    "assessment_date",
+    "review_status",
+    "dimensions",
+    "evidence_ids",
+    "limitations",
+    "review"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string",
+      "pattern": "^EKTA-ASR-[0-9]{6}$"
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_type": {
+      "enum": [
+        "source",
+        "claim",
+        "dataset",
+        "calculation",
+        "design",
+        "procedure",
+        "implementation",
+        "experiment",
+        "decision",
+        "knowledge_record"
+      ]
+    },
+    "intended_use": {
+      "type": "string",
+      "minLength": 10
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 10
+    },
+    "operating_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "next_review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_status": {
+      "enum": [
+        "DISCOVERED",
+        "RESEARCHED",
+        "VERIFIED",
+        "VALIDATED",
+        "NOT_RUN",
+        "BLOCKED",
+        "DEPRECATED"
+      ]
+    },
+    "authority_class": {
+      "enum": [
+        "NORMATIVE",
+        "OFFICIAL_TECHNICAL",
+        "SCHOLARLY",
+        "EXPERIMENTAL",
+        "IMPLEMENTATION",
+        "SECONDARY_SYNTHESIS",
+        "COMMUNITY_DISCUSSION",
+        "NOT_APPLICABLE",
+        "UNKNOWN"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "score",
+          "status",
+          "rationale",
+          "evidence_ids"
+        ],
+        "properties": {
+          "dimension": {
+            "enum": [
+              "source_authority",
+              "source_integrity",
+              "claim_support",
+              "data_accuracy",
+              "data_completeness",
+              "data_consistency",
+              "data_validity",
+              "data_uniqueness",
+              "data_timeliness",
+              "data_provenance",
+              "methodological_validity",
+              "engineering_correctness",
+              "reproducibility",
+              "currency",
+              "independence",
+              "legal_reuse"
+            ]
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 4
+          },
+          "status": {
+            "enum": [
+              "ASSESSED",
+              "NOT_ASSESSED",
+              "NOT_APPLICABLE",
+              "BLOCKED"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          },
+          "metric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "definition",
+              "method"
+            ],
+            "properties": {
+              "definition": {
+                "type": "string",
+                "minLength": 3
+              },
+              "method": {
+                "type": "string",
+                "minLength": 3
+              },
+              "numerator": {
+                "type": "number"
+              },
+              "denominator": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "value": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "string"
+              },
+              "population": {
+                "type": "string"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^EKTA-EVT-[0-9]{6}$"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "NOT_ASSESSED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ASSESSED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "claim_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EKTA-CLM-[0-9]{6}$"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EKTA-SRC-[0-9]{6}$"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EKTA-EVT-[0-9]{6}$"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "status",
+          "rationale"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string",
+            "minLength": 3
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 8
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^EKTA-EVT-[0-9]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "review_date",
+        "review_type"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 2
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_type": {
+          "enum": [
+            "AUTOMATED",
+            "DOMAIN_EXPERT",
+            "INDEPENDENT",
+            "PEER",
+            "SELF_REVIEW"
+          ]
+        },
+        "competency_scope": {
+          "type": "string"
+        },
+        "conflict_of_interest": {
+          "type": "string"
+        }
+      }
+    },
+    "assessment_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supersedes_assessment_id": {
+      "type": "string",
+      "pattern": "^EKTA-ASR-[0-9]{6}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "VERIFIED",
+              "VALIDATED"
+            ]
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
