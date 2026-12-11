@@ -15,7 +15,7 @@ class KnotFailureScenarioTests(unittest.TestCase):
             (ROOT / "examples/knot-engineering/parallel-agent-workflow.json").read_text()
         )
 
-    def test_failed_branch_marks_only_lost_downstream_nodes_unavailable(self):
+    def test_failed_branch_reports_lost_join_input_without_inventing_join_semantics(self):
         result = simulate_failure_scenario(
             self.fixture,
             {"scenario_id": "branch-failure", "failed_nodes": ["RESEARCH"], "failed_edges": []},
