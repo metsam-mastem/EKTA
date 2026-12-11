@@ -36,6 +36,7 @@ domains:
       - {id: REF-ELC-004, class: B, organization: Texas Instruments, title: TI technical documentation, url: "https://www.ti.com/lit/"}
       - {id: REF-ELC-005, class: B, organization: Microchip, title: Microchip product documentation, url: "https://www.microchip.com/en-us/products"}
       - {id: REF-ELC-006, class: D, organization: KiCad, title: KiCad documentation, url: "https://docs.kicad.org/"}
+      - {id: REF-ELC-007, class: C, organization: IEEE, title: IEEE Xplore electronics research, url: "https://ieeexplore.ieee.org/"}
   - id: mathematics-physics-chemistry
     label: Mathematics, physics and chemistry
     sources:
@@ -61,6 +62,8 @@ domains:
       - {id: REF-NET-003, class: A, organization: IEEE, title: IEEE 802 standards, url: "https://standards.ieee.org/"}
       - {id: REF-NET-004, class: B, organization: 3GPP, title: 3GPP specifications, url: "https://www.3gpp.org/specifications-technologies"}
       - {id: REF-NET-005, class: B, organization: Wi-Fi Alliance, title: Wi-Fi technology resources, url: "https://www.wi-fi.org/discover-wi-fi"}
+      - {id: REF-NET-006, class: C, organization: IEEE, title: IEEE communications research, url: "https://ieeexplore.ieee.org/"}
+      - {id: REF-NET-007, class: D, organization: Wireshark, title: Wireshark documentation, url: "https://www.wireshark.org/docs/"}
   - id: robotics-control-manufacturing
     label: Robotics, control and manufacturing
     sources:
@@ -69,6 +72,7 @@ domains:
       - {id: REF-RCM-003, class: B, organization: ROS, title: ROS documentation, url: "https://docs.ros.org/"}
       - {id: REF-RCM-004, class: B, organization: NIST, title: NIST Smart Manufacturing, url: "https://www.nist.gov/programs-projects/smart-manufacturing"}
       - {id: REF-RCM-005, class: D, organization: Open Robotics, title: Gazebo simulation documentation, url: "https://gazebosim.org/docs"}
+      - {id: REF-RCM-006, class: C, organization: ScienceDirect, title: Robotics and autonomous systems research, url: "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems"}
   - id: energy-environment
     label: Energy, power and environmental engineering
     sources:
@@ -101,3 +105,5 @@ domains:
       - {id: REF-SPC-003, class: B, organization: ESA, title: ESA publications, url: "https://www.esa.int/Enabling_Support/Space_Engineering_Technology"}
       - {id: REF-SPC-004, class: B, organization: OGC, title: OGC standards, url: "https://www.ogc.org/standards/"}
       - {id: REF-SPC-005, class: B, organization: USGS, title: USGS science data, url: "https://www.usgs.gov/products/data-and-tools"}
+      - {id: REF-SPC-006, class: C, organization: AIAA, title: Journal of Spacecraft and Rockets, url: "https://arc.aiaa.org/journal/jsr"}
+      - {id: REF-SPC-007, class: D, organization: ESA, title: ESA open-source software, url: "https://github.com/esa"}
