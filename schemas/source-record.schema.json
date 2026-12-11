@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/source-record.schema.json",
+  "title": "EKTA Source Registry Record",
+  "description": "Pinned and reviewable source metadata. A source record is not itself proof that every associated claim is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "organization", "source_type", "canonical_url", "accessed_on", "revision", "revision_date", "license_status", "licenses", "review_status", "scope", "limitations"],
+  "properties": {
+    "id": {"type":"string","pattern":"^EKTA-SRC-[0-9]{6}$"},
+    "title": {"type":"string","minLength":3},
+    "organization": {"type":"string","minLength":2},
+    "source_type": {"enum":["repository","official_documentation","paper","standard","dataset","manufacturer"]},
+    "canonical_url": {"type":"string","format":"uri"},
+    "accessed_on": {"type":"string","format":"date"},
+    "revision": {"type":"string","minLength":7},
+    "revision_date": {"type":"string","format":"date"},
+    "license_status": {"enum":["IDENTIFIED","PARTIAL_ASSET_LEVEL","NOASSERTION","NOT_FOUND","NOT_APPLICABLE"]},
+    "licenses": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["scope","spdx_id","notes"],"properties":{"scope":{"type":"string","minLength":1},"spdx_id":{"type":"string","minLength":1},"notes":{"type":"string"}}}},
+    "review_status": {"enum":["DISCOVERED","PRIMARY_SOURCE_REVIEWED","REPRODUCED","INDEPENDENTLY_VALIDATED","REUSE_REVIEW_REQUIRED","REFERENCE_ONLY","INCOMPATIBLE"]},
+    "scope": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "claims_supported": {"type":"array","items":{"type":"string","pattern":"^EKTA-CLM-[0-9]{6}$"}},
+    "limitations": {"type":"array","items":{"type":"string"}},
+    "related_product_ids": {"type":"array","items":{"type":"string","pattern":"^IF-[A-Z]{3}-[0-9]{3}$"}}
+  }
+}
