@@ -1,6 +1,7 @@
 # Project Management and Control System (PMCS)
 
 **Document ID:** EKTA-PMCS-README-0001  
+**Project ID:** EKTA-PRJ-PMCS-0001  
 **Version:** 0.1.0  
 **Status:** PROPOSED — implementation branch; exact-head CI pending  
 **Canonical owner:** UPDS Project Core  
