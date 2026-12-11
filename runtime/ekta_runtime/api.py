@@ -430,6 +430,13 @@ if WORKSPACE_PAGE.exists():
     def workspace_home():
         return FileResponse(WORKSPACE_PAGE)
 
+
+WORKBENCH_PAGE = WEB_ROOT / "workbench.html"
+if WORKBENCH_PAGE.exists():
+    @app.get("/workbench", include_in_schema=False)
+    def workbench_home():
+        return FileResponse(WORKBENCH_PAGE)
+
 WORLD_PAGE = WEB_ROOT / "world.html"
 WORLD_MANIFEST = WEB_ROOT / "world-manifest.json"
 if WORLD_PAGE.exists():

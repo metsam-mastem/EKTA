@@ -383,6 +383,10 @@ The primary implementation strategy is Git-native and schema-driven first, follo
 
 **محدودیت نسخه 0.2:** رابط فعلی read-only است. آپلود فایل، ویرایش مستقیم شناسنامه، جست‌وجوی معنایی/AI، حساب کاربری، بسته Android و استقرار عمومی در این نسخه وجود ندارد. برای جزئیات به User Manual و Input Guide مراجعه کنید.
 
+## EKTA Workbench Web (v0.1)
+
+The unified browser entry point at `/workbench` provides a professional repository explorer for EKTA and public GitHub repositories, with a direct switch to the existing isometric `/world` experience. It is an additive, read-only presentation layer; see [EKTA Workbench Architecture](docs/EKTA_WORKBENCH/ARCHITECTURE.md) and [Persian User Guide](docs/EKTA_WORKBENCH/USER_GUIDE.md).
+
 ## Operational Workspace (v0.4)
 
 The local workspace at `/workspace` provides first-run onboarding, repository self-test, Markdown/YAML/JSON intake staging, Git-separated concept drafts, ZIP backup export, safe restore preview staging, and a Markdown documentation center. It does not write canonical knowledge or automatically restore files. See [Workspace Guide](docs/WORKSPACE_GUIDE.md).
