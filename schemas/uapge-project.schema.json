@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/uapge-project.schema.json",
+  "title": "UAPGE Project Manifest",
+  "description": "Engine-neutral project intent and target requests. Does not contain secrets or grant permission to execute builds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "name", "version", "source", "targets", "policy"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "project_id": {"type": "string", "pattern": "^UAPGE-[A-Z0-9][A-Z0-9-]{2,63}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 4000},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"},
+    "source": {"type": "object", "additionalProperties": false, "required": ["kind", "path"], "properties": {"kind": {"type": "string", "enum": ["directory", "archive", "git-worktree", "single-file"]}, "path": {"type": "string", "minLength": 1}, "revision": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}},
+    "targets": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "enum": ["web-html", "pwa", "android-apk", "windows-exe", "zip-bundle", "portable", "windows-installer"]}},
+    "packs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["pack_id", "version"], "properties": {"pack_id": {"type": "string"}, "version": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}}}},
+    "adapter_preferences": {"type": "array", "items": {"type": "string"}},
+    "policy": {"type": "object", "additionalProperties": false, "required": ["network_access", "execute_project_scripts", "overwrite_existing", "signing", "install", "publish"], "properties": {"network_access": {"type": "boolean", "const": false}, "execute_project_scripts": {"type": "boolean", "const": false}, "overwrite_existing": {"type": "boolean", "const": false}, "signing": {"type": "string", "enum": ["disabled", "approval-required"]}, "install": {"type": "string", "enum": ["disabled", "approval-required"]}, "publish": {"type": "string", "const": "disabled"}}},
+    "created_at": {"type": "string", "format": "date-time"},
+    "metadata": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}}
+  },
+  "not": {"anyOf": [{"required": ["password"]}, {"required": ["token"]}, {"required": ["secret"]}, {"required": ["private_key"]}, {"required": ["signing_key"]}]}
+}

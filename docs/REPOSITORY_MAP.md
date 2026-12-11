@@ -163,3 +163,11 @@ PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity 
 - `tests/test_instagram_content_intake.py` و `tests/test_instagram_content_acquisition.py` — آزمون‌های intake و acquisition.
 
 این موارد روی شاخه PR #77 پیشنهاد شده‌اند؛ وضعیت live acquisition و remote MCP برابر NOT RUN است.
+
+
+## UAPGE — Universal Application Packaging & Generation Engine
+
+- `docs/UAPGE/` — cross-platform application intake, pack specification, route planning, build matrix, security model and JAF integration boundary.
+- `schemas/uapge-pack.schema.json` and `schemas/uapge-project.schema.json` — declarative pack and project contracts.
+- `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md` — proposed UAPGE/JAF responsibility split.
+- UAPGE reuses EKTA taxonomy, evidence/provenance, runtime conventions and CI. JARYAN Android Forge remains the Android-specific build subsystem. No UAPGE runtime adapter or native package build is claimed by this documentation/schema foundation.
