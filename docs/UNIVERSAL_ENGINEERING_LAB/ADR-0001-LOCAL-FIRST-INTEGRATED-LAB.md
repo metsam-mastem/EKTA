@@ -1,6 +1,6 @@
 # ADR-0001: Establish UEIL as an integrated local-first engineering domain
 
-- **Status:** PROPOSED — owner approval required
+- **Status:** ACCEPTED — owner-approved architecture baseline
 - **Date:** 2026-12-11
 - **Scope:** EKTA engineering laboratory and execution environment
 - **Decision owner:** EKTA project owner
@@ -31,4 +31,12 @@ Benefits: shared provenance, lower duplication, local operation, replaceable too
 
 Costs/risks: broad scope, adapter maintenance, heterogeneous hardware, licensing, safety assurance, security, artifact storage and verification complexity.
 
-This ADR remains PROPOSED until owner approval. Approval does not mean runtime implementation. Each phase requires its own tests, evidence and release gate.
+## Approval record
+
+**Decision:** ACCEPTED  
+**Date:** 2026-12-11  
+**Authority:** EKTA maintainer instruction to implement the complete UEIL environment inside the canonical EKTA repository.  
+**Approved scope:** Local-first integrated engineering domain; modular-core and adapter-based integration; reuse of existing EKTA control-plane and subsystem ownership; offline/LAN/distributed/cloud-optional deployment profiles; explicit authorization and safety boundaries; provenance and evidence requirements.  
+**Explicit exclusions:** This approval does not authorize physical device actuation, safety-critical autonomy, cloud billing, external procurement, or production deployment. Each requires separate risk, cost and execution approval.
+
+Acceptance of this architecture baseline does not mean runtime implementation is complete. Each roadmap phase requires its own tests, evidence and release gate.
