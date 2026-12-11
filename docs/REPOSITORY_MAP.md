@@ -233,3 +233,10 @@ The initial coordinator does not execute models, adapters, external processes or
 - `runtime/ekta_runtime/bus_calculations.py` — pure first-order throughput, address-capacity, power-path and capacitor-transient calculators.
 - `tests/test_bus_calculations.py` and `tests/test_bus_schema.py` — calculator and schema regression coverage.
 - BAIE is an EDPA/HES specialization and reuses PESA for power-conversion engineering; it does not create a duplicate component registry or taxonomy.
+
+## ECCS — Capability Continuity
+
+- `docs/CAPABILITY_CONTINUITY/`: capability continuity architecture, failure taxonomy and fallback policy.
+- `runtime/ekta_runtime/capability_continuity.py`: deterministic policy-first fallback resolver.
+- `tests/test_capability_continuity.py`: focused resolver tests.
+- ECCS extends Plugin Orchestration and Tool Adapter contracts; it does not create a parallel plugin registry or execute tools itself.
