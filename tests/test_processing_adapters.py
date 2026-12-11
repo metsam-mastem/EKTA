@@ -85,7 +85,13 @@ class ProcessingAdapterTests(unittest.TestCase):
             ProcessingEngineRegistry(ROOT), adapters=(SideEffectAdapter(),)
         )
         result = registry.run("EKTA-ENG-NORMALIZE", {"text": "x"})
-        self.assertTrue(result.to_dict()["side_effects"])
+        envelope = result.to_dict()
+        self.assertTrue(envelope["side_effects"])
+        schema = json.loads((ROOT / "schemas" / "processing-result.schema.json").read_text())
+        validator = Draft202012Validator(
+            schema, format_checker=Draft202012Validator.FORMAT_CHECKER
+        )
+        self.assertEqual(list(validator.iter_errors(envelope)), [])
 
     def test_result_output_is_detached_from_digest_source(self):
         result = self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"})
@@ -143,6 +149,20 @@ class ProcessingAdapterTests(unittest.TestCase):
         with self.assertRaises(ProcessingAdapterError):
             self.registry.run(
                 "EKTA-ENG-PROVENANCE", {"content": "EKTA", "source_ref": 42}
+            )
+
+
+    def test_custom_adapter_must_declare_side_effects(self):
+        class UndeclaredAdapter:
+            engine_id = "EKTA-ENG-NORMALIZE"
+            version = "0.1.0"
+
+            def process(self, payload):
+                return {"normalized_text": "x"}
+
+        with self.assertRaises(ProcessingAdapterError):
+            ProcessingAdapterRegistry(
+                ProcessingEngineRegistry(ROOT), adapters=(UndeclaredAdapter(),)
             )
 
 
