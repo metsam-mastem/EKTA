@@ -27,7 +27,7 @@ Adapters are explicitly instantiated and allow-listed. Catalog declarations neve
 
 ## Execution limits
 
-No worker scheduler, queue, subprocess, dynamic plugin loading, network call, provider call, database write, canonical-record mutation, vector database, hardware I/O, instrument control or physical actuation is enabled. The existing pipeline planner remains plan-only and separate from this bounded direct adapter API.
+Bundled adapters perform no external or persistent writes. Custom adapters are trusted, statically allow-listed Python code; the registry reports their declared `side_effects` value but does not sandbox or enforce purity. No worker scheduler, queue, subprocess, dynamic plugin loading, network call, provider call, database write, canonical-record mutation, vector database, hardware I/O, instrument control or physical actuation is enabled by the bundled adapters. The existing pipeline planner remains plan-only and separate from this bounded direct adapter API.
 
 ## Validation
 
