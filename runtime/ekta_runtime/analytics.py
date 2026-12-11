@@ -47,12 +47,16 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
     alias_index: dict[str, set[str]] = defaultdict(set)
 
     for record in repository.records:
-        domain_counts.update(record.domains)
-        layer_counts.update(record.layers)
-        type_counts.update(record.knowledge_types)
+        domain_counts.update(set(record.domains))
+        layer_counts.update(set(record.layers))
+        type_counts.update(set(record.knowledge_types))
         status_counts.update([record.status])
-        for domain_id in record.domains:
-            territory_counts.update(repository.domain_to_territories.get(domain_id, set()))
+        record_territories = {
+            territory_id
+            for domain_id in record.domains
+            for territory_id in repository.domain_to_territories.get(domain_id, set())
+        }
+        territory_counts.update(record_territories)
         for label in (record.canonical_name, *record.aliases, record.id):
             normalized = _label_key(label)
             if normalized:
