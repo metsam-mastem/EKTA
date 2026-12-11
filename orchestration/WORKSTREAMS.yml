@@ -1,7 +1,7 @@
-registry_version: "1.1.0"
+registry_version: "1.2.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
-updated_at: "2026-12-02"
+updated_at: "2026-12-11"
 policy:
   canonical_writes: "single-writer; isolated branches; exact-head CI and review evidence required"
   merge_policy: "Merge only after exact-head CI, scope and security review; owner gate applies to canonical taxonomy, licensing, and governance changes."
@@ -271,3 +271,17 @@ workstreams:
     next: "Complete exact-head CI and owner review; then define a read-only local device inventory pilot and select exact low-voltage hardware only after datasheet and safety review."
     evidence: "PR #97 adds the SBHAE domain under HES, seven specialist documents and taxonomy mapping. Documentation, identifier-integrity and EID/taxonomy validators passed on head fbeec1a744b054022b00d272834a74e559de381c; remaining full CI checks are pending."
     risk: "No physical devices, firmware, protocol adapters, installation, certification or product-market validation are implemented or verified."
+  - id: WS-PMCS
+    name: "Project Management and Control System"
+    pr: 131
+    source_prs: [131]
+    branch: "feat/pmcs-project-control-evaluation-0.1.0"
+    status: PROPOSED
+    priority: P0
+    lane: project-control
+    owner_gate: true
+    dependencies: [WS-UPDS]
+    outputs: [project_record_schema, control_protocol, deterministic_evaluator, regression_tests, CI_gate, UPDS_integration]
+    next: "Run exact-head CI, review gate semantics and UPDS/YEKSOO/orchestration boundaries; do not merge until owner review."
+    evidence: "PR #131 introduces the PMCS schema, read-only evaluator, project template, tests and CI integration. Exact-head CI is pending; local test execution NOT RUN."
+    risk: "Static evaluation does not establish engineering correctness, risk acceptability, legal compliance or artifact quality; no automatic approvals or project mutations are enabled."
