@@ -7,6 +7,8 @@ sys.path.insert(0, str(ROOT / "runtime"))
 
 from fastapi.testclient import TestClient
 from ekta_runtime.repository import AtlasRepository
+from ekta_runtime.content import ConceptRecord
+from ekta_runtime.graph import build_graph as build_typed_graph
 from ekta_runtime.api import app
 from ekta_runtime.search import normalize, parse_query
 
@@ -51,7 +53,20 @@ class RuntimeRepositoryTests(unittest.TestCase):
         self.assertTrue(any(edge["status"] != "resolved" for edge in graph["edges"]))
 
     def test_invalid_predicates_are_not_silently_accepted(self):
-        graph = self.atlas.graph_data
+        source = ConceptRecord(
+            id="EKTA-CON-999998",
+            canonical_name="Validation Fixture",
+            status="PROPOSED",
+            revision="0.1.0",
+            domains=(),
+            layers=(),
+            knowledge_types=(),
+            aliases=(),
+            source_file="tests/fixtures/invalid-predicate.md",
+            body="## Relationships\\n- UNKNOWN_RELATION: Missing Target\\n",
+            metadata={},
+        )
+        graph = build_typed_graph([source], {"USES"})
         self.assertTrue(any(edge["status"] == "invalid_predicate" for edge in graph["edges"]))
 
 
