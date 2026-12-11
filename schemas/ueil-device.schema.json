@@ -1,0 +1,43 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/ueil-device.schema.json",
+  "title":"UEIL Device Descriptor",
+  "description":"Descriptive device and adapter record. This schema does not grant authorization or assert safety.",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","device_id","device_class","identity","adapter","lifecycle_status","capabilities","trust_boundary"],
+  "properties":{
+    "schema_version":{"const":"0.1.0"},
+    "device_id":{"type":"string","minLength":3,"maxLength":160,"pattern":"^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$"},
+    "device_class":{"enum":["compute_node","storage_node","edge_node","instrument","sensor","embedded_board","robot","fabrication_machine","network_device","virtual_device"]},
+    "identity":{"type":"object","additionalProperties":false,"required":["manufacturer","model"],"properties":{
+      "manufacturer":{"type":"string","minLength":1,"maxLength":160},
+      "model":{"type":"string","minLength":1,"maxLength":160},
+      "hardware_revision":{"type":"string","maxLength":80},
+      "serial_number":{"type":"string","maxLength":160},
+      "installation_alias":{"type":"string","maxLength":160},
+      "firmware_version":{"type":"string","maxLength":120},
+      "os_or_controller_version":{"type":"string","maxLength":160}
+    }},
+    "adapter":{"type":"object","additionalProperties":false,"required":["adapter_id","version"],"properties":{
+      "adapter_id":{"type":"string","minLength":1,"maxLength":160},
+      "version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$"},
+      "upstream":{"type":"string","format":"uri"},
+      "license_status":{"enum":["KNOWN","REVIEW_REQUIRED","RESTRICTED","UNKNOWN"]}
+    }},
+    "lifecycle_status":{"enum":["REGISTERED","DISCOVERED","IDENTIFIED","COMPATIBILITY_CHECKED","READY","UNKNOWN","UNSUPPORTED","CALIBRATION_EXPIRED","FAULTED","DISCONNECTED","QUARANTINED","DEPRECATED"]},
+    "interfaces":{"type":"array","uniqueItems":true,"items":{"type":"string","enum":["USB","USB_CDC","UART","RS232","RS485","ETHERNET","WIFI","BLUETOOTH","SCPI","VISA","I2C","SPI","GPIO","PWM","CAN","CAN_FD","MODBUS_TCP","MQTT","ROS2","VENDOR_API","OTHER"]}},
+    "capabilities":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":160}},
+    "calibration":{"type":"object","additionalProperties":false,"properties":{
+      "status":{"enum":["CURRENT","EXPIRED","NOT_REQUIRED","UNKNOWN"]},
+      "certificate_uri":{"type":"string","format":"uri"},
+      "calibrated_at":{"type":"string","format":"date"},
+      "due_at":{"type":"string","format":"date"},
+      "uncertainty_reference":{"type":"string","maxLength":500}
+    }},
+    "trust_boundary":{"enum":["LOCAL_ONLY","DEVICE_NETWORK","MANAGEMENT_NETWORK","REMOTE_PRIVATE","EXTERNAL"]},
+    "safety_class":{"enum":["INFORMATIONAL","LOW_RISK","DEVICE_INTERACTION","PHYSICAL_HAZARD","SAFETY_CRITICAL","UNKNOWN"]},
+    "evidence_refs":{"type":"array","items":{"type":"string","minLength":1,"maxLength":500}},
+    "source_refs":{"type":"array","items":{"type":"string","minLength":1,"maxLength":500}}
+  }
+}
