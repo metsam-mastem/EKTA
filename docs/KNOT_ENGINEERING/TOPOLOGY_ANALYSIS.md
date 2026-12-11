@@ -10,7 +10,10 @@ The v0.1 topology analyzer computes deterministic structural metrics over the de
 - Nodes reachable from any zero-in-degree source.
 - Unreachable nodes.
 - Weakly connected components (undirected projection).
-- Articulation points and bridge edges (undirected projection).
+- Articulation points and bridge edges (undirected projection; edge identity is preserved for parallel edges).
+
+## Failure scenarios
+See [Failure Scenario Analysis](FAILURE_SCENARIOS.md) for deterministic node/edge failure reachability analysis.
 
 ## Interpretation limits
 These metrics describe graph structure only. They do not measure service reliability, physical rope strength, availability, fault probability, security or execution correctness. Articulation points and bridges are calculated on the undirected projection; direction-sensitive failure analysis requires a separate model.
