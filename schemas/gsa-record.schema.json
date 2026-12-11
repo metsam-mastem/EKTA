@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/gsa-record.schema.json",
+  "title": "EKTA GSA Record",
+  "description": "Jurisdiction-aware GSA record; does not replace canonical EKTA concept or evidence schemas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "record_type", "title", "status", "scope", "provenance"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^GSA-[A-Z0-9][A-Z0-9-]{2,63}$"},
+    "record_type": {"type": "string", "enum": ["institution", "legal_instrument", "policy", "capability", "service", "organization", "architecture_view", "requirement", "decision", "asset_class", "risk", "reference_model", "source"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 240},
+    "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "status": {"type": "string", "enum": ["PROPOSED", "RESEARCHED", "VERIFIED", "IMPLEMENTED", "VALIDATED", "NOT_RUN", "BLOCKED", "CONTESTED", "DEPRECATED", "UNVERIFIED"]},
+    "scope": {
+      "type": "object", "additionalProperties": false, "required": ["domain", "system_levels"],
+      "properties": {
+        "domain": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "system_levels": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["V0", "V1", "V2", "V3", "V4", "V5", "V6", "V7"]}},
+        "lifecycle_stages": {"type": "array", "items": {"type": "string"}},
+        "application_contexts": {"type": "array", "items": {"type": "string", "enum": ["CIVIL", "DEFENSE_GOVERNANCE", "INDUSTRIAL", "RESEARCH", "CROSS_BORDER"]}}
+      }
+    },
+    "jurisdiction": {
+      "type": "object", "additionalProperties": false, "required": ["jurisdiction_id", "jurisdiction_type"],
+      "properties": {
+        "jurisdiction_id": {"type": "string", "minLength": 2},
+        "jurisdiction_type": {"type": "string", "enum": ["GLOBAL", "SUPRANATIONAL", "NATIONAL", "STATE_PROVINCIAL", "MUNICIPAL", "OTHER"]},
+        "authoritative_language": {"type": "string"},
+        "valid_from": {"type": "string", "format": "date"},
+        "valid_to": {"type": "string", "format": "date"},
+        "legal_status": {"type": "string"}
+      }
+    },
+    "relations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["predicate", "target_id"], "properties": {"predicate": {"type": "string"}, "target_id": {"type": "string"}, "mapping_note": {"type": "string"}}}},
+    "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["claim_id", "statement", "review_status"], "properties": {"claim_id": {"type": "string"}, "statement": {"type": "string", "minLength": 1}, "review_status": {"type": "string", "enum": ["UNVERIFIED", "SUPPORTED", "CONTRADICTED", "QUALIFIED", "CONTESTED"]}, "confidence_rationale": {"type": "string"}, "valid_from": {"type": "string", "format": "date"}, "valid_to": {"type": "string", "format": "date"}}}},
+    "provenance": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "publisher", "source_type", "url", "retrieved_on", "supports"],
+        "properties": {
+          "source_id": {"type": "string"}, "publisher": {"type": "string"},
+          "source_type": {"type": "string", "enum": ["OFFICIAL_LAW", "OFFICIAL_INSTITUTION", "STANDARD", "ACADEMIC", "TECHNICAL_MANUAL", "OPEN_SOURCE", "JOURNALISM", "CIVIL_SOCIETY", "COMMUNITY"]},
+          "url": {"type": "string", "format": "uri"}, "published_on": {"type": "string", "format": "date"},
+          "retrieved_on": {"type": "string", "format": "date"}, "edition": {"type": "string"},
+          "jurisdiction": {"type": "string"}, "locator": {"type": "string"},
+          "supports": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "license_note": {"type": "string"}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "review": {"type": "object", "additionalProperties": false, "properties": {"reviewer": {"type": "string"}, "reviewed_on": {"type": "string", "format": "date"}, "next_review_due": {"type": "string", "format": "date"}, "review_notes": {"type": "string"}}},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+  }
+}
