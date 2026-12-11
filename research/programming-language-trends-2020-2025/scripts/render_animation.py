@@ -25,10 +25,27 @@ COLORS = {
 
 def load_data():
     series = {}
+    seen = set()
     with DATA.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            year = int(row["year"])
-            series.setdefault(year, {})[row["language"]] = int(row["reported_pusher_sum"])
+        for line_number, row in enumerate(csv.DictReader(f), start=2):
+            try:
+                year = int(row["year"])
+                quarter = int(row["quarter"])
+                count = int(row["reported_pusher_sum"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"Invalid required field at CSV line {line_number}") from exc
+            language = row["language"].strip()
+            if quarter != 4:
+                raise ValueError(f"Expected quarter 4 at CSV line {line_number}")
+            if count < 0:
+                raise ValueError(f"Negative reported count at CSV line {line_number}")
+            if not language:
+                raise ValueError(f"Empty language at CSV line {line_number}")
+            key = (year, language)
+            if key in seen:
+                raise ValueError(f"Duplicate year/language key at CSV line {line_number}: {key}")
+            seen.add(key)
+            series.setdefault(year, {})[language] = count
     expected = list(range(2020, 2026))
     if sorted(series) != expected:
         raise ValueError(f"Expected Q4 snapshots {expected}, found {sorted(series)}")
