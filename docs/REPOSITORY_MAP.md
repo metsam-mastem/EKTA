@@ -210,3 +210,10 @@ UEIL is a specialist EKTA domain. It reuses existing Engineering Enablement, CES
 - `tests/test_robot_model.py` — model topology, joint limits and transform tests.
 
 The initial coordinator does not execute models, adapters, external processes or physical devices. HES remains authoritative for electronics/embedded systems; UEIL remains the lab infrastructure.
+
+
+## Electronics, Digital Logic & Processor Engineering Atlas (EDPA)
+
+- `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` — scientific foundations, circuit/electronic systems, digital logic, computer/processor engineering, system design, verification, standards and execution roadmap.
+- EDPA is an additive knowledge atlas. HES owns integrated hardware/embedded lifecycle; Semiconductor Atlas owns device and processor part-family records; EID owns component identification; PESA owns detailed power conversion; UEIL owns laboratory deployment and execution boundaries.
+- EDPA reuses existing EKTA taxonomy, stable identifiers, source/evidence model and graph. It does not create a duplicate component registry or standards text repository.
