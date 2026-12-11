@@ -1,6 +1,6 @@
 # EKTA Data and Graph Integrity Audit — 2026-12-11
 
-**Audit ID:** EKTA-AUDIT-DATA-GRAPH-2026-12-11  
+**Document ID:** EKTA-AUDIT-DATA-GRAPH-2026-12-11  
 **Inspected revision:** `1437143a965d863783cf622c87c784dfc4764568`  
 **Scope:** canonical taxonomy, repository search coverage, typed graph construction, identity resolution, active integration state.  
 **Method:** read-only inspection of repository files and GitHub metadata. Runtime corpus generation and CI were not executed in this audit.
