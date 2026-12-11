@@ -158,3 +158,13 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - PR #64 remains open for separate reconciliation of shared navigation, continuity and active-work documentation. Do not merge as-is.
 - PR #7 remains blocked pending archive provenance and canonical ID collision reconciliation. PR #25 remains blocked pending upstream ownership/license and supply-chain review.
 - Next: reconcile PR #64's additive crosswalk changes; expand exact-version source evidence; add authenticated authorization and sandbox design before any executable plugin capability; clean-clone and backup/restore validation remain separate launch gates.
+
+
+## CAEA — Creative Arts & Engineering Atlas — 2026-12-11
+
+- Branch: `feat/creative-arts-engineering-atlas-v0.1`; base: `main` at `d66c1d5129df14901922e8f5433568971f2fe44d`.
+- Added a specialist domain under UKA-06, preserving the seven traditional arts as a historical lens while extending coverage to fine, applied, spatial, performing, literary, sonic, screen, craft, digital, computational and interactive arts.
+- Added domain architecture, discipline taxonomy, mathematics-in-art map, theory/history/criticism map, practice/materials/production map and research register.
+- Integrated navigation from repository README and UKA.
+- Status: documentation and research architecture only; no exhaustive corpus, validated theory, runtime/API/frontend implementation, physical studio qualification or commercial validation is claimed.
+- Acceptance pending: documentation/link validation, repository CI, taxonomy and identifier integrity, and PR review.
