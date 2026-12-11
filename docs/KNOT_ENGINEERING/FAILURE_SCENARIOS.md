@@ -25,6 +25,9 @@ All references must resolve uniquely in the graph. The graph must satisfy the KN
 - No failure probability, availability, reliability, safety or physical rope property is inferred.
 - Results are conditional on the supplied graph and failure set; they are not forecasts.
 
+## Explicit join policies
+Optional scenario-level `join_policies` may declare required input edge IDs and an `ALL`, `ANY` or `QUORUM` rule for a target node. See [Join Semantics Analysis](JOIN_SEMANTICS.md). No join behavior is inferred when a policy is absent.
+
 ## Integration boundary
 KNOT owns graph-specific structural diagnostics. EKTA Plugin Orchestration remains authoritative for workflow DAG planning, plugin capability policy, approvals and any future execution control. KNOT must not create a second planner, scheduler, job queue or execution broker.
 

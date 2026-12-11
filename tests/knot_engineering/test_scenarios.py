@@ -65,5 +65,154 @@ class KnotFailureScenarioTests(unittest.TestCase):
         self.assertFalse(first["probability_model_applied"])
 
 
+    def _join_graph(self):
+        return {
+            "nodes": [{"id": "SOURCE_A"}, {"id": "SOURCE_B"}, {"id": "SOURCE_C"}, {"id": "JOIN"}],
+            "edges": [
+                {"id": "IN_A", "from": "SOURCE_A", "to": "JOIN"},
+                {"id": "IN_B", "from": "SOURCE_B", "to": "JOIN"},
+                {"id": "IN_C", "from": "SOURCE_C", "to": "JOIN"},
+            ],
+        }
+
+    def test_all_join_blocks_when_any_required_input_is_lost(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_edges": ["IN_C"],
+                "join_policies": {"JOIN": {"mode": "ALL", "required_edge_ids": ["IN_A", "IN_B", "IN_C"]}},
+            },
+        )
+        join = result["join_analysis"][0]
+        self.assertEqual(join["status"], "BLOCKED")
+        self.assertEqual(join["available_input_count"], 2)
+
+    def test_any_join_is_degraded_when_one_of_multiple_inputs_survives(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_edges": ["IN_B", "IN_C"],
+                "join_policies": {"JOIN": {"mode": "ANY", "required_edge_ids": ["IN_A", "IN_B", "IN_C"]}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "DEGRADED")
+        self.assertEqual(result["join_analysis"][0]["available_edge_ids"], ["IN_A"])
+
+    def test_quorum_join_is_satisfied_at_threshold_and_degraded_when_not_all_inputs_survive(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_edges": ["IN_C"],
+                "join_policies": {"JOIN": {"mode": "QUORUM", "required_edge_ids": ["IN_A", "IN_B", "IN_C"], "quorum": 2}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "DEGRADED")
+        self.assertEqual(result["join_analysis"][0]["threshold"], 2)
+
+    def test_quorum_join_blocks_below_threshold(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_edges": ["IN_B", "IN_C"],
+                "join_policies": {"JOIN": {"mode": "QUORUM", "required_edge_ids": ["IN_A", "IN_B", "IN_C"], "quorum": 2}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "BLOCKED")
+
+    def test_join_policy_rejects_edge_that_targets_another_node(self):
+        with self.assertRaisesRegex(ValueError, "targeting another node"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "ALL", "required_edge_ids": ["IN_A"]}}},
+            )
+
+    def test_join_policy_rejects_invalid_quorum(self):
+        with self.assertRaisesRegex(ValueError, "quorum must be between"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "QUORUM", "required_edge_ids": ["IN_A", "IN_B"], "quorum": 3}}},
+            )
+
+
+
+    def test_join_policy_target_failure_is_blocked(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_nodes": ["JOIN"],
+                "join_policies": {"JOIN": {"mode": "ANY", "required_edge_ids": ["IN_A", "IN_B"]}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "BLOCKED")
+        self.assertTrue(result["join_analysis"][0]["target_failed"])
+
+    def test_malformed_edge_endpoint_is_rejected(self):
+        graph = {"nodes": [{"id": "A"}, {"id": "B"}], "edges": [{"id": "E", "from": [], "to": "B"}]}
+        with self.assertRaisesRegex(ValueError, "endpoints must be strings"):
+            simulate_failure_scenario(graph, {})
+
+    def test_join_policy_mode_must_be_a_string(self):
+        with self.assertRaisesRegex(ValueError, "invalid mode"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": [], "required_edge_ids": ["IN_A"]}}},
+            )
+
+
+    def test_join_policy_rejects_unknown_target_node(self):
+        with self.assertRaisesRegex(ValueError, "unknown target node"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"MISSING": {"mode": "ALL", "required_edge_ids": ["IN_A"]}}},
+            )
+
+    def test_join_policy_rejects_unknown_required_edge(self):
+        with self.assertRaisesRegex(ValueError, "unknown edges"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "ALL", "required_edge_ids": ["MISSING"]}}},
+            )
+
+    def test_join_policy_rejects_duplicate_required_edges(self):
+        with self.assertRaisesRegex(ValueError, "duplicate edge references"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "ALL", "required_edge_ids": ["IN_A", "IN_A"]}}},
+            )
+
+    def test_join_policy_rejects_unsupported_fields(self):
+        with self.assertRaisesRegex(ValueError, "unsupported fields"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "ALL", "required_edge_ids": ["IN_A"], "fallback": True}}},
+            )
+
+    def test_quorum_policy_requires_an_integer_threshold(self):
+        with self.assertRaisesRegex(ValueError, "quorum must be between"):
+            simulate_failure_scenario(
+                self._join_graph(),
+                {"join_policies": {"JOIN": {"mode": "QUORUM", "required_edge_ids": ["IN_A", "IN_B"], "quorum": True}}},
+            )
+
+    def test_any_join_blocks_when_no_required_input_is_available(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {
+                "failed_edges": ["IN_A", "IN_B", "IN_C"],
+                "join_policies": {"JOIN": {"mode": "ANY", "required_edge_ids": ["IN_A", "IN_B", "IN_C"]}},
+            },
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "BLOCKED")
+        self.assertEqual(result["join_analysis"][0]["available_input_count"], 0)
+
+    def test_any_join_is_satisfied_when_all_required_inputs_are_available(self):
+        result = simulate_failure_scenario(
+            self._join_graph(),
+            {"join_policies": {"JOIN": {"mode": "ANY", "required_edge_ids": ["IN_A", "IN_B", "IN_C"]}}},
+        )
+        self.assertEqual(result["join_analysis"][0]["status"], "SATISFIED")
+        self.assertEqual(result["join_analysis"][0]["available_input_count"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()
