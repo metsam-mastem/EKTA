@@ -54,7 +54,9 @@ class EngineeringAssuranceSchemaTests(unittest.TestCase):
     def test_not_assessed_dimension_cannot_claim_a_score(self):
         item = valid_assessment()
         item["dimensions"][0]["status"] = "NOT_ASSESSED"
+        item["dimensions"][0]["score"] = None
         self.assertIsNone(item["dimensions"][0].get("score"))
+        self.assertEqual(list(self.validator.iter_errors(item)), [])
         item["dimensions"][0]["score"] = 2
         self.assertTrue(list(self.validator.iter_errors(item)))
 
