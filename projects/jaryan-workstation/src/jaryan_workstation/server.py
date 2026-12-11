@@ -66,17 +66,20 @@ def create_server(data_dir: Path, host: str = "127.0.0.1", port: int = 8765) -> 
             origin = self.headers.get("Origin")
             if origin is None:
                 return True
-            parsed = urlsplit(origin)
-            host_header = self.headers.get("Host", "").lower()
-            return (
-                parsed.scheme == "http"
-                and parsed.netloc.lower() == host_header
-                and parsed.path in {"", "/"}
-                and not parsed.query
-                and not parsed.fragment
-                and parsed.username is None
-                and parsed.password is None
-            )
+            try:
+                parsed = urlsplit(origin)
+                host_header = self.headers.get("Host", "").lower()
+                return (
+                    parsed.scheme == "http"
+                    and parsed.netloc.lower() == host_header
+                    and parsed.path in {"", "/"}
+                    and not parsed.query
+                    and not parsed.fragment
+                    and parsed.username is None
+                    and parsed.password is None
+                )
+            except ValueError:
+                return False
 
         def _read_json(self) -> dict:
             if self.headers.get_content_type() != "application/json":
