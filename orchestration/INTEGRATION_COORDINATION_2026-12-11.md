@@ -52,7 +52,7 @@ The following PRs are merged into mainline and are the current shared baseline:
 | #113 | Scientific & Engineering Systems Atlas current-mainline reconciliation |
 | #115 | Commercial evidence reconciliation and EV-016 |
 
-PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 is merged; this PR #114 refreshes its status snapshot.
+PR #98 is CLOSED / NOT MERGED as a duplicate candidate superseded by #101. PR #110 is CLOSED / NOT MERGED as superseded by #111. PR #107 was closed as superseded by #113. PR #112 was closed as superseded by #115. PR #109 is merged. PR #114 was closed as superseded; this PR #118 carries the refreshed status snapshot.
 
 ## 4. Current open work and integration disposition
 
@@ -61,7 +61,7 @@ Snapshot from GitHub on 2026-12-11. Re-fetch exact head, base and checks before 
 | PR | Scope | Disposition |
 |---|---|---|
 | #7 | Concept-series archive intake | **BLOCKED**: incomplete transfer, provenance/license review, and canonical ID collision for `EKTA-CON-000008`. Do not merge until the source archive is fully reconciled and validated. |
-| #114 | This coordination refresh | OPEN / DRAFT. Refreshes merged/open PR state and current main SHA. Require exact-head validation before merge. |
+| #118 | This coordination refresh | OPEN / DRAFT. Refreshes merged/open PR state and current main SHA. Require exact-head validation before merge. |
 
 No other open PRs were returned by the repository's current open-PR search at snapshot time.
 
@@ -77,7 +77,7 @@ No other open PRs were returned by the repository's current open-PR search at sn
 - #105's stacked CAEA content is present in mainline and recorded as merged.
 - #107 / #113 science-atlas stale branch is resolved; #113 carries the current-mainline crosswalk and repository-map entry.
 - #95 / #112 / #115 commercial-evidence history is resolved; #115 adds current-mainline evidence without changing the NO-GO determination.
-- #109 / #114 coordination history is resolved by this refreshed snapshot.
+- #109 / #118 coordination history is resolved by this refreshed snapshot.
 
 ### Remaining coordination gates
 - #7 requires complete source transfer, hashes, provenance, licensing, schema/taxonomy validation, relationship resolution and canonical-ID collision reconciliation.
