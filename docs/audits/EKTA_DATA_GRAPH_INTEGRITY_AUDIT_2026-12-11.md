@@ -80,7 +80,7 @@ Current node and edge projections carry source file paths, but do not yet bind e
 |---|---|---|---|
 | D-01 | Search coverage excludes several active repository areas | High | Add explicit per-root indexing policy and coverage metrics before expanding scope |
 | D-02 | Graph covers concepts, not all typed repository artifacts | High | Introduce typed artifact inventory separately from canonical concept graph |
-| D-03 | Domain-count documentation drifted from canonical registry | Medium | Corrected in this branch; add a registry-derived count validator |
+| D-03 | Domain-count documentation drifted from canonical registry across active architecture and taxonomy documents | Medium | Corrected in this branch across active docs; dated historical audits and handoffs remain unchanged snapshots |
 | D-04 | Graph edge provenance is not evidence-grade | High | Version the edge contract and preserve source/evidence references |
 | D-05 | Runtime graph summary did not distinguish ambiguous targets and invalid predicates | High | Corrected in this branch |
 | D-06 | Search index and graph are independent projections with no shared coverage receipt | Medium | Generate a common repository snapshot manifest and per-projection coverage receipts |
