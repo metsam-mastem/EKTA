@@ -123,3 +123,10 @@
 - Reused existing EKTA taxonomy and repository contracts; no duplicate Android runtime or third-party source code was introduced.
 - Prior standalone prototype source was not imported as trusted runtime because destructive output replacement, source mutation during ZIP generation and incomplete process-execution controls require remediation.
 - No APK/EXE compilation, installer compilation, signing, device installation, publishing or external service execution is claimed.
+
+
+## Unreleased — ICI Android Share Target
+
+- Added a loopback-only Android PWA Share Target for local Instagram URL intake, with bounded payload parsing and explicit separation from media acquisition.
+- Added local record inspection and asset download with MIME, path-containment, size and SHA-256 checks.
+- Added parser/API regression tests and included them in the CI pytest suite. Physical Android share-sheet behavior and live Instagram provider access remain NOT RUN.
