@@ -200,22 +200,37 @@
       },
       "allOf": [
         {
-          "anyOf": [
-            {
-              "properties": {
-                "canonical_domain_ids": {
-                  "minItems": 1
-                }
+          "if": {
+            "properties": {
+              "mapping_status": {
+                "enum": [
+                  "MAPPED",
+                  "PARTIAL"
+                ]
               }
             },
-            {
-              "properties": {
-                "canonical_territory_ids": {
-                  "minItems": 1
+            "required": [
+              "mapping_status"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "canonical_domain_ids": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "canonical_territory_ids": {
+                    "minItems": 1
+                  }
                 }
               }
-            }
-          ]
+            ]
+          }
         },
         {
           "if": {
