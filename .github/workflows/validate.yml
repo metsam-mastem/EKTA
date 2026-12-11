@@ -64,6 +64,10 @@ jobs:
         run: python tools/validate_upds.py
       - name: Validate YEKSOO engineering enablement registry
         run: python tools/validate_enablement.py
+      - name: Audit processing-engine implementation mappings
+        run: python tools/validate_processing_engine_implementations.py
+      - name: Test processing-engine implementation mapping audit
+        run: python -m pytest tests/test_processing_engine_implementations.py -q
       - name: Generate read-only repository inventory
         run: python tools/engineering_enablement_inventory.py --format markdown
       - name: Validate chat-independent continuity package
