@@ -39,7 +39,7 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
 
     paths = sorted(
         value.decode("utf-8", errors="surrogateescape")
-        for value in result.stdout.split(b"\\0")
+        for value in result.stdout.split(bytes([0]))
         if value
     )
     root_counts: Counter[str] = Counter()
