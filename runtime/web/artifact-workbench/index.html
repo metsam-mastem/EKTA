@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <meta name="description" content="EKTA Artifact Workbench — local-first workspace for importing, editing and previewing AI-generated artifacts.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+  <title>EKTA Artifact Workbench</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">E</span><span><b>EKTA</b><small>ARTIFACT WORKBENCH · 0.1.0</small></span></a>
+    <div class="top-actions">
+      <span id="storage-status" class="status">ذخیره‌سازی محلی</span>
+      <button id="new-project" class="button secondary">پروژه جدید</button>
+      <button id="import-files" class="button primary">Import</button>
+      <input id="file-input" type="file" multiple hidden accept=".html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.json,.md,.txt,.svg,.xml,.yml,.yaml,.py,.toml,.csv,.sh">
+      <input id="folder-input" type="file" multiple hidden webkitdirectory directory>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="section-title">PROJECT</div>
+      <div class="project-name" id="project-name">Untitled Artifact</div>
+      <div class="project-actions">
+        <button id="import-folder" class="button secondary small">ورود پوشه</button>
+        <button id="export-project" class="button secondary small">خروجی پروژه</button>
+      </div>
+      <div class="section-title">FILES</div>
+      <nav id="file-list" class="file-list" aria-label="Project files"></nav>
+      <div class="sidebar-bottom">
+        <div class="section-title">MODEL GATEWAY</div>
+        <label>Endpoint (OpenAI-compatible)<input id="model-endpoint" type="url" placeholder="http://127.0.0.1:1234/v1"></label>
+        <label>Model<input id="model-name" type="text" placeholder="model-name"></label>
+        <label>API key (فقط در حافظه نشست)<input id="model-key" type="password" autocomplete="off" placeholder="اختیاری"></label>
+        <button id="save-model-config" class="button secondary small">ذخیره تنظیمات غیرمحرمانه</button>
+        <p class="hint">کلید در IndexedDB یا LocalStorage ذخیره نمی‌شود. برای Claude و Gemini از Gateway سازگار با OpenAI مانند LiteLLM استفاده کنید.</p>
+      </div>
+    </aside>
+
+    <section class="work-area">
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab active" data-panel="editor-panel">Editor</button>
+          <button class="tab" data-panel="preview-panel">Preview</button>
+          <button class="tab" data-panel="assistant-panel">AI Assistant</button>
+        </div>
+        <div class="toolbar-actions">
+          <span id="active-file-label">بدون فایل انتخاب‌شده</span>
+          <button id="save-file" class="button secondary small">ذخیره</button>
+          <button id="download-file" class="button secondary small">دانلود فایل</button>
+        </div>
+      </div>
+
+      <section id="editor-panel" class="panel active">
+        <div class="panel-heading"><div><b id="editor-title">Editor</b><small id="editor-meta">فایل‌های واردشده در فضای محلی ذخیره می‌شوند.</small></div><span id="dirty-state" class="pill">SAVED</span></div>
+        <textarea id="code-editor" spellcheck="false" aria-label="Artifact source editor" placeholder="یک فایل HTML وارد کنید یا پروژه جدید بسازید..."></textarea>
+      </section>
+
+      <section id="preview-panel" class="panel">
+        <div class="panel-heading"><div><b>Sandbox Preview</b><small>بدون دسترسی به origin اصلی، شبکه و APIهای میزبان</small></div><button id="refresh-preview" class="button secondary small">اجرای مجدد</button></div>
+        <div id="preview-message" class="preview-message">برای پیش‌نمایش، فایل HTML مستقل را انتخاب کنید.</div>
+        <iframe id="preview-frame" title="Isolated artifact preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      </section>
+
+      <section id="assistant-panel" class="panel">
+        <div class="panel-heading"><div><b>AI Assistant</b><small>اتصال از طریق Gateway سازگار با OpenAI API</small></div><span id="model-state" class="pill">NOT CONNECTED</span></div>
+        <label class="prompt-label" for="model-prompt">درخواست تغییر یا تولید</label>
+        <textarea id="model-prompt" class="prompt-box" placeholder="مثلاً: رابط کاربری این فایل را واکنش‌گرا کن و ساختار فعلی را حفظ کن."></textarea>
+        <div class="assistant-actions"><button id="send-to-model" class="button primary">ارسال به مدل</button><button id="apply-model-output" class="button secondary" disabled>جایگزینی محتوای فایل با پاسخ</button></div>
+        <pre id="model-output" class="model-output" aria-live="polite">پاسخ مدل در این بخش نمایش داده می‌شود.</pre>
+        <p class="hint">درخواست شامل متن فایل فعال است. از ارسال اطلاعات محرمانه خودداری کنید. Gateway باید CORS را برای مبدأ این Workbench مجاز کند.</p>
+      </section>
+
+      <footer class="statusbar"><span id="project-status">LOCAL-FIRST · NO CLOUD STORAGE</span><span id="file-count">0 files</span></footer>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
