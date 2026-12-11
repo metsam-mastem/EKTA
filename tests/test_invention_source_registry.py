@@ -1,12 +1,20 @@
 import json
 from pathlib import Path
 import unittest
+import sys
 from jsonschema import validate
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+from fastapi.testclient import TestClient
+from ekta_runtime.api import app
 
 
 class InventionSourceRegistryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(app)
+
     def test_source_records_match_schema_and_are_revision_pinned(self):
         schema = json.loads((ROOT / "schemas/source-record.schema.json").read_text(encoding="utf-8"))
         registry = json.loads((ROOT / "data/inventions/source-register.json").read_text(encoding="utf-8"))
@@ -26,6 +34,19 @@ class InventionSourceRegistryTests(unittest.TestCase):
         for claim in registry["records"]:
             validate(instance=claim, schema=schema)
             self.assertTrue(set(claim["source_ids"]).issubset(source_ids))
+
+    def test_read_only_api_exposes_validated_source_and_claim_registries(self):
+        sources = self.client.get("/api/v1/inventions/sources")
+        claims = self.client.get("/api/v1/inventions/claims")
+        self.assertEqual(sources.status_code, 200)
+        self.assertEqual(claims.status_code, 200)
+        self.assertEqual(sources.json()["records"].__len__(), 6)
+        self.assertEqual(claims.json()["records"].__len__(), 6)
+
+    def test_read_only_api_keeps_portfolio_catalog_available(self):
+        response = self.client.get("/api/v1/inventions/catalog")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["records"]), 12)
 
     def test_source_claim_cross_references_are_bidirectional(self):
         sources = json.loads((ROOT / "data/inventions/source-register.json").read_text(encoding="utf-8"))["records"]
