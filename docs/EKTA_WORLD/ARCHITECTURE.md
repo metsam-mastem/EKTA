@@ -31,3 +31,6 @@ Untrusted record content is rendered as escaped text. Search results are escaped
 
 ## Known limitations
 The first slice uses procedural geometric sprites rather than an imported sprite atlas; no sound, multiplayer, remote account, agent autonomy, semantic retrieval, or persistent cross-device player state is included. Region routes are bounded to existing pages. Pixel-art visual polish and map expansion are iterative.
+
+## Phase 0.2 — World Intelligence
+A read-only `GET /api/v1/world/state` endpoint now projects live metrics from the existing AtlasRepository, graph builder, EID repository, HES Embedded workbench, and UPDS document registry. It does not create a second source of truth. The world UI displays concept/document/territory/graph counts and subsystem health indicators. A degraded UPDS registry is surfaced as degraded instead of blocking the entire world snapshot. The response explicitly declares that canonical writes, agent execution, and physical I/O are not exposed by the world layer.

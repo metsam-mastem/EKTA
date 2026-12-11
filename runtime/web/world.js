@@ -8,12 +8,23 @@ function toast(message){const el=$("toast");el.textContent=message;el.classList.
 async function getJSON(path){const r=await fetch(path,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(path+" · "+r.status);return r.json()}
 async function boot(){
  try{
-  const [manifest,overview,taxonomy,graph]=await Promise.all([getJSON("/api/v1/world/manifest"),getJSON("/api/v1/overview"),getJSON("/api/v1/taxonomy"),getJSON("/api/v1/graph")]);
-  state.manifest=manifest;state.overview=overview;state.taxonomy=taxonomy;state.graph=graph;
-  $("runtime-dot").classList.add("online");$("runtime-label").textContent="متصل به EKTA Runtime";$("api-state").textContent="متصل";$("sync-label").textContent="همگام با مخزن";
-  $("stat-concepts").textContent=overview.concept_count??"—";$("stat-documents").textContent=overview.document_count??"—";$("stat-territories").textContent=overview.territory_count??"—";
-  $("region-count").textContent=manifest.regions.length;$("map-state").textContent="LIVE";selectArea(state.selected);resize();requestAnimationFrame(frame);
+  const [manifest,overview,taxonomy,graph,worldState]=await Promise.all([getJSON("/api/v1/world/manifest"),getJSON("/api/v1/overview"),getJSON("/api/v1/taxonomy"),getJSON("/api/v1/graph"),getJSON("/api/v1/world/state")]);
+  state.manifest=manifest;state.overview=overview;state.taxonomy=taxonomy;state.graph=graph;state.worldState=worldState;
+  $("runtime-dot").classList.add("online");$("runtime-label").textContent="متصل به EKTA Runtime";$("api-state").textContent="متصل";$("sync-label").textContent="داده زنده";
+  $("stat-concepts").textContent=overview.concept_count??"—";$("stat-documents").textContent=overview.document_count??"—";$("stat-territories").textContent=overview.territory_count??"—";$("stat-edges").textContent=graph.summary?.edge_count??"—";
+  $("region-count").textContent=manifest.regions.length;$("map-state").textContent="LIVE";renderSystems(worldState.systems);selectArea(state.selected);resize();requestAnimationFrame(frame);
  }catch(error){$("runtime-label").textContent="حالت آفلاین / اتصال ناموفق";$("api-state").textContent="قطع";$("map-state").textContent="OFFLINE";toast("داده زنده در دسترس نیست؛ نقشه محلی بارگذاری نشد.");console.error(error)}
+}
+function renderSystems(systems){
+ const host=$("system-grid");host.replaceChildren();
+ const labels={atlas:"دانشنامه",graph:"گراف دانش",electronics:"پرونده‌های سخت‌افزار",embedded:"آزمایشگاه تعبیه‌شده",archive:"آرشیو اسناد"};
+ systems.forEach(system=>{
+  const row=document.createElement("div");row.className="system-row";
+  const dot=document.createElement("i");dot.className="system-dot "+(system.status==="ready"?"ready":"degraded");
+  const name=document.createElement("span");name.textContent=labels[system.id]||system.label;
+  const metric=document.createElement("b");metric.textContent=Object.entries(system.metrics||{}).map(([k,v])=>v+" "+({concepts:"مفهوم",documents:"سند",territories:"قلمرو",nodes:"گره",edges:"پیوند",cases:"پرونده",boards:"برد",experiments:"آزمایش"})[k]||k).join(" · ")||"بدون داده";
+  row.append(dot,name,metric);host.append(row);
+ });
 }
 function iso(x,y,z=0){const t=state.manifest.tile;return{x:(x-y)*t.width/2,y:(x+y)*t.height/2-z}}
 function center(){const p=iso(4.5,4.2);return{x:canvas.clientWidth/2-p.x*state.zoom,y:canvas.clientHeight/2-p.y*state.zoom+15}}

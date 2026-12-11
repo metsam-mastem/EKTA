@@ -413,6 +413,88 @@ def world_manifest():
         raise HTTPException(status_code=503, detail="World manifest is unavailable")
     return FileResponse(WORLD_MANIFEST, media_type="application/json")
 
+@app.get("/api/v1/world/state", tags=["world"])
+def world_state() -> dict:
+    """Read-only live projection of existing EKTA subsystem health and counts."""
+    atlas = repository.overview()
+    graph_summary = atlas.get("graph", {})
+    embedded_summary = embedded_workbench.overview()
+    systems = [
+        {
+            "id": "atlas",
+            "label": "Knowledge Atlas",
+            "status": "ready",
+            "metrics": {
+                "concepts": atlas["concept_count"],
+                "documents": atlas["document_count"],
+                "territories": atlas["territory_count"],
+            },
+            "href": "/",
+        },
+        {
+            "id": "graph",
+            "label": "Knowledge Graph",
+            "status": "ready",
+            "metrics": {
+                "nodes": graph_summary.get("node_count", 0),
+                "edges": graph_summary.get("edge_count", 0),
+            },
+            "href": "/api/v1/graph",
+        },
+        {
+            "id": "electronics",
+            "label": "EID Hardware Cases",
+            "status": "ready",
+            "metrics": {"cases": len(eid_repository.list_cases())},
+            "href": "/api/v1/eid/cases",
+        },
+        {
+            "id": "embedded",
+            "label": "HES Embedded",
+            "status": "ready",
+            "metrics": {
+                "boards": embedded_summary["board_count"],
+                "experiments": embedded_summary["experiment_count"],
+            },
+            "href": "/embedded",
+        },
+    ]
+    try:
+        upds_items = upds_registry.list_documents()
+        systems.append({
+            "id": "archive",
+            "label": "UPDS Document Registry",
+            "status": "ready",
+            "metrics": {"documents": len(upds_items)},
+            "href": "/api/v1/upds/documents",
+        })
+    except RegistryError:
+        systems.append({
+            "id": "archive",
+            "label": "UPDS Document Registry",
+            "status": "degraded",
+            "metrics": {},
+            "href": "/api/v1/upds/documents",
+        })
+    return {
+        "status": "live",
+        "source": "existing_ekta_runtime",
+        "world": {
+            "concepts": atlas["concept_count"],
+            "documents": atlas["document_count"],
+            "territories": atlas["territory_count"],
+            "domains": atlas["domain_count"],
+            "graph_nodes": graph_summary.get("node_count", 0),
+            "graph_edges": graph_summary.get("edge_count", 0),
+        },
+        "systems": systems,
+        "execution_policy": {
+            "agent_execution": "not_exposed_by_world",
+            "physical_io": "disabled",
+            "canonical_writes": "not_permitted",
+        },
+    }
+
 @app.get("/api/v1/workspace/backups/{filename}", tags=["workspace"])
 def workspace_download_backup(filename: str):
     target = (workspace.backup_root / filename).resolve()
