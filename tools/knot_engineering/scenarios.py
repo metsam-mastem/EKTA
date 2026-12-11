@@ -34,7 +34,10 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
 
     node_set, edge_set = set(node_ids), set(edge_ids)
     for edge in edges:
-        if edge.get("from") not in node_set or edge.get("to") not in node_set:
+        source, target = edge.get("from"), edge.get("to")
+        if not isinstance(source, str) or not isinstance(target, str):
+            raise ValueError(f"edge {edge['id']} endpoints must be strings")
+        if source not in node_set or target not in node_set:
             raise ValueError(f"edge {edge['id']} references an unknown endpoint")
 
     failed_nodes = scenario.get("failed_nodes", [])
@@ -96,6 +99,8 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
     join_policies = scenario.get("join_policies", {})
     if not isinstance(join_policies, dict):
         raise ValueError("join_policies must be an object keyed by target node id")
+    if any(not isinstance(target_id, str) for target_id in join_policies):
+        raise ValueError("join policy target IDs must be strings")
     join_results = []
     edges_by_id = {edge["id"]: edge for edge in edges}
     for target_id in sorted(join_policies):
@@ -108,7 +113,7 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
             raise ValueError(f"join policy for {target_id} contains unsupported fields")
         mode = policy.get("mode")
         required = policy.get("required_edge_ids")
-        if mode not in {"ALL", "ANY", "QUORUM"}:
+        if not isinstance(mode, str) or mode not in {"ALL", "ANY", "QUORUM"}:
             raise ValueError(f"join policy for {target_id} has invalid mode")
         if not isinstance(required, list) or not required:
             raise ValueError(f"join policy for {target_id} requires non-empty required_edge_ids")
