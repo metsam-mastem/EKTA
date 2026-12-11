@@ -81,10 +81,6 @@ def build_graph(records: list[ConceptRecord], relation_registry: set[str]) -> di
                 "source_file": record.source_file,
             })
 
-    status_counts = {
-        status: sum(edge["status"] == status for edge in edges)
-        for status in ("resolved", "unresolved_target", "ambiguous_target", "invalid_predicate")
-    }
     return {
         "schema_version": 1,
         "generator": "ekta-runtime",
