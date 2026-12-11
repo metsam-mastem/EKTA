@@ -43,7 +43,11 @@ Depends on the host OS, platform SDK/API, system libraries, device drivers, pack
 - IS_A: Runtime
 - DEPENDS_ON: Operating System
 - USES: Platform APIs
-- HOSTS: applications (proposed relation; relation vocabulary extension required before canonical use)
+
+
+## Proposed relationships
+
+- HOSTS: applications (proposed; requires a reviewed relation-vocabulary extension before canonical use)
 
 ## Trade-offs
 A platform runtime can improve portability and consistency but may impose startup, memory, CPU, compatibility, and sandbox overhead.
