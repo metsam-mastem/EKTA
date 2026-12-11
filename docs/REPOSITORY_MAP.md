@@ -224,3 +224,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/SCIENTIFIC_ENGINEERING_ATLAS/` — cross-disciplinary coverage, laboratory architecture, toolchain crosswalk and phased implementation roadmap.
 - Reuses the existing canonical taxonomy, UEIL laboratory architecture, merged processing-engine contract/registry (PR #99), and Knowledge Intelligence architecture (PR #100).
 - The atlas is a discovery and coverage map. It does not imply that every listed discipline, tool, laboratory or engine is implemented, installed, commissioned or validated.
+
+
+## BAIE — Bus Architecture & Interconnect Engineering
+
+- `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/BUS_ARCHITECTURE/` — system, data, address, control, power/PDN, topology, protocol, verification and calculator references.
+- `schemas/bus-interface.schema.json` and `examples/bus-interface-record.example.json` — interface metadata contract and illustrative record.
+- `runtime/ekta_runtime/bus_calculations.py` — pure first-order throughput, address-capacity, power-path and capacitor-transient calculators.
+- `tests/test_bus_calculations.py` and `tests/test_bus_schema.py` — calculator and schema regression coverage.
+- BAIE is an EDPA/HES specialization and reuses PESA for power-conversion engineering; it does not create a duplicate component registry or taxonomy.
