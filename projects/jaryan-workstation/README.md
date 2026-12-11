@@ -28,11 +28,13 @@ This is a functional development MVP, not a hardened multi-user or production se
 
 ## Run locally
 
-From this directory:
+From this directory, launch directly from source:
 
     PYTHONPATH=src python -m jaryan_workstation --data-dir "$HOME/.jaryan-workstation" --host 127.0.0.1 --port 8765
 
-Open http://127.0.0.1:8765/ui. Run tests:
+Alternatively, install the package in editable mode with pip install -e . and then run python -m jaryan_workstation. Open http://127.0.0.1:8765/ui.
+
+Run tests:
 
     PYTHONPATH=src python -m unittest discover -s tests -v
 
