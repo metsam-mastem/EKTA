@@ -89,3 +89,12 @@ def test_resolution_never_claims_to_execute():
     decision = resolve_fallback("DATA_ANALYSIS", [candidate()])
     assert decision.status == "resolved"
     assert "no execution was started" in decision.rationale[0]
+
+
+def test_rejects_malformed_priority_metadata():
+    decision = resolve_fallback(
+        "DATA_ANALYSIS",
+        [candidate(priority="highest")],
+    )
+    assert decision.status == "blocked"
+    assert "invalid_priority" in decision.rejected["python.local"]
