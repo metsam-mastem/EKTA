@@ -41,6 +41,37 @@ class JaryanBrowserRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(errors, [])
 
+    def test_jbr_workflow_preview_uses_real_registry_and_never_executes(self):
+        response = self.client.post(
+            "/api/v1/plugins/plan",
+            json={
+                "workflow_id": "jbr.preview",
+                "version": "0.1.0",
+                "description": "JBR read-only integration contract test",
+                "tasks": [
+                    {
+                        "task_id": "inspect.ekta",
+                        "plugin_id": "ekta.knowledge.core",
+                        "capability": "INSPECT",
+                    }
+                ],
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertFalse(result["execution_enabled"])
+        self.assertEqual(result["mode"], "plan_only")
+        self.assertEqual(result["summary"]["total"], 1)
+        self.assertEqual(result["tasks"][0]["status"], "BLOCKED")
+        self.assertIn("capability_not_granted", result["tasks"][0]["block_reasons"])
+
+    def test_jbr_workflow_preview_rejects_invalid_workflow(self):
+        response = self.client.post(
+            "/api/v1/plugins/plan",
+            json={"workflow_id": "INVALID ID", "version": "0.1.0", "tasks": []},
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_jbr_does_not_replace_plugin_plan_only_contract(self):
         response = self.client.get("/api/v1/plugins")
         self.assertEqual(response.status_code, 200)

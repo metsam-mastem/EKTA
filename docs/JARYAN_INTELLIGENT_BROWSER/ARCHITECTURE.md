@@ -27,7 +27,7 @@ EKTA Runtime (existing FastAPI process)
 | PWA | `/jbr/` | Static client; no privileged browser APIs |
 | Health | `GET /health` | Existing Runtime |
 | Plugin catalog | `GET /api/v1/plugins` | Existing registry; read-only |
-| Workflow preview | `POST /api/v1/plugins/plan` | Existing planner; execution disabled |
+| Workflow preview | `POST /api/v1/plugins/plan` | Existing planner; caller cannot self-assert grants; all capabilities remain ungranted and execution disabled |
 | GitHub | Public REST API | Unauthenticated read-only; rate-limited |
 | Model | OpenAI-compatible `POST /v1/chat/completions` | User-configured endpoint; direct browser request |
 | Offline | Service Worker cache `jbr-shell-v0.1.0` | Same-origin static shell only |
