@@ -22,7 +22,8 @@ class KnotFailureScenarioTests(unittest.TestCase):
         )
         self.assertIn("RESEARCH", result["unavailable_nodes"])
         self.assertIn("REVIEW", result["newly_unreachable_nodes"])
-        self.assertIn("OUTPUT", result["newly_unreachable_nodes"])
+        self.assertEqual(result["newly_unreachable_nodes"], [])
+        self.assertIn("REVIEW", result["nodes_with_lost_inputs"])
         self.assertFalse(result["execution_authorized"])
 
     def test_alternate_path_preserves_reachability(self):
