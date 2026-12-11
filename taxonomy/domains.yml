@@ -26,3 +26,4 @@ domains:
   - {id: workflow-process-engineering, label: Workflow and Process Engineering, status: proposed}
   - {id: documentation-standards-governance, label: Documentation, Standards, and Engineering Governance, status: proposed}
   - {id: paper-print-color-engineering, label: Paper, Printing, Color, and Surface Engineering, status: proposed}
+  - {id: building-automation, label: Smart Home and Building Automation Engineering, status: proposed}

@@ -40,3 +40,7 @@ No firmware compilation, physical-device access, flashing, electrical simulation
 
 PESA documentation, design-record schema and first-order buck CCM calculation baseline are integrated. Remaining gates: validate schema/calculator CI, expand manufacturer and standards evidence, add non-ideal and additional topology models with independent reference checks, and implement simulation adapters only after tool/license review. Physical prototypes, bench tests, safety certification and product validation remain NOT RUN.
 
+
+## SBHAE specialization
+
+Smart Home & Building Automation Engineering is registered as a P1 HES knowledge workstream in PR #97. The domain baseline covers sensors, actuators, embedded controllers, gateways, protocols, lighting, HVAC, water, energy, access, safety, local automation and productization. The workstream is documentation/taxonomy only; a read-only device inventory pilot is the next proposed implementation gate. See [SBHAE domain index](SMART_BUILDING_AUTOMATION/README.md).
