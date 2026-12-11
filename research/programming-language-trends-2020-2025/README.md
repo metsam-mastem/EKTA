@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Workstream ID | `EKTA-RES-PROGLANG-TRENDS-2020-2025` |
-| Status | `RESEARCHED / DATA-EXTRACTION-BLOCKED` |
+| Status | `DATA-EXTRACTION-VERIFIED / RENDER-SOURCE-COMMITTED / RUNTIME-QA-NOT-RUN` |
 | Target period | 2020 Q1–2025 Q4 |
 | Intended runtime | 30 seconds, 1920×1080, 30 fps, 900 frames |
 | Primary source | GitHub Innovation Graph |
@@ -179,8 +179,8 @@ No API key or paid data source is required by the documented public dataset work
 | Source CSV content retrieved for analysis | `VERIFIED` | 190,246 rows parsed at pinned upstream revision |
 | Q4 coverage and 2025 Q4 availability | `VERIFIED` | All six Q4 snapshots present; coverage CSV committed |
 | Data aggregation and Top-10 ranking | `VERIFIED` | 1,744 full-series rows and 60 Top-10 rows committed |
-| Animation source | `COMMITTED / NOT RUN` | Renderer and FFprobe verifier committed |
-| MP4 render and QA | `NOT_RUN` | Depends on animation source |
+| Animation source | `COMMITTED / NOT RUN` | Renderer committed; runtime execution not performed |
+| MP4 render and QA | `NOT_RUN` | Renderer execution and FFprobe verification pending |
 
 **No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to run the unit tests and rendering pipeline in a Python + FFmpeg runtime, then retain the verification report with the MP4.
 
