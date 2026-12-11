@@ -561,3 +561,8 @@ PESA is an HES specialization covering power-conversion science, topology select
 ## Connected independent engineering projects
 
 EKTA may connect independently governed engineering projects through exact-commit Git submodules. Their source histories, product identities and licenses remain separate. The 3DCAP source pointer is at `integrations/3dcap`; see [External Project Integrations](integrations/README.md) and the [3DCAP integration dossier](docs/integrations/3DCAP_INTEGRATION.md). Initialize it with `git submodule update --init --recursive`. A source pin does not grant reuse or redistribution rights.
+
+
+## CAEA — Creative Arts & Engineering Atlas
+
+The additive [Creative Arts & Engineering Atlas](docs/CREATIVE_ARTS_ATLAS/README.md) extends UKA-06 with the seven traditional arts, contemporary and applied disciplines, mathematical foundations, aesthetics and criticism, artistic practice, materials, production, conservation, research provenance and rights controls. It cross-links existing EKTA specialist domains rather than duplicating their technical taxonomies. The package is a proposed architecture and research baseline; exhaustive content population and runtime features are not claimed.
