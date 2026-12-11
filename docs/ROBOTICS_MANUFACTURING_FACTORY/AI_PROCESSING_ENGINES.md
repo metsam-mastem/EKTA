@@ -16,7 +16,7 @@ Provide domain-specialist AI processing capabilities across robotics and manufac
 | RIMF-AI-001 | Model Router & Runtime Selector | Task, constraints, model catalog | Local/cloud model selection, resource estimate, policy decision | PROPOSED |
 | RIMF-AI-002 | Engineering Requirement Analyzer | Natural language, standards, constraints | Structured requirements, ambiguity, traceability candidates | PROPOSED |
 | RIMF-AI-003 | CAD & Geometry Intelligence | CAD metadata, meshes, drawings | Geometry features, assembly structure, semantic annotations | PROPOSED |
-| RIMF-AI-004 | Kinematics & Dynamics Analyzer | Robot description, frames, joints, inertias | FK/IK requests, Jacobian/singularity analysis, dynamic model checks | PROPOSED |
+| RIMF-AI-004 | Kinematics & Dynamics Analyzer | Robot description, frames, joints, inertias | Forward kinematics implemented; IK/Jacobian/dynamics remain future scope | REGISTERED — bounded FK subset |
 | RIMF-AI-005 | Motion & Task Planning Assistant | Start/goal states, scene, constraints | Candidate paths, task graphs, collision-check requests | PROPOSED |
 | RIMF-AI-006 | Vision & Spatial Perception | Images, depth, point clouds, calibration | Detection/segmentation/pose/scene graph with confidence and provenance | PROPOSED |
 | RIMF-AI-007 | Sensor Fusion & State Estimation | Time-synchronized sensor streams | State estimates, covariance, health and outlier flags | PROPOSED |
@@ -63,3 +63,6 @@ Every benchmark records dataset/version, split, environment, model/tool version,
 ## Safety and trust boundaries
 
 AI output is advisory until independently validated. No engine may directly issue motor commands, release a robot into operation, disable a guard, alter a safety PLC, energize a machine, flash firmware or publish a production change. Such actions require a separately authorized workflow and appropriate safety controls.
+
+
+The registered kinematics capability currently means the bounded URDF parser/forward-kinematics code is present. It does not mean inverse kinematics, Jacobian, dynamics, collision checking or a general robot-control engine is available.
