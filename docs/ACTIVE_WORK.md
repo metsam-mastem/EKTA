@@ -181,3 +181,11 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Plugin generation preflight on 2026-12-11 was BLOCKED by insufficient integration credits (reported USD 1.00 balance; USD 2.00 minimum). No audio was generated.
 - Verification: GitHub file creation/update responses confirm the branch writes; repository CI and local markdown/link validation have NOT RUN. No runtime adapter or commercial validation is claimed.
 - Next gate: inspect PR diff, run repository documentation checks/CI, then review rights and operational boundaries before considering merge.
+
+
+### Sonic Production Lab — contract and registry increment
+
+- Added `schemas/sonic-asset-record.schema.json` and `schemas/sonic-provider-adapter.schema.json`.
+- Added asset registry operating rules, planning fixture, provider manifest fixture, acceptance-test matrix and runtime implementation plan.
+- Corrected the planning fixture so it does not claim that generated audio or an artifact checksum exists.
+- Provider adapter remains RESEARCH / manual UI only; paid calls require explicit approval. Runtime implementation and schema test execution remain NOT RUN.
