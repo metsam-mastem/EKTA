@@ -159,7 +159,8 @@ Every metric must state its denominator, source revision, filters, exclusions an
 | Activity | Status | Evidence |
 |---|---|---|
 | GitHub repository and open PR inspection | PASS | Live repository metadata and PR search |
-| Taxonomy registry entry counts | PASS | Direct inspection of four canonical YAML registries |
+| Taxonomy registry entry counts | PASS | Direct inspection of canonical YAML registries |
+| Domain-to-territory mapping completeness validator and regression test | NOT RUN | Implemented in `tools/validate_docs.py` and `tests/test_tools.py`; exact-head CI pending |
 | Search coverage inspection | PASS | `runtime/ekta_runtime/search.py`, `docs/REPOSITORY_COVERAGE.md` |
 | Graph resolution defect inspection | PASS | `runtime/ekta_runtime/graph.py` |
 | Alias collision regression tests authored | NOT RUN | Added to `tests/test_tools.py`; exact-head CI pending |
