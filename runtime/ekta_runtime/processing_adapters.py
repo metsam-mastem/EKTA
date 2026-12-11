@@ -76,7 +76,7 @@ def _normalize_text(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold()
     value = value.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
     value = "".join(char for char in value if not unicodedata.combining(char))
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 class TextNormalizationAdapter:
