@@ -529,10 +529,14 @@
         "analysis_report"
       ],
       "execution_mode": "deterministic",
-      "maturity": "PROPOSED",
+      "maturity": "PARTIAL",
       "implementation": {
-        "status": "NOT_IMPLEMENTED",
-        "modules": []
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/analytics.py",
+          "tools/analyze_repository.py",
+          "tests/test_analytics.py"
+        ]
       },
       "risk_class": "LOW",
       "dependencies": [],
