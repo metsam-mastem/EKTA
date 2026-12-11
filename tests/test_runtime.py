@@ -63,7 +63,7 @@ class RuntimeRepositoryTests(unittest.TestCase):
             knowledge_types=(),
             aliases=(),
             source_file="tests/fixtures/invalid-predicate.md",
-            body="## Relationships\\n- UNKNOWN_RELATION: Missing Target\\n",
+            body="## Relationships\n- UNKNOWN_RELATION: Missing Target\n",
             metadata={},
         )
         graph = build_typed_graph([source], {"USES"})
