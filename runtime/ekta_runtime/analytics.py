@@ -45,6 +45,8 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
     root_counts: Counter[str] = Counter()
     extension_counts: Counter[str] = Counter()
     total_bytes = 0
+    tracked_file_count = 0
+    tracked_directory_path_count = 0
     missing_worktree_files = 0
     for relative in paths:
         path = root / relative
@@ -52,7 +54,10 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
         extension_counts[path.suffix.casefold() or "[no_extension]"] += 1
         try:
             if path.is_file():
+                tracked_file_count += 1
                 total_bytes += path.stat().st_size
+            elif path.is_dir():
+                tracked_directory_path_count += 1
             else:
                 missing_worktree_files += 1
         except OSError:
@@ -60,7 +65,9 @@ def _tracked_file_inventory(root: Path) -> dict[str, Any]:
     return {
         "status": "AVAILABLE",
         "method": "git_ls_files",
-        "file_count": len(paths),
+        "path_count": len(paths),
+        "file_count": tracked_file_count,
+        "tracked_directory_path_count": tracked_directory_path_count,
         "total_worktree_bytes": total_bytes,
         "by_root": _counts(root_counts),
         "by_extension": _counts(extension_counts),
@@ -188,7 +195,9 @@ def analyze_repository(root: Path, source_revision: str | None = None) -> dict[s
             "alias_collision_count": len(alias_collisions),
             "unmapped_domain_count": len(unmapped_domains),
             "isolated_graph_node_count": len(isolated_ids),
+            "tracked_path_count": tracked_inventory["path_count"],
             "tracked_file_count": tracked_inventory["file_count"],
+            "tracked_directory_path_count": tracked_inventory["tracked_directory_path_count"],
             "tracked_worktree_bytes": tracked_inventory["total_worktree_bytes"],
             "duplicate_concept_id_count": len(duplicate_concept_ids),
             "dangling_graph_source_count": len(dangling_source_ids),
