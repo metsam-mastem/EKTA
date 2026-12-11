@@ -317,6 +317,17 @@ context_frame:
 | P5 — Freshness & Impact | پایش تغییر و تحلیل اثر | آزمون invalidation و dependency propagation |
 | P6 — Runtime Integration | API/UI فقط پس از اثبات نیاز و قرارداد | مجوز، ممیزی، کنترل خطا و مستندات کاربر |
 
+## 13.1 وضعیت پیاده‌سازی قرارداد نسخه 0.1
+
+اجزای زیر اکنون در مخزن موجودند:
+
+- [JSON Schema قرارداد Context Frame](../../schemas/darbast-context-frame.schema.json)
+- [نمونه Context Frame](../../examples/darbast/context-frame.example.json)
+- [اعتبارسنج مستقل قرارداد و قیود زمانی](../../tools/validate_darbast.py)
+- [آزمون‌های قرارداد و قیود معنایی](../../tests/test_darbast_schema.py)
+
+دامنه فعلی فقط اعتبارسنجی ساختاری و چند قید زمانی پایه است. Resolver، Composer، Change Impact Analyzer، ذخیره‌سازی تاریخچه، تشخیص تعارض بین رکوردها و همگام‌سازی خودکار هنوز پیاده‌سازی نشده‌اند. وجود Schema به‌معنای فعال بودن موتور زمینه نیست.
+
 ## 14. معیارهای پذیرش معماری
 
 - [ ] DARBAST به‌عنوان چارچوب عرضی EKTA ثبت شده و مالکیت داده‌های موجود را جابه‌جا نمی‌کند.
