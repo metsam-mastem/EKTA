@@ -31,6 +31,12 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [Project manifest](project.json)
 - [Model registry](registries/models.json)
 - [Agent catalog](registries/agents.json)
+- [OpenAPI contract](contracts/openapi.yaml)
+- [Creative task schema](../../schemas/creative-studio-task.schema.json)
+- [Engine adapter schema](../../schemas/creative-studio-adapter.schema.json)
+- [Project schema](../../schemas/creative-studio-project.schema.json)
+- [Model schema](../../schemas/creative-studio-model.schema.json)
+- [Media asset schema](../../schemas/creative-studio-media-asset.schema.json)
 
 ## Initial implementation boundary
 
