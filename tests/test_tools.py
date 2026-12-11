@@ -67,6 +67,8 @@ class EktaToolTests(unittest.TestCase):
             ["EKTA-CON-000101", "EKTA-CON-000102"],
         )
         self.assertEqual(graph["summary"]["ambiguous_edge_count"], 1)
+        self.assertEqual(graph["summary"]["unresolved_edge_count"], 1)
+        self.assertEqual(graph["summary"]["unresolved_target_count"], 0)
 
     def test_graph_reports_invalid_predicate_independently_of_target(self):
         record = ConceptRecord(
