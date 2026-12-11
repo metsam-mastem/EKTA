@@ -165,7 +165,7 @@ Passing this gate does not establish product-market fit, production readiness, o
 
 ## 12. Current status
 
-Prototype source: **IMPLEMENTED**.\nFocused isolated local harness: **8/8 PASS** for the test harness copy; this is not repository CI evidence.\nExact repository test execution and latest-head CI: **NOT RUN**.\nFull UHCS acceptance contract: **NOT RUN / PARTIAL IMPLEMENTATION**.  
+Prototype source: **IMPLEMENTED**.\nFocused isolated local harness: **8/8 PASS** for the test harness copy.\nRepository CI run **48733950382: SUCCESS** on revision `62d8c426bb6fbcc146171d3ff6b3f4e0ad8c3153`; unit/runtime tests, pytest integration/adapter tests and documentation validation completed successfully. This result is revision-bound and does not validate unimplemented UHCS acceptance criteria.\nFull UHCS acceptance contract: **NOT RUN / PARTIAL IMPLEMENTATION**.  
 Customer validation: **NOT RUN**.  
 Hardware acceleration adapters: **OUT OF SCOPE**.  
 Product approval: **PENDING EVIDENCE**.
