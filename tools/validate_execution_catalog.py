@@ -1,7 +1,6 @@
-"""Validate EKTA's machine-readable executable capability catalog.
+"""Validate EKTA's executable capability catalog against its schema and repository state.
 
-This validator is intentionally read-only: it checks declarations and repository
-paths but never imports or executes catalog targets.
+This validator is read-only. It never imports or executes catalog targets.
 """
 from __future__ import annotations
 
@@ -10,13 +9,25 @@ import json
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, SchemaError
+
 ENTRY_STATUSES = {"PROPOSED", "RESEARCHED", "IMPLEMENTED", "VERIFIED", "VALIDATED", "NOT_RUN", "BLOCKED", "DEPRECATED"}
 VERIFICATION_STATUSES = {"PASS", "FAIL", "NOT RUN", "BLOCKED"}
 INTERFACE_KINDS = {"python-module", "python-cli", "http-api", "shell-command", "manual-procedure", "hardware-procedure"}
 
 
 def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
+    root = root.resolve()
     errors: list[dict[str, str]] = []
+    schema_path = root / "schemas" / "execution-capability-catalog.schema.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+    except (OSError, json.JSONDecodeError, SchemaError) as exc:
+        return {"status": "FAIL", "entry_count": 0, "errors": [
+            {"code": "schema_read_error", "message": str(exc)}
+        ]}
+
     try:
         payload = json.loads(catalog_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -28,6 +39,14 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         return {"status": "FAIL", "entry_count": 0, "errors": [
             {"code": "invalid_catalog", "message": "Catalog root must be a JSON object"}
         ]}
+
+    schema_validator = Draft202012Validator(schema)
+    for error in sorted(schema_validator.iter_errors(payload), key=lambda item: list(item.absolute_path)):
+        location = ".".join(str(part) for part in error.absolute_path) or "$"
+        errors.append({
+            "code": "schema_validation",
+            "message": f"{location}: {error.message}",
+        })
 
     if not payload.get("catalog_version") or not payload.get("catalog_id"):
         errors.append({"code": "missing_catalog_identity", "message": "catalog_version and catalog_id are required"})
@@ -62,7 +81,7 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
         implementation = entry.get("implementation")
         if isinstance(implementation, str) and implementation.strip():
             candidate = (root / implementation).resolve()
-            if not candidate.is_relative_to(root.resolve()):
+            if not candidate.is_relative_to(root):
                 errors.append({"code": "unsafe_path", "message": f"{prefix}.implementation escapes repository root"})
             elif not candidate.is_file():
                 errors.append({"code": "missing_implementation", "message": f"Implementation file not found: {implementation}"})
