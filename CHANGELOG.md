@@ -107,3 +107,10 @@
 - Added the evidence-governed Invention Factory portfolio, 12-record catalog, schema, research register, experiment governance and provenance policy.
 - Added read-only catalog API and responsive Persian portfolio explorer; integrated navigation with EKTA Atlas and World.
 - Existing canonical knowledge, EKTA World, KAI Companion and Agent Ecosystem sections are preserved. Validation is pending GitHub Actions on this integration commit.
+
+
+## Unreleased — Telegram Connector 0.1 — EKTA integration
+
+- Added a local-first Telegram Bot API client with environment-only token loading, deterministic response handling, and explicit outbound-message approval guard.
+- Added Persian Termux setup guidance and mocked unit tests; no live bot token or provider round-trip is included.
+- Long-poll network timeout now exceeds the Telegram server polling timeout by a safety margin.

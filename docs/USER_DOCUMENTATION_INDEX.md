@@ -158,3 +158,13 @@
 | عملیات و عیب‌یابی | [Operations](../projects/social-platform-connectors/OPERATIONS.md) |
 
 **وضعیت نسخه 0.3.0:** کانکتورهای Telegram و Instagram، Vault رمزنگاری‌شده AES-256-GCM، Approval Ledger یک‌بارمصرف و هسته OAuth برای Instagram Business Login اضافه شده‌اند. OAuth شامل state یک‌بارمصرف، تبادل authorization code، دریافت توکن بلندمدت و refresh دستی است. میزبانی callback و رابط مرورگر با برنامه میزبان است و در ESPC پیاده‌سازی نشده است. ارسال پیام Telegram به مجوز متصل به حساب، گیرنده و محتوای دقیق نیاز دارد. Instagram همچنان فقط خواندنی است. انتشار محتوا، Webhook، MCP و REST service هنوز پیاده‌سازی نشده‌اند. آزمون واقعی حساب‌های ارائه‌دهنده NOT RUN است؛ اجرای CI نیز PASS نشده و نیازمند بررسی GitHub Actions است.
+
+
+## Telegram Connector 0.1
+
+برای اتصال محلی EKTA به Telegram Bot API، دریافت Updateها و ارسال پیام با قفل تأیید صریح:
+
+- [معماری، مرزهای امنیتی و وضعیت قابلیت‌ها](integrations/TELEGRAM_CONNECTOR/README.md)
+- [راهنمای فارسی نصب و استفاده در Termux](integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md)
+
+توکن فقط از متغیر محیطی خوانده می‌شود؛ هرگز آن را در مخزن یا گزارش‌ها ذخیره نکنید. اتصال زنده تا زمان پیکربندی امن توکن توسط کاربر اجرا نشده است.
