@@ -1,0 +1,10 @@
+{
+  "adapter_id":"elevenlabs-music-maker","version":"0.1.0","provider":"ElevenLabs","status":"RESEARCH",
+  "capabilities":["PROMPT_GENERATION","COMPOSITION_PLAN","VOCALS","INSTRUMENTAL","AUDIO_REFERENCE","SECTION_EDIT","MP3_EXPORT","WAV_EXPORT"],
+  "execution":{"mode":"MANUAL_UI","network_required":true,"timeout_seconds":300,"model_allowlist":["music_v2_5"]},
+  "permissions":{"filesystem":"NONE","network":"PROVIDER_ONLY","secret_store":"NONE"},
+  "cost_control":{"may_incur_cost":true,"approval_required":true,"max_attempts_per_job":2},
+  "provenance_output":["provider","model_id","prompt","generation_timestamp","provider_job_id_if_available","returned_file_checksum"],
+  "unsupported_operations":["Autonomous publication","Automatic rights clearance","Unapproved paid retries"],
+  "documentation_url":"https://elevenlabs.io/docs/overview/capabilities/music"
+}

@@ -158,3 +158,8 @@ These are product directions, not claims of existing runtime implementation.
 ## 14. Maturity boundary
 
 This v0.1 package establishes domain architecture and coverage requirements only. It does not claim exhaustive content population, validated artistic theory, a complete source corpus, runtime/frontend features, physical studio qualification, conservation certification or commercial validation.
+
+
+## 15. Sonic Production Lab
+
+The additive [Sonic Production Lab](SONIC_PRODUCTION/README.md) defines an AI-assisted music and sound-asset workflow, provider-neutral architecture, prompt patterns, quality and rights gates, and a market-validation path. It reuses CAEA's sonic/music arts scope and EKTA's existing provenance and governance principles. The package is a documentation proposal; no automated provider adapter, audio runtime, commercial clearance or validated revenue is claimed.
