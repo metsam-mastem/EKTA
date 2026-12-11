@@ -39,11 +39,25 @@ def validate() -> list[str]:
     domain_items = load_yaml_file(ROOT / "taxonomy" / "domains.yml").get("domains", [])
     layer_items = load_yaml_file(ROOT / "taxonomy" / "layers.yml").get("layers", [])
     territory_items = load_yaml_file(ROOT / "taxonomy" / "territories.yml").get("territories", [])
+    knowledge_type_items = load_yaml_file(ROOT / "taxonomy" / "knowledge-types.yml").get("knowledge_types", [])
+    relation_items = load_yaml_file(ROOT / "taxonomy" / "relations.yml").get("relations", [])
     taxonomy = {
         "domains": {item["id"] for item in domain_items if isinstance(item, dict) and "id" in item},
         "layers": {item["id"] for item in layer_items if isinstance(item, dict) and "id" in item},
-        "knowledge_types": set(load_yaml_file(ROOT / "taxonomy" / "knowledge-types.yml").get("knowledge_types", [])),
+        "knowledge_types": set(knowledge_type_items),
     }
+
+    expected_counts = {
+        "operational domains": (len(domain_items), 28),
+        "engineering layers": (len(layer_items), 10),
+        "knowledge types": (len(knowledge_type_items), 30),
+        "relationship predicates": (len(relation_items), 20),
+    }
+    for registry_name, (actual, expected) in expected_counts.items():
+        if actual != expected:
+            errors.append(
+                f"taxonomy registry: expected {expected} {registry_name}, found {actual}"
+            )
 
     if len(territory_items) != 26:
         errors.append(f"taxonomy/territories.yml: expected exactly 26 approved territories, found {len(territory_items)}")
