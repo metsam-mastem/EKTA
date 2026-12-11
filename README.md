@@ -472,6 +472,10 @@ Configuration: **Deployment=LOCAL; Engine=MULTI; Scope=PERSONAL→COMMERCIAL**. 
 
 ## EKTA Studio — Engineering Knowledge & Creation Environment
 
+## Universal Workbench Integration Architecture (UWIA)
+
+For cross-domain workspace composition, reusable toolboxes, adapters, domain profiles and governed execution, see [Universal Workbench Integration Architecture](docs/UNIVERSAL_WORKBENCH/README.md). UWIA composes existing EKTA systems; it does not replace EKTA Studio, Plugin Orchestration or specialist projects.
+
 EKTA Studio is the additive workbench architecture for navigating and developing EKTA's knowledge, source code, engineering projects, designs, simulations and evidence. It preserves the existing Runtime, Workspace, taxonomy and project boundaries.
 
 - [EKTA Studio overview](docs/EKTA_STUDIO/README.md)
