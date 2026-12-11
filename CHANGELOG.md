@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — data and graph integrity (2026-12-11)
+
+- Corrected active taxonomy documentation to match the canonical registries: 26 territories, 28 operational domains, 10 layers, 30 knowledge types and 20 relation predicates.
+- Mapped the existing `identity-biometrics-forensics` domain to the `security-safety-resilience` territory without changing stable IDs.
+- Extended taxonomy validation to reject unmapped domains, malformed domain mappings and duplicate mappings within a territory.
+- Hardened typed graph identity resolution so shared aliases remain ambiguous instead of silently selecting the last concept.
+- Added independent predicate/target-resolution diagnostics while preserving the existing `unresolved_edge_count` compatibility meaning.
+- Added regression coverage for alias ambiguity, invalid predicates and complete domain-to-territory mapping.
+- Added a current-main data/graph integrity audit and explicit search/graph coverage limitations. Exact-head CI is pending.
+
 ## 0.2.0 — Search and Explore Workbench
 
 - Added unified deterministic search across concept identities and selected repository Markdown/YAML/JSON records.
