@@ -24,7 +24,7 @@ REQUIRED_IDS = {
 }
 EID_REQUIRED_IDS = {"case-search", "case-query", "case-status", "case-list", "case-detail", "class-list", "package-list"}
 CESA_REQUIRED_IDS = {"overview", "vectors", "units", "matrix", "bezier", "ray", "signal", "vector-run", "unit-run", "matrix-run", "bezier-run", "ray-run", "signal-run"}
-WORLD_REQUIRED_IDS = {"world-canvas", "area-title", "area-description", "enter-area", "search-area", "world-search-form", "search-results", "system-grid", "stat-edges"}
+WORLD_REQUIRED_IDS = {"world-canvas", "area-title", "area-description", "enter-area", "search-area", "world-search-form", "search-results", "system-grid", "stat-edges", "kai-avatar", "kai-sprite", "kai-state", "kai-message", "kai-form", "kai-input", "kai-guide", "kai-agent-mode", "kai-results"}
 INVENTIONS_REQUIRED_IDS = {"total-count", "active-count", "research-count", "catalog-state", "query", "kind-filter", "status-filter", "product-grid", "detail"}
 WORKSPACE_REQUIRED_IDS = {
     "onboarding", "health", "import", "editor", "backup", "docs",
