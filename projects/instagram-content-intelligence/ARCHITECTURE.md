@@ -90,3 +90,7 @@ No access-control bypass, private-account scraping, browser-session harvesting, 
 
 The PWA Share Target is designed for installation in Android Chrome from `http://127.0.0.1:8000/ici/` while the EKTA runtime runs on the same device. It captures the shared URL, not Instagram media. Share intake accepts bounded multipart or URL-encoded payloads and is restricted to loopback clients with same-origin checks. Android/browser version support and end-to-end device behavior require physical-device acceptance testing.
 
+## v0.4 media-file intake
+
+The `/ici/share-media` endpoint accepts URL-only or URL-plus-file multipart payloads. Media is restricted to JPEG, PNG, WebP, GIF, AVIF, MP4, WebM and QuickTime; request body is capped at 25 MiB, each file at 20 MiB, and file count at eight. Declared MIME values are checked against file signatures before storage. Assets receive SHA-256 identities and `USER_PROVIDED` provenance; receiving a file does not imply ownership or redistribution rights.
+

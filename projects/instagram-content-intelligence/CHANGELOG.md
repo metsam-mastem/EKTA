@@ -22,3 +22,11 @@
 - Added API and parser tests; physical Android share-sheet validation remains NOT RUN.
 - Documented the boundary between local MCP and remote ChatGPT connectivity.
 
+## 0.4.0 — 2026-12-11
+
+- Added bounded multipart Android media-file Share Target intake while preserving URL-only compatibility.
+- Added allowlisted MIME and file-signature checks, 25 MiB request cap, 20 MiB per-file cap and eight-file maximum.
+- Added server-generated asset IDs, SHA-256 metadata, byte-size checks and `USER_PROVIDED` provenance.
+- Added local asset download regression tests and updated PWA share-target manifest.
+- Physical Android acceptance and live Instagram provider validation remain NOT RUN.
+

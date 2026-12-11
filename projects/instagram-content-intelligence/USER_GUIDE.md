@@ -94,3 +94,15 @@ Tests use fake subprocess runners and do not contact Instagram. Live provider te
 
 The server is loopback-only for share intake. It rejects non-loopback clients and cross-origin requests. Keep the Termux runtime active while sharing. This step captures the URL only; media acquisition remains a separate operation requiring explicit approval. If EKTA-ICI is missing from Android's share sheet, open the PWA once after installation and verify the browser supports Web Share Target. Physical Android acceptance is NOT RUN.
 
+## v0.4 — Sharing media files with a URL
+
+The installed PWA accepts URL-only shares and, where the Android source supplies files, URL-plus-media shares. Supported formats: JPEG, PNG, WebP, GIF, AVIF, MP4, WebM and QuickTime. Maximum request size: 25 MiB; maximum per file: 20 MiB; maximum files: eight. Files are signature-checked and stored under the matching ICI record with SHA-256 and `USER_PROVIDED` provenance. The system does not fetch Instagram media automatically. A file shared by the user is not automatically licensed for redistribution.
+
+Run the focused tests:
+
+```bash
+python -m pytest tests/test_instagram_content_intake.py tests/test_instagram_content_acquisition.py tests/test_instagram_share_target.py tests/test_ici_media_share.py -q
+```
+
+Physical Android acceptance and real provider tests remain NOT RUN.
+

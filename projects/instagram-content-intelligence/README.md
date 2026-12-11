@@ -82,3 +82,9 @@ Open `http://127.0.0.1:8000/ici/` in Chrome on the same phone, install the PWA, 
 
 The PWA uses a loopback-only endpoint. Record inspection and asset download are restricted to loopback clients; asset downloads validate record identity, MIME type, file containment, byte size and SHA-256. Physical-device behavior and live Instagram access remain NOT RUN.
 
+## v0.4 — Optional media-file intake
+
+The Android Share Target now supports URL-only shares and multipart URL-plus-media shares. If Android supplies an image/video file together with the Instagram URL, supported media is stored under the local record's `assets/` directory and indexed with SHA-256. Accepted types are JPEG, PNG, WebP, GIF, AVIF, MP4, WebM and QuickTime. The request body is limited to 25 MiB, each file to 20 MiB and the file count to eight. Files are signature-checked; unsupported or mismatched content is rejected. Media received from the device is marked `USER_PROVIDED`; this does not establish ownership or redistribution permission.
+
+URL-only shares remain supported. Physical Android share-sheet behavior and live provider acquisition remain NOT RUN.
+

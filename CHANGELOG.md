@@ -130,3 +130,10 @@
 - Added a loopback-only Android PWA Share Target for local Instagram URL intake, with bounded payload parsing and explicit separation from media acquisition.
 - Added local record inspection and asset download with MIME, path-containment, size and SHA-256 checks.
 - Added parser/API regression tests and included them in the CI pytest suite. Physical Android share-sheet behavior and live Instagram provider access remain NOT RUN.
+
+
+## Unreleased — ICI v0.4 Android media Share Target
+
+- Added bounded URL-plus-media multipart intake with URL-only compatibility, allowlisted file signatures, per-file/request limits and SHA-256 asset metadata.
+- Added explicit USER_PROVIDED provenance and local asset retrieval tests. Received files are not treated as proof of ownership or redistribution rights.
+- Physical Android acceptance and live Instagram provider validation remain NOT RUN.
