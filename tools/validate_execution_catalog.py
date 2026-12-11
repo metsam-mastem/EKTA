@@ -1,7 +1,7 @@
 """Validate EKTA's machine-readable executable capability catalog.
 
-This validator is intentionally read-only: it checks declarations and repository
-paths but never imports or executes catalog targets.
+This validator is read-only: it validates declarations and repository paths but
+never imports or executes catalog targets.
 """
 from __future__ import annotations
 
@@ -10,9 +10,22 @@ import json
 from pathlib import Path
 from typing import Any
 
+import yaml
+from jsonschema import Draft202012Validator
+
 ENTRY_STATUSES = {"PROPOSED", "RESEARCHED", "IMPLEMENTED", "VERIFIED", "VALIDATED", "NOT_RUN", "BLOCKED", "DEPRECATED"}
 VERIFICATION_STATUSES = {"PASS", "FAIL", "NOT RUN", "BLOCKED"}
 INTERFACE_KINDS = {"python-module", "python-cli", "http-api", "shell-command", "manual-procedure", "hardware-procedure"}
+MAPPING_STATUSES = {"MAPPED", "PARTIAL", "UNMAPPED"}
+WRITE_MODES = {"local-file-write", "local-project-write"}
+
+
+def _load_taxonomy_ids(root: Path) -> tuple[set[str], set[str]]:
+    domains = yaml.safe_load((root / "taxonomy" / "domains.yml").read_text(encoding="utf-8"))
+    territories = yaml.safe_load((root / "taxonomy" / "territories.yml").read_text(encoding="utf-8"))
+    domain_ids = {item["id"] for item in domains.get("domains", []) if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    territory_ids = {item["id"] for item in territories.get("territories", []) if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    return domain_ids, territory_ids
 
 
 def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
@@ -20,14 +33,27 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
     try:
         payload = json.loads(catalog_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        return {"status": "FAIL", "entry_count": 0, "errors": [
-            {"code": "catalog_read_error", "message": str(exc)}
-        ]}
+        return {"status": "FAIL", "entry_count": 0, "errors": [{"code": "catalog_read_error", "message": str(exc)}]}
 
     if not isinstance(payload, dict):
-        return {"status": "FAIL", "entry_count": 0, "errors": [
-            {"code": "invalid_catalog", "message": "Catalog root must be a JSON object"}
-        ]}
+        return {"status": "FAIL", "entry_count": 0, "errors": [{"code": "invalid_catalog", "message": "Catalog root must be a JSON object"}]}
+
+    schema_path = root / "schemas" / "execution-capability-catalog.schema.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        schema_validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+        for error in schema_validator.iter_errors(payload):
+            location = "/".join(str(part) for part in error.absolute_path) or "$"
+            errors.append({"code": "schema_validation", "message": f"{location}: {error.message}"})
+    except (OSError, json.JSONDecodeError, Exception) as exc:
+        errors.append({"code": "schema_load_error", "message": str(exc)})
+
+    try:
+        canonical_domain_ids, canonical_territory_ids = _load_taxonomy_ids(root)
+    except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
+        canonical_domain_ids, canonical_territory_ids = set(), set()
+        errors.append({"code": "taxonomy_load_error", "message": str(exc)})
 
     if not payload.get("catalog_version") or not payload.get("catalog_id"):
         errors.append({"code": "missing_catalog_identity", "message": "catalog_version and catalog_id are required"})
@@ -58,6 +84,37 @@ def validate_catalog(root: Path, catalog_path: Path) -> dict[str, Any]:
 
         if entry.get("status") not in ENTRY_STATUSES:
             errors.append({"code": "invalid_status", "message": f"{prefix}.status is not an allowed lifecycle status"})
+
+        mapped_domains = entry.get("canonical_domain_ids", [])
+        mapped_territories = entry.get("canonical_territory_ids", [])
+        mapping_status = entry.get("mapping_status")
+        unmapped_scope = entry.get("unmapped_scope", [])
+        if not isinstance(mapped_domains, list) or not isinstance(mapped_territories, list) or not isinstance(unmapped_scope, list):
+            errors.append({"code": "invalid_taxonomy_mapping", "message": f"{prefix} taxonomy mappings and unmapped_scope must be arrays"})
+            mapped_domains, mapped_territories, unmapped_scope = [], [], []
+        unknown_domains = sorted(set(mapped_domains) - canonical_domain_ids)
+        unknown_territories = sorted(set(mapped_territories) - canonical_territory_ids)
+        if unknown_domains:
+            errors.append({"code": "unknown_canonical_domain", "message": f"{prefix} unknown canonical domain IDs: {unknown_domains}"})
+        if unknown_territories:
+            errors.append({"code": "unknown_canonical_territory", "message": f"{prefix} unknown canonical territory IDs: {unknown_territories}"})
+        has_mapping = bool(mapped_domains or mapped_territories)
+        if mapping_status not in MAPPING_STATUSES:
+            errors.append({"code": "invalid_mapping_status", "message": f"{prefix}.mapping_status is not allowed"})
+        elif mapping_status == "MAPPED" and (not has_mapping or unmapped_scope):
+            errors.append({"code": "invalid_mapping_status", "message": f"{prefix} MAPPED requires canonical IDs and no unmapped_scope"})
+        elif mapping_status == "PARTIAL" and (not has_mapping or not unmapped_scope):
+            errors.append({"code": "invalid_mapping_status", "message": f"{prefix} PARTIAL requires canonical IDs and explicit unmapped_scope"})
+        elif mapping_status == "UNMAPPED" and (has_mapping or not unmapped_scope):
+            errors.append({"code": "invalid_mapping_status", "message": f"{prefix} UNMAPPED requires no canonical IDs and explicit unmapped_scope"})
+
+        side_effects = entry.get("side_effects", [])
+        execution_mode = entry.get("execution_mode")
+        required_approval = entry.get("required_approval")
+        if side_effects and required_approval is not True:
+            errors.append({"code": "approval_required_for_side_effects", "message": f"{prefix} non-empty side_effects requires required_approval=true"})
+        if execution_mode in WRITE_MODES and required_approval is not True:
+            errors.append({"code": "approval_required_for_write_mode", "message": f"{prefix} {execution_mode} requires required_approval=true"})
 
         implementation = entry.get("implementation")
         if isinstance(implementation, str) and implementation.strip():
