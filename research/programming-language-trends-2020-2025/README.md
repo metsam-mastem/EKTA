@@ -176,13 +176,13 @@ No API key or paid data source is required by the documented public dataset work
 | Scope 2020–2025 | `VERIFIED` | User-approved scope in project conversation |
 | Official source repository identified | `VERIFIED` | github/innovationgraph README |
 | Dataset schema and metric definition inspected | `VERIFIED` | Upstream `docs/datasheet.md` |
-| Source CSV content retrieved for analysis | `BLOCKED` | GitHub file fetch returned empty content in this execution |
-| Q4 coverage and 2025 Q4 availability | `NOT_RUN` | Requires readable CSV snapshot |
-| Data aggregation and Top-10 ranking | `NOT_RUN` | Requires validated source data |
-| Animation source | `NOT_RUN` | Depends on validated CSV |
+| Source CSV content retrieved for analysis | `VERIFIED` | 190,246 rows parsed at pinned upstream revision |
+| Q4 coverage and 2025 Q4 availability | `VERIFIED` | All six Q4 snapshots present; coverage CSV committed |
+| Data aggregation and Top-10 ranking | `VERIFIED` | 1,744 full-series rows and 60 Top-10 rows committed |
+| Animation source | `COMMITTED / NOT RUN` | Renderer and FFprobe verifier committed |
 | MP4 render and QA | `NOT_RUN` | Depends on animation source |
 
-**No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to retrieve and pin the complete upstream CSV, then run DQ-001 through DQ-012 before creating any visualization.
+**No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to run the committed dataset and rendering scripts in a Python + FFmpeg runtime, then retain the verification report with the MP4.
 
 ## 10. References
 
