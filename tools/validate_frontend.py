@@ -23,7 +23,7 @@ REQUIRED_IDS = {
 }
 EID_REQUIRED_IDS = {"case-search", "case-query", "case-status", "case-list", "case-detail", "class-list", "package-list"}
 CESA_REQUIRED_IDS = {"overview", "vectors", "units", "matrix", "bezier", "ray", "signal", "vector-run", "unit-run", "matrix-run", "bezier-run", "ray-run", "signal-run"}
-WORLD_REQUIRED_IDS = {"world-canvas", "area-title", "area-description", "enter-area", "search-area", "world-search-form", "search-results"}
+WORLD_REQUIRED_IDS = {"world-canvas", "area-title", "area-description", "enter-area", "search-area", "world-search-form", "search-results", "kai-avatar", "kai-sprite", "kai-state", "kai-message", "kai-form", "kai-input", "kai-guide", "kai-agent-mode", "kai-results"}
 WORKSPACE_REQUIRED_IDS = {
     "onboarding", "health", "import", "editor", "backup", "docs",
     "start-check", "run-health", "import-file", "import-content", "stage-import",
