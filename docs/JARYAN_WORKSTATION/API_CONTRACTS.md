@@ -79,7 +79,7 @@ Caller-supplied `grants`, `approved`, `approval_token`, `shell`, `command` and u
 | 200 | Read or plan preview completed |
 | 400 | Invalid or forbidden request fields |
 | 404 | Unknown route |
-| 422 | Schema validation error (framework-level) |
+| — | Validation errors are normalized to HTTP 400 by the V0.1 API handler |
 | 500 | Unexpected internal error; response must not expose secrets |
 
 ## Versioning
