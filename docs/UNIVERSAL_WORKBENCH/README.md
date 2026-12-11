@@ -10,7 +10,7 @@
 
 UWIA defines a reusable architecture for composing professional workspaces and toolboxes across engineering, science, software, hardware, AI, data, design, manufacturing, creative production, services and business operations.
 
-It is an integration architecture, not a second application runtime. It reuses EKTA Studio, Universal LocalOS, Plugin Orchestration, existing domain systems, schemas, taxonomy, evidence and governance. It does not replace them or claim that all adapters and execution capabilities already exist.
+It is an integration architecture, not a second application runtime. It reuses EKTA Studio, Universal LocalOS (ULOS; PR #153 merged), Plugin Orchestration, existing domain systems, schemas, taxonomy, evidence and governance. It does not replace them or claim that all adapters and execution capabilities already exist.
 
 ## Core distinction
 
@@ -27,7 +27,7 @@ It is an integration architecture, not a second application runtime. It reuses E
 | Concern | Existing EKTA authority | UWIA role |
 |---|---|---|
 | User-facing engineering shell | EKTA Studio | Cross-domain composition contract |
-| Local-first personal workspace | Universal LocalOS (ULOS; PR #153 is draft and unmerged) | Lightweight local deployment target |
+| Local-first personal workspace | Universal LocalOS (ULOS; PR #153 merged) | Lightweight local deployment target |
 | Tool/plugin catalog and workflow planning | Plugin Orchestration | Reuse manifest and DAG control plane |
 | Project and task lifecycle | UPDS / PMCS / workstream orchestration | Reference existing project records |
 | Knowledge identity and taxonomy | Canonical EKTA registries | Reference only; no parallel taxonomy |
