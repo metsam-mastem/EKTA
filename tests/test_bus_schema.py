@@ -35,7 +35,7 @@ class BusInterfaceSchemaTests(unittest.TestCase):
 
     def test_non_uri_provenance_is_rejected(self):
         record = json.loads(EXAMPLE_PATH.read_text(encoding="utf-8"))
-        record["provenance"][0]["uri"] = "not-a-uri"
+        record["provenance"][0]["uri"] = "http://[invalid"
         self.assertTrue(list(self.validator.iter_errors(record)))
 
 
