@@ -70,6 +70,7 @@ EKTA remains the canonical engineering knowledge atlas. UPDS owns project-scoped
 | Base document schema, sample record and validator | IMPLEMENTED — CI verification pending |
 | Full registry service/API | NOT IMPLEMENTED |
 | Typed project traceability engine | NOT IMPLEMENTED |
+| PMCS project record schema and deterministic gate evaluator | IMPLEMENTED — exact-head CI pending |
 | Dashboard and project starter generator | NOT IMPLEMENTED |
 | Chat-independent repository handoff design | DOCUMENTED |
 | Clean-clone recovery drill and backup restore | NOT RUN |
