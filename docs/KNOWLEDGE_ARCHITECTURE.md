@@ -35,7 +35,7 @@ No duplicate IDs, dangling references, unknown taxonomy tags, unknown predicates
 
 ## Portfolio navigation layer — 26 engineering territories
 
-The product has 26 approved top-level engineering territories in `taxonomy/territories.yml`. These territories organize navigation and portfolio coverage; they are not a replacement for operational domain tags. The 25 entries in `taxonomy/domains.yml` are more granular classification values. Each territory declares its current `domain_ids` mapping, and a domain may map to more than one territory.
+The product has 26 approved top-level engineering territories in `taxonomy/territories.yml`. These territories organize navigation and portfolio coverage; they are not a replacement for operational domain tags. The 28 entries in `taxonomy/domains.yml` are more granular classification values. Each territory declares its current `domain_ids` mapping, and a domain may map to more than one territory.
 
 The remaining three classification axes are independent: engineering layer and knowledge type, alongside operational domain. Concepts may belong to several values on each axis. Territory membership is derived from the explicit registry mapping; empty mappings indicate a knowledge coverage gap, not an invented association.
 
