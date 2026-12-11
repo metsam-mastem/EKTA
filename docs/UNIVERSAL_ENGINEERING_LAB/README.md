@@ -1,7 +1,7 @@
 # Universal Engineering & Intelligence Laboratory (UEIL)
 
 **Version:** 0.1.0  
-**Status:** PROPOSED — architecture baseline; runtime implementation is not implied  
+**Status:** PARTIAL IMPLEMENTATION — architecture baseline and read-only catalog runtime; hardware execution integrations remain proposed  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
 **Deployment intent:** Local-first, offline-capable, networked and cloud-optional
 
@@ -65,6 +65,26 @@ Experience; Knowledge; Engineering; Compute; Device; Automation; Data; Connectiv
 | Air-gapped | Verified offline packages and controlled transfer media |
 
 Offline-capable does not mean every optional model or tool is bundled. Each deployment declares its dependency closure and offline coverage.
+
+## Current implementation boundary
+
+Implemented in this branch:
+- Draft 2020-12 device and capability schemas.
+- Validated, read-only capability and deployment-profile catalogs.
+- UEIL catalog repository integrated into the existing EKTA FastAPI application.
+- GET list/detail endpoints for capabilities and deployment profiles.
+- Automated schema, catalog, API, safety-default and navigation tests.
+
+Not implemented:
+- Hardware discovery or device drivers.
+- Instrument acquisition or calibration workflow.
+- CAD/EDA/CAE tool execution adapters.
+- Job scheduler, remote worker or cloud dispatch.
+- Autonomous agent execution or permission broker.
+- Firmware flashing, GPIO, robot motion or fabrication actuation.
+- Hardware-in-the-loop, physical safety certification or production deployment.
+
+The current branch CI validation passed on commit d928c3e94fd3c82841817d906d32e672b3839b90 (push run 2007). A later documentation revision must be revalidated independently.
 
 ## Status vocabulary
 
