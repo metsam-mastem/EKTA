@@ -42,7 +42,7 @@ class EktaToolTests(unittest.TestCase):
             record("EKTA-CON-000101", "Alpha Controller", aliases=("Controller",)),
             record("EKTA-CON-000102", "Beta Controller", aliases=("Controller",)),
             record("EKTA-CON-000103", "Control System", body=(
-                "## Relationships\\n- USES: Controller\\n"
+                "## Relationships\n- USES: Controller\n"
             )),
         ]
         graph = build_typed_graph(records, {"USES"})
@@ -79,7 +79,7 @@ class EktaToolTests(unittest.TestCase):
             knowledge_types=(),
             aliases=(),
             source_file="encyclopedia/concepts/source.md",
-            body="## Relationships\\n- UNKNOWN_RELATION: Known Concept\\n",
+            body="## Relationships\n- UNKNOWN_RELATION: Known Concept\n",
             metadata={},
         )
         graph = build_typed_graph([record, source], {"USES"})
