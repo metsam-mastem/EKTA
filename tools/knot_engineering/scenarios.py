@@ -41,6 +41,8 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
     failed_edges = scenario.get("failed_edges", [])
     if not isinstance(failed_nodes, list) or not isinstance(failed_edges, list):
         raise ValueError("failed_nodes and failed_edges must be arrays")
+    if any(not isinstance(item, str) for item in failed_nodes + failed_edges):
+        raise ValueError("failure references must be strings")
     if len(failed_nodes) != len(set(failed_nodes)) or len(failed_edges) != len(set(failed_edges)):
         raise ValueError("failure references must be unique")
     unknown_nodes = set(failed_nodes) - node_set
@@ -77,6 +79,11 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
     surviving_sources, after_reachable = reachable(active_nodes, set(failed_edges))
     baseline_set, after_set = set(baseline_reachable), set(after_reachable)
     unavailable = sorted(baseline_set - after_set)
+    lost_input_targets = {
+        edge["to"] for edge in edges
+        if edge["to"] in active_nodes
+        and (edge["id"] in set(failed_edges) or edge["from"] in set(failed_nodes))
+    }
 
     return {
         "scenario_id": str(scenario.get("scenario_id", "unnamed")),
@@ -88,6 +95,7 @@ def simulate_failure_scenario(graph: dict[str, Any], scenario: dict[str, Any]) -
         "reachable_nodes": after_reachable,
         "unavailable_nodes": unavailable,
         "newly_unreachable_nodes": sorted(set(unavailable) - set(failed_nodes)),
+        "nodes_with_lost_inputs": sorted(lost_input_targets),
         "baseline_unreachable_nodes": sorted(all_nodes - baseline_set),
         "execution_authorized": False,
         "probability_model_applied": False,
