@@ -35,6 +35,25 @@ class KnotTopologyTests(unittest.TestCase):
         self.assertIn(["ISOLATED"], result["weakly_connected_components"])
         self.assertIn("ISOLATED", result["unreachable_from_sources"])
 
+    def test_parallel_edges_are_not_reported_as_bridges(self):
+        graph = {
+            "nodes": [{"id": "A"}, {"id": "B"}],
+            "edges": [
+                {"id": "E1", "from": "A", "to": "B"},
+                {"id": "E2", "from": "A", "to": "B"},
+            ],
+        }
+        result = analyze_topology(graph)
+        self.assertEqual(result["bridge_edges"], [])
+        self.assertEqual(result["articulation_points"], [])
+
+    def test_single_edge_is_a_bridge(self):
+        graph = {
+            "nodes": [{"id": "A"}, {"id": "B"}],
+            "edges": [{"id": "E1", "from": "A", "to": "B"}],
+        }
+        self.assertEqual(analyze_topology(graph)["bridge_edges"], [["A", "B"]])
+
     def test_metrics_never_authorize_execution(self):
         self.assertFalse(analyze_topology(self.fixture)["execution_authorized"])
 
