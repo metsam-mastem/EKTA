@@ -30,7 +30,9 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 - [Data schema](../../schemas/knot-system.schema.json)
 - [Example graph](../../examples/knot-engineering/parallel-agent-workflow.json)
 - [Read-only validator](../../tools/knot_engineering/validate.py)
-- [Topology analyzer](../../tools/knot_engineering/topology.py)\n- [Failure scenario analyzer](../../tools/knot_engineering/scenarios.py)\n- [Failure scenario tests](../../tests/knot_engineering/test_scenarios.py)
+- [Topology analyzer](../../tools/knot_engineering/topology.py)
+- [Failure scenario analyzer](../../tools/knot_engineering/scenarios.py)
+- [Failure scenario tests](../../tests/knot_engineering/test_scenarios.py)
 - [Validator tests](../../tests/knot_engineering/test_validate.py)
 - [Topology tests](../../tests/knot_engineering/test_topology.py)
 
@@ -41,7 +43,8 @@ Physical climbing safety, load ratings and knot selection remain outside softwar
 | JSON data contract | PROPOSED |
 | Example topology | PROPOSED |
 | Structural validator | IMPLEMENTED in source; execution NOT_RUN |
-| Deterministic topology metrics | IMPLEMENTED in source; execution NOT_RUN |\n| Structural failure scenario analysis | IMPLEMENTED in source; execution NOT_RUN |
+| Deterministic topology metrics | IMPLEMENTED in source; execution NOT_RUN |
+| Structural failure scenario analysis | IMPLEMENTED in source; execution NOT_RUN |
 | Visual editor / simulator / code generation | NOT_IMPLEMENTED |
 | Physical knot evidence catalog | RESEARCH_REQUIRED |
 
