@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
+sys.path.insert(0, str(ROOT / "tools"))
+from validate_frontend import validate_frontend
 from fastapi.testclient import TestClient
 from ekta_runtime.api import app
 
@@ -30,6 +32,14 @@ class JaryanBrowserRuntimeTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("jbr-shell-v0.1.0", response.text)
         self.assertEqual(response.headers.get("service-worker-allowed"), "/jbr/")
+
+    def test_jbr_frontend_structure_and_javascript(self):
+        errors = validate_frontend(
+            ROOT / "runtime" / "web" / "jbr" / "index.html",
+            require_node=False,
+            required_ids={"address", "navigate", "repoUrl", "connectRepo", "aiBase", "aiModel", "sendChat", "pluginList", "planWorkflow"},
+        )
+        self.assertEqual(errors, [])
 
     def test_jbr_does_not_replace_plugin_plan_only_contract(self):
         response = self.client.get("/api/v1/plugins")
