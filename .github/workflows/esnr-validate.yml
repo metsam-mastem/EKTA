@@ -74,18 +74,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git grep -n -I -E '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----|^[[:space:]]*PrivateKey[[:space:]]*=' -- ':!*.md' ':!*.lock'; then
+          if git grep -n -I -E \
+            -e '-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----' \
+            -e '^[[:space:]]*PrivateKey[[:space:]]*=' \
+            -- ':!*.md' ':!*.lock'; then
             echo "::error::Potential private-key material found in tracked non-document files"
             exit 1
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then
+              echo "::error::Secret scan failed with git grep exit code $result"
+              exit "$result"
+            fi
           fi
           echo "No private-key pattern detected in tracked non-document files"
 
-      - name: Verify no cloud mutation credentials are configured in workflow
+      - name: Verify validation workflow remains read-only
         shell: bash
         run: |
           set -euo pipefail
-          if grep -nE 'terraform apply|oci .* create|aws .* create|az .* create' .github/workflows/esnr-validate.yml; then
+          if grep -nE '^[[:space:]]+(terraform apply|oci [^[:space:]]+ create|aws [^[:space:]]+ create|az [^[:space:]]+ create)([[:space:]]|$)' .github/workflows/esnr-validate.yml; then
             echo "::error::Validation workflow must remain non-mutating"
             exit 1
           fi
-          echo "Workflow contains no infrastructure apply/create command"
+          if grep -nE '\$\{\{[[:space:]]*secrets\.|id-token:[[:space:]]*write' .github/workflows/esnr-validate.yml; then
+            echo "::error::Validation workflow must not request cloud credentials"
+            exit 1
+          fi
+          echo "Workflow is read-only and has no cloud credential reference"
