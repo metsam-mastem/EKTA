@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/toolbox.schema.json",
+  "title": "EKTA Toolbox Descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "toolbox_id",
+    "version",
+    "name",
+    "status",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "toolbox_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,100}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "available",
+        "deprecated",
+        "blocked"
+      ]
+    },
+    "domain_profile_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plugin_id",
+          "requirement"
+        ],
+        "properties": {
+          "plugin_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{2,79}$"
+          },
+          "version_range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "requirement": {
+            "enum": [
+              "required",
+              "optional",
+              "alternative"
+            ]
+          },
+          "alternative_group": {
+            "type": "string"
+          },
+          "capability_ceiling": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "DISCOVER",
+                "INSPECT",
+                "VIEW",
+                "IMPORT",
+                "EXPORT",
+                "EDIT",
+                "BUILD",
+                "SIMULATE",
+                "TEST",
+                "FLASH",
+                "DEVICE_CONTROL",
+                "MEASURE",
+                "PUBLISH"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workspace_schema": {
+          "type": "string"
+        },
+        "workflow_schema": {
+          "type": "string"
+        },
+        "runtime_ranges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license_policy": {
+      "enum": [
+        "inherit_plugin_license",
+        "review_required",
+        "restricted"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_repository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "maintainer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
