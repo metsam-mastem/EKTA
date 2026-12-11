@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/uapge-app-brief.schema.json",
+  "title": "UAPGE Application Brief",
+  "description": "Normalized, tool-neutral input contract for human and AI application requests. It describes intent and does not authorize execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "name",
+    "app_type",
+    "targets",
+    "features",
+    "policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^UAPGE-[A-Z0-9][A-Z0-9-]{2,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "app_type": {
+      "type": "string",
+      "enum": [
+        "website",
+        "web_app",
+        "pwa",
+        "android_app",
+        "ios_app",
+        "desktop_app",
+        "api_service",
+        "cross_platform"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "web-html",
+          "pwa",
+          "android-apk",
+          "windows-exe",
+          "zip-bundle",
+          "portable"
+        ]
+      }
+    },
+    "features": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "ui_locale": {
+      "type": "string",
+      "default": "fa-IR"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "ltr",
+        "rtl",
+        "auto"
+      ],
+      "default": "auto"
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        "responsive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_mode": {
+      "type": "string",
+      "enum": [
+        "local-first",
+        "hybrid",
+        "cloud"
+      ],
+      "default": "local-first"
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network_access",
+        "execute_generated_code",
+        "overwrite_existing",
+        "signing",
+        "install",
+        "publish"
+      ],
+      "properties": {
+        "network_access": {
+          "type": "boolean",
+          "const": false
+        },
+        "execute_generated_code": {
+          "type": "boolean",
+          "const": false
+        },
+        "overwrite_existing": {
+          "type": "boolean",
+          "const": false
+        },
+        "signing": {
+          "type": "string",
+          "const": "approval-required"
+        },
+        "install": {
+          "type": "string",
+          "const": "approval-required"
+        },
+        "publish": {
+          "type": "string",
+          "const": "approval-required"
+        }
+      }
+    }
+  }
+}
