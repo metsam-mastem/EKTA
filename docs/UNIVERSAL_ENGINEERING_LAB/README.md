@@ -73,6 +73,7 @@ Use PROPOSED, RESEARCHED, CONTRACTED, IMPLEMENTED, VALIDATED, NOT_RUN, BLOCKED a
 ## Navigation
 
 - [Architecture](ARCHITECTURE.md)
+- [Read-only API contract](API_CONTRACT.md)
 - [Integration crosswalk](INTEGRATION_CROSSWALK.md)
 - [Capability model](CAPABILITY_MODEL.md)
 - [Deployment topologies](DEPLOYMENT_TOPOLOGIES.md)
