@@ -1,0 +1,30 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+
+from ekta_runtime.analytics import analyze_repository
+
+
+class RepositoryAnalyticsTests(unittest.TestCase):
+    def test_repository_analytics_reports_registry_and_projection_counts(self):
+        report = analyze_repository(ROOT, "test-revision")
+        self.assertEqual(report["source_revision"], "test-revision")
+        self.assertEqual(report["taxonomy"]["territory_count"], 26)
+        self.assertEqual(report["taxonomy"]["domain_count"], 28)
+        self.assertEqual(report["taxonomy"]["layer_count"], 10)
+        self.assertEqual(report["taxonomy"]["knowledge_type_count"], 30)
+        self.assertEqual(report["taxonomy"]["domains_without_territory"], [])
+        self.assertEqual(
+            report["summary"]["graph_node_count"],
+            report["summary"]["concept_count"],
+        )
+        self.assertIn("ambiguous_edge_count", report["graph_integrity"])
+        self.assertIn("alias_collisions", report["graph_integrity"])
+        self.assertIn("coverage_note", report["document_coverage"])
+
+
+if __name__ == "__main__":
+    unittest.main()
