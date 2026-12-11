@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "id": "EKTA-CTX-000001",
+  "revision": "0.1.0",
+  "status": "PROPOSED",
+  "subject": {
+    "entity_id": "EKTA-ARCH-DARBAST-0001",
+    "entity_type": "architecture-document",
+    "revision_ref": null
+  },
+  "purpose": {
+    "objective": "Describe applicability conditions for the DARBAST architecture specification.",
+    "use_case": "architecture-review"
+  },
+  "scope": {
+    "includes": [
+      "DARBAST context frame contract"
+    ],
+    "excludes": [
+      "runtime context resolution",
+      "automated context mutation"
+    ],
+    "unknowns": [
+      "canonical entity registry binding"
+    ]
+  },
+  "dimensions": {
+    "temporal": {
+      "valid_from": "2026-12-11T00:00:00Z",
+      "valid_to": null,
+      "recorded_at": "2026-12-11T00:00:00Z",
+      "source_revision": null
+    },
+    "epistemic": {
+      "state": "UNKNOWN",
+      "evidence_refs": []
+    }
+  },
+  "meta_context": {
+    "selection_policy": null,
+    "method": null,
+    "assumptions": [],
+    "exclusions": [],
+    "uncertainty": [
+      "No runtime behavior is implemented by this record."
+    ],
+    "review_policy": {
+      "trigger": "architecture-review"
+    }
+  },
+  "evidence": {
+    "source_refs": [],
+    "evidence_refs": [],
+    "claim_refs": []
+  },
+  "dependencies": [],
+  "change_triggers": [
+    "source-revision-change",
+    "scope-change"
+  ],
+  "supersedes": [],
+  "audit": {
+    "created_by": null,
+    "reviewed_by": [],
+    "source_revision": null
+  }
+}
