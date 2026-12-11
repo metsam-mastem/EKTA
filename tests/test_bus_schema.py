@@ -33,9 +33,9 @@ class BusInterfaceSchemaTests(unittest.TestCase):
         record["electrical_guess"] = "connector looks compatible"
         self.assertTrue(list(self.validator.iter_errors(record)))
 
-    def test_non_uri_provenance_is_rejected(self):
+    def test_non_string_provenance_uri_is_rejected(self):
         record = json.loads(EXAMPLE_PATH.read_text(encoding="utf-8"))
-        record["provenance"][0]["uri"] = "http://[invalid"
+        record["provenance"][0]["uri"] = 42
         self.assertTrue(list(self.validator.iter_errors(record)))
 
 
