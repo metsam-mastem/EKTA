@@ -1,0 +1,26 @@
+project_id: JWSTN
+name: JARYAN Workstation
+version: 0.1.0
+status: MVP_FOUNDATION
+host_repository: metsam-mastem/EKTA
+project_root: projects/jaryan-workstation
+runtime: local-first
+delivery_targets:
+  - repository
+  - android-app
+  - web-app
+  - linux-runtime
+  - os-track
+os_track: parallel
+initial_device:
+  model: 2312DRA50G
+  codename: garnet
+  architecture: arm64-v8a
+  android_api: 36
+safety:
+  device_mutation_allowed: false
+  bootloader_unlock_allowed: false
+  wipe_allowed: false
+  flash_allowed: false
+  partition_write_allowed: false
+status_policy: [PROPOSED, IMPLEMENTED, TESTED, VALIDATED, RELEASED, NOT_RUN, BLOCKED]
