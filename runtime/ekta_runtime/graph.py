@@ -7,11 +7,11 @@ from typing import Any
 
 from .content import ConceptRecord
 
-RELATION_LINE = re.compile(r"^\\s*-\\s*([A-Z][A-Z0-9_]*):\\s*(.+?)\\s*$")
+RELATION_LINE = re.compile(r"^\s*-\s*([A-Z][A-Z0-9_]*):\s*(.+?)\s*$")
 
 
 def _key(value: str) -> str:
-    return re.sub(r"\\s+", " ", value.strip()).casefold()
+    return re.sub(r"\s+", " ", value.strip()).casefold()
 
 
 def extract_relationships(body: str) -> list[tuple[str, str]]:
@@ -31,8 +31,8 @@ def extract_relationships(body: str) -> list[tuple[str, str]]:
 
 
 def build_graph(records: list[ConceptRecord], relation_registry: set[str]) -> dict[str, Any]:
-    # Keep every matching identity. A plain dict silently let the last alias
-    # overwrite earlier records and could connect an edge to the wrong node.
+    # Preserve all identities for a normalized label; never silently choose
+    # the last record when aliases collide.
     by_name: dict[str, set[str]] = defaultdict(set)
     for record in records:
         for label in (record.canonical_name, *record.aliases, record.id):
