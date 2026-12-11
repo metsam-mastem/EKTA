@@ -3,7 +3,7 @@
 **Document ID:** EKTA-ORCH-COORD-2026-12-11  
 **Status:** PROPOSED — operational integration snapshot  
 **Repository:** `metsam-mastem/EKTA`  
-**Inspected main:** `5d81505216996f6a2f2e46d3d20f1f0e44850c1f`  
+**Inspected main:** `7159ec14ac51b6565bc111c7fda3caed1712ccdd`  
 **Snapshot:** 2026-12-11 03:45 UTC
 
 ## 1. Integration objective
@@ -32,6 +32,7 @@ The following PRs are merged into main and are part of accepted repository histo
 | PR | Integrated scope |
 |---|---|
 | #93 | Engineering Fabric integration-contract foundation |
+| #95 | Commercial adjudication and remediation | MERGED. Evidence-scoped readiness assessment and remediation register are integrated; this is not a production or market certification. |
 | #94 | CI security hardening and evidence-scoped adversarial assessment |
 | #96 | Universal Engineering & Intelligence Laboratory (UEIL) |
 | #97 | Smart building automation atlas |
@@ -55,7 +56,7 @@ Snapshot observed from GitHub on 2026-12-11. Re-fetch metadata, exact head, base
 | PR | Scope | State and required action |
 |---|---|---|
 | #7 | Concept-series archive intake | DRAFT / BLOCKED. Archive transfer is incomplete; provenance/license review, hash verification, schema/taxonomy validation, relationship resolution and canonical ID collision reconciliation remain required. Do not merge. |
-| #95 | Commercial adjudication and remediation | OPEN / NON-DRAFT. Recorded CI passed, but base is stale and mergeability is false. Reconcile its README navigation change against current main, then re-run CI. |
+
 | #107 | Scientific & Engineering Systems Atlas | OPEN / DRAFT. Strict-reference label was corrected and previous branch validation passed. Branch was reconciled with main; require exact integrated-head CI and review before merge. |
 | #109 | Integration coordination baseline | OPEN / DRAFT. This PR refreshes the snapshot after the merged integration set. Require exact-head validation before merge. |
 
@@ -124,10 +125,10 @@ Repository-wide coherence remains **IN PROGRESS**. No claim of complete corpus c
 
 ## 10. Evidence snapshot
 
-- Main revision inspected: `5d81505216996f6a2f2e46d3d20f1f0e44850c1f`.
-- Merged PRs in this integration wave: #93, #94, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #111.
-- Open PRs: #7, #95, #107, #109.
+- Main revision inspected: `7159ec14ac51b6565bc111c7fda3caed1712ccdd`.
+- Merged PRs in this integration wave: #93, #94, #95, #96, #97, #99, #100, #101, #102, #103, #104, #105, #106, #108, #111.
+- Open PRs: #7, #107, #109.
 - Closed, not merged duplicate candidate: #98; preserve its history and do not reintroduce its VIA content.
-- Mainline CI after #106 passed; validation after the latest EDPA merge was running at the time of this snapshot.
+- Mainline CI after #108 passed on run `48708100538`; #95 then merged cleanly onto the same mainline.
 - Previous exact-head CI for #95 and #107 passed before their mainline reconciliation. Re-run after reconciliation.
 - This document is a coordination projection; individual subsystem specifications and canonical registries remain authoritative.
