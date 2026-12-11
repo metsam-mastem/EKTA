@@ -25,7 +25,13 @@
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </div>
     <aside class="side-panel">
-      <section class="avatar-card"><div class="avatar-pixel" aria-hidden="true"><span>✦</span></div><div><b>Explorer-01</b><small>Hybrid Explorer · EKTA Citizen</small><span class="level">LEVEL 01 · LOCAL SESSION</span></div></section>
+      <section class="avatar-card kai-avatar" id="kai-avatar"><img src="/assets/ekta-mascot.svg" alt="KAI, راهنمای EKTA" class="kai-sprite" id="kai-sprite"><div class="kai-identity"><b>KAI <span>COMPANION</span></b><small>Knowledge Atlas Interface</small><span class="level" id="kai-state">حالت: آماده کاوش</span></div></section>
+      <section class="kai-panel" aria-label="راهنمای KAI">
+        <div class="kai-message" id="kai-message" aria-live="polite">سلام! من KAI هستم. یک منطقه را انتخاب کن تا مسیر و قابلیت‌هایش را برایت توضیح بدهم.</div>
+        <form id="kai-form" class="kai-form"><input id="kai-input" type="text" maxlength="240" placeholder="از KAI بپرس یا موضوعی جست‌وجو کن…" aria-label="پیام به KAI"><button type="submit" aria-label="ارسال به KAI">↑</button></form>
+        <div class="kai-tools"><button type="button" id="kai-guide">راهنمای این منطقه</button><span id="kai-agent-mode">Agent mode · PLAN ONLY</span></div>
+        <div id="kai-results" class="kai-results" hidden></div>
+      </section>
       <section class="panel-section"><div class="section-title"><span>مکان انتخاب‌شده</span><span class="status-pill" id="area-status">LIVE</span></div><h2 id="area-title">Nexus Plaza</h2><p id="area-description">به جهان EKTA خوش آمدی. یک ساختمان را انتخاب کن.</p><div class="area-actions"><button id="enter-area" class="primary-button">ورود به منطقه ↗</button><button id="search-area" class="secondary-button">جست‌وجو در دانش</button></div></section>
       <section class="panel-section"><div class="section-title"><span>ماموریت‌های کاوش</span><small id="mission-count">۰ / ۳</small></div><div class="mission-list"><label><input type="checkbox" data-mission="library"> کتابخانه دانش را کشف کن</label><label><input type="checkbox" data-mission="electronics"> وارد آزمایشگاه الکترونیک شو</label><label><input type="checkbox" data-mission="graph"> گره‌گاه دانش را پیدا کن</label></div><p class="microcopy">پیشرفت فقط در همین مرورگر ذخیره می‌شود؛ دستاوردها هنوز رکورد canonical نیستند.</p></section>
       <section class="panel-section"><div class="section-title"><span>نبض زنده جهان</span><small id="sync-label">در انتظار داده</small></div><div class="world-status"><span>مناطق روی نقشه</span><b id="region-count">۱۲</b></div><div class="world-status"><span>رابط هسته</span><b id="api-state">در حال بررسی</b></div><div id="system-grid" class="system-grid"><span class="system-placeholder">در حال دریافت وضعیت زیرسیستم‌ها…</span></div><p class="microcopy">نمایش فقط‌خواندنی است؛ وضعیت‌ها از سرویس‌های موجود Runtime خوانده می‌شوند.</p></section>
