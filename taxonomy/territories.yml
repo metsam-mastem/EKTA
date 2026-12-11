@@ -19,7 +19,7 @@ territories:
   - {id: firmware-embedded-systems, label: Firmware and Embedded Systems, domain_ids: [embedded-firmware]}
   - {id: mechanical-materials-manufacturing, label: Mechanical, Materials, and Manufacturing Engineering, domain_ids: [mechanical-engineering, materials-manufacturing, paper-print-color-engineering]}
   - {id: robotics-control-mechatronics, label: Robotics, Control, and Mechatronics, domain_ids: [control-automation, robotics-mechatronics]}
-  - {id: security-safety-resilience, label: Security, Safety, and Resilience Engineering, domain_ids: [security-privacy, safety-reliability]}
+  - {id: security-safety-resilience, label: Security, Safety, and Resilience Engineering, domain_ids: [security-privacy, identity-biometrics-forensics, safety-reliability]}
   - {id: testing-verification-validation-quality, label: Testing, Verification, Validation, and Quality Engineering, domain_ids: [testing-verification-validation-quality]}
   - {id: workflow-process-engineering, label: Workflow and Process Engineering, domain_ids: [workflow-process-engineering]}
   - {id: automation-engineering, label: Automation Engineering, domain_ids: [control-automation, workflow-process-engineering]}
