@@ -88,14 +88,20 @@ class UniversalWorkbenchSchemaTests(unittest.TestCase):
 
     def test_workspace_cannot_embed_authority_grants_or_auto_execution(self):
         schema = self.load_schema("workspace-manifest.schema.json")
-        fixture = {
+        base = {
             "schema_version": "1.0.0", "workspace_id": "software.project.one",
             "name": "Project", "workspace_class": "project", "lifecycle_state": "active",
             "profile_ref": "software.general@1.0.0", "toolbox_refs": [],
-            "granted_capabilities": ["PUBLISH"], "auto_execute_on_restore": True,
         }
-        errors = list(Draft202012Validator(schema).iter_errors(fixture))
-        self.assertGreaterEqual(len(errors), 2)
+        for forbidden_field, forbidden_value in (
+            ("granted_capabilities", ["PUBLISH"]),
+            ("auto_execute_on_restore", True),
+        ):
+            fixture = {**base, forbidden_field: forbidden_value}
+            with self.subTest(field=forbidden_field):
+                errors = list(Draft202012Validator(schema).iter_errors(fixture))
+                self.assertTrue(errors)
+                self.assertTrue(any(error.validator == "additionalProperties" for error in errors))
 
     def test_invocation_and_result_envelopes_validate(self):
         invocation = {
