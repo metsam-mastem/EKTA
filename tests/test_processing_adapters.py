@@ -120,5 +120,31 @@ class ProcessingAdapterTests(unittest.TestCase):
             self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"}, source_ref=[])
 
 
+    def test_normalization_preserves_non_arabic_combining_marks(self):
+        result = self.registry.run("EKTA-ENG-NORMALIZE", {"text": "क़"})
+        self.assertEqual(result.output["normalized_text"], "क़")
+
+    def test_adapter_version_must_match_engine_declaration(self):
+        adapter = type("WrongVersion", (), {
+            "engine_id": "EKTA-ENG-NORMALIZE",
+            "version": "0.2.0",
+            "process": lambda self, payload: {},
+        })()
+        with self.assertRaises(ProcessingAdapterError):
+            ProcessingAdapterRegistry(
+                ProcessingEngineRegistry(ROOT), adapters=(adapter,)
+            )
+
+    def test_source_reference_must_be_string(self):
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run("EKTA-ENG-NORMALIZE", {"text": "EKTA"}, source_ref=42)
+
+    def test_provenance_payload_source_reference_must_be_string(self):
+        with self.assertRaises(ProcessingAdapterError):
+            self.registry.run(
+                "EKTA-ENG-PROVENANCE", {"content": "EKTA", "source_ref": 42}
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
