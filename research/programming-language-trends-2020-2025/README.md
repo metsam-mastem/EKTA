@@ -1,0 +1,197 @@
+# Programming Language Trends (2020–2025)
+
+**EKTA research and data-visualization workstream**
+
+| Field | Value |
+|---|---|
+| Workstream ID | `EKTA-RES-PROGLANG-TRENDS-2020-2025` |
+| Status | `RESEARCHED / DATA-EXTRACTION-BLOCKED` |
+| Target period | 2020 Q1–2025 Q4 |
+| Intended runtime | 30 seconds, 1920×1080, 30 fps, 900 frames |
+| Primary source | GitHub Innovation Graph |
+| Dataset license | CC0-1.0 (upstream dataset) |
+| EKTA implementation status | Specification committed; dataset extraction, analysis, animation and render are not yet complete |
+
+## 1. Purpose
+
+Produce a reproducible, source-grounded animation of programming-language activity on GitHub from 2020 through 2025. The initial deliverable is a Top-10 bar-chart race with a clearly stated metric, reproducible aggregation, source provenance, and explicit data-quality checks.
+
+This workstream is an analytical visualization of public GitHub activity. It is **not** a measurement of total language usage across the software industry, all code hosting platforms, private repositories, or all developers.
+
+## 2. Authoritative data source
+
+- Dataset repository: https://github.com/github/innovationgraph
+- Dataset file: https://github.com/github/innovationgraph/blob/main/data/languages.csv
+- Dataset datasheet: https://github.com/github/innovationgraph/blob/main/docs/datasheet.md
+- Dataset license: CC0-1.0
+- Dataset cadence: quarterly, beginning January 2020
+- Dataset update recorded in the datasheet inspected for this specification: 2026-05-08, version 1.0.10
+
+The upstream repository describes eight CSV datasets of public GitHub activity aggregated by economy. Its README identifies `data/languages.csv` as the programming-language dataset. The datasheet defines the language metric and its schema.
+
+### 2.1 Source schema
+
+Expected columns in `languages.csv`:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `num_pushers` | integer | Number of unique developers in the economy who made at least one Git push to a repository with the language during the quarter |
+| `language` | string | Language label |
+| `language_type` | string | Upstream language classification |
+| `iso2_code` | string | Economy identifier |
+| `year` | integer | Calendar year |
+| `quarter` | integer | Quarter number, 1–4 |
+
+## 3. Metric contract
+
+**Primary metric:** reported economy-level unique pushers per programming language per quarter.
+
+A developer is counted for a language when they made at least one Git push to a repository detected as using that language during the quarter. A single developer may therefore be counted in more than one language in the same quarter. The metric is not a mutually exclusive market-share denominator.
+
+### 3.1 Global aggregation rule
+
+The upstream file is economy-level, not a pre-aggregated global table. The intended global series is constructed by summing `num_pushers` across the economies reported for each language-quarter.
+
+This sum must be labeled **reported-economy pusher count** or **reported global lower-bound estimate**, not an exact census of all GitHub developers. The datasheet states that economy-language metrics are suppressed when fewer than 100 unique developers perform the relevant activity in that period. Consequently, the sum omits suppressed economy-language cells and can understate the full global count.
+
+Do not add any upstream global/aggregate row to the economy rows if such a row is encountered. Identify and exclude non-economy aggregates before summation. Record the exclusion rule and the distinct economy count for every quarter.
+
+### 3.2 Annual snapshot for the six-year animation
+
+The annual comparison will use **Q4 snapshots** (quarter = 4) for 2020, 2021, 2022, 2023, 2024 and 2025. This keeps the same seasonal observation point for all six years and avoids mixing annual totals with quarterly counts.
+
+Before producing the animation, verify that each Q4 snapshot exists and is complete in the retrieved source version. If 2025 Q4 is absent, do not fabricate or silently substitute a different quarter: either block the six-year annual comparison or explicitly revise the comparison design and document the change.
+
+### 3.3 Ranking and Top-10 selection
+
+1. Filter to the six selected Q4 snapshots.
+2. Normalize language labels only through a documented, versioned mapping; retain the raw upstream label.
+3. Aggregate reported `num_pushers` by `year` and canonical language.
+4. Select the ten languages with the highest reported count in each year for the race.
+5. Preserve languages that enter or leave the Top 10; do not freeze a single 2025-only Top 10 across all years.
+6. Resolve ties deterministically (count descending, then canonical language ascending).
+7. Record both rank and count. Do not invent a normalized popularity score or percentage share.
+
+## 4. Data-quality and provenance controls
+
+The data pipeline must fail closed when any required check fails.
+
+| Check ID | Validation | Acceptance condition |
+|---|---|---|
+| DQ-001 | Required columns | All six schema columns exist |
+| DQ-002 | Types | Counts, year and quarter parse as integers |
+| DQ-003 | Value domain | `num_pushers` >= 0; year in 2020–2025; quarter in 1–4 |
+| DQ-004 | Duplicate grain | No duplicate `(iso2_code, language, year, quarter)` rows after documented normalization |
+| DQ-005 | Snapshot coverage | Q4 exists for all six years |
+| DQ-006 | Economy suppression | Missing/suppressed cells are documented; no zero imputation |
+| DQ-007 | Aggregate handling | Non-economy aggregate rows are excluded from economy summation |
+| DQ-008 | Language identity | Raw labels and canonical mapping are both retained |
+| DQ-009 | Ranking | Recomputed ranks agree with sorted metric values |
+| DQ-010 | Reproducibility | Same source revision and configuration produce identical output |
+| DQ-011 | Source integrity | Source URL, retrieval timestamp, upstream commit SHA and file checksum are recorded |
+| DQ-012 | Frame integrity | Final render contains exactly 900 frames at 30 fps |
+
+A missing row is **not** equivalent to a measured zero. Suppressed or unavailable observations must remain missing and be handled explicitly.
+
+## 5. Visualization specification
+
+| Parameter | Specification |
+|---|---|
+| Title | Programming Language Trends |
+| Canvas | 1920×1080 |
+| Frame rate | 30 fps |
+| Duration | Exactly 30 seconds |
+| Frame count | Exactly 900 |
+| Container | MP4 |
+| Video codec | H.264 |
+| Visual theme | GitHub-dark inspired, `#0D1117` to `#161B22` |
+| Primary text | High-contrast white |
+| Race | Top 10 languages |
+| Labels | Language, reported pusher count, rank and year |
+| Intro | 2 seconds |
+| Main animation | 26 seconds |
+| Outro | 2 seconds |
+
+### 5.1 Timeline
+
+- Frames 0–59: title, metric definition, source attribution.
+- Frames 60–839: six annual Q4 snapshots, 130 frames per year (4.333… seconds); interpolate positions and displayed counts smoothly between snapshots.
+- Frames 840–899: final ranking, 2025 Q4 label, metric caveat and source attribution.
+
+Use continuous interpolation for bar positions and numeric labels. Avoid abrupt rank swaps, label collisions and discontinuous scale changes. The year transition must be readable and must not imply quarterly observations where only annual Q4 snapshots are shown.
+
+### 5.2 Color and branding
+
+Use restrained language-associated colors where a stable and defensible mapping exists. The color map is a visual aid, not an official GitHub language identity system. Store it in a versioned configuration file and provide a neutral fallback for unmapped languages. Maintain contrast and do not rely on color alone to identify a language.
+
+## 6. Required deliverables
+
+### Data and analysis
+- Raw source snapshot or immutable upstream revision reference.
+- Source metadata: retrieval date, commit SHA, checksum, license and datasheet version.
+- Cleaned Q4 dataset for 2020–2025.
+- Language normalization/color mapping.
+- Annual Top-10 table and rank history.
+- Data-quality report including suppressed/missing economy coverage.
+
+### Production
+- Editable source project and deterministic render instructions.
+- 1920×1080, 30 fps, exactly 30-second MP4.
+- Machine-readable CSV used by the animation.
+- Render metadata and validation report (duration, frame count, dimensions, codec, frame rate).
+- Source attribution visible in the video and included in project documentation.
+
+## 7. Reproducibility and implementation boundary
+
+The analysis must be reproducible from the upstream CSV and a pinned source revision. Do not manually type chart values into the animation source. The chart must consume the validated machine-readable output.
+
+Suggested logical pipeline:
+
+`Acquire → Pin Source → Validate Schema → Normalize Labels → Filter Q4 → Aggregate Economies → Rank → Export CSV → Animate → Render → Verify`
+
+The implementation should separate:
+- acquisition and source pinning;
+- data validation and transformation;
+- chart configuration;
+- animation/rendering;
+- artifact verification.
+
+No API key or paid data source is required by the documented public dataset workflow.
+
+## 8. Known limitations
+
+1. The source covers public activity on GitHub only.
+2. The source is aggregated by economy and quarter, not by individual developer or repository.
+3. Economy-language cells below the 100-unique-developer threshold are not reported.
+4. IP-based location assignment can be affected by VPNs and location estimation.
+5. A developer can count toward multiple languages in one quarter.
+6. GitHub repository-language detection determines language attribution; the dataset is not a direct survey of developer preference.
+7. Q4 snapshots represent a quarter, not a full-year cumulative total.
+8. The sum of reported economies is a lower-bound estimate where cells are suppressed; it must not be presented as a complete global census.
+
+## 9. Current execution status
+
+| Work item | Status | Evidence |
+|---|---|---|
+| Scope 2020–2025 | `VERIFIED` | User-approved scope in project conversation |
+| Official source repository identified | `VERIFIED` | github/innovationgraph README |
+| Dataset schema and metric definition inspected | `VERIFIED` | Upstream `docs/datasheet.md` |
+| Source CSV content retrieved for analysis | `BLOCKED` | GitHub file fetch returned empty content in this execution |
+| Q4 coverage and 2025 Q4 availability | `NOT_RUN` | Requires readable CSV snapshot |
+| Data aggregation and Top-10 ranking | `NOT_RUN` | Requires validated source data |
+| Animation source | `NOT_RUN` | Depends on validated CSV |
+| MP4 render and QA | `NOT_RUN` | Depends on animation source |
+
+**No chart values, rankings, CSV, animation source, or MP4 are claimed as produced in this commit.** The next execution gate is to retrieve and pin the complete upstream CSV, then run DQ-001 through DQ-012 before creating any visualization.
+
+## 10. References
+
+1. GitHub Innovation Graph repository: https://github.com/github/innovationgraph
+2. Languages CSV: https://github.com/github/innovationgraph/blob/main/data/languages.csv
+3. Official datasheet: https://github.com/github/innovationgraph/blob/main/docs/datasheet.md
+4. Innovation Graph portal: https://innovationgraph.github.com/
+5. Dataset license: https://creativecommons.org/publicdomain/zero/1.0/
+
+## 11. Change control
+
+Changes to metric definition, aggregation, annual snapshot selection, language normalization or source dataset version require a recorded rationale and updated validation evidence. Never compare a revised methodology with the prior series without marking the discontinuity.
