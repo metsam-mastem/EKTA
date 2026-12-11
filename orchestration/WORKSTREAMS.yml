@@ -1,4 +1,4 @@
-registry_version: "1.2.0"
+registry_version: "1.3.0"
 repository: "metsam-mastem/EKTA"
 canonical_branch: "main"
 updated_at: "2026-12-11"
@@ -273,7 +273,7 @@ workstreams:
     risk: "No physical devices, firmware, protocol adapters, installation, certification or product-market validation are implemented or verified."
 
   - id: WS-DGI
-    name: "Data Graph Integrity and Identity Resolution"
+    name: "Data Graph Integrity and Repository Analytics"
     pr: 121
     source_prs: [121]
     branch: "audit/data-graph-integrity-current-main-2026-12-11"
@@ -282,35 +282,63 @@ workstreams:
     lane: knowledge-integrity
     owner_gate: true
     dependencies: []
-    outputs: [alias_collision_resolution, graph_integrity_metrics, domain_territory_coverage, audit_report, regression_tests]
-    next: "Converge graph identity resolution with the shared EKTA Unicode/Persian normalizer; fix quoted-target parsing; refresh audit evidence and pass exact-head CI."
-    evidence: "PR #121 is based on main 1437143a965d863783cf622c87c784dfc4764568. It adds multi-candidate alias resolution, separate predicate/target states, territory-domain coverage validation and documentation count checks. Exact-head CI is in progress; review identified a normalization mismatch and a quoted-target parser/test discrepancy."
-    risk: "Graph scope remains canonical concepts only. Edge provenance is not yet evidence-grade; no repository-wide graph or complete semantic corpus coverage is claimed."
+    outputs: [alias_collision_resolution, graph_integrity_metrics, repository_analytics_engine, domain_territory_coverage, corpus_inventory, audit_report, regression_tests]
+    next: "Converge graph and analytics label identity with the shared EKTA Unicode/Persian normalizer; validate quoted-target parsing; pass exact-head CI and verify all coverage denominators."
+    evidence: "PR #121 is based on main 1437143a965d863783cf622c87c784dfc4764568. It adds multi-candidate alias resolution, separate predicate/target states, domain-territory completeness, deterministic repository analytics and coverage metrics. Latest head changed during review; exact-head CI is pending. Review still requires shared normalization parity."
+    risk: "Analytics covers canonical concepts and the selective document index, not every tracked file or artifact. Graph edge provenance is not yet evidence-grade; no complete repository graph or semantic corpus coverage is claimed."
   - id: WS-SII
     name: "Semantic Integration and Relationship Integrity"
-    pr: 122
-    source_prs: [122]
-    branch: "feat/semantic-integrity-integration-v0.1.1"
-    status: CI_REVALIDATION_REQUIRED
+    pr: 127
+    source_prs: [127]
+    branch: "integration/semantic-integrity-final-v2"
+    status: REVIEW_PENDING
     priority: P1
     lane: semantic-validation
     owner_gate: true
     dependencies: [WS-DGI]
     outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
-    next: "Reuse the shared graph/search semantic normalizer; preserve separate concept and traceability predicate vocabularies; pass exact-head CI after WS-DGI normalization is aligned."
-    evidence: "PR #122 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI is in progress. Review identified duplicated normalization logic relative to graph/search; integration depends on one shared comparison contract."
+    next: "Reuse the shared graph/search semantic normalizer; preserve separate concept and traceability predicate vocabularies; rerun exact-head CI after WS-DGI normalization is aligned."
+    evidence: "PR #127 adds a read-only canonical-concept validator, tests and a CI workflow invocation. Exact-head CI passed on head e6100aa09a88e5363ac5ac3651da038573108636. Review remains pending because semantic_key still duplicates graph/search normalization."
     risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
   - id: WS-PAR
     name: "Processing Adapter Runtime"
     pr: 123
     source_prs: [123]
     branch: "integration/processing-adapter-runtime-mainline"
-    status: CI_REVALIDATION_REQUIRED
+    status: BLOCKED
     priority: P1
     lane: processing-runtime
     owner_gate: true
     dependencies: []
     outputs: [adapter_registry, processing_result_envelope, provenance_event, result_schema, adapter_tests, execution_boundary]
-    next: "Make side-effect metadata truthful, detach/freeze output from the digest source, validate all boundary types, then pass focused and full exact-head CI."
-    evidence: "PR #123 ports the bounded adapter runtime onto current main and adds regression tests. Exact-head CI is in progress; review found side_effects is still hard-coded false for caller-supplied adapters and result.output remains mutable after hashing."
+    next: "Reopen on a current-main branch after the result schema accepts declared side_effects, undeclared adapter effects fail closed, and output digest immutability tests pass."
+    evidence: "PR #123 was closed without merge after review. The branch contains an output snapshot improvement and boundary validation, but the result schema still fixes side_effects=false while runtime custom adapters may report true; adapter declarations are not yet mandatory."
     risk: "In-process adapters execute trusted Python code and are not sandboxed. No network, subprocess, persistence, hardware I/O or physical actuation is authorized by this increment."
+  - id: WS-REF-COV
+    name: "Cross-Domain Reference Coverage"
+    pr: 128
+    source_prs: [128]
+    branch: "references/coverage-balance-2026-12-11"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: reference-governance
+    owner_gate: true
+    dependencies: []
+    outputs: [reference_coverage_model, discovery_matrix, source_class_coverage_audit, regression_tests]
+    next: "Add a class-D security implementation candidate, cross-walk the 11 coverage groups to canonical EKTA domains, and report unique IDs, URLs and mappings separately."
+    evidence: "PR #128 adds a discovery-only source coverage matrix and validator. Exact-head CI failed because security-safety-reliability lacks class D; review also requires explicit crosswalks to the canonical taxonomy."
+    risk: "Candidates are not verified source records; URL reachability, current editions, license rights and claim-level support are not validated."
+  - id: WS-REA
+    name: "Reference and Engineering Assurance"
+    pr: 129
+    source_prs: [129]
+    branch: "assurance/reference-engineering-quality-2026-12-11"
+    status: INTEGRATION_PENDING
+    priority: P1
+    lane: assurance-governance
+    owner_gate: true
+    dependencies: []
+    outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model]
+    next: "Rebase onto current main, add schema-validity tests and valid/invalid assessment fixtures, and declare the new assessment ID namespace before creating records."
+    evidence: "PR #129 adds an assurance protocol and JSON Schema; its CI passed, but its base d8afbe9e24dfe2331b96972dc4a1971870e06c65 is 18 commits ahead of main and carries the unmerged processing-adapter stack."
+    risk: "Specification and schema only; no existing source, claim, dataset or engineering record has been assessed or promoted by this PR."
