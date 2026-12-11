@@ -135,7 +135,7 @@ class ProcessingAdapterRegistry:
             version = getattr(adapter, "version", None)
             if not isinstance(engine_id, str) or not isinstance(version, str):
                 raise ProcessingAdapterError("Adapter must declare engine_id and version")
-            if not re.fullmatch(r"\\d+\\.\\d+\\.\\d+", version):
+            if not re.fullmatch(r"\d+\.\d+\.\d+", version):
                 raise ProcessingAdapterError("Adapter version must use semantic versioning")
             if not callable(getattr(adapter, "process", None)):
                 raise ProcessingAdapterError("Adapter must expose a callable process method")
