@@ -195,3 +195,70 @@ No API key or paid data source is required by the documented public dataset work
 ## 11. Change control
 
 Changes to metric definition, aggregation, annual snapshot selection, language normalization or source dataset version require a recorded rationale and updated validation evidence. Never compare a revised methodology with the prior series without marking the discontinuity.
+
+
+## 12. Verified extraction results (2026-12-11)
+
+The complete upstream `data/languages.csv` was retrieved in line ranges and parsed through its final row. The upstream file at the pinned revision contains 190,246 data rows and reaches 2026 Q2. The source commit and CSV blob are pinned below.
+
+- Upstream commit: `8d31adc0dd85e8580c2e4659a3c5ddc888abdc44`
+- Upstream CSV blob SHA: `fd7cbd26c71ac10c850a1217929adb7140f63ac7`
+- Source URL at pinned commit: https://github.com/github/innovationgraph/blob/8d31adc0dd85e8580c2e4659a3c5ddc888abdc44/data/languages.csv
+- Parsed data rows: 190,246
+- Duplicate Q4 grain keys for selected years: 0
+- All six requested Q4 snapshots were present.
+
+### 12.1 Q4 coverage
+
+| Year | Reported economies | Programming-language/economy rows | Distinct programming labels |
+|---:|---:|---:|---:|
+| 2020 | 139 | 4,779 | 257 |
+| 2021 | 144 | 5,103 | 266 |
+| 2022 | 154 | 5,796 | 293 |
+| 2023 | 157 | 6,222 | 314 |
+| 2024 | 166 | 6,532 | 304 |
+| 2025 | 172 | 7,226 | 310 |
+
+### 12.2 Annual Top 10
+
+Values below are sums of the reported economy-level unique-pusher counts for Q4. They are not annual totals and not mutually exclusive market shares.
+
+| Rank | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---:|---|---|---|---|---|---|
+| 1 | JavaScript — 1,944,738 | JavaScript — 2,192,171 | JavaScript — 2,702,788 | JavaScript — 3,047,854 | JavaScript — 3,516,423 | JavaScript — 4,796,513 |
+| 2 | Python — 1,170,038 | Python — 1,310,888 | Python — 1,623,098 | Python — 1,907,885 | Python — 2,299,134 | Python — 3,457,974 |
+| 3 | Shell — 1,123,467 | Shell — 1,190,472 | Shell — 1,419,345 | Shell — 1,261,330 | Shell — 1,353,992 | TypeScript — 2,175,422 |
+| 4 | Java — 754,043 | Java — 765,669 | Java — 883,955 | TypeScript — 967,388 | TypeScript — 1,232,206 | Shell — 1,924,701 |
+| 5 | C++ — 462,320 | Dockerfile — 548,919 | TypeScript — 744,070 | Java — 908,666 | Dockerfile — 953,821 | Dockerfile — 1,434,493 |
+| 6 | Dockerfile — 449,806 | TypeScript — 530,695 | Dockerfile — 685,524 | Dockerfile — 807,822 | Java — 917,654 | Java — 1,037,822 |
+| 7 | Ruby — 430,705 | C++ — 470,932 | C++ — 600,253 | C++ — 652,716 | C++ — 722,855 | C++ — 891,073 |
+| 8 | Makefile — 408,047 | C — 448,629 | C — 574,351 | C — 641,362 | C — 701,074 | C — 870,506 |
+| 9 | C — 404,350 | Makefile — 435,940 | Makefile — 506,079 | Makefile — 535,712 | Makefile — 581,553 | Makefile — 730,346 |
+| 10 | TypeScript — 395,619 | PHP — 399,590 | PHP — 437,410 | PHP — 464,063 | PHP — 496,797 | PHP — 558,373 |
+
+**Interpretation constraint:** GitHub's upstream `language_type=programming` classification includes labels such as Dockerfile and Makefile. They are retained because the source classifies them as `programming`; this is not a manually curated list of general-purpose programming languages. If a stricter language taxonomy is desired, it must be a separate, documented view rather than silently changing the source classification.
+
+### 12.3 Reproducible artifacts committed
+
+- `data/top10-q4-2020-2025.csv`: 60 ranked observations.
+- `data/coverage-q4-2020-2025.csv`: per-year economy and row coverage.
+- `scripts/build_dataset.py`: standard-library Python extraction and validation script using the pinned upstream commit.
+
+The extraction and ranking results were computed from the retrieved source ranges in this execution. The Python script is committed for reproducibility but has **not** been executed in a local Python runtime here. The CSV artifacts are therefore source-derived outputs, not a claim that the committed script passed an independent runtime test.
+
+## 13. Revised execution status
+
+| Work item | Status | Evidence |
+|---|---|---|
+| Scope and source definition | `VERIFIED` | User-approved scope and upstream datasheet |
+| Source commit and CSV blob pinned | `VERIFIED` | Commit SHA and blob SHA above |
+| Full CSV retrieved and parsed | `VERIFIED` | 190,246 parsed rows; final source quarter 2026 Q2 |
+| Six Q4 snapshots present | `VERIFIED` | Coverage table |
+| Duplicate selected grain keys | `PASS` | 0 duplicates |
+| Top-10 rankings calculated | `VERIFIED` | 60 rows in ranked CSV |
+| Reproducibility script committed | `COMMITTED / NOT RUN` | `scripts/build_dataset.py` |
+| Local script test | `NOT RUN` | Python runtime unavailable in this execution |
+| Motion graphics source | `NOT RUN` | Next stage |
+| 900-frame MP4 render and QA | `NOT RUN` | Next stage |
+
+The next gate is to implement the animation source against the committed Top-10 CSV, then render and verify exactly 900 frames at 30 fps. No MP4 is claimed as delivered.
