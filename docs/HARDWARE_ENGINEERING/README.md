@@ -218,8 +218,9 @@ The specialist role and execution boundaries are defined in:
 - [Operating model](OPERATING_MODEL.md)
 - [Hardware Worker contract](WORKER_CONTRACT.md)
 - [Senior Hardware Architect role](SENIOR_HARDWARE_ARCHITECT.md)
+- [Hardware Engineering Agent contract](HARDWARE_ENGINEERING_AGENT.md)
 - [Engineering skill catalog](SKILLS/README.md)
 
-The registered plan-only specialist profile is `ekta.hardware.architect` in [agent registry](../../orchestration/agents.yml). Registration is metadata, not runtime availability or permission. Seven versioned skill specifications cover architecture, component intelligence, circuit analysis, PCB review, embedded bring-up, verification and fault diagnosis/repair.
+The registered plan-only specialist profiles are `ekta.hardware.architect` and `ekta.hardware.worker` in [agent registry](../../orchestration/agents.yml). Registration is metadata, not runtime availability or permission. Seven versioned skill specifications cover architecture, component intelligence, circuit analysis, PCB review, embedded bring-up, verification and fault diagnosis/repair.
 
 These additions define procedures and control contracts. They do not claim a live Worker runtime, autonomous physical control, firmware flashing, laboratory execution or independent hardware validation.
