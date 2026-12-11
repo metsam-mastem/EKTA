@@ -42,11 +42,13 @@ class ProcessingResult:
     output_sha256: str
     output: dict[str, Any]
     provenance: ProvenanceEvent
+    side_effects: bool
     execution_mode: str = "in_process"
-    side_effects: bool = False
     _output_snapshot: dict[str, Any] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
+        if not isinstance(self.side_effects, bool):
+            raise ProcessingAdapterError("side_effects must be a boolean declaration")
         snapshot = json.loads(_canonical_json(self.output))
         object.__setattr__(self, "_output_snapshot", snapshot)
         object.__setattr__(self, "output", json.loads(_canonical_json(snapshot)))
@@ -61,6 +63,7 @@ class ProcessingResult:
 class ProcessingAdapter(Protocol):
     engine_id: str
     version: str
+    side_effects: bool
 
     def process(self, payload: dict[str, Any]) -> dict[str, Any]: ...
 
@@ -98,6 +101,7 @@ class TextNormalizationAdapter:
     """Deterministic Persian/Arabic-aware Unicode and whitespace normalization."""
     engine_id = "EKTA-ENG-NORMALIZE"
     version = "0.1.0"
+    side_effects = False
 
     def process(self, payload: dict[str, Any]) -> dict[str, Any]:
         value = payload.get("text")
@@ -115,6 +119,7 @@ class ProvenanceHashAdapter:
     """Create a content-addressed provenance payload without persisting it."""
     engine_id = "EKTA-ENG-PROVENANCE"
     version = "0.1.0"
+    side_effects = False
 
     def process(self, payload: dict[str, Any]) -> dict[str, Any]:
         content = payload.get("content")
@@ -148,8 +153,9 @@ class ProcessingAdapterRegistry:
                 raise ProcessingAdapterError("Adapter version must use semantic versioning")
             if not callable(getattr(adapter, "process", None)):
                 raise ProcessingAdapterError("Adapter must expose a callable process method")
-            if not isinstance(getattr(adapter, "side_effects", False), bool):
-                raise ProcessingAdapterError("Adapter side_effects declaration must be boolean")
+            side_effects = getattr(adapter, "side_effects", None)
+            if not isinstance(side_effects, bool):
+                raise ProcessingAdapterError("Adapter must explicitly declare side_effects as a boolean")
             if engine_id in self._adapters:
                 raise ProcessingAdapterError(f"Duplicate adapter registration: {engine_id}")
             try:
@@ -205,5 +211,5 @@ class ProcessingAdapterRegistry:
             result_id=result_id, engine_id=engine_id, engine_version=adapter.version,
             status="SUCCEEDED", created_at=created_at, input_sha256=input_digest,
             output_sha256=output_digest, output=output, provenance=event,
-            side_effects=getattr(adapter, "side_effects", False),
+            side_effects=adapter.side_effects,
         )
