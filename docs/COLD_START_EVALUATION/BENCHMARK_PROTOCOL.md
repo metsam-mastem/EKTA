@@ -71,7 +71,8 @@ Reported categories:
 - testing;
 - security;
 - planning;
-- execution.
+- execution;
+- evidence.
 
 Evidence coverage is `CORRECT facts with at least one evidence reference / CORRECT facts`.
 
