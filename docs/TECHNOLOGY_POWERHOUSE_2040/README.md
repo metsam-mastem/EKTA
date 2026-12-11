@@ -98,6 +98,21 @@ Use the repository vocabulary: PROPOSED, RESEARCHED, SPECIFIED, IMPLEMENTED, VAL
 - [Integration crosswalk](INTEGRATION_CROSSWALK.md)
 - [Decision log](DECISIONS.md)
 
+## UHCS prototype quick start
+
+The current prototype is a local, standard-library-only Python experiment. It supports read-only host inventory and two allow-listed CPU workloads. It does not install dependencies, access devices, load plugins, or contact a network service.
+
+From the repository root:
+
+```bash
+python tools/uhcs_prototype.py inventory
+python tools/uhcs_prototype.py workloads
+python tools/uhcs_prototype.py run --workload json_transform --records 1000 --repetitions 5 --warmups 1 --output ./uhcs-results
+python tools/uhcs_prototype.py run --workload matrix_multiply --size 16 --repetitions 5 --warmups 1 --output ./uhcs-results
+```
+
+Each run writes a JSON evidence candidate and a Markdown summary. These files are local experiment artifacts; they are not automatically registered as canonical EKTA evidence. Review and register actual test/benchmark evidence through the existing evidence contract.
+
 ## Current validation state
 
 This package is a documentation and strategy baseline. Repository CI, Markdown link validation, source-by-source claim audit, customer interviews, prototype implementation and measurements, market validation, legal review and financial diligence are NOT_RUN unless separately evidenced. No product, market, manufacturing or revenue claim is asserted as validated.
