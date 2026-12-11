@@ -1,6 +1,6 @@
 # System Architecture
 
-**Document ID:** JWSTN-ARCH-0001 · **Version:** 0.1.0 · **Status:** BASELINE
+**Document ID:** JWSTN-ARCH-0001 · **Version:** 0.2.0 · **Status:** BASELINE
 
 ## Architecture decision
 Use one contract-driven control plane with independently deployable delivery targets. Keep Workstation distinct from the broader JARYAN OS project. The OS track advances in parallel and consumes stable contracts; it does not block the Linux/Web MVP.
@@ -18,7 +18,7 @@ Use one contract-driven control plane with independently deployable delivery tar
 10. OS R&D: boot chain, kernel, DT, firmware, drivers and root filesystem.
 
 ## Deployment topology
-Web Console and Android Shell call the Local Control API. The API coordinates Workspace Manager, Policy Engine, Capability Registry, Runtime Supervisor and Evidence Store. The supervisor dispatches to separately versioned process, WASM, OCI, model and MCP adapters. JARYAN OS is a parallel consumer/provider of versioned contracts, not an internal module dependency.
+Web Console and Android Shell call the Local Control API. The API coordinates Workspace Manager, Policy Engine, Capability Registry, Runtime Supervisor and Evidence Store. The supervisor dispatches to separately versioned process, WASM, OCI, model and MCP adapters. The initial process adapter is restricted to a fixed read-only diagnostic registry and is not a general shell. JARYAN OS is a parallel consumer/provider of versioned contracts, not an internal module dependency.
 
 ## Core entities
 WorkstationProfile; Workspace; CapabilityManifest; Principal; PolicyDecision; Invocation; RuntimeAdapter; Artifact; EvidenceRecord. Each has stable identity, schema version, owner/scope and provenance.
