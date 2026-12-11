@@ -1,0 +1,205 @@
+{
+  "$schema": "../schemas/execution-capability-catalog.schema.json",
+  "catalog_id": "EKTA-EXEC-CATALOG-0001",
+  "catalog_version": "0.1.0",
+  "description": "Machine-readable index connecting selected canonical EKTA knowledge areas to existing executable interfaces and verification evidence.",
+  "status_vocabulary": {
+    "implementation": "Repository implementation presence; not a claim of production readiness.",
+    "verification": "Evidence state for the declared capability and environment."
+  },
+  "entries": [
+    {
+      "id": "EKTA-CAP-0001",
+      "title": "Atlas inventory",
+      "domain": [
+        "knowledge-management",
+        "repository-intelligence"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/cli.py",
+      "interface": {
+        "kind": "python-cli",
+        "target": "ekta overview"
+      },
+      "inputs": [
+        "EKTA repository root"
+      ],
+      "outputs": [
+        "JSON inventory"
+      ],
+      "execution_mode": "read-only",
+      "side_effects": [],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0002",
+      "title": "Typed knowledge graph export",
+      "domain": [
+        "knowledge-graph",
+        "semantic-engineering"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/graph.py",
+      "interface": {
+        "kind": "python-module",
+        "target": "ekta_runtime.graph"
+      },
+      "inputs": [
+        "Canonical graph source records"
+      ],
+      "outputs": [
+        "Typed graph data; JSON export via ekta graph"
+      ],
+      "execution_mode": "read-only",
+      "side_effects": [
+        "Optional output file creation when --output is supplied"
+      ],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0003",
+      "title": "Electronic component identification",
+      "domain": [
+        "electronics",
+        "component-identification"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/eid.py",
+      "interface": {
+        "kind": "python-module",
+        "target": "ekta_runtime.eid"
+      },
+      "inputs": [
+        "Identification evidence supported by the module"
+      ],
+      "outputs": [
+        "Identification analysis supported by the module"
+      ],
+      "execution_mode": "local-library",
+      "side_effects": [],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0004",
+      "title": "Embedded engineering calculations",
+      "domain": [
+        "embedded-systems",
+        "electronics"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/embedded.py",
+      "interface": {
+        "kind": "python-module",
+        "target": "ekta_runtime.embedded"
+      },
+      "inputs": [
+        "Module-defined engineering parameters"
+      ],
+      "outputs": [
+        "Module-defined calculation results"
+      ],
+      "execution_mode": "local-library",
+      "side_effects": [],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0005",
+      "title": "Computational geometry",
+      "domain": [
+        "computational-engineering",
+        "geometry"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/geometry.py",
+      "interface": {
+        "kind": "python-module",
+        "target": "ekta_runtime.geometry"
+      },
+      "inputs": [
+        "Module-defined geometric primitives and parameters"
+      ],
+      "outputs": [
+        "Module-defined geometric results"
+      ],
+      "execution_mode": "local-library",
+      "side_effects": [],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0006",
+      "title": "Engineering frames and transformations",
+      "domain": [
+        "mathematics",
+        "spatial-engineering"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/frames.py",
+      "interface": {
+        "kind": "python-module",
+        "target": "ekta_runtime.frames"
+      },
+      "inputs": [
+        "Module-defined frame and transformation parameters"
+      ],
+      "outputs": [
+        "Module-defined frame results"
+      ],
+      "execution_mode": "local-library",
+      "side_effects": [],
+      "required_approval": false,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    },
+    {
+      "id": "EKTA-CAP-0007",
+      "title": "Android project generation foundation",
+      "domain": [
+        "android-engineering",
+        "software-tooling"
+      ],
+      "status": "IMPLEMENTED",
+      "implementation": "runtime/ekta_runtime/android_forge.py",
+      "interface": {
+        "kind": "python-cli",
+        "target": "jaf"
+      },
+      "inputs": [
+        "Android Forge project manifest and generation options"
+      ],
+      "outputs": [
+        "Generated project scaffold where supported"
+      ],
+      "execution_mode": "local-project-write",
+      "side_effects": [
+        "Creates project files in the selected destination"
+      ],
+      "required_approval": true,
+      "verification": {
+        "status": "NOT RUN",
+        "evidence": []
+      }
+    }
+  ]
+}
