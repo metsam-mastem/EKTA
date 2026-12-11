@@ -1,53 +1,74 @@
-# Executable Knowledge Catalog
+# Executable Knowledge Integration
 
-**Catalog ID:** `EKTA-EXEC-CATALOG-0001`  
-**Version:** `0.1.0`  
-**Status:** Initial implementation inventory; capability-level verification is not yet asserted.
+**Integration ID:** EKTA-EXEC-INTEGRATION-0001  
+**Version:** 0.2.0  
+**Status:** IMPLEMENTATION / CI VALIDATION PENDING
 
-## Purpose
+## Objective
 
-This catalog provides a machine-readable connection between selected canonical knowledge areas and implementation interfaces already present in EKTA. It is an index, not a second source of implementation truth. Source code remains authoritative for behavior; tests and evidence remain authoritative for verification.
+Make EKTA knowledge operational without introducing a duplicate capability registry. Knowledge becomes executable only through an explicitly declared processing engine, a concrete implementation interface, a bounded input/output contract, tests, and revision-bound evidence.
 
-## Current executable surface
+## Canonical ownership
 
-The catalog initially registers seven existing capabilities: repository inventory, typed graph export, electronic component identification, embedded engineering calculations, computational geometry, engineering frames, and the Android project generation foundation.
+This integration reuses existing authorities:
 
-Each record declares:
-- stable capability ID and domain mapping;
-- implementation path and invocation interface;
-- inputs and outputs at the currently supportable level;
-- execution mode, side effects, and approval requirement;
-- separate implementation and verification states.
+- `schemas/processing-engine.schema.json` defines the engine contract.
+- `orchestration/processing-engines.yml` is the canonical processing-engine catalog.
+- `runtime/ekta_runtime/processing.py` validates engine declarations and creates deterministic plan-only pipeline plans.
+- `runtime/ekta_runtime/processing_adapters.py` provides the explicitly allow-listed in-process adapter protocol and provenance result envelope.
+- `enablement/registry.yml` remains the cross-cutting engineering capability registry.
+- `schemas/engineering-enablement-registry.schema.json` and `tools/validate_enablement.py` remain authoritative for engineering enablement declarations.
+- Domain-specific schemas, tests, and runtime modules remain owned by their existing subsystems.
 
-A record marked `IMPLEMENTED` means an implementation file/interface exists. It does **not** mean the capability has passed runtime validation, is production-ready, or is safe for every environment. The initial verification state is `NOT RUN`.
+This integration does not create another engine registry, capability namespace, taxonomy, execution authorization service, or canonical data store.
 
-## Validate the catalog
+## Knowledge-to-execution contract
 
-From the repository root:
+Each knowledge-to-execution path must establish:
+
+1. **Knowledge source:** canonical record, source identity, revision and provenance.
+2. **Executable specification:** problem definition, assumptions, units, constraints, preconditions and acceptance criteria.
+3. **Engine mapping:** existing `engine_id`, version, input/output types, execution mode, risk class and dependencies.
+4. **Implementation mapping:** repository-relative module paths that exist at the target revision.
+5. **Invocation boundary:** an explicit adapter or CLI/API contract. Catalog metadata alone never triggers imports or execution.
+6. **Verification:** unit/integration tests, domain validation, boundary cases and reproducible evidence.
+7. **Result envelope:** input/output digests, engine/version, execution status, actor, source reference and timestamps where applicable.
+8. **Operational controls:** side-effect declaration, permission scope, approval requirement, resource limits and recovery behavior.
+
+## Execution states
+
+Keep these facts separate:
+
+- **Declaration maturity:** PROPOSED, PARTIAL, IMPLEMENTED, VERIFIED, BLOCKED or DEPRECATED.
+- **Implementation status:** NOT_IMPLEMENTED, PARTIAL or IMPLEMENTED.
+- **Run status:** PASS, FAIL, NOT_RUN or BLOCKED.
+- **Authorization:** independently evaluated; never inferred from registration or implementation status.
+
+A file existing is not proof of correct behavior. A passing schema check is not a runtime test. A plan is not execution. A successful execution is not engineering validation unless domain-specific acceptance criteria also pass.
+
+## Current runtime boundary
+
+The processing registry and pipeline planner are read-only and plan-only. The processing adapter registry uses explicit in-process allow-list registration and enforces engine declaration, version, risk and execution-mode constraints. No dynamic module loading is implied by catalog entries.
+
+External workers, arbitrary command execution, persistent job scheduling, hardware actuation, firmware flashing, deployment, paid external APIs, destructive file operations and canonical knowledge promotion remain outside this integration's automatic execution authority.
+
+## Automated implementation mapping audit
+
+Run:
 
 ```bash
-python tools/validate_execution_catalog.py
+python tools/validate_processing_engine_implementations.py
+python -m pytest tests/test_processing_engine_implementations.py -q
 ```
 
-The validator is read-only. It checks catalog structure, stable-ID uniqueness, allowed status values, implementation path containment, and implementation-file existence. It does not import, execute, or grant permissions to catalog targets.
+The audit validates the existing processing-engine JSON Schema and catalog, duplicate engine IDs, implementation-status/module consistency, repository path containment and existence of every declared implementation path. It is read-only and never imports or executes mapped modules.
 
-The JSON Schema is at `schemas/execution-capability-catalog.schema.json`.
+## Expansion sequence
 
-## Execution contract
-
-1. Discovery and inspection are read-only by default.
-2. A declared interface is metadata, not permission to execute it.
-3. Any operation that writes project files, changes hardware state, accesses credentials, invokes external services, incurs cost, or deploys must have an explicit capability contract and approval boundary.
-4. Hardware and physical-process procedures require independent safety constraints, instrument requirements, operating limits, and evidence before being exposed as executable actions.
-5. Verification evidence must identify the exact commit, environment, command or procedure, result, and relevant output artifact.
-6. Never promote `NOT RUN` to `PASS` based on file existence or documentation.
-
-## Extension workflow
-
-Add a capability only after inspecting its canonical implementation, local specification, safety constraints, and tests. Preserve existing IDs. Add or update tests for validator behavior before extending validator logic. Run the focused tests and full repository suite, then record the exact commit and evidence.
-
-## Known limitations
-
-- The initial catalog is deliberately a partial inventory, not a complete scan of all EKTA domains or modules.
-- Module interfaces are indexed without importing or probing them; detailed parameter contracts must be extracted from the implementation and its tests before automation.
-- Capability-specific runtime tests and CI execution for this branch are not available through the current GitHub file-editing session; verification remains `NOT RUN`.
+1. Close implementation-path drift between engine declarations and repository files.
+2. Add engine-specific input/output schemas and typed invocation contracts.
+3. Connect existing domain tests to engine acceptance criteria.
+4. Register only adapters whose safety, side effects and provenance are explicit.
+5. Produce reproducible result/evidence artifacts tied to exact source revisions.
+6. Add domain-specific computation and simulation only after reference models and test vectors exist.
+7. Design isolated worker execution separately; do not extend plan-only orchestration by implication.
