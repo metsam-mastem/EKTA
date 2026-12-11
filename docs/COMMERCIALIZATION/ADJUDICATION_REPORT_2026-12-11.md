@@ -1,6 +1,6 @@
 # EKTA Commercial Adjudication Report
 
-- Record ID: EKTA-COMM-ADJ-2026-12-11
+Document ID: EKTA-COMM-ADJ-2026-12-11
 - Assessment date: 2026-12-11
 - Repository: https://github.com/metsam-mastem/EKTA
 - Assessment branch: `audit/commercial-adjudication-2026-12-11`
