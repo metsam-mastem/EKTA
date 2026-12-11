@@ -181,3 +181,17 @@ PESA is a specialist HES domain for power conversion, power supplies, magnetics,
 
 Start with [PESA domain map](POWER_SUPPLY/README.md), [engineering workflow](POWER_SUPPLY/02_ENGINEERING_DESIGN_WORKFLOW.md), [topology atlas](POWER_SUPPLY/03_TOPOLOGY_ATLAS.md) and [safety/standards guide](POWER_SUPPLY/06_SAFETY_STANDARDS_COMPLIANCE.md). The first software calculator covers idealized buck CCM estimates only. It is not a substitute for non-ideal simulation, worst-case analysis, measurement or a safety review.
 
+
+## Smart Home & Building Automation Engineering
+
+The Smart Home & Building Automation specialization is registered as an additive HES domain. It reuses HES component intelligence, embedded systems, PCB, firmware, device management, verification, source provenance and safety authorities. It does not create a separate electronics catalog or automation runtime.
+
+- [SBHAE domain index](SMART_BUILDING_AUTOMATION/README.md)
+- [System architecture](SMART_BUILDING_AUTOMATION/ARCHITECTURE.md)
+- [Functional module catalog](SMART_BUILDING_AUTOMATION/MODULE_CATALOG.md)
+- [Protocol and interface matrix](SMART_BUILDING_AUTOMATION/PROTOCOL_MATRIX.md)
+- [Safety and verification requirements](SMART_BUILDING_AUTOMATION/SAFETY_AND_VERIFICATION.md)
+- [Implementation roadmap](SMART_BUILDING_AUTOMATION/IMPLEMENTATION_ROADMAP.md)
+- [Primary source register](SMART_BUILDING_AUTOMATION/SOURCE_REGISTER.md)
+
+The documents define a proposed engineering baseline. They do not claim that a controller, device adapter, PCB, or physical installation has been implemented or tested.
