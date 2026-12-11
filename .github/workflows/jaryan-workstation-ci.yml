@@ -1,0 +1,45 @@
+name: JARYAN Workstation CI
+
+on:
+  pull_request:
+    paths:
+      - "docs/JARYAN_WORKSTATION/**"
+      - "schemas/jaryan-workstation-action.schema.json"
+      - "runtime/ekta_runtime/jaryan_workstation.py"
+      - "tests/test_jaryan_workstation.py"
+      - ".github/workflows/jaryan-workstation-ci.yml"
+      - "pyproject.toml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/JARYAN_WORKSTATION/**"
+      - "schemas/jaryan-workstation-action.schema.json"
+      - "runtime/ekta_runtime/jaryan_workstation.py"
+      - "tests/test_jaryan_workstation.py"
+      - ".github/workflows/jaryan-workstation-ci.yml"
+      - "pyproject.toml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Compile
+        run: python -m compileall -q runtime/ekta_runtime/jaryan_workstation.py tests/test_jaryan_workstation.py
+      - name: Validate action schema
+        run: python -c "import json; from jsonschema import Draft202012Validator; s=json.load(open('schemas/jaryan-workstation-action.schema.json')); Draft202012Validator.check_schema(s)"
+      - name: Run focused tests
+        run: pytest -q tests/test_jaryan_workstation.py
+      - name: Run full regression suite
+        run: pytest -q
