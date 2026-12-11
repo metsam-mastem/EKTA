@@ -17,6 +17,11 @@ Additive-only feature branch; no changes to main, existing registries, shared CI
 | KNOT-WP-09 | Integration | EKTA orchestration adapter proposal | Contract review; no duplicate runtime |
 | KNOT-WP-10 | Product evaluation | User workflows and commercial test | Measured task completion and cost evidence |
 
+## Join semantics extension
+- Join policies are explicitly declared per target node; no semantics are inferred from graph labels or degree.
+- ALL, ANY and QUORUM policies validate edge ownership and quorum bounds.
+- Scenario output distinguishes SATISFIED, DEGRADED and BLOCKED without executing tasks.
+
 ## Initial acceptance gates
 - Schema is strict and versioned.
 - Example graph validates structurally.
@@ -33,5 +38,6 @@ Additive-only feature branch; no changes to main, existing registries, shared CI
 - Schema, example, validator and topology analyzer: authored in feature branch.
 - Unit tests: authored; execution pending.
 - Failure scenario analyzer and tests: authored; execution pending.
-- Runtime execution, semantic join simulation, UI and adapters: NOT_IMPLEMENTED.
+- Runtime execution, retries, UI and adapters: NOT_IMPLEMENTED.
+- Explicit join analysis: implemented on `feat/knot-join-semantics`; exact-head CI pending.
 - CI: existing repository validation workflow applies to pull requests; run status pending.
