@@ -6,12 +6,13 @@ from collections import defaultdict
 from typing import Any
 
 from .content import ConceptRecord
+from .normalization import normalize_label
 
 RELATION_LINE = re.compile(r"^\s*-\s*([A-Z][A-Z0-9_]*):\s*(.+?)\s*$")
 
 
 def _key(value: str) -> str:
-    return re.sub(r"\s+", " ", value.strip()).casefold()
+    return normalize_label(value)
 
 
 def extract_relationships(body: str) -> list[tuple[str, str]]:
