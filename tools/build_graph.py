@@ -24,5 +24,9 @@ if __name__ == "__main__":
     summary = graph["summary"]
     print(
         f"Wrote {summary['node_count']} nodes and {summary['edge_count']} edges "
-        f"({summary['resolved_edge_count']} resolved) to {output.relative_to(ROOT)}"
+        f"({summary['resolved_edge_count']} resolved, "
+        f"{summary['unresolved_edge_count']} unresolved, "
+        f"{summary['ambiguous_edge_count']} ambiguous, "
+        f"{summary['invalid_predicate_count']} invalid predicates) "
+        f"to {output.relative_to(ROOT)}"
     )
