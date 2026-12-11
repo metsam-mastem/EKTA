@@ -7,7 +7,7 @@
 
 ## Context
 
-A new universal toolbox/workspace architecture could duplicate EKTA Studio, Universal LocalOS, Plugin Orchestration, UAPGE, Android Forge, VES and specialist engineering workstreams if introduced as a standalone platform with its own registries and execution engines.
+A new universal toolbox/workspace architecture could duplicate EKTA Studio, the proposed Universal LocalOS workstream (PR #153), Plugin Orchestration, UAPGE, Android Forge, VES and specialist engineering workstreams if introduced as a standalone platform with its own registries and execution engines.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Define UWIA as a cross-domain composition and integration contract, not a compet
 
 Reuse the following authorities:
 - EKTA Studio owns the engineering workbench experience and asset/context integration direction.
-- ULOS owns its bounded local-first PWA application and browser persistence implementation.
+- ULOS PR #153 proposes a bounded local-first PWA; it remains a separate draft workstream and is not a prerequisite for UWIA.
 - Plugin Orchestration owns plugin metadata, capability policy and deterministic workflow planning.
 - Specialist projects own their domain models, engines, native assets and validation.
 - Canonical EKTA registries own taxonomy, stable identities, evidence and governance.
