@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
 
-from ekta_runtime.analytics import analyze_repository
+from ekta_runtime.analytics import _label_key, analyze_repository
 from ekta_runtime.processing import ProcessingEngineRegistry
 
 
@@ -29,6 +29,11 @@ class RepositoryAnalyticsTests(unittest.TestCase):
         analytics_engine = ProcessingEngineRegistry(ROOT).get_engine("EKTA-ENG-ANALYTICS")
         self.assertEqual(analytics_engine["implementation"]["status"], "PARTIAL")
         self.assertIn("runtime/ekta_runtime/analytics.py", analytics_engine["implementation"]["modules"])
+
+
+    def test_analytics_alias_key_uses_shared_unicode_identity_policy(self):
+        self.assertEqual(_label_key("كيبورد"), _label_key("کیبورد"))
+        self.assertEqual(_label_key("  ＥＫＴＡ  "), _label_key("ekta"))
 
 
 if __name__ == "__main__":
