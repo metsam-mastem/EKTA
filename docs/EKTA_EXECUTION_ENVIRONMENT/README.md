@@ -23,7 +23,7 @@ The goal is to make the repository usable as an operational environment: discove
 | Plugin/tool registry | `orchestration/plugins.yml`, `schemas/plugin-manifest.schema.json` | Deny-by-default metadata registry |
 | Workflow planning | `runtime/ekta_runtime/plugin_orchestrator.py`, `schemas/plugin-workflow.schema.json` | Deterministic DAG validation and plan preview; no general execution broker |
 | Processing engines | `orchestration/processing-engines.yml`, `runtime/ekta_runtime/processing.py` | Capability declarations and partial/specialist implementations |
-| Human/AI work packages | PR #184 (pending review) | Proposed dual-actor execution contracts; not merged into main at this baseline |
+| Human/AI work packages | PR #184 (merged) | Dual-actor execution contracts are in main; runtime maturity remains bounded by implemented components |
 | Application generation | PR #186 (pending review) | Web/PWA generator increment; not merged at this baseline |
 | Intelligent browser | PR #185 (pending review) | Android-first PWA companion; not merged at this baseline |
 | Capability fallback | PR #187 (pending review) | Resolver foundation; not merged at this baseline |
