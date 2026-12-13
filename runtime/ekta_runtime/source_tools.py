@@ -15,7 +15,7 @@ import subprocess
 import zipfile
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 SECRET_PATTERNS = (
@@ -66,7 +66,7 @@ def inspect_archive(archive_path: str | Path, *, max_scan_bytes: int = 2_000_000
             file_count += 1
             total_uncompressed += info.file_size
             member = PurePosixPath(info.filename)
-            if member.is_absolute() or ".." in member.parts or (member.parts and ":" in member.parts[0]):
+            if member.is_absolute() or "\\\\" in info.filename or ".." in member.parts or (member.parts and ":" in member.parts[0]):
                 unsafe_paths.append(info.filename)
                 continue
             if member.parts:
