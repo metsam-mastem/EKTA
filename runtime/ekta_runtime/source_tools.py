@@ -230,8 +230,9 @@ def safe_project_path(project_root: str | Path, relative_path: str) -> Path:
     root = Path(project_root).expanduser().resolve(strict=True)
     if not isinstance(relative_path, str) or not relative_path.strip():
         raise SourceToolError("A non-empty relative path is required")
+    windows_candidate = PureWindowsPath(relative_path)
     candidate = Path(relative_path)
-    if candidate.is_absolute():
+    if candidate.is_absolute() or windows_candidate.is_absolute() or windows_candidate.drive or "\\" in relative_path:
         raise SourceToolError("Absolute paths are not allowed")
     resolved = (root / candidate).resolve(strict=False)
     if resolved != root and root not in resolved.parents:
