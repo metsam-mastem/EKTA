@@ -66,6 +66,10 @@ Publish denominator, benchmark revision, dataset version and measurement method.
 
 Do not market EKTA as generally sentient or as fully understanding its repository. Do not infer semantic relations from proximity, shared words or visual layout alone. Do not promote a proposed or simulated result to verified physical truth. Do not use model confidence as a substitute for evidence. Do not hide uncertainty or failed experiments.
 
+## Knowledge retrieval and interoperability
+
+The RAG and MCP architecture is specified in [`docs/KNOWLEDGE_INTELLIGENCE/`](../KNOWLEDGE_INTELLIGENCE/README.md). RAG supplies source-grounded retrieval and evidence assembly; MCP supplies host/client/server interoperability. Both reuse the existing canonical knowledge, typed graph, provenance, Plugin Orchestration and policy boundaries. Their general-purpose runtime capabilities remain separately gated and must not be inferred from this conceptual model.
+
 ## 7. Relationship to HES
 
 HES supplies a demanding engineering domain for exercising all three levels: Level 1 stores datasheets, component cases, design artifacts and measurements; Level 2 links components, pins, nets, firmware, board revisions, requirements and tests; Level 3 plans simulations and builds, compares results, and verifies designs against controlled bench evidence.
