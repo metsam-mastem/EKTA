@@ -233,3 +233,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - `runtime/ekta_runtime/bus_calculations.py` — pure first-order throughput, address-capacity, power-path and capacitor-transient calculators.
 - `tests/test_bus_calculations.py` and `tests/test_bus_schema.py` — calculator and schema regression coverage.
 - BAIE is an EDPA/HES specialization and reuses PESA for power-conversion engineering; it does not create a duplicate component registry or taxonomy.
+
+
+## Content Operations & Distribution Ecosystem (CODE)
+
+- `docs/CONTENT_OPERATIONS/` — integrated content lifecycle, product/service portfolio, channel adapter contract, workflow, data model, commercial model and acceptance roadmap.
+- `schemas/content-item.schema.json` — channel-neutral content item contract.
+- `schemas/content-channel-adapter.schema.json` — declarative provider adapter manifest; metadata does not grant execution permission.
+- CODE reuses `projects/jaryan-creative-studio/` for creative production, `projects/social-platform-connectors/` for official provider connector primitives, `projects/instagram-content-intelligence/` for source intake, and existing Agent Ecosystem / Plugin Orchestration / UWIA for agent and workflow composition.
+- The CODE v0.1.0 deposit is documentation/schema only. UI, content database, scheduler, publishing gateway, analytics ingestion and billing are not implemented by this package.

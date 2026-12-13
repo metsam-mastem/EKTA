@@ -227,3 +227,17 @@
 - [Engine registry](../orchestration/robotics_engines.yml)
 
 **Implementation boundary:** a declarative engine catalog and deny-by-default plan-only engine registry/coordinator have been added. Model inference adapters, CAD/CAE/simulation integrations and physical device operations remain NOT_IMPLEMENTED / NOT_RUN.
+
+
+## Content Operations & Distribution Ecosystem (CODE)
+
+- [CODE overview and subsystem boundaries](CONTENT_OPERATIONS/README.md)
+- [System architecture](CONTENT_OPERATIONS/ARCHITECTURE.md)
+- [Product and service catalog](CONTENT_OPERATIONS/PRODUCT_SERVICE_CATALOG.md)
+- [Channel adapter contract](CONTENT_OPERATIONS/CHANNEL_ADAPTER_CONTRACT.md)
+- [Content lifecycle and workflows](CONTENT_OPERATIONS/CONTENT_LIFECYCLE.md)
+- [Data model](CONTENT_OPERATIONS/DATA_MODEL.md)
+- [Commercial model](CONTENT_OPERATIONS/COMMERCIAL_MODEL.md)
+- [Roadmap and acceptance](CONTENT_OPERATIONS/ROADMAP_AND_ACCEPTANCE.md)
+
+CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin Orchestration. It does not replace their ownership or imply that new distribution runtime capabilities are implemented.
