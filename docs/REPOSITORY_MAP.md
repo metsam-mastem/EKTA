@@ -242,3 +242,10 @@ The initial coordinator does not execute models, adapters, external processes or
 - `schemas/content-channel-adapter.schema.json` — declarative provider adapter manifest; metadata does not grant execution permission.
 - CODE reuses `projects/jaryan-creative-studio/` for creative production, `projects/social-platform-connectors/` for official provider connector primitives, `projects/instagram-content-intelligence/` for source intake, and existing Agent Ecosystem / Plugin Orchestration / UWIA for agent and workflow composition.
 - The CODE v0.1.0 deposit is documentation/schema only. UI, content database, scheduler, publishing gateway, analytics ingestion and billing are not implemented by this package.
+
+## ECCS — Capability Continuity
+
+- `docs/CAPABILITY_CONTINUITY/`: capability continuity architecture, failure taxonomy and fallback policy.
+- `runtime/ekta_runtime/capability_continuity.py`: deterministic policy-first fallback resolver.
+- `tests/test_capability_continuity.py`: focused resolver tests.
+- ECCS extends Plugin Orchestration and Tool Adapter contracts; it does not create a parallel plugin registry or execute tools itself.
