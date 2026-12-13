@@ -43,6 +43,14 @@ def create_source_tools_router(root: Path) -> APIRouter:
     inbox = project_root / ".ekta" / "source-inbox"
     router = APIRouter(tags=["source-tools"])
 
+    def ensure_inbox(*, create: bool = False) -> Path:
+        metadata_root = project_root / ".ekta"
+        if metadata_root.is_symlink() or inbox.is_symlink():
+            raise HTTPException(status_code=400, detail="Source inbox cannot use symlinked directories")
+        if create:
+            inbox.mkdir(parents=True, exist_ok=True)
+        return inbox
+
     def require_local(request: Request) -> None:
         host = request.client.host if request.client else ""
         try:
@@ -74,6 +82,7 @@ def create_source_tools_router(root: Path) -> APIRouter:
         return filename
 
     def archive_path(filename: str) -> Path:
+        ensure_inbox()
         name = safe_archive_name(filename)
         target = inbox / name
         if target.is_symlink() or not target.is_file():
@@ -86,6 +95,7 @@ def create_source_tools_router(root: Path) -> APIRouter:
     @router.get("/api/v1/source-tools/status")
     def source_tools_status(request: Request) -> dict:
         require_local(request)
+        ensure_inbox()
         archives = []
         if inbox.is_dir():
             archives = [
@@ -105,6 +115,7 @@ def create_source_tools_router(root: Path) -> APIRouter:
     @router.get("/api/v1/source-tools/archives")
     def list_source_archives(request: Request) -> dict:
         require_local(request)
+        ensure_inbox()
         items = []
         if inbox.is_dir():
             for item in sorted(inbox.iterdir(), key=lambda value: value.name.casefold()):
@@ -120,7 +131,7 @@ def create_source_tools_router(root: Path) -> APIRouter:
         content_length = request.headers.get("content-length")
         if content_length and content_length.isdigit() and int(content_length) > MAX_ARCHIVE_BYTES:
             raise HTTPException(status_code=413, detail="Archive exceeds the 50 MiB upload limit")
-        inbox.mkdir(parents=True, exist_ok=True)
+        ensure_inbox(create=True)
         destination = inbox / filename
         if destination.exists() or destination.is_symlink():
             raise HTTPException(status_code=409, detail="An archive with this filename already exists")
