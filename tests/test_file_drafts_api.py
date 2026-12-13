@@ -23,7 +23,7 @@ class LocalFileDraftApiTests(unittest.TestCase):
         (self.root / ".git" / "config").write_text("[core]\n", encoding="utf-8")
         app = FastAPI()
         app.include_router(create_file_drafts_router(self.root))
-        self.client = TestClient(app)
+        self.client = TestClient(app, client=("127.0.0.1", 12345))
 
     def tearDown(self):
         self.temp.cleanup()
