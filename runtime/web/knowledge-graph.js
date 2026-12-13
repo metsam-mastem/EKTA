@@ -78,8 +78,9 @@
         if (direction !== "incoming" && frontier.has(edge.source) && edge.target) next.add(edge.target);
         if (direction !== "outgoing" && edge.target && frontier.has(edge.target)) next.add(edge.source);
       }
-      for (const id of next) if (!visited.has(id)) visited.add(id);
-      frontier = new Set([...next].filter((id) => !visited.has(id)));
+      const unseen = [...next].filter((id) => !visited.has(id));
+      for (const id of unseen) visited.add(id);
+      frontier = new Set(unseen);
       if (!frontier.size) break;
     }
     return visited;
@@ -159,7 +160,9 @@
     for (const edge of visibleEdges) {
       const a = positions.get(edge.source), b = positions.get(edge.target);
       const line = svgElement("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "edge" + (edge.status === "resolved" ? "" : " unresolved") });
-      line.append(svgElement("title")).lastChild.textContent = edge.predicate + " · " + edge.status;
+      const title = svgElement("title");
+      title.textContent = edge.predicate + " · " + edge.status;
+      line.append(title);
       edgeLayer.append(line);
       if (visibleEdges.length < 45) {
         const label = svgElement("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 5, class: "edge-label" });
