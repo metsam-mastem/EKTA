@@ -79,6 +79,29 @@ class SourceToolsApiTests(unittest.TestCase):
             self.assertEqual(curated.status_code, 200)
             self.assertEqual(curated.json()["output_count"], 2)
 
+    def test_symlinked_source_inbox_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "root"
+            outside = Path(temp) / "outside"
+            root.mkdir()
+            outside.mkdir()
+            (root / ".ekta").symlink_to(outside, target_is_directory=True)
+            client = self.make_client(root)
+            response = client.post(
+                "/api/v1/source-tools/archives",
+                content=b"ignored",
+                headers={"X-File-Name": "sample.zip"},
+            )
+            self.assertEqual(response.status_code, 400)
+            self.assertEqual(list(outside.iterdir()), [])
+
+    def test_repo_activity_rejects_parent_traversal(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            client = self.make_client(root)
+            response = client.get("/api/v1/source-tools/repo-activity?relative_path=..")
+            self.assertEqual(response.status_code, 400)
+
     def test_non_loopback_clients_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             client = self.make_client(Path(temp), host="10.0.0.8")
