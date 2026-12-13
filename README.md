@@ -588,3 +588,13 @@ RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, prod
 ## CAEA — Creative Arts & Engineering Atlas
 
 The additive [Creative Arts & Engineering Atlas](docs/CREATIVE_ARTS_ATLAS/README.md) extends UKA-06 with the seven traditional arts, contemporary and applied disciplines, mathematical foundations, aesthetics and criticism, artistic practice, materials, production, conservation, research provenance and rights controls. It cross-links existing EKTA specialist domains rather than duplicating their technical taxonomies. The package is a proposed architecture and research baseline; exhaustive content population and runtime features are not claimed.
+
+## Local Source Tools
+
+The runtime includes local-only utilities adapted from the supplied source archives:
+- ZIP inventory, SHA-256, license-file discovery, unsafe-path and likely-secret scanning.
+- Local Git activity and language inventory without remote operations.
+- Deterministic text deduplication and reproducible instruction-data splitting.
+- Safe project-relative path resolution.
+
+See [Local Source Tools](docs/SOURCE_TOOLS.md). These tools do not call remote providers, download datasets, execute source archives or extract ZIP files.
