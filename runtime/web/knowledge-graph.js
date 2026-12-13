@@ -214,10 +214,12 @@
       group.append(element("h3", "", title + " · " + numberFa(matches.length)));
       for (const edge of matches.slice(0, 30)) {
         const item = element("div", "relation-item");
-        const otherId = edge.source === node.id ? edge.target : edge.source;
-        const other = state.graph.nodes.find((candidate) => candidate.id === otherId);
-        item.append(element("b", "", relationLabel(edge) + " ← " + (other?.label || edge.target_label || "هدف نامشخص")));
-        item.append(element("small", "", otherId || edge.target_label || "UNRESOLVED"));
+        const source = state.graph.nodes.find((candidate) => candidate.id === edge.source);
+        const target = state.graph.nodes.find((candidate) => candidate.id === edge.target);
+        const sourceLabel = source?.label || edge.source;
+        const targetLabel = target?.label || edge.target_label || "هدف نامشخص";
+        item.append(element("b", "", sourceLabel + " —[" + relationLabel(edge) + "]→ " + targetLabel));
+        item.append(element("small", "", (edge.source || "UNKNOWN") + " → " + (edge.target || edge.target_label || "UNRESOLVED")));
         if (edge.status !== "resolved") item.append(element("span", "relation-status", " · " + edge.status));
         group.append(item);
       }
