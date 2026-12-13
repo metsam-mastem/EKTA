@@ -449,6 +449,13 @@ if WORKBENCH_PAGE.exists():
     def workbench_home():
         return FileResponse(WORKBENCH_PAGE)
 
+KNOWLEDGE_GRAPH_PAGE = WEB_ROOT / "knowledge-graph.html"
+if KNOWLEDGE_GRAPH_PAGE.exists():
+    @app.get("/knowledge-graph", include_in_schema=False)
+    def knowledge_graph_home():
+        return FileResponse(KNOWLEDGE_GRAPH_PAGE)
+
+
 WORLD_PAGE = WEB_ROOT / "world.html"
 WORLD_MANIFEST = WEB_ROOT / "world-manifest.json"
 if WORLD_PAGE.exists():
