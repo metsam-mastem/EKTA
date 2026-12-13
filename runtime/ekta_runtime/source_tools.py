@@ -123,7 +123,7 @@ def inspect_repository(repository_path: str | Path, *, now: datetime | None = No
     branch = _git(path, "branch", "--show-current") or "DETACHED"
     head = _git(path, "rev-parse", "HEAD")
     status_lines = _git(path, "status", "--porcelain=v1", "--untracked-files=normal").splitlines()
-    timestamps = _git(path, "log", "-30", "--format=%aI").splitlines()
+    timestamps = _git(path, "log", "--since=30.days.ago", "--format=%aI").splitlines()
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
@@ -271,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "deduplicate-jsonl":
             path = Path(args.path).expanduser().resolve(strict=True)
             rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-            records = [row if isinstance(row, str) else row.get("text", "") for row in rows]
+            records = [row if isinstance(row, str) else row.get("text", "") if isinstance(row, dict) else "" for row in rows]
             _write_json(curate_text_records(records, similarity_threshold=args.threshold))
         return 0
     except (OSError, ValueError, zipfile.BadZipFile, subprocess.TimeoutExpired) as exc:
