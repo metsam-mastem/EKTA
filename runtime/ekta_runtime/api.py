@@ -25,6 +25,7 @@ from .content_operations import ContentStore
 from .content_operations_api import router as content_operations_router
 from .embedded import EmbeddedWorkbench, EmbeddedDataError
 from .ueil import UEILRepository
+from .source_tools_api import create_source_tools_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -46,6 +47,7 @@ if JBR_WEB_ROOT.is_dir():
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
 app.include_router(content_operations_router)
+app.include_router(create_source_tools_router(DEFAULT_ROOT))
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 app.state.content_operations_store = ContentStore(DEFAULT_ROOT)
 
@@ -448,6 +450,13 @@ if WORKBENCH_PAGE.exists():
     @app.get("/workbench", include_in_schema=False)
     def workbench_home():
         return FileResponse(WORKBENCH_PAGE)
+
+SOURCE_TOOLS_PAGE = WEB_ROOT / "source-tools.html"
+if SOURCE_TOOLS_PAGE.exists():
+    @app.get("/source-tools", include_in_schema=False)
+    def source_tools_home():
+        return FileResponse(SOURCE_TOOLS_PAGE)
+
 
 KNOWLEDGE_GRAPH_PAGE = WEB_ROOT / "knowledge-graph.html"
 if KNOWLEDGE_GRAPH_PAGE.exists():
