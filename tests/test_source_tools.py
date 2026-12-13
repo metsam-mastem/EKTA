@@ -62,6 +62,10 @@ class SourceToolsTests(unittest.TestCase):
             self.assertEqual(safe_project_path(root, "src/main.py"), root / "src" / "main.py")
             with self.assertRaises(SourceToolError):
                 safe_project_path(root, "../outside.txt")
+            with self.assertRaises(SourceToolError):
+                safe_project_path(root, r"C:\outside.txt")
+            with self.assertRaises(SourceToolError):
+                safe_project_path(root, r"..\outside.txt")
 
     def test_repository_activity_is_local_and_non_mutating(self):
         with tempfile.TemporaryDirectory() as temp:
