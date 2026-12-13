@@ -597,4 +597,4 @@ The runtime includes local-only utilities adapted from the supplied source archi
 - Deterministic text deduplication and reproducible instruction-data splitting.
 - Safe project-relative path resolution.
 
-See [Local Source Tools](docs/SOURCE_TOOLS.md). These tools do not call remote providers, download datasets, execute source archives or extract ZIP files.
+Open the local interface at `/source-tools` or see [Local Source Tools](docs/SOURCE_TOOLS.md). The API is loopback-only; it does not call remote providers, download datasets, execute source archives or extract ZIP files.
