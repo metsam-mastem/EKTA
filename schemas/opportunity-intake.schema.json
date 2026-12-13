@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/opportunity-intake.schema.json",
+  "title": "EKTA Opportunity Intake",
+  "description": "User-scored opportunity candidates for deterministic triage; not canonical invention records or evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "opportunities"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "problem", "impact", "feasibility", "reuse_potential", "confidence", "novelty", "evidence_state", "license_state", "time_to_prototype_days", "cost_band"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "problem": {"type": "string", "minLength": 1},
+          "impact": {"type": "integer", "minimum": 1, "maximum": 5},
+          "feasibility": {"type": "integer", "minimum": 1, "maximum": 5},
+          "reuse_potential": {"type": "integer", "minimum": 1, "maximum": 5},
+          "confidence": {"type": "integer", "minimum": 1, "maximum": 5},
+          "novelty": {"type": "integer", "minimum": 1, "maximum": 5},
+          "evidence_state": {"enum": ["DISCOVERED", "RESEARCHED", "PROPOSED", "IMPLEMENTED", "EXPERIMENTED", "VALIDATED", "BLOCKED", "NOT_RUN"]},
+          "license_state": {"enum": ["CLEAR", "REFERENCE_ONLY", "REVIEW_REQUIRED", "UNKNOWN", "INCOMPATIBLE"]},
+          "time_to_prototype_days": {"type": "integer", "minimum": 0},
+          "cost_band": {"type": "integer", "minimum": 1, "maximum": 5},
+          "source_refs": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}
