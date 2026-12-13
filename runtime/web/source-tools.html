@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11151b">
+  <title>ابزارهای محلی سورس | EKTA</title>
+  <link rel="stylesheet" href="/assets/source-tools.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/workbench"><span class="mark">E</span><span><b>EKTA</b><small>ابزارهای محلی سورس</small></span></a>
+    <div class="top-actions"><span id="runtime-state">در حال بررسی…</span><a href="/workbench">بازگشت به میزکار ↗</a></div>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow">LOCAL SOURCE OPERATIONS</div>
+      <h1>بررسی، پالایش و مدیریت سورس‌ها</h1>
+      <p>همه عملیات روی همین Runtime محلی انجام می‌شوند. هیچ آرشیوی استخراج نمی‌شود و هیچ کدی اجرا نمی‌شود.</p>
+      <div class="chips"><span>بدون اتصال آنلاین</span><span>بدون اجرای کد</span><span>ثبت SHA-256</span><span>حفاظت مسیر</span></div>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head"><div><small>01 / SOURCE INTAKE</small><h2>ورود آرشیو</h2></div><span class="symbol">＋</span></div>
+        <input id="archive-file" type="file" accept=".zip,application/zip">
+        <button id="upload-archive" class="primary">ثبت و بررسی آرشیو</button>
+        <p class="hint">حداکثر ۵۰ مگابایت؛ فایل ZIP فقط خوانده و فهرست می‌شود.</p>
+        <div id="archive-list" class="archive-list"></div>
+        <button id="inspect-archive" class="secondary">بررسی آرشیو انتخاب‌شده</button>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><small>02 / LOCAL REPOSITORY</small><h2>فعالیت مخزن</h2></div><span class="symbol">⌘</span></div>
+        <label for="repo-path">مسیر نسبی داخل EKTA</label>
+        <input id="repo-path" value="." dir="ltr">
+        <button id="inspect-repo" class="primary">تحلیل فعالیت Git</button>
+        <p class="hint">فقط اطلاعات Git محلی؛ هیچ fetch، push یا checkout انجام نمی‌شود.</p>
+      </article>
+      <article class="panel wide">
+        <div class="panel-head"><div><small>03 / DATA CURATION</small><h2>پالایش و حذف تکرار</h2></div><span class="symbol">≋</span></div>
+        <label for="records">هر رکورد در یک خط</label>
+        <textarea id="records" rows="6" placeholder="متن رکورد اول&#10;متن رکورد دوم&#10;متن رکورد سوم"></textarea>
+        <div class="controls"><label>آستانه شباهت <input id="threshold" type="number" min="0.5" max="1" step="0.05" value="1"></label><label>نسبت اعتبارسنجی <input id="validation-ratio" type="number" min="0" max="0.9" step="0.05" value="0.05"></label><label>Seed <input id="seed" type="number" value="42"></label></div>
+        <div class="actions"><button id="deduplicate" class="primary">حذف رکوردهای تکراری</button><button id="split" class="secondary">تقسیم Train / Validation</button></div>
+      </article>
+    </section>
+    <section class="panel result-panel">
+      <div class="panel-head"><div><small>RESULT / EVIDENCE</small><h2>نتیجه عملیات</h2></div><button id="clear-result" class="secondary compact">پاک‌کردن</button></div>
+      <pre id="result" aria-live="polite">در انتظار عملیات…</pre>
+    </section>
+    <footer>EKTA · Local-first · Read-only by default · No automatic code execution</footer>
+  </main>
+  <script src="/assets/source-tools.js" defer></script>
+</body>
+</html>
