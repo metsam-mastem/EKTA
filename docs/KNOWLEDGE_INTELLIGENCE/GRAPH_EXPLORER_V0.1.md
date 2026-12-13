@@ -1,6 +1,6 @@
 # EKTA Knowledge Graph Explorer v0.1
 
-**Status:** IMPLEMENTATION PROPOSAL — read-only UI slice  
+**Status:** IMPLEMENTED ON FEATURE BRANCH — CI PENDING; NOT MERGED  
 **Route:** `/knowledge-graph`  
 **Data source:** `GET /api/v1/graph`
 
@@ -20,7 +20,8 @@ The explorer presents the existing canonical concept graph. It provides:
 - Git-native canonical records remain authoritative.
 - The page is read-only and does not create, edit, approve or delete canonical records.
 - Graph edges and their current resolution states are displayed as supplied by the existing graph API.
-- Unresolved, ambiguous and invalid relations are not hidden by default.
+- Resolved endpoint-to-endpoint relations are drawn in the SVG. Unresolved and ambiguous relations remain visible in the selected-node detail panel; they are not assigned invented target nodes.
+- Invalid predicates with resolved endpoints remain visible as non-standard relation edges and are separately identified in the detail panel.
 - All remote/canonical text is inserted as text nodes; it is never interpreted as HTML or executed.
 - The page has no third-party runtime dependency and can be served by the existing local runtime.
 
