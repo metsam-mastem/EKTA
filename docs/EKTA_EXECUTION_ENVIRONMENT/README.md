@@ -1,6 +1,6 @@
 # EKTA Execution Environment (EEE)
 
-**Component ID:** EKTA-EEE  
+**Document ID:** EKTA-EEE-0001  
 **Version:** 0.1.0  
 **Status:** INTEGRATION SPECIFICATION / repository implementation map  
 **Target:** Human and AI-operated engineering workspaces  
