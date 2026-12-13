@@ -17,6 +17,7 @@ CESA_HTML = ROOT / "runtime" / "web" / "cesa.html"
 EID_HTML = ROOT / "runtime" / "web" / "eid.html"
 WORLD_HTML = ROOT / "runtime" / "web" / "world.html"
 INVENTIONS_HTML = ROOT / "runtime" / "web" / "inventions.html"
+KNOWLEDGE_GRAPH_HTML = ROOT / "runtime" / "web" / "knowledge-graph.html"
 REQUIRED_IDS = {
     "query", "search-button", "result-list", "detail-view",
     "territory-filter", "domain-filter", "layer-filter", "type-filter",
@@ -32,6 +33,12 @@ WORKSPACE_REQUIRED_IDS = {
     "draft-id", "draft-name", "draft-domains", "draft-layers", "draft-body",
     "save-draft", "make-backup", "backup-result", "restore-file",
     "stage-restore", "docs-list", "doc-view",
+}
+KNOWLEDGE_GRAPH_REQUIRED_IDS = {
+    "query", "predicate", "direction", "edge-status", "depth", "depth-value",
+    "clear-focus", "refresh", "load-status", "graph-stage", "graph-caption",
+    "visible-count", "node-details", "total-nodes", "total-edges",
+    "resolved-edges", "unresolved-edges",
 }
 
 
@@ -85,7 +92,7 @@ def validate_frontend(path: Path = DEFAULT_HTML, require_node: bool = True, requ
         errors.append("Explorer root must declare lang='fa' and dir='rtl'")
     if parser.duplicates:
         errors.append("Duplicate HTML IDs: " + ", ".join(sorted(parser.duplicates)))
-    missing = (REQUIRED_IDS if path.name == "index.html" else CESA_REQUIRED_IDS if path.name == "cesa.html" else EID_REQUIRED_IDS if path.name == "eid.html" else WORLD_REQUIRED_IDS if path.name == "world.html" else INVENTIONS_REQUIRED_IDS if path.name == "inventions.html" else WORKSPACE_REQUIRED_IDS) - parser.ids if required_ids is None else required_ids - parser.ids
+    missing = (REQUIRED_IDS if path.name == "index.html" else CESA_REQUIRED_IDS if path.name == "cesa.html" else EID_REQUIRED_IDS if path.name == "eid.html" else WORLD_REQUIRED_IDS if path.name == "world.html" else INVENTIONS_REQUIRED_IDS if path.name == "inventions.html" else KNOWLEDGE_GRAPH_REQUIRED_IDS if path.name == "knowledge-graph.html" else WORKSPACE_REQUIRED_IDS) - parser.ids if required_ids is None else required_ids - parser.ids
     if missing:
         errors.append("Missing required explorer elements: " + ", ".join(sorted(missing)))
     if not parser.external_scripts and (not parser.scripts or not any(script.strip() for script in parser.scripts)):
@@ -138,6 +145,7 @@ def main() -> int:
         targets.append((EID_HTML, EID_REQUIRED_IDS))
         targets.append((WORLD_HTML, WORLD_REQUIRED_IDS))
         targets.append((INVENTIONS_HTML, INVENTIONS_REQUIRED_IDS))
+        targets.append((KNOWLEDGE_GRAPH_HTML, KNOWLEDGE_GRAPH_REQUIRED_IDS))
     errors = []
     for path, required in targets:
         errors.extend(f"{path.relative_to(ROOT)}: {error}" for error in validate_frontend(path, require_node=not args.allow_missing_node, required_ids=required))
@@ -145,7 +153,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("PASS: explorer, operational workspace, CESA, EID, EKTA World and Invention Factory HTML, RTL contract, required controls, and JavaScript syntax")
+    print("PASS: explorer, operational workspace, CESA, EID, EKTA World, Invention Factory and Knowledge Graph Explorer HTML, RTL contract, required controls, and JavaScript syntax")
     return 0
 
 
