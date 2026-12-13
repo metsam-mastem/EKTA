@@ -97,7 +97,14 @@
         [node.id, node.label, ...(node.domains || []), ...(node.layers || [])]
           .join(" ").toLocaleLowerCase().includes(filters.query)
       );
-      if (match) focus = match.id;
+      focus = match ? match.id : null;
+    }
+    if (filters.query && !focus) {
+      $("graph-stage").replaceChildren(element("div", "empty", "گره منطبق پیدا نشد."));
+      setText("visible-count", "۰ گره · ۰ یال");
+      setText("graph-caption", "نتیجه‌ای برای نمایش وجود ندارد");
+      $("node-details").replaceChildren(element("div", "empty", "گره منطبق پیدا نشد."));
+      return;
     }
     const allowed = neighborhood(focus, allFilteredEdges, filters.direction, filters.depth);
     let visibleNodes = nodes.filter((node) => {
