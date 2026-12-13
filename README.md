@@ -21,6 +21,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ---
 
+## RAG Engineering Atlas
+
+برای فهرست اکوسیستم RAG، معماری بازیابی ترکیبی و چندوجهی، رجیستری مخازن خارجی و برنامه پیاده‌سازی مرحله‌ای، به [RAG Engineering Atlas](docs/RAG/README.md) مراجعه کنید. این بخش افزایشی است و موتورهای خارجی را به‌عنوان Adapter بررسی می‌کند؛ مدل دانش canonical در EKTA باقی می‌ماند.
+
 ## معماری و ساختار یکپارچه
 
 برای نقشه واحد معماری، مرزبندی زیرسامانه‌ها، قرارداد ساختار مخزن و قواعد یکپارچه‌سازی، از [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) شروع کنید. [EKTA Engineering Fabric](architecture/engineering-fabric/README.md) قراردادهای مشترک اتصال زیرسامانه‌ها را تعریف می‌کند؛ این لایه جایگزین Runtime یا رجیستری‌های تخصصی نیست. نقشه ماشین‌خوان در [Repository Integration Map](docs/REPOSITORY_INTEGRATION_MAP.yml)، محدودیت پوشش جست‌وجو و گراف در [Repository Coverage](docs/REPOSITORY_COVERAGE.md)، و قواعد عامل‌ها در [AGENTS.md](AGENTS.md) نگهداری می‌شوند.
