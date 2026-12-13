@@ -91,6 +91,13 @@ encyclopedia/
 
 See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent taxonomy, source/evidence conventions and governance.
 
+## Knowledge Intelligence — RAG and MCP
+
+- `docs/KNOWLEDGE_INTELLIGENCE/` — integrated RAG, MCP Client/Server/Gateway architecture, retrieval contracts, security/governance and phased acceptance criteria.
+- RAG reuses canonical Git-native records, source/evidence provenance, existing typed graph and Plugin Orchestration policy; derived lexical/vector indexes are rebuildable projections.
+- MCP reuses Plugin Orchestration and shared policy gates; ICI's local stdio server remains a bounded subsystem implementation. General EKTA-wide RAG runtime and MCP Client/Server/Gateway remain PROPOSED / NOT IMPLEMENTED until code and tests establish them.
+
+
 ## Additional engineering foundations
 
 - `docs/MATHEMATICAL_UNIVERSE/`, `schemas/mathematical-object.schema.json`, `schemas/coordinate-frame.schema.json`, `runtime/ekta_runtime/mathematics.py`: MUA contracts and reference validation.
