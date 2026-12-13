@@ -1,6 +1,6 @@
 # EKTA Capability and Tool Catalog
 
-**Catalog ID:** EKTA-EEE-CAT-0001  
+**Document ID:** EKTA-EEE-CAT-0001  
 **Version:** 0.1.0  
 **Status:** REPOSITORY INDEX / NOT AN EXECUTION GRANT
 
