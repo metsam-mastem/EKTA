@@ -17,6 +17,10 @@ This implementation brings selected local-first capabilities from the supplied s
 - MatClaw: container isolation and least-privilege mount concepts inform the safety boundary; messenger/provider integrations and automatic arbitrary execution are excluded. The archive's Apache-2.0 notice must accompany any later copied code.
 - MatOS: its asset/workflow concepts were reviewed only. Its PolyForm Noncommercial license prevents treating its implementation as a freely reusable commercial component.
 
+## Workbench interface and API
+
+Open the local page at `/source-tools` from the EKTA Workbench. It provides ZIP upload and inspection, local Git activity, text deduplication and deterministic train/validation splitting. Uploaded archives are stored under `.ekta/source-inbox/`; they are not extracted. The API is loopback-only, rejects cross-origin requests, enforces a 50 MiB upload cap and refuses symlinked inbox directories.
+
 ## Usage
 
 Install the EKTA package in editable mode, then run:
