@@ -80,6 +80,10 @@ Not implemented or claimed: autonomous agent execution, scheduler, simulation en
 
 The Invention Factory explorer and catalog API passed the merged PR #84 CI run. The source/claim registry slice is under review and must pass its own CI before being called integrated.
 
+## Advanced Discovery & Opportunity Radar
+
+The deterministic local triage utility ranks explicitly scored opportunity candidates and exposes evidence, license, time and cost penalties. It does not claim novelty or feasibility. See [Advanced Discovery](ADVANCED_DISCOVERY/README.md), the [intake schema](../../schemas/opportunity-intake.schema.json) and [example intake](../../data/inventions/opportunities.example.json).
+
 ## Navigation
 
 - [Architecture](ARCHITECTURE.md)
