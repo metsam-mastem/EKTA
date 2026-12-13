@@ -32,11 +32,15 @@ upds_registry = DocumentRegistry(DEFAULT_ROOT)
 embedded_workbench = EmbeddedWorkbench(DEFAULT_ROOT)
 ueil_repository = UEILRepository(DEFAULT_ROOT)
 
+JBR_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "jbr"
+
 app = FastAPI(
     title="EKTA Knowledge Runtime",
     version="0.2.0",
     description="Local-first EKTA workbench with safe staged workspace operations.",
 )
+if JBR_WEB_ROOT.is_dir():
+    app.mount("/jbr", StaticFiles(directory=str(JBR_WEB_ROOT), html=True), name="jbr")
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)

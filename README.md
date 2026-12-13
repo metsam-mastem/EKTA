@@ -478,6 +478,11 @@ Start here: [Android Forge documentation index](docs/ANDROID_FORGE/README.md).
 Configuration: **Deployment=LOCAL; Engine=MULTI; Scope=PERSONAL→COMMERCIAL**. EKTA taxonomy and governance remain authoritative; Android Forge is an additive subsystem.
 
 
+## JARYAN Intelligent Browser Runtime (JBR)
+
+JBR is an Android-first PWA companion served by the existing EKTA Runtime. It provides an offline application shell, public GitHub repository inspection, an optional OpenAI-compatible model client, and read-only Plugin Orchestration inventory/workflow preview. It is not a native browser engine; MCP execution, Android Bridge, shell access and Git writes remain disabled. Start with [JBR documentation](docs/JARYAN_INTELLIGENT_BROWSER/README.md).
+
+
 ## EKTA Studio — Engineering Knowledge & Creation Environment
 
 EKTA Studio is the additive workbench architecture for navigating and developing EKTA's knowledge, source code, engineering projects, designs, simulations and evidence. It preserves the existing Runtime, Workspace, taxonomy and project boundaries.
