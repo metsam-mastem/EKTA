@@ -1,0 +1,61 @@
+{
+  "manifest_version": "1.0.0",
+  "intake_date": "2026-12-13",
+  "intake_mode": "local_uploaded_archives",
+  "network_access_by_imported_capabilities": false,
+  "archives": [
+    {
+      "source": "vibe-main.zip",
+      "sha256": "1ad46ea1f38473157e06c2630a1581572289fc0daa222cbac981469d60614405",
+      "files": 33,
+      "expanded_bytes": 101376,
+      "license_status": "NO_STANDALONE_LICENSE_FOUND",
+      "decision": "Do not copy source code; implement equivalent safe project-path handling in EKTA."
+    },
+    {
+      "source": "AIDE-dev.zip",
+      "sha256": "1e41ef467d757e1fc04dcf6d44c70021fbb70b6536ea78d169afbc86d2d2cd26",
+      "files": 51,
+      "expanded_bytes": 3565158,
+      "license_status": "MIT",
+      "decision": "Adapt local deduplication and deterministic instruction-data splitting; exclude remote dataset discovery and model-provider calls."
+    },
+    {
+      "source": "gitDash-master.zip",
+      "sha256": "00756fe22d87e1f91dd84a5d7d454acd37776a730b21486e89f00c12f4de7306",
+      "files": 16,
+      "expanded_bytes": 314572,
+      "license_status": "MIT",
+      "decision": "Adapt local Git activity windows and weighted activity metrics; exclude remote GitHub API and AI summary provider."
+    },
+    {
+      "source": "MatOS-main.zip",
+      "sha256": "724c092674f4880b10c0a84c3cc0b937eba2db1702491575bde55136fd683dff",
+      "files": 2241,
+      "expanded_bytes": 43411046,
+      "license_status": "PolyForm Noncommercial 1.0.0",
+      "decision": "Architecture review only; do not copy implementation into commercial EKTA without a separate commercial license."
+    },
+    {
+      "source": "MatClaw-matclaw-release.zip",
+      "sha256": "3092b029ba1379b2390fb699b7dc5c40c79d2728536a1b7a2ddaf677748bcf09",
+      "files": 912,
+      "expanded_bytes": 34500000,
+      "license_status": "Apache-2.0 (third-party notices also apply)",
+      "decision": "Use local container isolation and least-privilege concepts; defer direct source copying until dependency and notice audit; exclude messaging/provider integrations."
+    }
+  ],
+  "implemented_in_ekta": [
+    "runtime/ekta_runtime/source_tools.py",
+    "tests/test_source_tools.py",
+    "docs/SOURCE_TOOLS.md"
+  ],
+  "not_imported_as_source": [
+    "Vibe frontend/backend bundle",
+    "AIDE full dataset-collection stack",
+    "GitDash remote GitHub and model-provider stack",
+    "MatOS implementation",
+    "MatClaw messaging/provider stack"
+  ],
+  "integrity_note": "SHA-256 values identify the exact uploaded ZIP bytes used for this intake; the expanded byte totals are inventory estimates from ZIP metadata."
+}
