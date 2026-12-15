@@ -1,7 +1,7 @@
 # Electronics, Electrical, Robotics & Mechatronics Research Atlas
 
 **Record ID:** EKTA-HES-RESEARCH-2026-12-15  
-**Status:** RESEARCHED — bounded public-source reconnaissance; detailed source ingestion remains in progress  
+**Status:** PAGE_REVIEWED — 19 representative WLE/ECA page records; technical validation, rights clearance and exhaustive source ingestion remain open  
 **Parent:** `docs/HARDWARE_ENGINEERING/`  
 **Work branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
 **Captured:** 2026-12-15
@@ -19,6 +19,9 @@ Extend the existing Hardware & Embedded Systems Engineering (HES) knowledge stru
 5. **Official documentation should anchor normative technical facts.** Vendor and project documentation is preferred for pin limits, electrical ratings, API behavior, board compatibility and toolchain procedures. Community sources are discovery aids, not substitutes for primary specifications.
 6. **Robotics architecture benefits from explicit hardware abstraction.** ROS 2 Control separates hardware components, state/command interfaces, resource management and controllers. This provides a useful integration pattern for EKTA's hardware/software boundary.
 7. **Simulation, firmware build, and physical validation are separate evidence states.** A passing simulation or compile is not proof of safe physical behavior.
+8. **WLE page-level review is now grounded in live navigation.** The inspected index exposes AVR projects/learning, motor-driver modules, microcontroller datasheets, robot chassis, IoT/SCADA projects, Arduino training and individual hot-air-station/HX711 projects. Paid learning and project packages are linked only; their contents and licenses were not copied.
+9. **ECA page-level review now includes six dated blog articles, a forum thread and the PCB service portal.** Topics include I2C bus integrity, MicroPython GPIO, buck-converter PCB layout, L298 motor control, DHT11 sensing, NRF24L01 troubleshooting and LGT8F328 board setup. These are discovery/tutorial sources; exact electrical claims still require primary datasheets and independent tests.
+10. **Public visibility is not redistribution permission.** No WLE/ECA article, course, forum post, code, media or project asset was mirrored; page-level license status remains UNKNOWN unless the publisher states otherwise.
 
 ## Existing EKTA integration points
 
@@ -53,4 +56,4 @@ Extend the existing Hardware & Embedded Systems Engineering (HES) knowledge stru
 
 ## Initial limitations
 
-This is not a crawl of every page on WLE/ECA or every global electronics/robotics website. Direct web retrieval of both WLE and ECA parent pages was unavailable in the research environment; WLE topic evidence is partly derived from its public channel snippets and prior navigation discovery. ECA blog/forum/PCB subdomains were discoverable from the parent site but direct page retrieval was blocked. Individual tutorials, forum threads, downloadable project packages, exact licensing terms and technical correctness remain to be audited. The backlog tracks this work.
+This is not a crawl of every page on WLE/ECA or every global electronics/robotics website. On 2026-12-15, the WLE homepage, selected category pages, one Arduino course page and two project pages were fetched; one attempted STM32 course route returned 404. The ECA homepage, six individual blog articles, one forum thread, forum homepage and PCB service portal were fetched. Nineteen page-level records are registered in SOURCE_REGISTER.md. Individual source claims, linked datasheets, forum fixes, downloadable project packages, complete category inventories, exact licensing terms and technical correctness remain to be audited. The backlog tracks the remaining work.
