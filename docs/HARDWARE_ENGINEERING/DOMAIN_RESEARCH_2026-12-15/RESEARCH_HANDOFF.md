@@ -1,0 +1,79 @@
+# Research Handoff — Electronics, Electrotechnology, Robotics & Mechatronics
+
+**Record:** EKTA-HES-RESEARCH-2026-12-15  
+**Repository:** https://github.com/metsam-mastem/EKTA  
+**Current PR:** https://github.com/metsam-mastem/EKTA/pull/208  
+**Branch:** `research/electronics-robotics-mechatronics-atlas-2026-12-15`  
+**Baseline main SHA:** `c20673fef35e1ba5e38547124c2732620b2e73fc`  
+**Current research head at handoff creation:** update from PR #208 before relying on this field.  
+**Last recorded activity:** 2026-12-15
+
+## 1. Purpose
+
+This file is the durable continuation entry point. A future contributor or agent must be able to resume this work using only the repository, without relying on chat history.
+
+## 2. Start here
+
+1. Read this file.
+2. Read [README.md](README.md).
+3. Read [DOMAIN_TAXONOMY.md](DOMAIN_TAXONOMY.md).
+4. Read [SOURCE_REGISTER.md](SOURCE_REGISTER.md).
+5. Read [TOOLCHAIN_LANDSCAPE.md](TOOLCHAIN_LANDSCAPE.md).
+6. Read [SOURCE_INGESTION_PROTOCOL.md](SOURCE_INGESTION_PROTOCOL.md).
+7. Read [RESEARCH_BACKLOG.md](RESEARCH_BACKLOG.md).
+8. Inspect current PR #208, branch head, CI checks and open review threads before making changes.
+9. Inspect existing EKTA parent structures before adding new records. Reuse existing identifiers and schemas; do not create duplicate atlases or parallel ID systems.
+
+## 3. Current deliverables
+
+The initial PR creates an additive research package under this directory. It includes a four-domain taxonomy, WLE/ECA source register, authoritative/open documentation landscape and adapter integration proposal. The follow-on package adds source-ingestion rules, reusable project-record schema, hardware safety/verification framework, open-hardware discovery catalog and prioritized backlog.
+
+## 4. Evidence state
+
+- Public source discovery and initial page review: RESEARCHED.
+- WLE site navigation and public channel discovery: partially reviewed.
+- ECA parent site: discovered; direct retrieval of some subdomains was blocked in the research environment.
+- All pages of WLE/ECA: NOT EXHAUSTIVELY CRAWLED.
+- Third-party content redistribution/license audit: NOT RUN.
+- Build, simulation, firmware flash and physical testing: NOT RUN.
+- CI: inspect live PR checks; absence of checks is NOT a passing test.
+- PR merge: not performed by this handoff.
+
+## 5. Continuation rules
+
+- Every new source record must have a stable source ID, exact URL, publisher, source type, date accessed, review state, license note, claims supported and limitations.
+- Every project record must identify editable source files, exact revisions, BOM, firmware, build instructions, tests, safety scope and license status.
+- Never store a whole third-party course, paid PDF, forum dump, datasheet or standard unless the rights clearly permit redistribution. Prefer original summaries, metadata, source links and independently produced artifacts.
+- Do not infer safety from a project tutorial or a successful simulator run.
+- No high-voltage, mains, battery pack, laser, RF power amplifier, high-energy capacitor or mobile robot actuation instructions should be promoted to a build-ready lab without a risk review and target-specific controls.
+- Preserve all unrelated open PRs. Do not merge this PR if checks fail, conflicts exist, or required review is missing.
+- Record deviations, corrective actions, retest evidence and final state.
+
+## 6. Local checkout continuation
+
+```bash
+git clone https://github.com/metsam-mastem/EKTA.git
+cd EKTA
+git fetch origin
+git switch research/electronics-robotics-mechatronics-atlas-2026-12-15
+git status --short --branch
+```
+
+If the branch is already merged or removed, inspect PR #208 and use the merged commit or current main branch instead. Never force-push or reset shared work without a reviewed recovery plan.
+
+## 7. Completion definition
+
+This research package is complete only when:
+- sources are reviewed at page or document level;
+- technical claims have primary evidence;
+- rights and license boundaries are recorded;
+- existing EKTA structures are linked rather than duplicated;
+- schema and link checks pass;
+- project records are reproducible and include original editable files;
+- safety review is appropriate to the energy, motion and environment;
+- all PR checks and review threads are resolved;
+- final merge status and commit SHA are recorded.
+
+## 8. Independence guarantee
+
+This handoff, the source register, taxonomy, project template, backlog and verification rules are committed in EKTA. Deleting or losing a chat does not delete this work or its continuation instructions.
