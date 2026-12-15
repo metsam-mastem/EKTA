@@ -43,8 +43,12 @@ A core exercise modality used in health-related fitness, sport preparation and s
 Mechanical tension and associated neuromuscular and cellular signalling, repeated with appropriate dose and recovery, can produce changes in muscle function and structure.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000038
+- RELATED_TO: EKTA-CON-000044
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Programming findings from healthy adults do not automatically apply to clinical populations. No single equipment type or programme is optimal for every outcome or person.

@@ -37,8 +37,12 @@ A dietary-pattern category, not a standalone metabolic mechanism or guaranteed w
 Changes meal timing and fasting duration and may alter energy intake, circadian alignment and substrate use; observed effects depend on protocol and comparator.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000053
+- RELATED_TO: EKTA-CON-000048
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Human trial findings vary by intervention and outcome. Long-term superiority over continuous energy restriction is not established for all outcomes. Risks and contraindications are population-specific.

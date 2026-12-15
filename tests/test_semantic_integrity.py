@@ -71,7 +71,11 @@ class SemanticIntegrityTests(unittest.TestCase):
             {"DEPENDS_ON"},
         )
         self.assertEqual(report["unresolved_edge_count"], 1)
-        self.assertEqual(report["result"], "PASS_WITH_WARNINGS")
+        self.assertEqual(report["result"], "FAIL")
+
+    def test_contextual_dependencies_are_not_graph_edges(self):
+        body = "## Contextual dependencies\n- USES: scheduler and resource manager"
+        self.assertEqual(MODULE.extract_relationships(body), [])
 
     def test_ambiguous_alias_is_reported(self):
         report = MODULE.audit_records(
@@ -82,6 +86,7 @@ class SemanticIntegrityTests(unittest.TestCase):
         )
         self.assertEqual(report["ambiguous_label_count"], 1)
         self.assertEqual(report["ambiguous_edge_count"], 1)
+        self.assertEqual(report["result"], "FAIL")
 
     def test_duplicate_identity_is_an_error(self):
         report = MODULE.audit_records(

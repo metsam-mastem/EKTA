@@ -33,7 +33,7 @@ Observe inputs/state, evaluate rules or a control law, select actions, issue com
 ## Inputs and outputs
 Inputs: desired state, observed state, events, policy, constraints. Outputs: commands, routing decisions, control signals, state transitions.
 
-## Relationships
+## Contextual dependencies
 - CONTROLS: managed component or process
 - OBSERVES: state or measurement
 - USES: policy, control law, feedback

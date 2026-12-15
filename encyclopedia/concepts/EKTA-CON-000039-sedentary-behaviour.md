@@ -43,8 +43,12 @@ A distinct 24-hour movement behaviour relevant to public-health research and int
 Time accumulated in low-energy seated, reclining or lying postures is operationalized by duration, bouts, breaks and context.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000037
+- RELATED_TO: EKTA-CON-000044
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 A person can meet physical-activity recommendations and still accumulate substantial sedentary time. Measurement methods that omit posture or intensity may misclassify exposure.

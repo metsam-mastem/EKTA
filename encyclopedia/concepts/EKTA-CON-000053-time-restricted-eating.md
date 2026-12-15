@@ -37,8 +37,12 @@ Provides a reproducible intervention definition for nutrition and metabolic rese
 Changes the timing and duration of eating and fasting; potential effects may involve energy intake, circadian timing and metabolic responses.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000052
+- RELATED_TO: EKTA-CON-000048
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 A shorter eating window does not guarantee lower energy intake or improved health. Effects depend on timing, duration, population, adherence and comparator.

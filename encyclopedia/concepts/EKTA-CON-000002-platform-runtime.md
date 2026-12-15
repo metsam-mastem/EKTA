@@ -39,7 +39,7 @@ Inputs: application package, runtime configuration, platform APIs, permissions, 
 ## Interfaces and dependencies
 Depends on the host OS, platform SDK/API, system libraries, device drivers, package manager, and sometimes hypervisor/container layer.
 
-## Relationships
+## Contextual dependencies
 - IS_A: Runtime
 - DEPENDS_ON: Operating System
 - USES: Platform APIs

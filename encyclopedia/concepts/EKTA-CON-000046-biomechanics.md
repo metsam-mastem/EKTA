@@ -43,8 +43,12 @@ Bridges anatomy and movement science with physics, mathematics, engineering, reh
 Measurements and mechanical models relate external forces, internal loads, segment motion, joint moments and tissue behaviour under stated assumptions.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000042
+- RELATED_TO: EKTA-CON-000043
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Inverse dynamics and musculoskeletal models depend on assumptions and input quality. A calculated joint moment is not a direct measurement of tissue stress.

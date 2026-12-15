@@ -33,7 +33,7 @@ An engine accepts a request or input, evaluates domain-specific rules and algori
 ## Inputs and outputs
 Vary by engine family; each concrete engine record must specify request contract, state, outputs, and error semantics.
 
-## Relationships
+## Contextual dependencies
 - USES: algorithms, data structures, runtime services
 - IMPLEMENTS: domain-specific processing contract
 - PART_OF: application, platform, or hardware architecture
