@@ -51,8 +51,8 @@ python tools/ai_foundry/model_fetch.py verify-bundle --root ./offline-bundle
 To acquire a model, first copy `model-lock.example.json` to `offline-bundle/manifests/model-lock.json`. Fill in the exact repository ID and 40-character commit SHA, record the model-specific license review, set `license_reviewed` and `approved_for_acquisition` to `true`, and write a human-readable `license_review_note`. The example is intentionally unapproved. Then install the official Hugging Face CLI in a connected staging environment and run:
 
 ```bash
-hf download Qwen/Qwen3-4B --revision <immutable-commit-or-tag> --local-dir offline-bundle/models/Qwen3-4B
-python tools/ai_foundry/model_fetch.py hash-tree offline-bundle/models/Qwen3-4B --output offline-bundle/manifests/Qwen3-4B.sha256.json
+python tools/ai_foundry/model_fetch.py acquire-model --lock offline-bundle/manifests/model-lock.json --model-id qwen3-4b --bundle-root offline-bundle
+python tools/ai_foundry/model_fetch.py verify-bundle --root offline-bundle
 ```
 
 The command refuses branch names, tags, unreviewed licenses, missing approvals, unsafe paths and overwrites. It does not evaluate whether a license review is legally correct; the reviewer remains responsible. Never place tokens in Git or command arguments.
