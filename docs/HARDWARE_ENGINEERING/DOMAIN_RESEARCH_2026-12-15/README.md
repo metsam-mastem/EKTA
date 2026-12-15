@@ -3,7 +3,7 @@
 **Record ID:** EKTA-HES-RESEARCH-2026-12-15  
 **Status:** RESEARCHED — bounded public-source reconnaissance; detailed source ingestion remains in progress  
 **Parent:** `docs/HARDWARE_ENGINEERING/`  
-**Work branch:** `research/electronics-robotics-mechatronics-atlas-2026-12-15`  
+**Work branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
 **Captured:** 2026-12-15
 
 ## Purpose
