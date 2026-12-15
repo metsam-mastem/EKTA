@@ -1,7 +1,7 @@
 # Universal Intelligence Evolution — Progress Ledger
 
 **Program:** EKTA / PROMETHEUS  
-**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PROGRAM FOUNDATION PR OPEN  
+**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PR #218 CI REPAIR  
 **Last updated:** 2026-12-15  
 **Branch:** `docs/universal-intelligence-evolution-v0.1`
 
@@ -39,25 +39,28 @@ Initial document-level inspection confirms substantial existing architecture and
 
 ## Change ledger
 
-| 2026-12-15 | Opened draft PR #218 with the five-file additive program foundation | https://github.com/metsam-mastem/EKTA/pull/218; head `c18d1c9b15519b7e2070308e0e91a5ecccb05e9a` | OPEN / DRAFT |
-| 2026-12-15 | Exact-head GitHub Actions run observed | Run `49577119097` (`EKTA validation`) | PENDING; no jobs returned yet |
+| 2026-12-15 | Opened draft PR #218 with the five-file additive program foundation | https://github.com/metsam-mastem/EKTA/pull/218 | OPEN / DRAFT |
+| 2026-12-15 | Initial PR #218 CI failed on strict identifier audit: unresolved `EKTA-UIE-0001` reference | Run `49577249886` / `49577236949`; job `152658735130` | FAIL — repaired by replacing formal ID with non-registry program key |
 
 | Date | Change | Repository evidence | State |
 |---|---|---|---|
 | 2026-12-15 | Created additive program branch from `main` | `docs/universal-intelligence-evolution-v0.1` | PASS |
 | 2026-12-15 | Added program charter, integration crosswalk, phase plan and progress ledger | This directory | IN PROGRESS until PR/CI review |
+| 2026-12-15 | Merged CAEA expansion PR #216 after reviewing the diff and confirming exact-head CI success | Merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`; run `49573729877` | PASS / MERGED |
+| 2026-12-15 | Fixed unregistered program ID in PR #218 charter | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED; new CI running |
 
 ## Merge and deposit ledger
 
-- PROMETHEUS PR #218: 5 files changed, 252 additions, 0 deletions; OPEN / DRAFT; not merged.
-- Program deposits merged to `main`: 0 files / 0 commits at this snapshot.
+- PROMETHEUS PR #218: 5 files changed, 265 additions, 0 deletions; OPEN / DRAFT; CI repair pushed; merge pending.
+- PROMETHEUS deposits merged to `main`: 0 files / 0 commits at this snapshot.
+- Other EKTA workstream deposit during this continuation: PR #216 merged, 11 changed files, merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`.
 - Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
 
 ## Progress calculation
 
 - Overall first-release program progress: **4% planning/implementation progress**. This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
 - Phase 0: **35%** (document-level architecture and governance review; code-level inventory, PR reconciliation, CI and tests remain open).
-- Program foundation package: **80%** (draft PR opened; exact-head CI pending; review/merge and post-merge verification remain).
+- Program foundation package: **70%** (draft PR opened; first CI failure diagnosed and corrected; new exact-head CI, base synchronization, review/merge and post-merge verification remain).
 - Forecast: 56–91 engineering person-days for the bounded first program release; approximately 12–19 focused working weeks for one full-time engineer. Recalibrate after Phase 0. No fixed calendar completion date is committed.
 
 
@@ -72,7 +75,7 @@ Initial document-level inspection confirms substantial existing architecture and
 ## Next actions
 
 1. Complete Phase 0 code-level inventory and current-main SHA/CI audit.
-2. Reconcile open PRs and active branches, beginning with any paths overlapping the new program.
+2. Reconcile open PRs and active branches, beginning with any paths overlapping the new program. Current open-PR inventory: #218 only after #216 merge.
 3. Review existing EEE, Agent Ecosystem, Plugin Orchestration, Studio, graph, evidence, experiment and simulation implementations.
 4. Update this ledger with exact evidence and a calibrated forecast.
 5. Only then open the program PR for review.
