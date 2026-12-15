@@ -13,23 +13,23 @@ These records use the existing canonical concept schema and immutable EKTA conce
 
 | EKTA ID | Concept | Primary field family | Main cross-domain links |
 |---|---|---|---|
-| EKTA-CON-000037 | [Physical Activity](../../encyclopedia/concepts/EKTA-CON-000037-physical-activity.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000038 | [Exercise](../../encyclopedia/concepts/EKTA-CON-000038-exercise.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000039 | [Sedentary Behaviour](../../encyclopedia/concepts/EKTA-CON-000039-sedentary-behaviour.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000040 | [Physical Education](../../encyclopedia/concepts/EKTA-CON-000040-physical-education.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000041 | [Sport](../../encyclopedia/concepts/EKTA-CON-000041-sport.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000042 | [Exercise Science](../../encyclopedia/concepts/EKTA-CON-000042-exercise-science.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000043 | [Human Movement](../../encyclopedia/concepts/EKTA-CON-000043-human-movement.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000044 | [Physical Fitness](../../encyclopedia/concepts/EKTA-CON-000044-physical-fitness.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000045 | [Exercise Physiology](../../encyclopedia/concepts/EKTA-CON-000045-exercise-physiology.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000046 | [Biomechanics](../../encyclopedia/concepts/EKTA-CON-000046-biomechanics.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000047 | [Resistance Training](../../encyclopedia/concepts/EKTA-CON-000047-resistance-training.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000048 | [Sports Nutrition](../../encyclopedia/concepts/EKTA-CON-000048-sports-nutrition.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000049 | [Energy Availability](../../encyclopedia/concepts/EKTA-CON-000049-energy-availability.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000050 | [Low Energy Availability](../../encyclopedia/concepts/EKTA-CON-000050-low-energy-availability.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000051 | [Relative Energy Deficiency in Sport](../../encyclopedia/concepts/EKTA-CON-000051-relative-energy-deficiency-in-sport.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000052 | [Intermittent Fasting](../../encyclopedia/concepts/EKTA-CON-000052-intermittent-fasting.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
-| EKTA-CON-000053 | [Time-Restricted Eating](../../encyclopedia/concepts/EKTA-CON-000053-time-restricted-eating.md) | UKA-15 | UKA-03, UKA-04, UKA-08, UKA-12, UKA-18 |
+| EKTA-CON-000037 | [Physical Activity](../../encyclopedia/concepts/EKTA-CON-000037-physical-activity.md) | UKA-15 | UKA-03, UKA-04 |
+| EKTA-CON-000038 | [Exercise](../../encyclopedia/concepts/EKTA-CON-000038-exercise.md) | UKA-15 | UKA-03 |
+| EKTA-CON-000039 | [Sedentary Behaviour](../../encyclopedia/concepts/EKTA-CON-000039-sedentary-behaviour.md) | UKA-15 | UKA-03, UKA-04 |
+| EKTA-CON-000040 | [Physical Education](../../encyclopedia/concepts/EKTA-CON-000040-physical-education.md) | UKA-15 | UKA-12, UKA-04 |
+| EKTA-CON-000041 | [Sport](../../encyclopedia/concepts/EKTA-CON-000041-sport.md) | UKA-15 | UKA-04, UKA-12 |
+| EKTA-CON-000042 | [Exercise Science](../../encyclopedia/concepts/EKTA-CON-000042-exercise-science.md) | UKA-15 | UKA-03, UKA-04 |
+| EKTA-CON-000043 | [Human Movement](../../encyclopedia/concepts/EKTA-CON-000043-human-movement.md) | UKA-15 | UKA-03, UKA-19 |
+| EKTA-CON-000044 | [Physical Fitness](../../encyclopedia/concepts/EKTA-CON-000044-physical-fitness.md) | UKA-15 | UKA-03 |
+| EKTA-CON-000045 | [Exercise Physiology](../../encyclopedia/concepts/EKTA-CON-000045-exercise-physiology.md) | UKA-15 | UKA-03 |
+| EKTA-CON-000046 | [Biomechanics](../../encyclopedia/concepts/EKTA-CON-000046-biomechanics.md) | UKA-15 | UKA-01, UKA-07, UKA-19 |
+| EKTA-CON-000047 | [Resistance Training](../../encyclopedia/concepts/EKTA-CON-000047-resistance-training.md) | UKA-15 | UKA-03 |
+| EKTA-CON-000048 | [Sports Nutrition](../../encyclopedia/concepts/EKTA-CON-000048-sports-nutrition.md) | UKA-15 | UKA-03, UKA-08 |
+| EKTA-CON-000049 | [Energy Availability](../../encyclopedia/concepts/EKTA-CON-000049-energy-availability.md) | UKA-15 | UKA-03 |
+| EKTA-CON-000050 | [Low Energy Availability](../../encyclopedia/concepts/EKTA-CON-000050-low-energy-availability.md) | UKA-15 | UKA-03, UKA-18 |
+| EKTA-CON-000051 | [Relative Energy Deficiency in Sport](../../encyclopedia/concepts/EKTA-CON-000051-relative-energy-deficiency-in-sport.md) | UKA-15 | UKA-03, UKA-18 |
+| EKTA-CON-000052 | [Intermittent Fasting](../../encyclopedia/concepts/EKTA-CON-000052-intermittent-fasting.md) | UKA-15 | UKA-03, UKA-08 |
+| EKTA-CON-000053 | [Time-Restricted Eating](../../encyclopedia/concepts/EKTA-CON-000053-time-restricted-eating.md) | UKA-15 | UKA-03, UKA-08 |
 
 ## Coverage notes
 
