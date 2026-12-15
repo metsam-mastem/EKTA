@@ -6,7 +6,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 from tools.capability_genome import GenomeError, build_genome, render_markdown
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 
 def git(root: Path, *args: str) -> str:
@@ -140,6 +144,12 @@ class CapabilityGenomeTests(unittest.TestCase):
         self.assertIn("Unresolved references", rendered)
         self.assertIn("Skill registry", rendered)
         self.assertIn("not inferred from arbitrary documents", rendered)
+
+    def test_report_matches_versioned_json_schema(self):
+        schema_path = REPOSITORY_ROOT / "schemas" / "capability-genome.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(build_genome(self.root))
 
 
 if __name__ == "__main__":
