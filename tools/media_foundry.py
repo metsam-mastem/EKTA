@@ -73,6 +73,7 @@ def render(root,out,w=None,h=None,fps=None):
  w=w or d["canvas"]["width"]; h=h or d["canvas"]["height"]; fps=fps or d["frame_rate"]["numerator"]
  if min(w,h,fps)<=0 or w%2 or h%2: raise ValueError("Width/height must be positive even integers; fps must be positive")
  amap={a["asset_id"]:a for a in d["assets"]}; out=out if out.is_absolute() else root/out; out.parent.mkdir(parents=True,exist_ok=True); out=out.resolve()
+ if out.exists(): raise ValueError(f"Refusing to overwrite existing render: {out}")
  with tempfile.TemporaryDirectory(prefix="ekta-media-",dir=str(root/"cache")) as td:
   td=Path(td); parts=[]
   for i,c in enumerate(clips):
