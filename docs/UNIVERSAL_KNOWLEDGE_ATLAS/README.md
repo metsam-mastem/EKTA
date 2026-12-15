@@ -191,3 +191,8 @@ This package extends the existing engineering atlas toward a universal knowledge
 UKA-06 is extended through the [Creative Arts & Engineering Atlas](../CREATIVE_ARTS_ATLAS/README.md). CAEA preserves the seven traditional arts as a historical classification lens while covering contemporary, applied, craft, digital, interactive and computational practices. It adds explicit maps for [discipline taxonomy](../CREATIVE_ARTS_ATLAS/DISCIPLINE_TAXONOMY.md), [mathematics in art](../CREATIVE_ARTS_ATLAS/MATHEMATICS_IN_ART.md), [theory, history and criticism](../CREATIVE_ARTS_ATLAS/THEORY_HISTORY_AND_CRITICISM.md), [practice, materials and production](../CREATIVE_ARTS_ATLAS/PRACTICE_MATERIALS_AND_PRODUCTION.md), and [research sources](../CREATIVE_ARTS_ATLAS/RESEARCH_REGISTER.md).
 
 CAEA is a specialist knowledge package, not a new universal taxonomy authority. It reuses UKA record families, lexical senses, claim-level evidence, provenance, graph predicates and governance. Its initial status is PROPOSED; structural documentation does not imply populated or validated coverage.
+
+
+## 16. Specialist domain: Digital Competence & Global Village Atlas
+
+The [Digital Competence, ICDL and Global Village Atlas](DIGITAL_CIVILIZATION_ATLAS.md) maps practical digital skills, information/media/data/computational literacy, digital citizenship, network society and global communication. It uses ICDL as a modular skills and assessment ecosystem, cross-references DigComp, Council of Europe Digital Citizenship Education and UNESCO Media and Information Literacy, and critically examines the global-village metaphor. It is an initial researched package; outcome-level crosswalks, canonical competency records, runtime integration and validation remain NOT RUN.
