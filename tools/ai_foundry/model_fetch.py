@@ -71,6 +71,9 @@ def hash_tree(root: Path, output: Path) -> int:
         raise ValueError(f"model directory cannot be a symlink: {requested_root}")
     if requested_output.is_symlink():
         raise ValueError(f"manifest output cannot be a symlink: {requested_output}")
+    for parent in requested_output.parents:
+        if parent.is_symlink():
+            raise ValueError(f"manifest output parent cannot be a symlink: {parent}")
     root = requested_root.resolve()
     output = requested_output.resolve()
     if not root.is_dir():
@@ -194,6 +197,12 @@ def verify_bundle(root: Path) -> int:
                     raise ValueError("invalid provenance repository_id")
                 if not isinstance(provenance.get("revision"), str) or not _COMMIT.fullmatch(provenance["revision"]):
                     raise ValueError("invalid provenance revision")
+                if not isinstance(provenance.get("model_id"), str) or not _SAFE_ROOT.fullmatch(provenance["model_id"]):
+                    raise ValueError("invalid provenance model_id")
+                if provenance.get("local_directory") != f"models/{root_name}":
+                    raise ValueError("provenance local_directory does not match model root")
+                if not isinstance(provenance.get("license"), str) or not provenance["license"].strip():
+                    raise ValueError("provenance license is missing")
                 if provenance.get("license_reviewed") is not True or provenance.get("acquisition_approved") is not True:
                     raise ValueError("provenance lacks explicit license review or acquisition approval")
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
@@ -203,6 +212,8 @@ def verify_bundle(root: Path) -> int:
 
 
 def _load_approved_model(lock_path: Path, model_id: str) -> dict[str, Any]:
+    if not isinstance(model_id, str) or not _SAFE_ROOT.fullmatch(model_id):
+        raise ValueError("model_id must be a safe identifier")
     requested = Path(lock_path)
     if requested.is_symlink() or not requested.is_file():
         raise ValueError(f"model lock must be a regular file: {requested}")
@@ -281,9 +292,15 @@ def acquire_model(lock_path: Path, model_id: str, bundle_root: Path, hf_executab
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         return manifest_path
     except Exception:
-        if target.exists() and not target.is_symlink():
+        if target.is_symlink():
+            target.unlink()
+        elif target.is_dir():
             shutil.rmtree(target)
-        if manifest_path.exists() and not manifest_path.is_symlink():
+        elif target.exists():
+            target.unlink()
+        if manifest_path.is_symlink():
+            manifest_path.unlink()
+        elif manifest_path.exists():
             manifest_path.unlink()
         raise
 
