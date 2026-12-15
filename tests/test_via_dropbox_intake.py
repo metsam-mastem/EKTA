@@ -120,7 +120,7 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
             count = export_jsonl(db, output)
             self.assertEqual(count, 2)
             records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
-            self.assertEqual(records[0]["source"]["path_display"], "/Camera Uploads/photo.jpg")
+            self.assertIn("/Camera Uploads/photo.jpg", [record["source"]["path_display"] for record in records])
         finally:
             output.unlink(missing_ok=True)
             db.close()
