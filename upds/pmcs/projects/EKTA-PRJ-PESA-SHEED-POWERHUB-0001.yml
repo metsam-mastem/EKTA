@@ -3,8 +3,8 @@ project_id: EKTA-PRJ-PESA-SHEED-POWERHUB-0001
 title: SHEED PowerHub — Modular AC/DC Workshop Power Distribution
 lifecycle_state: PROPOSED
 priority: P1
-owner: repository-owner
-approval_authority: repository-owner
+owner: project-owner
+approval_authority: "Project owner for scope and budget; qualified electrician for AC design, protection, installation and commissioning"
 objective: Establish a safe, modular, evidence-gated AC/DC power distribution design baseline without authorizing mains installation, procurement or energization.
 scope:
   included:
