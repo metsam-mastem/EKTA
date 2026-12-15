@@ -44,7 +44,22 @@ python -m ekta_runtime.cli --root . offline-audit --strict
 
 The audit is static and deterministic. It reports package declarations, submodules, workflow action references and URL literals under runtime source. It intentionally does not claim that every network path has been found or that the project is already offline-ready.
 
-## 5. Target architecture
+## 5. Machine-readable dependency policy
+
+The initial dependency classification is stored in
+`config/offline/dependency-policy.json`. It records the current required and
+optional Python dependency groups, build tools, optional Git submodules, CI-only
+actions policy, and release gates.
+
+The policy is deliberately marked `inventory_only_hashes_pending`: it is not a
+lockfile and does not claim that transitive packages, platform wheels, hashes,
+licenses or model/native artifacts have been completed. A test compares its
+Python dependency groups against `pyproject.toml` so the inventory cannot silently
+drift from the package declaration. Before an offline bundle is released, every
+transitive artifact must have a platform-specific lock, SHA-256, provenance and
+license review.
+
+## 6. Target architecture
 
 1. **Canonical core:** repository-owned code, schemas, knowledge, project state and deterministic services.
 2. **Local data plane:** SQLite or existing file-backed stores, rebuildable local indexes, content-addressed artifacts and local backups.
@@ -54,7 +69,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 6. **Governance plane:** capability grants, approval gates, audit ledger, provenance, licensing and supply-chain records.
 7. **Recovery plane:** exportable repository snapshot, data backup, verified restore and clean-machine cold-start tests.
 
-## 6. Required engineering controls
+## 7. Required engineering controls
 
 - No remote call from core startup, health checks, search, graph, local editing or local validation.
 - Network disabled by default for tool execution; explicit per-adapter allowlists.
@@ -66,7 +81,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 - All indexes are rebuildable from canonical repository data.
 - Every migration is additive, versioned, reversible and tested.
 
-## 7. Offline distribution plan
+## 8. Offline distribution plan
 
 - Generate a platform matrix (Linux, Windows, macOS; x86_64 and ARM64 where supported).
 - Build a hash-locked wheelhouse for each supported Python/platform combination.
@@ -76,7 +91,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 - Provide an exportable USB/portable distribution with repository, wheelhouse, manifests, docs and verification scripts.
 - Test on a clean machine with no package cache and networking disabled.
 
-## 8. Acceptance gates
+## 9. Acceptance gates
 
 | Gate | Acceptance evidence |
 |---|---|
@@ -92,7 +107,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 
 A gate is not PASS until a reproducible test and exact revision are recorded.
 
-## 9. Next implementation sequence
+## 10. Next implementation sequence
 
 1. Complete dependency inventory and classify every finding.
 2. Add hash-locked offline packaging and a local artifact mirror.
@@ -102,6 +117,6 @@ A gate is not PASS until a reproducible test and exact revision are recorded.
 6. Add network-denied integration tests and clean-machine recovery drills.
 7. Promote OFFLINE profile only after all A0–A8 gates pass.
 
-## 10. Scope and limitations
+## 11. Scope and limitations
 
 The first increment adds an auditor and CLI entry point only. It does not vendor packages, download model weights, remove submodules, alter existing data stores, or claim offline acceptance. Those changes require license, compatibility, security and reproducibility evidence.
