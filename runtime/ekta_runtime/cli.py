@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from .repository import AtlasRepository
+from .offline import OfflineReadinessAuditor
 
 
 def main() -> None:
@@ -16,6 +17,9 @@ def main() -> None:
     sub.add_parser("overview", help="print atlas inventory")
     graph = sub.add_parser("graph", help="export the typed graph as JSON")
     graph.add_argument("--output", type=Path, default=None)
+    offline = sub.add_parser("offline-audit", help="audit repository dependencies and offline-readiness boundaries")
+    offline.add_argument("--output", type=Path, default=None)
+    offline.add_argument("--strict", action="store_true", help="return exit code 2 when external build/runtime dependencies are declared")
     args = parser.parse_args()
 
     repo = AtlasRepository(args.root)
@@ -28,6 +32,16 @@ def main() -> None:
             args.output.write_text(rendered, encoding="utf-8")
         else:
             print(rendered, end="")
+    elif args.command == "offline-audit":
+        report = OfflineReadinessAuditor(args.root).run()
+        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered, end="")
+        if args.strict and report["external_dependency_count"]:
+            raise SystemExit(2)
 
 
 if __name__ == "__main__":
