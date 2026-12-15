@@ -99,7 +99,7 @@ See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent ta
 - MCP reuses Plugin Orchestration and shared policy gates; ICI's local stdio server remains a bounded subsystem implementation. General EKTA-wide RAG runtime and MCP Client/Server/Gateway remain PROPOSED / NOT IMPLEMENTED until code and tests establish them.
 
 
-## Additional engineering foundations
+## PowerBox P30 product package\n\n- `docs/INVENTION_FACTORY/products/powerbox-p30/` — product requirements, mechanical/electrical architecture, preliminary BOM, source register, verification gates and progress ledger.\n- `assets/powerbox-p30/` and `cad/powerbox-p30/` — authored SVG and parametric OpenSCAD concept assets; not released manufacturing drawings.\n- `tools/powerbox_p30/` — asset consistency validator and byte-preserving original-media intake utility.\n\n## Additional engineering foundations
 
 - `docs/MATHEMATICAL_UNIVERSE/`, `schemas/mathematical-object.schema.json`, `schemas/coordinate-frame.schema.json`, `runtime/ekta_runtime/mathematics.py`: MUA contracts and reference validation.
 - `projects/vel/`, `runtime/ekta_runtime/vel.py`, `schemas/vel-model.schema.json`, `tools/validate_vel.py`: VEL model language and validator.
