@@ -54,10 +54,9 @@ Inputs include image layers, runtime configuration, secrets supplied through con
 Depends on host OS features and runtime implementation. OCI specifications define interoperability contracts for image and runtime components; exact compatibility must be tested.
 
 ## Relationships
-- USES: namespaces, cgroups, filesystem layers and process isolation.
-- DEPENDS_ON: host kernel and runtime.
-- RELATED_TO: virtual machines and orchestration platforms.
-- IMPLEMENTS: isolated process execution contract.
+
+- RELATED_TO -> Docker Container Platform
+- RELATED_TO -> Kubernetes Container Orchestration
 
 ## Patterns and techniques
 Immutable images, least privilege, read-only filesystems, dropped capabilities, seccomp, resource quotas, image signing, SBOMs and ephemeral workloads are common controls.
