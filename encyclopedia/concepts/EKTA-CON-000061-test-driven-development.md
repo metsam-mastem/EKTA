@@ -54,9 +54,9 @@ Inputs include acceptance examples, edge cases and constraints. Outputs include 
 Depends on a test framework, deterministic fixtures, controllable dependencies and fast feedback. External systems require fakes, contract tests or dedicated integration environments.
 
 ## Relationships
-- USES: unit tests, property-based tests and integration tests.
-- SUPPORTS: incremental refactoring and behavior specification.
-- RELATED_TO: behavior-driven development and acceptance-test-driven development.
+
+- RELATED_TO -> Continuous Integration and Continuous Delivery or Deployment
+- RELATED_TO -> Software Design Pattern
 
 ## Patterns and techniques
 Test one behavior at a time, assert observable outcomes, isolate side effects, use representative boundary cases and refactor only with a passing safety net.
