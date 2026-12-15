@@ -117,3 +117,8 @@ git status --short
 - کار را از آخرین نقطه ثبت‌شده ادامه دهد.
 
 این اسناد برای تحقق معیار طراحی شده‌اند؛ آزمون نهایی onboarding کاربر تازه باید جداگانه اجرا و نتیجه آن ثبت شود.
+
+
+## 11. Runtime offline independence
+
+The staged local-first implementation contract and current readiness auditor are maintained in [LOCAL_FIRST_OFFLINE](LOCAL_FIRST_OFFLINE/README.md). Run `PYTHONPATH=runtime python -m ekta_runtime.cli --root . offline-audit` for a standard-library-only static inventory before installing optional runtime dependencies. The report is an inventory, not proof of offline acceptance.
