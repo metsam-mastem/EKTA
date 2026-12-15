@@ -25,6 +25,14 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000019 | Nicheformer: a foundation model for single-cell and spatial omics | Original research article | Transformer-based spatial-context representations | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000020 | Novae: a graph-based foundation model for spatial transcriptomics data | Original research article | Graph-based spatial domain representation and transfer | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000021 | Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines | Original research benchmark | Baseline-first evaluation of perturbation prediction models | RESEARCHED for evaluated tasks; do not generalize beyond study scope |
+| EKTA-SRC-000022 | Enhanced sensitivity and scalability with a Chip-Tip workflow enables deep single-cell proteomics | Original research article | Low-loss, label-free single-cell proteomics | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000023 | Challenging the Astral mass analyzer to quantify up to 5,300 proteins per single cell | Original research article | Ultra-low-input LC-MS proteomics and quantitative benchmarking | RESEARCHED from primary article; retain instrument-related competing interests |
+| EKTA-SRC-000024 | Sliding Window Interaction Grammar (SWING) | Original research article | Interaction-aware protein/peptide language modeling | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000025 | A palette of bridged bicycle-strengthened fluorophores | Original research article | Fluorophore chemistry, photostability and imaging | RESEARCHED from primary article; patent application disclosed |
+| EKTA-SRC-000026 | CarboTag: a modular approach for live and functional imaging of plant cell walls | Original research article | Chemical targeting and functional plant cell-wall imaging | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000027 | Nondestructive X-ray tomography of brain tissue ultrastructure | Original research article | X-ray tomography, 3D ultrastructure and connectomics | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000028 | Benchmarking methods for mapping functional connectivity in the brain | Original research analysis | 239 pairwise statistics for functional-connectivity networks | RESEARCHED from primary analysis; independent reproduction NOT RUN |
+| EKTA-SRC-000029 | A highly stable monomeric red fluorescent protein for advanced microscopy (mScarlet3-H) | Original research article | Fluorescent-protein stability and multimodal microscopy | RESEARCHED from primary article; patent application disclosed |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -48,3 +56,11 @@ Initial discovery leads and source registrations. Each source requires individua
 19. https://www.nature.com/articles/s41592-025-02814-z
 20. https://www.nature.com/articles/s41592-025-02899-6
 21. https://www.nature.com/articles/s41592-025-02772-6
+22. https://www.nature.com/articles/s41592-024-02558-2
+23. https://www.nature.com/articles/s41592-024-02559-1
+24. https://www.nature.com/articles/s41592-025-02723-1
+25. https://www.nature.com/articles/s41592-025-02693-4
+26. https://www.nature.com/articles/s41592-025-02677-4
+27. https://www.nature.com/articles/s41592-025-02891-0
+28. https://www.nature.com/articles/s41592-025-02704-4
+29. https://www.nature.com/articles/s41592-025-02676-5
