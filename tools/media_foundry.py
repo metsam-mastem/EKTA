@@ -21,6 +21,7 @@ def safe_file(root,rel):
  if not p.is_file(): raise ValueError(f"Asset does not exist: {rel}")
  return p
 def init(root,name):
+ if (root/"project.json").exists(): raise ValueError(f"Refusing to overwrite existing project: {root}")
  root.mkdir(parents=True,exist_ok=True)
  for d in ("assets/incoming","assets/derived","renders","proxies","cache","evidence"): (root/d).mkdir(parents=True,exist_ok=True)
  save(root,{"schema_version":"1.0","project_id":"media-"+hashlib.sha256((name+str(root.resolve())).encode()).hexdigest()[:12],"name":name,"created_at":datetime.now(timezone.utc).isoformat(),"frame_rate":{"numerator":24,"denominator":1},"canvas":{"width":1920,"height":1080},"assets":[],"timeline":{"video_clips":[]},"rights":{"status":"UNREVIEWED","notes":"Review source rights, consent and licenses before publication."}})
