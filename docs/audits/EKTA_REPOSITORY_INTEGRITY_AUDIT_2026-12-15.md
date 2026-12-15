@@ -15,7 +15,7 @@ The repository is **not evidenced as ready for unrestricted public/commercial di
 
 | ID | Severity | Finding | Evidence / limitation | Required closure evidence |
 |---|---|---|---|---|
-| EKTA-AUD-001 | Critical / release gate | Repository license and content licensing are unresolved. | `LICENSE-STATUS.md` and commercialization checklist indicate no selected root license; code, knowledge content, submodules, model/data assets may have distinct terms. No legal opinion performed. | Approved license strategy; license and NOTICE inventory; provenance and redistribution review. |
+| EKTA-AUD-001 | High / release gate | Dual-license policy is now declared, but historical authorship/provenance and third-party rights are not fully cleared. | Current LICENSE-STATUS.md, LICENSE, LICENSE-CONTENT and LICENSES.md declare Apache-2.0 for EKTA-authored code and CC-BY-SA-4.0 for EKTA-authored non-code content. The policy explicitly excludes third-party material and uncertain historical files. | File-level provenance/rights audit; per-artifact license metadata; quarantine or exclude uncleared third-party material before redistribution. |
 | EKTA-AUD-002 | Critical for network/SaaS deployment | Authentication, route-level authorization and tenant isolation are not evidenced as complete. | Commercial checklist marks OAuth/session, API role enforcement and tenant isolation TODO. Local loopback restrictions and local secret/approval primitives do not establish SaaS authorization. | Route-by-route authorization matrix; negative tests; cross-tenant storage/search/cache/export tests; independent security review. |
 | EKTA-AUD-003 | High | Search coverage is selective, not repository-wide. | `docs/REPOSITORY_COVERAGE.md` explicitly lists indexed roots and excluded/uncovered project/runtime/integration/orchestration/tests/scripts/examples content. | Generated coverage inventory, explicit exclusions, acceptance tests and UI terminology aligned to actual coverage. |
 | EKTA-AUD-004 | High | Knowledge graph is a selective concept graph, not the complete EKTA ontology. | Same coverage contract states graph builder uses canonical concept records and does not automatically ingest specialist atlas documents or arbitrary project artifacts. | Typed node/edge coverage model, source provenance, duplicate/dangling/self-loop audits and measured completeness boundaries. |
@@ -29,29 +29,52 @@ The repository is **not evidenced as ready for unrestricted public/commercial di
 
 ### PR #199 — SOURCE registry foundation
 
-- State: open; draft.
-- Branch: `feat/source-registry-foundation`.
-- Diff inspected: introduces artifact acquisition/offline policy, SOURCE registry, and pipeline architecture.
-- Decision: **do not merge solely on the basis of the architecture proposal**. Review all changed files and commits, verify schemas and validators, ensure it reuses existing plugin/agent/engine registries, and require CI on the exact head SHA.
-- Important: metadata registration must not imply artifact execution, license approval, offline readiness, or physical-device authorization.
+- State at refresh: CLOSED / MERGED.
+- Merge commit: f6ad8a9e1a619affd5ef8143c8871ac06fd260a6.
+- Five files were merged: artifact acquisition policy, SOURCE overview, artifact pipeline architecture, catalog and source-record schema.
+- Merge is not proof of end-to-end acquisition, quarantine, offline operation or artifact execution safety. These require exact-head tests and operational evidence.
 
 ### PR #7 — archived concept intake
 
-- State: open; draft.
-- Branch: `archive-intake/ekta-concepts-2026-11-23`.
-- Diff inspected: contains a proposed concept record plus intake manifest and staging note. The manifest lists 15 intended records, but the inspected diff does not contain all 15 concept Markdown records.
-- Decision: **keep blocked from canonical promotion** until all original records are supplied, SHA-256 verified, taxonomy/schema/provenance/license checked, and duplicate IDs/relationships resolved.
-- Do not infer missing archive contents from the manifest.
+- State at refresh: CLOSED WITHOUT MERGE to prevent an unresolved draft PR remaining open.
+- Recovery issue: #214 (Recover missing EKTA concept-series archive source files before canonical intake).
+- The PR contained one concept Markdown record, a manifest and README; the manifest declares 15 intended records. Missing originals cannot be reconstructed from hashes or filenames.
+- Canonical promotion remains blocked until all originals are supplied, SHA-256 verified, taxonomy/schema/provenance/license checked, and duplicate IDs/relationships resolved.
 
 ## Additional repository governance finding
 
 | Finding 010 | High | Default branch protection is not enabled. | GitHub branch metadata for `main` reported `protected: false`; ruleset configuration was not independently inspected. | Enable branch protection/rulesets requiring PR review, exact-head CI checks, stale approval dismissal and restricted force-push/deletion; verify effective rules after configuration. |
 
+### PR #200 — repository integrity audit
+
+- State at refresh: CLOSED / MERGED.
+- Merge commit: ddc92c7c476cf56f1174b1f18102f215a77dd6f9.
+- The audit document itself is now being refreshed because the repository changed after its original baseline.
+
+### PR #201–#204 and #212 — atlas integration batch
+
+- State at refresh: CLOSED / MERGED.
+- Neurocognitive, sport/performance, Life Systems, Nature research and Systems Graph/Vector/Signal documentation packages were merged after conflict resolution and unique-ID corrections where required.
+- Exact-head CI evidence is revision-specific; the current main validation run is pending at this snapshot.
+
+### PR #215 and #216 — active documentation work
+
+- PR #215: this audit and continuity refresh; rebase required against the current baseline before merge.
+- PR #216: CAEA Art Science and Art Engineering expansion; CI passed on its pre-rebase head, but exact current-head validation remains required.
+
+## Current default-branch baseline
+
+- Current main SHA observed during refresh: 28b8f27b4d6fa3d0e7610fc2a9f30f136b4a7a46.
+- Repository tree: 1,386 entries (recursive Git tree response, not a byte-size measurement).
+- License policy is declared; third-party and historical provenance remain unresolved by design.
+- PR #7 is closed and its missing archive is tracked by issue #214.
+- PRs #201, #202, #203, #204 and #212 were subsequently closed / merged after conflict review and identifier repairs. PR #215 (this audit refresh) and PR #216 (CAEA expansion) remain open at the time of this revision; both require review against current main.
+
 ## Verified CI evidence
 
 Workflow run `49559517070` reports `completed / success` at head SHA `0cc04b2b8653cfcb8e4b6945d653b163a154dbfb`. The job includes dependency audit, documentation validation, schema/registry validators, runtime tests, integration/adapter tests, explorer checks, graph export and analytics generation.
 
-This audit did not independently rerun the workflow or tests locally. The current default branch inspected for this audit is `c20673fef35e1ba5e38547124c2732620b2e73fc`; therefore the successful run above must not be presented as a test of this audit branch or any later commit.
+This audit did not independently rerun the workflow or tests locally. The main-branch workflow run 49572882396 was pending at the captured baseline; it must be evaluated against its exact commit SHA. Subsequent CI runs and merges must be evaluated against their own exact revision; historical runs do not validate later commits. The current default branch inspected for this audit is `c20673fef35e1ba5e38547124c2732620b2e73fc`; therefore the successful run above must not be presented as a test of this audit branch or any later commit.
 
 ## Remediation sequence
 
