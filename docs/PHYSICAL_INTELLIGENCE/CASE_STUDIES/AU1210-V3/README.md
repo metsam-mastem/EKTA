@@ -44,3 +44,9 @@ No reliable manufacturer/product identity has been established. Search-result ab
 ## Safety boundary
 
 Assume potentially mains-referenced hazardous voltage until galvanic isolation and topology are established by qualified inspection. No powered probing, live measurements or direct connection to a human-accessible low-voltage device is authorized by this case record.
+
+## Source media inventory
+
+The intake media inventory is maintained at [ASSETS/asset-manifest.json](../../ASSETS/asset-manifest.json). It records five user-supplied photographs and one generated poster with original filenames, dimensions, byte sizes and SHA-256 hashes. The binary files are still marked `pending_upload`; the poster is explicitly a derivative, not an engineering source. No video file was present among the inspected mounted assets.
+
+Do not promote the board identity, topology, input voltage, isolation status or component values based on the generated poster. Use the original photographs and independently verified primary documentation.

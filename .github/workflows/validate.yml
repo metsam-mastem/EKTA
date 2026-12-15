@@ -54,6 +54,8 @@ jobs:
         run: python tools/powerbox_p30/validate_assets.py
       - name: Validate AI Systems Engineering Atlas catalog and assets
         run: python tools/validate_ai_system_atlas.py
+      - name: Validate AU1210 source-media manifest metadata (binaries may remain pending)
+        run: python docs/PHYSICAL_INTELLIGENCE/ASSETS/verify_manifest.py --root . --metadata-only
       - name: Validate DARBAST context frame contract
         run: python tools/validate_darbast.py
       - name: Test DARBAST context frame contract
