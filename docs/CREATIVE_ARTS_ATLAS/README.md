@@ -7,6 +7,9 @@
 **Parent knowledge framework:** Universal Knowledge Atlas (UKA), field UKA-06  
 **Scope:** Fine arts, applied arts, design, craft, digital/new media arts, creative theory, artistic research, mathematical foundations, materials, methods, practice and production.
 
+## Media production implementation
+
+The production workspace that operationalizes CAEA's time-based, sonic, visual and computational arts is [EKTA Media & Motion Foundry](../MEDIA_MOTION_FOUNDRY/README.md). CAEA remains the authority for artistic knowledge and evaluation; the Foundry owns project intake, adapters, timelines and rendering workflows.
 ## 1. Purpose
 
 CAEA organizes artistic knowledge from foundational concepts and cultural-historical context through formal theory, mathematics, perception, materials, techniques, embodied practice, production systems, criticism, conservation and commercialization. It is a specialist domain within EKTA and UKA, not a separate repository, taxonomy authority, runtime or duplicated knowledge graph.
