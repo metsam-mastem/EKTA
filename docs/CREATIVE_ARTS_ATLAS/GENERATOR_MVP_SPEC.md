@@ -70,4 +70,4 @@ Layers, undo/redo, brushes, image import, typography, 3D, audio reactivity, AI g
 
 ## 8. Evidence state
 
-The file has been committed to the feature branch. Browser smoke tests, screenshot inspection, download verification and cross-browser checks remain NOT RUN until executed in a browser environment. The implementation status refers to source code presence, not verified runtime acceptance.
+The source has been committed to the feature branch. A direct JavaScript parse check and deterministic PRNG repeatability check passed during source inspection. Static checks also confirmed no remote script/stylesheet dependency, no network or remote-persistence APIs, Persian RTL metadata, labeled controls and the SVG outline mapping. The Python unittest file has been added but has not yet been executed by the repository test runner. Browser smoke tests, screenshot inspection, actual PNG/SVG download verification, assistive-technology review and cross-browser checks remain NOT RUN. Source-level checks do not establish browser runtime acceptance.
