@@ -77,7 +77,7 @@ class AIFoundryToolTests(unittest.TestCase):
                 {"name": "../escape", "url": "https://example.com/repo.git", "commit": "a" * 40},
                 {"name": "unpinned", "url": "https://example.com/repo.git", "commit": "main"},
             ]}), encoding="utf-8")
-            result = self.run_tool(TOOLS / "ai_foundry" / "source_fetch.py", "--lock", lock, "--dest", root / "sources")
+            result = self.run_tool(TOOLS / "source_fetch.py", "--lock", lock, "--dest", root / "sources")
             self.assertEqual(result.returncode, 1)
             self.assertEqual(json.loads(result.stdout)["cloned"], 0)
             self.assertFalse((root / "escape").exists())
