@@ -204,6 +204,8 @@ def verify_bundle(root: Path) -> int:
                     raise ValueError("provenance local_directory does not match model root")
                 if not isinstance(provenance.get("license"), str) or not provenance["license"].strip():
                     raise ValueError("provenance license is missing")
+                if not isinstance(provenance.get("license_review_note"), str) or not provenance["license_review_note"].strip():
+                    raise ValueError("provenance license review note is missing")
                 if provenance.get("license_reviewed") is not True or provenance.get("acquisition_approved") is not True:
                     raise ValueError("provenance lacks explicit license review or acquisition approval")
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
