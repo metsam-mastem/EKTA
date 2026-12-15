@@ -55,6 +55,7 @@ Use repository status vocabulary: `PROPOSED`, `RESEARCHED`, `VERIFIED`, `IMPLEME
 - [Existing glossary policy](../GLOSSARY_POLICY.md)
 - [Universal Knowledge Atlas](../UNIVERSAL_KNOWLEDGE_ATLAS/README.md)
 - [Primary sources](../../references/PRIMARY_SOURCES.md)
+- [Independently researched engineering concept series (2026-12-15)](../CONCEPT_SERIES_INDEPENDENT_REBUILD_2026-12-15.md)
 - [Standards index](../../references/STANDARDS_INDEX.md)
 
 ## Implementation boundary
