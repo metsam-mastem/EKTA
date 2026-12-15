@@ -54,10 +54,9 @@ Inputs are instruction streams, operands, control state and exceptions. Outputs 
 Depends on implementation-defined microarchitecture, memory system, interrupt controller, platform firmware, ABI and toolchain support.
 
 ## Relationships
-- DEFINES: software-visible processor interface.
-- IMPLEMENTED_BY: processor cores and SoCs.
-- RELATED_TO: compiler, ABI, firmware, operating system and verification environment.
-- EXTENDS: base ISA through compatible standard extensions.
+
+- RELATED_TO -> Operating System Kernel
+- RELATED_TO -> Operating System
 
 ## Patterns and techniques
 Profile selection, formal properties, ISA compliance tests, differential simulation, architectural tests and hardware/software co-verification are common methods.
