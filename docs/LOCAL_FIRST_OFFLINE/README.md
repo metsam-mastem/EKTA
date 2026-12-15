@@ -44,7 +44,32 @@ python -m ekta_runtime.cli --root . offline-audit --strict
 
 The audit is static and deterministic. It reports package declarations, submodules, workflow action references and URL literals under runtime source. It intentionally does not claim that every network path has been found or that the project is already offline-ready.
 
-## 5. Target architecture
+## 5. Machine-readable dependency policy
+
+The current dependency inventory is stored in `config/offline/dependency-policy.json`. It records required and optional Python dependency groups, build tools, optional Git submodules, CI-only action policy and release gates.
+
+The policy remains deliberately marked `inventory_only_hashes_pending`. It is not a fully hash-locked dependency release: platform-specific transitive locks, wheel hashes, licenses, provenance and native prerequisites are still required. A regression test compares its Python dependency groups with `pyproject.toml` so the inventory cannot silently drift.
+
+## 6. Executable offline wheelhouse
+
+The initial wheelhouse engine is available from the repository root:
+
+```bash
+# Connected staging machine: build a fresh wheelhouse
+python tools/offline_bundle.py build --profile core --output dist/ekta-wheelhouse
+
+# On the target machine: verify the complete wheel set and hashes
+python tools/offline_bundle.py verify --wheelhouse dist/ekta-wheelhouse
+
+# Install only from the verified local wheelhouse (no package index)
+python tools/offline_bundle.py install --profile core --wheelhouse dist/ekta-wheelhouse
+```
+
+Use `--profile dev` to include development/test dependencies. Build requires a connected staging machine and an empty output directory. Verification rejects missing, modified, duplicated, unsafe, symlinked and unlisted artifacts. Installation uses pip's `--no-index` and the local wheelhouse only.
+
+This is an executable packaging foundation, not a complete offline release. The dependency policy still has pending transitive hashes and license reviews; OS-native tools, GPU drivers, model weights, clean-machine network-disabled installation and restore tests remain separate acceptance gates. A SHA-256 manifest establishes byte integrity against that manifest, not authenticity or redistribution permission.
+
+## 7. Target architecture
 
 1. **Canonical core:** repository-owned code, schemas, knowledge, project state and deterministic services.
 2. **Local data plane:** SQLite or existing file-backed stores, rebuildable local indexes, content-addressed artifacts and local backups.
@@ -54,7 +79,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 6. **Governance plane:** capability grants, approval gates, audit ledger, provenance, licensing and supply-chain records.
 7. **Recovery plane:** exportable repository snapshot, data backup, verified restore and clean-machine cold-start tests.
 
-## 6. Required engineering controls
+## 8. Required engineering controls
 
 - No remote call from core startup, health checks, search, graph, local editing or local validation.
 - Network disabled by default for tool execution; explicit per-adapter allowlists.
@@ -66,7 +91,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 - All indexes are rebuildable from canonical repository data.
 - Every migration is additive, versioned, reversible and tested.
 
-## 7. Offline distribution plan
+## 9. Offline distribution plan
 
 - Generate a platform matrix (Linux, Windows, macOS; x86_64 and ARM64 where supported).
 - Build a hash-locked wheelhouse for each supported Python/platform combination.
@@ -76,7 +101,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 - Provide an exportable USB/portable distribution with repository, wheelhouse, manifests, docs and verification scripts.
 - Test on a clean machine with no package cache and networking disabled.
 
-## 8. Acceptance gates
+## 10. Acceptance gates
 
 | Gate | Acceptance evidence |
 |---|---|
@@ -92,7 +117,7 @@ The audit is static and deterministic. It reports package declarations, submodul
 
 A gate is not PASS until a reproducible test and exact revision are recorded.
 
-## 9. Next implementation sequence
+## 11. Next implementation sequence
 
 1. Complete dependency inventory and classify every finding.
 2. Add hash-locked offline packaging and a local artifact mirror.
@@ -102,7 +127,7 @@ A gate is not PASS until a reproducible test and exact revision are recorded.
 6. Add network-denied integration tests and clean-machine recovery drills.
 7. Promote OFFLINE profile only after all A0–A8 gates pass.
 
-## 10. Scope and limitations
+## 12. Scope and limitations
 
 The first increment adds an auditor and CLI entry point only. It does not vendor packages, download model weights, remove submodules, alter existing data stores, or claim offline acceptance. Those changes require license, compatibility, security and reproducibility evidence.
 
