@@ -1,8 +1,8 @@
 # EKTA Creative Arts & Engineering Atlas (CAEA)
 
 **Document ID:** EKTA-DOM-CAEA-0001  
-**Revision:** 0.1.0  
-**Status:** PROPOSED — domain architecture and research baseline  
+**Revision:** 0.2.0  
+**Status:** PROPOSED — expanded domain architecture and research baseline  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
 **Parent knowledge framework:** Universal Knowledge Atlas (UKA), field UKA-06  
 **Scope:** Fine arts, applied arts, design, craft, digital/new media arts, creative theory, artistic research, mathematical foundations, materials, methods, practice and production.
@@ -157,9 +157,16 @@ These are product directions, not claims of existing runtime implementation.
 
 ## 14. Maturity boundary
 
-This v0.1 package establishes domain architecture and coverage requirements only. It does not claim exhaustive content population, validated artistic theory, a complete source corpus, runtime/frontend features, physical studio qualification, conservation certification or commercial validation.
+This v0.2 package establishes domain architecture, engineering methods and commercialization research maps. It does not claim exhaustive content population, validated artistic theory, a complete source corpus, runtime/frontend features, physical studio qualification, conservation certification or commercial validation.
 
+## 15. Navigation
 
-## 15. Sonic Production Lab
-
-The additive [Sonic Production Lab](SONIC_PRODUCTION/README.md) defines an AI-assisted music and sound-asset workflow, provider-neutral architecture, prompt patterns, quality and rights gates, and a market-validation path. It reuses CAEA's sonic/music arts scope and EKTA's existing provenance and governance principles. The package is a documentation proposal; no automated provider adapter, audio runtime, commercial clearance or validated revenue is claimed.
+- [Discipline taxonomy](DISCIPLINE_TAXONOMY.md)
+- [Mathematics in art](MATHEMATICS_IN_ART.md)
+- [Theory, history and criticism](THEORY_HISTORY_AND_CRITICISM.md)
+- [Practice, materials and production](PRACTICE_MATERIALS_AND_PRODUCTION.md)
+- [Arts engineering systems](ARTS_ENGINEERING_SYSTEMS.md)
+- [Creative engineering methods](CREATIVE_ENGINEERING_METHODS.md)
+- [Commercialization and product systems](COMMERCIALIZATION_AND_PRODUCT_SYSTEMS.md)
+- [Research register](RESEARCH_REGISTER.md)
+- [Sonic Production Lab](SONIC_PRODUCTION/README.md)
