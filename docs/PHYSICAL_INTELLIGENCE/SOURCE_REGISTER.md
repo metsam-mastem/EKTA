@@ -21,3 +21,16 @@
 - Source code, model weights, training data, images and documentation can have different licenses.
 - No upstream code or dataset has been copied into EKTA in this change.
 - Revisit source availability, commit/release, license and maintenance before adoption.
+
+
+## Additional foundational tools (reviewed 2026-12-15)
+
+| ID | Source | Evidence class | Relevant capability | License / limitation | Adoption state |
+|---|---|---|---|---|---|
+| PI-SRC-008 | https://github.com/opencv/opencv | E1 (upstream project) | Image decoding, geometric correction, feature detection, calibration, video frame processing | OpenCV license and third-party notices must be checked for pinned release | RESEARCHED; adapter not implemented |
+| PI-SRC-009 | https://github.com/PaddlePaddle/PaddleOCR | E1 (upstream project) | Multilingual OCR and document/image parsing | Apache-2.0 repository; audit model weights and transitive dependencies separately | RESEARCHED; adapter not implemented |
+| PI-SRC-010 | https://github.com/tesseract-ocr/tesseract | E1 (upstream project) | Offline OCR baseline and independent OCR cross-check | Apache-2.0; language packs have separate provenance | RESEARCHED; adapter not implemented |
+| PI-SRC-011 | https://www.kicad.org/ | E1 (upstream project) | Editable PCB and schematic engineering reconstruction | Verify current release license and symbol/footprint library provenance | RESEARCHED; integration not implemented |
+| PI-SRC-012 | https://ngspice.sourceforge.io/ | E1 (upstream project) | Circuit simulation after evidence-backed topology and component parameters exist | Simulation is only as valid as the reconstructed circuit and models | RESEARCHED; integration not implemented |
+
+These are tool candidates, not evidence that AU1210 V3 has been identified or reconstructed.
