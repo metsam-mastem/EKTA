@@ -78,3 +78,12 @@ print(plan)
 ```
 
 Validate profiles against `schemas/agent-profile.schema.json` and task envelopes against `schemas/agent-task.schema.json`. Use `docs/PLUGIN_ORCHESTRATION/README.md` for workflow planning boundaries.
+
+
+## Agent Skills compatibility research
+
+The repository now includes a research and compatibility dossier for the open Agent Skills format:
+- [Agent Skills research index](../AGENT_SKILLS_STANDARD/README.md)
+- [Full Persian research dossier](../AGENT_SKILLS_STANDARD/RESEARCH_DOSSIER_FA.md)
+
+This is a documentation-only compatibility proposal. It reuses the existing agent profiles, HES skill specifications, Plugin Orchestration and Universal Intelligence Evolution ownership. It does not create a parallel skill registry, grant tool permissions, or enable script execution.
