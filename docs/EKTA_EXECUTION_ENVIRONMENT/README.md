@@ -157,6 +157,7 @@ Optional means adapter-gated, not implicitly enabled. Every external component r
 
 ## 10. Repository navigation
 
+- Capability engineering and growth architecture: [CAPABILITY_ENGINEERING.md](CAPABILITY_ENGINEERING.md)
 - Agent profiles: `orchestration/agents.yml`
 - Plugin/tool descriptors: `orchestration/plugins.yml`
 - Processing engines: `orchestration/processing-engines.yml`
