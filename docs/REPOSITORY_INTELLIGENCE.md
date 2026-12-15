@@ -67,3 +67,6 @@ The static import graph covers Python imports only. Dynamic imports, plugin regi
 ## Validation
 
 Tests are in tests/test_repo_intelligence.py. The utility uses only Python's standard library. CI must run the tests before the change is merged.
+
+
+Custom output paths are constrained to the repository-local ignored `build/` directory. The tool rejects traversal paths and symlinked build roots, and oversized source files are split into traceable character ranges rather than silently truncated. Each emitted part respects the configured chunk limit.
