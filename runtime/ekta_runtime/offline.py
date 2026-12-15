@@ -13,7 +13,7 @@ from typing import Any
 
 
 URL_PATTERN = re.compile(r"https?://[^\s\"'<>)}\]]+", re.IGNORECASE)
-ACTION_PATTERN = re.compile(r"^\s*uses:\s*([^\s#]+)", re.MULTILINE)
+ACTION_PATTERN = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
 IGNORED_PARTS = {
     ".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist",
     ".pytest_cache", ".mypy_cache",
