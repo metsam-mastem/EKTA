@@ -1,6 +1,7 @@
 # پرونده پژوهشی Agent Skills — تحلیل رسمی و مسیر ادغام در EKTA
 
 **شناسه پژوهش:** EKTA-RES-AGENT-SKILLS-2026-12-16  
+**Research ID:** EKTA-RES-AGENT-SKILLS-2026-12-16  
 **وضعیت:** RESEARCHED — synthesis of two archived research reports; integration proposal only  
 **منبع اصلی:** https://agentskills.io/  
 **مخزن مرجع:** https://github.com/agentskills/agentskills  
