@@ -224,3 +224,8 @@ The specialist role and execution boundaries are defined in:
 The registered plan-only specialist profiles are `ekta.hardware.architect` and `ekta.hardware.worker` in [agent registry](../../orchestration/agents.yml). Registration is metadata, not runtime availability or permission. Seven versioned skill specifications cover architecture, component intelligence, circuit analysis, PCB review, embedded bring-up, verification and fault diagnosis/repair.
 
 These additions define procedures and control contracts. They do not claim a live Worker runtime, autonomous physical control, firmware flashing, laboratory execution or independent hardware validation.
+
+
+## Electronics, Electrotechnology, Robotics & Mechatronics Research
+
+The additive research package is indexed at [Electronics, Electrical, Robotics & Mechatronics Research Atlas](DOMAIN_RESEARCH_2026-12-15/README.md). It provides the domain taxonomy, source register (including WLE/ECA and open-hardware repositories), toolchain landscape, repository-contained handoff, source-ingestion protocol, project-record template, safety/verification framework, discovery catalog and prioritized backlog. It complements the existing HES, EID, EDPA, PESA and Robotics Manufacturing Factory authorities; it does not create parallel component identities or duplicate atlases.
