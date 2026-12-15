@@ -5,7 +5,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ekta_runtime.dropbox_intake import inventory, normalize_entry, export_jsonl
+from ekta_runtime.dropbox_intake import inventory, normalize_entry, export_jsonl, open_store
 
 
 SCHEMA_PATH = (
@@ -99,10 +99,6 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
 
     def test_inventory_resumes_from_saved_cursor_without_repeating_first_page(self):
         api = FakeDropboxAPI()
-        db = sqlite3.connect(":memory:")
-        from ekta_runtime.dropbox_intake import open_store
-        # Initialize the exact production tables in the in-memory connection.
-        db.close()
         db = open_store(Path(":memory:"))
         first = inventory(api, db, max_pages=1)
         self.assertEqual(first["status"], "PARTIAL")
