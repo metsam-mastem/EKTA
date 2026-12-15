@@ -153,12 +153,12 @@ class AIFoundryToolTests(unittest.TestCase):
             lock = self._model_lock(root)
             fake_hf = root / "hf"
             fake_hf.write_text(
-                "#!/usr/bin/env python3\\n"
-                "import pathlib, sys\\n"
-                "dest = pathlib.Path(sys.argv[sys.argv.index('--local-dir') + 1])\\n"
-                "dest.mkdir(parents=True, exist_ok=True)\\n"
-                "(dest / 'config.json').write_text('{}', encoding='utf-8')\\n"
-                "(dest / 'weights.safetensors').write_bytes(b'test-weights')\\n",
+                "#!/usr/bin/env python3\n"
+                "import pathlib, sys\n"
+                "dest = pathlib.Path(sys.argv[sys.argv.index('--local-dir') + 1])\n"
+                "dest.mkdir(parents=True, exist_ok=True)\n"
+                "(dest / 'config.json').write_text('{}', encoding='utf-8')\n"
+                "(dest / 'weights.safetensors').write_bytes(b'test-weights')\n",
                 encoding="utf-8",
             )
             fake_hf.chmod(0o755)
