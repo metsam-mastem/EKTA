@@ -16,6 +16,9 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000010 | Iranian National School Textbook Portal — chap.sch.ir | Official educational portal | Curriculum, textbooks, vocational education, teacher guides, historical editions | RESEARCHED portal profile; metadata-only intake; full catalogue NOT_RUN; PDF mirroring BLOCKED pending rights |
 | EKTA-SRC-000011 | Nature Portfolio — Scientific Research and Editorial Standards | Scholarly publisher and journal portfolio | Cross-disciplinary research discovery, research integrity, data/code/protocol availability, reproducibility | RESEARCHED as publisher/source family; assess every article separately |
 | EKTA-SRC-000012 | Year in review 2025 — Nature Methods | Editorial methods review | Genomics, proteomics, imaging, neuroscience, AI and multiplexed sequencing methods | RESEARCHED as curated discovery lead; primary papers require separate appraisal |
+| EKTA-SRC-000013 | Scalable co-sequencing of RNA and DNA from individual nuclei (DEFND-seq) | Original research article | Single-nucleus RNA + genomic DNA co-profiling | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000014 | Single-cell ultra-high-throughput multiplexed chromatin and RNA profiling (SUM-seq) | Original research article | Single-cell RNA + chromatin accessibility multiomics | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000015 | UDA-seq: universal droplet microfluidics-based combinatorial indexing | Original research article | Multimodal single-cell RNA/VDJ, RNA/chromatin and RNA/CRISPR workflows | RESEARCHED from primary article; independent reproduction NOT RUN |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -30,3 +33,6 @@ Initial discovery leads and source registrations. Each source requires individua
 10. https://chap.sch.ir/
 11. https://www.nature.com/nature-portfolio
 12. https://www.nature.com/articles/s41592-025-02997-5
+13. https://www.nature.com/articles/s41592-024-02579-x
+14. https://www.nature.com/articles/s41592-025-02700-8
+15. https://www.nature.com/articles/s41592-024-02586-y
