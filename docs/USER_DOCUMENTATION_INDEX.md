@@ -241,3 +241,9 @@
 - [Roadmap and acceptance](CONTENT_OPERATIONS/ROADMAP_AND_ACCEPTANCE.md)
 
 CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin Orchestration. It does not replace their ownership or imply that new distribution runtime capabilities are implemented.
+
+
+## امنیت و گزارش آسیب‌پذیری
+
+- [سیاست امنیتی و گزارش خصوصی آسیب‌پذیری](../SECURITY.md)
+- [ممیزی تکمیل مخزن و موانع باقی‌مانده — 2026-12-15](audits/EKTA_COMPLETION_SWEEP_2026-12-15.md)
