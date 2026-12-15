@@ -1,6 +1,6 @@
 # Research & Implementation Backlog
 
-**Research package reference:** EKTA-HES-RESEARCH-2026-12-15  
+**Research package:** [Domain Research Atlas](README.md)  
 **Execution mode:** incremental, evidence-driven, independent of chat history  
 **Status vocabulary:** OPEN / IN_PROGRESS / BLOCKED / DONE / NOT_RUN
 
