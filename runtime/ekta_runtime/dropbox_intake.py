@@ -189,7 +189,10 @@ def inventory(
     restart: bool = False,
 ) -> dict[str, Any]:
     scan_key = hashlib.sha256(f"{path}\0{int(recursive)}".encode()).hexdigest()
-    if restart:\n        with db:\n            db.execute("DELETE FROM scan_state WHERE scan_key=?", (scan_key,))\n    state = db.execute(\n        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",\n        (scan_key,),\n    ).fetchone()
+    if restart:
+        with db:
+            db.execute("DELETE FROM scan_state WHERE scan_key=?", (scan_key,))
+    state = db.execute(\n        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",\n        (scan_key,),\n    ).fetchone()
     if state:
         cursor, has_more, pages, total = state
         if not has_more:
