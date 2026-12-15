@@ -54,10 +54,9 @@ Inputs include system calls, traps, interrupts, device events and kernel configu
 Depends on processor privilege modes, MMU/IOMMU capabilities, firmware, interrupt controllers and device hardware. Exposes system-call, driver and internal subsystem interfaces.
 
 ## Relationships
-- PART_OF: operating system.
-- PROVIDES: privileged resource and hardware abstractions.
-- CONTROLS: process scheduling, address spaces and device access.
-- DEPENDS_ON: processor architecture and hardware platform.
+
+- PART_OF -> Operating System
+- RELATED_TO -> RISC-V Instruction Set Architecture
 
 ## Patterns and techniques
 Preemption, interrupt handling, locking, RCU, memory protection, copy-on-write, driver isolation and modular subsystem design are kernel-specific techniques.
