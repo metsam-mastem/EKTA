@@ -126,3 +126,47 @@ This correction supersedes the 16:07Z snapshot wherever the two differ. Earlier 
 
 ### Interpretation
 The mainline CI PASS is evidence only for SHA `95206bf988130008bfd1496a376a44c1d9c869ab` and workflow run `49587340169`. It does not close security, licensing, backup, branch-governance or domain-validation findings.
+
+
+---
+
+## Latest execution addendum — 2026-12-15T17:27Z
+
+This addendum supersedes the 16:20Z snapshot above wherever it conflicts. Earlier sections remain historical evidence.
+
+### Current main and CI
+- Main SHA at this addendum: `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8`.
+- Main workflow [49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308) was IN PROGRESS at snapshot time. Re-query before claiming mainline PASS.
+- PR #245 exact-head CI [49600743619](https://github.com/metsam-mastem/EKTA/actions/runs/49600743619) SUCCESS; merged as `6bbec0d3a894a669c9ce69478bd1bdfdf6262b2d`.
+- PR #247 exact-head CI [49601604711](https://github.com/metsam-mastem/EKTA/actions/runs/49601604711) SUCCESS; merged as `0f07fa28013d087829cd327fea8ec6519e9c0a17`.
+- PR #248 exact-head CI [49602361686](https://github.com/metsam-mastem/EKTA/actions/runs/49602361686) SUCCESS; merged as `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8`.
+
+### Current open PRs
+- #241 — Draft Dropbox intake/retention contract.
+- #244 — offline dependency inventory, not yet a lockfile or offline distribution.
+Both were intentionally left untouched.
+
+### Current blockers
+- #214 — missing original concept archive files; BLOCKED.
+- #235 — main branch protection disabled in available metadata; GitHub Settings administrator action required. The branch-protection mutation operation is not exposed to the connected integration.
+- #69 — clean-clone recovery, independent restore drill, search/graph coverage measurement and governed publishing remain incomplete.
+- #156 — Universal LocalOS v0.2 persistence and integrity scope remains open.
+- #14–#18 — VEL v0.2/canvas/physical-kit/adapter work remains incomplete; v0.1 foundation is integrated and validated.
+- 3DCAP upstream rights review remains unresolved; submodule-only boundary retained.
+
+### Corrected historical states
+- PR #7: CLOSED without merge; issue #214 is the recovery tracker.
+- PR #25: CLOSED without merge, superseded by merged PR #92.
+- Issue #217: CLOSED as completed.
+- Issue #246: CLOSED as duplicate of #235.
+- PR #245/#247/#248 are merged; their exact-head CI runs and merge SHAs are recorded above.
+
+### Cleanup
+No source files, canonical records, IDs, branches, tags or submodules were deleted. Historical branches were preserved because they carry provenance and no safe deletion candidate was established.
+
+### Resume sequence
+1. Refresh current main SHA and CI result; do not rely on the pending state captured above.
+2. Keep #241/#244 untouched until their owners' active design work is ready for review.
+3. Resolve #235 in GitHub Settings and verify effective rules after configuration.
+4. Obtain the original archive for #214; do not fabricate missing records.
+5. Execute recovery, security, license and release acceptance tests before making production/commercial claims.
