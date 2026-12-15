@@ -1,0 +1,30 @@
+{
+  "id": "EKTA-LSA-LANG-EXAMPLE-0001",
+  "system_kind": "human_natural",
+  "labels": [
+    {"value": "English", "language_tag": "en", "label_type": "preferred"},
+    {"value": "انگلیسی", "language_tag": "fa", "label_type": "alternate"}
+  ],
+  "external_identifiers": [
+    {"namespace": "ISO 639", "value": "en", "version": "ISO 639:2023"},
+    {"namespace": "BCP 47", "value": "en"}
+  ],
+  "variety_ids": [],
+  "family_ids": [],
+  "script_ids": [],
+  "modalities": ["spoken_auditory", "written_visual"],
+  "geographic_scope": [],
+  "community_ids": [],
+  "description": "Illustrative record only; not a complete language catalogue entry.",
+  "status": "PROPOSED",
+  "provenance": [
+    {
+      "research_lead_ref": "LSA-SRC-001",
+      "claim": "ISO 639 provides standardized identifiers for individual human languages and language groups.",
+      "locator": "https://www.iso.org/standard/74575.html",
+      "accessed_at": "2026-12-15",
+      "confidence": "high"
+    }
+  ],
+  "access_level": "public"
+}
