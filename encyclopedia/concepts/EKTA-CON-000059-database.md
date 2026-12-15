@@ -54,10 +54,9 @@ Inputs include queries, transactions, schema changes, data imports and administr
 Interfaces may include SQL, key-value commands, document APIs, graph queries or application-specific protocols. Behavior depends on the selected data model and implementation.
 
 ## Relationships
-- CONTAINS: tables, documents, records, indexes or other data structures depending on model.
-- PROVIDES: query, transaction and persistence services.
-- DEPENDS_ON: storage, memory, CPU, filesystem and backup systems.
-- RELATED_TO: data warehouse, cache, search index and object storage.
+
+- RELATED_TO -> Microservice Architecture
+- RELATED_TO -> Message Queue and Message Broker
 
 ## Patterns and techniques
 Normalization, denormalization, indexing, MVCC, write-ahead logging, replication, partitioning, sharding, materialized views and schema migration are context-dependent techniques.
