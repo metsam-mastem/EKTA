@@ -78,3 +78,7 @@ The catalog is an intake inventory, not an endorsement. Each candidate requires 
 - [Hardware Engineering](../docs/HARDWARE_ENGINEERING/README.md)
 - [Robotics & Intelligent Manufacturing](../docs/ROBOTICS_MANUFACTURING_FACTORY/README.md)
 - [Open-source provenance policy](../docs/INVENTION_FACTORY/OPEN_SOURCE_AND_PROVENANCE.md)
+
+## Artifact pipeline architecture
+
+See [Artifact Pipeline Architecture](architecture/ARTIFACT_PIPELINE.md) for the adapter strategy using Hugging Face Hub, DVC, OCI/ORAS, content-addressed caching and offline bundle verification. These are complementary protocols, not competing registries.
