@@ -589,6 +589,25 @@ RIMF documents the integrated robotics, CAD/CAE, simulation, manufacturing, prod
 
 The additive [Creative Arts & Engineering Atlas](docs/CREATIVE_ARTS_ATLAS/README.md) extends UKA-06 with the seven traditional arts, contemporary and applied disciplines, mathematical foundations, aesthetics and criticism, artistic practice, materials, production, conservation, research provenance and rights controls. It cross-links existing EKTA specialist domains rather than duplicating their technical taxonomies. The package is a proposed architecture and research baseline; exhaustive content population and runtime features are not claimed.
 
+
+
+## Texture, Structure & Pattern Atlas (TSPA)
+
+TSPA is an additive cross-disciplinary atlas for texture science, surface topography, material microstructure, natural and biological structures, textile construction, geometric and decorative patterns, functional surfaces, fabrication, metrology and digital material pipelines. It reuses UKA, CAEA, PAPERFORGE, USDO and existing EKTA registries; it does not create a parallel master taxonomy.
+
+- [TSPA domain index](docs/TEXTURE_PATTERN_ATLAS/README.md)
+- [Domain taxonomy](docs/TEXTURE_PATTERN_ATLAS/DOMAIN_TAXONOMY.md)
+- [Texture and surface science](docs/TEXTURE_PATTERN_ATLAS/TEXTURE_AND_SURFACE_SCIENCE.md)
+- [Textile and fiber structures](docs/TEXTURE_PATTERN_ATLAS/TEXTILE_AND_FIBER_STRUCTURES.md)
+- [Pattern geometry and systems](docs/TEXTURE_PATTERN_ATLAS/PATTERN_GEOMETRY_AND_SYSTEMS.md)
+- [Processes and applications](docs/TEXTURE_PATTERN_ATLAS/PROCESSES_AND_APPLICATIONS.md)
+- [Measurement and inspection](docs/TEXTURE_PATTERN_ATLAS/MEASUREMENT_AND_INSPECTION.md)
+- [Digital texture pipelines](docs/TEXTURE_PATTERN_ATLAS/DIGITAL_TEXTURE_PIPELINES.md)
+- [Research register](docs/TEXTURE_PATTERN_ATLAS/RESEARCH_REGISTER.md)
+- [Workplan and acceptance gates](docs/TEXTURE_PATTERN_ATLAS/WORKPLAN.md)
+
+**Maturity:** initial documentation and taxonomy foundation. Registry crosswalk validation, evidence-backed corpus expansion and runtime integration remain staged work.
+
 ## Local Source Tools
 
 The runtime includes local-only utilities adapted from the supplied source archives:
