@@ -54,10 +54,9 @@ Inputs include hardware events, system calls, configuration, workloads and resou
 Depends on processor architecture, firmware, memory, storage and devices. Exposes system calls, user-space APIs, filesystems, device interfaces and network protocols.
 
 ## Relationships
-- CONTAINS: kernel, system services and user-space components.
-- USES: scheduler, memory manager, filesystems and device drivers.
-- PROVIDES: process, file, IPC and networking abstractions.
-- DEPENDS_ON: hardware platform and boot firmware.
+
+- RELATED_TO -> Operating System Kernel
+- RELATED_TO -> Operating System Container
 
 ## Patterns and techniques
 Privilege separation, process isolation, virtual memory, preemptive scheduling, capability controls, journaling, modular drivers and measured boot are implementation-dependent techniques.
