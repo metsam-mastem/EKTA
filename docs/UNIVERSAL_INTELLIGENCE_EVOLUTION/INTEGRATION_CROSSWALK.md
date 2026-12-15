@@ -49,3 +49,23 @@ Before adding any schema, service, registry, API or directory:
 | Repository-wide knowledge coverage metrics | Inventory all tracked record families and current index exclusions | NOT RUN |
 
 No gap in this table is yet a decision to create a parallel system. Each must be confirmed by code-level inspection and tests.
+
+## Newly verified implementation evidence (2026-12-15)
+
+The following additions change the reuse map and should be treated as existing EKTA assets, not new PROMETHEUS subsystems:
+
+| Existing implementation | Verified role | PROMETHEUS reuse boundary |
+|---|---|---|
+| YEE Capability Genome Builder (PR #229) | Revision-bound, read-only projection of current capability assets | Reuse as capability index/build projection; still needs a skill-composition contract, prerequisite resolver and assessment evidence |
+| TSPA asset validator and CI (PR #230) | Domain-specific asset/catalog validation and repository CI integration | Reuse its validation pattern; do not mistake it for a general knowledge compiler |
+| Language Systems Atlas schema/tests (PR #220) | Schema-first domain record example with provenance and conformance tests | Reuse the record-validation pattern; not a complete universal ontology or language catalogue |
+| Nature research register and syntheses (PR #222) | Source-grounded research assets with explicit evidence and access status | Reuse provenance conventions; experimental reproduction and supplementary extraction remain separate |
+| HES source register and ingestion protocol (PR #227) | Domain-scoped source leads, evidence capture and safety gates | Reuse the ingestion workflow; do not create a second canonical source registry |
+
+### Verified non-implementations
+
+- Knowledge Intelligence architecture documentation does not by itself prove a generalized RAG runtime or universal MCP gateway.
+- Agent Factory and Plugin Orchestration design documents do not prove autonomous execution, permission enforcement or isolated worker guarantees.
+- The CAEA HTML prototype has static, syntax and deterministic-seed tests, but browser/download/accessibility smoke tests remain unrun.
+- The HES package is research and safety documentation; no hardware build, flashing, bench measurement or physical qualification is claimed.
+- Domain-specific validators and knowledge atlases must remain adapters/assets under their existing owners, not parallel core registries.
