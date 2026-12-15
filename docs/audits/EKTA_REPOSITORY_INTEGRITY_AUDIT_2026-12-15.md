@@ -102,3 +102,72 @@ This audit did not independently rerun the workflow or tests locally. The main-b
 - **NOT RUN:** required test or operation was not executed.
 - **BLOCKED:** closure depends on missing evidence, decision, source artifact or prerequisite.
 - **PROPOSED:** recommended remediation, not implemented.
+
+
+---
+
+## Post-audit evidence correction — 2026-12-15T16:07Z
+
+This addendum supersedes conflicting historical PR-state and baseline statements above. The original audit snapshot is retained; it must not be interpreted as the current repository state.
+
+### Current default branch
+- Current `main` SHA observed: `ebdcf1424458a50d3bce8a765ba82b9230e521fa`.
+- GitHub repository metadata reports `size=4235` KB; this is not a local clone measurement.
+- Open pull requests: **0** at the time of the current open-PR query.
+- Main branch protection: **disabled** (`protected=false`, protection enabled=false, required status checks empty).
+
+### Corrections to prior statements
+- PR #199 is **merged**, not an open draft. Its merge did not establish end-to-end SOURCE acquisition, quarantine, offline operation or artifact execution safety.
+- PR #201, #202, #203, #204 and #212 are **merged**. Their merge states do not retroactively convert tests marked NOT RUN into passing tests.
+- PR #215 is **merged** at merge commit `b49f1f0ed1cf5bb35ca52400dca4d510c942f06f`. Its final PR head was `915a6df664c403e74d540b4820204bcd86efdc3d`; the PR body records exact-head CI as **NOT_RUN**. The earlier success on `b9fe97bf446e28a21301feae8691e337228dae7a` is historical only.
+- PR #216 is **merged** at `9fb9e7781a5656db5091aa06352d8bd717507979`. Its PR body records exact-head CI on `d36b4e42a034b8c54aa1f50e7e58e51e80a3b72d` as pending at merge time; no pass is asserted here.
+- PR #218–#227 include further merged work. Their individual validation state must be read from each PR and exact-SHA workflow evidence, not inferred from the merge.
+- PR #228 is closed without merge; PR #230 is a separate merged TSPA implementation. Asset/source parity between those changes remains a review item.
+
+### Current main CI evidence
+Workflow run `49585028035` (EKTA validation, run 4127) targets exact SHA `ebdcf1424458a50d3bce8a765ba82b9230e521fa`. It was **in_progress** when inspected at 2026-12-15T16:07:39Z. Final conclusion: **NOT YET DETERMINED**. Re-query the run and its jobs; do not label this SHA PASS until GitHub reports completed/success.
+
+### Findings still open
+- EKTA-AUD-001: third-party and historical file-level provenance/redistribution rights remain incomplete.
+- EKTA-AUD-002: route-level authorization and tenant isolation are not evidenced; no network/SaaS readiness claim.
+- EKTA-AUD-003/004: search and graph coverage remain selective and require revision-bound coverage metrics.
+- EKTA-AUD-006: isolated backup/restore drill and measured RPO/RTO remain unproven.
+- EKTA-AUD-007: governed publication lifecycle requires end-to-end acceptance evidence.
+- Finding 010: branch protection is disabled in current branch metadata; configure and verify effective rulesets.
+- #214 remains BLOCKED until original archive files are supplied and verified.
+- #217 must be reconciled with the already-merged atlas PRs; update or close only after checking residual obligations.
+
+### Interpretation constraint
+This is a repository-state correction, not a re-performance of the original full audit. No penetration test, legal opinion, full repository-wide provenance audit, independent restore drill or specialist empirical validation is claimed by this addendum.
+
+
+---
+
+## Current-state correction — 2026-12-15T16:20Z
+
+This correction supersedes the 16:07Z snapshot wherever the two differ. Earlier entries remain historical evidence only.
+
+### Verified current state
+- Current `main` SHA: `95206bf988130008bfd1496a376a44c1d9c869ab`.
+- Mainline workflow `49587340169` completed **success** on that exact SHA.
+- Open PRs at this query: **#232** (this audit/continuity refresh) and **#233** (SHEED PowerHub design baseline). No other open PRs were returned.
+- PR #234 merged the updated PROMETHEUS progress ledger and integration crosswalk at `f852e927c980d40437eff1aa6215ae65cabb24e7`.
+- PR #236 merged the semantic relationship validator and graph corrections at `95206bf988130008bfd1496a376a44c1d9c869ab`; its exact-head CI passed after the runtime graph regression was repaired.
+- PR #233 remains **DRAFT** at head `415b1c5aab9cc8902a8ce4888424931f7b368426`. Its first exact-head CI attempt failed the strict identifier audit because the canonical PMCS project ID was not declared in a Markdown identity record. The README declaration has now been added; the corrected exact-head CI is pending. Do not merge until it passes.
+- PR #228 is closed without merge. The ten TSPA domain-architecture documents were individually verified present in current main; the overlapping visual assets/catalog/validator were delivered by PR #230. No missing TSPA domain document was found in that check.
+
+### Branch-protection evidence limitation
+- The 16:07Z snapshot reported `main protected=false` and empty required status checks based on metadata then available.
+- A fresh read of the branch-protection endpoint during this refresh returned HTTP 403 `Resource not accessible by integration`. Therefore the **current effective branch-protection/ruleset state is NOT VERIFIED**. Do not repeat the historical disabled state as a current fact until a repository administrator checks it in GitHub Settings.
+- Required administrative follow-up: inspect effective branch rules, require pull requests and exact-head CI, dismiss stale approvals, and restrict force-push/deletion where supported.
+
+### Remaining audit work
+- File-level third-party provenance and redistribution rights remain incomplete.
+- Route-level authorization and tenant isolation are not evidenced; no network/SaaS readiness claim.
+- Search and graph coverage remain selective and need a measured, revision-bound denominator.
+- Backup/restore drills and measured RPO/RTO remain NOT RUN.
+- Governed knowledge publication lifecycle remains unproven end-to-end.
+- Specialist empirical validation, hardware builds and safety qualification remain outside the evidence established by documentation PRs.
+
+### Interpretation
+The mainline CI PASS is evidence only for SHA `95206bf988130008bfd1496a376a44c1d9c869ab` and workflow run `49587340169`. It does not close security, licensing, backup, branch-governance or domain-validation findings.
