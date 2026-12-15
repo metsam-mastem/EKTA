@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/tspa/pattern-record.schema.json",
+  "title": "TSPA Pattern Record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "name",
+    "pattern_family",
+    "geometry",
+    "periodicity",
+    "representation",
+    "evidence_level",
+    "provenance"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "language",
+          "label"
+        ],
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pattern_family": {
+      "type": "string"
+    },
+    "geometry": {
+      "type": "string"
+    },
+    "periodicity": {
+      "enum": [
+        "periodic",
+        "quasi-periodic",
+        "aperiodic",
+        "stochastic",
+        "graded",
+        "hybrid",
+        "unknown"
+      ]
+    },
+    "symmetry": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repeat": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "scale": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "representation": {
+      "enum": [
+        "physical",
+        "visual-image",
+        "geometric",
+        "statistical",
+        "symbolic",
+        "procedural",
+        "hybrid"
+      ]
+    },
+    "material_or_medium": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "process": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "function": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cultural_attribution": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "community_or_creator": {
+          "type": "string"
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_level": {
+      "enum": [
+        "measured",
+        "observed",
+        "documented",
+        "simulated",
+        "illustrative",
+        "inferred",
+        "hypothesized"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_type"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "original",
+            "photographed",
+            "scanned",
+            "published",
+            "generated",
+            "unknown"
+          ]
+        },
+        "source_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "creator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "rights_status": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_records": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
