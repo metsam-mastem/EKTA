@@ -81,3 +81,13 @@ This first slice does not perform OCR, image embeddings, internet crawling, imag
 ## Release gates
 
 A production claim requires measured results on a labelled benchmark, exact source provenance, reproducible adapter versions, license/security review, offline tests, false-positive/abstention reporting and human adjudication. Until then this is an engineering prototype, not a commercial-grade validated identification service.
+
+
+## Source media and provenance vault
+
+- [Asset vault policy](ASSETS/README.md)
+- [Immutable asset manifest](ASSETS/asset-manifest.json)
+- [Asset provenance and open-source tool register](ASSETS/PROVENANCE.md)
+- [SHA-256 asset verifier](ASSETS/verify_manifest.py)
+
+Binary preservation status is explicitly tracked per asset. The manifest must not be interpreted as proof that binaries are already committed.
