@@ -109,7 +109,7 @@ class OfflineReadinessAuditor:
         external_count = len(required) + len(submodules) + len(actions)
         return {
             "report_version": "1.0.0",
-            "root": self.root.as_posix(),
+            "root": ".",
             "mode": "static_inventory_no_network",
             "assessment": "NEEDS_REVIEW",
             "external_dependency_count": external_count,
