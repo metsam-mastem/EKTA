@@ -46,3 +46,16 @@ Source ID; title; creator/publisher; URL or persistent identifier; edition/versi
 7. Build a practice-based and artistic-research method corpus with clear terminology.
 8. Build evidence-backed creative-industry and cultural-sector indicators, preserving geographic scope and dataset limitations.
 9. Evaluate engineering approaches to interactive, computational, kinetic and immersive artworks.
+
+
+## Additional research anchors discovered — 2026-12-15
+
+| Source | Coverage | Use and limitation |
+|---|---|---|
+| Generative AI in creative practices and industries — scoping review (2025/2026): https://link.springer.com/article/10.1007/s00146-025-02667-2 | Professional adoption across visual art/design, writing, performing arts and spatial design | Review; inspect inclusion criteria and included-study quality |
+| Reconfiguring Creativity — systematic review of empirical AI research in fine arts (2026): https://onlinelibrary.wiley.com/doi/10.1111/ejed.70756 | Empirical AI research in fine arts | Review-level synthesis; inspect screening and evidence quality |
+| Computational co-creation in digital media art (2026): https://link.springer.com/article/10.1186/s40537-026-01453-1 | Adaptive and participatory digital media art | Specific research contribution, not universal evidence |
+| Generative AI in Art Education (2019–2025) — systematic review: https://www.mdpi.com/2227-7102/16/1/47 | AI tools and learning outcomes in arts education | Review; verify study quality and educational context |
+| Generative AI in STEAM Education (2026): https://www.mdpi.com/2227-7102/16/7/1012 | Interdisciplinary STEAM and artistic creativity | Review; assess scope and methods before extracting claims |
+
+These sources were discovered in a web search on 2026-12-15. They are indexed as discovery leads, not independently quality-appraised or claim-verified.

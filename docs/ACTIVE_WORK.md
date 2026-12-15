@@ -189,3 +189,21 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Added asset registry operating rules, planning fixture, provider manifest fixture, acceptance-test matrix and runtime implementation plan.
 - Corrected the planning fixture so it does not claim that generated audio or an artifact checksum exists.
 - Provider adapter remains RESEARCH / manual UI only; paid calls require explicit approval. Runtime implementation and schema test execution remain NOT RUN.
+
+
+## CAEA — Art Science and Engineering expansion — 2026-12-15
+
+- Added four specialist documents: Art Science Framework, Experimental Arts Methods, Art Engineering and Systems Art, and Artistic Skills and Competency Model.
+- The extension reuses the existing CAEA/UKA-06 structure and specialist interfaces for materials, manufacturing, HES, computational engineering and safety.
+- Claim classes distinguish empirical, formal, historical, interpretive, normative and situated-practice evidence.
+- Status: documentation/research architecture only; no exhaustive corpus, empirical experiment, physical qualification, runtime feature or commercial validation is claimed.
+- Validation: original PR head CI passed; current rebased head CI status must be checked separately.
+
+
+## CAEA — practical technique, materials, systems and learning expansion — 2026-12-15
+
+- Added four specialist maps: `ARTISTIC_TECHNIQUE_ATLAS.md`, `MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md`, `CREATIVE_SYSTEMS_PATTERNS.md` and `ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md`.
+- Extended CAEA navigation and research register with five recent research discovery leads covering generative AI in creative industries, fine arts, digital media, arts education and STEAM.
+- Practical coverage now includes technique families, material/tool classes, workshop capability and safety boundaries, creative system patterns, and curriculum/assessment architecture.
+- These are taxonomy and method maps, not exhaustive step-by-step procedures, certified safety instructions, fully populated material datasets or empirically validated curriculum.
+- Validation must be run on the final PR head; no merge is claimed for this increment.

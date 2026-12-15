@@ -1,8 +1,8 @@
 # EKTA Creative Arts & Engineering Atlas (CAEA)
 
 **Document ID:** EKTA-DOM-CAEA-0001  
-**Revision:** 0.3.0  
-**Status:** PROPOSED — expanded domain architecture and research baseline  
+**Revision:** 0.4.0  
+**Status:** PROPOSED — expanded domain architecture, practical methods and research baseline  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
 **Parent knowledge framework:** Universal Knowledge Atlas (UKA), field UKA-06  
 **Scope:** Fine arts, applied arts, design, craft, digital/new media arts, creative theory, artistic research, mathematical foundations, materials, methods, practice and production.
@@ -172,3 +172,19 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Commercialization and product systems](COMMERCIALIZATION_AND_PRODUCT_SYSTEMS.md)
 - [Research register](RESEARCH_REGISTER.md)
 - [Sonic Production Lab](SONIC_PRODUCTION/README.md)
+
+
+## Art Science and Engineering Expansion
+
+- [Art Science Framework](ART_SCIENCE_FRAMEWORK.md) — epistemic claim classes, research domains, methods and evidence controls.
+- [Experimental Arts Methods](EXPERIMENTAL_ARTS_METHODS.md) — observation, controlled studies, psychophysics, material characterization and practice-led research.
+- [Art Engineering and Systems Art](ART_ENGINEERING_SYSTEMS.md) — engineering domains, architecture, lifecycle, feedback, verification and an interactive-light-sculpture example.
+- [Artistic Skills and Competency Model](ARTISTIC_SKILLS_COMPETENCY_MODEL.md) — skill dimensions, progression, practice design and assessment.
+
+
+## Practice, fabrication and systems extensions
+
+- [Artistic Technique Atlas](ARTISTIC_TECHNIQUE_ATLAS.md) — technique families across visual, spatial, textile, sonic, performance, film, literary, design and computational arts.
+- [Materials, Tools and Workshop Atlas](MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md) — material families, equipment, workshop zoning, capability and traceability.
+- [Creative Systems Patterns](CREATIVE_SYSTEMS_PATTERNS.md) — rule-based, generative, feedback, agent-based, networked, participatory, data-driven and responsive systems.
+- [Arts Learning and Curriculum Architecture](ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md) — learning dimensions, curriculum layers, assessment and accessibility.
