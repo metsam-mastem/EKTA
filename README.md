@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
 
 برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
 
@@ -37,7 +37,7 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای تولید آفلاین تصویر، صدا، انیمیشن، موشن‌گرافیک و ویدئو، راه‌اندازی موتورهای محلی و مسیر یکپارچه‌سازی ابزارهای خلاقه به [EKTA Media & Motion Foundry](docs/MEDIA_MOTION_FOUNDRY/README.md) مراجعه کنید.
 
-## RAG Engineering Atlas
+## AI Systems Engineering Atlas\n\nبرای معماری کلان سامانه‌های هوش مصنوعی—از رابط و API تا context، inference، agent، ابزارها، حافظه، امنیت، ارزیابی و عملیات—به [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) مراجعه کنید. این اطلس لایهٔ مرجع است و رجیستری‌های موجود EKTA را جایگزین نمی‌کند.\n\n## RAG Engineering Atlas
 
 برای فهرست اکوسیستم RAG، معماری بازیابی ترکیبی و چندوجهی، رجیستری مخازن خارجی و برنامه پیاده‌سازی مرحله‌ای، به [RAG Engineering Atlas](docs/RAG/README.md) مراجعه کنید. این بخش افزایشی است و موتورهای خارجی را به‌عنوان Adapter بررسی می‌کند؛ مدل دانش canonical در EKTA باقی می‌ماند.
 

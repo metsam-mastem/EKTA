@@ -1,0 +1,20 @@
+source_id,title,publisher,url,source_type,accessed_on,claim_scope,status,notes
+AISEA-SRC-001,Agents API architecture,OpenAI,https://developers.openai.com/api/docs/guides/agents-api/architecture,official_documentation,2026-12-15,Agent harness environment and application server boundaries,reviewed,Not the full ChatGPT internal architecture
+AISEA-SRC-002,Using tools,OpenAI,https://developers.openai.com/api/docs/guides/tools,official_documentation,2026-12-15,Function calling built-in tools and remote MCP,reviewed,API platform documentation
+AISEA-SRC-003,Building agents,OpenAI,https://developers.openai.com/tracks/building-agents,official_learning_track,2026-12-15,Agent components and orchestration,reviewed,General development guidance
+AISEA-SRC-004,Agents API and SDK,OpenAI,https://developers.openai.com/api/docs/guides/agents,official_documentation,2026-12-15,Runtime ownership and orchestration options,reviewed,API product comparison
+AISEA-SRC-005,Function calling,OpenAI,https://developers.openai.com/api/docs/guides/function-calling,official_documentation,2026-12-15,Tool request execution response loop,reviewed,Client-owned execution remains application responsibility
+AISEA-SRC-006,Programmatic tool calling,OpenAI,https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling,official_documentation,2026-12-15,Programmatic orchestration and runtime constraints,reviewed,API-specific behavior
+AISEA-SRC-007,RAG infrastructure on GKE,Google Cloud,https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-gke,reference_architecture,2026-12-15,RAG deployment architecture,reviewed,Cloud-specific reference
+AISEA-SRC-008,Multi-agent AI system,Google Cloud,https://docs.cloud.google.com/architecture/multiagent-ai-system,reference_architecture,2026-12-15,Multi-agent topology,reviewed,Cloud-specific reference
+AISEA-SRC-009,Agentic AI architecture guides,Google Cloud,https://docs.cloud.google.com/architecture/agentic-ai-overview,reference_architecture,2026-12-15,Agentic patterns and multimodal GraphRAG,reviewed,Reference guide index
+AISEA-SRC-010,AI reference architecture overview,Australian Government DTA,https://www.digital.gov.au/ai-reference-architecture/overview,government_reference,2026-12-15,Experience orchestration intelligence data infrastructure and human control,reviewed,Public sector reference
+AISEA-SRC-011,Kubernetes concepts,Kubernetes,https://kubernetes.io/docs/concepts/,official_documentation,2026-12-15,Container orchestration concepts,reviewed,Infrastructure reference
+AISEA-SRC-012,Model Context Protocol,MCP,https://modelcontextprotocol.io/,protocol_specification,2026-12-15,Tools resources prompts protocol,reviewed,Protocol is not trust or authorization
+AISEA-SRC-013,DeepSeek API documentation,DeepSeek,https://api-docs.deepseek.com/,official_documentation,2026-12-15,Public API and tool use,reviewed,Recheck live variants
+AISEA-SRC-014,Anthropic documentation,Anthropic,https://docs.anthropic.com/,official_documentation,2026-12-15,Claude API and tools,reviewed,Recheck current availability
+AISEA-SRC-015,Gemini API documentation,Google,https://ai.google.dev/gemini-api/docs,official_documentation,2026-12-15,Gemini API and multimodal capabilities,reviewed,Recheck current model versions
+AISEA-SRC-016,vLLM project,vLLM,https://github.com/vllm-project/vllm,open_source_project,2026-12-15,LLM serving candidate,reviewed,Review license and release compatibility
+AISEA-SRC-017,llama.cpp project,ggml-org,https://github.com/ggml-org/llama.cpp,open_source_project,2026-12-15,Portable local inference candidate,reviewed,Review device support
+AISEA-SRC-018,SGLang project,SGLang,https://github.com/sgl-project/sglang,open_source_project,2026-12-15,LLM serving candidate,reviewed,Review deployment requirements
+AISEA-SRC-019,OpenTelemetry documentation,CNCF,https://opentelemetry.io/docs/,official_documentation,2026-12-15,Logs metrics traces,reviewed,Observability reference
