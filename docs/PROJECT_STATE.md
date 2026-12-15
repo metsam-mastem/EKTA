@@ -60,3 +60,23 @@ EID-CASE-0001 (7N60C) remains **AMBIGUOUS**. A partial top-mark or visual resemb
 4. Establish retrieval benchmarks and provenance/abstention tests before semantic or AI-assisted retrieval.
 5. Complete threat model, deployment controls, license decision, SBOM and reproducible release packaging before productization.
 
+
+
+---
+
+## Current-state overlay — 2026-12-15
+
+This overlay supersedes the 2026-12-02 snapshot above wherever it conflicts; the original snapshot is retained as historical context.
+
+- **Main baseline:** `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8`.
+- **Main CI:** [run 49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308) was in progress at the time of this overlay. Verify the final result against this exact SHA.
+- **Security reporting:** root `SECURITY.md` is present through merged PR #245. GitHub private vulnerability reporting enablement has not been verified.
+- **Repository intelligence:** bounded, local, read-only ingestion and architecture map tooling is present. PR #247 also constrains generated output to ignored `build/`, rejects traversal/symlink roots, and prevents silent chunk truncation.
+- **VEL:** v0.1 schema/example/validator/tests are integrated; exact main CI evidence is recorded in the refreshed VEL execution board. V0.2, canvas, physical kit and adapters are not complete.
+- **Universal LocalOS:** v0.1 browser PWA MVP is present; v0.2 persistence/integrity work remains open under issue #156.
+- **Active PRs:** #241 (Draft Dropbox intake) and #244 (offline dependency inventory) remain open and were intentionally left untouched.
+- **Historical PR corrections:** #7 closed without merge; #25 closed and superseded by #92. Issue #214 remains blocked by missing original archive material.
+- **Branch governance:** available metadata reports `main.protected=false`, protection disabled, and no required status-check contexts; repository rulesets query returned empty. Issue #235 tracks administrator configuration.
+- **Not certified:** repository-wide semantic search/graph completeness, clean-clone recovery, independent backup/restore, production authentication/tenant isolation, offline distribution, hardware/device operation and third-party redistribution rights.
+
+See [Completion Sweep](audits/EKTA_COMPLETION_SWEEP_2026-12-15.md), [Operational Continuity](operations/CONTINUITY_AND_RELEASE_STATUS_2026-12-15.md), and [Active Work Register](ACTIVE_WORK.md) for the current blockers and exact-SHA evidence.
