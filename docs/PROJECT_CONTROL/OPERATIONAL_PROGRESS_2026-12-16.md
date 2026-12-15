@@ -6,22 +6,22 @@
 
 - Repository: https://github.com/metsam-mastem/EKTA
 - Default branch: `main`
-- Latest observed main commit: `99bd203cb3811dff27146e0c9d308cc2ef49e1ae`
-- Mainline validation on that exact commit: **PASS** — [EKTA validation run 49664702019](https://github.com/metsam-mastem/EKTA/actions/runs/49664702019), run on the ImageForge merge commit (currently running).
-- Media Foundry validation on that exact commit: **PASS** — [ImageForge CI 49664701925](https://github.com/metsam-mastem/EKTA/actions/runs/49664701925) and [StickerForge CI 49664701933](https://github.com/metsam-mastem/EKTA/actions/runs/49664701933): **PASS**.
-- This is not a clean-clone/offline-install, production, security, licensing, or hardware qualification.
+- Latest observed main commit: `06177044ff9bd8f1af30a3f21d2a488d44f6bdda`
+- The preceding mainline validation on `2b7beba1c238ddf2b459bc2c28f2f37c78738bee` failed at the strict identifier audit because the Persian research-ID label was not recognized as a declaration.
+- The one-line declaration fix is merged in [PR #267](https://github.com/metsam-mastem/EKTA/pull/267), commit `06177044ff9bd8f1af30a3f21d2a488d44f6bdda`.
+- Mainline EKTA validation on the fixed commit: **IN PROGRESS** — [run 49665600462](https://github.com/metsam-mastem/EKTA/actions/runs/49665600462).
+- Latest Media Foundry validation on the preceding mainline commit `2b7beba1c238ddf2b459bc2c28f2f37c78738bee`: **PASS** — [run 49665107980](https://github.com/metsam-mastem/EKTA/actions/runs/49665107980).
+- These checks are not a clean-clone/offline-install, production, security, licensing, or hardware qualification.
 
 ## Active pull requests observed
 
 | PR | Workstream | Observed state | Current disposition |
 |---|---|---|---|
-| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Exact-head push and pull_request CI both PASS on `b6be927f73169c2a5cf5d02044b19a6cda589e83`; browser smoke test NOT RUN. |
-| [#261](https://github.com/metsam-mastem/EKTA/pull/261) | AI Foundry: local model catalog and offline acquisition toolkit | Open, non-draft | Hardening and regression tests added; AI Foundry CI [49664853357](https://github.com/metsam-mastem/EKTA/actions/runs/49664853357) PASS; full EKTA validation [49664853387](https://github.com/metsam-mastem/EKTA/actions/runs/49664853387) and push validation [49664844433](https://github.com/metsam-mastem/EKTA/actions/runs/49664844433) running. |
-| [#259](https://github.com/metsam-mastem/EKTA/pull/259) | ImageForge offline raster effects | Open, non-draft | Continue exact-head CI; keep classical raster processing distinct from generative AI. |
-| [#254](https://github.com/metsam-mastem/EKTA/pull/254) | PowerBox P30 engineering package | Open, non-draft | Continue asset/CI review; proposed battery and dimensions are not released hardware specifications. |
-| [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Original binary ingestion remains pending; do not claim the source photos are in Git. |
-| [#251](https://github.com/metsam-mastem/EKTA/pull/251) | AI Systems Engineering Atlas | Open, non-draft | Confirm exact-head CI before merge; documentation/catalog presence is not runtime delivery. |
-| [#244](https://github.com/metsam-mastem/EKTA/pull/244) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head CI is a merge gate; clean, network-disabled installation remains unproven. |
+| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Branch push validation [49664927664](https://github.com/metsam-mastem/EKTA/actions/runs/49664927664) PASS on `7f283c86061b92a1ed5e0e1620cbefdff8afde4c`; previous PR merge-ref run failed due the now-fixed mainline identifier issue. Revalidate after base fix. |
+| [#254](https://github.com/metsam-mastem/EKTA/pull/254) | PowerBox P30 engineering package | Open, non-draft | Exact-head EKTA CI runs passed on its current recorded head; re-check current head, integration and engineering evidence before merge. Physical prototype and safety validation remain NOT DONE. |
+| [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Exact-head EKTA CI runs passed on its current recorded head; original binary ingestion remains pending. |
+| [#251](https://github.com/metsam-mastem/EKTA/pull/251) | AI Systems Engineering Atlas | Open, non-draft | Exact-head EKTA CI runs passed on its current recorded head; documentation/catalog presence is not runtime delivery. |
+| [#244](https://github.com/metsam-mastem/EKTA/pull/244) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head EKTA CI runs passed on its recorded head; branch is behind main and a network-disabled clean install remains unproven. |
 | [#241](https://github.com/metsam-mastem/EKTA/pull/241) | VIA Dropbox metadata intake | Open, draft | Preserve draft; no live Dropbox scan or binary acquisition is claimed. |
 
 **Important:** this snapshot does not imply any listed PR is mergeable. Re-read each current head SHA, diff, review threads, mergeability, required reviews and exact-head checks before every merge. Do not approve an author's own PR or fabricate a formal review.
@@ -32,10 +32,10 @@ A single repository-wide percentage is intentionally **not published**: the deno
 
 | Progress lane | Evidence-backed state | Indicator |
 |---|---|---|
-| Latest observed mainline CI | 1 of 1 observed mainline validation runs passed | `[██████████] 100% — this CI run only` |
-| AI Foundry delivery | PR #261 open; model/runtime acquisition and clean offline release not completed | `[░░░░░░░░░░] NOT CLOSED` |
+| Latest observed mainline CI | Fixed mainline run 49665600462 is running | `[░░░░░░░░░░] IN PROGRESS` |
+| AI Foundry foundation | Merged in PR #261; acquisition/runtime/offline acceptance remains open | `[████░░░░░░] FOUNDATION MERGED — NOT OFFLINE READY` |
 | Offline distribution | PR #244 open; network-disabled clean install not evidenced | `[░░░░░░░░░░] NOT CLOSED` |
-| Open-PR reconciliation | 7 active PRs observed; each requires current diff, exact-head CI and policy review | `[░░░░░░░░░░] 0/7 closed in this snapshot` |
+| Open-PR reconciliation | 6 active PRs observed; each requires current diff, exact-head CI and policy review | `[░░░░░░░░░░] 0/6 closed in this snapshot` |
 | Whole-project capability coverage | No complete SHA-bound denominator available | **NOT MEASURED** |
 
 The application must distinguish (a) live Runtime self-test completion, (b) per-workstream acceptance-gate completion, and (c) whole-project coverage. Do not present one as another.
@@ -48,28 +48,26 @@ The application must distinguish (a) live Runtime self-test completion, (b) per-
 - It displays passed/total and failed counts; before a successful self-test it displays **NOT RUN**.
 - API failure is displayed as **ERROR**, not as a misleading 0% result.
 - The bar measures Runtime self-test health only. It is not a project completion percentage.
-- Exact-head push workflow [49663911650](https://github.com/metsam-mastem/EKTA/actions/runs/49663911650) and pull_request workflow [49663924507](https://github.com/metsam-mastem/EKTA/actions/runs/49663924507) both **PASS** on `b6be927f73169c2a5cf5d02044b19a6cda589e83`.
+- Branch push validation [49664927664](https://github.com/metsam-mastem/EKTA/actions/runs/49664927664) **PASS** on `7f283c86061b92a1ed5e0e1620cbefdff8afde4c`.
+- Prior PR merge-ref validation [49664938297](https://github.com/metsam-mastem/EKTA/actions/runs/49664938297) failed only at the strict identifier audit on a reference in the then-current mainline. The fix is merged as PR #267; the PR must be revalidated against the fixed base before merge.
 - Browser/device smoke test is **NOT RUN**.
 
-## AI Foundry hardening in PR #261
+## Recently merged
 
-- Exact-head source review found that bundle verification did not detect unlisted files, accepted unsafe manifest paths, and did not verify manifest totals.
-- Hash-manifest generation could silently overwrite an existing manifest.
-- Source checkout accepted unsafe/duplicate directory names and could leave partially initialized target directories after failed fetches.
-- Added path and SHA-256 validation, extra-file detection, manifest metadata checks, no-overwrite behavior, validated unique source names, staged checkout and cleanup, plus regression tests.
-- New branch head: `25d1bf412758031abbdf5a5feeb4ae13527251e3`.
-- Exact-head CI run [49664305773](https://github.com/metsam-mastem/EKTA/actions/runs/49664305773) was **PENDING** at the last check. Prior successful runs on the older head do not validate this new commit.
+- [PR #259 — ImageForge offline raster effects](https://github.com/metsam-mastem/EKTA/pull/259) merged as `99bd203cb3811dff27146e0c9d308cc2ef49e1ae`. Adds the deterministic Pillow-based raster effects CLI and tests; it does not add generative AI, vectorization or animation. ImageForge CI and StickerForge CI passed.
+- [PR #261 — AI Foundry local model catalog and offline acquisition foundation](https://github.com/metsam-mastem/EKTA/pull/261) merged as `2b7beba1c238ddf2b459bc2c28f2f37c78738bee`. The hardening commit `fa59594c06571e344d3168d74f624c30725eaf96` passed AI Foundry CI [49664853357](https://github.com/metsam-mastem/EKTA/actions/runs/49664853357), full PR validation [49664853387](https://github.com/metsam-mastem/EKTA/actions/runs/49664853387), and push validation [49664844433](https://github.com/metsam-mastem/EKTA/actions/runs/49664844433). No model weights or third-party binaries were committed; local acquisition and offline install remain future acceptance gates.
+- [PR #267 — declare Agent Skills research ID](https://github.com/metsam-mastem/EKTA/pull/267) merged as `06177044ff9bd8f1af30a3f21d2a488d44f6bdda`. It preserves the existing Persian ID and adds a machine-recognizable English declaration so strict reference auditing can resolve it. Exact-head push and PR validation passed.
 
 ## Work order
 
-1. Confirm exact-head CI for the AI Foundry hardening commit; fix failures and rerun.
-2. Merge only additive, non-conflicting PRs whose tests and provenance/license gates pass.
-3. Re-read all remaining PRs, diffs, head SHAs, review threads, mergeability and exact-head CI.
-4. Keep PR #241 draft until acquisition scope, permissions, and human review are satisfied.
-5. Reconcile overlapping README/navigation/CI changes without replacing newer canonical files.
+1. Confirm mainline validation on `06177044ff9bd8f1af30a3f21d2a488d44f6bdda`.
+2. Revalidate PR #262 against the fixed mainline; merge only after exact-head push and pull_request checks pass and mergeability is clean.
+3. Prioritize PR #244 offline dependency bundle: inspect current head and diff, harden edge cases, and require exact-head CI before merge.
+4. Re-read PRs #251, #253 and #254 for current heads, review state, integration overlap and exact-head CI.
+5. Keep PR #241 draft until acquisition scope, permissions, and human review are satisfied.
 6. For every merge, record merge SHA, exact-head CI run, changed paths, tests, review state and residual blockers.
 7. Re-run mainline CI after each merge batch.
-8. Refresh this snapshot and the canonical context-continuity handoff.
+8. Build the evidence-backed workstream progress ledger only after acceptance gates and denominators are defined.
 
 ## Non-negotiable boundaries
 
