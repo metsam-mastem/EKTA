@@ -1,6 +1,6 @@
 # YEKSOO Capability Genome Builder
 
-**Document ID:** YEE-CG-0001  
+**Document ID:** EKTA-CAPABILITY-GENOME-0001  
 **Version:** 0.1.0  
 **Status:** IMPLEMENTATION CANDIDATE — exact-head validation pending  
 **Implementation:** `tools/capability_genome.py`  
