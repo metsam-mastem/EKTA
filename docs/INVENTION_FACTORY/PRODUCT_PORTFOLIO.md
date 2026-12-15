@@ -13,7 +13,7 @@ The portfolio includes all invention tracks raised in Discovery Mission 001 and 
 | IF-VIN-001 | VINE / Inspection Robotics | Growing/soft robot mechanisms can inspect constrained paths | Safe transparent-path kinematic demonstrator | DISCOVERED |
 | IF-MOD-001 | MODUVERSE | Reconfigurable modules can form multiple functional structures | Two-module connector and identity demonstrator | DISCOVERED |
 | IF-SWM-001 | SWARM / Active Matter | Simple agents can create measurable collective behaviors | Small vibration-robot synchronization experiment | DISCOVERED |
-| IF-HWC-001 | Hardware Compiler | Typed intermediate representations can connect natural-language intent to reviewable engineering artifacts | Requirements-to-block-diagram/IR prototype | PROPOSED |
+| IF-HWC-001 | Hardware Compiler | Typed intermediate representations can connect natural-language intent to reviewable engineering artifacts | Requirements-to-block-diagram/IR prototype | PROPOSED |\n| EKTA-IF-PROD-P30 | PowerBox P30 | A modular portable charging station can reuse an existing container while separating the battery cartridge from the electronics pod | Mechanical mock-up + selected battery/module fit study | PROPOSED |
 | IF-SAA-001 | Self-Assembly Workbench | A constrained fixture can automate selected assembly steps | Tabletop pick/align/verify station | DISCOVERED |
 | IF-PHO-001 | PHOTONIC Computing | Optical processing may offer benefits for specific workloads | Technology landscape and workload comparison | DISCOVERED |
 | IF-ACO-001 | Acoustic Manipulation | Acoustic fields can manipulate selected small objects in controlled setups | Literature-backed tabletop feasibility study | DISCOVERED |
