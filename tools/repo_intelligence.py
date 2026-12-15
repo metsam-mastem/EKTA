@@ -189,21 +189,47 @@ def _imports_diagram(graph: dict, max_edges: int = 120) -> str:
 
 
 def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: int) -> list[str]:
+    if chunk_chars < 256:
+        raise ValueError("chunk_chars must be at least 256 to preserve source boundaries")
+
     destination.mkdir(parents=True, exist_ok=True)
     chunks: list[str] = []
     current: list[str] = []
     current_size = 0
-    for path, content in items:
-        block = f"\n\n===== FILE: {path} =====\n{content.rstrip()}\n"
-        if current and current_size + len(block) > chunk_chars:
+
+    def flush() -> None:
+        nonlocal current, current_size
+        if current:
             chunks.append("".join(current))
             current, current_size = [], 0
-        if len(block) > chunk_chars:
-            block = block[:chunk_chars - 80] + "\n[TRUNCATED BY BUNDLE CHUNK LIMIT]\n"
-        current.append(block)
-        current_size += len(block)
-    if current:
-        chunks.append("".join(current))
+
+    for path, content in items:
+        offset = 0
+        first_empty_segment = not content
+        while offset < len(content) or first_empty_segment:
+            first_empty_segment = False
+            end = min(len(content), offset + chunk_chars)
+            if end < len(content):
+                newline = content.rfind("\n", offset, end)
+                if newline > offset:
+                    end = newline + 1
+
+            while True:
+                label = f"===== FILE: {path} [chars {offset + 1}-{end}/{len(content)}] =====\n"
+                block = f"\n\n{label}{content[offset:end]}\n"
+                if len(block) <= chunk_chars:
+                    break
+                end -= 1
+                if end <= offset:
+                    raise ValueError(f"chunk_chars is too small for source path: {path}")
+
+            if current and current_size + len(block) > chunk_chars:
+                flush()
+            current.append(block)
+            current_size += len(block)
+            offset = end
+
+    flush()
     names: list[str] = []
     for index, content in enumerate(chunks, 1):
         name = f"part-{index:04d}.txt"
@@ -211,10 +237,20 @@ def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: 
         names.append(name)
     return names
 
-
 def build(root: Path, output: Path, profile: str, max_file_bytes: int, max_total_chars: int, chunk_chars: int, max_diagram_nodes: int) -> dict:
-    root = root.resolve()
-    output = output.resolve()
+    root = Path(root).expanduser().resolve()
+    output = Path(output).expanduser().resolve()
+    build_dir = root / "build"
+    if build_dir.is_symlink():
+        raise ValueError("repository build/ directory must not be a symlink")
+    build_root = build_dir.resolve()
+    if build_root != build_dir:
+        raise ValueError("repository build/ directory must resolve to the repository-local build path")
+    if output != build_root and build_root not in output.parents:
+        raise ValueError("repository intelligence output must stay inside the ignored build/ directory")
+    if chunk_chars < 256:
+        raise ValueError("chunk_chars must be at least 256")
+
     all_paths = [p for p in _git_files(root) if not _is_ignored(p)]
     selected = [p for p in all_paths if _is_text_path(p) and _profile_match(p, profile) and not _is_ignored(p)]
     included: list[tuple[str, str]] = []
