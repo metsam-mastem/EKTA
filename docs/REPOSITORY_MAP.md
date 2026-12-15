@@ -30,6 +30,7 @@ EKTA/
 ├── execution-lab/        # playbooks, checklists and workflows
 ├── workflows/            # knowledge intake and maintenance procedures
 ├── projects/             # project implementations and subsystem specifications
+│   └── (product records are also catalogued under docs/INVENTION_FACTORY/products/)
 │   └── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
 ├── runtime/
 │   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
