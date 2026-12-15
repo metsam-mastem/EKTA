@@ -39,7 +39,8 @@ Canonical source directory: `tools/`. Current repository paths include:
 | `tools/audit_reference_coverage.py` | Reference coverage audit |
 | `tools/build_graph.py` | Knowledge graph build/export |
 | `tools/ekta_cse_benchmark.py` | CSE benchmark runner |
-| `tools/engineering_enablement_inventory.py` | Engineering enablement inventory |\n| `tools/capability_genome.py` | Revision-bound capability genome projection from canonical registries |
+| `tools/engineering_enablement_inventory.py` | Engineering enablement inventory |
+| `tools/capability_genome.py` | Revision-bound capability genome projection from canonical registries |
 | `tools/pmcs_validation.py` | PMCS validation |
 | `tools/uhcs_prototype.py` | UHCS prototype |
 | `tools/upds_validation.py` | UPDS validation |
@@ -153,6 +154,10 @@ Before a tool is offered as executable, verify:
 9. Are tests and evidence bound to the exact implementation revision?
 10. Is there a safe fallback, or must the task be BLOCKED?
 
-## 10. Derived capability genome\n\nThe read-only builder `tools/capability_genome.py` derives a revision-bound graph from the canonical agent, plugin, processing-engine, execution-capability and YEKSOO enablement registries. It is a projection, not a second registry or a replacement for the canonical concept graph. See [Capability Genome Builder](../ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md).\n\n## 11. Inventory maintenance
+## 10. Derived capability genome
+
+The read-only builder `tools/capability_genome.py` derives a revision-bound graph from the canonical agent, plugin, processing-engine, execution-capability and YEKSOO enablement registries. It is a projection, not a second registry or a replacement for the canonical concept graph. See [Capability Genome Builder](../ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md).
+
+## 11. Inventory maintenance
 
 Update the canonical registry first, then update this navigation index. CI should validate every referenced path and detect stale links. A future generated catalog view should derive from canonical YAML/JSON and repository tree data rather than hand-maintained duplicate records.
