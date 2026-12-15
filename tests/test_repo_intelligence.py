@@ -94,7 +94,7 @@ class RepositoryIntelligenceTests(unittest.TestCase):
             self.assertTrue(all(len(part.read_text(encoding="utf-8")) <= 1024 for part in parts))
             segments = []
             pattern = re.compile(
-                r"===== FILE: large\\.md \\[chars (\\d+)-(\\d+)/(\\d+)\\] =====\\n(.*?)(?=\\n\\n===== FILE:|\\Z)",
+                r"===== FILE: large\.md \[chars (\d+)-(\d+)/(\d+)\] =====\n(.*?)(?=\n\n===== FILE:|\Z)",
                 re.DOTALL,
             )
             for part in parts:
@@ -102,7 +102,7 @@ class RepositoryIntelligenceTests(unittest.TestCase):
                 for match in pattern.finditer(text):
                     start, end = int(match.group(1)), int(match.group(2))
                     payload = match.group(4)
-                    if payload.endswith("\\n"):
+                    if payload.endswith("\n"):
                         payload = payload[:-1]
                     segments.append((start, end, payload))
             segments.sort(key=lambda item: item[0])
