@@ -58,9 +58,9 @@ Inputs include change scenarios, domain responsibilities, dependency graphs and 
 SOLID applies most directly to object-oriented and modular designs but can inform other paradigms. It does not dictate one programming language or framework.
 
 ## Relationships
-- RELATED_TO: design patterns, dependency injection, modularity and clean architecture.
-- SUPPORTS: testability and maintainability.
-- TRADE_OFF_WITH: abstraction cost and implementation complexity.
+
+- RELATED_TO -> Software Design Pattern
+- RELATED_TO -> Test-Driven Development
 
 ## Patterns and techniques
 Use composition where it improves clarity, prefer explicit contracts, test invariants and avoid speculative abstraction. A principle should be applied to a demonstrated source of change or coupling.
