@@ -214,7 +214,7 @@ class AIFoundryToolTests(unittest.TestCase):
             manifest.write_text(json.dumps(data), encoding="utf-8")
             verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", root)
             self.assertEqual(verify.returncode, 1)
-            self.assertIn("invalid manifest entry", verify.stderr)
+            self.assertIn("invalid manifest entry", verify.stdout)
 
 
 if __name__ == "__main__":
