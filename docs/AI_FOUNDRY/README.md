@@ -45,12 +45,14 @@ From the repository root:
 ```bash
 python tools/ai_foundry/hardware_probe.py --json build/ai-foundry/hardware.json
 python tools/ai_foundry/model_fetch.py validate-catalog
-python tools/ai_foundry/model_fetch.py verify-bundle --root ./offline-bundle
 ```
 
-To acquire a model, first copy `model-lock.example.json` to `offline-bundle/manifests/model-lock.json`. Fill in the exact repository ID and 40-character commit SHA, record the model-specific license review, set `license_reviewed` and `approved_for_acquisition` to `true`, and write a human-readable `license_review_note`. The example is intentionally unapproved. Then install the official Hugging Face CLI in a connected staging environment and run:
+To acquire a model, create the bundle manifest directory and copy the example lock: Fill in the exact repository ID and 40-character commit SHA, record the model-specific license review, set `license_reviewed` and `approved_for_acquisition` to `true`, and write a human-readable `license_review_note`. The example is intentionally unapproved. Then install the official Hugging Face CLI in a connected staging environment and run:
 
 ```bash
+mkdir -p offline-bundle/manifests
+cp docs/AI_FOUNDRY/model-lock.example.json offline-bundle/manifests/model-lock.json
+# Edit model-lock.json and complete the human review fields before continuing
 python tools/ai_foundry/model_fetch.py acquire-model --lock offline-bundle/manifests/model-lock.json --model-id qwen3-4b --bundle-root offline-bundle
 python tools/ai_foundry/model_fetch.py verify-bundle --root offline-bundle
 ```
@@ -85,7 +87,7 @@ offline-bundle/
 
 ## Model lifecycle
 
-DISCOVER → REVIEW → PIN REVISION → ACQUIRE → HASH → LICENSE REVIEW → HARDWARE CHECK → INSTALL → SMOKE TEST → REGISTER → BACKUP.
+DISCOVER → REVIEW → LICENSE REVIEW → PIN REVISION → ACQUIRE → HASH → HARDWARE CHECK → INSTALL → SMOKE TEST → REGISTER → BACKUP.
 
 Every transition must leave a machine-readable record. Failed or incomplete states remain visible; no automatic promotion to approved.
 
