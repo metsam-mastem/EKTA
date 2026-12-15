@@ -1,7 +1,7 @@
 # PMCS Control and Evaluation Protocol
 
 **Document ID:** EKTA-PMCS-PRO-0001  
-**Project ID:** EKTA-PRJ-PMCS-0001  
+**Canonical PMCS record:** [Project record](../../upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml)  
 **Version:** 0.2.0  
 **Status:** IMPLEMENTED FOUNDATION
 
