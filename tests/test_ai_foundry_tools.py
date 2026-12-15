@@ -88,7 +88,7 @@ class AIFoundryToolTests(unittest.TestCase):
             lock = root / "lock.json"
             entry = {"name": "same", "url": "https://example.com/repo.git", "commit": "a" * 40}
             lock.write_text(json.dumps({"repositories": [entry, entry]}), encoding="utf-8")
-            result = self.run_tool(TOOLS / "ai_foundry" / "source_fetch.py", "--lock", lock, "--dest", root / "sources")
+            result = self.run_tool(TOOLS / "source_fetch.py", "--lock", lock, "--dest", root / "sources")
             self.assertEqual(result.returncode, 1)
             self.assertFalse((root / "sources").exists())
 
