@@ -1,3 +1,11 @@
+---
+id: EKTA-RESEARCH-LIFE-0001
+canonical_name: Life Systems Research Register
+status: RESEARCHED
+revision: 0.1.0
+created: 2026-12-15
+updated: 2026-12-15
+---
 # Life Systems and Human Flourishing — Research Register
 
 **Register ID:** EKTA-RESEARCH-LIFE-0001  
