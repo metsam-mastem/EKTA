@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,14 +55,60 @@ class RepositoryIntelligenceTests(unittest.TestCase):
             self.assertEqual(graph["edges"][0]["source"], "runtime/ekta_runtime/service.py")
             self.assertEqual(graph["edges"][0]["target"], "runtime/ekta_runtime/core.py")
 
-    def test_full_profile_splits_large_bundle_at_file_boundaries(self):
+    def test_rejects_output_outside_ignored_build_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             self.make_repo(root)
-            (root / "large.md").write_text("x" * 3000, encoding="utf-8")
+            output = root / "docs" / "generated"
+            with self.assertRaisesRegex(ValueError, "inside the ignored build"):
+                build(root, output, "quick", 4096, 10000, 2048, 20)
+            self.assertFalse(output.exists())
+
+    def test_rejects_output_path_traversal_from_build_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.make_repo(root)
+            output = root / "build" / ".." / "docs" / "generated"
+            with self.assertRaisesRegex(ValueError, "inside the ignored build"):
+                build(root, output, "quick", 4096, 10000, 2048, 20)
+            self.assertFalse((root / "docs" / "generated").exists())
+
+    def test_rejects_too_small_chunk_limit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.make_repo(root)
+            with self.assertRaisesRegex(ValueError, "at least 256"):
+                build(root, root / "build" / "repo-intelligence", "quick", 4096, 10000, 128, 20)
+
+    def test_full_profile_splits_large_files_without_truncating_content(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.make_repo(root)
+            source = "x" * 3000
+            (root / "large.md").write_text(source, encoding="utf-8")
             output = root / "build" / "repo-intelligence"
             summary = build(root, output, "full", 4096, 10000, 1024, 20)
             self.assertGreater(summary["bundle_parts"], 1)
+
+            parts = sorted((output / "gitingest" / "full").glob("part-*.txt"))
+            self.assertTrue(all(len(part.read_text(encoding="utf-8")) <= 1024 for part in parts))
+            segments = []
+            pattern = re.compile(
+                r"===== FILE: large\\.md \\[chars (\\d+)-(\\d+)/(\\d+)\\] =====\\n(.*?)(?=\\n\\n===== FILE:|\\Z)",
+                re.DOTALL,
+            )
+            for part in parts:
+                text = part.read_text(encoding="utf-8")
+                for match in pattern.finditer(text):
+                    start, end = int(match.group(1)), int(match.group(2))
+                    payload = match.group(4)
+                    if payload.endswith("\\n"):
+                        payload = payload[:-1]
+                    segments.append((start, end, payload))
+            segments.sort(key=lambda item: item[0])
+            self.assertEqual("".join(item[2] for item in segments), source)
+            self.assertEqual(segments[0][0], 1)
+            self.assertEqual(segments[-1][1], len(source))
 
 
 if __name__ == "__main__":
