@@ -7,7 +7,7 @@
 **Work branch:** `feat/dropbox-knowledge-intake-v0.1.0`  
 **Pull request:** [#241 — VIA: define Dropbox knowledge intake and retention contract](https://github.com/metsam-mastem/EKTA/pull/241)  
 **Latest recorded PR head:** `93d1dccc16e7ec2d14751533aae0b164fb5440bf`  
-**Latest recorded CI:** run `49624811332` — PASS on the recorded PR head  
+**Latest recorded CI:** run `49628827860` (#4435) — PASS, including documentation validation and runtime tests on commit `fd4cadfddd47cf8646d08ee59e4c2ae73985c7af`  
 **Review state:** HUMAN REVIEW NOT RECORDED  
 **Merge state:** OPEN / DRAFT / NOT MERGED
 
