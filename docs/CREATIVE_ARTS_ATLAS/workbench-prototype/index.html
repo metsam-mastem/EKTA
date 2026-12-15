@@ -130,14 +130,14 @@ function svgText(){
 }
 function download(name,type,data){
  var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();window.setTimeout(function(){URL.revokeObjectURL(url);},1000);
 }
 function updateLabels(){
  ["symmetry","density","scale"].forEach(function(id){var v=document.getElementById(id).value;document.getElementById(id+"Value").textContent=id==="scale"?(Number(v)/100).toFixed(2):v;});
 }
 ["symmetry","density","scale"].forEach(function(id){document.getElementById(id).addEventListener("input",updateLabels);});
 document.getElementById("generate").addEventListener("click",build);
-document.getElementById("exportPng").addEventListener("click",function(){canvas.toBlob(function(blob){if(!blob)return;var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ekta-caea-"+settings.seed+".png";a.click();URL.revokeObjectURL(url);},"image/png");});
+document.getElementById("exportPng").addEventListener("click",function(){canvas.toBlob(function(blob){if(!blob)return;var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ekta-caea-"+settings.seed+".png";a.click();window.setTimeout(function(){URL.revokeObjectURL(url);},1000);},"image/png");});
 document.getElementById("exportSvg").addEventListener("click",function(){download("ekta-caea-"+settings.seed+".svg","image/svg+xml;charset=utf-8",svgText());});
 document.getElementById("copyParams").addEventListener("click",function(){
  var payload=JSON.stringify({generator:"ekta-caea-radial-geometry",version:"0.1.0",parameters:settings},null,2);
