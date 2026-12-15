@@ -1,8 +1,8 @@
 # EKTA HAWK-300 — Modular Hot-Air Rework Station
 
 **Record ID:** HES-WORKSHOP-HAWK300-001  
-**Revision:** 0.1 — concept and feasibility dossier  
-**Status:** PROPOSED / RESEARCHED; physical build NOT STARTED; electrical validation NOT RUN  
+**Revision:** 0.2 — donor inspection and verification baseline added  
+**Status:** PRE-BUILD; Rev 0.2 inspection/requirements package added; physical build NOT STARTED; electrical validation NOT RUN  
 **Parent:** EKTA Hardware & Embedded Systems Engineering (HES)  
 **Related work:** [Workshop equipment research](../README.md) and [market scan 2026-12-16](../HEATER_SOLDERING_STATION_MARKET_SCAN_2026-12-16.md)
 
@@ -118,6 +118,8 @@ A multimeter is useful for preliminary continuity and resistance checks only; it
 - [BOM and donor-part assessment](BOM_AND_REUSE_ASSESSMENT.csv)
 - [Safety and verification plan](SAFETY_AND_VERIFICATION.md)
 - [Source register](SOURCE_REGISTER.md)
+- [Rev 0.2 donor inspection and measurement record](REV02_DONOR_INSPECTION_AND_MEASUREMENT.md)
+- [Rev 0.2 system requirements and verification matrix](REV02_SYSTEM_REQUIREMENTS_AND_VERIFICATION.md)
 - [Concept poster (editable SVG)](assets/HAWK-300-CONCEPT-POSTER.svg)
 
 ![EKTA HAWK-300 concept poster](assets/HAWK-300-CONCEPT-POSTER.svg)
