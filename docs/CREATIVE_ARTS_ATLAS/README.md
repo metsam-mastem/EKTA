@@ -1,7 +1,7 @@
 # EKTA Creative Arts & Engineering Atlas (CAEA)
 
 **Document ID:** EKTA-DOM-CAEA-0001  
-**Revision:** 0.2.0  
+**Revision:** 0.3.0  
 **Status:** PROPOSED — expanded domain architecture and research baseline  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
 **Parent knowledge framework:** Universal Knowledge Atlas (UKA), field UKA-06  
@@ -157,13 +157,15 @@ These are product directions, not claims of existing runtime implementation.
 
 ## 14. Maturity boundary
 
-This v0.2 package establishes domain architecture, engineering methods and commercialization research maps. It does not claim exhaustive content population, validated artistic theory, a complete source corpus, runtime/frontend features, physical studio qualification, conservation certification or commercial validation.
+This v0.3 package establishes domain architecture, engineering methods, science/perception maps, competency structures and commercialization research maps. It does not claim exhaustive content population, validated artistic theory, a complete source corpus, runtime/frontend features, physical studio qualification, conservation certification or commercial validation.
 
 ## 15. Navigation
 
 - [Discipline taxonomy](DISCIPLINE_TAXONOMY.md)
 - [Mathematics in art](MATHEMATICS_IN_ART.md)
+- [Art sciences and perception](ART_SCIENCES_AND_PERCEPTION.md)
 - [Theory, history and criticism](THEORY_HISTORY_AND_CRITICISM.md)
+- [Knowledge, skills and competencies](ARTISTIC_KNOWLEDGE_AND_COMPETENCY_MODEL.md)
 - [Practice, materials and production](PRACTICE_MATERIALS_AND_PRODUCTION.md)
 - [Arts engineering systems](ARTS_ENGINEERING_SYSTEMS.md)
 - [Creative engineering methods](CREATIVE_ENGINEERING_METHODS.md)
