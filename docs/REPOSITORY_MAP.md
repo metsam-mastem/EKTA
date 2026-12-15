@@ -130,7 +130,11 @@ The current V0.1 implementation includes the `jaf` local CLI, environment inspec
 
 - `docs/TEXTURE_PATTERN_ATLAS/` — cross-disciplinary atlas for texture, surface topography, material microstructure, textile structures, pattern geometry, fabrication, metrology and digital material pipelines.
 - Reuses UKA, CAEA, PAPERFORGE, USDO and existing EKTA taxonomy/evidence contracts; it does not add a parallel master taxonomy.
-- Registry validation, canonical concept population, schemas, validators and runtime integration are staged work and are not claimed as implemented.
+- `assets/texture-patterns/` — eight original SVG schematics; these are illustrative diagrams, not measured specimens.
+- `docs/TEXTURE_PATTERN_ATLAS/schemas/` and `templates/` — pattern-record schema and surface-specimen template.
+- `docs/TEXTURE_PATTERN_ATLAS/visual-asset-index.json`, `PATTERN_CATALOG.csv`, `VISUAL_SPECIMEN_LIBRARY.md` and `gallery.html` — asset provenance, structured catalogue and visual navigation.
+- `tools/tspa/validate_tspa_assets.py` — validates manifest paths, SVG XML/accessibility metadata, JSON and catalogue consistency. CI executes this validator.
+- Canonical concept population, measured specimen acquisition and runtime integration remain staged work.
 
 ## PAPERFORGE ATLAS
 

@@ -44,6 +44,8 @@ jobs:
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Validate documentation
         run: python tools/validate_docs.py
+      - name: Validate TSPA visual assets and structured catalogue
+        run: python tools/tspa/validate_tspa_assets.py
       - name: Validate DARBAST context frame contract
         run: python tools/validate_darbast.py
       - name: Test DARBAST context frame contract
@@ -82,6 +84,8 @@ jobs:
         run: python tools/validate_enablement.py
       - name: Generate read-only repository inventory
         run: python tools/engineering_enablement_inventory.py --format markdown
+      - name: Generate revision-bound capability genome
+        run: python tools/capability_genome.py --revision "$GITHUB_SHA" --format json --output build/capability-genome.json
       - name: Validate chat-independent continuity package
         run: python tools/validate_continuity.py
       - name: Validate ECPS projection contracts
@@ -111,5 +115,6 @@ jobs:
           path: |
             build/knowledge-graph.json
             build/repository-analytics.json
+            build/capability-genome.json
           if-no-files-found: error
           retention-days: 14
