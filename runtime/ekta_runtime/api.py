@@ -27,6 +27,7 @@ from .embedded import EmbeddedWorkbench, EmbeddedDataError
 from .ueil import UEILRepository
 from .source_tools_api import create_source_tools_router
 from .file_drafts_api import create_file_drafts_router
+from .inference_api import create_inference_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -50,6 +51,7 @@ app.include_router(creative_studio_router)
 app.include_router(content_operations_router)
 app.include_router(create_source_tools_router(DEFAULT_ROOT))
 app.include_router(create_file_drafts_router(DEFAULT_ROOT))
+app.include_router(create_inference_router())
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 app.state.content_operations_store = ContentStore(DEFAULT_ROOT)
 
