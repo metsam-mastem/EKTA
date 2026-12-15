@@ -45,7 +45,7 @@ The repository is **not evidenced as ready for unrestricted public/commercial di
 
 ## Additional repository governance finding
 
-| EKTA-AUD-010 | High | Default branch protection is not enabled. | GitHub branch metadata for `main` reported `protected: false`; ruleset configuration was not independently inspected. | Enable branch protection/rulesets requiring PR review, exact-head CI checks, stale approval dismissal and restricted force-push/deletion; verify effective rules after configuration. |
+| Finding 010 | High | Default branch protection is not enabled. | GitHub branch metadata for `main` reported `protected: false`; ruleset configuration was not independently inspected. | Enable branch protection/rulesets requiring PR review, exact-head CI checks, stale approval dismissal and restricted force-push/deletion; verify effective rules after configuration. |
 
 ## Verified CI evidence
 
