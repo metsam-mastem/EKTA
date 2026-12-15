@@ -49,7 +49,7 @@ Provides a modifiable intervention or training stimulus whose dose can be descri
 Repeated, task-specific physiological and motor demands can produce acute responses and, when appropriately dosed with recovery, longer-term adaptations.
 
 ## Relationships
-- RELATED_TO: EKTA-CON-000037
+- IS_A: EKTA-CON-000037
 - RELATED_TO: EKTA-CON-000042
 - RELATED_TO: EKTA-CON-000044
 
