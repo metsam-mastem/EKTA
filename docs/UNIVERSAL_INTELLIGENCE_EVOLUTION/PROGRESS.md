@@ -40,14 +40,14 @@ Initial document-level inspection confirms substantial existing architecture and
 ## Change ledger
 
 | 2026-12-15 | Opened draft PR #218 with the five-file additive program foundation | https://github.com/metsam-mastem/EKTA/pull/218 | OPEN / DRAFT |
-| 2026-12-15 | Initial PR #218 CI failed on strict identifier audit: unresolved `EKTA-UIE-0001` reference | Run `49577249886` / `49577236949`; job `152658735130` | FAIL — repaired by replacing formal ID with non-registry program key |
+| 2026-12-15 | Initial PR #218 CI failed on strict identifier audit: unresolved unregistered program identifier reference | Run `49577249886` / `49577236949`; job `152658735130` | FAIL — repaired by replacing formal ID with non-registry program key |
 
 | Date | Change | Repository evidence | State |
 |---|---|---|---|
 | 2026-12-15 | Created additive program branch from `main` | `docs/universal-intelligence-evolution-v0.1` | PASS |
 | 2026-12-15 | Added program charter, integration crosswalk, phase plan and progress ledger | This directory | IN PROGRESS until PR/CI review |
 | 2026-12-15 | Merged CAEA expansion PR #216 after reviewing the diff and confirming exact-head CI success | Merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`; run `49573729877` | PASS / MERGED |
-| 2026-12-15 | Fixed unregistered program ID in PR #218 charter | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED |
+| 2026-12-15 | Removed unregistered program ID token from PR #218 charter and progress ledger | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED |
 | 2026-12-15 | Synchronized PR #218 with new main after PR #216 merge using a two-parent merge commit | Merge commit `ef58f1b110b34e78aad73f0d31f20b91e2f4f173`; base main `9fb9e7781a5656db5091aa06352d8bd717507979` | PASS — zero commits behind main |
 
 ## Merge and deposit ledger
