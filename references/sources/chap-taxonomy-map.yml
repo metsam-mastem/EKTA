@@ -1,0 +1,31 @@
+source_id: EKTA-SRC-000010
+source: chap.sch.ir
+status: PROPOSED
+mapping_policy: many-to-many; source categories describe the Iranian curriculum and must not be mistaken for EKTA's universal knowledge taxonomy.
+routes:
+  - source_area: "Curriculum, pedagogy, assessment, teacher guides"
+    uka_fields: ["UKA-12"]
+    note: "Core education and learning-sciences route."
+  - source_area: "Mathematics, statistics, logic"
+    uka_fields: ["UKA-01"]
+  - source_area: "Physics, chemistry, earth and natural sciences"
+    uka_fields: ["UKA-02"]
+  - source_area: "Biology, health, agriculture and food"
+    uka_fields: ["UKA-03", "UKA-08"]
+  - source_area: "Psychology, economics, sociology, geography and civics"
+    uka_fields: ["UKA-04", "UKA-10", "UKA-11"]
+  - source_area: "Languages, literature, history, philosophy and religious studies"
+    uka_fields: ["UKA-05"]
+  - source_area: "Visual arts, music, theatre, design, craft and media"
+    uka_fields: ["UKA-06"]
+  - source_area: "Computing, electronics, mechanics, materials, construction and technical trades"
+    uka_fields: ["UKA-07", "UKA-09"]
+  - source_area: "Business, accounting, hospitality, tourism and administration"
+    uka_fields: ["UKA-10"]
+  - source_area: "Environmental and sustainability education"
+    uka_fields: ["UKA-02", "UKA-03", "UKA-07", "UKA-08"]
+constraints:
+  - "UKA mappings are navigation candidates, not evidence that each source item has been reviewed."
+  - "Preserve the source's original curriculum path and terminology alongside normalized mappings."
+  - "Do not infer a single discipline from a multi-disciplinary vocational qualification."
+  - "Do not add or renumber canonical EKTA territory/domain IDs in this integration."

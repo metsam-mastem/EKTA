@@ -13,6 +13,7 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000007 | GitLab Knowledge Graph topic index | Discovery index | Candidate projects | Discovery only |
 | EKTA-SRC-000008 | Literature Review of the Digital Thread | Open-access review | Digital thread and industrial digitization | Relevant review |
 | EKTA-SRC-000009 | GitHub Docs — Official Product and Platform Documentation | Official documentation | Git, repositories, collaboration, Actions, APIs, security, administration, developer environments | Primary documentation source; version-aware; curated intake |
+| EKTA-SRC-000010 | Iranian National School Textbook Portal — chap.sch.ir | Official educational portal | Curriculum, textbooks, vocational education, teacher guides, historical editions | RESEARCHED portal profile; metadata-only intake; full catalogue NOT_RUN; PDF mirroring BLOCKED pending rights |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -24,3 +25,4 @@ Initial discovery leads and source registrations. Each source requires individua
 7. https://gitlab.com/explore/projects/topics/knowledge-graph
 8. https://doi.org/10.3390/systems12030070
 9. https://docs.github.com/en
+10. https://chap.sch.ir/
