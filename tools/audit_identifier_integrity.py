@@ -164,6 +164,12 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
         _walk_structured(structured, local_declarations, local_references, local_registrations)
+        # PMCS project records own their canonical identity in the root project_id field.
+        # Other project_id fields remain references; only the governed registry path declares one.
+        if suffix in {".yaml", ".yml"} and relative.startswith("upds/pmcs/projects/") and isinstance(structured, dict):
+            project_id = structured.get("project_id")
+            if isinstance(project_id, str) and ID_FULL_RE.fullmatch(project_id) and "EXAMPLE" not in project_id:
+                local_declarations.add(project_id)
         if suffix in {".md", ".markdown", ".mdx", ".rst"}:
             for line in text.splitlines():
                 match = DEFINITION_LABEL_RE.match(line)
