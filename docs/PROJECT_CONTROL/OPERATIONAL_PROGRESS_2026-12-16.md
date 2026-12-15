@@ -141,7 +141,7 @@ This addendum supersedes the earlier open-PR and mainline-state snapshots above.
 - PR #241 — VIA Dropbox metadata intake — remains **OPEN / DRAFT**. Its branch is 26 commits ahead and 33 commits behind current main at this inspection; it is not ready to merge.
 - PR #241's own record states that no live Dropbox inventory, binary acquisition, content hashing, modality extraction, taxonomy/graph mapping, backup/restore test or human review has been completed. Its metadata-only scope and private-data boundary are preserved.
 - Do not merge this draft merely because its earlier PR CI passed. First reconcile it with current main, review its full diff and permissions, then run exact-head CI. A live account scan requires the user's own authorized local OAuth flow; no credentials or private Dropbox metadata are to be requested in chat or committed.
-- No open PR other than #241 was returned after #277 merged.
+- At the start of this refresh, #241 was the only open PR returned after #277 merged; PR #279 is this additive continuity update.
 
 ### AI Foundry state after PR #277
 
