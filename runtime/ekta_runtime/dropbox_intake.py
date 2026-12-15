@@ -192,7 +192,10 @@ def inventory(
     if restart:
         with db:
             db.execute("DELETE FROM scan_state WHERE scan_key=?", (scan_key,))
-    state = db.execute(\n        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",\n        (scan_key,),\n    ).fetchone()
+    state = db.execute(
+        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",
+        (scan_key,),
+    ).fetchone()
     if state:
         cursor, has_more, pages, total = state
         if not has_more:
