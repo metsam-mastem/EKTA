@@ -25,6 +25,10 @@ jobs:
           python-version: "3.11"
       - name: Syntax check
         run: python -m py_compile tools/media_foundry.py
+      - name: Validate JSON schemas
+        run: |
+          python -m json.tool schemas/media-foundry-project.schema.json >/dev/null
+          python -m json.tool schemas/media-foundry-adapter.schema.json >/dev/null
       - name: Unit tests
         run: python -m unittest discover -s tests -p 'test_media_foundry.py' -v
       - name: CLI smoke
