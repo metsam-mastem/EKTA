@@ -45,7 +45,7 @@ h2{font-size:16px;margin:0 0 4px}.section{border-top:1px solid var(--line);paddi
  </section>
  <aside class="controls">
   <h2>پارامترهای تولید</h2>
-  <div class="field"><label for="seed">بذر تصادفی (Seed)</label><input id="seed" type="number" value="20261215" min="0" max="2147483647"></div>
+  <div class="field"><label for="seed">بذر تصادفی (Seed)</label><input id="seed" type="number" value="20261215" min="1" max="2147483647"></div>
   <div class="field"><label for="symmetry">تقارن <output id="symmetryValue">8</output></label><input id="symmetry" type="range" min="1" max="24" value="8"></div>
   <div class="field"><label for="density">تراکم عناصر <output id="densityValue">64</output></label><input id="density" type="range" min="12" max="180" value="64"></div>
   <div class="field"><label for="scale">مقیاس <output id="scaleValue">0.75</output></label><input id="scale" type="range" min="25" max="100" value="75"></div>
@@ -74,7 +74,7 @@ function randomFactory(seed){
  return function(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;};
 }
 function readSettings(){
- return {seed:Math.max(0,Math.min(2147483647,Number(document.getElementById("seed").value)||1)),
+ return {seed:Math.max(1,Math.min(2147483647,Number(document.getElementById("seed").value)||1)),
  symmetry:Number(document.getElementById("symmetry").value),
  density:Number(document.getElementById("density").value),
  scale:Number(document.getElementById("scale").value)/100,
