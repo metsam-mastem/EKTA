@@ -34,7 +34,7 @@ def test_language_system_example_conforms_to_schema() -> None:
 def test_research_lead_reference_resolves_in_scoped_register() -> None:
     _, example, _ = _schema_and_example()
     register = RESEARCH_REGISTER_PATH.read_text(encoding="utf-8")
-    declared = set(re.findall(r"^\\|\\s*(LSA-SRC-[0-9]{3})\\s*\\|", register, re.MULTILINE))
+    declared = set(re.findall(r"^\|\s*(LSA-SRC-[0-9]{3})\s*\|", register, re.MULTILINE))
     refs = {item["research_lead_ref"] for item in example["provenance"]}
     assert refs
     assert refs.issubset(declared)
