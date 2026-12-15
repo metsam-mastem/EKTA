@@ -196,3 +196,8 @@ CAEA is a specialist knowledge package, not a new universal taxonomy authority. 
 ## 16. Specialist domain: Digital Competence & Global Village Atlas
 
 The [Digital Competence, ICDL and Global Village Atlas](DIGITAL_CIVILIZATION_ATLAS.md) maps practical digital skills, information/media/data/computational literacy, digital citizenship, network society and global communication. It uses ICDL as a modular skills and assessment ecosystem, cross-references DigComp, Council of Europe Digital Citizenship Education and UNESCO Media and Information Literacy, and critically examines the global-village metaphor. It is an initial researched package; outcome-level crosswalks, canonical competency records, runtime integration and validation remain NOT RUN.
+
+
+## Neurocognitive and Brain–Body Systems Atlas
+
+The [Neurocognitive and Brain–Body Systems Atlas](../NEUROCOGNITIVE_ATLAS/README.md) provides a scientific, multi-level map of nervous-system organization, cognition, affect, interoception, brain–body pathways and related evidence. It distinguishes established neuroanatomy and physiology from explanatory theories and popular metaphors; it does not introduce a parallel medical or psychological taxonomy.
