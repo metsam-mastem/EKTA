@@ -1,7 +1,7 @@
 # VEL — Visual Engineering Language
 
 **Version:** 0.1.0  
-**Status:** PROPOSED / implementation foundation  
+**Status:** v0.1 foundation integrated on `main`; language specification remains PROPOSED  
 **Home:** EKTA `projects/vel/`  
 **Canonical code:** `runtime/ekta_runtime/vel.py`
 
@@ -63,7 +63,7 @@ The validator uses the existing EKTA runtime dependencies. The core semantic che
 
 ## Execution and orchestration
 
-The active delivery board is [VEL Program Board — issue #18](https://github.com/metsam-mastem/EKTA/issues/18). The foundation is proposed in [PR #10](https://github.com/metsam-mastem/EKTA/pull/10). Parallel workstreams are tracked independently:
+The active delivery board is [VEL Program Board — issue #18](https://github.com/metsam-mastem/EKTA/issues/18). The initial foundation PR [#10](https://github.com/metsam-mastem/EKTA/pull/10) was closed without merge; the reviewed VEL foundation was incorporated into `main` through [PR #28](https://github.com/metsam-mastem/EKTA/pull/28). The current mainline VEL validator and tests passed in [CI run 49601850256](https://github.com/metsam-mastem/EKTA/actions/runs/49601850256) on `0f07fa28013d087829cd327fea8ec6519e9c0a17`. This confirms the v0.1 foundation only; it does not mean the v0.2 meta-model, digital canvas, physical card kit, or external adapters are complete. Parallel workstreams are tracked independently:
 
 - [#14 — Meta-model and conformance suite](https://github.com/metsam-mastem/EKTA/issues/14)
 - [#15 — Digital canvas spike](https://github.com/metsam-mastem/EKTA/issues/15)
