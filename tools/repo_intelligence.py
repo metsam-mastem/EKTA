@@ -220,7 +220,7 @@ def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: 
                 if len(block) <= chunk_chars:
                     break
                 end -= 1
-                if end <= offset and content:
+                if end <= offset:
                     raise ValueError(f"chunk_chars is too small for source path: {path}")
 
             if current and current_size + len(block) > chunk_chars:
