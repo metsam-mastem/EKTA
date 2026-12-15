@@ -1,0 +1,15 @@
+schema_version: "1.0"
+catalog_id: "EKTA-MEDIA-ADAPTER-CATALOG-0001"
+status: "RESEARCHED"
+updated: "2026-12-16"
+policy:
+  network_default: disabled
+  candidates_are_installed: false
+  activation_requires: [version, license_review, capability_manifest, health_check, sandbox_policy, acceptance_tests]
+adapters:
+  - {id: ffmpeg, name: FFmpeg, version: unknown, license: "Build dependent LGPL/GPL components", execution: local_process, capabilities: [INSPECT, TRANSCODE, RENDER, EXPORT], network_policy: disabled, status: implemented, scope: "v0.1 sequential still/video render"}
+  - {id: blender, name: Blender, version: unknown, license: GPL-3.0-or-later, execution: local_process, capabilities: [EDIT, GENERATE, ANIMATE, COMPOSITE, RENDER, EXPORT], network_policy: disabled, status: candidate}
+  - {id: kdenlive, name: Kdenlive, version: unknown, license: GPL-3.0-or-later, execution: local_process, capabilities: [EDIT, COMPOSITE, RENDER, EXPORT], network_policy: disabled, status: candidate}
+  - {id: comfyui, name: ComfyUI, version: unknown, license: "GPL-3.0; custom nodes and model weights separately reviewed", execution: local_process, capabilities: [GENERATE, ANIMATE, COMPOSITE], network_policy: loopback_only, status: candidate}
+  - {id: krita, name: Krita, version: unknown, license: GPL-3.0-or-later, execution: local_process, capabilities: [EDIT, ANIMATE, EXPORT], network_policy: disabled, status: candidate}
+  - {id: audacity, name: Audacity, version: unknown, license: GPL-3.0-or-later, execution: local_process, capabilities: [EDIT, EXPORT], network_policy: disabled, status: candidate}
