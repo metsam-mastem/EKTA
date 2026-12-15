@@ -149,7 +149,9 @@ Human review is mandatory before promoting claims to VERIFIED, CORROBORATED or R
 
 The Nature Methods 2025 retrospective identifies multiplexed sequencing, multi-modal profiling, proteomics, imaging, neuroscience and AI-assisted methods as promising discovery directions. This is a prioritized search queue, not a claim that the underlying methods have been independently validated by EKTA.
 
-Priority 1: retrieve and appraise primary papers behind DEFND-seq, SUM-seq and UDA-seq.  
+The primary papers behind DEFND-seq, SUM-seq and UDA-seq have been identified and registered as EKTA-SRC-000013 through EKTA-SRC-000015. Their initial comparison is documented in [Nature Multimodal Single-Cell Methods](NATURE_MULTIMODAL_SINGLE_CELL_METHODS.md).
+
+Priority 1: extract full protocols, supplementary tables, exact performance metrics, data accessions and code versions from these primary papers.  
 Priority 2: map methods and tools in genomics, proteomics, imaging and neuroscience.  
 Priority 3: identify cross-domain engineering methods with reusable measurement, automation, data and computational techniques.
 
