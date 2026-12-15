@@ -1,7 +1,7 @@
 # Universal Intelligence Evolution — Progress Ledger
 
 **Program:** EKTA / PROMETHEUS  
-**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PR #218 CI REPAIR  
+**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PR #218 SYNCHRONIZED WITH MAIN; EXACT-HEAD CI PENDING  
 **Last updated:** 2026-12-15  
 **Branch:** `docs/universal-intelligence-evolution-v0.1`
 
@@ -15,7 +15,7 @@
 
 ## Current phase
 
-**Phase 0 — Baseline & preservation audit (approximately 35% complete; document-level review only)**
+**Phase 0 — Baseline & preservation audit (approximately 45% complete; document-level review plus open-PR reconciliation)**
 
 Initial document-level inspection confirms substantial existing architecture and overlapping owners. Full source-code inventory, current workflow verification, open-PR reconciliation and test execution are still pending.
 
@@ -47,11 +47,12 @@ Initial document-level inspection confirms substantial existing architecture and
 | 2026-12-15 | Created additive program branch from `main` | `docs/universal-intelligence-evolution-v0.1` | PASS |
 | 2026-12-15 | Added program charter, integration crosswalk, phase plan and progress ledger | This directory | IN PROGRESS until PR/CI review |
 | 2026-12-15 | Merged CAEA expansion PR #216 after reviewing the diff and confirming exact-head CI success | Merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`; run `49573729877` | PASS / MERGED |
-| 2026-12-15 | Fixed unregistered program ID in PR #218 charter | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED; new CI running |
+| 2026-12-15 | Fixed unregistered program ID in PR #218 charter | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED |
+| 2026-12-15 | Synchronized PR #218 with new main after PR #216 merge using a two-parent merge commit | Merge commit `ef58f1b110b34e78aad73f0d31f20b91e2f4f173`; base main `9fb9e7781a5656db5091aa06352d8bd717507979` | PASS — zero commits behind main |
 
 ## Merge and deposit ledger
 
-- PROMETHEUS PR #218: 5 files changed, 265 additions, 0 deletions; OPEN / DRAFT; CI repair pushed; merge pending.
+- PROMETHEUS PR #218: 5 files changed; additive documentation only; OPEN / DRAFT; synchronized with main; exact-head CI pending.
 - PROMETHEUS deposits merged to `main`: 0 files / 0 commits at this snapshot.
 - Other EKTA workstream deposit during this continuation: PR #216 merged, 11 changed files, merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`.
 - Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
@@ -59,7 +60,7 @@ Initial document-level inspection confirms substantial existing architecture and
 ## Progress calculation
 
 - Overall first-release program progress: **4% planning/implementation progress**. This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
-- Phase 0: **35%** (document-level architecture and governance review; code-level inventory, PR reconciliation, CI and tests remain open).
+- Phase 0: **45%** (document-level architecture and governance review, all open PRs enumerated, #216 reviewed and merged, #218 failure diagnosed and repaired; code-level inventory and final CI remain open).
 - Program foundation package: **70%** (draft PR opened; first CI failure diagnosed and corrected; new exact-head CI, base synchronization, review/merge and post-merge verification remain).
 - Forecast: 56–91 engineering person-days for the bounded first program release; approximately 12–19 focused working weeks for one full-time engineer. Recalibrate after Phase 0. No fixed calendar completion date is committed.
 
