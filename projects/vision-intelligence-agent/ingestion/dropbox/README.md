@@ -17,7 +17,9 @@ This is not a second media archive, source registry, taxonomy, knowledge graph o
 ## Files
 
 - DROPBOX_INTAKE_SPEC.md — processing, provenance, privacy, extraction and retention contract.
-- schemas/dropbox-source-object.schema.json — private intake-manifest record schema.\n- runtime/ekta_runtime/dropbox_intake.py — resumable metadata-only Dropbox inventory worker.\n- tests/test_via_dropbox_intake.py — fixture tests for schema conformity, pagination resume and private JSONL export.
+- schemas/dropbox-source-object.schema.json — private intake-manifest record schema.
+- runtime/ekta_runtime/dropbox_intake.py — resumable metadata-only Dropbox inventory worker.
+- tests/test_via_dropbox_intake.py — fixture tests for schema conformity, pagination resume and private JSONL export.
 
 ## Storage boundary
 
@@ -25,7 +27,7 @@ Original bytes, personal filenames, EXIF, OCR/transcripts, per-file inventory an
 
 ## Implementation status
 
-The schema and workflow are proposed. A local Dropbox acquisition worker, media extractors, persistence, search index, visual/audio analysis, deletion gate and end-to-end tests are NOT IMPLEMENTED / NOT RUN.
+The schema and workflow are proposed. The metadata-only local inventory worker and fixture tests are implemented on the feature branch. Live Dropbox access, binary acquisition, media extractors, search index, visual/audio analysis and deletion gate remain NOT RUN or NOT IMPLEMENTED.
 
 ## Local inventory worker
 
