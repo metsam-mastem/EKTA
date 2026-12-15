@@ -229,3 +229,8 @@ These additions define procedures and control contracts. They do not claim a liv
 ## Electronics, Electrotechnology, Robotics & Mechatronics Research
 
 The additive research package is indexed at [Electronics, Electrical, Robotics & Mechatronics Research Atlas](DOMAIN_RESEARCH_2026-12-15/README.md). It provides the domain taxonomy, source register (including WLE/ECA and open-hardware repositories), toolchain landscape, repository-contained handoff, source-ingestion protocol, project-record template, safety/verification framework, discovery catalog and prioritized backlog. It complements the existing HES, EID, EDPA, PESA and Robotics Manufacturing Factory authorities; it does not create parallel component identities or duplicate atlases.
+
+
+## Physical Intelligence — Visual Discovery & Reverse Engineering
+
+The cross-domain physical-product discovery workflow is indexed at [EKTA Physical Intelligence](../PHYSICAL_INTELLIGENCE/README.md). It orchestrates visual observations, marking/OCR alternatives, parallel search lanes, candidate evidence and abstention while reusing EID for canonical electronics identity and HES for engineering validation. The first local-first query-planning prototype is dependency-free; OCR, image search, image embeddings, PCB reconstruction and network adapters remain staged and are not claimed as implemented.
