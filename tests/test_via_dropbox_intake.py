@@ -1,5 +1,7 @@
 import json
 import sqlite3
+import stat
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -110,6 +112,18 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
         self.assertEqual(api.first_calls, 1)
         self.assertEqual(api.continue_calls, 1)
         self.assertEqual(api.assert_cursor, "cursor-page-2")
+
+    def test_private_store_and_export_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db_path = Path(directory) / "private" / "inventory.sqlite3"
+            db = open_store(db_path)
+            try:
+                self.assertEqual(stat.S_IMODE(db_path.stat().st_mode), 0o600)
+                output = Path(directory) / "manifest.jsonl"
+                export_jsonl(db, output)
+                self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
+            finally:
+                db.close()
 
     def test_manifest_export_is_jsonl_and_private_path_is_not_normalized_away(self):
         api = FakeDropboxAPI()
