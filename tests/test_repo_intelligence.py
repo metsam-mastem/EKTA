@@ -64,6 +64,20 @@ class RepositoryIntelligenceTests(unittest.TestCase):
                 build(root, output, "quick", 4096, 10000, 2048, 20)
             self.assertFalse(output.exists())
 
+    def test_rejects_symlinked_build_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.make_repo(root)
+            external = root / "generated"
+            external.mkdir()
+            try:
+                (root / "build").symlink_to(external, target_is_directory=True)
+            except OSError:
+                self.skipTest("directory symlinks are unavailable on this platform")
+            with self.assertRaisesRegex(ValueError, "must not be a symlink"):
+                build(root, root / "build" / "repo-intelligence", "quick", 4096, 10000, 2048, 20)
+            self.assertFalse((external / "repo-intelligence").exists())
+
     def test_rejects_output_path_traversal_from_build_directory(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
