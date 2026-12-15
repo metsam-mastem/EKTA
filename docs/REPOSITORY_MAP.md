@@ -124,6 +124,14 @@ Android Forge is documented as an additive software-engineering subsystem. Its p
 The current V0.1 implementation includes the `jaf` local CLI, environment inspection, engine registry, manifest validation, non-overwriting project initialization and Kotlin source scaffold under `runtime/ekta_runtime/android_forge.py`, with regression coverage in `tests/test_android_forge.py`. Gradle project generation, build execution, APK/AAB packaging, signing and additional engine adapters remain unimplemented. Exact-main CI verifies the current test suite; real Android builds and device validation remain NOT RUN.
 
 
+
+
+## Texture, Structure & Pattern Atlas (TSPA)
+
+- `docs/TEXTURE_PATTERN_ATLAS/` — cross-disciplinary atlas for texture, surface topography, material microstructure, textile structures, pattern geometry, fabrication, metrology and digital material pipelines.
+- Reuses UKA, CAEA, PAPERFORGE, USDO and existing EKTA taxonomy/evidence contracts; it does not add a parallel master taxonomy.
+- Registry validation, canonical concept population, schemas, validators and runtime integration are staged work and are not claimed as implemented.
+
 ## PAPERFORGE ATLAS
 
 - `docs/PAPERFORGE_ATLAS/` — paper, pulp, fibers, printing, color, inks, coatings, surfaces, packaging, testing, production and commercialization domain documentation.
