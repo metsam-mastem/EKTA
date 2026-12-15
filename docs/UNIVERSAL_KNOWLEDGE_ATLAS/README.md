@@ -206,3 +206,8 @@ The [Neurocognitive and Brain–Body Systems Atlas](../NEUROCOGNITIVE_ATLAS/READ
 ## Human Performance, Sport and Nutrition Atlas
 
 The [Human Performance, Physical Education, Sport and Nutrition Atlas](../SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md) extends UKA-15 with exercise physiology, sport science, movement education, nutrition, recovery, fasting research and sport technology. It reuses existing UKA fields and evidence governance; it does not create a parallel health taxonomy.
+
+
+## Systems, Graphs, Vectors and Signal Atlas
+
+The [Systems Graph/Vector/Signal Atlas](../SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) links formal mathematics, graph theory, vector fields, scientific visualization, signal processing, oscillators, resonators, waveguides and state estimation across UKA-01, UKA-02 and UKA-07. It reuses the Mathematical Universe and canonical EKTA graph runtime.
