@@ -48,7 +48,7 @@ class InferenceError(RuntimeError):
 
 class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+        raise HTTPError(req.full_url, code, "Provider redirects are blocked", headers, fp)
 
 
 class LocalInferenceGateway:
