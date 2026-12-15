@@ -54,10 +54,10 @@ Inputs include API requests, events, configuration and owned data. Outputs inclu
 Depends on network transport, service identity, contract versioning, observability and deployment automation. A service's API is a compatibility boundary, not a promise of internal implementation stability.
 
 ## Relationships
-- USES: API gateways, message brokers and service discovery.
-- DEPENDS_ON: network reliability, identity and operational automation.
-- RELATED_TO: domain-driven design, SOA and distributed systems.
-- TRADE_OFF_WITH: monolithic modular architecture.
+
+- USES -> REST Architectural Style and RESTful API
+- USES -> Message Queue and Message Broker
+- USES -> Database and Database Management System
 
 ## Patterns and techniques
 Database-per-service, API gateway, saga, outbox, circuit breaker, bulkhead, idempotency, contract testing and strangler migration may help in appropriate contexts.
