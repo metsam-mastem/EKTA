@@ -19,6 +19,12 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000013 | Scalable co-sequencing of RNA and DNA from individual nuclei (DEFND-seq) | Original research article | Single-nucleus RNA + genomic DNA co-profiling | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000014 | Single-cell ultra-high-throughput multiplexed chromatin and RNA profiling (SUM-seq) | Original research article | Single-cell RNA + chromatin accessibility multiomics | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000015 | UDA-seq: universal droplet microfluidics-based combinatorial indexing | Original research article | Multimodal single-cell RNA/VDJ, RNA/chromatin and RNA/CRISPR workflows | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000016 | Multiplexed spatial mapping of chromatin features, transcriptome and proteins (Spatial-Mux-seq) | Original research article | Spatial five-modality tissue profiling | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000017 | Scalable spatial single-cell transcriptomics and translatomics in 3D thick tissue blocks | Original research article | 3D thick-tissue transcriptomics and translatomics | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000018 | A computational pipeline for spatial mechano-transcriptomics | Original research article | Joint analysis of spatial gene expression, morphology and mechanical state | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000019 | Nicheformer: a foundation model for single-cell and spatial omics | Original research article | Transformer-based spatial-context representations | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000020 | Novae: a graph-based foundation model for spatial transcriptomics data | Original research article | Graph-based spatial domain representation and transfer | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000021 | Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines | Original research benchmark | Baseline-first evaluation of perturbation prediction models | RESEARCHED for evaluated tasks; do not generalize beyond study scope |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -36,3 +42,9 @@ Initial discovery leads and source registrations. Each source requires individua
 13. https://www.nature.com/articles/s41592-024-02579-x
 14. https://www.nature.com/articles/s41592-025-02700-8
 15. https://www.nature.com/articles/s41592-024-02586-y
+16. https://www.nature.com/articles/s41592-024-02576-0
+17. https://www.nature.com/articles/s41592-025-02867-0
+18. https://www.nature.com/articles/s41592-025-02618-1
+19. https://www.nature.com/articles/s41592-025-02814-z
+20. https://www.nature.com/articles/s41592-025-02899-6
+21. https://www.nature.com/articles/s41592-025-02772-6
