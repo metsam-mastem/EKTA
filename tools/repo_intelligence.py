@@ -38,7 +38,7 @@ def _is_ignored(path: str) -> bool:
 
 def _is_text_path(path: str) -> bool:
     candidate = Path(path)
-    return candidate.suffix.lower() in TEXT_SUFFIXES or candidate.name in {"Dockerfile", "Makefile", "LICENSE", "NOTICE"}
+    return candidate.suffix.lower() in TEXT_SUFFIXES or candidate.name in {"Dockerfile", "Makefile", "LICENSE", "NOTICE", ".gitignore", ".gitmodules"}
 
 
 def _profile_match(path: str, profile: str) -> bool:
@@ -158,7 +158,7 @@ def _structure_diagram(paths: list[str], max_nodes: int) -> str:
         parts = Path(path).parts
         for depth in range(1, min(3, len(parts))):
             counts["/".join(parts[:depth])] += 1
-    selected = sorted(counts, key=lambda item: (-item.count("/"), item))[:max_nodes]
+    selected = sorted(counts, key=lambda item: (item.count("/"), -counts[item], item))[:max_nodes]
     selected_set = set(selected)
     lines = ["flowchart TD", '  root["EKTA repository"]']
     for directory in sorted(selected, key=lambda item: (item.count("/"), item)):
@@ -231,7 +231,7 @@ def build(root: Path, output: Path, profile: str, max_file_bytes: int, max_total
             skipped.append({"path": relpath, "reason": "total_character_budget", "size_bytes": size})
             continue
         if len(content) > remaining:
-            content = content[:remaining] + "\n[TRUNCATED: profile character budget reached]\n"
+            content = content[:remaining]
             skipped.append({"path": relpath, "reason": "truncated_total_character_budget", "size_bytes": size})
         included.append((relpath, content))
         total_chars += len(content)
