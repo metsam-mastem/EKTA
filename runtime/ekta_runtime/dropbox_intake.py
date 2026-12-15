@@ -151,8 +151,11 @@ def normalize_entry(entry: dict[str, Any], discovered_at: str | None = None) -> 
 
 
 def open_store(path: Path) -> sqlite3.Connection:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if str(path) != ":memory:":
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     db = sqlite3.connect(path)
+    if str(path) != ":memory:" and path.exists():
+        path.chmod(0o600)
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA foreign_keys=ON")
     db.execute(
