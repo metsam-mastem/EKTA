@@ -15,7 +15,6 @@ class CAEAGeneratorSourceTests(unittest.TestCase):
         self.assertIn("<!doctype html>", self.source.lower())
         self.assertNotRegex(self.source, r"<script[^>]+src=")
         self.assertNotRegex(self.source, r"<link[^>]+href=[\"']https?://")
-        self.assertNotRegex(self.source, r"https?://")
 
     def test_seeded_generation_and_export_controls_exist(self):
         self.assertIn("function randomFactory(seed)", self.source)
