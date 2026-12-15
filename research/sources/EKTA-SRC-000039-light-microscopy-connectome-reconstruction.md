@@ -15,7 +15,7 @@ code:
   - "Zenodo: https://doi.org/10.5281/zenodo.10677899"
 status: RESEARCHED
 evidence_role: primary-research-resource
-license_access: "Article open access; deposited code/data are MIT-licensed according to the article. Verify the exact Zenodo artifact version."
+license_access: "Article open access; code/scripts are reported under MIT. Dataset licensing must be checked separately. Verify the exact Zenodo artifact version."
 related_source: EKTA-SRC-000033
 ---
 # Light-Microscopy-Based Connectome Reconstruction — Primary Research Source Record
