@@ -54,10 +54,9 @@ Inputs include resource identifiers, method, headers, body and authentication co
 REST APIs commonly use HTTP, URI and media types. HTTP semantics must be followed independently of the application's resource model.
 
 ## Relationships
-- USES: HTTP semantics and URI identification.
-- IMPLEMENTS: application resource interface.
-- RELATED_TO: RPC, GraphQL and event APIs, which have different interaction models.
-- REQUIRES: explicit authorization, validation and error semantics for secure deployments.
+
+- RELATED_TO -> Microservice Architecture
+- RELATED_TO -> Message Queue and Message Broker
 
 ## Patterns and techniques
 Resource-oriented modeling, idempotent methods where defined, conditional requests, pagination, content negotiation, problem details and hypermedia controls may be appropriate.
