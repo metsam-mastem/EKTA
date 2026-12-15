@@ -36,6 +36,13 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000030 | InterPLM: discovering interpretable features in protein language models via sparse autoencoders | Original research article | Mechanistic interpretability of protein language model representations | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000031 | Live imaging of the extracellular matrix with a glycan-binding fluorophore (Rhobo6) | Original research article | Wash-free glycan-based extracellular-matrix imaging | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000032 | A highly photostable monomeric red fluorescent protein for dual-color 3D STED and time-lapse 3D SIM imaging (mScarlet3-S2) | Original research article | Photostable red fluorescent protein for super-resolution microscopy | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000033 | Method of the Year 2025: electron microscopy-based connectomics | Editorial | Connectomics methods, proofreading, reconstruction uncertainty and alternative modalities | RESEARCHED as editorial discovery source |
+| EKTA-SRC-000034 | Neuronal wiring diagram of an adult brain (FlyWire) | Original research article | Adult Drosophila whole-brain EM connectome | RESEARCHED from primary research; independent reproduction NOT RUN |
+| EKTA-SRC-000035 | Whole-brain annotation and multi-connectome cell typing of Drosophila | Original research article | FlyWire cell-type hierarchy and annotation | RESEARCHED from primary research; independent reproduction NOT RUN |
+| EKTA-SRC-000036 | Functional connectomics spanning multiple areas of mouse visual cortex (MICrONS) | Original research resource | Functional imaging co-registered with EM connectome | RESEARCHED from primary resource article; independent reproduction NOT RUN |
+| EKTA-SRC-000037 | SmartEM: machine learning-guided electron microscopy | Original research article | Adaptive, data-aware EM acquisition | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000038 | Whole-brain reconstruction of fiber tracts based on cytoarchitectonic organization (CABLE) | Original research article | Whole-brain fiber-tract mapping using cytoarchitecture | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000039 | Reconstruction of a connectome of single neurons in mouse brains by cross-validating multi-scale multi-modality data | Original research resource | Light-microscopy-derived probabilistic single-neuron connectomes | RESEARCHED from primary resource article; independent reproduction NOT RUN |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -70,3 +77,10 @@ Initial discovery leads and source registrations. Each source requires individua
 30. https://www.nature.com/articles/s41592-025-02836-7
 31. https://www.nature.com/articles/s41592-024-02590-2
 32. https://www.nature.com/articles/s41592-025-02962-2
+33. https://www.nature.com/articles/s41592-025-02988-6
+34. https://www.nature.com/articles/s41586-024-07558-y
+35. https://www.nature.com/articles/s41586-024-07686-5
+36. https://www.nature.com/articles/s41586-025-08790-w
+37. https://www.nature.com/articles/s41592-025-02929-3
+38. https://www.nature.com/articles/s41592-025-02865-2
+39. https://www.nature.com/articles/s41592-025-02784-2
