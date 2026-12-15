@@ -10,7 +10,8 @@ volume_pages: "22, 1276–1287 (2025)"
 doi: "10.1038/s41592-025-02693-4"
 url: "https://www.nature.com/articles/s41592-025-02693-4"
 data:
-  - "Protein Data Bank: 6Y7B (HaloTag7–BD626_HTL structure; verify associated structure entry before reuse)"
+  - "Protein Data Bank: 9JHA (HaloTag7–BD626_HTL structure)"
+  - "Protein Data Bank: 6Y7B (HaloTag7–CPY_HTL comparator structure)"
 status: RESEARCHED
 evidence_role: primary-research
 license_access: "Verify article and asset-level reuse terms; chemical probes may be available from authors or commercial suppliers."
@@ -26,7 +27,7 @@ The authors demonstrate derivatives for single-molecule imaging, STED and SIM su
 
 ## Data and materials
 - The article provides source data, supplementary data and raw analytical chemistry data.
-- A HaloTag7–BD626_HTL structural entry is identified as PDB 6Y7B in the article text; confirm the correct PDB record before using structural coordinates.
+- PDB 9JHA is the HaloTag7–BD626_HTL structure (1.70 Å); PDB 6Y7B is the earlier HaloTag7–CPY_HTL comparator (3.10 Å). The article's extended-data caption and the RCSB PDB records resolve this distinction.
 - The article states that chemical probes are available from the corresponding author upon reasonable request; selected dyes are reported as commercially available.
 
 ## Appraisal and limitations
