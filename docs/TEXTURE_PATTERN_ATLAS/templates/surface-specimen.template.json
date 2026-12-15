@@ -1,0 +1,53 @@
+{
+  "record_id": "TSPA-SURF-EXAMPLE-0001",
+  "name": "Example surface specimen",
+  "material": {
+    "family": null,
+    "grade": null,
+    "composition": null,
+    "batch": null
+  },
+  "specimen": {
+    "dimensions": null,
+    "surface_region": null,
+    "orientation": null,
+    "conditioning": null
+  },
+  "process_history": [],
+  "acquisition": {
+    "method": null,
+    "instrument": null,
+    "instrument_model": null,
+    "calibration_status": "NOT_RECORDED",
+    "date": null,
+    "operator": null,
+    "environment": null,
+    "lighting": null,
+    "magnification_or_spatial_resolution": null
+  },
+  "measurement": {
+    "measurand": null,
+    "standard_and_edition": null,
+    "settings": {},
+    "filtering": null,
+    "units": null,
+    "raw_data_uri": null,
+    "derived_parameters": {},
+    "uncertainty": null,
+    "repeat_count": null
+  },
+  "evidence": {
+    "level": "observed",
+    "limitations": [],
+    "interpretation_separated_from_observation": true
+  },
+  "provenance": {
+    "source_type": "original",
+    "source_uri": null,
+    "creator": null,
+    "license": null
+  },
+  "rights_status": "UNASSESSED",
+  "quality_status": "NOT_RUN",
+  "review_notes": []
+}
