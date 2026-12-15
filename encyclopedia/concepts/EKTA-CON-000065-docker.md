@@ -54,10 +54,9 @@ Inputs include build context, Dockerfile, base images, dependencies and runtime 
 Depends on host OS virtualization or container primitives, registry access, runtime compatibility and network/storage configuration.
 
 ## Relationships
-- USES: OCI image/runtime standards and host-kernel isolation mechanisms.
-- IMPLEMENTS: container build and lifecycle workflows.
-- RELATED_TO: Kubernetes and other orchestration systems.
-- DEPENDS_ON: host runtime and image supply chain.
+
+- RELATED_TO -> Operating System Container
+- RELATED_TO -> Kubernetes Container Orchestration
 
 ## Patterns and techniques
 Multi-stage builds, minimal base images, digest pinning, non-root execution, secret mounts, health checks and explicit volume management improve reliability and security.
