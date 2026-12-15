@@ -33,6 +33,9 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000027 | Nondestructive X-ray tomography of brain tissue ultrastructure | Original research article | X-ray tomography, 3D ultrastructure and connectomics | RESEARCHED from primary article; independent reproduction NOT RUN |
 | EKTA-SRC-000028 | Benchmarking methods for mapping functional connectivity in the brain | Original research analysis | 239 pairwise statistics for functional-connectivity networks | RESEARCHED from primary analysis; independent reproduction NOT RUN |
 | EKTA-SRC-000029 | A highly stable monomeric red fluorescent protein for advanced microscopy (mScarlet3-H) | Original research article | Fluorescent-protein stability and multimodal microscopy | RESEARCHED from primary article; patent application disclosed |
+| EKTA-SRC-000030 | InterPLM: discovering interpretable features in protein language models via sparse autoencoders | Original research article | Mechanistic interpretability of protein language model representations | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000031 | Live imaging of the extracellular matrix with a glycan-binding fluorophore (Rhobo6) | Original research article | Wash-free glycan-based extracellular-matrix imaging | RESEARCHED from primary article; independent reproduction NOT RUN |
+| EKTA-SRC-000032 | A highly photostable monomeric red fluorescent protein for dual-color 3D STED and time-lapse 3D SIM imaging (mScarlet3-S2) | Original research article | Photostable red fluorescent protein for super-resolution microscopy | RESEARCHED from primary article; independent reproduction NOT RUN |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -64,3 +67,6 @@ Initial discovery leads and source registrations. Each source requires individua
 27. https://www.nature.com/articles/s41592-025-02891-0
 28. https://www.nature.com/articles/s41592-025-02704-4
 29. https://www.nature.com/articles/s41592-025-02676-5
+30. https://www.nature.com/articles/s41592-025-02836-7
+31. https://www.nature.com/articles/s41592-024-02590-2
+32. https://www.nature.com/articles/s41592-025-02962-2
