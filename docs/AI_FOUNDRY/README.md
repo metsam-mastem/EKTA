@@ -12,7 +12,7 @@ AI Foundry is EKTA's governed local-intelligence acquisition and runtime layer. 
 - A machine-readable starter catalog of model families, source repositories, tasks, upstream links and acquisition caveats.
 - A standard-library hardware profiler for CPU, RAM, disks and best-effort GPU discovery.
 - A source checkout helper that refuses unpinned Git revisions.
-- A model acquisition helper built around the official Hugging Face CLI; it records manifests and SHA-256 hashes after download.
+- An explicit model acquisition command that wraps the official Hugging Face CLI only after a lock entry has an immutable revision, a reviewed license and a manual approval flag; it records provenance and SHA-256 hashes.
 - Offline transfer and cold-start instructions.
 - Explicit separation between source code, model weights, datasets, runtimes, Python wheels and native tools.
 - License, security, provenance and hardware acceptance gates.
@@ -30,7 +30,7 @@ AI Foundry is EKTA's governed local-intelligence acquisition and runtime layer. 
 | Concern | Existing authority |
 |---|---|
 | Offline independence and acceptance gates | `docs/LOCAL_FIRST_OFFLINE/README.md` |
-| Dependency lock, wheelhouse and artifact policy | `config/offline/dependency-policy.json` when PR #244 is merged |
+| Dependency lock, wheelhouse and artifact policy | `config/offline/dependency-policy.json` (merged in PR #269) |
 | Media workflows and adapters | `docs/MEDIA_MOTION_FOUNDRY/` |
 | Agent lifecycle and governance | `docs/AGENT_ECOSYSTEM/` and `orchestration/agents.yml` |
 | Workbench composition and execution boundaries | `docs/UNIVERSAL_WORKBENCH/` |
@@ -45,17 +45,19 @@ From the repository root:
 ```bash
 python tools/ai_foundry/hardware_probe.py --json build/ai-foundry/hardware.json
 python tools/ai_foundry/model_fetch.py validate-catalog
-python tools/ai_foundry/model_fetch.py verify-bundle --root ./offline-bundle
 ```
 
-To acquire a model, first install the official `huggingface_hub` CLI in a connected staging environment, then use an explicit upstream repository ID and immutable revision:
+To acquire a model, create the bundle manifest directory and copy the example lock: Fill in the exact repository ID and 40-character commit SHA, record the model-specific license review, set `license_reviewed` and `approved_for_acquisition` to `true`, and write a human-readable `license_review_note`. The example is intentionally unapproved. Then install the official Hugging Face CLI in a connected staging environment and run:
 
 ```bash
-hf download Qwen/Qwen3-4B --revision <immutable-commit-or-tag> --local-dir offline-bundle/models/Qwen3-4B
-python tools/ai_foundry/model_fetch.py hash-tree offline-bundle/models/Qwen3-4B --output offline-bundle/manifests/Qwen3-4B.sha256.json
+mkdir -p offline-bundle/manifests
+cp docs/AI_FOUNDRY/model-lock.example.json offline-bundle/manifests/model-lock.json
+# Edit model-lock.json and complete the human review fields before continuing
+python tools/ai_foundry/model_fetch.py acquire-model --lock offline-bundle/manifests/model-lock.json --model-id qwen3-4b --bundle-root offline-bundle
+python tools/ai_foundry/model_fetch.py verify-bundle --root offline-bundle
 ```
 
-Do not replace the revision placeholder with `main` for a release bundle. Review the model card and license before downloading or using the weights.
+The command refuses branch names, tags, unreviewed licenses, missing approvals, unsafe paths and overwrites. It does not evaluate whether a license review is legally correct; the reviewer remains responsible. Never place tokens in Git or command arguments.
 
 ## Directory contract
 
@@ -85,7 +87,7 @@ offline-bundle/
 
 ## Model lifecycle
 
-DISCOVER → REVIEW → PIN REVISION → ACQUIRE → HASH → LICENSE REVIEW → HARDWARE CHECK → INSTALL → SMOKE TEST → REGISTER → BACKUP.
+DISCOVER → REVIEW → LICENSE REVIEW → PIN REVISION → ACQUIRE → HASH → HARDWARE CHECK → INSTALL → SMOKE TEST → REGISTER → BACKUP.
 
 Every transition must leave a machine-readable record. Failed or incomplete states remain visible; no automatic promotion to approved.
 
@@ -94,7 +96,7 @@ Every transition must leave a machine-readable record. Failed or incomplete stat
 1. Catalog JSON validates and every entry has an upstream source and a review state.
 2. Hardware probe runs without third-party Python packages and returns valid JSON.
 3. Source acquisition rejects missing or malformed immutable commit IDs.
-4. Model acquisition records upstream ID, revision, local path, timestamps, file inventory and SHA-256.
+4. Model acquisition runs only from a reviewed lock entry and records upstream ID, immutable revision, local path, license-review note, timestamp, file inventory and SHA-256.
 5. Offline verification detects missing or changed files.
 6. No model weights, private datasets, secrets or unreviewed binaries are committed to public Git.
 7. A clean-machine install is tested with networking disabled before any profile is labelled OFFLINE-READY.

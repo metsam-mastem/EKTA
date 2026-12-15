@@ -52,13 +52,20 @@ Run it only on a connected staging machine. Audit the source and build instructi
 
 ### 3. Acquire model weights
 
-Install the official Hugging Face CLI in the staging environment. Then download each approved model using a pinned immutable revision:
+Install the official Hugging Face CLI in the staging environment. Create a lock directory and copy the example from the repository:
 
 ```bash
-hf download Qwen/Qwen3-4B --revision <40-character-commit> --local-dir models/Qwen3-4B
+mkdir -p offline-bundle/manifests
+cp docs/AI_FOUNDRY/model-lock.example.json offline-bundle/manifests/model-lock.json
 ```
 
-For gated or authenticated repositories, use your own authorized account and token on the staging machine. Never place tokens in Git, manifests, shell history or the portable bundle. Respect model-specific access conditions and licenses.
+Then fill in the model ID, exact OWNER/MODEL repository, immutable 40-character commit SHA, model-specific license, explicit `license_reviewed: true`, a human-readable `license_review_note`, and `approved_for_acquisition: true` only after review. The example lock is deliberately unapproved. Run:
+
+```bash
+python tools/ai_foundry/model_fetch.py acquire-model --lock offline-bundle/manifests/model-lock.json --model-id qwen3-4b --bundle-root offline-bundle
+```
+
+The acquisition tool invokes `hf download` without passing credentials as command arguments; use your authorized Hugging Face CLI auth store on the staging machine. Never place tokens in Git, manifests, shell history or the portable bundle. The tool refuses unapproved locks, mutable revisions and existing target directories. It does not grant model access or redistribution rights.
 
 For Ollama, acquire a model through the Ollama registry while connected, then export/copy the complete model store using the supported runtime procedure for the pinned Ollama version. Preserve manifests and blobs; copying only a single weight file is insufficient.
 
@@ -80,12 +87,14 @@ Native packages, GPU drivers, CUDA/ROCm, C/C++ toolchains and OS libraries need 
 
 ### 5. Generate and verify checksums
 
+The governed `acquire-model` command creates a SHA-256 manifest automatically. For a model directory imported by another approved method, create a manifest explicitly:
+
 ```bash
-python tools/ai_foundry/model_fetch.py hash-tree models/Qwen3-4B --output manifests/Qwen3-4B.sha256.json
-python tools/ai_foundry/model_fetch.py verify-bundle --root .
+python tools/ai_foundry/model_fetch.py hash-tree offline-bundle/models/<model-id> --output offline-bundle/manifests/<model-id>.sha256.json
+python tools/ai_foundry/model_fetch.py verify-bundle --root offline-bundle
 ```
 
-Copy the entire bundle to an external drive. On the offline target, verify checksums before installation.
+Copy the entire bundle to an external drive. On the offline target, run `verify-bundle` again before installation.
 
 ### 6. Offline installation
 

@@ -34,3 +34,10 @@ For each artifact preserve: artifact ID, type, upstream URL, immutable revision,
 `DISCOVERED → REVIEW_REQUIRED → APPROVED_FOR_LOCAL_USE → ACQUIRED → HASH_VERIFIED → INSTALLED → SMOKE_TESTED`
 
 Commercial redistribution is a separate approval state and must never be inferred from local-use approval.
+
+
+## Enforced model-acquisition gate
+
+The `model_fetch.py acquire-model` command requires a catalog-listed model ID, an exact Hugging Face repository matching the catalog upstream, a 40-character immutable commit SHA, a model-specific license identifier, `license_reviewed: true`, a non-empty `license_review_note`, and `approved_for_acquisition: true`. The example lock is deliberately unapproved. The command refuses mutable tags/branches, unknown catalog IDs, repository mismatches, unsafe paths, symlinked model/manifest roots and existing destinations. It invokes the local `hf` CLI without placing credentials in command arguments and records the reviewed lock fields in the hash manifest.
+
+These booleans and notes are explicit operator attestations, not legal determinations. The maintainer must inspect the exact model card, license revision, acceptable-use policy, gated-access conditions and redistribution terms before approval. Local acquisition approval does not grant redistribution rights.

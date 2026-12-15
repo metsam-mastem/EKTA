@@ -12,7 +12,7 @@ TOOLS = ROOT / "tools" / "ai_foundry"
 
 class AIFoundryToolTests(unittest.TestCase):
     def run_tool(self, *args):
-        return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, text=True, capture_output=True)
+        return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, text=True, capture_output=True, timeout=30)
 
     def test_catalog_validates(self):
         result = self.run_tool(TOOLS / "model_fetch.py", "validate-catalog")
@@ -91,6 +91,130 @@ class AIFoundryToolTests(unittest.TestCase):
             result = self.run_tool(TOOLS / "source_fetch.py", "--lock", lock, "--dest", root / "sources")
             self.assertEqual(result.returncode, 1)
             self.assertFalse((root / "sources").exists())
+
+
+    def _model_lock(self, root, **overrides):
+        entry = {
+            "model_id": "qwen3-4b",
+            "repository_id": "Qwen/Qwen3-4B",
+            "revision": "a" * 40,
+            "license": "Apache-2.0",
+            "license_reviewed": True,
+            "license_review_note": "Reviewed pinned model card and license terms for this acquisition.",
+            "local_directory": "models/qwen3-4b",
+            "approved_for_acquisition": True,
+        }
+        entry.update(overrides)
+        lock = root / "model-lock.json"
+        lock.write_text(json.dumps({"schema_version": "1.0.0", "models": [entry]}), encoding="utf-8")
+        return lock
+
+    def test_acquire_model_refuses_unapproved_lock_before_cli(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            lock = self._model_lock(root, approved_for_acquisition=False)
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b",
+                "--bundle-root", root / "bundle", "--hf-executable", "missing-hf-command",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("approved_for_acquisition", result.stderr)
+            self.assertFalse((root / "bundle").exists())
+
+    def test_acquire_model_rejects_mutable_revision_and_unsafe_destination(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            lock = self._model_lock(root, revision="main")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b", "--bundle-root", root / "bundle",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("immutable", result.stderr)
+            lock = self._model_lock(root, local_directory="models/../escape")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b", "--bundle-root", root / "bundle",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("models/<model_id>", result.stderr)
+            lock = self._model_lock(root, repository_id="attacker/other-model")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b", "--bundle-root", root / "bundle",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("catalog", result.stderr)
+
+    def test_acquire_model_with_fake_hf_cli_records_provenance_and_verifies(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            lock = self._model_lock(root)
+            fake_hf = root / "hf"
+            fake_hf.write_text(
+                "#!/usr/bin/env python3\n"
+                "import pathlib, sys\n"
+                "dest = pathlib.Path(sys.argv[sys.argv.index('--local-dir') + 1])\n"
+                "dest.mkdir(parents=True, exist_ok=True)\n"
+                "(dest / 'config.json').write_text('{}', encoding='utf-8')\n"
+                "(dest / 'weights.safetensors').write_bytes(b'test-weights')\n",
+                encoding="utf-8",
+            )
+            fake_hf.chmod(0o755)
+            bundle = root / "offline-bundle"
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b",
+                "--bundle-root", bundle, "--hf-executable", str(fake_hf),
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            manifest_path = bundle / "manifests" / "qwen3-4b.sha256.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["provenance"]["repository_id"], "Qwen/Qwen3-4B")
+            self.assertEqual(manifest["provenance"]["revision"], "a" * 40)
+            self.assertTrue(manifest["provenance"]["license_reviewed"])
+            verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", bundle)
+            self.assertEqual(verify.returncode, 0, verify.stdout + verify.stderr)
+
+
+    def test_hash_tree_rejects_symlinked_output_parent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model = root / "model"
+            model.mkdir()
+            (model / "weights.bin").write_bytes(b"weights")
+            outside = root / "outside"
+            outside.mkdir()
+            link = root / "linked"
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("directory symlinks are unavailable on this platform")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "hash-tree", model,
+                "--output", link / "manifest.json",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse((outside / "manifest.json").exists())
+
+    def test_verify_bundle_rejects_path_traversal_in_manifest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model = root / "models" / "tiny-test-model"
+            model.mkdir(parents=True)
+            (model / "weights.bin").write_bytes(b"weights")
+            manifest = root / "manifests" / "tiny-test-model.sha256.json"
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "hash-tree", model, "--output", manifest,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["files"][0]["path"] = "../outside.bin"
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+            verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", root)
+            self.assertEqual(verify.returncode, 1)
+            self.assertIn("invalid manifest entry", verify.stdout)
 
 
 if __name__ == "__main__":
