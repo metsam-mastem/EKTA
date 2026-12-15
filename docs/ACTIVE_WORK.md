@@ -189,3 +189,12 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Added asset registry operating rules, planning fixture, provider manifest fixture, acceptance-test matrix and runtime implementation plan.
 - Corrected the planning fixture so it does not claim that generated audio or an artifact checksum exists.
 - Provider adapter remains RESEARCH / manual UI only; paid calls require explicit approval. Runtime implementation and schema test execution remain NOT RUN.
+
+
+## CAEA — Art Science and Engineering expansion — 2026-12-15
+
+- Added four specialist documents: Art Science Framework, Experimental Arts Methods, Art Engineering and Systems Art, and Artistic Skills and Competency Model.
+- The extension reuses the existing CAEA/UKA-06 structure and specialist interfaces for materials, manufacturing, HES, computational engineering and safety.
+- Claim classes distinguish empirical, formal, historical, interpretive, normative and situated-practice evidence.
+- Status: documentation/research architecture only; no exhaustive corpus, empirical experiment, physical qualification, runtime feature or commercial validation is claimed.
+- Validation: original PR head CI passed; current rebased head CI status must be checked separately.

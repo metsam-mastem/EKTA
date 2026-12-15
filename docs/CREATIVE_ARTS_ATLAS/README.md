@@ -172,3 +172,11 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Commercialization and product systems](COMMERCIALIZATION_AND_PRODUCT_SYSTEMS.md)
 - [Research register](RESEARCH_REGISTER.md)
 - [Sonic Production Lab](SONIC_PRODUCTION/README.md)
+
+
+## Art Science and Engineering Expansion
+
+- [Art Science Framework](ART_SCIENCE_FRAMEWORK.md) — epistemic claim classes, research domains, methods and evidence controls.
+- [Experimental Arts Methods](EXPERIMENTAL_ARTS_METHODS.md) — observation, controlled studies, psychophysics, material characterization and practice-led research.
+- [Art Engineering and Systems Art](ART_ENGINEERING_SYSTEMS.md) — engineering domains, architecture, lifecycle, feedback, verification and an interactive-light-sculpture example.
+- [Artistic Skills and Competency Model](ARTISTIC_SKILLS_COMPETENCY_MODEL.md) — skill dimensions, progression, practice design and assessment.
