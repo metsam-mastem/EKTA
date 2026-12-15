@@ -7,6 +7,10 @@ class MediaFoundryTests(unittest.TestCase):
  def test_init(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/"p"; media.init(p,"test"); self.assertEqual(media.validate(p,media.load(p)),[])
+ def test_init_refuses_overwrite(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/"p"; media.init(p,"test")
+   with self.assertRaises(ValueError): media.init(p,"replacement")
  def test_ingest_deduplicates_and_hashes(self):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/"p"; src=Path(t)/"x.png"; src.write_bytes(b"fixture"); media.init(p,"test")
