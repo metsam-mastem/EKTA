@@ -54,10 +54,9 @@ Inputs include source revisions, dependency locks, secrets supplied through secu
 Depends on source control, runner infrastructure, package registries, credentials management and deployment environments.
 
 ## Relationships
-- USES: automated tests, code review and build tooling.
-- PRODUCES: revision-bound evidence and release artifacts.
-- DEPENDS_ON: reproducible dependencies and trusted runners.
-- RELATED_TO: DevOps, SRE and release engineering.
+
+- RELATED_TO -> Test-Driven Development
+- RELATED_TO -> Software Design Pattern
 
 ## Patterns and techniques
 Fast feedback, pipeline as code, immutable artifacts, test pyramids, cache discipline, provenance attestations, progressive delivery and automated rollback are common techniques.
