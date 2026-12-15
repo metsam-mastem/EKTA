@@ -7,7 +7,7 @@ created: 2026-12-15
 updated: 2026-12-15
 domains: []
 layers: []
-knowledge_types: [concept, risk]
+knowledge_types: [concept, hazard]
 aliases: ["LEA", "دسترس‌پذیری پایین انرژی"]
 confidence: medium
 sources:
