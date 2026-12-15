@@ -156,9 +156,13 @@ components:
   - id: YEE-CAP-015
     name: Capability Genome Projection
     capability: Deterministic read-only projection of canonical agent, plugin, processing-engine, execution and enablement declarations into a revision-bound graph.
-    status: PROPOSED
+    status: PARTIAL
     owner: YEKSOO_REPOSITORY_INTELLIGENCE
-    canonical_paths: [docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md, tools/capability_genome.py, schemas/capability-genome.schema.json, tests/test_capability_genome.py]
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md, docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME_VALIDATION.md, tools/capability_genome.py, schemas/capability-genome.schema.json, tests/test_capability_genome.py]
     authority: YEKSOO
-    summary: A read-only builder and schema-constrained graph projection are implemented on an isolated branch; exact-head CI and runtime validation are pending.
+    summary: Read-only builder, schema, tests and exact-head CI integration are merged; the validated snapshot contains 139 nodes, 125 resolved edges and zero unresolved references. Semantic compatibility and runtime execution remain out of scope.
+    evidence:
+      - revision: 08dd28064aeee1a7a9dec5df717696de61166715
+        path: docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME_VALIDATION.md
+        claim: Mainline CI run 49581753259 passed on the merge commit; the generated genome artifact from the tested feature head contained 139 nodes, 125 resolved edges and zero unresolved references.
     limitations: [No canonical Skill registry is detected, Role nodes are derived projections, File presence does not prove runtime availability, No semantic compatibility or execution authorization is inferred]
