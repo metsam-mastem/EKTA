@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Audit canonical concept identity and typed semantic relationships.
 
-This is a read-only validator over the existing EKTA concept graph. It does
-not introduce a second ontology, mutate records, allocate IDs, or promote
-unresolved relationships.
+This is a read-only validator over the existing EKTA concept graph. Only
+canonical concept-to-concept links belong under `## Relationships`; runtime
+implementation dependencies and atlas crosswalks use separate headings. The
+validator does not invent identities or promote unresolved targets.
 """
 from __future__ import annotations
 
@@ -122,7 +123,7 @@ def audit_records(records: Iterable[Any], relation_registry: set[str]) -> dict[s
         "self_reference_count": self_reference_count,
         "errors": errors,
         "warnings": warnings,
-        "result": "FAIL" if errors else ("PASS_WITH_WARNINGS" if warnings else "PASS"),
+        "result": "FAIL" if (errors or unresolved_count or ambiguous_edge_count or self_reference_count) else ("PASS_WITH_WARNINGS" if warnings else "PASS"),
     }
 
 
@@ -142,7 +143,7 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered, encoding="utf-8")
     print(rendered, end="")
-    return 1 if report["errors"] else 0
+    return 1 if report["result"] == "FAIL" else 0
 
 
 if __name__ == "__main__":

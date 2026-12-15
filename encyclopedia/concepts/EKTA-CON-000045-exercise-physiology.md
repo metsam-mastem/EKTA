@@ -49,8 +49,12 @@ Informs exercise testing, training design, health research and sport performance
 Exercise perturbs homeostasis and changes tissue demands; regulatory responses occur acutely, while repeated exposure with sufficient recovery can induce adaptation.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000038
+- RELATED_TO: EKTA-CON-000049
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Responses depend on dose, mode, environment, training history, health and individual variation. Group averages do not predict every individual's response.

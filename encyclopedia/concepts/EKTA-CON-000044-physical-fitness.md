@@ -49,8 +49,12 @@ Provides outcome dimensions for exercise programmes, education, public health an
 Fitness components reflect interacting structural, physiological, neurological, behavioural and environmental factors and can change with training, ageing, illness and detraining.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000038
+- RELATED_TO: EKTA-CON-000047
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 There is no single score that captures all fitness dimensions. A test score is not a diagnosis or a complete measure of health.

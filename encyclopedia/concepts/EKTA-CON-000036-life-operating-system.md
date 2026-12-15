@@ -68,7 +68,7 @@ Inputs may include user-defined values, goals, constraints, commitments, optiona
 ## Interfaces and dependencies
 Potential interfaces include calendar, task manager, local knowledge base, budgeting tools, learning systems, and optional health-data connectors. Integrations require explicit consent, access boundaries, and revocation.
 
-## Relationships
+## Cross-domain mappings
 - PART_OF: Life Systems and Human Flourishing Atlas
 - RELATED_TO: Personal Knowledge Management
 - RELATED_TO: Behaviour Change

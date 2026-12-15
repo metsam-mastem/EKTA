@@ -43,8 +43,12 @@ Connects anatomical structure, neural control, mechanical interaction and task p
 Muscle forces and external forces generate segmental motion under neural control and mechanical constraints; sensory feedback and prediction regulate ongoing action.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000037
+- RELATED_TO: EKTA-CON-000046
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 A movement description alone does not establish intent, health, skill or cause. The same visible motion may arise from different strategies or constraints.
