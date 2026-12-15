@@ -39,6 +39,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای ترکیب محیط‌های کاری، جعبه‌ابزارها و پروفایل‌های چندحوزه‌ای، [معماری UWIA](docs/UNIVERSAL_WORKBENCH/README.md) را ببینید. این معماری EKTA Studio، Plugin Orchestration و موتورهای تخصصی را به‌صورت افزایشی ترکیب می‌کند و رجیستری موازی ایجاد نمی‌کند.
 
+## Universal Intelligence Evolution — PROMETHEUS
+
+برای برنامه تکامل افزایشی EKTA به زیرساخت دانش، هوشمندی، قابلیت و کشف، [منشور PROMETHEUS](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/README.md)، [نقشه یکپارچه‌سازی](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/INTEGRATION_CROSSWALK.md)، [برنامه فازها و برآوردها](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/PHASE_PLAN.md) و [دفتر پیشرفت و شواهد](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/PROGRESS.md) را ببینید. این برنامه لایه‌ای افزایشی است و معماری یا زیرسامانه‌های موجود را جایگزین نمی‌کند.
+
 ## Invention Factory
 
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
