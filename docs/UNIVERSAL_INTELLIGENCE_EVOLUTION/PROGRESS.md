@@ -1,7 +1,7 @@
 # Universal Intelligence Evolution — Progress Ledger
 
 **Program:** EKTA / PROMETHEUS  
-**Status:** BASELINE AUDIT IN PROGRESS  
+**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PROGRAM FOUNDATION PR OPEN  
 **Last updated:** 2026-12-15  
 **Branch:** `docs/universal-intelligence-evolution-v0.1`
 
@@ -15,7 +15,7 @@
 
 ## Current phase
 
-**Phase 0 — Baseline & preservation audit**
+**Phase 0 — Baseline & preservation audit (approximately 35% complete; document-level review only)**
 
 Initial document-level inspection confirms substantial existing architecture and overlapping owners. Full source-code inventory, current workflow verification, open-PR reconciliation and test execution are still pending.
 
@@ -39,6 +39,9 @@ Initial document-level inspection confirms substantial existing architecture and
 
 ## Change ledger
 
+| 2026-12-15 | Opened draft PR #218 with the five-file additive program foundation | https://github.com/metsam-mastem/EKTA/pull/218; head `c18d1c9b15519b7e2070308e0e91a5ecccb05e9a` | OPEN / DRAFT |
+| 2026-12-15 | Exact-head GitHub Actions run observed | Run `49577119097` (`EKTA validation`) | PENDING; no jobs returned yet |
+
 | Date | Change | Repository evidence | State |
 |---|---|---|---|
 | 2026-12-15 | Created additive program branch from `main` | `docs/universal-intelligence-evolution-v0.1` | PASS |
@@ -46,7 +49,17 @@ Initial document-level inspection confirms substantial existing architecture and
 
 ## Merge and deposit ledger
 
-No files from this program have been merged into `main` at this snapshot. Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
+- PROMETHEUS PR #218: 5 files changed, 252 additions, 0 deletions; OPEN / DRAFT; not merged.
+- Program deposits merged to `main`: 0 files / 0 commits at this snapshot.
+- Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
+
+## Progress calculation
+
+- Overall first-release program progress: **4% planning/implementation progress**. This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
+- Phase 0: **35%** (document-level architecture and governance review; code-level inventory, PR reconciliation, CI and tests remain open).
+- Program foundation package: **80%** (draft PR opened; exact-head CI pending; review/merge and post-merge verification remain).
+- Forecast: 56–91 engineering person-days for the bounded first program release; approximately 12–19 focused working weeks for one full-time engineer. Recalibrate after Phase 0. No fixed calendar completion date is committed.
+
 
 ## Blockers and cautions
 
