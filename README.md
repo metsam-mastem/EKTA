@@ -623,3 +623,8 @@ The runtime includes local-only utilities adapted from the supplied source archi
 - Safe project-relative path resolution.
 
 Open the local interface at `/source-tools` or see [Local Source Tools](docs/SOURCE_TOOLS.md). The API is loopback-only; it does not call remote providers, download datasets, execute source archives or extract ZIP files.
+
+
+## Human Performance, Physical Education, Sport and Nutrition Atlas
+
+The [Human Performance, Physical Education, Sport and Nutrition Atlas](docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md) maps exercise science, movement, physical education, sport, nutrition, fasting, recovery, measurement and related humanities/social-science perspectives. It is an educational research atlas; health claims retain source-specific evidence, scope and safety limits.
