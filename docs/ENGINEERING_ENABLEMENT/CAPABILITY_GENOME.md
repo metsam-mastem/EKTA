@@ -74,7 +74,7 @@ The default writes to stdout. File creation occurs only when an explicit `--outp
 ## Validation
 
 ```bash
-python -m unittest tests.test_capability_genome -v
+python -m unittest discover -s tests -p 'test_capability_genome.py' -v
 ```
 
 The test suite covers revision binding, deterministic output, missing source failure, unresolved dependencies, artifact resolution and JSON Schema conformance.
