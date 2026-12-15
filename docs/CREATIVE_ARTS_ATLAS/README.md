@@ -180,3 +180,11 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Experimental Arts Methods](EXPERIMENTAL_ARTS_METHODS.md) — observation, controlled studies, psychophysics, material characterization and practice-led research.
 - [Art Engineering and Systems Art](ART_ENGINEERING_SYSTEMS.md) — engineering domains, architecture, lifecycle, feedback, verification and an interactive-light-sculpture example.
 - [Artistic Skills and Competency Model](ARTISTIC_SKILLS_COMPETENCY_MODEL.md) — skill dimensions, progression, practice design and assessment.
+
+
+## Practice, fabrication and systems extensions
+
+- [Artistic Technique Atlas](ARTISTIC_TECHNIQUE_ATLAS.md) — technique families across visual, spatial, textile, sonic, performance, film, literary, design and computational arts.
+- [Materials, Tools and Workshop Atlas](MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md) — material families, equipment, workshop zoning, capability and traceability.
+- [Creative Systems Patterns](CREATIVE_SYSTEMS_PATTERNS.md) — rule-based, generative, feedback, agent-based, networked, participatory, data-driven and responsive systems.
+- [Arts Learning and Curriculum Architecture](ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md) — learning dimensions, curriculum layers, assessment and accessibility.
