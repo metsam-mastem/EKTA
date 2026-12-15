@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 
 SCHEMA_VERSION = "0.1.0"
@@ -186,12 +186,10 @@ def inventory(
     recursive: bool = True,
     page_size: int = 200,
     max_pages: int | None = None,
+    restart: bool = False,
 ) -> dict[str, Any]:
     scan_key = hashlib.sha256(f"{path}\0{int(recursive)}".encode()).hexdigest()
-    state = db.execute(
-        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",
-        (scan_key,),
-    ).fetchone()
+    if restart:\n        with db:\n            db.execute("DELETE FROM scan_state WHERE scan_key=?", (scan_key,))\n    state = db.execute(\n        "SELECT cursor, has_more, pages, entries FROM scan_state WHERE scan_key=?",\n        (scan_key,),\n    ).fetchone()
     if state:
         cursor, has_more, pages, total = state
         if not has_more:
@@ -277,7 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--export", type=Path, help="Optional private JSONL manifest export.")
     parser.add_argument("--page-size", type=int, default=200)
     parser.add_argument("--max-pages", type=int, help="Bound this run; a later run resumes from the saved cursor.")
-    parser.add_argument("--non-recursive", action="store_true", help="List only immediate children.")
+    parser.add_argument("--non-recursive", action="store_true", help="List only immediate children.")\n    parser.add_argument("--restart", action="store_true", help="Start a fresh snapshot instead of resuming the saved cursor.")
     return parser
 
 
@@ -300,8 +298,7 @@ def main(argv: list[str] | None = None) -> int:
             path=args.path,
             recursive=not args.non_recursive,
             page_size=args.page_size,
-            max_pages=args.max_pages,
-        )
+            max_pages=args.max_pages,\n            restart=args.restart,\n        )
         if args.export:
             summary["exported_records"] = export_jsonl(db, args.export)
             summary["export_path"] = str(args.export)
