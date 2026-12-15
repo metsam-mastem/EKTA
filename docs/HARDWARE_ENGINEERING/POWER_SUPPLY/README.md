@@ -32,7 +32,7 @@ It reuses EKTA taxonomy, EID component identity, semiconductor atlas, provenance
 
 ## Applied engineering projects
 
-- [SHEED PowerHub — Modular AC/DC Workshop Power Distribution](PROJECTS/SHEED_POWERHUB/README.md): rack-mounted AC/DC distribution concept for workshop, studio and bedroom zones. Includes requirements and load model, functional architecture, preliminary BOM/cost model, French installation safety boundary, verification matrix and source register. Canonical project control is maintained in the [PMCS record](../../upds/pmcs/projects/EKTA-PRJ-PESA-SHEED-POWERHUB-0001.yml). Status: DESIGN_BASELINE / PROPOSED; no physical build or commissioning claimed.
+- [SHEED PowerHub — Modular AC/DC Workshop Power Distribution](PROJECTS/SHEED_POWERHUB/README.md): rack-mounted AC/DC distribution concept for workshop, studio and bedroom zones. Includes requirements and load model, functional architecture, preliminary BOM/cost model, French installation safety boundary, verification matrix and source register. Canonical project control is maintained in the [PMCS record](../../../upds/pmcs/projects/EKTA-PRJ-PESA-SHEED-POWERHUB-0001.yml). Status: DESIGN_BASELINE / PROPOSED; no physical build or commissioning claimed.
 
 ## Teaching method
 
