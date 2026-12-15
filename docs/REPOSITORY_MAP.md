@@ -18,6 +18,7 @@ EKTA/
 │   ├── TROUBLESHOOTING.md
 │   ├── AGENT_ONBOARDING.md
 │   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
+│   ├── HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/ # Page-reviewed electronics, electrical, robotics and mechatronics source atlas
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
 ├── encyclopedia/         # canonical concepts and engineering knowledge

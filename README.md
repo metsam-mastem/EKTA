@@ -555,6 +555,7 @@ HES connects electronics, component intelligence, circuit and PCB design, simula
 - [HES architecture](docs/HARDWARE_ENGINEERING/ARCHITECTURE.md)
 - [Integrated engineering lifecycle](docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md)
 - [Research plan and source register](docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md)
+- [Electronics, electrical, robotics & mechatronics research atlas](docs/HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/README.md)
 - [Plugin orchestration](docs/PLUGIN_ORCHESTRATION/README.md)
 - [HES continuity archive](docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md)
 
