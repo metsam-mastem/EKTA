@@ -240,9 +240,12 @@ def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: 
 def build(root: Path, output: Path, profile: str, max_file_bytes: int, max_total_chars: int, chunk_chars: int, max_diagram_nodes: int) -> dict:
     root = Path(root).expanduser().resolve()
     output = Path(output).expanduser().resolve()
-    build_root = (root / "build").resolve()
-    if build_root.parent != root:
-        raise ValueError("repository build/ directory must not resolve outside the repository")
+    build_dir = root / "build"
+    if build_dir.is_symlink():
+        raise ValueError("repository build/ directory must not be a symlink")
+    build_root = build_dir.resolve()
+    if build_root != build_dir:
+        raise ValueError("repository build/ directory must resolve to the repository-local build path")
     if output != build_root and build_root not in output.parents:
         raise ValueError("repository intelligence output must stay inside the ignored build/ directory")
     if chunk_chars < 256:
