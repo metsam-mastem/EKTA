@@ -170,3 +170,10 @@
 - Added deterministic first-order calculators for parallel and serial link rates, theoretical addressable capacity, DC power-path drop/loss and capacitor transient droop.
 - Added calculator and JSON Schema regression tests, an illustrative schema-valid interface record, and a dedicated GitHub Actions validation step.
 - Documented SI-unit contracts, model assumptions, error handling and non-claims. Physical testing, SI/PI closure and standards compliance remain NOT RUN.
+
+
+## 2026-12-15 — Repository governance
+
+- Added a coordinated vulnerability reporting policy in `SECURITY.md` without inventing a maintainer email address.
+- Added a SHA-bound completion sweep recording current CI evidence, active-work preservation, unresolved blockers and the deletion review.
+- Linked the security policy and audit from the root and user documentation indexes.
