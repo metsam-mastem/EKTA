@@ -52,7 +52,14 @@ Run it only on a connected staging machine. Audit the source and build instructi
 
 ### 3. Acquire model weights
 
-Install the official Hugging Face CLI in the staging environment. Copy `model-lock.example.json` to `offline-bundle/manifests/model-lock.json`, then fill in the model ID, exact OWNER/MODEL repository, immutable 40-character commit SHA, model-specific license, explicit `license_reviewed: true`, a human-readable `license_review_note`, and `approved_for_acquisition: true` only after review. The example lock is deliberately unapproved. Run:
+Install the official Hugging Face CLI in the staging environment. Create a lock directory and copy the example from the repository:
+
+```bash
+mkdir -p offline-bundle/manifests
+cp docs/AI_FOUNDRY/model-lock.example.json offline-bundle/manifests/model-lock.json
+```
+
+Then fill in the model ID, exact OWNER/MODEL repository, immutable 40-character commit SHA, model-specific license, explicit `license_reviewed: true`, a human-readable `license_review_note`, and `approved_for_acquisition: true` only after review. The example lock is deliberately unapproved. Run:
 
 ```bash
 python tools/ai_foundry/model_fetch.py acquire-model --lock offline-bundle/manifests/model-lock.json --model-id qwen3-4b --bundle-root offline-bundle
