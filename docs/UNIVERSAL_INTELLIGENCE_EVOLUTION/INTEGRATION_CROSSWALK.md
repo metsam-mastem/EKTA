@@ -69,3 +69,11 @@ The following additions change the reuse map and should be treated as existing E
 - The CAEA HTML prototype has static, syntax and deterministic-seed tests, but browser/download/accessibility smoke tests remain unrun.
 - The HES package is research and safety documentation; no hardware build, flashing, bench measurement or physical qualification is claimed.
 - Domain-specific validators and knowledge atlases must remain adapters/assets under their existing owners, not parallel core registries.
+
+## Verified canonical graph and project-control contracts (2026-12-15)
+
+- `tools/validate_semantic_integrity.py` is a read-only validator for concept-to-concept edges. It checks canonical IDs, relation predicates, unresolved/ambiguous targets and self-references. The current validated snapshot contains 53 concepts and 39 resolved edges.
+- Implementation dependencies, tool usage, service dependencies and atlas/context mappings belong in their contextual sections unless both endpoints are canonical concepts. They must not be emitted as canonical graph edges by convenience.
+- PMCS project identity is owned by the root `project_id` field in the governed `upds/pmcs/projects/` record. Markdown documents should link to the PMCS record and treat its ID as a reference, not declare the same ID again.
+- Project-local source handles (for example `PH-SRC-*`) are discovery references only. Accepted sources must link to the canonical EKTA SOURCE registry; domain packages must not create parallel global source registries.
+- The SHEED PowerHub record demonstrates reuse of PMCS/UPDS for a proposed engineering project. Its design baseline does not authorize mains installation, procurement or physical commissioning.
