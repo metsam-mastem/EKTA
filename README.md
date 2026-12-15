@@ -5,6 +5,8 @@
 
 [English](#english) · [فارسی](#معرفی-پروژه) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md)
 
+برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
+
 <blockquote>
 EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتنی بر شواهد است؛ برای اینکه دانش مهندسی فقط خوانده و ذخیره نشود، بلکه قابل کشف، فهم، اتصال، ارزیابی، تصمیم‌گیری، اجرا و اعتبارسنجی باشد.
 </blockquote>
