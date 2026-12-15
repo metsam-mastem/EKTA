@@ -153,15 +153,15 @@ The primary papers behind DEFND-seq, SUM-seq and UDA-seq have been identified an
 
 Priority 1: extract full protocols, supplementary tables, exact performance metrics, data accessions and code versions from the single-cell sequencing papers.  
 Priority 2: extract and compare spatial multi-omics, 3D tissue profiling, mechano-transcriptomics and spatial foundation-model papers (EKTA-SRC-000016 through EKTA-SRC-000020). See [Nature Spatial Omics and Model Evaluation](NATURE_SPATIAL_OMICS_AND_MODEL_EVALUATION.md).  
-Priority 3: extract and compare single-cell proteomics, protein-interaction modeling, fluorescent-probe chemistry, plant cell-wall imaging, X-ray connectomics and functional-connectivity benchmarks (EKTA-SRC-000022 through EKTA-SRC-000029). See [Nature Proteomics, Imaging and Connectomics](NATURE_PROTEOMICS_IMAGING_CONNECTOMICS.md).  
-Priority 4: expand to additional Nature Portfolio journals and research years, including methods, datasets, reviews, corrections and retractions.  
+Priority 3: extract and compare single-cell proteomics, protein-interaction modeling, protein-language-model interpretability, fluorescent-probe chemistry, ECM/plant cell-wall imaging, X-ray connectomics and functional-connectivity benchmarks (EKTA-SRC-000022 through EKTA-SRC-000032). See [Nature Proteomics, Imaging and Connectomics](NATURE_PROTEOMICS_IMAGING_CONNECTOMICS.md).  
+Priority 4: expand to additional Nature Portfolio journals and research years, including methods, datasets, reviews, corrections and retractions. The 20 numbered primary references in the 2025 Nature Methods year-in-review editorial are now individually mapped to EKTA source records.  
 Priority 5: identify cross-domain engineering patterns, with explicit baseline, resource, reproducibility and license controls.
 
 ## 13. Evidence state
 
 - Nature Portfolio editorial/reporting policies: RESEARCHED.
 - Nature Methods 2025 retrospective: RESEARCHED as editorial discovery source.
-- Primary-paper identity and initial method/data/code extraction for DEFND-seq, SUM-seq, UDA-seq, Spatial-Mux-seq, Deep-STARmap/Deep-RIBOmap, spatial mechano-transcriptomics, Nicheformer, Novae, a perturbation-model baseline study, Chip-Tip, Orbitrap Astral single-cell proteomics, SWING, BriDyes, CarboTag, X-ray tomography, functional-connectivity statistics and mScarlet3-H: RESEARCHED.
+- Primary-paper identity and initial method/data/code extraction for DEFND-seq, SUM-seq, UDA-seq, Spatial-Mux-seq, Deep-STARmap/Deep-RIBOmap, spatial mechano-transcriptomics, Nicheformer, Novae, a perturbation-model baseline study, Chip-Tip, Orbitrap Astral single-cell proteomics, SWING, BriDyes, CarboTag, X-ray tomography, functional-connectivity statistics, mScarlet3-H, InterPLM, Rhobo6 and mScarlet3-S2: RESEARCHED.
 - Full supplementary extraction and quantitative metric normalization: NOT RUN.
 - Schema compatibility validation: NOT RUN.
 - Automated Nature feed or API integration: NOT RUN.
