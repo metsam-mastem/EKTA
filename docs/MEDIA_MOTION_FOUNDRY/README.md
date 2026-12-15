@@ -79,3 +79,8 @@ Preserve originals; derivatives receive new IDs. Record license, consent, attrib
 
 ## Evidence and roadmap
 Tests: `python -m unittest tests.test_media_foundry -v`. Real media render in CI: NOT RUN unless FFmpeg and fixtures exist. AI inference, advanced editor/timeline and desktop UI: NOT IMPLEMENTED. See [sources](SOURCE_REGISTER.md), [adapter matrix](ADAPTER_MATRIX.yml), [workflows](WORKFLOW_CATALOG.yml), [roadmap](ROADMAP.md), [decisions](DECISIONS.md).
+
+
+## Local model acquisition
+
+The governed model catalog, hardware profiler, model checksum tooling and offline acquisition procedure are maintained by [EKTA AI Foundry](../AI_FOUNDRY/README.md). Media model weights remain separate from this source repository and must pass the Foundry's license, revision, hardware and checksum gates.

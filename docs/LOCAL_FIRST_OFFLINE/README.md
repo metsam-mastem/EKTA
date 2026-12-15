@@ -105,3 +105,8 @@ A gate is not PASS until a reproducible test and exact revision are recorded.
 ## 10. Scope and limitations
 
 The first increment adds an auditor and CLI entry point only. It does not vendor packages, download model weights, remove submodules, alter existing data stores, or claim offline acceptance. Those changes require license, compatibility, security and reproducibility evidence.
+
+
+## AI model and source acquisition
+
+The model registry, immutable source checkout helper, hardware inventory and transferable model-bundle verification are defined in [EKTA AI Foundry](../AI_FOUNDRY/README.md). This extends the offline distribution plan; it does not claim that model weights or third-party source bundles are already vendored.

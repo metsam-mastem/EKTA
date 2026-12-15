@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "models": [
+    {
+      "model_id": "replace-me",
+      "repository_id": "OWNER/MODEL",
+      "revision": "0000000000000000000000000000000000000000",
+      "license": "REVIEW_REQUIRED",
+      "local_directory": "models/replace-me",
+      "approved_for_acquisition": false
+    }
+  ]
+}
