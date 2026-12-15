@@ -59,3 +59,18 @@ Source ID; title; creator/publisher; URL or persistent identifier; edition/versi
 | Generative AI in STEAM Education (2026): https://www.mdpi.com/2227-7102/16/7/1012 | Interdisciplinary STEAM and artistic creativity | Review; assess scope and methods before extracting claims |
 
 These sources were discovered in a web search on 2026-12-15. They are indexed as discovery leads, not independently quality-appraised or claim-verified.
+
+
+## Creative coding and toolchain references (accessed 2026-12-15)
+
+- **p5.js project overview:** https://p5js.org/about/ — official project description of the free/open-source JavaScript library and its audiovisual, interactive and experimental web use.
+- **p5.js copyright and licensing:** https://p5js.org/copyright/ — library code is LGPL-2.1; website/reference materials have distinct terms. Review asset-specific terms before redistribution.
+- **p5.js Web Editor:** https://editor.p5js.org/about — browser-based sketch creation and sharing; hosted editor use requires network access and is not the offline runtime.
+- **Processing:** https://processing.org/ — creative coding and visual arts learning ecosystem.
+- **openFrameworks:** https://openframeworks.cc/ — C++ creative-coding toolkit for multimedia and interactive systems.
+- **Blender:** https://www.blender.org/ — 3D modeling, procedural geometry, simulation and rendering.
+- **Pure Data:** https://puredata.info/ — visual dataflow environment for audio synthesis and interactive sound.
+- **Godot Engine:** https://godotengine.org/ — open-source engine for interactive 2D/3D applications.
+- **Creative Coding ecosystem index:** https://github.com/terkelg/awesome-creative-coding — community discovery list; inspect upstream maintenance and license per project.
+
+These are tool-discovery references, not proof of EKTA integration, installation, test coverage or commercial redistribution permission. The native Canvas/SVG MVP deliberately has no external runtime dependency.
