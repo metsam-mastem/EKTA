@@ -120,7 +120,8 @@ function svgText(){
   var s=shapes[i],x=Math.cos(s.angle)*s.dist,y=Math.sin(s.angle)*s.dist,points=[];
   for(var j=0;j<s.sides;j++){var a=(Math.PI*2*j/s.sides)-Math.PI/2+s.rotation;points.push((Math.cos(a)*s.size).toFixed(2)+","+(Math.sin(a)*s.size).toFixed(2));}
   for(var k=0;k<settings.symmetry;k++){
-   var deg=(k*360/settings.symmetry).toFixed(4);\n   var fillColor=s.sides===4?"none":s.color;
+   var deg=(k*360/settings.symmetry).toFixed(4);
+   var fillColor=s.sides===4?"none":s.color;
    parts.push('<polygon points="'+points.join(" ")+'" transform="translate(500 500) rotate('+deg+') translate('+x.toFixed(2)+' '+y.toFixed(2)+')" fill="'+fillColor+'" fill-opacity="'+s.opacity.toFixed(3)+'" stroke="'+s.color+'" stroke-width="1.5"/>');
   }
  }
