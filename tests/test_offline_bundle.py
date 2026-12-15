@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from offline_bundle import MANIFEST_NAME, verify_bundle
+from ekta_runtime.offline_bundle import MANIFEST_NAME, verify_bundle
 
 
 class OfflineBundleTests(unittest.TestCase):
