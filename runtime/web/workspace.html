@@ -14,7 +14,8 @@ main{max-width:1200px;margin:26px auto;padding:0 16px}.hero{margin-bottom:20px}.
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.step,.check,.doc,.result{border:1px solid var(--line);border-radius:10px;padding:12px;background:#101c25}.step strong{display:block;margin-bottom:3px}.check{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.status{font:11px ui-monospace,monospace;color:var(--accent)}.status.FAIL{color:var(--bad)}
 label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0c1820;color:var(--text);padding:10px;font:inherit}textarea{min-height:170px;resize:vertical}button.primary{background:var(--accent);color:#08211f;border:0;border-radius:9px;padding:10px 15px;font-weight:750;cursor:pointer;margin-top:10px}button.secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;margin-top:10px}
 .notice{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.doc button{background:none;border:0;color:var(--accent);padding:0;text-align:right;cursor:pointer;font-weight:700}.doc small{display:block;color:var(--muted);direction:ltr;text-align:right}.doc-view{margin-top:14px;padding:14px;background:#0d1921;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;direction:auto;max-height:480px;overflow:auto}
-@media(max-width:700px){.grid,.doc-list{grid-template-columns:1fr}.hero h1{font-size:22px}header span{display:none}}
+.progress-card{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c25}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-track{display:block;width:100%;height:13px;margin:10px 0 5px;accent-color:var(--accent)}.progress-meta{color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid,.doc-list{grid-template-columns:1fr}.hero h1{font-size:22px}header span{display:none}.progress-head{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body>
 <header><strong>EKTA / Workbench</strong><span>میزکار راه‌اندازی، نگهداری و تولید دانش</span><a href="/">بازگشت به کاوشگر</a></header>
@@ -32,6 +33,11 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,te
 <section class="panel active" id="onboarding">
 <h2>شروع سریع — مسیر ۵ مرحله‌ای</h2>
 <p class="muted">این راهنما وضعیت را از خود Runtime می‌خواند؛ هیچ داده canonical را تغییر نمی‌دهد.</p>
+<div class="progress-card" aria-live="polite">
+  <div class="progress-head"><strong>پیشرفت سلامت Runtime</strong><span id="runtime-progress-value">NOT RUN</span></div>
+  <progress id="runtime-progress" class="progress-track" max="100" value="0" aria-label="درصد بررسی‌های موفق سلامت Runtime">0%</progress>
+  <div id="runtime-progress-label" class="progress-meta">برای محاسبه پیشرفت، خودآزمایی را اجرا کن. این شاخص فقط سلامت Runtime را نشان می‌دهد، نه درصد تکمیل کل پروژه EKTA.</div>
+</div>
 <div class="grid">
 <div class="step"><strong>۱. پیش‌نیازها</strong>Python 3.11 یا جدیدتر و دسترسی نوشتن در پوشه مخزن لازم است.</div>
 <div class="step"><strong>۲. اجرای محلی</strong>اسکریپت start را اجرا کن و مرورگر را روی 127.0.0.1:8000 باز کن.</div>
@@ -83,7 +89,27 @@ async function api(path,options={}){const r=await fetch(path,{...options,headers
 function show(id,data){$(id).textContent=typeof data==="string"?data:JSON.stringify(data,null,2)}
 function fileText(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsText(file)})}
 document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===button)));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===button.dataset.panel))}));
-async function runHealth(target){try{const d=await api("/api/v1/workspace/self-test");$(target).textContent=d.checks.map(x=>(x.status==="PASS"?"✓":"✕")+" "+x.label+" — "+x.detail+" ["+x.status+"]").join("\n")+"\n\n"+d.summary.passed+"/"+d.summary.total+" PASS";return d}catch(e){show(target,e.message)}}
+function updateRuntimeProgress(data){
+  const total=Number(data?.summary?.total||0);
+  const passed=Number(data?.summary?.passed||0);
+  const failed=Number(data?.summary?.failed||0);
+  const percent=total>0?Math.round((passed/total)*100):0;
+  $("#runtime-progress").value=percent;
+  $("#runtime-progress-value").textContent=total>0?percent+"%":"NOT RUN";
+  $("#runtime-progress-label").textContent=total>0?passed+"/"+total+" بررسی موفق؛ "+failed+" ناموفق. این شاخص فقط سلامت Runtime را نشان می‌دهد.":"نتیجه معتبر برای نمایش پیشرفت در دسترس نیست.";
+}
+async function runHealth(target){
+  try{
+    const d=await api("/api/v1/workspace/self-test");
+    updateRuntimeProgress(d);
+    $(target).textContent=d.checks.map(x=>(x.status==="PASS"?"✓":"✕")+" "+x.label+" — "+x.detail+" ["+x.status+"]").join("\n")+"\n\n"+d.summary.passed+"/"+d.summary.total+" PASS";
+    return d;
+  }catch(e){
+    $("#runtime-progress-value").textContent="ERROR";
+    $("#runtime-progress-label").textContent="خودآزمایی انجام نشد: "+e.message;
+    show(target,e.message);
+  }
+}
 $("#run-health").addEventListener("click",()=>runHealth("#health-result"));
 $("#start-check").addEventListener("click",()=>runHealth("#onboarding-result"));
 $("#import-file").addEventListener("change",async e=>{if(e.target.files[0])$("#import-content").value=await fileText(e.target.files[0])});
