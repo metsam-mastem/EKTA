@@ -27,3 +27,12 @@ Agent Skills به‌عنوان قالب تبادل و بسته‌بندی مها
 - frontmatter و `allowed-tools` مجوز runtime ایجاد نمی‌کنند.
 - هیچ رجیستری، taxonomy، workflow engine یا permission authority موازی ساخته نمی‌شود.
 - فعال‌سازی و اجرای مهارت‌ها تا وجود validator، policy gate، sandbox و audit مستقل غیرفعال می‌ماند.
+
+
+## Archived original Deep Research reports
+
+The two original report texts are preserved for offline reference:
+- [Deep Research report 01](archive/DEEP_RESEARCH_REPORT_01.md)
+- [Deep Research report 02](archive/DEEP_RESEARCH_REPORT_02.md)
+
+These are historical research snapshots. Re-check live product compatibility, current specification details and external claims before implementation.
