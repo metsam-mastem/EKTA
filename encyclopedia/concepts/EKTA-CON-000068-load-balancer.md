@@ -54,10 +54,9 @@ Inputs include connections, requests, backend health, weights, resource metrics 
 Depends on network topology, DNS or service discovery, TLS certificates, backend protocols and health endpoints. Application session state may require affinity or externalized session storage.
 
 ## Relationships
-- DISTRIBUTES: client traffic to backend targets.
-- USES: health checks and balancing algorithms.
-- RELATED_TO: reverse proxy, API gateway, ingress and service mesh.
-- DEPENDS_ON: network reachability and backend health signals.
+
+- RELATED_TO -> Microservice Architecture
+- RELATED_TO -> REST Architectural Style and RESTful API
 
 ## Patterns and techniques
 Round robin, weighted round robin, least connections, least time, hashing, active/passive health checks, slow start, connection draining and fail-open/fail-closed policies are context-dependent.
