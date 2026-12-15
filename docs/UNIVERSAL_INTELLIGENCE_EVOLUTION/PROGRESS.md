@@ -1,84 +1,123 @@
 # Universal Intelligence Evolution — Progress Ledger
 
 **Program:** EKTA / PROMETHEUS  
-**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PROGRAM FOUNDATION MERGED; POST-MERGE MAIN CI IN PROGRESS  
+**Status:** PHASE 0 — BASELINE & PRESERVATION AUDIT IN PROGRESS  
 **Last updated:** 2026-12-15  
-**Branch:** `docs/universal-intelligence-evolution-v0.1`
+**Verified main SHA:** `ebdcf1424458a50d3bce8a765ba82b9230e521fa`  
+**Mainline validation:** PASS — GitHub Actions run `49585028035`  
+**Open PRs at snapshot:** 0
 
 ## Dashboard semantics
 
-- Program progress measures this program's accepted deliverables, not all historical EKTA work.
-- A proposal or document is not counted as an implemented runtime capability.
+- Program progress measures accepted PROMETHEUS deliverables, not total historical EKTA work or repository size.
+- A proposal, source record, documentation package or PR merge is not counted as a new executable runtime capability unless implementation and tests prove it.
 - A phase is complete only when its exit gate is met with exact repository and test evidence.
-- Estimates are planning ranges and are recalibrated after Phase 0.
-- No percentage is inferred from repository size, number of commits or number of open PRs.
+- Estimates are planning ranges, not delivery commitments.
+- PR status and merge SHA are authoritative; this file is a dated snapshot and must be refreshed after material changes.
+
+## Current dashboard
+
+| Metric | Verified state |
+|---|---:|
+| Overall first-release program progress | **~7%** |
+| Phase 0 — baseline and preservation audit | **~70%** |
+| PROMETHEUS foundation documentation | **100% merged** |
+| PRs merged in this review cycle | **12** |
+| Open PRs | **0** |
+| Superseded PRs closed without merge | **1** (#228) |
+| Latest mainline CI | **PASS** |
+| PROMETHEUS runtime vertical slices delivered | **0** |
+
+The 7% overall estimate is deliberately conservative: the architecture charter, integration map and reuse inventory are established, and several adjacent EKTA capabilities now provide useful foundations, but the Knowledge-to-Capability runtime slice has not yet been delivered.
 
 ## Current phase
 
-**Phase 0 — Baseline & preservation audit (approximately 45% complete; document-level review plus open-PR reconciliation)**
+**Phase 0 — Baseline & preservation audit (~70%)**
 
-Initial document-level inspection confirms substantial existing architecture and overlapping owners. Full source-code inventory, current workflow verification, open-PR reconciliation and test execution are still pending.
+### Completed evidence
 
-## Initial progress snapshot
+- Identified and reviewed the current project identity, unified architecture, repository integration map and EKTA Universe architecture.
+- Reviewed EKTA Studio self-evolution governance and implementation roadmap.
+- Reviewed Knowledge Intelligence/RAG/MCP boundaries and Invention Factory ownership.
+- Inspected EEE/capability engineering, Agent Factory, Plugin Orchestrator, execution catalog and selected runtime modules.
+- Reconciled the active PR queue, inspected overlapping branches, corrected identifier-integrity failures, synchronized branches and verified merged outcomes.
+- Verified current mainline CI success on run `49585028035`.
 
-| Work item | Status | Evidence |
+### Remaining Phase 0 work
+
+- Complete a tracked-file and subsystem inventory with canonical owner, maturity, API/schema and test coverage.
+- Inspect the actual runtime implementation and permissions for EEE, Agent Factory, Plugin Orchestration and Knowledge Intelligence.
+- Verify RAG/MCP retrieval coverage, source provenance and failure/abstention behavior.
+- Inventory simulation/experiment adapters and reproducibility tests.
+- Produce a preservation baseline and measurable coverage denominator for repository search and graph projections.
+- Reconcile remaining technical debt and branch protection/review policy.
+
+## Phase and delivery status
+
+| Phase | Scope | Status |
 |---|---|---|
-| Identify official repository and default branch | PASS | `metsam-mastem/EKTA`, `main` |
-| Read root project identity and architecture direction | PASS | Root `README.md` |
-| Inspect unified architecture | PASS | `docs/UNIFIED_ARCHITECTURE.md` |
-| Inspect repository integration map | PASS | `docs/REPOSITORY_INTEGRATION_MAP.yml` |
-| Inspect EKTA Universe architecture | PASS | `docs/EKTA_UNIVERSE/ARCHITECTURE.md` |
-| Inspect Studio self-evolution governance | PASS | `docs/EKTA_STUDIO/SELF_EVOLUTION_GOVERNANCE.md` |
-| Inspect Studio implementation roadmap | PASS | `docs/EKTA_STUDIO/IMPLEMENTATION_ROADMAP.md` |
-| Inspect Invention Factory and Knowledge Intelligence boundaries | PASS | Their subsystem READMEs |
-| Full tracked-file and subsystem inventory | NOT RUN | Pending |
-| Open PR / branch / conflict reconciliation | NOT RUN | Pending |
-| Exact-head CI and mainline status audit | NOT RUN | Pending |
-| Runtime/API/schema/test coverage audit | NOT RUN | Pending |
-| Preservation baseline and measured coverage | NOT RUN | Pending |
+| 0 | Baseline, preservation, subsystem and PR audit | ~70% |
+| 1 | Canonical capability model and schema | Design crosswalk exists; implementation not started |
+| 2 | Knowledge Compiler vertical slice | Not started |
+| 3 | Skill/capability composition | Existing YEE Capability Genome Builder is a reusable foundation; PROMETHEUS skill composition not implemented |
+| 4 | Intelligence Council | Existing designs and owners identified; integrated execution slice not started |
+| 5 | Discovery and invention loop | Existing Invention Factory reused; PROMETHEUS evidence loop not integrated |
+| 6 | Simulation adapters | Domain workstreams exist; shared reproducible adapter contract not started |
+| 7 | Controlled self-evolution | Governance and roadmap exist; governed evolution runtime not implemented |
 
-## Change ledger
+## Related merged foundations and maturity boundaries
 
-| 2026-12-15 | Opened draft PR #218 with the five-file additive program foundation | https://github.com/metsam-mastem/EKTA/pull/218 | OPEN / DRAFT |
-| 2026-12-15 | Initial PR #218 CI failed on strict identifier audit: unresolved unregistered program identifier reference | Run `49577249886` / `49577236949`; job `152658735130` | FAIL — repaired by replacing formal ID with non-registry program key |
+- **YEE Capability Genome Builder (PR #229):** a revision-bound, read-only projection over existing capability assets. Reuse it as an index/build step; do not create a second registry or claim autonomous skill execution.
+- **TSPA asset catalog and validator (PR #230):** domain-specific SVG/catalog validation and CI integration. This is a useful validation pattern, not a universal knowledge compiler.
+- **Language Systems Atlas (PR #220):** schema-first records and conformance tests exist; the full language catalogue and registry-aware BCP 47 canonicalization remain future work.
+- **Nature multimodal research (PR #222):** source register through `EKTA-SRC-000039` and comparative syntheses are RESEARCHED; supplementary extraction, meta-analysis and experimental reproduction are NOT_RUN.
+- **Digital Competency Graph (PR #223):** framework-level crosswalk and proposed learning paths exist; outcome-level mappings and accreditation are not claimed.
+- **Educational content access (PR #224):** rights-aware official-link/local-processing architecture exists; no full-text corpus has been ingested.
+- **CAEA creative workbench (PR #225):** offline HTML prototype with source-contract, Node syntax and deterministic-seed tests; browser, download, accessibility and cross-browser smoke tests remain NOT_RUN.
+- **Sport/Movement Performance Atlas (PR #226):** canonical concept records and source links exist; they are not personal medical or training prescriptions.
+- **HES research handoff (PR #227):** 51 source records, including 19 representative WLE/ECA page-level records; exhaustive ingestion, bench tests and physical safety qualification remain OPEN/NOT_RUN.
+- **PROMETHEUS program foundation (PR #218):** additive charter, integration crosswalk, phase plan and progress ledger are merged.
 
-| Date | Change | Repository evidence | State |
-|---|---|---|---|
-| 2026-12-15 | Created additive program branch from `main` | `docs/universal-intelligence-evolution-v0.1` | PASS |
-| 2026-12-15 | Added program charter, integration crosswalk, phase plan and progress ledger | This directory | IN PROGRESS until PR/CI review |
-| 2026-12-15 | Merged CAEA expansion PR #216 after reviewing the diff and confirming exact-head CI success | Merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`; run `49573729877` | PASS / MERGED |
-| 2026-12-15 | Removed unregistered program ID token from PR #218 charter and progress ledger | Commit `914b9861b0b04ca58d7a506b694734ba9bc55017` | FIX COMMITTED |
-| 2026-12-15 | Synchronized PR #218 with new main after PR #216 merge using a two-parent merge commit | Merge commit `ef58f1b110b34e78aad73f0d31f20b91e2f4f173`; base main `9fb9e7781a5656db5091aa06352d8bd717507979` | PASS — zero commits behind main |
-| 2026-12-15 | Removed the stale unregistered identifier reference from the progress ledger | Commit `e4e068ad50ffcad7c4770311cdc92a04a3765883` | PASS — corrected source |
-| 2026-12-15 | Full docs-and-runtime GitHub Actions validation on exact head | Run `49578544276`; commit `e4e068ad50ffcad7c4770311cdc92a04a3765883` | PASS — all workflow steps successful |
+## PR and merge ledger
 
-## Merge and deposit ledger
+All 12 PRs below are closed and merged. Exact merge commits are recorded for traceability.
 
-- PROMETHEUS PR #218: 5 files changed; additive documentation only; OPEN / DRAFT; synchronized with main; exact-head CI pending.
-- PROMETHEUS deposits merged to `main`: 5 intended files; PR #218 merge commit `7b5390f6abfb85a7f79a2de9e4c214f7030c7923`.
-- Other EKTA workstream deposit during this continuation: PR #216 merged, 11 changed files, merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`.
-- Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
+| PR | Scope | Merge commit |
+|---|---|---|
+| #216 | CAEA art/science/experimental-methods atlas | `9fb9e7781a5656db5091aa06352d8bd717507979` |
+| #218 | PROMETHEUS architecture foundation | `7b5390f6abfb85a7f79a2de9e4c214f7030c7923` |
+| #219 | PROMETHEUS post-merge progress ledger | `0dbac051d79bed6eeb9f8d0de3a2bc0358919845` |
+| #220 | Language Systems Atlas foundation | `6a1bdf7c1ef8ceffaefdce87ffe82eed1293dd5a` |
+| #222 | Nature Methods multimodal research | `71ad834ddbe228060ecf4608c0495bb98efba3fa` |
+| #223 | Digital Competency Graph and DigComp 3.0 crosswalk | `e5c2bb6ba1b75ebc9d889abe4c27d709774270b6` |
+| #224 | Rights-aware educational content access | `8f7443deb17e63ec5d0e0e9406ed1ac90c8caf67` |
+| #225 | Offline CAEA creative workbench MVP | `fad6a3348c15a66b39c69c5986b5f9a10a4f9a1f` |
+| #226 | Sport and human-performance concepts | `f00d48c6f4138cebabd2513186cde7c75323af82` |
+| #227 | HES research handoff and source ingestion | `ebdcf1424458a50d3bce8a765ba82b9230e521fa` |
+| #230 | TSPA visual assets, catalog and CI validator | `7fa9032666c7667990a56b87b1e2c0327c2d3264` |
+| #231 | YEE Capability Genome validation and maturity | `c84ab24a04b0caba3147ab0c3a64a04edfa61ba4` |
 
-## Progress calculation
+### Superseded PR
 
-- Overall first-release program progress: **5% planning/implementation progress** (program foundation merged; runtime capability delivery has not started). This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
-- Phase 0: **50%** (document-level architecture/governance review, open-PR reconciliation, #216 and #218 merged, selected code-level inspection of EEE capability engineering, Agent Factory, Plugin Orchestrator, execution catalog, registries and RAG boundary; full repository inventory and post-merge CI remain open).
-- Program foundation package: **100% delivered** (charter, crosswalk, roadmap and progress ledger merged; exact-head CI passed; post-merge mainline CI pending).
-- Forecast: 56–91 engineering person-days for the bounded first program release; approximately 12–19 focused working weeks for one full-time engineer. Recalibrate after Phase 0. No fixed calendar completion date is committed.
+- **PR #228** was closed without merge after overlap review. Its ten domain-architecture documents were verified present in main; the overlapping visual assets and validator were delivered through PR #230. No unique content was discarded.
 
+### Review and approval note
 
-## Blockers and cautions
+Technical diffs, repository integrity checks and exact-head CI were reviewed before the merges. A formal GitHub APPROVE review event was not recorded for PRs authored under the same repository-owner identity because GitHub does not permit an author to approve their own PR. Merges were carried out under the repository owner's explicit instruction.
 
-- Full source-level inventory is not yet complete.
-- Recent PRs include an open arts/science/experimental-methods atlas PR; avoid overlapping changes and reconcile its outcome before modifying shared taxonomy or navigation.
-- Repository search and graph coverage are selective; neither is a complete index of all project assets.
-- Agent execution, generalized RAG/MCP runtime and broad simulation capability must be measured from implementation, not inferred from architecture documents.
-- The root repository license and third-party asset rights require their own governance checks; do not assume all repository content is under one license.
+## Planning estimate
 
-## Next actions
+The bounded first program release remains estimated at **56–91 engineering person-days**. At one full-time engineer this is approximately **12–19 focused working weeks**. This is not a fixed calendar completion date; recalibrate after Phase 0 is complete and the first vertical slice is scoped.
 
-1. Complete Phase 0 code-level inventory and current-main SHA/CI audit.
-2. Reconcile open PRs and active branches, beginning with any paths overlapping the new program. Current open-PR inventory: #218 only after #216 merge.
-3. Review existing EEE, Agent Ecosystem, Plugin Orchestration, Studio, graph, evidence, experiment and simulation implementations.
-4. Update this ledger with exact evidence and a calibrated forecast.
-5. Only then open the program PR for review.
+## Current blockers and next actions
+
+1. Finish Phase 0 tracked-file/runtime/API/schema/test inventory.
+2. Use the existing YEE Capability Genome Builder as a read-only capability projection and define the missing skill-composition contract.
+3. Build one end-to-end Knowledge-to-Capability vertical slice with source provenance, schema validation, review, projection and tests.
+4. Benchmark existing retrieval and graph coverage before adding new RAG/MCP infrastructure.
+5. Connect one specialist agent workflow through existing orchestration contracts with explicit permissions and independent review.
+6. Only then expand into discovery, simulation and controlled evolution.
+
+## Change and merge policy
+
+Every new change must identify its canonical owner, exact base/head SHA, changed paths, tests actually run, compatibility impact, evidence, unresolved risks and rollback path. No mass moves, duplicate registries, unreviewed self-promotion or destructive changes are permitted.
