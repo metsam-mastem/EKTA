@@ -15,13 +15,13 @@
 
 | PR | Workstream | Observed state | Current disposition |
 |---|---|---|---|
-| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Exact-head CI pending; browser smoke test NOT RUN. |
-| [#261](https://github.com/metsam-mastem/EKTA/pull/261) | AI Foundry: local model catalog and offline acquisition toolkit | Open, non-draft | Continue exact-head validation; catalog entries are candidates, not installed/tested integrations. |
+| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Exact-head push and pull_request CI both PASS on `99e14bb337974360e2953f534b87c618fc738c4a`; browser smoke test NOT RUN. |
+| [#261](https://github.com/metsam-mastem/EKTA/pull/261) | AI Foundry: local model catalog and offline acquisition toolkit | Open, non-draft | Tool hardening added; new exact-head push run [49664305773](https://github.com/metsam-mastem/EKTA/actions/runs/49664305773) PENDING at snapshot time. |
 | [#259](https://github.com/metsam-mastem/EKTA/pull/259) | ImageForge offline raster effects | Open, non-draft | Continue exact-head CI; keep classical raster processing distinct from generative AI. |
 | [#254](https://github.com/metsam-mastem/EKTA/pull/254) | PowerBox P30 engineering package | Open, non-draft | Continue asset/CI review; proposed battery and dimensions are not released hardware specifications. |
 | [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Original binary ingestion remains pending; do not claim the source photos are in Git. |
 | [#251](https://github.com/metsam-mastem/EKTA/pull/251) | AI Systems Engineering Atlas | Open, non-draft | Confirm exact-head CI before merge; documentation/catalog presence is not runtime delivery. |
-| [#244](https://github.com/metsam-mastem/EKTA/pull/244) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head CI is a merge gate; clean, network-disabled installation remains unproven. |
+| [#244](https://github.com/metsam-mastem/EKTA) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head CI is a merge gate; clean, network-disabled installation remains unproven. |
 | [#241](https://github.com/metsam-mastem/EKTA/pull/241) | VIA Dropbox metadata intake | Open, draft | Preserve draft; no live Dropbox scan or binary acquisition is claimed. |
 
 **Important:** this snapshot does not imply any listed PR is mergeable. Re-read each current head SHA, diff, review threads, mergeability, required reviews and exact-head checks before every merge. Do not approve an author's own PR or fabricate a formal review.
@@ -48,17 +48,28 @@ The application must distinguish (a) live Runtime self-test completion, (b) per-
 - It displays passed/total and failed counts; before a successful self-test it displays **NOT RUN**.
 - API failure is displayed as **ERROR**, not as a misleading 0% result.
 - The bar measures Runtime self-test health only. It is not a project completion percentage.
-- Exact-head workflow run [49663851231](https://github.com/metsam-mastem/EKTA/actions/runs/49663851231) was **PENDING** at the last check. Browser/device smoke test is **NOT RUN**.
+- Exact-head push workflow [49663911650](https://github.com/metsam-mastem/EKTA/actions/runs/49663911650) and pull_request workflow [49663924507](https://github.com/metsam-mastem/EKTA/actions/runs/49663924507) both **PASS** on `99e14bb337974360e2953f534b87c618fc738c4a`.
+- Browser/device smoke test is **NOT RUN**.
+
+## AI Foundry hardening in PR #261
+
+- Exact-head source review found that bundle verification did not detect unlisted files, accepted unsafe manifest paths, and did not verify manifest totals.
+- Hash-manifest generation could silently overwrite an existing manifest.
+- Source checkout accepted unsafe/duplicate directory names and could leave partially initialized target directories after failed fetches.
+- Added path and SHA-256 validation, extra-file detection, manifest metadata checks, no-overwrite behavior, validated unique source names, staged checkout and cleanup, plus regression tests.
+- New branch head: `25d1bf412758031abbdf5a5feeb4ae13527251e3`.
+- Exact-head CI run [49664305773](https://github.com/metsam-mastem/EKTA/actions/runs/49664305773) was **PENDING** at the last check. Prior successful runs on the older head do not validate this new commit.
 
 ## Work order
 
-1. Re-read all eight PRs, diffs, head SHAs, review threads, mergeability and exact-head CI.
+1. Confirm exact-head CI for the AI Foundry hardening commit; fix failures and rerun.
 2. Merge only additive, non-conflicting PRs whose tests and provenance/license gates pass.
-3. Keep PR #241 draft until acquisition scope, permissions, and human review are satisfied.
-4. Reconcile overlapping README/navigation/CI changes without replacing newer canonical files.
-5. For every merge, record merge SHA, exact-head CI run, changed paths, tests, review state and residual blockers.
-6. Re-run mainline CI after each merge batch.
-7. Refresh this snapshot and the canonical context-continuity handoff.
+3. Re-read all remaining PRs, diffs, head SHAs, review threads, mergeability and exact-head CI.
+4. Keep PR #241 draft until acquisition scope, permissions, and human review are satisfied.
+5. Reconcile overlapping README/navigation/CI changes without replacing newer canonical files.
+6. For every merge, record merge SHA, exact-head CI run, changed paths, tests, review state and residual blockers.
+7. Re-run mainline CI after each merge batch.
+8. Refresh this snapshot and the canonical context-continuity handoff.
 
 ## Non-negotiable boundaries
 
