@@ -133,7 +133,7 @@ Workflow run `49585028035` (EKTA validation, run 4127) targets exact SHA `ebdcf1
 - EKTA-AUD-003/004: search and graph coverage remain selective and require revision-bound coverage metrics.
 - EKTA-AUD-006: isolated backup/restore drill and measured RPO/RTO remain unproven.
 - EKTA-AUD-007: governed publication lifecycle requires end-to-end acceptance evidence.
-- EKTA-AUD-010: branch protection is disabled in current branch metadata; configure and verify effective rulesets.
+- Finding 010: branch protection is disabled in current branch metadata; configure and verify effective rulesets.
 - #214 remains BLOCKED until original archive files are supplied and verified.
 - #217 must be reconciled with the already-merged atlas PRs; update or close only after checking residual obligations.
 
