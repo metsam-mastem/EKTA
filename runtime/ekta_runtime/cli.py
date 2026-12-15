@@ -22,10 +22,11 @@ def main() -> None:
     offline.add_argument("--strict", action="store_true", help="return exit code 2 when external build/runtime dependencies are declared")
     args = parser.parse_args()
 
-    repo = AtlasRepository(args.root)
     if args.command == "overview":
+        repo = AtlasRepository(args.root)
         print(json.dumps(repo.overview(), ensure_ascii=False, indent=2))
     elif args.command == "graph":
+        repo = AtlasRepository(args.root)
         rendered = json.dumps(repo.graph_data, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
