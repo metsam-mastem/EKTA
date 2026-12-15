@@ -269,3 +269,11 @@ The initial coordinator does not execute models, adapters, external processes or
 - `runtime/ekta_runtime/capability_continuity.py`: deterministic policy-first fallback resolver.
 - `tests/test_capability_continuity.py`: focused resolver tests.
 - ECCS extends Plugin Orchestration and Tool Adapter contracts; it does not create a parallel plugin registry or execute tools itself.
+
+
+## AI Systems Engineering Atlas
+
+- `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` — system-level reference for AI products, model families, inference, multimodal pipelines, agentic systems, data/memory/RAG, infrastructure, security, evaluation, implementation and media assets.
+- `schemas/ai-system-component.schema.json` and `docs/AI_SYSTEMS_ENGINEERING_ATLAS/system-catalog.json` — machine-readable component catalog and validation contract.
+- `assets/ai-systems-atlas/` — original editable SVG architecture diagrams, including an animated request-flow graphic.
+- The atlas reuses existing RAG, Knowledge Intelligence, Agent Ecosystem, Plugin Orchestration and hardware authorities. It does not create duplicate registries or claim that proposed runtime components are implemented.
