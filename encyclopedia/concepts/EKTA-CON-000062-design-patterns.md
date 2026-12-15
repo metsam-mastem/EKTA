@@ -54,9 +54,9 @@ Inputs include requirements, constraints, quality goals and existing architectur
 Patterns interact with language features, concurrency models, persistence and system boundaries. A pattern's implementation varies by language and runtime.
 
 ## Relationships
-- RELATED_TO: architecture style, refactoring and software principles.
-- IMPLEMENTED_BY: language-specific structures and components.
-- ALTERNATIVE_TO: other patterns addressing similar forces.
+
+- RELATED_TO -> SOLID Object-Oriented Design Principles
+- RELATED_TO -> Test-Driven Development
 
 ## Patterns and techniques
 The classic GoF catalog groups patterns into creational, structural and behavioral families. Other catalogs address enterprise, concurrency, distributed systems and domain modeling.
