@@ -1,0 +1,61 @@
+schema_version: 1
+id: EKTA-MAP-LIFE-0001
+title: Life Systems and Human Flourishing Atlas
+status: RESEARCHED
+revision: 0.1.0
+updated: 2026-12-15
+source_document: encyclopedia/life-systems/README.md
+epistemic_boundaries:
+  - empirical_science
+  - philosophical_normative
+  - religious_textual_interpretive
+  - engineering_proposal
+nodes:
+  - id: life-foundations
+    label: Life foundations and biology
+    children: [cellular-molecular-biology, genetics-epigenetics, physiology-homeostasis, evolution-ecology, development-ageing-death]
+  - id: health-capacity
+    label: Health and functional capacity
+    children: [physical-health, nutrition-hydration, sleep-recovery, movement-fitness, preventive-care, rehabilitation-ageing]
+  - id: mind-behaviour
+    label: Brain, mind and behaviour
+    children: [neuroscience, cognition-learning, emotion-motivation, mental-health, behaviour-change]
+  - id: human-development
+    label: Human development and learning
+    children: [lifespan-development, education-literacy, skills-capabilities, creativity-agency]
+  - id: social-systems
+    label: Relationships and society
+    children: [family-care, communication-relations, culture-identity, institutions-justice, work-community]
+  - id: meaning-ethics
+    label: Meaning philosophy and ethics
+    children: [philosophy-of-life, values-virtues, flourishing-wellbeing, responsibility-rights]
+  - id: hayat-tayyibah
+    label: Hayat Tayyibah and Islamic studies
+    children: [quranic-concepts, tafsir-methods, faith-and-good-deeds, worship-ethics-social-responsibility]
+  - id: livelihood-sustainability
+    label: Economy and sustainable livelihood
+    children: [household-finance, work-income, housing-food-energy, resilience-consumption]
+  - id: environment-ecology
+    label: Environment and ecology
+    children: [one-health, built-environment, climate-sustainability, environmental-health]
+  - id: life-course
+    label: Life course and transitions
+    children: [prenatal-infancy, childhood-youth, adulthood-midlife, older-age, end-of-life]
+  - id: digital-life
+    label: Digital life and technology
+    children: [digital-identity-privacy, attention-media, personal-ai-automation, digital-wellbeing]
+  - id: life-os
+    label: Life OS reference architecture
+    children: [purpose-values, context-constraints, health-capacity-support, learning-knowledge, relationships, work-economy, time-commitments, environment-assets, digital-information, execution-habits, observation-feedback, resilience-recovery]
+relations:
+  - {subject: life-course, predicate: CONNECTS_TO, object: health-capacity, status: PROPOSED}
+  - {subject: life-course, predicate: CONNECTS_TO, object: human-development, status: PROPOSED}
+  - {subject: social-systems, predicate: CONNECTS_TO, object: health-capacity, status: RESEARCHED}
+  - {subject: environment-ecology, predicate: CONNECTS_TO, object: health-capacity, status: RESEARCHED}
+  - {subject: hayat-tayyibah, predicate: RELATED_TO, object: meaning-ethics, status: RESEARCHED}
+  - {subject: life-os, predicate: RELATED_TO, object: life-course, status: PROPOSED}
+  - {subject: life-os, predicate: RELATED_TO, object: life-foundations, status: PROPOSED}
+notes:
+  - Child identifiers are navigation labels, not canonical EKTA concept IDs until separately registered.
+  - Relation status reflects maturity of this atlas mapping, not a universal causal claim.
+  - The map is a navigation projection; canonical concepts and evidence remain in their source records.
