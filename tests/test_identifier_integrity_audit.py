@@ -51,6 +51,15 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
                 ["links.json"],
             )
 
+    def test_pmcs_project_id_is_a_canonical_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "upds" / "pmcs" / "projects" / "project.yml"
+            path.parent.mkdir(parents=True)
+            path.write_text("project_id: EKTA-PRJ-PESA-SHEED-POWERHUB-0001\\n", encoding="utf-8")
+            report = MODULE.scan_repository(root, ["upds/pmcs/projects/project.yml"])
+            self.assertIn("EKTA-PRJ-PESA-SHEED-POWERHUB-0001", report["declared_ids"])
+            self.assertNotIn("EKTA-PRJ-PESA-SHEED-POWERHUB-0001", report["unresolved_references"])
     def test_markdown_id_table_rows_are_registered_references(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
