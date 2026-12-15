@@ -40,7 +40,7 @@ class AIFoundryToolTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", root)
             self.assertEqual(verify.returncode, 0, verify.stdout + verify.stderr)
-            (model / "weights.bin").write_bytes(b"tampered")
+            (model / "weights.bin").write_bytes(b"EKTA-test-fixturE")
             verify_bad = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", root)
             self.assertEqual(verify_bad.returncode, 1)
             self.assertIn("hash mismatch", verify_bad.stdout)
