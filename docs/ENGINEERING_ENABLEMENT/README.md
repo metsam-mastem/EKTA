@@ -26,7 +26,8 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 7. Quality and Productization — validation, security, reproducibility, recovery, release evidence, documentation and commercial-readiness controls.
 
 ## Delivery status at 0.1.0
-- Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, unit tests and governance documentation.\n- Candidate implementation on the capability-genome branch: deterministic read-only projection of canonical registries, explicit unresolved references, JSON Schema and unit tests; exact-head validation pending.
+- Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, unit tests and governance documentation.
+- Candidate implementation on the capability-genome branch: deterministic read-only projection of canonical registries, explicit unresolved references, JSON Schema and unit tests; exact-head validation pending.
 - CI evidence: successful exact-head run `48421611073` on revision `731175304472ef57eef6975d19e27eb778fb4c48`; see [validation log](VALIDATION_LOG.md).
 - Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
 - Proposed/not implemented: dependency/reference intelligence, generalized ingestion, semantic retrieval expansion, durable execution service, federation SDK, unified workbench integration and commercial distribution.
@@ -41,7 +42,8 @@ Registry: `enablement/registry.yml`; registry schema: `schemas/engineering-enabl
 From repository root:
 ```bash
 python tools/validate_enablement.py
-python tools/engineering_enablement_inventory.py --format markdown\npython tools/capability_genome.py --format markdown
+python tools/engineering_enablement_inventory.py --format markdown
+python tools/capability_genome.py --format markdown
 python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
 ```
 
