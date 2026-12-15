@@ -231,6 +231,15 @@ These additions define procedures and control contracts. They do not claim a liv
 The additive research package is indexed at [Electronics, Electrical, Robotics & Mechatronics Research Atlas](DOMAIN_RESEARCH_2026-12-15/README.md). It provides the domain taxonomy, source register (including WLE/ECA and open-hardware repositories), toolchain landscape, repository-contained handoff, source-ingestion protocol, project-record template, safety/verification framework, discovery catalog and prioritized backlog. It complements the existing HES, EID, EDPA, PESA and Robotics Manufacturing Factory authorities; it does not create parallel component identities or duplicate atlases.
 
 
+## Workshop Equipment & Tooling Research
+
+The additive [HES Workshop Equipment Research](WORKSHOP_EQUIPMENT/README.md) index records workshop-tool market scans, seller evidence, budget comparisons and acceptance procedures. The first [hot-air rework and soldering station market scan (2026-12-16)](WORKSHOP_EQUIPMENT/HEATER_SOLDERING_STATION_MARKET_SCAN_2026-12-16.md) documents a <=5-million-toman Tehran/Alborz buying brief. It distinguishes seller-listed prices from verified local stock, active classified ads, installment terms and independent electrical/temperature testing; none of the latter are claimed without evidence.
+
+
+## EKTA HAWK-300 — Modular Hot-Air Rework Station
+
+The proposed HAWK-300 workshop project is indexed under [HES Workshop Equipment](WORKSHOP_EQUIPMENT/README.md). It records a donor hair-dryer-based modular hot-air rework concept, an evidence-led architecture, concept-only dimensions, a donor/new-parts BOM, safety gates, verification plan and source register. The owner's donor is a complete hair dryer with an AC-reported motor; exact motor/heater ratings remain unverified. The 300 W class is a target, not a confirmed rating. No mains prototype build, electrical validation, temperature calibration or ESD validation is claimed. See [HAWK-300 project dossier](WORKSHOP_EQUIPMENT/HAWK-300/README.md) and its [editable concept poster](WORKSHOP_EQUIPMENT/HAWK-300/assets/HAWK-300-CONCEPT-POSTER.svg).
+
 ## Physical Intelligence — Visual Discovery & Reverse Engineering
 
 The cross-domain physical-product discovery workflow is indexed at [EKTA Physical Intelligence](../PHYSICAL_INTELLIGENCE/README.md). It orchestrates visual observations, marking/OCR alternatives, parallel search lanes, candidate evidence and abstention while reusing EID for canonical electronics identity and HES for engineering validation. The first local-first query-planning prototype is dependency-free; OCR, image search, image embeddings, PCB reconstruction and network adapters remain staged and are not claimed as implemented.

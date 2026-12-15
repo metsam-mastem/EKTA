@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+<title id="title">EKTA HAWK-300 Modular Hot-Air Rework Station — concept poster</title>
+<desc id="desc">Original editable vector engineering poster showing the HAWK-300 concept, modular airflow architecture, control panel, donor and new parts, dimensions, and safety warning. Not a manufacturing drawing.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#11131b"/><stop offset="1" stop-color="#090a0f"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#d8d0c4"/><stop offset=".45" stop-color="#65616a"/><stop offset="1" stop-color="#272630"/></linearGradient>
+ <linearGradient id="purple" x2="1" y2="1"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+ <linearGradient id="heat" x2="1"><stop stop-color="#ffb347"/><stop offset=".5" stop-color="#ff5b24"/><stop offset="1" stop-color="#ffcf70"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>
+ .h{font:700 42px Arial,sans-serif;fill:#f4eee5;letter-spacing:1px}.sub{font:18px Arial,sans-serif;fill:#c9c1d2}.head{font:700 20px Arial,sans-serif;fill:#f2d5ff}.txt{font:16px Arial,sans-serif;fill:#e9e5ee}.muted{font:14px Arial,sans-serif;fill:#b8b2c2}.line{stroke:#9b63d9;stroke-width:2;fill:none}.panel{fill:#171722;stroke:#65418c;stroke-width:2}.small{font:13px Arial,sans-serif;fill:#ddd7e5}
+ </style>
+</defs>
+<rect width="1440" height="960" fill="url(#bg)"/>
+<path d="M0 130H1440" stroke="#7c3aed" stroke-width="3"/>
+<text x="44" y="65" class="h">EKTA HAWK-300</text>
+<text x="48" y="99" class="sub">MODULAR HOT-AIR REWORK STATION · 300 W CLASS TARGET</text>
+<text x="1390" y="58" text-anchor="end" class="head">BUILD · REPAIR · INNOVATE</text>
+<text x="1390" y="91" text-anchor="end" class="muted">PROPOSED DESIGN / REV 0.1</text>
+<!-- hero handpiece -->
+<rect x="34" y="155" width="675" height="330" rx="18" class="panel"/>
+<text x="58" y="190" class="head">01 / PRODUCT CONCEPT</text>
+<g transform="translate(80 245)">
+ <path d="M28 66h390q30 0 30 25v45q0 25-30 25H28q-25 0-25-25V91q0-25 25-25z" fill="url(#metal)" stroke="#d4c7db" stroke-width="3"/>
+ <path d="M65 76h245v75H65z" fill="#22212d" stroke="#8b5cf6" stroke-width="2"/>
+ <path d="M310 85h115v58H310z" fill="#282431"/>
+ <rect x="0" y="95" width="30" height="34" rx="8" fill="#a855f7"/>
+ <path d="M418 86h90q22 0 22 22v31h-112z" fill="#292633" stroke="#b48bd7" stroke-width="2"/>
+ <path d="M530 96h130v34H530z" fill="url(#metal)" stroke="#d6c6d9" stroke-width="2"/>
+ <path d="M660 96h42v34h-42z" fill="#a855f7"/>
+ <path d="M703 113h42" stroke="#ffae49" stroke-width="8" filter="url(#glow)"/>
+ <path d="M490 93q-10-60 40-72" stroke="#8b5cf6" stroke-width="13" fill="none" stroke-linecap="round"/>
+ <path d="M160 166l-12 44h70l-12-44" fill="#4a4652" stroke="#aaa0b5" stroke-width="3"/>
+ <circle cx="92" cy="113" r="7" fill="#a855f7"/><circle cx="126" cy="113" r="7" fill="#a855f7"/>
+ <rect x="95" y="92" width="105" height="40" rx="6" fill="#070d18" stroke="#60a5fa"/>
+ <text x="147" y="117" text-anchor="middle" font="bold 19px Arial" fill="#67d5ff">350°C*</text>
+ <text x="365" y="120" text-anchor="middle" font="14px Arial" fill="#f3e8ff">AIR</text>
+</g>
+<text x="58" y="450" class="muted">Concept visualization only · *display value illustrative, not calibrated</text>
+<!-- exploded architecture -->
+<rect x="730" y="155" width="676" height="330" rx="18" class="panel"/>
+<text x="754" y="190" class="head">02 / EXPLODED AIRFLOW ARCHITECTURE</text>
+<g transform="translate(770 245)">
+ <g fill="#4b4653" stroke="#b9a7ca" stroke-width="2">
+  <circle cx="38" cy="75" r="42"/><circle cx="38" cy="75" r="19"/>
+  <rect x="90" y="38" width="100" height="74" rx="12"/>
+  <rect x="210" y="30" width="170" height="90" rx="10"/>
+  <rect x="400" y="42" width="80" height="66" rx="8"/>
+  <rect x="500" y="48" width="115" height="55" rx="8"/>
+ </g>
+ <path d="M18 75h615" stroke="#60a5fa" stroke-width="7" stroke-dasharray="14 12" opacity=".8"/>
+ <rect x="225" y="48" width="140" height="54" rx="8" fill="#421b1b" stroke="#ff9a45" stroke-width="2"/>
+ <path d="M238 75q14-32 28 0t28 0t28 0t28 0" fill="none" stroke="url(#heat)" stroke-width="7" filter="url(#glow)"/>
+ <path d="M620 75h40" stroke="#ff9a45" stroke-width="7" filter="url(#glow)"/>
+ <g class="small" text-anchor="middle">
+  <text x="38" y="142">FILTER</text><text x="140" y="142">AC MOTOR*</text><text x="295" y="142">ENCLOSED HEATER</text><text x="440" y="142">TYPE-K SENSOR</text><text x="557" y="142">NOZZLE</text>
+ </g>
+</g>
+<text x="754" y="455" class="muted">*Donor motor topology and ratings must be identified before reuse.</text>
+<!-- lower cards -->
+<rect x="34" y="510" width="430" height="245" rx="16" class="panel"/>
+<text x="58" y="546" class="head">03 / CONTROL &amp; SAFETY</text>
+<g class="txt">
+ <text x="60" y="590">• Independent temperature sensing</text>
+ <text x="60" y="624">• Airflow-proving heater interlock</text>
+ <text x="60" y="658">• Independent thermal cutout</text>
+ <text x="60" y="692">• Sensor-fault heater inhibit</text>
+ <text x="60" y="726">• Controlled cooldown and stable stand</text>
+</g>
+<rect x="485" y="510" width="430" height="245" rx="16" class="panel"/>
+<text x="509" y="546" class="head">04 / REUSE + NEW PARTS</text>
+<text x="510" y="588" class="txt">REUSE CANDIDATES</text>
+<text x="510" y="619" class="small">Blower · grille · selected metal brackets</text>
+<text x="510" y="657" class="txt">NEW SAFETY-CRITICAL PARTS</text>
+<text x="510" y="688" class="small">Rated heater cartridge · insulation · sensor</text>
+<text x="510" y="716" class="small">Thermal cutout · wire · enclosure · strain relief</text>
+<rect x="936" y="510" width="470" height="245" rx="16" class="panel"/>
+<text x="960" y="546" class="head">05 / CONCEPT ENVELOPE</text>
+<text x="960" y="590" class="txt">Handpiece: approx. 200–230 mm</text>
+<text x="960" y="624" class="txt">Controller: approx. 200 × 120 × 80 mm</text>
+<text x="960" y="658" class="txt">Heater housing: approx. Ø30–40 mm</text>
+<text x="960" y="692" class="small">Illustrative only — not fabrication dimensions.</text>
+<!-- warning -->
+<rect x="34" y="780" width="1372" height="140" rx="16" fill="#351319" stroke="#ef4444" stroke-width="3"/>
+<text x="62" y="824" font="bold 25px Arial" fill="#ffca70">SAFETY GATE — CONCEPT ONLY</text>
+<text x="62" y="862" class="txt">Do not connect to mains until insulation, protective-earth continuity, leakage current, overcurrent protection and independent thermal cutout are verified by a qualified person.</text>
+<text x="62" y="895" class="muted">A multimeter alone cannot certify electrical safety. No donor heater coil or plastic shell is approved for reuse by this concept.</text>
+<text x="1380" y="944" text-anchor="end" class="muted">EKTA HES · HAWK-300 · REV 0.1 · PROPOSED / NOT VALIDATED</text>
+</svg>
