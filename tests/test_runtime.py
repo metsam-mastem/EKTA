@@ -77,6 +77,11 @@ class RuntimeApiTests(unittest.TestCase):
         cls.client = TestClient(app)
         cls.atlas = AtlasRepository(ROOT)
 
+    def test_local_inference_provider_endpoint_is_mounted(self):
+        response = self.client.get("/api/v1/ai/providers")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["network_policy"], "loopback_only")
+
     def test_health_endpoint(self):
         response = self.client.get("/health")
         self.assertEqual(response.status_code, 200)
