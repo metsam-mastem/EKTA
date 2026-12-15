@@ -40,6 +40,44 @@ class CAEAGeneratorSourceTests(unittest.TestCase):
         self.assertIn("toFixed(2)", self.source)
         self.assertNotIn("innerHTML", self.source)
 
+    def test_inline_javascript_passes_node_syntax_check(self):
+        if not shutil.which("node"):
+            self.skipTest("Node.js is unavailable")
+        match = re.search(r"<script>(.*?)</script>", self.source, re.DOTALL)
+        self.assertIsNotNone(match)
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as script_file:
+            script_file.write(match.group(1))
+            script_file.flush()
+            result = subprocess.run(
+                ["node", "--check", script_file.name],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_seeded_prng_repeatability_and_seed_divergence(self):
+        start = self.source.index("function randomFactory(seed){")
+        end = self.source.index("function readSettings()", start)
+        factory_source = self.source[start:end]
+        harness = factory_source + """
+const sequence = (seed) => {
+    const random = randomFactory(seed);
+    return [random(), random(), random()];
+};
+if (JSON.stringify(sequence(42)) !== JSON.stringify(sequence(42))) process.exit(1);
+if (JSON.stringify(sequence(42)) === JSON.stringify(sequence(43))) process.exit(2);
+"""
+        if not shutil.which("node"):
+            self.skipTest("Node.js is unavailable")
+        result = subprocess.run(
+            ["node", "-e", harness],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
