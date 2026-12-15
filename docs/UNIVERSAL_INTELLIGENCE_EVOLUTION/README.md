@@ -1,6 +1,6 @@
 # EKTA Universal Intelligence Evolution
 
-**Program ID:** EKTA-UIE-0001  
+**Program key:** PROMETHEUS  
 **Program name:** PROMETHEUS  
 **Parent:** EKTA — Engineering Knowledge & Techniques Atlas  
 **Status:** PROPOSED — additive program charter  
