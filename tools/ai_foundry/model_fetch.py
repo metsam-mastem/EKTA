@@ -17,6 +17,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
+from urllib.parse import urlsplit
 
 CATALOG = Path(__file__).resolve().parents[2] / "docs" / "AI_FOUNDRY" / "MODEL_CATALOG.json"
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -224,12 +225,20 @@ def _load_approved_model(lock_path: Path, model_id: str) -> dict[str, Any]:
     if len(matches) != 1:
         raise ValueError(f"expected exactly one model lock entry for {model_id!r}")
     item = matches[0]
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    catalog_matches = [entry for entry in catalog.get("models", []) if isinstance(entry, dict) and entry.get("model_id") == model_id]
+    if len(catalog_matches) != 1:
+        raise ValueError(f"model_id {model_id!r} must exist exactly once in MODEL_CATALOG.json")
+    catalog_upstream = catalog_matches[0].get("upstream", "")
+    upstream_path = urlsplit(catalog_upstream).path.strip("/") if isinstance(catalog_upstream, str) else ""
     repository_id = item.get("repository_id")
     revision = item.get("revision")
     local_directory = item.get("local_directory")
     license_name = item.get("license")
     if not isinstance(repository_id, str) or not _REPOSITORY_ID.fullmatch(repository_id):
         raise ValueError("repository_id must be an exact Hugging Face OWNER/MODEL identifier")
+    if not upstream_path or not (repository_id == upstream_path or repository_id.startswith(upstream_path + "/")):
+        raise ValueError("repository_id must match or refine the catalog's upstream model source")
     if not isinstance(revision, str) or not _COMMIT.fullmatch(revision):
         raise ValueError("revision must be an immutable 40-character lowercase Git commit SHA")
     if not isinstance(local_directory, str) or "\\" in local_directory:
