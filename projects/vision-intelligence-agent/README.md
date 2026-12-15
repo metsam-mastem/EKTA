@@ -65,3 +65,14 @@ The initial phone integration must use Android's system picker or explicit share
 Architecture and contract files are being staged on a feature branch. Runtime implementation, model execution, Android gallery integration, training, benchmarks, provider connectivity and security testing are NOT RUN.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [REQUIREMENTS.md](REQUIREMENTS.md), [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md), [ROADMAP.md](ROADMAP.md), [STATUS.md](STATUS.md), and [schemas/](schemas/).
+
+
+## Dropbox knowledge intake workstream
+
+A scoped Dropbox metadata-intake adapter is implemented on the open Draft PR #241 branch. It is not a general VIA media-processing runtime and does not yet download or analyze file bytes.
+
+- [Operational handoff](docs/dropbox-intake/OPERATIONAL_HANDOFF.md) — architecture, current evidence, exact blockers, next milestones and instructions for another model/engineer.
+- [Termux runbook (Persian)](docs/dropbox-intake/TERMUX_RUNBOOK_FA.md) — local OAuth setup, safe inventory/copy commands and required execution evidence.
+- Runtime: `../../runtime/ekta_runtime/dropbox_intake.py` (repository-relative path from this project directory).
+
+**Current Dropbox intake state:** metadata worker IMPLEMENTED; recorded CI PASS; live account scan NOT RUN; binary acquisition NOT IMPLEMENTED; extraction/indexing NOT RUN; human review NOT RECORDED; PR #241 OPEN / DRAFT / NOT MERGED. See the operational handoff for exact evidence and acceptance gates.
