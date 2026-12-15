@@ -13,7 +13,7 @@
 - [ ] Verify every internal and external link.
 
 ## Phase 2 — Curated knowledge corpus
-- [ ] Populate core concepts with stable EKTA IDs.
+- [x] Seed 17 foundational concepts with stable EKTA IDs; expand remaining corpus.
 - [ ] Create structured records for methods, tests, skills, sports, dietary patterns and equipment.
 - [ ] Add claim-level evidence and conflicting findings.
 - [ ] Add Persian-English terminology and sense-level lexical mapping.
@@ -22,9 +22,9 @@
 ## Phase 3 — Machine-readable integration
 - [ ] Reuse existing universal field and concept schemas.
 - [ ] Add typed relations only from the canonical EKTA relation registry.
-- [ ] Add source and evidence metadata to each record.
+- [x] Add source metadata to the initial 17 concept records; claim-level evidence and conflicting-findings records remain open.
 - [ ] Add schema, ID, reference and graph-integrity tests.
-- [ ] Add crosswalks to UKA-03, UKA-04, UKA-08, UKA-12 and UKA-18.
+- [x] Add a document-level crosswalk to UKA-03, UKA-04, UKA-08, UKA-12 and UKA-18; machine-readable universal field registry validation remains open.
 
 ## Phase 4 — Learning and applied practice
 - [ ] Create learning pathways for anatomy, movement, fitness, nutrition and sport science.
@@ -50,8 +50,8 @@
 7. Content coverage, source coverage, review coverage and implementation coverage remain separate metrics.
 
 ## Current verification
-- Documentation files authored on the feature branch.
-- Automated schema validation: NOT RUN.
-- Full repository test suite: NOT RUN.
+- 17 canonical concept files and the catalog have been authored on `feat/smpa-canonical-concepts-v1`.
+- Exact-head automated schema validation: NOT RUN until the branch CI completes.
+- Full repository test suite: NOT RUN until the branch CI completes.
 - Clinical/sports-science expert review: NOT RUN.
 - Runtime search/index integration: NOT RUN.
