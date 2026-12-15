@@ -1,7 +1,7 @@
 # Dropbox Knowledge Intake
 
 **Subsystem:** VIA — Vision Intelligence Agent  
-**Status:** PROPOSED — intake contract and processing design only  
+**Status:** METADATA WORKER IMPLEMENTED — live Dropbox acquisition NOT RUN  
 **Version:** 0.1.0
 
 This directory defines the Dropbox source-adapter boundary for authorized file discovery and knowledge extraction.
@@ -27,7 +27,7 @@ Original bytes, personal filenames, EXIF, OCR/transcripts, per-file inventory an
 
 ## Implementation status
 
-The schema and workflow are proposed. The metadata-only local inventory worker and fixture tests are implemented on the feature branch. Live Dropbox access, binary acquisition, media extractors, search index, visual/audio analysis and deletion gate remain NOT RUN or NOT IMPLEMENTED.
+The metadata-only local inventory worker, manifest schema and fixture tests are implemented on the feature branch. CI validation is pending after the latest runtime correction. Live Dropbox access, binary acquisition, media extractors, search index, visual/audio analysis and deletion gate remain NOT RUN or NOT IMPLEMENTED.
 
 ## Local inventory worker
 
@@ -50,7 +50,7 @@ python -m pip install -e .
 python -m ekta_runtime.dropbox_intake --max-pages 3 --export "$HOME/ekta-private/dropbox-manifest.jsonl"
 ```
 
-5. Run the same command without `--max-pages` to continue from the saved cursor until Dropbox reports completion. The default SQLite store is `~/.local/share/ekta/dropbox-intake.sqlite3`. Use `--restart` only when a new full snapshot is intended.
+5. Run the same command without `--max-pages` to continue from the saved cursor until Dropbox reports completion. The default SQLite store is `~/.local/share/ekta/dropbox-intake.sqlite3`. Use `--restart` only when a new full snapshot is intended. Restarting resets the scan cursor but does not erase previously stored object rows; use a new `--db` path for an isolated clean snapshot. The default store is cumulative and updates records by stable Dropbox file identity.
 
 The worker exits with code 2 for a partial scan and 3 for a blocked API request. It never writes the manifest into the repository. A short-lived token may expire; obtain a new token locally and rerun to resume from the stored cursor.
 
