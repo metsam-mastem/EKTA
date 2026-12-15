@@ -617,6 +617,9 @@ TSPA is an additive cross-disciplinary atlas for texture science, surface topogr
 - [Digital texture pipelines](docs/TEXTURE_PATTERN_ATLAS/DIGITAL_TEXTURE_PIPELINES.md)
 - [Research register](docs/TEXTURE_PATTERN_ATLAS/RESEARCH_REGISTER.md)
 - [Workplan and acceptance gates](docs/TEXTURE_PATTERN_ATLAS/WORKPLAN.md)
+- [Visual specimen library](docs/TEXTURE_PATTERN_ATLAS/VISUAL_SPECIMEN_LIBRARY.md)
+- [Visual asset gallery](docs/TEXTURE_PATTERN_ATLAS/gallery.html)
+- [Pattern catalogue and schema](docs/TEXTURE_PATTERN_ATLAS/PATTERN_CATALOG.csv) · [JSON Schema](docs/TEXTURE_PATTERN_ATLAS/schemas/pattern-record.schema.json)
 
 **Maturity:** initial documentation and taxonomy foundation. Registry crosswalk validation, evidence-backed corpus expansion and runtime integration remain staged work.
 
