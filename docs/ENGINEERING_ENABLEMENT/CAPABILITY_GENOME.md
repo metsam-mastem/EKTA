@@ -79,7 +79,11 @@ python -m unittest discover -s tests -p 'test_capability_genome.py' -v
 
 The test suite covers revision binding, deterministic output, missing source failure, unresolved dependencies, artifact resolution and JSON Schema conformance.
 
-## Validation record\n\nSee [Capability Genome Validation](CAPABILITY_GENOME_VALIDATION.md) for exact revisions, CI runs and generated snapshot. The validated feature-head artifact contained 139 nodes, 125 resolved edges and zero unresolved references.\n\n## Interpretation rules
+## Validation record
+
+See [Capability Genome Validation](CAPABILITY_GENOME_VALIDATION.md) for exact revisions, CI runs and generated snapshot. The validated feature-head artifact contained 139 nodes, 125 resolved edges and zero unresolved references.
+
+## Interpretation rules
 
 1. Registry presence is not runtime availability.
 2. Implementation declaration is not successful execution.
