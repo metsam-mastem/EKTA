@@ -222,9 +222,9 @@ Therefore:
 
 | Phase | Deliverable | Acceptance evidence | Current status |
 |---|---|---|---|
-| P0 | Contract, schema and privacy boundary | Schema validation and review | PROPOSED |
-| P1 | Dropbox inventory adapter and cursor ledger | Exhaustive listing test, pagination/restart tests | NOT RUN |
-| P2 | Local acquisition, hash and manifest store | Hash/revision/idempotency tests | NOT RUN |
+| P0 | Contract, schema and privacy boundary | Schema validation and review | IMPLEMENTED — schema CI PASS; policy review pending |
+| P1 | Dropbox inventory adapter and cursor ledger | Fixture tests for pagination/resume; live scan required | IMPLEMENTED — fixture CI PASS; live Dropbox scan NOT RUN |
+| P2 | Local acquisition, hash and manifest store | Hash/revision/idempotency tests | NOT IMPLEMENTED — inventory metadata only |
 | P3 | Modality extractors | Fixture-based parser/OCR/ASR/video tests | NOT RUN |
 | P4 | Classification and knowledge candidates | Taxonomy/evidence/graph validation | NOT RUN |
 | P5 | Private search, atlas and encyclopedia projections | Retrieval coverage and provenance tests | NOT RUN |
