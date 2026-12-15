@@ -34,6 +34,10 @@ jobs:
             echo "A submodule is missing, mismatched, or conflicted."
             exit 1
           fi
+      - name: Audit offline readiness without installing runtime dependencies
+        env:
+          PYTHONPATH: runtime
+        run: python -m ekta_runtime.cli --root . offline-audit --output build/offline-readiness.json
       - name: Install runtime and test dependencies
         run: python -m pip install -e ".[dev,instagram-mcp,security]"
       - name: Audit installed Python dependencies
@@ -116,5 +120,6 @@ jobs:
             build/knowledge-graph.json
             build/repository-analytics.json
             build/capability-genome.json
+            build/offline-readiness.json
           if-no-files-found: error
           retention-days: 14
