@@ -8,7 +8,7 @@ updated: 2026-12-15
 ---
 # Life Systems and Human Flourishing — Research Register
 
-**Register ID:** EKTA-RESEARCH-LIFE-0001  
+**Document ID:** EKTA-RESEARCH-LIFE-0001  
 **Revision:** 0.1.0  
 **Updated:** 2026-12-15  
 **Status:** RESEARCHED — initial source registration; no blanket endorsement.
