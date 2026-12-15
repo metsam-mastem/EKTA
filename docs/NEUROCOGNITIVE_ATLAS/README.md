@@ -120,3 +120,8 @@ AI-generated content remains a candidate until sourced and reviewed. Do not mark
 - Claims are traceable to sources, publication dates, methods and limitations.
 - Structural coverage, source coverage, content coverage and review coverage are reported separately.
 - No clinical advice or diagnosis is inferred from this educational atlas.
+
+
+## Scope and safety boundary
+
+This atlas is an educational knowledge map, not a diagnostic instrument, clinical guideline, or substitute for qualified medical or mental-health assessment. Claims about mechanisms, interventions, and outcomes must retain source-level evidence and population-specific limitations.
