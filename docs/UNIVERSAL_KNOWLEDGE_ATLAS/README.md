@@ -216,3 +216,10 @@ The [Systems Graph/Vector/Signal Atlas](../SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/REA
 ## 17. Specialist domain: Digital Competency Graph and Learning Paths
 
 The digital civilization package now includes a [Competency Graph Model](COMPETENCY_GRAPH_MODEL.md), a versioned [Framework Crosswalk](FRAMEWORK_CROSSWALK.md) updated for DigComp 3.0, and [Role-Based Learning Paths](ROLE_BASED_LEARNING_PATHS.md). These additions define 26 provisional competency nodes, a starter prerequisite network, evidence and assessment design, ten role profiles and six practical learning paths. All remain proposed pending outcome-level mapping and empirical validation.
+
+## Canonical relationship modeling
+
+- Use `## Relationships` only for typed edges whose target resolves to one canonical EKTA concept ID or canonical name.
+- Put runtime components, APIs, schedulers, measurements, policies and other implementation dependencies under `## Contextual dependencies`.
+- Put mappings to atlas, taxonomy and external framework fields under `## Atlas mappings` or `## Cross-domain mappings`; these are not concept-to-concept graph edges.
+- The semantic integrity validator fails on unresolved, ambiguous or self-referential concept edges. Do not silence a warning by inventing a concept ID.

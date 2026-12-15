@@ -42,7 +42,7 @@ Inputs: executable unit, configuration, dependencies, resource constraints, perm
 ## Interfaces and dependencies
 May depend on OS services, virtual machines, language runtimes, hardware drivers, storage, network, and external service APIs.
 
-## Relationships
+## Contextual dependencies
 - IS_A: execution environment (context-dependent)
 - USES: scheduler, resource manager, I/O interfaces
 - DEPENDS_ON: host platform

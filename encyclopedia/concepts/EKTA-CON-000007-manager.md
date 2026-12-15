@@ -30,7 +30,7 @@ Maintain an authoritative view of managed entities, accept requests, enforce pol
 ## Inputs and outputs
 Inputs: requests, resource inventory, policies, current state. Outputs: allocations, status, lifecycle actions, audit events, errors.
 
-## Relationships
+## Contextual dependencies
 - CONTROLS: managed resources or lifecycle
 - OBSERVES: managed state
 - USES: registry, policy, storage, scheduler (as needed)

@@ -36,7 +36,7 @@ A workflow instance is created from a definition. The runtime evaluates the curr
 ## Inputs and outputs
 Inputs: workflow definition, trigger/event, input payload, policies, resource limits. Outputs: task executions, state/history, events, results, errors, audit and telemetry data.
 
-## Relationships
+## Contextual dependencies
 - IS_A: Runtime
 - USES: Workflow Engine
 - SCHEDULES: Workflow Task

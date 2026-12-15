@@ -30,7 +30,7 @@ Collect eligible work, inspect constraints and resource state, rank/select candi
 ## Inputs and outputs
 Inputs: runnable work, priorities, deadlines, dependencies, resource availability, policy. Outputs: dispatch decisions, queues, preemption decisions, scheduling metrics.
 
-## Relationships
+## Contextual dependencies
 - SCHEDULES: task/process/work item
 - USES: queue and resource manager
 - OBSERVES: resource availability

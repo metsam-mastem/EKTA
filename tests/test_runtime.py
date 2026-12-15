@@ -50,7 +50,8 @@ class RuntimeRepositoryTests(unittest.TestCase):
         self.assertGreaterEqual(graph["summary"]["node_count"], 7)
         self.assertGreater(graph["summary"]["edge_count"], 0)
         self.assertTrue(any(edge["predicate"] == "IS_A" for edge in graph["edges"]))
-        self.assertTrue(any(edge["status"] != "resolved" for edge in graph["edges"]))
+        self.assertTrue(all(edge["status"] == "resolved" for edge in graph["edges"]))
+        self.assertEqual(graph["summary"]["unresolved_edge_count"], 0)
 
     def test_invalid_predicates_are_not_silently_accepted(self):
         source = ConceptRecord(

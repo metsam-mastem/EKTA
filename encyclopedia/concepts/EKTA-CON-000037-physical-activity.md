@@ -49,8 +49,13 @@ Acts as the broad exposure category from which exercise and many sport practices
 Skeletal-muscle contraction produces movement and increases energy expenditure above the relevant resting state; magnitude depends on task, intensity, duration and individual context.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000038
+- RELATED_TO: EKTA-CON-000039
+- RELATED_TO: EKTA-CON-000043
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Physical activity is not synonymous with exercise, fitness, sport or physical education. A person's activity can be insufficient relative to a guideline without being zero.

@@ -37,8 +37,12 @@ Supports assessment and research concerning under-fuelling, athlete health and p
 The construct is calculated from dietary energy intake minus exercise energy expenditure, normalized to fat-free mass and time; measurement uncertainty can be substantial.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000050
+- RELATED_TO: EKTA-CON-000051
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 Inputs are difficult to measure accurately in free-living settings. No single threshold should be treated as a universal diagnostic boundary for every person.

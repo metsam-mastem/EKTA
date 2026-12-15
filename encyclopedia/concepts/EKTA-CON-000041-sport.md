@@ -43,8 +43,13 @@ Connects physical performance with rules, culture, institutions, education, medi
 Sport practices coordinate participants, tasks, rules, equipment, spaces and evaluative systems; the exact mechanism is activity-specific.
 
 ## Relationships
-- RELATED_TO: Human Performance, Physical Education, Sport and Nutrition Atlas.
-- RELATED_TO: Universal Knowledge Atlas field family UKA-15.
+- RELATED_TO: EKTA-CON-000037
+- RELATED_TO: EKTA-CON-000040
+- RELATED_TO: EKTA-CON-000048
+
+## Atlas mappings
+- EKTA atlas: Human Performance, Physical Education, Sport and Nutrition Atlas.
+- UKA field mapping: UKA-15.
 
 ## Trade-offs and limitations
 No single definition covers every jurisdiction, tradition and emerging activity. Not every sport requires elite performance, and not every physical activity is sport.
