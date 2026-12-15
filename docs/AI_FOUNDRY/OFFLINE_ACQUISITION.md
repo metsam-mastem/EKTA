@@ -80,12 +80,14 @@ Native packages, GPU drivers, CUDA/ROCm, C/C++ toolchains and OS libraries need 
 
 ### 5. Generate and verify checksums
 
+The governed `acquire-model` command creates a SHA-256 manifest automatically. For a model directory imported by another approved method, create a manifest explicitly:
+
 ```bash
+python tools/ai_foundry/model_fetch.py hash-tree offline-bundle/models/<model-id> --output offline-bundle/manifests/<model-id>.sha256.json
 python tools/ai_foundry/model_fetch.py verify-bundle --root offline-bundle
-python tools/ai_foundry/model_fetch.py verify-bundle --root .
 ```
 
-Copy the entire bundle to an external drive. On the offline target, verify checksums before installation.
+Copy the entire bundle to an external drive. On the offline target, run `verify-bundle` again before installation.
 
 ### 6. Offline installation
 
