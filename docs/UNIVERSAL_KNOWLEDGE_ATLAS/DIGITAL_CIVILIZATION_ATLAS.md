@@ -85,7 +85,9 @@ Do not create a new canonical schema or IDs in this package without a separate s
 
 ### 4.1 DigComp
 
-The European Digital Competence Framework (DigComp) organizes citizen digital competence into five areas and 21 competences, with proficiency levels. Its five areas are:
+**Version correction (2026-12-15):** DigComp 3.0, the fifth edition published in 2025, is now the current European Commission JRC framework. It retains the overall five-area structure but revises competence wording and proficiency levels, adds new learning outcomes and integrates AI competence transversally. The 3.0 release includes more than 500 learning outcomes. The earlier DigComp 2.2 material must be retained as a versioned historical reference, not treated as the current specification. See the [versioned framework crosswalk](FRAMEWORK_CROSSWALK.md).
+
+The five broad competence areas remain:
 1. Information and data literacy.
 2. Communication and collaboration.
 3. Digital content creation.
@@ -315,21 +317,23 @@ Primary and institutional sources:
    Use: device, file, network, online information, communication and safety outcomes.
 5. ICDL Global — Information & Collaboration Essentials: https://icdl.org/digital-student/information-collaboration-essentials/  
    Use: information search/evaluation, digital footprint and collaboration outcomes.
-6. European Commission Joint Research Centre — DigComp: https://joint-research-centre.ec.europa.eu/digcomp_en  
-   Use: official framework authority and updates.
-7. Council of Europe — Digital Citizenship Education concept: https://www.coe.int/en/web/education/dce-concept  
+6. European Commission Joint Research Centre — DigComp 3.0 (fifth edition, 2025): https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30_en  
+   Use: current framework authority, revised proficiency descriptions, learning outcomes and transversal AI integration.
+7. European Commission JRC — DigComp 3.0 resources and structured data: https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30-resources_en  
+   Use: official editable and structured data resources; preserve source identifiers and reuse conditions.
+8. Council of Europe — Digital Citizenship Education concept: https://www.coe.int/en/web/education/dce-concept  
    Use: three umbrellas and ten domains.
-8. Council of Europe — Digital Citizenship Education Handbook: https://www.coe.int/en/web/education/-/digital-citizenship-education-handbook  
+9. Council of Europe — Digital Citizenship Education Handbook: https://www.coe.int/en/web/education/-/digital-citizenship-education-handbook  
    Use: domain explanations, educational practices and further references.
-9. Council of Europe — DCE Planner (2026): https://www.coe.int/en/web/education/-/new-isbn-publication-dce-planner-3  
+10. Council of Europe — DCE Planner (2026): https://www.coe.int/en/web/education/-/new-isbn-publication-dce-planner-3  
    Use: learning-outcome examples across age groups and ten domains.
-10. UNESCO — Media and Information Literacy: https://www.unesco.org/en/ami  
+11. UNESCO — Media and Information Literacy: https://www.unesco.org/en/ami  
     Use: institutional definition and policy context for critical, ethical information engagement.
-11. UNESCO — MIL Curriculum: https://www.unesco.org/mil4teachers/en/curriculum  
+12. UNESCO — MIL Curriculum: https://www.unesco.org/mil4teachers/en/curriculum  
     Use: curriculum modules, misinformation/disinformation, AI and digital citizenship.
-12. UNESCO — Media and information literate citizens (2021): https://www.unesco.org/en/articles/media-and-information-literate-citizens  
+13. UNESCO — Media and information literate citizens (2021): https://www.unesco.org/en/articles/media-and-information-literate-citizens  
     Use: comprehensive curriculum and competency framing; publication licensing is CC BY IGO as stated by UNESCO.
-13. Ro Mansell — The Information Society (LSE repository): https://eprints.lse.ac.uk/23743/2/The_Information_Society_Intro_vol1_%28LSERO%29.pdf  
+14. Ro Mansell — The Information Society (LSE repository): https://eprints.lse.ac.uk/23743/2/The_Information_Society_Intro_vol1_%28LSERO%29.pdf  
     Use: scholarly historical discussion of McLuhan, communication theory and the information society; notes earlier use of the phrase by Percy W. Lewis.
 
 Research limitations:
@@ -349,3 +353,12 @@ Research limitations:
 - Commercial demand validation: NOT RUN.
 
 All new records must use canonical EKTA IDs and existing schemas. Any schema, taxonomy or predicate change requires a separate reviewed change. Do not copy ICDL or third-party syllabus text wholesale; retain concise factual summaries, attribution and links, and review applicable reuse terms.
+
+
+## 16. Competency graph and role-based pathways
+
+The package now includes a [Digital Competency Graph model](COMPETENCY_GRAPH_MODEL.md) with 26 provisional competency nodes, prerequisite hypotheses, evidence artifacts and assessment protocol, plus [role-based learning paths](ROLE_BASED_LEARNING_PATHS.md) with ten role profiles, six practical learning paths, a draft rubric and a low-cost MVP specification. These are proposed models; outcome mapping, empirical validation and runtime integration remain NOT RUN.
+
+## 17. Current framework version note
+
+DigComp 3.0 is the current target for new mappings. DigComp 2.2 and earlier editions remain historical source versions. The Council of Europe DCE Planner (2026) provides 320 example learning outcomes across four age bands and ten domains. See [FRAMEWORK_CROSSWALK.md](FRAMEWORK_CROSSWALK.md) for versioned mapping rules and validation status.
