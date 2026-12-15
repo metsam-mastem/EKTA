@@ -99,6 +99,7 @@ This is a conceptual systems model, not a validated predictive equation. Outcome
 - [Health, recovery, injury and special populations](HEALTH_RECOVERY_AND_SAFETY.md)
 - [Technology, equipment and measurement](SPORT_TECHNOLOGY_AND_MEASUREMENT.md)
 - [Research methods and evidence register](RESEARCH_METHODS_AND_EVIDENCE.md)
+- [Canonical concept catalog (17 initial records)](CONCEPT_CATALOG.md)
 - [Source register](SOURCE_REGISTER.md)
 - [Implementation roadmap](ROADMAP.md)
 
@@ -110,10 +111,10 @@ Its engineering intersections include biomechanics, sensors, wearable systems, m
 
 ## 8. Maturity and known gaps
 
-**RESEARCHED:** domain boundaries, core taxonomy, initial evidence hierarchy and primary-source register.
+**RESEARCHED:** domain boundaries, core taxonomy, initial evidence hierarchy, primary-source register and 17 canonical concept seed records.
 
-**PROPOSED:** complete concept corpus, expert-reviewed clinical summaries, machine-readable field records, multilingual lexicon, practical learning pathways and runtime navigation.
+**PROPOSED:** expanded concept corpus, expert-reviewed clinical summaries, a machine-readable UKA field registry/crosswalk, multilingual lexical senses, practical learning pathways and runtime navigation.
 
-**NOT RUN:** automated schema validation for this new documentation package, full link checking, specialist review and runtime indexing.
+**NOT RUN:** validation of the current concept-seed branch, specialist review, full scientific evidence appraisal and runtime indexing. The existing repository CI must be checked against the exact new head.
 
 A branch, document or source register is not proof of clinical validation or exhaustive scientific coverage.
