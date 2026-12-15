@@ -6,7 +6,7 @@
 
 ## P0 — Preserve and complete the current package
 
-- [ ] Inspect PR #208 current head, changed files, review threads, mergeability and CI checks.
+- [ ] Inspect PR #227 current head, changed files, review threads, mergeability and CI checks.
 - [ ] Check internal Markdown links and verify all referenced parent paths still exist.
 - [ ] Verify WLE and ECA page-level source details; document access failures rather than guessing.
 - [ ] Audit existing HES source register and reuse its source ID convention.
