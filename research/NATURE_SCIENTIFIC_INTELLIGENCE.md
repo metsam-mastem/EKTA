@@ -151,15 +151,16 @@ The Nature Methods 2025 retrospective identifies multiplexed sequencing, multi-m
 
 The primary papers behind DEFND-seq, SUM-seq and UDA-seq have been identified and registered as EKTA-SRC-000013 through EKTA-SRC-000015. Their initial comparison is documented in [Nature Multimodal Single-Cell Methods](NATURE_MULTIMODAL_SINGLE_CELL_METHODS.md).
 
-Priority 1: extract full protocols, supplementary tables, exact performance metrics, data accessions and code versions from these primary papers.  
-Priority 2: map methods and tools in genomics, proteomics, imaging and neuroscience.  
-Priority 3: identify cross-domain engineering methods with reusable measurement, automation, data and computational techniques.
+Priority 1: extract full protocols, supplementary tables, exact performance metrics, data accessions and code versions from the single-cell sequencing papers.  
+Priority 2: extract and compare spatial multi-omics, 3D tissue profiling, mechano-transcriptomics and spatial foundation-model papers (EKTA-SRC-000016 through EKTA-SRC-000020). See [Nature Spatial Omics and Model Evaluation](NATURE_SPATIAL_OMICS_AND_MODEL_EVALUATION.md).  
+Priority 3: expand into proteomics, imaging probes, connectomics, protein interaction prediction and neuroscience methods.  
+Priority 4: identify cross-domain engineering patterns, with explicit baseline, resource, reproducibility and license controls.
 
 ## 13. Evidence state
 
 - Nature Portfolio editorial/reporting policies: RESEARCHED.
 - Nature Methods 2025 retrospective: RESEARCHED as editorial discovery source.
-- Primary-paper identity and initial method/data/code extraction for DEFND-seq, SUM-seq and UDA-seq: RESEARCHED.
+- Primary-paper identity and initial method/data/code extraction for DEFND-seq, SUM-seq, UDA-seq, Spatial-Mux-seq, Deep-STARmap/Deep-RIBOmap, spatial mechano-transcriptomics, Nicheformer, Novae and a perturbation-model baseline study: RESEARCHED.
 - Full supplementary extraction and quantitative metric normalization: NOT RUN.
 - Schema compatibility validation: NOT RUN.
 - Automated Nature feed or API integration: NOT RUN.
