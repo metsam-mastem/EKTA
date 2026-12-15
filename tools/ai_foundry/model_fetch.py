@@ -257,6 +257,14 @@ def acquire_model(lock_path: Path, model_id: str, bundle_root: Path, hf_executab
     if requested_root.is_symlink():
         raise ValueError("bundle root cannot be a symlink")
     root = requested_root.resolve()
+    models_dir = root / "models"
+    manifests_dir = root / "manifests"
+    if models_dir.is_symlink() or manifests_dir.is_symlink():
+        raise ValueError("models and manifests directories cannot be symlinks")
+    if models_dir.exists() and not models_dir.is_dir():
+        raise ValueError("models path is not a directory")
+    if manifests_dir.exists() and not manifests_dir.is_dir():
+        raise ValueError("manifests path is not a directory")
     target = root / item["local_directory"]
     if target.exists() or target.is_symlink():
         raise FileExistsError(f"refusing to overwrite model directory: {target}")
