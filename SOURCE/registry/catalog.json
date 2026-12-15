@@ -13,10 +13,11 @@
       "version": null,
       "commit": null,
       "license": {
-        "code": "UNVERIFIED",
+        "code": "GNU GPL v3 (LICENSE file; confirm exact SPDX expression during release review)",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
-        "documentation": "UNVERIFIED"
+        "documentation": "UNVERIFIED",
+        "spdx_id": null
       },
       "acquisition_mode": "METADATA_ONLY",
       "offline_state": "METADATA_ONLY",
@@ -29,7 +30,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-15"
     },
     {
       "id": "invokeai",
@@ -1391,10 +1392,11 @@
       "version": null,
       "commit": null,
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
-        "documentation": "UNVERIFIED"
+        "documentation": "UNVERIFIED",
+        "spdx_id": "MIT"
       },
       "acquisition_mode": "METADATA_ONLY",
       "offline_state": "METADATA_ONLY",
@@ -1407,7 +1409,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-15"
     },
     {
       "id": "blorple-android",
@@ -1417,10 +1419,11 @@
       "version": null,
       "commit": null,
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
-        "documentation": "UNVERIFIED"
+        "documentation": "UNVERIFIED",
+        "spdx_id": "MIT"
       },
       "acquisition_mode": "METADATA_ONLY",
       "offline_state": "METADATA_ONLY",
@@ -1433,7 +1436,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-15"
     },
     {
       "id": "comfyui-manager",
