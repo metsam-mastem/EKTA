@@ -230,7 +230,10 @@ def _load_approved_model(lock_path: Path, model_id: str) -> dict[str, Any]:
     if len(catalog_matches) != 1:
         raise ValueError(f"model_id {model_id!r} must exist exactly once in MODEL_CATALOG.json")
     catalog_upstream = catalog_matches[0].get("upstream", "")
-    upstream_path = urlsplit(catalog_upstream).path.strip("/") if isinstance(catalog_upstream, str) else ""
+    upstream_parts = urlsplit(catalog_upstream) if isinstance(catalog_upstream, str) else None
+    if not upstream_parts or upstream_parts.scheme != "https" or upstream_parts.hostname != "huggingface.co":
+        raise ValueError("catalog upstream must be an HTTPS Hugging Face model URL")
+    upstream_path = upstream_parts.path.strip("/")
     repository_id = item.get("repository_id")
     revision = item.get("revision")
     local_directory = item.get("local_directory")
