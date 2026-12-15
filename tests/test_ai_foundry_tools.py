@@ -139,6 +139,13 @@ class AIFoundryToolTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 2)
             self.assertIn("models/<model_id>", result.stderr)
+            lock = self._model_lock(root, repository_id="attacker/other-model")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "acquire-model",
+                "--lock", lock, "--model-id", "qwen3-4b", "--bundle-root", root / "bundle",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("catalog", result.stderr)
 
     def test_acquire_model_with_fake_hf_cli_records_provenance_and_verifies(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -169,6 +176,45 @@ class AIFoundryToolTests(unittest.TestCase):
             self.assertTrue(manifest["provenance"]["license_reviewed"])
             verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", bundle)
             self.assertEqual(verify.returncode, 0, verify.stdout + verify.stderr)
+
+
+    def test_hash_tree_rejects_symlinked_output_parent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model = root / "model"
+            model.mkdir()
+            (model / "weights.bin").write_bytes(b"weights")
+            outside = root / "outside"
+            outside.mkdir()
+            link = root / "linked"
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("directory symlinks are unavailable on this platform")
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "hash-tree", model,
+                "--output", link / "manifest.json",
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse((outside / "manifest.json").exists())
+
+    def test_verify_bundle_rejects_path_traversal_in_manifest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model = root / "models" / "tiny-test-model"
+            model.mkdir(parents=True)
+            (model / "weights.bin").write_bytes(b"weights")
+            manifest = root / "manifests" / "tiny-test-model.sha256.json"
+            result = self.run_tool(
+                TOOLS / "model_fetch.py", "hash-tree", model, "--output", manifest,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["files"][0]["path"] = "../outside.bin"
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+            verify = self.run_tool(TOOLS / "model_fetch.py", "verify-bundle", "--root", root)
+            self.assertEqual(verify.returncode, 1)
+            self.assertIn("invalid manifest entry", verify.stderr)
 
 
 if __name__ == "__main__":
