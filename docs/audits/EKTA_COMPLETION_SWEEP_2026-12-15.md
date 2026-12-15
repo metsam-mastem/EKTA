@@ -87,3 +87,16 @@ The following are explicitly **not deletion targets**:
 5. Complete security, license/provenance, offline packaging, restore and governed publishing gates before any production/commercial readiness claim.
 
 **Status vocabulary:** `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`, `PROPOSED`. Documentation presence is not runtime proof.
+
+
+## Addendum — branch governance and PR refresh
+
+A fresh GitHub branch metadata read during this sweep reported:
+- `main.protected = false`;
+- `protection.enabled = false`;
+- required status-check contexts are empty;
+- the repository rulesets collection returned an empty list.
+
+The direct branch-protection detail endpoint returned HTTP 403 to the connected integration, so this is not a full settings-page inspection. The available branch metadata nevertheless indicates that classic branch protection is not active and no repository rulesets were returned. This is a **HIGH governance gap**. Configure the effective rules in GitHub Settings: require PRs, require the EKTA validation check on the latest head, dismiss stale approvals, and restrict force-push and branch deletion. Verify the resulting effective settings after saving. The connected GitHub action set does not expose a branch-protection mutation operation, so this sweep cannot safely change that setting.
+
+The new completion/security change is tracked in [PR #245](https://github.com/metsam-mastem/EKTA/pull/245), currently awaiting exact-head CI. PRs #241 and #244 remain untouched. The security policy does not assert that GitHub private vulnerability reporting is enabled; verify that separately in repository Security settings.
