@@ -112,3 +112,36 @@ The global EKTA identifier/reference scan is now implemented and CI-gated on the
 - Current tree: 425 blobs; 335 added, 0 removed, 17 modified, 73 unchanged; 102 commits ahead / 0 behind vs baseline.
 - PR #7 remains blocked by the known `EKTA-CON-000008` collision; its branch is 3 ahead / 102 behind. PR #25 remains blocked by licensing/ownership review; its branch is 13 ahead / 101 behind.
 - The global EKTA identifier/reference scan is no longer an open task. Domain-specific validators remain responsible for EID, UPDS, orchestration and organization namespaces. Recovery/backup drills, production threat model and repository license decision remain OPEN / NOT RUN.
+
+
+---
+
+## Current issue and PR status overlay — 2026-12-15
+
+This overlay supersedes earlier issue/PR snapshots above where they conflict. Historical issue descriptions and audit findings remain preserved.
+
+### Open issues
+| Issue | Current status | Closure condition |
+|---|---|---|
+| #14 VEL v0.2 meta-model | OPEN / PARTIAL | Extension/profile contract, diff/patch semantics, conformance fixtures and compatibility tests |
+| #15 VEL canvas | OPEN / NOT IMPLEMENTED | Canonical JSON editing UI, typed ports, round-trip and usability tests |
+| #16 VEL physical card kit | OPEN / PROPOSAL ONLY | Printable kit, QR identity pilot and measured scan report |
+| #17 VEL adapters | OPEN / RESEARCH ONLY | Compatibility matrices, loss reports, version/license records and round-trip examples |
+| #18 VEL program board | OPEN / COORDINATION | Close only after #14–#17 have evidence-based dispositions |
+| #69 EKTA Universe Phase 0–1 | OPEN / PARTIAL | Clean-clone recovery, restore drill, coverage metrics and governed publish lifecycle |
+| #156 Universal LocalOS 0.2 | OPEN / NOT IMPLEMENTED | IndexedDB adapter/migration, atomic restore, integrity/quota tests and browser validation |
+| #214 Concept archive recovery | OPEN / BLOCKED | Original files, hash verification, collision review, provenance/license and intake CI |
+| #235 Main branch protection | OPEN / ADMIN ACTION | Enable and verify PR-only changes, exact-head CI, stale-approval dismissal and force-push/deletion restrictions |
+
+### Current open pull requests
+- **#241:** Draft Dropbox knowledge intake and retention contract. Leave untouched until its design and security review are complete.
+- **#244:** Offline dependency inventory. It is not a complete lockfile or offline distribution; leave untouched while active.
+
+### Closed/superseded tracking
+- **#246:** CLOSED as duplicate of #235; #235 is the canonical branch-protection tracker.
+- **#217:** CLOSED as completed after atlas reconciliation.
+- **PR #7:** CLOSED without merge; missing archive source is tracked by #214.
+- **PR #25:** CLOSED without merge; superseded by merged PR #92; license/ownership restrictions remain.
+- **PRs #245, #247, #248:** MERGED after exact-head CI success; see the active-work register and completion audit for SHAs and workflow runs.
+
+Do not close an issue merely because documentation or a proposal exists. Require its stated acceptance evidence.

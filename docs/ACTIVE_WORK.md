@@ -207,3 +207,43 @@ Full recursive Git Trees census: baseline `c5868113` 90 tracked file blobs; snap
 - Practical coverage now includes technique families, material/tool classes, workshop capability and safety boundaries, creative system patterns, and curriculum/assessment architecture.
 - These are taxonomy and method maps, not exhaustive step-by-step procedures, certified safety instructions, fully populated material datasets or empirically validated curriculum.
 - Validation must be run on the final PR head; no merge is claimed for this increment.
+
+
+---
+
+## Current-state overlay — 2026-12-15T17:27Z
+
+This overlay supersedes earlier snapshots above wherever they conflict. Earlier entries remain historical evidence and are not current PR state.
+
+**Main baseline:** `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8`  
+**Main CI:** [run 49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308) — IN PROGRESS at snapshot time; do not claim PASS until completed/success.
+
+### Current pull requests
+- **#241 — VIA Dropbox knowledge intake:** OPEN / Draft; preserved and not modified in this sweep.
+- **#244 — machine-readable offline dependency policy:** OPEN; preserved and not modified. Its status is inventory-only, not a completed offline lockfile or distribution.
+- **#245 — security reporting policy and completion audit:** MERGED; exact-head CI run 49600743619 passed on `d322dcfb50948b4f93921ffe5fadfb54dea219b0`; merge commit `6bbec0d3a894a669c9ce69478bd1bdfdf6262b2d`.
+- **#247 — repository-intelligence output safety:** MERGED; exact-head CI run 49601604711 passed on `a415ca492a933b58e222e83c2b1221f383292ca8`; merge commit `0f07fa28013d087829cd327fea8ec6519e9c0a17`.
+- **#248 — VEL status reconciliation:** MERGED; exact-head CI run 49602361686 passed on `67c7fdfce17efec8bc11f6f718fbdff046467155`; merge commit `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8`.
+
+### Corrected historical blockers
+- PR #7 is CLOSED without merge; issue #214 remains BLOCKED until all original archive files and hashes are supplied. Do not reconstruct missing source from filenames or hashes.
+- PR #25 is CLOSED without merge and superseded by merged PR #92. The 3DCAP submodule-only boundary remains; upstream license/ownership review is unresolved.
+- Issue #217 is CLOSED as completed after the atlas reconciliation.
+- Issue #246 is CLOSED as a duplicate; issue #235 is the canonical branch-protection tracker.
+
+### Open work and verified boundaries
+- **#214:** missing concept archive originals; BLOCKED.
+- **#235:** main branch protection is disabled in available branch metadata; administrator settings action required.
+- **#69:** EKTA Universe Phase 0–1 remains open; clean-clone recovery, independent restore drill, coverage measurement and governed publication lifecycle are not complete.
+- **#156:** Universal LocalOS v0.1 MVP exists; v0.2 IndexedDB/atomic-restore/integrity work remains open.
+- **#14–#18:** VEL v0.1 foundation is integrated and CI-validated; v0.2 meta-model, canvas, physical kit and external adapters remain open.
+- Search and graph remain selective projections, not repository-wide semantic search or a complete ontology.
+- No production/SaaS authorization, tenant-isolation, independent backup/restore, physical-device, or legal redistribution certification is claimed.
+
+### Deletion register
+No source files, canonical records, IDs, branches, tags or submodules were deleted in this sweep. Closed historical PR branches were retained to preserve provenance; no deletion candidate met the evidence threshold.
+
+
+### Post-snapshot CI confirmation — 2026-12-15T17:29Z
+
+Main SHA `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8` subsequently completed [workflow run 49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308) with conclusion **SUCCESS**. This supersedes the pending state captured at 17:27Z above.
