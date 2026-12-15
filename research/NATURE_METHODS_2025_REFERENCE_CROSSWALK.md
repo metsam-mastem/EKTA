@@ -24,10 +24,14 @@ This crosswalk maps all 20 numbered primary references cited by the editorial to
 | 14 | EKTA-SRC-000029 | A highly stable monomeric red fluorescent protein for advanced microscopy (mScarlet3-H) | [10.1038/s41592-025-02676-5](https://doi.org/10.1038/s41592-025-02676-5) | [record](sources/EKTA-SRC-000029-mscarlet3-h-red-fluorescent-protein.md) |
 | 15 | EKTA-SRC-000032 | A highly photostable monomeric red fluorescent protein for dual-color 3D STED and time-lapse 3D SIM imaging (mScarlet3-S2) | [10.1038/s41592-025-02962-2](https://doi.org/10.1038/s41592-025-02962-2) | [record](sources/EKTA-SRC-000032-mscarlet3-s2-fluorescent-protein.md) |
 | 16 | EKTA-SRC-000025 | A palette of bridged bicycle-strengthened fluorophores (BriDyes) | [10.1038/s41592-025-02693-4](https://doi.org/10.1038/s41592-025-02693-4) | [record](sources/EKTA-SRC-000025-bridged-fluorophores.md) |
-| 17 | EKTA-SRC-000031 | Live imaging of the extracellular matrix with a glycan-binding fluorophore (Rhobo6) | [10.1038/s41592-024-02590-2](https://doi.org/10.1038/s41592-024-02590-2) | [record](sources/EKTA-SRC-000031-rhobo6-extracellular-matrix-imaging.md) |
-| 18 | EKTA-SRC-000026 | CarboTag: a modular approach for live and functional imaging of plant cell walls | [10.1038/s41592-025-02677-4](https://doi.org/10.1038/s41592-025-02677-4) | [record](sources/EKTA-SRC-000026-carbotag-plant-cell-wall-imaging.md) |
+| 17 | EKTA-SRC-000026 | CarboTag: a modular approach for live and functional imaging of plant cell walls (Besten et al.) | [10.1038/s41592-025-02677-4](https://doi.org/10.1038/s41592-025-02677-4) | [record](sources/EKTA-SRC-000026-carbotag-plant-cell-wall-imaging.md) |
+| 18 | EKTA-SRC-000031 | Live imaging of the extracellular matrix with a glycan-binding fluorophore (Rhobo6; Fiore et al.) | [10.1038/s41592-024-02590-2](https://doi.org/10.1038/s41592-024-02590-2) | [record](sources/EKTA-SRC-000031-rhobo6-extracellular-matrix-imaging.md) |
 | 19 | EKTA-SRC-000027 | Nondestructive X-ray tomography of brain tissue ultrastructure | [10.1038/s41592-025-02891-0](https://doi.org/10.1038/s41592-025-02891-0) | [record](sources/EKTA-SRC-000027-xray-tomography-brain-connectomics.md) |
 | 20 | EKTA-SRC-000028 | Benchmarking methods for mapping functional connectivity in the brain | [10.1038/s41592-025-02704-4](https://doi.org/10.1038/s41592-025-02704-4) | [record](sources/EKTA-SRC-000028-functional-connectivity-statistics-benchmark.md) |
+
+## Editorial cross-reference discrepancy
+
+The prose paragraph describing boronic-acid dyes appears to cite mammalian ECM labeling as reference 17 and plant cell-wall labeling as reference 18. The editorial's numbered bibliography lists Besten et al. (CarboTag, plant cell wall) as reference 17 and Fiore et al. (Rhobo6, mammalian ECM) as reference 18. This crosswalk follows the numbered bibliography and preserves both source records without silently correcting the publisher's prose.
 
 ## Coverage check
 
