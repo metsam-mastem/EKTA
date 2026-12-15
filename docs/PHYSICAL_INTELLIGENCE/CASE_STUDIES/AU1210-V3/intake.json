@@ -1,0 +1,31 @@
+{
+  "case_id": "EKTA-PI-CASE-AU1210-V3-0001",
+  "object_class": "electronics.led_lighting_pcb",
+  "status": "AMBIGUOUS",
+  "observations": {
+    "markings": ["AU1210 V3", "2.7K", "6.8"],
+    "led_count": 40,
+    "led_layout": "5x8",
+    "visible_components": ["green_film_component", "electrolytic_capacitor", "axial_resistor", "black_round_rectifier_candidate", "two_position_screw_terminal"],
+    "board_sides": ["component_side", "copper_side"],
+    "copper_pattern": "serpentine_appears_visible_but_untraced"
+  },
+  "candidate_evidence": [],
+  "known_unknowns": [
+    "manufacturer",
+    "product_model",
+    "pcb_revision_equivalence",
+    "film_capacitor_value_and_safety_class",
+    "electrolytic_voltage_rating",
+    "rectifier_part_number",
+    "exact_netlist",
+    "input_voltage",
+    "output_voltage_and_current",
+    "isolation_and_safety_certification"
+  ],
+  "safety": {
+    "assume_mains_referenced": true,
+    "powered_testing_allowed": false,
+    "reason": "Topology and galvanic isolation have not been established."
+  }
+}
