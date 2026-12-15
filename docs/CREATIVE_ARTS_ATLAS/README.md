@@ -1,8 +1,8 @@
 # EKTA Creative Arts & Engineering Atlas (CAEA)
 
 **Document ID:** EKTA-DOM-CAEA-0001  
-**Revision:** 0.3.0  
-**Status:** PROPOSED — expanded domain architecture and research baseline  
+**Revision:** 0.4.0  
+**Status:** PROPOSED — expanded domain architecture, practical methods and research baseline  
 **Canonical repository:** https://github.com/metsam-mastem/EKTA  
 **Parent knowledge framework:** Universal Knowledge Atlas (UKA), field UKA-06  
 **Scope:** Fine arts, applied arts, design, craft, digital/new media arts, creative theory, artistic research, mathematical foundations, materials, methods, practice and production.
