@@ -1,0 +1,13 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"EKTA Media Foundry Project","type":"object",
+ "required":["schema_version","project_id","name","assets","timeline","canvas","frame_rate","rights"],
+ "properties":{
+  "schema_version":{"const":"1.0"},"project_id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1},
+  "canvas":{"type":"object","required":["width","height"],"properties":{"width":{"type":"integer","minimum":2},"height":{"type":"integer","minimum":2}}},
+  "frame_rate":{"type":"object","required":["numerator","denominator"],"properties":{"numerator":{"type":"integer","minimum":1},"denominator":{"type":"integer","minimum":1}}},
+  "assets":{"type":"array","items":{"type":"object","required":["asset_id","kind","path","sha256","size_bytes","rights_status"],"properties":{"asset_id":{"type":"string"},"kind":{"enum":["image","video","audio","document","model3d"]},"path":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"size_bytes":{"type":"integer","minimum":0},"rights_status":{"type":"string"}}}},
+  "timeline":{"type":"object","required":["video_clips"],"properties":{"video_clips":{"type":"array","items":{"type":"object","required":["asset_id","duration"],"properties":{"asset_id":{"type":"string"},"duration":{"type":"number","exclusiveMinimum":0},"in_point":{"type":"number","minimum":0}}}}}},
+  "rights":{"type":"object","required":["status"],"properties":{"status":{"type":"string"},"notes":{"type":"string"}}}
+ },"additionalProperties":false
+}
