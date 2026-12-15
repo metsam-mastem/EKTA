@@ -43,6 +43,10 @@ The repository is **not evidenced as ready for unrestricted public/commercial di
 - Decision: **keep blocked from canonical promotion** until all original records are supplied, SHA-256 verified, taxonomy/schema/provenance/license checked, and duplicate IDs/relationships resolved.
 - Do not infer missing archive contents from the manifest.
 
+## Additional repository governance finding
+
+| EKTA-AUD-010 | High | Default branch protection is not enabled. | GitHub branch metadata for `main` reported `protected: false`; ruleset configuration was not independently inspected. | Enable branch protection/rulesets requiring PR review, exact-head CI checks, stale approval dismissal and restricted force-push/deletion; verify effective rules after configuration. |
+
 ## Verified CI evidence
 
 Workflow run `49559517070` reports `completed / success` at head SHA `0cc04b2b8653cfcb8e4b6945d653b163a154dbfb`. The job includes dependency audit, documentation validation, schema/registry validators, runtime tests, integration/adapter tests, explorer checks, graph export and analytics generation.
