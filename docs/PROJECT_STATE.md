@@ -80,3 +80,8 @@ This overlay supersedes the 2026-12-02 snapshot above wherever it conflicts; the
 - **Not certified:** repository-wide semantic search/graph completeness, clean-clone recovery, independent backup/restore, production authentication/tenant isolation, offline distribution, hardware/device operation and third-party redistribution rights.
 
 See [Completion Sweep](audits/EKTA_COMPLETION_SWEEP_2026-12-15.md), [Operational Continuity](operations/CONTINUITY_AND_RELEASE_STATUS_2026-12-15.md), and [Active Work Register](ACTIVE_WORK.md) for the current blockers and exact-SHA evidence.
+
+
+### Post-snapshot CI confirmation — 2026-12-15
+
+The current-state overlay's main SHA `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8` subsequently passed [EKTA workflow run 49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308). The result is bound to that exact SHA; later commits require their own validation.
