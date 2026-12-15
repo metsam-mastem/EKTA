@@ -17,7 +17,7 @@ This is not a second media archive, source registry, taxonomy, knowledge graph o
 ## Files
 
 - DROPBOX_INTAKE_SPEC.md — processing, provenance, privacy, extraction and retention contract.
-- schemas/dropbox-source-object.schema.json — private intake-manifest record schema.
+- schemas/dropbox-source-object.schema.json — private intake-manifest record schema.\n- runtime/ekta_runtime/dropbox_intake.py — resumable metadata-only Dropbox inventory worker.\n- tests/test_via_dropbox_intake.py — fixture tests for schema conformity, pagination resume and private JSONL export.
 
 ## Storage boundary
 
@@ -26,3 +26,35 @@ Original bytes, personal filenames, EXIF, OCR/transcripts, per-file inventory an
 ## Implementation status
 
 The schema and workflow are proposed. A local Dropbox acquisition worker, media extractors, persistence, search index, visual/audio analysis, deletion gate and end-to-end tests are NOT IMPLEMENTED / NOT RUN.
+
+## Local inventory worker
+
+The worker uses only Python's standard library plus the repository's existing runtime dependencies. It reads Dropbox metadata and writes the private inventory to SQLite; it does not download file bytes or perform OCR, transcription, or model analysis.
+
+1. Create a Dropbox developer app with the minimum `files.metadata.read` scope for inventory-only access.
+2. Generate an access token locally. Do not paste it into ChatGPT, source files, shell scripts, logs, or Git.
+3. In a local shell, enter the token without echoing it:
+
+```bash
+read -rsp "Dropbox access token: " DROPBOX_ACCESS_TOKEN
+echo
+export DROPBOX_ACCESS_TOKEN
+```
+
+4. Install EKTA runtime in the local checkout and run a bounded first scan:
+
+```bash
+python -m pip install -e .
+python -m ekta_runtime.dropbox_intake --max-pages 3 --export "$HOME/ekta-private/dropbox-manifest.jsonl"
+```
+
+5. Run the same command without `--max-pages` to continue from the saved cursor until Dropbox reports completion. The default SQLite store is `~/.local/share/ekta/dropbox-intake.sqlite3`. Use `--restart` only when a new full snapshot is intended.
+
+The worker exits with code 2 for a partial scan and 3 for a blocked API request. It never writes the manifest into the repository. A short-lived token may expire; obtain a new token locally and rerun to resume from the stored cursor.
+
+## Current implementation boundary
+
+- Metadata inventory, cursor persistence, deterministic intake IDs, local SQLite storage, and JSONL export: implemented; fixture tests added.
+- Live Dropbox scan through this new worker: not run; requires a locally provisioned token.
+- Content acquisition, SHA-256 verification, OCR/VLM, video frames, ASR, classification and knowledge graph creation: not implemented by this worker.
+- Deletion eligibility: not evaluated; default retention is `RETAIN`.
