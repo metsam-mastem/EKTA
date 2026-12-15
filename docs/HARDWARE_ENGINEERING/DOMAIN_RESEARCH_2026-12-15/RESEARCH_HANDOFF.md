@@ -2,10 +2,10 @@
 
 **Record:** EKTA-HES-RESEARCH-2026-12-15  
 **Repository:** https://github.com/metsam-mastem/EKTA  
-**Current PR:** https://github.com/metsam-mastem/EKTA/pull/209  
+**Current PR:** https://github.com/metsam-mastem/EKTA/pull/227  
 **Branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
 **Baseline main SHA:** `cfa06e68c5f7d77c41300f2c6cbcff3a324b5f94`  
-**Current research head at handoff creation:** see PR #209 for the current branch head.  
+**Current research head at handoff creation:** see PR #227 for the current branch head.  
 **Last recorded activity:** 2026-12-15
 
 ## 1. Purpose
@@ -21,7 +21,7 @@ This file is the durable continuation entry point. A future contributor or agent
 5. Read [TOOLCHAIN_LANDSCAPE.md](TOOLCHAIN_LANDSCAPE.md).
 6. Read [SOURCE_INGESTION_PROTOCOL.md](SOURCE_INGESTION_PROTOCOL.md).
 7. Read [RESEARCH_BACKLOG.md](RESEARCH_BACKLOG.md).
-8. Inspect current PR #208, branch head, CI checks and open review threads before making changes.
+8. Inspect current PR #227, branch head, CI checks and open review threads before making changes.
 9. Inspect existing EKTA parent structures before adding new records. Reuse existing identifiers and schemas; do not create duplicate atlases or parallel ID systems.
 
 ## 3. Current deliverables
@@ -55,11 +55,11 @@ The initial PR creates an additive research package under this directory. It inc
 git clone https://github.com/metsam-mastem/EKTA.git
 cd EKTA
 git fetch origin
-git switch research/electronics-robotics-mechatronics-atlas-2026-12-15
+git switch research/electronics-robotics-mechatronics-handoff-2026-12-15
 git status --short --branch
 ```
 
-If the branch is already merged or removed, inspect PR #208 and use the merged commit or current main branch instead. Never force-push or reset shared work without a reviewed recovery plan.
+If the branch is already merged or removed, inspect PR #227 and use the merged commit or current main branch instead. Never force-push or reset shared work without a reviewed recovery plan.
 
 ## 7. Completion definition
 
