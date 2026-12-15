@@ -1,0 +1,1336 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "ekta.source.catalog",
+  "generated_at": "2026-12-15",
+  "status": "candidate_inventory",
+  "notice": "Candidates are discovery targets only. Versions, exact artifact URLs, checksums, license compatibility, maintenance and offline execution have not been verified by this catalog.",
+  "resources": [
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "generative.image_video_audio",
+      "upstream_url": "https://github.com/comfyanonymous/ComfyUI",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "invokeai",
+      "name": "InvokeAI",
+      "category": "generative.image",
+      "upstream_url": "https://github.com/invoke-ai/InvokeAI",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "stable-diffusion-webui",
+      "name": "AUTOMATIC1111 Stable Diffusion WebUI",
+      "category": "generative.image",
+      "upstream_url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "diffusers",
+      "name": "Hugging Face Diffusers",
+      "category": "generative.image_audio_video",
+      "upstream_url": "https://github.com/huggingface/diffusers",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "llama.cpp",
+      "name": "llama.cpp",
+      "category": "inference.llm_multimodal",
+      "upstream_url": "https://github.com/ggml-org/llama.cpp",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "inference.local_model_runtime",
+      "upstream_url": "https://github.com/ollama/ollama",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "inference.llm_serving",
+      "upstream_url": "https://github.com/vllm-project/vllm",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mlx",
+      "name": "MLX",
+      "category": "inference.apple_silicon",
+      "upstream_url": "https://github.com/ml-explore/mlx",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "onnxruntime",
+      "name": "ONNX Runtime",
+      "category": "inference.cross_platform",
+      "upstream_url": "https://github.com/microsoft/onnxruntime",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "executorch",
+      "name": "ExecuTorch",
+      "category": "inference.edge_mobile",
+      "upstream_url": "https://github.com/pytorch/executorch",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "transformers",
+      "name": "Hugging Face Transformers",
+      "category": "models.llm_vision_audio",
+      "upstream_url": "https://github.com/huggingface/transformers",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "sentence-transformers",
+      "name": "Sentence Transformers",
+      "category": "models.embedding",
+      "upstream_url": "https://github.com/UKPLab/sentence-transformers",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "whisper",
+      "name": "Whisper",
+      "category": "models.speech_asr",
+      "upstream_url": "https://github.com/openai/whisper",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "category": "audio.speech_asr",
+      "upstream_url": "https://github.com/SYSTRAN/faster-whisper",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "piper",
+      "name": "Piper",
+      "category": "audio.tts",
+      "upstream_url": "https://github.com/rhasspy/piper",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro",
+      "category": "audio.tts",
+      "upstream_url": "https://github.com/hexgrad/kokoro",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "audiocraft",
+      "name": "AudioCraft",
+      "category": "generative.audio_music",
+      "upstream_url": "https://github.com/facebookresearch/audiocraft",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ace-step",
+      "name": "ACE-Step",
+      "category": "generative.music",
+      "upstream_url": "https://github.com/ace-step/ACE-Step",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ltx-video",
+      "name": "LTX-Video",
+      "category": "generative.video",
+      "upstream_url": "https://github.com/Lightricks/LTX-Video",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "wan",
+      "name": "Wan",
+      "category": "generative.video",
+      "upstream_url": "https://github.com/Wan-Video/Wan2.1",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "open-sora",
+      "name": "Open-Sora",
+      "category": "generative.video",
+      "upstream_url": "https://github.com/hpcaitech/Open-Sora",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "generative.3d_content",
+      "upstream_url": "https://github.com/blender/blender",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "tripo-sr",
+      "name": "TripoSR",
+      "category": "generative.3d_reconstruction",
+      "upstream_url": "https://github.com/VAST-AI-Research/TripoSR",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "instant-ngp",
+      "name": "Instant-NGP",
+      "category": "generative.3d_reconstruction",
+      "upstream_url": "https://github.com/NVlabs/instant-ngp",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "category": "agents.orchestration",
+      "upstream_url": "https://github.com/langchain-ai/langgraph",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "autogen",
+      "name": "AutoGen",
+      "category": "agents.multi_agent",
+      "upstream_url": "https://github.com/microsoft/autogen",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "crewai",
+      "name": "CrewAI",
+      "category": "agents.multi_agent",
+      "upstream_url": "https://github.com/crewAIInc/crewAI",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "automation.workflow",
+      "upstream_url": "https://github.com/n8n-io/n8n",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mcp-python",
+      "name": "MCP Python SDK",
+      "category": "agents.mcp",
+      "upstream_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "category": "interface.local_ai",
+      "upstream_url": "https://github.com/open-webui/open-webui",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ros2",
+      "name": "ROS 2",
+      "category": "robotics.middleware",
+      "upstream_url": "https://github.com/ros2/ros2",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "moveit2",
+      "name": "MoveIt 2",
+      "category": "robotics.motion_planning",
+      "upstream_url": "https://github.com/moveit/moveit2",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "gazebo",
+      "name": "Gazebo",
+      "category": "robotics.simulation",
+      "upstream_url": "https://github.com/gazebosim/gz-sim",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "category": "robotics.physics_simulation",
+      "upstream_url": "https://github.com/google-deepmind/mujoco",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "opencascade",
+      "name": "Open CASCADE",
+      "category": "engineering.cad_geometry",
+      "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "category": "engineering.cad",
+      "upstream_url": "https://github.com/FreeCAD/FreeCAD",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openscad",
+      "name": "OpenSCAD",
+      "category": "engineering.cad_scripted",
+      "upstream_url": "https://github.com/openscad/openscad",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "kicad",
+      "name": "KiCad",
+      "category": "engineering.eda",
+      "upstream_url": "https://gitlab.com/kicad/code/kicad",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ngspice",
+      "name": "ngspice",
+      "category": "engineering.circuit_simulation",
+      "upstream_url": "https://github.com/ngspice/ngspice",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "verilator",
+      "name": "Verilator",
+      "category": "hardware.rtl_simulation",
+      "upstream_url": "https://github.com/verilator/verilator",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "yosys",
+      "name": "Yosys",
+      "category": "hardware.fpga_synthesis",
+      "upstream_url": "https://github.com/YosysHQ/yosys",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "tvm",
+      "name": "Apache TVM",
+      "category": "hardware.edge_ml_compiler",
+      "upstream_url": "https://github.com/apache/tvm",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "tflite-micro",
+      "name": "TensorFlow Lite for Microcontrollers",
+      "category": "hardware.tinyml",
+      "upstream_url": "https://github.com/tensorflow/tflite-micro",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "edge-impulse",
+      "name": "Edge Impulse SDK",
+      "category": "hardware.edge_ai",
+      "upstream_url": "https://github.com/edgeimpulse/firmware-silabs-gecko",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "fiftyone",
+      "name": "FiftyOne",
+      "category": "data.vision_dataset_management",
+      "upstream_url": "https://github.com/voxel51/fiftyone",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "cvat",
+      "name": "CVAT",
+      "category": "data.annotation",
+      "upstream_url": "https://github.com/cvat-ai/cvat",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "label-studio",
+      "name": "Label Studio",
+      "category": "data.annotation",
+      "upstream_url": "https://github.com/HumanSignal/label-studio",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "qdrant",
+      "name": "Qdrant",
+      "category": "data.vector_database",
+      "upstream_url": "https://github.com/qdrant/qdrant",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "milvus",
+      "name": "Milvus",
+      "category": "data.vector_database",
+      "upstream_url": "https://github.com/milvus-io/milvus",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "duckdb",
+      "name": "DuckDB",
+      "category": "data.analytics",
+      "upstream_url": "https://github.com/duckdb/duckdb",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "dvc",
+      "name": "DVC",
+      "category": "data.versioning",
+      "upstream_url": "https://github.com/iterative/dvc",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    }
+  ],
+  "count": 50
+}
