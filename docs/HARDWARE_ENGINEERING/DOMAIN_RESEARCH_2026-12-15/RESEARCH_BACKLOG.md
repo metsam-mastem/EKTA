@@ -8,8 +8,8 @@
 
 - [ ] Inspect PR #227 current head, changed files, review threads, mergeability and CI checks.
 - [ ] Check internal Markdown links and verify all referenced parent paths still exist.
-- [ ] Verify WLE and ECA page-level source details; document access failures rather than guessing.
-- [ ] Audit existing HES source register and reuse its source ID convention.
+- [x] Review representative WLE/ECA page-level source details and record exact URLs, titles, dates and access failures; exhaustive inventory remains open.
+- [x] Audit the existing HES source register and reuse the HES-RS identifier convention; add 19 page-level records.
 - [ ] Review license of each new document and all third-party assets.
 - [ ] Record final PR outcome and merge commit only after required checks and review.
 
@@ -27,7 +27,7 @@
 - [ ] Review eca.ir navigation and identify official subdomains.
 - [ ] Enumerate forum categories and thread search routes without bulk copying user-generated content.
 - [ ] Enumerate blog article categories and capture exact article metadata.
-- [ ] Map PCB service workflow: file requirements, supported layer stack, design-rule constraints, quotation, fabrication and quality checks.
+- [x] Record the published PCB service workflow (file submission, technical review, quotation, production, QC and delivery) as vendor-described; independent factory audit remains open.
 - [ ] Map component sourcing fields: manufacturer, exact MPN, package, datasheet, stock date, supplier and provenance.
 - [ ] Verify terms, privacy constraints and redistribution rights before any deeper collection.
 
@@ -87,3 +87,11 @@
 ## Completion rule
 
 An item is DONE only with a repository artifact and inspectable evidence. A link list, search result, generated text or unexecuted plan is not implementation proof.
+
+## 2026-12-15 — Page-level source review update
+
+- Added 19 page-level WLE/ECA source records (HES-RS-007..009 and HES-RS-036..051).
+- WLE: homepage/navigation, representative AVR/motor-driver/datasheet/robotics/IoT category routes, Arduino course, hot-air-station project and HX711 scale project reviewed. The attempted `/courses/stm32` URL returned 404.
+- ECA: homepage, six dated blog articles, one LGT8F328 forum thread, forum homepage and PCB service portal reviewed.
+- No third-party article/course/forum text, code, images, video, PCB/CAD files or datasets copied. Upstream redistribution rights remain UNKNOWN.
+- PAGE_REVIEWED is not TECHNICALLY_REVIEWED or REPRODUCED. Circuit ratings, safety claims, firmware, exact BOMs, linked datasheets and project artifacts still need independent validation.
