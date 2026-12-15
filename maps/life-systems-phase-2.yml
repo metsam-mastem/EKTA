@@ -1,0 +1,38 @@
+schema_version: 1
+id: EKTA-MAP-LIFE-0002
+title: Life Systems Atlas Phase 2
+status: RESEARCHED
+revision: 0.1.0
+updated: 2026-12-15
+source_documents:
+  - encyclopedia/life-systems/LIFE_COURSE_MODEL.md
+  - encyclopedia/life-systems/ONE_HEALTH_SYSTEMS.md
+  - encyclopedia/life-systems/HAYAT_TAYYIBAH_RESEARCH_DOSSIER.md
+  - architecture/LIFE_OS_REFERENCE_ARCHITECTURE.md
+nodes:
+  - id: life-course-model
+    label: Life-course model and transitions
+    source: encyclopedia/life-systems/LIFE_COURSE_MODEL.md
+    connects_to: [health-capacity, human-development, social-systems, environment-ecology, life-os]
+  - id: one-health
+    label: One Health systems
+    source: encyclopedia/life-systems/ONE_HEALTH_SYSTEMS.md
+    connects_to: [life-foundations, health-capacity, environment-ecology, livelihood-sustainability]
+  - id: hayat-tayyibah-research
+    label: Hayat Tayyibah textual and exegetical research
+    source: encyclopedia/life-systems/HAYAT_TAYYIBAH_RESEARCH_DOSSIER.md
+    connects_to: [hayat-tayyibah, meaning-ethics]
+    epistemic_class: religious_textual_interpretive
+  - id: life-os-architecture
+    label: Life OS reference architecture
+    source: architecture/LIFE_OS_REFERENCE_ARCHITECTURE.md
+    connects_to: [life-course-model, health-capacity, mind-behaviour, social-systems, livelihood-sustainability, digital-life]
+    epistemic_class: engineering_proposal
+relations:
+  - {subject: life-course-model, predicate: INFORMS, object: life-os-architecture, status: PROPOSED}
+  - {subject: one-health, predicate: CONNECTS, object: environment-ecology, status: RESEARCHED}
+  - {subject: hayat-tayyibah-research, predicate: DISTINCT_FROM, object: life-os-architecture, status: RESEARCHED}
+notes:
+  - This is a navigation extension; it does not replace canonical source records.
+  - Existing atlas node identifiers are referenced by stable navigation labels; verify canonical IDs before creating cross-file foreign keys.
+  - Relation status describes the asserted mapping, not a universal causal effect.
