@@ -30,3 +30,24 @@
 ## Next action
 
 Implement P1 media intake with TDD on a follow-up branch after this architecture foundation is reviewed and merged.
+
+
+---
+
+## Additive status correction — Dropbox intake — 2026-12-15
+
+The table above describes the original general VIA foundation branch and must not be interpreted as the complete status of every VIA-related workstream. The Dropbox-specific metadata adapter is implemented separately on PR #241 branch `feat/dropbox-knowledge-intake-v0.1.0`.
+
+| Dropbox work item | Status | Evidence / limitation |
+|---|---|---|
+| Metadata-only Dropbox API adapter | IMPLEMENTED | `runtime/ekta_runtime/dropbox_intake.py` on PR #241 |
+| Resumable pagination and private SQLite/JSONL | IMPLEMENTED | PR #241 tests and latest recorded CI |
+| Restrictive local file permissions | IMPLEMENTED | DB/export permission tests; 0700 directory / 0600 files where supported |
+| Exact-head CI | PASS (recorded snapshot) | Run 49624811332; re-check current PR head before relying on it |
+| Live Dropbox account scan | NOT RUN | Requires user-authorized local OAuth |
+| Binary acquisition / content hashing | NOT IMPLEMENTED | Separate TDD milestone |
+| OCR / VLM / ASR / video frame extraction | NOT RUN | No modality processing claimed |
+| VIA knowledge graph promotion | NOT RUN | Requires evidence-linked extraction and review |
+| Human review / PR merge | NOT RECORDED / NOT MERGED | PR #241 remains Draft |
+
+See [Dropbox operational handoff](docs/dropbox-intake/OPERATIONAL_HANDOFF.md) and [Termux runbook](docs/dropbox-intake/TERMUX_RUNBOOK_FA.md).
