@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md)
 
 <blockquote>
 EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتنی بر شواهد است؛ برای اینکه دانش مهندسی فقط خوانده و ذخیره نشود، بلکه قابل کشف، فهم، اتصال، ارزیابی، تصمیم‌گیری، اجرا و اعتبارسنجی باشد.
@@ -628,3 +628,8 @@ Open the local interface at `/source-tools` or see [Local Source Tools](docs/SOU
 ## Human Performance, Physical Education, Sport and Nutrition Atlas
 
 The [Human Performance, Physical Education, Sport and Nutrition Atlas](docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md) maps exercise science, movement, physical education, sport, nutrition, fasting, recovery, measurement and related humanities/social-science perspectives. It is an educational research atlas; health claims retain source-specific evidence, scope and safety limits.
+
+
+## Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas
+
+The [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) covers graph and network theory, vectors and fields, charts and diagrams, signals and spectra, oscillators and resonators, waves and waveguides, detection, estimation, filtering, prediction and control-system bridges. It reuses MUA, graph runtime, electronics and control contracts; no parallel mathematical schema or graph registry is introduced.

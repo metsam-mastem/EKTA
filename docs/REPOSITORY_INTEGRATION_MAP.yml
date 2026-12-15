@@ -36,6 +36,10 @@ areas:
     paths: ["encyclopedia/"]
     role: "Canonical concepts and specialist engineering atlases, including EID, NVIDIA engineering, and technology systems."
     authority: "Canonical within each record family and its governing contract."
+  - id: "systems-graph-vector-signal-atlas"
+    paths: ["docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/"]
+    role: "Interdisciplinary atlas for graph/network theory, vectors/fields, charts/diagrams, signals/spectra, oscillators/resonators, waves/waveguides, detection, estimation, filtering, prediction and control-system bridges."
+    authority: "Research-backed specialist documentation; reuses MUA, graph runtime, electronics and control contracts. Runtime implementation and physical validation are not implied."
   - id: "research"
     paths: ["research/"]
     role: "Research discovery, source assessment, and evidence intake."
