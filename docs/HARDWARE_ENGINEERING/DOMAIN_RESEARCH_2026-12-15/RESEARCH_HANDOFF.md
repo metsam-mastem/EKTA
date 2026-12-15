@@ -2,10 +2,10 @@
 
 **Record:** EKTA-HES-RESEARCH-2026-12-15  
 **Repository:** https://github.com/metsam-mastem/EKTA  
-**Current PR:** https://github.com/metsam-mastem/EKTA/pull/208  
-**Branch:** `research/electronics-robotics-mechatronics-atlas-2026-12-15`  
-**Baseline main SHA:** `c20673fef35e1ba5e38547124c2732620b2e73fc`  
-**Current research head at handoff creation:** update from PR #208 before relying on this field.  
+**Current PR:** https://github.com/metsam-mastem/EKTA/pull/209  
+**Branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
+**Baseline main SHA:** `cfa06e68c5f7d77c41300f2c6cbcff3a324b5f94`  
+**Current research head at handoff creation:** see PR #209 for the current branch head.  
 **Last recorded activity:** 2026-12-15
 
 ## 1. Purpose
