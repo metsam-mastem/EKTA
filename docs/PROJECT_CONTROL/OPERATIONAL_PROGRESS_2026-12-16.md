@@ -6,20 +6,19 @@
 
 - Repository: https://github.com/metsam-mastem/EKTA
 - Default branch: `main`
-- Latest observed main commit: `bc090c0a1ced44acb5d7aabd1dd6dec068da935e`
-- Mainline EKTA validation on this commit: **IN PROGRESS** — [run 49668584351](https://github.com/metsam-mastem/EKTA/actions/runs/49668584351).
-- Mainline validation on the preceding commit `d0901074627eb277b88489d92b5460d6fad6effc`: **PASS** — [run 49666651024](https://github.com/metsam-mastem/EKTA/actions/runs/49666651024).
+- Latest observed main commit: `5c27f90b6084b27bd22a98c2d640913007146565`
+- Mainline EKTA validation on this commit: **IN PROGRESS** — [run 49669549413](https://github.com/metsam-mastem/EKTA/actions/runs/49669549413).
+- Previous mainline validation on `bc090c0a1ced44acb5d7aabd1dd6dec068da935e`: **PASS** — [run 49668584351](https://github.com/metsam-mastem/EKTA/actions/runs/49668584351).
 - This is not a clean-clone/offline-install, production, security, licensing, or hardware qualification.
 
 ## Active pull requests observed
 
 | PR | Workstream | State | Disposition |
 |---|---|---|---|
-| [#274](https://github.com/metsam-mastem/EKTA/pull/274) | This continuity snapshot refresh | Open, non-draft | Documentation-only update; exact-head CI required. |
-| [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Keep pending original binaries and exact byte/hash verification. No source image is claimed committed. |
+| [#276](https://github.com/metsam-mastem/EKTA/pull/276) | This continuity snapshot refresh | Open, non-draft | Documentation-only update; exact-head CI required. |
 | [#241](https://github.com/metsam-mastem/EKTA/pull/241) | VIA Dropbox metadata intake | Open, draft | Preserve draft until permissions, scope and human review are explicit; no live Dropbox scan or binary acquisition is claimed. |
 
-Re-read each current head SHA, diff, review threads, mergeability, required reviews and exact-head checks before every merge. Do not approve an author's own PR or fabricate a formal review.
+No other open PR was returned by the repository's open-PR search at snapshot time. Re-read each current head SHA, diff, review threads, mergeability, required reviews and exact-head checks before every merge. Do not approve an author's own PR or fabricate a formal review.
 
 ## Progress indicator semantics
 
@@ -27,12 +26,12 @@ A single repository-wide percentage is intentionally **not published**: the deno
 
 | Progress lane | Evidence-backed state | Indicator |
 |---|---|---|
-| Mainline validation | Run 49668584351 on current main is running | `[░░░░░░░░░░] IN PROGRESS` |
+| Mainline validation | Run 49669549413 on current main is running | `[░░░░░░░░░░] IN PROGRESS` |
 | AI Foundry | Catalog, hardware probe, pinned source checkout and hash-manifest verification merged; model downloads/runtime integration remain open | `[████░░░░░░] FOUNDATION — NOT MODEL-READY` |
 | Offline Python packaging | Dependency inventory and local wheelhouse build/verify/install CLI merged; platform locks, hashes, license review and cold install remain | `[████░░░░░░] FOUNDATION — NOT RELEASE-READY` |
-| AI Systems Engineering Atlas | 13-chapter reference, SVGs, catalog, schema, source register and CI validator merged; all catalog components remain proposed | `[████░░░░░░] REFERENCE BASELINE — NOT PRODUCT IMPLEMENTATION` |
+| AI Systems Engineering Atlas | 13 chapters, 6 SVGs, catalog, schema, source register, validator and CI merged; all catalog components remain proposed | `[████░░░░░░] REFERENCE BASELINE — NOT PRODUCT IMPLEMENTATION` |
 | Hardware projects | HAWK-300 and PowerBox P30 engineering packages merged; no physical build or safety qualification | `[███░░░░░░░] ENGINEERING DEFINITION ONLY` |
-| Open-PR reconciliation | 3 active PRs observed, including this snapshot refresh | `[░░░░░░░░░░] 0/3 closed in this snapshot` |
+| Open-PR reconciliation | 2 active PRs observed, including this snapshot refresh | `[░░░░░░░░░░] 0/2 closed in this snapshot` |
 | Whole-project capability coverage | No complete SHA-bound denominator available | **NOT MEASURED** |
 
 The Workspace progress bar measures Runtime self-test health only. It must not be presented as per-workstream or whole-project completion.
@@ -57,9 +56,11 @@ The Workspace progress bar measures Runtime self-test health only. It must not b
 - [PR #270 — continuity refresh](https://github.com/metsam-mastem/EKTA/pull/270) merged as `d35ae05205d515c165c01db185cb56331541a357`.
 - [PR #271 — HAWK-300 Rev 0.2](https://github.com/metsam-mastem/EKTA/pull/271) merged as `48e95ee06000ee3171f0f1141aa177a454935118`; engineering readiness records only, no mains test or thermal qualification.
 - [PR #272 — PowerBox P30](https://github.com/metsam-mastem/EKTA/pull/272) merged as `8e2013125b5b102efd68491b7d9122e3f78999db`; preliminary BOM, CAD/SVG, verification plan, CI asset validator and byte-preserving media intake. No physical prototype or safety validation.
-- [PR #273 — AI Systems Engineering Atlas](https://github.com/metsam-mastem/EKTA/pull/273) merged as `bc090c0a1ced44acb5d7aabd1dd6dec068da935e`; 13 chapters, 6 SVGs, source register, JSON Schema, machine-readable catalog, validator, tests and CI integration.
+- [PR #273 — AI Systems Engineering Atlas](https://github.com/metsam-mastem/EKTA/pull/273) merged as `bc090c0a1ced44acb5d7aabd1dd6dec068da935e`; 13 chapters, 6 SVGs, source register, JSON Schema, catalog, validator, tests and CI integration.
+- [PR #274 — continuity refresh after hardware/atlas merges](https://github.com/metsam-mastem/EKTA/pull/274) merged as `6afaf709b50dbdf57159efded962be5f0ffcfc17`.
+- [PR #275 — AU1210 source-media provenance and verifier](https://github.com/metsam-mastem/EKTA/pull/275) merged as `5c27f90b6084b27bd22a98c2d640913007146565`; exact-head push [49669187282](https://github.com/metsam-mastem/EKTA/actions/runs/49669187282) and PR [49669233761](https://github.com/metsam-mastem/EKTA/actions/runs/49669233761) both **PASS**.
 
-Superseded PRs were closed only after their work was carried forward: #244 → #269, #251 → #273, #254 → #272, #268 → #271. No workstream content was silently discarded.
+Superseded PRs were closed only after their work was carried forward: #244 → #269, #251 → #273, #254 → #272, #268 → #271, #253 → #275. No workstream content was silently discarded.
 
 ## Offline wheelhouse — merged foundation, acceptance still open
 
@@ -90,20 +91,27 @@ The PowerBox asset intake tool copies originals byte-for-byte, rejects symlinks 
 
 ## AU1210 source media blocker
 
-- PR #253 records metadata for five claimed user photographs and one generated poster; the binary files remain `pending_upload`.
-- A Library search for the recorded source filenames `1000138865.jpg`, `1000138864.jpg` and the AU1210-V3 board photos did not locate the original board photographs in the accessible Library results; related generated poster material is not a substitute.
-- No ingestion or binary archive claim is made. Re-upload original source photos to complete byte-identical intake and hash verification.
-- Do not use the generated poster as evidence for board identity, topology, voltage, isolation or component values.
+- PR #275 records metadata for five original board photographs and one generated poster; the binary files remain `pending_upload`.
+- A Library search for the recorded source filenames and AU1210-V3 board photos did not locate the original board photographs in the accessible Library results; related generated poster material is not a substitute.
+- Metadata-only CI validation passes; strict verification intentionally fails until the actual files are re-uploaded and byte-verified.
+- No ingestion or binary archive claim is made. Do not use the generated poster as evidence for board identity, topology, voltage, isolation or component values.
+- Re-upload the five original source photographs to complete byte-identical intake and hash verification.
+
+## Physical Intelligence source-media policy
+
+- Original media is immutable; derivatives remain separate and must point to parent asset IDs/hashes.
+- The verifier rejects traversal, duplicate IDs/paths, symlinks, invalid SHA-256 values, incorrect sizes and inconsistent manifest totals.
+- CI uses `--metadata-only` only to validate the manifest contract while pending files are absent; strict mode remains the archival gate.
+- External OpenCV, PaddleOCR, Tesseract, KiCad and ngspice are research candidates, not installed or adopted dependencies.
 
 ## Work order
 
-1. Confirm mainline validation on `bc090c0a1ced44acb5d7aabd1dd6dec068da935e`.
+1. Confirm mainline validation on `5c27f90b6084b27bd22a98c2d640913007146565`.
 2. Run a clean-machine, network-disabled wheelhouse install and restore test; finish platform-specific dependency locks, hashes and license review.
 3. Integrate actual local model downloads and model-runtime adapters; catalog presence is not model availability.
-4. Re-upload original AU1210-V3 source photographs so PR #253 can complete byte-identical ingestion and hash verification.
+4. Re-upload original AU1210-V3 source photographs so strict byte verification can pass.
 5. Keep PR #241 draft until Dropbox scope, permissions and human review are explicit.
 6. Build a machine-readable workstream acceptance ledger with evidence SHA/URLs before publishing whole-project progress percentages.
-7. For every merge, record merge SHA, exact-head CI, changed paths, tests, review state and residual blockers.
 
 ## Non-negotiable boundaries
 
