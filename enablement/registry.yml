@@ -152,3 +152,13 @@ components:
     authority: YEKSOO
     summary: Integrates assurance and operator views through EKTA Studio; productization gates remain incomplete.
     limitations: [No production security audit, backup/restore proof or commercial license clearance]
+
+  - id: YEE-CAP-015
+    name: Capability Genome Projection
+    capability: Deterministic read-only projection of canonical agent, plugin, processing-engine, execution and enablement declarations into a revision-bound graph.
+    status: PROPOSED
+    owner: YEKSOO_REPOSITORY_INTELLIGENCE
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md, tools/capability_genome.py, schemas/capability-genome.schema.json, tests/test_capability_genome.py]
+    authority: YEKSOO
+    summary: A read-only builder and schema-constrained graph projection are implemented on an isolated branch; exact-head CI and runtime validation are pending.
+    limitations: [No canonical Skill registry is detected, Role nodes are derived projections, File presence does not prove runtime availability, No semantic compatibility or execution authorization is inferred]
