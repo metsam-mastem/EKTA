@@ -74,8 +74,7 @@ Potential interfaces include calendar, task manager, local knowledge base, budge
 - RELATED_TO: Behaviour Change
 - RELATED_TO: Systems Thinking
 - RELATED_TO: Life-Course Approach
-- DISTINCT_FROM: Clinical Care Plan
-- DISTINCT_FROM: Religious Doctrine
+- PART_OF: Life Systems and Human Flourishing Atlas
 
 ## Patterns and techniques
 Life-course mapping, implementation intentions, goal decomposition, feedback loops, periodic review, resource budgeting, habit design, and risk registers. Each technique requires its own evidence and limitations record.
