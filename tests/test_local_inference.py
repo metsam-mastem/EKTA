@@ -91,6 +91,17 @@ class LocalInferenceTests(unittest.TestCase):
             with self.assertRaises(InferenceError):
                 gateway.list_models("ollama")
 
+    def test_blocks_provider_redirects(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        with self.assertRaisesRegex(InferenceError, "redirects are blocked"):
+            gateway._request("ollama", "/redirect")
+
+    def test_formats_ipv6_loopback_endpoint(self):
+        self.assertEqual(
+            LocalInferenceGateway._validate_base_url("http://[::1]:11434"),
+            "http://[::1]:11434",
+        )
+
     def test_lists_ollama_models(self):
         gateway = LocalInferenceGateway({"ollama": self.base_url})
         result = gateway.list_models("ollama")
