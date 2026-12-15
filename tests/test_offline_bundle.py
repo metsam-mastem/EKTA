@@ -43,7 +43,7 @@ class OfflineBundleTests(unittest.TestCase):
             }
             (root / MANIFEST_NAME).write_text(json.dumps(manifest), encoding="utf-8")
             artifact.write_bytes(b"tampered")
-            self.assertIn("Size mismatch", " ".join(verify_bundle(root)))
+            self.assertIn("SHA-256 mismatch", " ".join(verify_bundle(root)))
 
     def test_rejects_unlisted_wheels(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
