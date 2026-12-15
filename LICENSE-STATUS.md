@@ -1,7 +1,10 @@
 # License Status
 
-**UNDECIDED — no repository-wide license has been selected.**
+**DECLARED — dual-license allocation for EKTA-authored material.**
 
-Public visibility does not grant permission to reuse or redistribute repository content or code. Decide whether documentation and code share a license, third-party content policy, attribution/share-alike requirements, patent terms, and commercial-use goals.
+- Software source code and executable tooling: Apache-2.0 (LICENSE).
+- EKTA-authored documentation and non-code knowledge content: CC-BY-SA-4.0 (LICENSE-CONTENT).
+- Scope, contribution terms, attribution and third-party exclusions: LICENSES.md.
+- Third-party sources, submodules, datasets, model weights, standards, media and binaries retain their own licenses and terms.
 
-Until an ADR is accepted and a LICENSE file is added, EKTA has no declared open-source license. Each upstream source retains its own license.
+This declaration does not retroactively clear files with uncertain authorship or provenance. Such files remain subject to review and must not be redistributed until their rights are verified. Public visibility alone is not a license grant.
