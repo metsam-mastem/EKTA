@@ -22,6 +22,7 @@
 | YEE-CAP-012 | Governed Execution Extension | Durable job state, approvals, audit, worker isolation and compensation | PROPOSED |
 | YEE-CAP-013 | Project Federation SDK | Versioned project identity, capability manifests, compatibility and health | PROPOSED |
 | YEE-CAP-014 | Workbench and Assurance Integration | Existing Studio integration, security, recovery, SBOM and release controls | PROPOSED |
+| YEE-CAP-015 | Capability Genome Projection | Revision-bound graph derived from canonical agent, plugin, engine, execution and enablement declarations | PROPOSED |
 
 ## Maturity
 PROPOSED = design only; PARTIAL = bounded implementation with limitations; IMPLEMENTED = defined capability exists at named revision; VERIFIED = checks passed at exact revision/environment; ACCEPTED = owner approved stated use; RELEASED = versioned delivery with rollback; BLOCKED = named dependency; NOT_RUN = evidence absent; DEPRECATED/SUPERSEDED = preserved with successor.
