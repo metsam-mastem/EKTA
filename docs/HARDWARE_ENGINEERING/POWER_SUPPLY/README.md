@@ -30,6 +30,10 @@ It reuses EKTA taxonomy, EID component identity, semiconductor atlas, provenance
 - Executable first-order buck calculations: `runtime/ekta_runtime/pesa_calculations.py`
 - Calculator and design-record tests: `tests/test_pesa_calculations.py`, `tests/test_pesa_schema.py`
 
+## Applied engineering projects
+
+- [SHEED PowerHub — Modular AC/DC Workshop Power Distribution](PROJECTS/SHEED_POWERHUB/README.md): rack-mounted AC/DC distribution concept for workshop, studio and bedroom zones. Includes requirements and load model, functional architecture, preliminary BOM/cost model, French installation safety boundary, verification matrix and source register. Canonical project control is maintained in the [PMCS record](../../../upds/pmcs/projects/EKTA-PRJ-PESA-SHEED-POWERHUB-0001.yml). Status: DESIGN_BASELINE / PROPOSED; no physical build or commissioning claimed.
+
 ## Teaching method
 
 Every unit follows prerequisites, physical intuition, mathematical model, circuit representation, worked calculation, component/datasheet selection, simulation, build plan, measurement, deviation analysis and assessment. Learners predict, calculate, simulate, document, measure under an approved procedure, explain deviations and revise the model.
