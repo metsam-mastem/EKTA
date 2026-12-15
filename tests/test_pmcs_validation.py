@@ -39,4 +39,10 @@ class T(unittest.TestCase):
   r=self.rec();r["acceptance_gates"][0]["evidence"][0].pop("revision");self.assertTrue(any("requires revision or artifact_id" in x for x in validate_projects([r],self.s)))
  def test_optional_not_run(self):
   r=self.rec();r["acceptance_gates"][6]["required"]=False;self.assertEqual(evaluate_gates(r)["overall"],"PASS")
+
+ def test_all_registered_projects_validate(self):
+  records_dir=ROOT/"upds"/"pmcs"/"projects"
+  records=[yaml.safe_load(p.read_text(encoding="utf-8")) for p in sorted(records_dir.glob("*.yml"))]
+  self.assertTrue(records)
+  self.assertEqual(validate_projects(records,self.s),[])
 if __name__=="__main__":unittest.main()
