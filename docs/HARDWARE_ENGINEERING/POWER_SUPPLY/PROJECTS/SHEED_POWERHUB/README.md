@@ -1,6 +1,5 @@
 # SHEED PowerHub — Modular AC/DC Workshop Power Distribution
 
-**Project ID:** EKTA-PRJ-PESA-SHEED-POWERHUB-0001  
 **Canonical project record:** [PMCS record](../../../../../upds/pmcs/projects/EKTA-PRJ-PESA-SHEED-POWERHUB-0001.yml)  
 **Revision:** 0.1.0  
 **Status:** DESIGN_BASELINE / PROPOSED  

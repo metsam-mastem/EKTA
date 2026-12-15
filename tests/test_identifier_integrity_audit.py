@@ -56,7 +56,7 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             root = Path(temp)
             path = root / "upds" / "pmcs" / "projects" / "project.yml"
             path.parent.mkdir(parents=True)
-            path.write_text("project_id: EKTA-PRJ-PESA-SHEED-POWERHUB-0001\\n", encoding="utf-8")
+            path.write_text("project_id: EKTA-PRJ-PESA-SHEED-POWERHUB-0001\n", encoding="utf-8")
             report = MODULE.scan_repository(root, ["upds/pmcs/projects/project.yml"])
             self.assertIn("EKTA-PRJ-PESA-SHEED-POWERHUB-0001", report["declared_ids"])
             self.assertNotIn("EKTA-PRJ-PESA-SHEED-POWERHUB-0001", report["unresolved_references"])
