@@ -268,6 +268,8 @@ def export_jsonl(db: sqlite3.Connection, destination: Path) -> int:
     rows = db.execute("SELECT record_json FROM objects ORDER BY asset_id")
     count = 0
     with temp.open("w", encoding="utf-8", newline="\n") as handle:
+        if hasattr(os, "fchmod"):
+            os.fchmod(handle.fileno(), 0o600)
         for (record_json,) in rows:
             handle.write(record_json + "\n")
             count += 1
