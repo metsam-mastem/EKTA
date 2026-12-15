@@ -54,10 +54,9 @@ Inputs include payload, routing metadata, delivery mode and credentials. Outputs
 Protocols include AMQP variants and other broker-specific or standardized transports. Protocol versions are not interchangeable; client and broker support must be verified.
 
 ## Relationships
-- CONNECTS_TO: producer and consumer services.
-- USES: routing, queueing and acknowledgment semantics.
-- RELATED_TO: event streaming, publish/subscribe and workflow orchestration.
-- DEPENDS_ON: broker storage, network and operational availability.
+
+- RELATED_TO -> Microservice Architecture
+- RELATED_TO -> REST Architectural Style and RESTful API
 
 ## Patterns and techniques
 Idempotent consumers, outbox, inbox/deduplication, dead-letter queues, bounded retries, back-pressure, schema versioning and poison-message quarantine are common techniques.
