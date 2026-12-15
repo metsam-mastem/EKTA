@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ekta.example/schemas/tspa/pattern-record.schema.json",
+  "$id": "urn:ekta:schema:tspa:pattern-record:1.0.0",
   "title": "TSPA Pattern Record",
   "type": "object",
   "required": [
