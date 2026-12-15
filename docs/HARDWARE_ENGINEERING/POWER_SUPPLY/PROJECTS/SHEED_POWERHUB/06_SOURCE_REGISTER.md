@@ -15,6 +15,8 @@
 | PH-SRC-008 | IEC | [IEC 61558 series](https://www.iec.ch/) | Possible transformer/power-supply standard family | DISCOVERED; applicability TBD |
 | PH-SRC-009 | IEC | [IEC 61000 series](https://www.iec.ch/) | EMC emissions/immunity research index | DISCOVERED; product-specific parts TBD |
 
+The `PH-SRC-*` values are PESA-local discovery references only; they are not canonical EKTA source identities or a competing global source registry. When a source is accepted for reuse, create or link its canonical record through EKTA SOURCE and record the corresponding `EKTA-SRC-*` ID. Until then, these entries remain project-scoped research leads.
+
 ## Source interpretation rules
 
 - Manufacturer datasheets describe only the named product family/model and specified conditions.
