@@ -1,0 +1,39 @@
+name: Media Foundry CI
+on:
+  pull_request:
+    paths:
+      - "tools/media_foundry.py"
+      - "tests/test_media_foundry.py"
+      - "schemas/media-foundry-*.json"
+      - "docs/MEDIA_MOTION_FOUNDRY/**"
+      - ".github/workflows/media-foundry-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/media_foundry.py"
+      - "tests/test_media_foundry.py"
+      - "schemas/media-foundry-*.json"
+      - "docs/MEDIA_MOTION_FOUNDRY/**"
+      - ".github/workflows/media-foundry-ci.yml"
+jobs:
+  project-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: python -m py_compile tools/media_foundry.py
+      - name: Validate JSON schemas
+        run: |
+          python -m json.tool schemas/media-foundry-project.schema.json >/dev/null
+          python -m json.tool schemas/media-foundry-adapter.schema.json >/dev/null
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_media_foundry.py' -v
+      - name: CLI smoke
+        run: |
+          python tools/media_foundry.py --help
+          python tools/media_foundry.py doctor
+          python tools/media_foundry.py init --project /tmp/ekta-media-ci --name "CI fixture"
+          python tools/media_foundry.py validate --project /tmp/ekta-media-ci

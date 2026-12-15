@@ -6,6 +6,9 @@
 **Version:** 0.1.0  
 **Date:** 2026-12-09
 
+## Media & Motion workspace
+
+The [EKTA Media & Motion Foundry](../MEDIA_MOTION_FOUNDRY/README.md) is a domain workspace composition under EKTA Studio/UWIA. It does not create a second workbench runtime or tool registry.
 ## Mission
 
 Turn EKTA's existing engineering knowledge, documentation, source code, research, schemas, projects, tools and evidence into a navigable, editable, executable and continuously improvable engineering environment.
