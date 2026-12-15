@@ -27,7 +27,8 @@ def main() -> int:
     required_docs = [
         "README.md", "MECHANICAL_DESIGN.fa.md", "ELECTRICAL_ARCHITECTURE.fa.md",
         "BOM.csv", "VERIFICATION_PLAN.fa.md", "SOURCE_REGISTER.md",
-        "DECISION_LOG.fa.md", "PROGRESS.md",
+        "DECISION_LOG.fa.md", "CONVERSATION_ARCHIVE.fa.md",
+        "ASSET_INGESTION.fa.md", "PROGRESS.md",
     ]
     for name in required_docs:
         require((PROJECT / name).is_file(), f"missing project file: {name}")
@@ -54,6 +55,8 @@ def main() -> int:
         require(root.find("{http://www.w3.org/2000/svg}desc") is not None,
                 f"SVG description missing: {name}")
 
+    require((ROOT / "tools/powerbox_p30/ingest_original_assets.py").is_file(),
+            "missing byte-preserving original asset ingestion tool")
     require(CAD.is_file(), "missing OpenSCAD concept file")
     scad = CAD.read_text(encoding="utf-8")
     expected = {
