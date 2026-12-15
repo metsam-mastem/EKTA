@@ -67,7 +67,25 @@ The X-ray tomography study explores tissue-penetrating 3D imaging as a complemen
 
 X-ray and electron microscopy differ in contrast, resolution, penetration and sample preparation. They should be represented as complementary modalities, not collapsed into a single "best" imaging method.
 
-### 3.6 Functional connectivity: no universal statistic
+### 3.6 InterPLM: model features are hypotheses requiring validation
+
+InterPLM applies sparse autoencoders to ESM-2 embeddings to extract features associated with protein binding sites, structural motifs and functional domains. It also explores automated feature descriptions and applications to missing-annotation discovery and sequence steering.
+
+Key engineering issue: an interpretable feature description is not itself proof of a biological mechanism. Validate feature activation against independent annotations, structural/functional assays and out-of-distribution examples; preserve model version, SAE dictionary and feature provenance.
+
+### 3.7 Rhobo6: broad glycan-based ECM labeling
+
+Rhobo6 is a cell-impermeable small-molecule fluorophore that reversibly binds glycans and increases fluorescence with a spectral shift. The authors report broad recognition across a glycan array and wash-free ECM imaging.
+
+Key engineering issue: broad glycan affinity provides an ECM-rich signal, not molecule-specific identification. Probe performance depends on pH, tissue access, glycan density and membrane integrity. This differs from CarboTag, which uses a pyridine-boronic-acid targeting motif for plant cell-wall cargo delivery.
+
+### 3.8 mScarlet3-S2: photostability under demanding 3D imaging
+
+mScarlet3-S2 is an engineered monomeric red fluorescent protein with reported improvement in photostability relative to mScarlet3 and demonstrated dual-colour 3D STED and time-lapse 3D SIM use.
+
+Key engineering issue: photostability, brightness, maturation, quantum yield and phototoxicity are separate design objectives. The paper reports a brightness trade-off, so a maximum photostability score does not imply optimal performance for every expression level or microscope.
+
+### 3.9 Functional connectivity: no universal statistic
 
 The functional-connectivity analysis benchmarks 239 pairwise statistics and shows that network structure depends materially on the selected statistic. Correlation is not automatically the correct measure for every neurophysiological mechanism or research question.
 
@@ -140,4 +158,7 @@ For connectomics and network neuroscience:
 - X-ray tomography: https://doi.org/10.1038/s41592-025-02891-0
 - Functional connectivity: https://doi.org/10.1038/s41592-025-02704-4
 - mScarlet3-H: https://doi.org/10.1038/s41592-025-02676-5
+- InterPLM: https://doi.org/10.1038/s41592-025-02836-7
+- Rhobo6: https://doi.org/10.1038/s41592-024-02590-2
+- mScarlet3-S2: https://doi.org/10.1038/s41592-025-02962-2
 - Nature Methods year-in-review: https://doi.org/10.1038/s41592-025-02997-5
