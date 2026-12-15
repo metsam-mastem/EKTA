@@ -18,6 +18,9 @@
 
 ## Research
 - Nature: https://www.nature.com/
+- Nature Portfolio editorial policies: https://www.nature.com/nature-portfolio/editorial-policies
+- Nature reporting standards: https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards
+- Nature Methods: https://www.nature.com/nmeth/
 - Nature Index ontology topic: https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
 - Crossref: https://www.crossref.org/
 - OpenAlex: https://openalex.org/

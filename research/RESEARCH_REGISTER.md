@@ -14,6 +14,8 @@ Initial discovery leads and source registrations. Each source requires individua
 | EKTA-SRC-000008 | Literature Review of the Digital Thread | Open-access review | Digital thread and industrial digitization | Relevant review |
 | EKTA-SRC-000009 | GitHub Docs — Official Product and Platform Documentation | Official documentation | Git, repositories, collaboration, Actions, APIs, security, administration, developer environments | Primary documentation source; version-aware; curated intake |
 | EKTA-SRC-000010 | Iranian National School Textbook Portal — chap.sch.ir | Official educational portal | Curriculum, textbooks, vocational education, teacher guides, historical editions | RESEARCHED portal profile; metadata-only intake; full catalogue NOT_RUN; PDF mirroring BLOCKED pending rights |
+| EKTA-SRC-000011 | Nature Portfolio — Scientific Research and Editorial Standards | Scholarly publisher and journal portfolio | Cross-disciplinary research discovery, research integrity, data/code/protocol availability, reproducibility | RESEARCHED as publisher/source family; assess every article separately |
+| EKTA-SRC-000012 | Year in review 2025 — Nature Methods | Editorial methods review | Genomics, proteomics, imaging, neuroscience, AI and multiplexed sequencing methods | RESEARCHED as curated discovery lead; primary papers require separate appraisal |
 
 ## Links
 1. https://www.nature.com/nature-index/topics/l4/ontology-engineering-and-semantic-knowledge-systems
@@ -26,3 +28,5 @@ Initial discovery leads and source registrations. Each source requires individua
 8. https://doi.org/10.3390/systems12030070
 9. https://docs.github.com/en
 10. https://chap.sch.ir/
+11. https://www.nature.com/nature-portfolio
+12. https://www.nature.com/articles/s41592-025-02997-5
