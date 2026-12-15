@@ -30,7 +30,7 @@ AI Foundry is EKTA's governed local-intelligence acquisition and runtime layer. 
 | Concern | Existing authority |
 |---|---|
 | Offline independence and acceptance gates | `docs/LOCAL_FIRST_OFFLINE/README.md` |
-| Dependency lock, wheelhouse and artifact policy | `config/offline/dependency-policy.json` when PR #244 is merged |
+| Dependency lock, wheelhouse and artifact policy | `config/offline/dependency-policy.json` (merged in PR #269) |
 | Media workflows and adapters | `docs/MEDIA_MOTION_FOUNDRY/` |
 | Agent lifecycle and governance | `docs/AGENT_ECOSYSTEM/` and `orchestration/agents.yml` |
 | Workbench composition and execution boundaries | `docs/UNIVERSAL_WORKBENCH/` |
