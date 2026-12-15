@@ -98,7 +98,8 @@ class LocalInferenceGateway:
                 "Only plain HTTP endpoints on a literal loopback IP are allowed",
                 status_code=403,
             )
-        return f"http://{host}" + (f":{port}" if port is not None else "")
+        authority = f"[{host}]" if ":" in host else host
+        return f"http://{authority}" + (f":{port}" if port is not None else "")
 
     def provider_status(self) -> dict[str, Any]:
         items = []
