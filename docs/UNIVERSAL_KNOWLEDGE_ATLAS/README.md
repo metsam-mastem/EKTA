@@ -211,3 +211,8 @@ The [Human Performance, Physical Education, Sport and Nutrition Atlas](../SPORT_
 ## Systems, Graphs, Vectors and Signal Atlas
 
 The [Systems Graph/Vector/Signal Atlas](../SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) links formal mathematics, graph theory, vector fields, scientific visualization, signal processing, oscillators, resonators, waveguides and state estimation across UKA-01, UKA-02 and UKA-07. It reuses the Mathematical Universe and canonical EKTA graph runtime.
+
+
+## 17. Specialist domain: Digital Competency Graph and Learning Paths
+
+The digital civilization package now includes a [Competency Graph Model](COMPETENCY_GRAPH_MODEL.md), a versioned [Framework Crosswalk](FRAMEWORK_CROSSWALK.md) updated for DigComp 3.0, and [Role-Based Learning Paths](ROLE_BASED_LEARNING_PATHS.md). These additions define 26 provisional competency nodes, a starter prerequisite network, evidence and assessment design, ten role profiles and six practical learning paths. All remain proposed pending outcome-level mapping and empirical validation.
