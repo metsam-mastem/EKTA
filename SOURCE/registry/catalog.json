@@ -9,7 +9,7 @@
       "id": "comfyui",
       "name": "ComfyUI",
       "category": "generative.image_video_audio",
-      "upstream_url": "https://github.com/comfyanonymous/ComfyUI",
+      "upstream_url": "https://github.com/Comfy-Org/ComfyUI",
       "version": null,
       "commit": null,
       "license": {
@@ -1330,7 +1330,137 @@
         "Server"
       ],
       "last_reviewed": null
+    },
+    {
+      "id": "huggingface-hub",
+      "name": "Hugging Face Hub Client",
+      "category": "artifacts.model_dataset_hub",
+      "upstream_url": "https://github.com/huggingface/huggingface_hub",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "oras",
+      "name": "ORAS CLI",
+      "category": "artifacts.oci_distribution",
+      "upstream_url": "https://github.com/oras-project/oras",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "aether-android",
+      "name": "Aether Android Agent",
+      "category": "android.local_agent_mcp",
+      "upstream_url": "https://github.com/aether-aiagent/aether",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "blorple-android",
+      "name": "Blorple Android Local AI",
+      "category": "android.local_gguf_inference",
+      "upstream_url": "https://github.com/blorpleapp/blorple",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "comfyui-manager",
+      "name": "ComfyUI Manager",
+      "category": "generative.workflow_extension",
+      "upstream_url": "https://github.com/Comfy-Org/ComfyUI-Manager",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Android/Termux",
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": null
     }
   ],
-  "count": 51
+  "count": 56
 }
