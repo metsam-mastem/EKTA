@@ -30,14 +30,16 @@ The initial PR creates an additive research package under this directory. It inc
 
 ## 4. Evidence state
 
-- Public source discovery and initial page review: RESEARCHED.
-- WLE site navigation and public channel discovery: partially reviewed.
-- ECA parent site: discovered; direct retrieval of some subdomains was blocked in the research environment.
-- All pages of WLE/ECA: NOT EXHAUSTIVELY CRAWLED.
-- Third-party content redistribution/license audit: NOT RUN.
+- WLE: PAGE_REVIEWED for homepage/navigation, representative AVR/motor-driver/datasheet/robotics/IoT category routes, Arduino course page and two project pages.
+- ECA: PAGE_REVIEWED for homepage, six dated blog articles, one forum thread, forum homepage and PCB service portal.
+- Source register: 19 additional page-level records, HES-RS-007..009 and HES-RS-036..051.
+- `/courses/stm32`` on WLE returned 404 during this pass; it is recorded as an access failure, not a source.
+- WLE/ECA exhaustive page, product, course and forum crawl: NOT RUN.
+- Technical validation of tutorial claims, linked datasheets, firmware, circuits, BOMs and safety statements: NOT RUN.
+- Third-party redistribution/license audit: NOT RUN; no upstream articles, course materials, forum posts, code, media or project files were copied.
 - Build, simulation, firmware flash and physical testing: NOT RUN.
-- CI: inspect live PR checks; absence of checks is NOT a passing test.
-- PR merge: not performed by this handoff.
+- CI: inspect exact-head checks after the latest source-register update; previous exact-head checks passed, but they do not cover these newest documentation edits.
+- PR #227 remains open as Draft until technical review and source-level ingestion are complete.
 
 ## 5. Continuation rules
 
