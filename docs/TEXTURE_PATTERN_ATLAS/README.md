@@ -93,3 +93,14 @@ A visual resemblance is not proof of shared origin, material, biological functio
 - [Research register](RESEARCH_REGISTER.md)
 - [Workplan and acceptance gates](WORKPLAN.md)
 - [Architecture decision](ADR-TSPA-0001-DOMAIN-BOUNDARY.md)
+
+
+## Visual assets and structured records
+
+- [Visual specimen library](VISUAL_SPECIMEN_LIBRARY.md) — original SVG plates with captions and usage limits.
+- [Visual asset index](visual-asset-index.json) — machine-readable asset manifest and provenance.
+- [Pattern catalogue](PATTERN_CATALOG.csv) — starter pattern records and geometric descriptors.
+- [Pattern record schema](schemas/pattern-record.schema.json) — proposed JSON Schema for pattern records.
+- [Surface specimen template](templates/surface-specimen.template.json) — capture and metrology metadata template.
+
+The included SVGs are explanatory schematics, not measured sample images. Photographic and microscopic datasets require separate rights and provenance checks.
