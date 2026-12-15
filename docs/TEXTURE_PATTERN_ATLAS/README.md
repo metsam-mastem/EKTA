@@ -98,6 +98,8 @@ A visual resemblance is not proof of shared origin, material, biological functio
 ## Visual assets and structured records
 
 - [Visual specimen library](VISUAL_SPECIMEN_LIBRARY.md) — original SVG plates with captions and usage limits.
+- [Offline HTML gallery](gallery.html) — self-contained gallery page with relative local asset paths.
+- [Asset validation utility](../../tools/tspa/validate_tspa_assets.py) — standard-library checks for SVG/XML, JSON and catalogue references.
 - [Visual asset index](visual-asset-index.json) — machine-readable asset manifest and provenance.
 - [Pattern catalogue](PATTERN_CATALOG.csv) — starter pattern records and geometric descriptors.
 - [Pattern record schema](schemas/pattern-record.schema.json) — proposed JSON Schema for pattern records.
