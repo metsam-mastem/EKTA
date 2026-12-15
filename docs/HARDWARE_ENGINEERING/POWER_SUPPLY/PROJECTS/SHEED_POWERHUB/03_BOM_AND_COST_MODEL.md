@@ -24,15 +24,15 @@
 | PH-MEC-002 | DIN rails and mounting | DIN rails, brackets, panels and barriers | €50–100 | Layout dependent |
 | PH-LAB-001 | Labels | Durable circuit, branch and warning labels | €20–50 | Required before commissioning |
 
-Ranges are rough planning allowances, not live quotes or a procurement list. They may omit labor, taxes, shipping, certification, installation changes and contingency.
+Ranges are rough planning allowances, not live quotes or a procurement list. Totals above have been recalculated from the individual line items; the envelope adds the installation/review allowance to the hardware/materials range. They may omit labor, taxes, shipping, certification, installation changes and contingency.
 
 ## 2. Cost envelope
 
 | Cost group | Preliminary range |
 |---|---:|
-| Hardware and materials | €1,655–3,400 |
+| Hardware and materials | €1,605–3,410 |
 | Qualified installation / review allowance | €300–900 |
-| **Indicative project envelope** | **€1,955–4,300** |
+| **Indicative project envelope** | **€1,905–4,310** |
 
 The earlier estimate is retained as a budgetary baseline only. A real quote requires a site survey, circuit decision, verified load list, selected UPS, rack dimensions and electrician's design.
 
