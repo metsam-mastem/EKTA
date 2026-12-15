@@ -1,7 +1,7 @@
 # Universal Intelligence Evolution — Progress Ledger
 
 **Program:** EKTA / PROMETHEUS  
-**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PR #218 SYNCHRONIZED WITH MAIN; EXACT-HEAD CI PASS  
+**Status:** PHASE 0 — BASELINE AUDIT IN PROGRESS; PROGRAM FOUNDATION MERGED; POST-MERGE MAIN CI IN PROGRESS  
 **Last updated:** 2026-12-15  
 **Branch:** `docs/universal-intelligence-evolution-v0.1`
 
@@ -55,15 +55,15 @@ Initial document-level inspection confirms substantial existing architecture and
 ## Merge and deposit ledger
 
 - PROMETHEUS PR #218: 5 files changed; additive documentation only; OPEN / DRAFT; synchronized with main; exact-head CI pending.
-- PROMETHEUS deposits merged to `main`: 0 files / 0 commits at this snapshot.
+- PROMETHEUS deposits merged to `main`: 5 intended files; PR #218 merge commit `7b5390f6abfb85a7f79a2de9e4c214f7030c7923`.
 - Other EKTA workstream deposit during this continuation: PR #216 merged, 11 changed files, merge commit `9fb9e7781a5656db5091aa06352d8bd717507979`.
 - Existing EKTA merges are part of the pre-existing project baseline and must not be counted as PROMETHEUS deposits.
 
 ## Progress calculation
 
-- Overall first-release program progress: **4% planning/implementation progress**. This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
-- Phase 0: **45%** (document-level architecture and governance review, all open PRs enumerated, #216 reviewed and merged, #218 failure diagnosed and repaired; code-level inventory and final CI remain open).
-- Program foundation package: **90%** (draft PR opened; identifier audit failures diagnosed and corrected; synchronized with main; exact-head CI passed; ready-for-review, merge and post-merge verification remain).
+- Overall first-release program progress: **5% planning/implementation progress** (program foundation merged; runtime capability delivery has not started). This reflects the initial program charter, crosswalk, phase plan, progress ledger and repository navigation submitted for review; it does not imply runtime capability delivery.
+- Phase 0: **50%** (document-level architecture/governance review, open-PR reconciliation, #216 and #218 merged, selected code-level inspection of EEE capability engineering, Agent Factory, Plugin Orchestrator, execution catalog, registries and RAG boundary; full repository inventory and post-merge CI remain open).
+- Program foundation package: **100% delivered** (charter, crosswalk, roadmap and progress ledger merged; exact-head CI passed; post-merge mainline CI pending).
 - Forecast: 56–91 engineering person-days for the bounded first program release; approximately 12–19 focused working weeks for one full-time engineer. Recalibrate after Phase 0. No fixed calendar completion date is committed.
 
 
