@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 
-from .repository import AtlasRepository
 from .offline import OfflineReadinessAuditor
 
 
@@ -23,9 +22,11 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "overview":
+        from .repository import AtlasRepository
         repo = AtlasRepository(args.root)
         print(json.dumps(repo.overview(), ensure_ascii=False, indent=2))
     elif args.command == "graph":
+        from .repository import AtlasRepository
         repo = AtlasRepository(args.root)
         rendered = json.dumps(repo.graph_data, ensure_ascii=False, indent=2) + "\n"
         if args.output:
