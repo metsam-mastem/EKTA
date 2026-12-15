@@ -210,13 +210,13 @@ def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: 
             first_empty_segment = False
             end = min(len(content), offset + chunk_chars)
             if end < len(content):
-                newline = content.rfind("\\n", offset, end)
+                newline = content.rfind("\n", offset, end)
                 if newline > offset:
                     end = newline + 1
 
             while True:
-                label = f"===== FILE: {path} [chars {offset + 1}-{end}/{len(content)}] =====\\n"
-                block = f"\\n\\n{label}{content[offset:end]}\\n"
+                label = f"===== FILE: {path} [chars {offset + 1}-{end}/{len(content)}] =====\n"
+                block = f"\n\n{label}{content[offset:end]}\n"
                 if len(block) <= chunk_chars:
                     break
                 end -= 1
@@ -236,7 +236,6 @@ def _write_bundle(items: list[tuple[str, str]], destination: Path, chunk_chars: 
         (destination / name).write_text(content, encoding="utf-8")
         names.append(name)
     return names
-
 
 def build(root: Path, output: Path, profile: str, max_file_bytes: int, max_total_chars: int, chunk_chars: int, max_diagram_nodes: int) -> dict:
     root = Path(root).expanduser().resolve()
