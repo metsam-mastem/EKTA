@@ -1,6 +1,6 @@
 # Research Handoff — Electronics, Electrotechnology, Robotics & Mechatronics
 
-**Research package reference:** EKTA-HES-RESEARCH-2026-12-15  
+**Research package:** [Domain Research Atlas](README.md)  
 **Repository:** https://github.com/metsam-mastem/EKTA  
 **Current PR:** https://github.com/metsam-mastem/EKTA/pull/227  
 **Branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
