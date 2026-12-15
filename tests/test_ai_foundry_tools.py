@@ -12,7 +12,7 @@ TOOLS = ROOT / "tools" / "ai_foundry"
 
 class AIFoundryToolTests(unittest.TestCase):
     def run_tool(self, *args):
-        return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, text=True, capture_output=True)
+        return subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, text=True, capture_output=True, timeout=30)
 
     def test_catalog_validates(self):
         result = self.run_tool(TOOLS / "model_fetch.py", "validate-catalog")
