@@ -201,3 +201,8 @@ The [Digital Competence, ICDL and Global Village Atlas](DIGITAL_CIVILIZATION_ATL
 ## Neurocognitive and Brain–Body Systems Atlas
 
 The [Neurocognitive and Brain–Body Systems Atlas](../NEUROCOGNITIVE_ATLAS/README.md) provides a scientific, multi-level map of nervous-system organization, cognition, affect, interoception, brain–body pathways and related evidence. It distinguishes established neuroanatomy and physiology from explanatory theories and popular metaphors; it does not introduce a parallel medical or psychological taxonomy.
+
+
+## Human Performance, Sport and Nutrition Atlas
+
+The [Human Performance, Physical Education, Sport and Nutrition Atlas](../SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md) extends UKA-15 with exercise physiology, sport science, movement education, nutrition, recovery, fasting research and sport technology. It reuses existing UKA fields and evidence governance; it does not create a parallel health taxonomy.
