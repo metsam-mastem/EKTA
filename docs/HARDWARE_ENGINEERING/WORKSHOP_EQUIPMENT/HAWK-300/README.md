@@ -120,6 +120,8 @@ A multimeter is useful for preliminary continuity and resistance checks only; it
 - [Source register](SOURCE_REGISTER.md)
 - [Concept poster (editable SVG)](assets/HAWK-300-CONCEPT-POSTER.svg)
 
+![EKTA HAWK-300 concept poster](assets/HAWK-300-CONCEPT-POSTER.svg)
+
 ## 9. Acceptance gates and current state
 
 | Gate | Acceptance evidence | Current state |
