@@ -6,17 +6,17 @@
 
 - Repository: https://github.com/metsam-mastem/EKTA
 - Default branch: `main`
-- Latest observed main commit: `d19490677856463db279433f02c6d837f548127d`
-- Mainline validation on that exact commit: **PASS** — [EKTA validation run 49661145056](https://github.com/metsam-mastem/EKTA/actions/runs/49661145056), run #4551.
-- Media Foundry validation on that exact commit: **PASS** — [run 49659910790](https://github.com/metsam-mastem/EKTA/actions/runs/49659910790), run #3.
+- Latest observed main commit: `99bd203cb3811dff27146e0c9d308cc2ef49e1ae`
+- Mainline validation on that exact commit: **PASS** — [EKTA validation run 49664702019](https://github.com/metsam-mastem/EKTA/actions/runs/49664702019), run on the ImageForge merge commit (currently running).
+- Media Foundry validation on that exact commit: **PASS** — [ImageForge CI 49664701925](https://github.com/metsam-mastem/EKTA/actions/runs/49664701925) and [StickerForge CI 49664701933](https://github.com/metsam-mastem/EKTA/actions/runs/49664701933): **PASS**.
 - This is not a clean-clone/offline-install, production, security, licensing, or hardware qualification.
 
 ## Active pull requests observed
 
 | PR | Workstream | Observed state | Current disposition |
 |---|---|---|---|
-| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Exact-head push and pull_request CI both PASS on `99e14bb337974360e2953f534b87c618fc738c4a`; browser smoke test NOT RUN. |
-| [#261](https://github.com/metsam-mastem/EKTA/pull/261) | AI Foundry: local model catalog and offline acquisition toolkit | Open, non-draft | Tool hardening added; new exact-head push run [49664305773](https://github.com/metsam-mastem/EKTA/actions/runs/49664305773) PENDING at snapshot time. |
+| [#262](https://github.com/metsam-mastem/EKTA/pull/262) | Evidence-based continuity snapshot and Workspace progress bar | Open, non-draft | Exact-head push and pull_request CI both PASS on `b6be927f73169c2a5cf5d02044b19a6cda589e83`; browser smoke test NOT RUN. |
+| [#261](https://github.com/metsam-mastem/EKTA/pull/261) | AI Foundry: local model catalog and offline acquisition toolkit | Open, non-draft | Hardening and regression tests added; AI Foundry CI [49664853357](https://github.com/metsam-mastem/EKTA/actions/runs/49664853357) PASS; full EKTA validation [49664853387](https://github.com/metsam-mastem/EKTA/actions/runs/49664853387) and push validation [49664844433](https://github.com/metsam-mastem/EKTA/actions/runs/49664844433) running. |
 | [#259](https://github.com/metsam-mastem/EKTA/pull/259) | ImageForge offline raster effects | Open, non-draft | Continue exact-head CI; keep classical raster processing distinct from generative AI. |
 | [#254](https://github.com/metsam-mastem/EKTA/pull/254) | PowerBox P30 engineering package | Open, non-draft | Continue asset/CI review; proposed battery and dimensions are not released hardware specifications. |
 | [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Original binary ingestion remains pending; do not claim the source photos are in Git. |
@@ -35,7 +35,7 @@ A single repository-wide percentage is intentionally **not published**: the deno
 | Latest observed mainline CI | 1 of 1 observed mainline validation runs passed | `[██████████] 100% — this CI run only` |
 | AI Foundry delivery | PR #261 open; model/runtime acquisition and clean offline release not completed | `[░░░░░░░░░░] NOT CLOSED` |
 | Offline distribution | PR #244 open; network-disabled clean install not evidenced | `[░░░░░░░░░░] NOT CLOSED` |
-| Open-PR reconciliation | 8 active PRs observed; each requires current diff, exact-head CI and policy review | `[░░░░░░░░░░] 0/8 closed in this snapshot` |
+| Open-PR reconciliation | 7 active PRs observed; each requires current diff, exact-head CI and policy review | `[░░░░░░░░░░] 0/7 closed in this snapshot` |
 | Whole-project capability coverage | No complete SHA-bound denominator available | **NOT MEASURED** |
 
 The application must distinguish (a) live Runtime self-test completion, (b) per-workstream acceptance-gate completion, and (c) whole-project coverage. Do not present one as another.
@@ -48,7 +48,7 @@ The application must distinguish (a) live Runtime self-test completion, (b) per-
 - It displays passed/total and failed counts; before a successful self-test it displays **NOT RUN**.
 - API failure is displayed as **ERROR**, not as a misleading 0% result.
 - The bar measures Runtime self-test health only. It is not a project completion percentage.
-- Exact-head push workflow [49663911650](https://github.com/metsam-mastem/EKTA/actions/runs/49663911650) and pull_request workflow [49663924507](https://github.com/metsam-mastem/EKTA/actions/runs/49663924507) both **PASS** on `99e14bb337974360e2953f534b87c618fc738c4a`.
+- Exact-head push workflow [49663911650](https://github.com/metsam-mastem/EKTA/actions/runs/49663911650) and pull_request workflow [49663924507](https://github.com/metsam-mastem/EKTA/actions/runs/49663924507) both **PASS** on `b6be927f73169c2a5cf5d02044b19a6cda589e83`.
 - Browser/device smoke test is **NOT RUN**.
 
 ## AI Foundry hardening in PR #261
