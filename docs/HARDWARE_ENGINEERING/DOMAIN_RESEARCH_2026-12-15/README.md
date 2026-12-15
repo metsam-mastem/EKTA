@@ -1,9 +1,9 @@
 # Electronics, Electrical, Robotics & Mechatronics Research Atlas
 
 **Record ID:** EKTA-HES-RESEARCH-2026-12-15  
-**Status:** RESEARCHED — initial public-source reconnaissance; coverage is bounded, not exhaustive  
+**Status:** RESEARCHED — bounded public-source reconnaissance; detailed source ingestion remains in progress  
 **Parent:** `docs/HARDWARE_ENGINEERING/`  
-**Work branch:** `research/electronics-robotics-mechatronics-atlas-2026-12-15`  
+**Work branch:** `research/electronics-robotics-mechatronics-handoff-2026-12-15`  
 **Captured:** 2026-12-15
 
 ## Purpose
@@ -12,11 +12,13 @@ Extend the existing Hardware & Embedded Systems Engineering (HES) knowledge stru
 
 ## Research findings
 
-1. **WLE (Wonderful Land Electronic)** is a Persian-language practical learning and project source. Its live navigation exposes courses, microcontroller projects, electronics education, robotics, IoT, software, component datasheets, sensors/modules, measurement, RF, motor drivers, power/UPS, and maker equipment. It is useful for discovering project patterns and instructional pathways; individual circuit designs and safety claims require independent validation.
+1. **WLE (Wonderful Land Electronic)** is a Persian-language practical learning and project source. Its navigation and public channel expose courses, microcontroller projects, electronics education, robotics, IoT, component datasheets, sensors/modules, measurement, RF, motor drivers, power/UPS, and maker equipment. Public channel snippets include practical DC motor speed/direction control using AVR, PWM and L298, and Proteus/software tutorials. These are discovery leads; exact project pages, schematics, code, part variants and safety claims require independent review.
 2. **ECA** is a multi-function engineering ecosystem: component/tool supply, PCB manufacturing intake, import sourcing, technical forum and educational blog. Its forum is a potentially valuable corpus of field problems and troubleshooting knowledge; posts remain user-generated evidence and must be curated, attributed and technically checked.
-3. **Official documentation should anchor normative technical facts.** Vendor and project documentation is preferred for pin limits, electrical ratings, API behavior, board compatibility and toolchain procedures. Community sources are discovery aids, not substitutes for primary specifications.
-4. **Robotics architecture benefits from explicit hardware abstraction.** ROS 2 Control separates hardware components, state/command interfaces, resource management and controllers. This provides a useful integration pattern for EKTA's hardware/software boundary.
-5. **Simulation, firmware build, and physical validation are separate evidence states.** A passing simulation or compile is not proof of safe physical behavior.
+3. **Open hardware repositories and certification directories** provide a scalable discovery path. OSHWA's directory includes electronics, science, education, robotics, 3D printing, space, environmental and arts projects. CERN's Open Hardware Repository includes scientific instrumentation, timing, FPGA/control and distributed I/O project themes.
+4. **Open-hardware completeness is more than a schematic.** A reusable release should include editable native design files, component libraries, BOM with exact part numbers, firmware/software, build instructions, manufacturing exports and evidence. License each hardware, firmware, documentation and media component appropriately.
+5. **Official documentation should anchor normative technical facts.** Vendor and project documentation is preferred for pin limits, electrical ratings, API behavior, board compatibility and toolchain procedures. Community sources are discovery aids, not substitutes for primary specifications.
+6. **Robotics architecture benefits from explicit hardware abstraction.** ROS 2 Control separates hardware components, state/command interfaces, resource management and controllers. This provides a useful integration pattern for EKTA's hardware/software boundary.
+7. **Simulation, firmware build, and physical validation are separate evidence states.** A passing simulation or compile is not proof of safe physical behavior.
 
 ## Existing EKTA integration points
 
@@ -27,11 +29,17 @@ Extend the existing Hardware & Embedded Systems Engineering (HES) knowledge stru
 - `encyclopedia/electronics/eid/` — evidence-led component identification and datasheet verification.
 - `schemas/hardware-digital-twin.schema.json`, `schemas/robotics-engine-manifest.schema.json` — existing machine-readable contracts.
 
-## Files
+## Navigation
 
+- [Research handoff — resume without chat history](RESEARCH_HANDOFF.md)
 - [Domain taxonomy](DOMAIN_TAXONOMY.md)
 - [Source register](SOURCE_REGISTER.md)
 - [Toolchain and integration landscape](TOOLCHAIN_LANDSCAPE.md)
+- [Source ingestion protocol](SOURCE_INGESTION_PROTOCOL.md)
+- [Reusable project record template](PROJECT_RECORD_TEMPLATE.md)
+- [Safety and verification framework](SAFETY_VERIFICATION_FRAMEWORK.md)
+- [Open hardware discovery catalog](OPEN_HARDWARE_DISCOVERY_CATALOG.md)
+- [Research and implementation backlog](RESEARCH_BACKLOG.md)
 
 ## Curation and evidence rules
 
@@ -41,7 +49,8 @@ Extend the existing Hardware & Embedded Systems Engineering (HES) knowledge stru
 - Separate manufacturer claims, community reports, independently reproduced results and EKTA tests.
 - Preserve exact board, chip, tool, firmware and documentation versions where behavior is version-sensitive.
 - Never mark an implementation or physical test as verified merely because a source describes it.
+- Follow [SOURCE_INGESTION_PROTOCOL.md](SOURCE_INGESTION_PROTOCOL.md) and [SAFETY_VERIFICATION_FRAMEWORK.md](SAFETY_VERIFICATION_FRAMEWORK.md) for all future additions.
 
 ## Initial limitations
 
-This is a first-pass public web reconnaissance, not a crawl of every page on WLE/ECA or every global electronics/robotics website. ECA blog/forum/PCB subdomains were discoverable from the parent site but direct page retrieval was blocked in this research environment. WLE category coverage was read from its live navigation; individual tutorials and downloadable project packages were not exhaustively audited. License terms and technical correctness of individual user-submitted projects remain unreviewed.
+This is not a crawl of every page on WLE/ECA or every global electronics/robotics website. Direct web retrieval of both WLE and ECA parent pages was unavailable in the research environment; WLE topic evidence is partly derived from its public channel snippets and prior navigation discovery. ECA blog/forum/PCB subdomains were discoverable from the parent site but direct page retrieval was blocked. Individual tutorials, forum threads, downloadable project packages, exact licensing terms and technical correctness remain to be audited. The backlog tracks this work.
