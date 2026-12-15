@@ -157,7 +157,8 @@ Priority 3: identify cross-domain engineering methods with reusable measurement,
 
 - Nature Portfolio editorial/reporting policies: RESEARCHED.
 - Nature Methods 2025 retrospective: RESEARCHED as editorial discovery source.
-- Primary-paper extraction for named sequencing methods: NOT RUN.
+- Primary-paper identity and initial method/data/code extraction for DEFND-seq, SUM-seq and UDA-seq: RESEARCHED.
+- Full supplementary extraction and quantitative metric normalization: NOT RUN.
 - Schema compatibility validation: NOT RUN.
 - Automated Nature feed or API integration: NOT RUN.
 - Engineering prototypes: NOT RUN.
