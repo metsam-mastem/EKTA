@@ -54,10 +54,9 @@ Inputs include manifests, images, secrets, resource requests, policies and API o
 Depends on a compatible container runtime, cluster networking, storage, identity and API clients. Extensions may use custom resources and controllers.
 
 ## Relationships
-- ORCHESTRATES: containerized workloads.
-- USES: container runtimes, network plugins and storage drivers.
-- DEPENDS_ON: control-plane availability and node health.
-- RELATED_TO: Docker, OCI and cloud/platform engineering.
+
+- USES -> Operating System Container
+- RELATED_TO -> Docker Container Platform
 
 ## Patterns and techniques
 Declarative configuration, reconciliation loops, probes, resource requests/limits, namespaces, network policies, admission controls, rolling updates and GitOps are common techniques.
