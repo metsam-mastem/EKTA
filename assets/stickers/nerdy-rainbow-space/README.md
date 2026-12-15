@@ -2,9 +2,10 @@
 
 A playful EKTA visual asset pack remixing four cues — 🤓 nerdy curiosity, 🌈 rainbow optimism, 🚀 space exploration and 👽 friendly extraterrestrials.
 
-## Files
+## Repository assets
 - `stickers.svg` — editable, scalable vector sticker sheet with 12 original sticker illustrations.
-- The initial generated raster preview was produced in the ChatGPT session (PNG, 1312 × 1199). The binary PNG itself could not be transferred through the connected GitHub file-write interface in this commit; this SVG is the repository-native editable artwork, not a byte-for-byte copy of that PNG.
+- `../../../../tools/stickers/render_sticker_sheet.py` — reproducible PNG renderer.
+- `../../../../.github/workflows/export-sticker-sheet.yml` — on-demand GitHub Actions export workflow.
 
 ## Visual inventory
 1. Alien reader
@@ -20,13 +21,23 @@ A playful EKTA visual asset pack remixing four cues — 🤓 nerdy curiosity, �
 11. GOOD VIBES
 12. DREAM BIG
 
-## Use
-Open `stickers.svg` in a browser or vector editor. The sheet uses a transparent-free light canvas for convenient preview and can be adapted into individual transparent sticker exports by cropping each group and removing the background rectangle.
+## Render locally
+Install Python 3 and CairoSVG, then run from the repository root:
+
+```bash
+python -m pip install cairosvg
+python tools/stickers/render_sticker_sheet.py
+```
+
+The default output is `dist/nerdy-rainbow-space-stickers.png` at 2400 px wide. Choose another width with `--width 3200`, for example.
+
+## Render on GitHub
+Open **Actions → Export sticker sheet → Run workflow**. The resulting PNG is attached to the workflow run as an artifact for 30 days.
 
 ## Design notes
 - Palette: lime green, rainbow spectrum, violet, sky blue, warm yellow and pink.
 - Motifs: oversized nerd glasses, friendly alien faces, rockets, UFOs, stars and hearts.
 - Intended use: EKTA demos, workshop notes, playful UI decoration and personal sticker experiments.
 
-## Provenance
-The vector artwork in this repository is authored as an original editable interpretation of the requested theme. It is not a third-party sticker pack. The generated PNG preview remains a separate session artifact until a binary upload path is available.
+## Provenance and scope
+The vector artwork is an original editable interpretation of the requested theme. It is not a third-party sticker pack. The raster preview created in the original chat session was not available as a transferable binary asset through the connected GitHub interface; this repository therefore keeps the editable SVG as the source of truth and provides a reproducible PNG export path.
