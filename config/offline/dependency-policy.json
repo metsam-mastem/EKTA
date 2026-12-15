@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "status": "inventory_only_hashes_pending",
+  "policy": {
+    "network_required_for_core_install": false,
+    "allow_unpinned_artifacts": false,
+    "require_sha256_before_bundle_release": true,
+    "require_license_review_before_redistribution": true,
+    "optional_components_must_not_block_core": true
+  },
+  "python": {
+    "requires_python": ">=3.11",
+    "build_system": [
+      {"name": "setuptools", "constraint": ">=84.1.0,<85.0.0", "class": "build", "required_for_runtime": false, "artifact_hashes": "pending"},
+      {"name": "wheel", "constraint": null, "class": "build", "required_for_runtime": false, "artifact_hashes": "pending"}
+    ],
+    "required": [
+      {"name": "fastapi", "constraint": ">=0.115,<1.0", "class": "core_runtime", "required_for_runtime": true, "local_fallback": "none_required; package must be present in offline wheelhouse", "artifact_hashes": "pending", "license_review": "pending"},
+      {"name": "uvicorn[standard]", "constraint": ">=0.30,<1.0", "class": "core_runtime", "required_for_runtime": true, "local_fallback": "local ASGI server; package must be present in offline wheelhouse", "artifact_hashes": "pending", "license_review": "pending"},
+      {"name": "PyYAML", "constraint": ">=6.0,<7.0", "class": "core_runtime", "required_for_runtime": true, "local_fallback": "none; package must be present in offline wheelhouse", "artifact_hashes": "pending", "license_review": "pending"},
+      {"name": "jsonschema", "constraint": ">=4.22,<5.0", "class": "core_runtime", "required_for_runtime": true, "local_fallback": "none; package must be present in offline wheelhouse", "artifact_hashes": "pending", "license_review": "pending"}
+    ],
+    "optional_groups": {
+      "dev": [
+        {"name": "pytest", "constraint": ">=9.0.3,<10.0", "class": "development", "required_for_runtime": false, "artifact_hashes": "pending", "license_review": "pending"},
+        {"name": "httpx", "constraint": ">=0.27,<1.0", "class": "development_test_client", "required_for_runtime": false, "artifact_hashes": "pending", "license_review": "pending"}
+      ],
+      "instagram-mcp": [
+        {"name": "mcp", "constraint": ">=1.0,<2.0", "class": "optional_integration", "required_for_runtime": false, "local_fallback": "integration disabled; core remains available", "artifact_hashes": "pending", "license_review": "pending"}
+      ],
+      "security": [
+        {"name": "cryptography", "constraint": ">=50.0.0,<51.0", "class": "optional_security_adapter", "required_for_runtime": false, "local_fallback": "feature must report unavailable; core remains available", "artifact_hashes": "pending", "license_review": "pending"}
+      ]
+    }
+  },
+  "git_submodules": [
+    {"path": "integrations/gtc", "repository": "https://github.com/metsam-mastem/GTC.git", "class": "optional_integration_source", "required_for_core_runtime": false, "offline_strategy": "include pinned source snapshot only after license and revision review", "revision": "not_recorded_in_policy", "license_review": "pending"},
+    {"path": "integrations/3dcap", "repository": "https://github.com/metsam-mastem/3DCAP.git", "class": "optional_integration_source", "required_for_core_runtime": false, "offline_strategy": "include pinned source snapshot only after license and revision review", "revision": "not_recorded_in_policy", "license_review": "pending"}
+  ],
+  "ci_actions": {
+    "class": "development_ci_only",
+    "required_for_runtime": false,
+    "pinning_policy": "pin actions to reviewed full commit SHAs before supply-chain hardening",
+    "artifact_hashes": "not_applicable_to_runtime"
+  },
+  "release_gates": [
+    "Resolve and lock every transitive Python dependency for each supported Python/platform target.",
+    "Download wheels only in a controlled connected build; verify SHA-256 and provenance.",
+    "Record SPDX license identifiers and redistribution obligations for every bundled artifact.",
+    "Build with pip --no-index --find-links against the generated local wheelhouse.",
+    "Install and run tests in a clean environment with networking disabled.",
+    "Do not mark offline distribution complete while any artifact hash or license review is pending."
+  ]
+}
