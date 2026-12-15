@@ -42,8 +42,8 @@
 - [برنامه آزمون و پذیرش](VERIFICATION_PLAN.fa.md)
 - [دفتر منابع و منشأ](SOURCE_REGISTER.md)
 - [دفتر تصمیم‌ها و مکالمه](DECISION_LOG.fa.md)
-- [نمای انفجاری SVG](../../../assets/powerbox-p30/p30-exploded.svg)
-- [مدل پارامتریک OpenSCAD](../../../cad/powerbox-p30/p30-enclosure-concept.scad)
+- [نمای انفجاری SVG](../../../../assets/powerbox-p30/p30-exploded.svg)
+- [مدل پارامتریک OpenSCAD](../../../../cad/powerbox-p30/p30-enclosure-concept.scad)
 - [مانیفست دارایی‌ها](../../../assets/powerbox-p30/ASSET_MANIFEST.md)
 
 ## مرزهای طراحی
