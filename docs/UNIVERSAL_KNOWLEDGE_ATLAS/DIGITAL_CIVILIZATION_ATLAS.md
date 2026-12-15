@@ -87,12 +87,7 @@ Do not create a new canonical schema or IDs in this package without a separate s
 
 **Version correction (2026-12-15):** DigComp 3.0, the fifth edition published in 2025, is now the current European Commission JRC framework. It retains the overall five-area structure but revises competence wording and proficiency levels, adds new learning outcomes and integrates AI competence transversally. The 3.0 release includes more than 500 learning outcomes. The earlier DigComp 2.2 material must be retained as a versioned historical reference, not treated as the current specification. See the [versioned framework crosswalk](FRAMEWORK_CROSSWALK.md).
 
-The five broad competence areas remain:
-1. Information and data literacy.
-2. Communication and collaboration.
-3. Digital content creation.
-4. Safety.
-5. Problem solving.
+The five-area structure remains, while the 3.0 wording and descriptions must be taken from the official edition rather than copied from 2.2. At a high level, the areas concern information and data; communication and collaboration; digital content creation; safety, wellbeing and responsible use; and problem identification and solving. The exact current labels, competence statements and learning outcomes must be imported from the official DigComp 3.0 data collection.
 
 Use DigComp as a competency architecture and progression reference. ICDL modules can provide practical learning and assessment routes that map to parts of DigComp; the mapping is not necessarily one-to-one.
 
