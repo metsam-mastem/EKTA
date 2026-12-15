@@ -242,3 +242,8 @@ This overlay supersedes earlier snapshots above wherever they conflict. Earlier 
 
 ### Deletion register
 No source files, canonical records, IDs, branches, tags or submodules were deleted in this sweep. Closed historical PR branches were retained to preserve provenance; no deletion candidate met the evidence threshold.
+
+
+### Post-snapshot CI confirmation — 2026-12-15T17:29Z
+
+Main SHA `3a98f3e5a0c5702896f7a5eb59306114bf9d80f8` subsequently completed [workflow run 49602683308](https://github.com/metsam-mastem/EKTA/actions/runs/49602683308) with conclusion **SUCCESS**. This supersedes the pending state captured at 17:27Z above.
