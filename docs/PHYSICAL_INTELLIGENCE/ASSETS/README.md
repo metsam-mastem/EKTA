@@ -1,6 +1,6 @@
 # Physical Intelligence — Source Asset Vault
 
-This directory defines the canonical intake and preservation policy for source media used by Physical Intelligence case studies.
+This directory defines the canonical intake and preservation policy for source media used by Physical Intelligence case studies. The manifest is metadata; a binary is archived only after strict byte verification.
 
 ## Preservation rules
 
@@ -14,7 +14,7 @@ This directory defines the canonical intake and preservation policy for source m
 
 ## AU1210 V3 source media inventory
 
-The six files below were present in the active conversation's mounted-file workspace and were inspected for dimensions and SHA-256. **The binary originals are not yet committed to this repository.** The connector path available for this run supports text file writes and Git objects, but does not provide a direct binary upload from the mounted workspace. To avoid falsely claiming that original media has been deposited, the inventory records the exact source metadata and an explicit pending state.
+The six files below were recorded from the originating conversation's mounted-file workspace with dimensions and SHA-256 metadata. **The binary originals are not yet committed to this repository.** This change carries the metadata and verifier only; no binary upload is claimed. The exact source filenames, dimensions, sizes and hashes remain pending byte verification against the actual files.
 
 See [asset-manifest.json](asset-manifest.json).
 
@@ -43,7 +43,7 @@ The `originals/` directory must contain byte-identical copies. Keep the uploaded
 ## Intake completion procedure
 
 1. Copy the original files into `originals/AU1210-V3/` without opening/saving them in an editor.
-2. Run `python docs/PHYSICAL_INTELLIGENCE/ASSETS/verify_manifest.py --root .`.
+2. Run `python docs/PHYSICAL_INTELLIGENCE/ASSETS/verify_manifest.py --root .` (strict mode; every binary must exist and match). For metadata-only CI, run `python docs/PHYSICAL_INTELLIGENCE/ASSETS/verify_manifest.py --root . --metadata-only`.
 3. Resolve every `missing` or `hash_mismatch` result before marking an asset archived.
 4. Commit originals and manifest together in one PR; review binary diffs by hash and dimensions.
 5. Store videos with original container/codec and record duration, frame rate, dimensions, and SHA-256. No video was present in the currently inspected mounted files.
