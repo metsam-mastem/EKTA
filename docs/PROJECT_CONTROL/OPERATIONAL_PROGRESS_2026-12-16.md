@@ -21,7 +21,7 @@
 | [#254](https://github.com/metsam-mastem/EKTA/pull/254) | PowerBox P30 engineering package | Open, non-draft | Continue asset/CI review; proposed battery and dimensions are not released hardware specifications. |
 | [#253](https://github.com/metsam-mastem/EKTA/pull/253) | AU1210 source-media provenance | Open, non-draft | Original binary ingestion remains pending; do not claim the source photos are in Git. |
 | [#251](https://github.com/metsam-mastem/EKTA/pull/251) | AI Systems Engineering Atlas | Open, non-draft | Confirm exact-head CI before merge; documentation/catalog presence is not runtime delivery. |
-| [#244](https://github.com/metsam-mastem/EKTA) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head CI is a merge gate; clean, network-disabled installation remains unproven. |
+| [#244](https://github.com/metsam-mastem/EKTA/pull/244) | Offline dependency bundle engine and policy | Open, non-draft | Exact-head CI is a merge gate; clean, network-disabled installation remains unproven. |
 | [#241](https://github.com/metsam-mastem/EKTA/pull/241) | VIA Dropbox metadata intake | Open, draft | Preserve draft; no live Dropbox scan or binary acquisition is claimed. |
 
 **Important:** this snapshot does not imply any listed PR is mergeable. Re-read each current head SHA, diff, review threads, mergeability, required reviews and exact-head checks before every merge. Do not approve an author's own PR or fabricate a formal review.
