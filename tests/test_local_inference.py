@@ -1,0 +1,172 @@
+from __future__ import annotations
+
+import json
+import sys
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from ekta_runtime.inference import InferenceError, LocalInferenceGateway
+from ekta_runtime.inference_api import create_inference_router
+
+
+class FakeProviderHandler(BaseHTTPRequestHandler):
+    received = []
+
+    def log_message(self, format, *args):
+        return
+
+    def _send(self, status, payload, headers=None):
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/api/tags":
+            return self._send(200, {"models": [{"name": "qwen3:4b", "size": 1024, "digest": "abc"}]})
+        if self.path == "/v1/models":
+            return self._send(200, {"data": [{"id": "local-model", "owned_by": "local"}]})
+        if self.path == "/redirect":
+            return self._send(302, {}, {"Location": "http://example.com/"})
+        return self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        length = int(self.headers.get("content-length", "0"))
+        payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        type(self).received.append((self.path, payload))
+        if self.path == "/api/chat":
+            return self._send(200, {
+                "message": {"role": "assistant", "content": "سلام از مدل محلی"},
+                "done": True,
+                "prompt_eval_count": 12,
+                "eval_count": 8,
+            })
+        if self.path == "/v1/chat/completions":
+            return self._send(200, {
+                "choices": [{"message": {"role": "assistant", "content": "hello local"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 4, "completion_tokens": 3},
+            })
+        return self._send(404, {"error": "not found"})
+
+
+class LocalInferenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        FakeProviderHandler.received = []
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), FakeProviderHandler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base_url = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_provider_status_does_not_probe_or_download(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        result = gateway.provider_status()
+        ollama = next(item for item in result["providers"] if item["provider_id"] == "ollama")
+        self.assertTrue(ollama["configured"])
+        self.assertEqual(ollama["status"], "not_probed")
+        self.assertFalse(ollama["automatic_download"])
+        self.assertFalse(ollama["automatic_execution"])
+
+    def test_rejects_remote_host_and_https(self):
+        for endpoint in ("http://example.com:11434", "https://127.0.0.1:11434", "http://localhost:11434"):
+            gateway = LocalInferenceGateway({"ollama": endpoint})
+            with self.assertRaises(InferenceError):
+                gateway.list_models("ollama")
+
+    def test_blocks_provider_redirects(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        with self.assertRaisesRegex(InferenceError, "redirects are blocked"):
+            gateway._request("ollama", "/redirect")
+
+    def test_formats_ipv6_loopback_endpoint(self):
+        self.assertEqual(
+            LocalInferenceGateway._validate_base_url("http://[::1]:11434"),
+            "http://[::1]:11434",
+        )
+
+    def test_lists_ollama_models(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        result = gateway.list_models("ollama")
+        self.assertEqual(result["models"][0]["id"], "qwen3:4b")
+
+    def test_lists_llama_cpp_models(self):
+        gateway = LocalInferenceGateway({"llama_cpp": self.base_url})
+        result = gateway.list_models("llama_cpp")
+        self.assertEqual(result["models"][0]["id"], "local-model")
+
+    def test_ollama_chat_is_non_streaming_and_returns_usage(self):
+        FakeProviderHandler.received = []
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        result = gateway.chat("ollama", "qwen3:4b", [{"role": "user", "content": "سلام"}], max_tokens=64)
+        self.assertEqual(result["content"], "سلام از مدل محلی")
+        path, payload = FakeProviderHandler.received[-1]
+        self.assertEqual(path, "/api/chat")
+        self.assertFalse(payload["stream"])
+        self.assertEqual(payload["options"]["num_predict"], 64)
+
+    def test_llama_cpp_chat(self):
+        gateway = LocalInferenceGateway({"llama_cpp": self.base_url})
+        result = gateway.chat("llama_cpp", "local-model", [{"role": "user", "content": "hello"}])
+        self.assertEqual(result["content"], "hello local")
+
+    def test_rejects_invalid_chat_payload_before_request(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        with self.assertRaises(InferenceError):
+            gateway.chat("ollama", "qwen3:4b", [{"role": "tool", "content": "run this"}])
+        with self.assertRaises(InferenceError):
+            gateway.chat("ollama", "qwen3:4b", [{"role": "assistant", "content": "no user message"}])
+
+    def test_api_is_loopback_only_and_exposes_providers(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
+        local_client = TestClient(app, client=("127.0.0.1", 12345))
+        self.assertEqual(local_client.get("/api/v1/ai/providers").status_code, 200)
+        remote_client = TestClient(app, client=("10.0.0.5", 12345))
+        self.assertEqual(remote_client.get("/api/v1/ai/providers").status_code, 403)
+
+    def test_api_chat_route(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
+        client = TestClient(app, client=("127.0.0.1", 12345))
+        response = client.post("/api/v1/ai/chat", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "messages": [{"role": "user", "content": "سلام"}],
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["content"], "سلام از مدل محلی")
+
+    def test_api_rejects_extra_fields_and_unknown_provider(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
+        client = TestClient(app, client=("127.0.0.1", 12345))
+        response = client.post("/api/v1/ai/chat", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "messages": [{"role": "user", "content": "hi"}],
+            "execute_tools": True,
+        })
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(client.get("/api/v1/ai/models/unknown").status_code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

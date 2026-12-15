@@ -134,4 +134,4 @@ The first increment adds an auditor and CLI entry point only. It does not vendor
 
 ## AI model and source acquisition
 
-The model registry, immutable source checkout helper, hardware inventory and transferable model-bundle verification are defined in [EKTA AI Foundry](../AI_FOUNDRY/README.md). This extends the offline distribution plan; it does not claim that model weights or third-party source bundles are already vendored.
+The model registry, immutable source checkout helper, hardware inventory and transferable model-bundle verification are defined in [EKTA AI Foundry](../AI_FOUNDRY/README.md). The first loopback-only adapters for local Ollama and llama.cpp inference are documented in the [Local Inference Gateway](../AI_FOUNDRY/LOCAL_INFERENCE_GATEWAY.md). These extend the offline distribution plan; they do not claim that model weights or third-party source bundles are already vendored or that a local model runtime is installed.
