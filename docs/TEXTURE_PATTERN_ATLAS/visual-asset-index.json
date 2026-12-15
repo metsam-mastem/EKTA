@@ -1,0 +1,80 @@
+{
+  "schema": "TSPA-visual-asset-index/1.0",
+  "status": "illustrative-original-vector-assets",
+  "rights": "Original SVG schematics authored for EKTA; no external image sources embedded.",
+  "limitations": "These are explanatory vector diagrams, not photographs, measured specimens, certified manufacturing drawings, or culturally attributed heritage motifs.",
+  "assets": [
+    {
+      "path": "assets/texture-patterns/01-wood-grain.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/02-plain-weave.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/03-topographic-contours.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/04-voronoi-cellular.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/05-radial-rosette.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/06-dot-grid.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/07-brick-running-bond.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    },
+    {
+      "path": "assets/texture-patterns/08-wave-stripe.svg",
+      "format": "SVG",
+      "media_type": "image/svg+xml",
+      "role": "schematic specimen",
+      "evidence_level": "illustrative",
+      "source": "EKTA original",
+      "license": "CC-BY-4.0 proposed; verify repository license before redistribution"
+    }
+  ]
+}
