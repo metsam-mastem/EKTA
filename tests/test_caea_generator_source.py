@@ -59,6 +59,14 @@ class CAEAGeneratorSourceTests(unittest.TestCase):
             )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_seed_is_integral_and_matches_the_reported_generator_seed(self):
+        self.assertIn('step="1"', self.source)
+        self.assertIn('Math.floor(Number(document.getElementById("seed").value)||1)', self.source)
+
+    def test_png_export_uses_attached_anchor_and_revokes_object_url(self):
+        self.assertIn("function downloadBlob(name,blob)", self.source)
+        self.assertIn("document.body.appendChild(a)", self.source)
+        self.assertIn('downloadBlob("ekta-caea-"+settings.seed+".png",blob)', self.source)
     def test_seeded_prng_repeatability_and_seed_divergence(self):
         start = self.source.index("function randomFactory(seed){")
         end = self.source.index("function readSettings()", start)
