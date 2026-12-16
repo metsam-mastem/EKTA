@@ -30,3 +30,10 @@ The downloader queries the live GitHub organization API. The list above is an in
 - https://github.com/srazi/Saaghar — candidate historical SQLite source at data/ganjoor.s3db; verify path, availability and license at acquisition time.
 
 Record source repository, branch, archive URL, retrieval time, size, SHA-256, license and acquisition status. Public availability does not imply redistribution permission.
+
+## Current repository inventory
+
+- Full dated discovery snapshot: [REPOSITORY_INVENTORY_2026-12-16.md](REPOSITORY_INVENTORY_2026-12-16.md).
+- GitHub organization search returned 73 public repositories on 2026-12-16; the acquisition script discovers the live list at runtime rather than treating this snapshot as exhaustive.
+- The inventory includes archived repositories and records the default branch and GitHub size metadata.
+- The separate candidate `srazi/Saaghar` remains an additional source outside the `ganjoor` organization.
