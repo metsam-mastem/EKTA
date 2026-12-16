@@ -55,7 +55,7 @@ jobs:
           packages: platform-tools
 
       - name: Install pinned Android SDK platform
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Provision Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -77,7 +77,8 @@ jobs:
           assert manifest["engine"]["id"] == "android-native"
           assert manifest["package_id"] == "org.ekta.emew"
           assert manifest["android"]["min_sdk"] <= manifest["android"]["target_sdk"]
-          assert manifest["android"]["compile_sdk"] >= manifest["android"]["target_sdk"]
+          assert manifest["android"]["compile_sdk"] >= 37
+assert manifest["android"].get("compile_sdk_minor", 0) >= 1
           assert manifest["toolchain"]["java"] == "17"
           print("EMEW manifest contract: PASS")
           PY
