@@ -38,4 +38,9 @@
     <string name="tab_agents">عامل‌ها</string>
     <string name="tab_capabilities">قابلیت‌ها</string>
     <string name="catalog_entries">رکورد کاتالوگ</string>
+    <string name="tab_search">جست‌وجو</string>
+    <string name="knowledge_search">جست‌وجوی دانش EKTA</string>
+    <string name="search_action">جست‌وجو</string>
+    <string name="search_results">نتیجه</string>
+    <string name="search_empty">عبارت جست‌وجو را وارد کنید.</string>
 </resources>
