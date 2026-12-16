@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import time
+import zipfile
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -111,11 +112,15 @@ def download_archive(item: dict, retries: int) -> dict:
     partial = destination.with_suffix(destination.suffix + ".part")
 
     if destination.is_file() and destination.stat().st_size > 0:
-        digest, size = sha256_file(destination)
-        return {
-            **item, "zip_url": url, "zip_file": str(destination),
-            "size_bytes": size, "sha256": digest, "status": "verified_existing",
-        }
+        # Never treat an arbitrary non-empty file as a verified ZIP archive.
+        if zipfile.is_zipfile(destination):
+            digest, size = sha256_file(destination)
+            return {
+                **item, "zip_url": url, "zip_file": str(destination),
+                "size_bytes": size, "sha256": digest, "status": "verified_existing",
+            }
+        # Preserve the invalid prior file for diagnosis; successful download
+        # atomically replaces it only after the new archive is fully received.
 
     last_error = None
     for attempt in range(retries):
