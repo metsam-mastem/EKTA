@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import socket
 import sys
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -20,6 +22,8 @@ from ekta_runtime.inference_api import create_inference_router
 
 class FakeProviderHandler(BaseHTTPRequestHandler):
     received = []
+    delay_get_seconds = 0.0
+    fail_get_status = None
 
     def log_message(self, format, *args):
         return
@@ -36,6 +40,12 @@ class FakeProviderHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/tags":
+            if type(self).delay_get_seconds:
+                time.sleep(type(self).delay_get_seconds)
+            failure_status = type(self).fail_get_status
+            if failure_status is not None:
+                type(self).fail_get_status = None
+                return self._send(failure_status, {"error": "simulated provider failure"})
             return self._send(200, {"models": [{"name": "qwen3:4b", "size": 1024, "digest": "abc"}]})
         if self.path == "/v1/models":
             return self._send(200, {"data": [{"id": "local-model", "owned_by": "local"}]})
@@ -47,6 +57,8 @@ class FakeProviderHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("content-length", "0"))
         payload = json.loads(self.rfile.read(length).decode("utf-8"))
         type(self).received.append((self.path, payload))
+        if payload.get("model") == "missing-model":
+            return self._send(404, {"error": "model not found"})
         if self.path == "/api/chat":
             return self._send(200, {
                 "message": {"role": "assistant", "content": "سلام از مدل محلی"},
@@ -234,6 +246,35 @@ class LocalInferenceTests(unittest.TestCase):
             "execute_tools": True,
         })
         self.assertEqual(response.status_code, 422)
+
+
+    def test_provider_http_failure_is_reported(self):
+        FakeProviderHandler.fail_get_status = 503
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        with self.assertRaisesRegex(InferenceError, "HTTP 503"):
+            gateway.list_models("ollama")
+
+    def test_provider_timeout_is_reported(self):
+        FakeProviderHandler.delay_get_seconds = 1.2
+        gateway = LocalInferenceGateway({"ollama": self.base_url}, timeout=1.0)
+        try:
+            with self.assertRaisesRegex(InferenceError, "unavailable"):
+                gateway.list_models("ollama")
+        finally:
+            FakeProviderHandler.delay_get_seconds = 0.0
+
+    def test_unavailable_local_provider_is_reported(self):
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            unused_port = probe.getsockname()[1]
+        gateway = LocalInferenceGateway({"ollama": f"http://127.0.0.1:{unused_port}"}, timeout=1.0)
+        with self.assertRaisesRegex(InferenceError, "unavailable"):
+            gateway.list_models("ollama")
+
+    def test_missing_local_model_is_reported(self):
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        with self.assertRaisesRegex(InferenceError, "HTTP 404"):
+            gateway.chat("ollama", "missing-model", [{"role": "user", "content": "hello"}])
 
 
 if __name__ == "__main__":
