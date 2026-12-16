@@ -276,3 +276,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/AI_BUSINESS_ECOSYSTEM/` — product blueprint, target architecture, open-source candidate stack, security/governance, commercial hypotheses, source register and conversation handoff.
 - Reuses Agent Ecosystem, Plugin Orchestration, Knowledge Intelligence and EKTA Studio/UWIA; does not introduce a parallel agent runtime, plugin registry, workflow engine, knowledge store or permission authority.
 - **Maturity:** researched/proposed documentation package. SaaS portal, tenant control plane, business connectors, billing, production RAG and autonomous execution are not implemented or validated by this deposit.
+
+
+## Universal Canonical Memory (UCM)
+
+- `docs/UCM/` — UCM specification draft, architecture, canonical data model, transformation pipeline, validation/security, implementation plan, source register, integration contract and conversation dossier.
+- `schemas/ucm/memory-record.schema.json` — draft portable memory-envelope schema.
+- `docs/UCM/reference/sqlite-schema.sql` — reference SQLite DDL; not yet wired into runtime.
+- UCM reuses existing EKTA taxonomy, relation registry, graph, search and Knowledge Intelligence; no parallel master taxonomy or graph is introduced.
+- **Maturity:** documentation and reference-contract deposit on `feat/ucm-universal-canonical-memory`; executable ingestion/runtime and tests remain NOT IMPLEMENTED.
