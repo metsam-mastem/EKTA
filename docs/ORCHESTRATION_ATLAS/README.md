@@ -2,7 +2,7 @@
 
 **Project ID:** ORCHESTRATION-ATLAS  
 **Version:** 0.1.0  
-**Status:** RESEARCH_BASELINE / IMPLEMENTATION_NOT_STARTED  
+**Status:** RESEARCH_BASELINE / PLAN_ONLY_REFERENCE_STARTED  
 **Target:** EKTA  
 **Scope:** Universal · Deep · Hybrid  
 **Deliverables:** Knowledge Atlas, Reference Architecture, Tool Intelligence, Executable Reference System
@@ -32,6 +32,7 @@ It is an additive knowledge and engineering project. It does not replace EKTA's 
 - [Research and Source Register](RESEARCH_REGISTER.md)
 - [Verification and Test Plan](VERIFICATION_PLAN.md)
 - [Implementation Roadmap](IMPLEMENTATION_ROADMAP.md)
+- [Plan-only workflow example](../../examples/orchestration-atlas/readonly-research-workflow.json)
 
 ## Architecture principles
 
@@ -64,6 +65,6 @@ It is an additive knowledge and engineering project. It does not replace EKTA's 
 
 ## Current baseline
 
-Repository inspection confirmed that EKTA already contains a Plugin Orchestration planning foundation, agent profile registry and plan-only routing, hardware engineering architecture, orchestration workstreams and runtime tests. The first implementation increment must extend these canonical components rather than create parallel replacements.
+EKTA already contains a Plugin Orchestration planning foundation, agent profile registry and plan-only routing, hardware engineering architecture, orchestration workstreams and runtime tests. The project reuses these canonical components.
 
-No executable ORCHESTRATION-ATLAS runtime capability is claimed in this initial documentation commit.
+The first plan-only reference fixture and its regression tests have been added. They exercise the existing planner without enabling execution or accepting caller-supplied grants. Automated test execution is pending CI.
