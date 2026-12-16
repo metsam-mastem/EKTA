@@ -33,4 +33,9 @@
     <string name="termux_permission_required">مجوز اجرای فرمان Termux لازم است. در تنظیمات برنامه EMEW مجوز «Run commands in Termux environment» را فعال کنید.</string>
     <string name="termux_launch_failed">راه‌اندازی ترمینال Termux ناموفق بود.</string>
     <string name="termux_setup_notice">در Termux مقدار allow-external-apps=true را در ~/.termux/termux.properties فعال و Termux را بازراه‌اندازی کنید. EMEW فقط یک نشست Bash تعاملی باز می‌کند و فرمان دلخواه تزریق نمی‌کند.</string>
+    <string name="tab_documents">اسناد</string>
+    <string name="tab_plugins">افزونه‌ها</string>
+    <string name="tab_agents">عامل‌ها</string>
+    <string name="tab_capabilities">قابلیت‌ها</string>
+    <string name="catalog_entries">رکورد کاتالوگ</string>
 </resources>
