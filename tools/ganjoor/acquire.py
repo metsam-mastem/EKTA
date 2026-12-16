@@ -160,6 +160,8 @@ def _download_batch(
     workers: int,
     retries: int,
     validator: Callable[[str, Any], None] | None = None,
+    *,
+    collect_results: bool = True,
 ) -> list[Any]:
     results: list[Any] = []
     def one(path: str) -> tuple[str, Any]:
@@ -173,11 +175,12 @@ def _download_batch(
 
     # Bounded batches avoid creating 140k simultaneous futures.
     batch_size = max(workers * 8, 32)
-    for offset in range(0, len(paths), batch_size):
-        batch = paths[offset:offset + batch_size]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for offset in range(0, len(paths), batch_size):
+            batch = paths[offset:offset + batch_size]
             for _path, parsed in pool.map(one, batch):
-                results.append(parsed)
+                if collect_results:
+                    results.append(parsed)
     return results
 
 
@@ -227,7 +230,6 @@ def acquire_snapshot(
         "Locations", "People", "PersonRelations", "PersonAffiliations",
         "GeoTags", "LiteraryDevices", "LiteraryConcepts", "LiteraryTagSources",
     )
-    static_paths = [manifest.format_path(name) for name in static_names]
     static_payloads = {name: fetch_json(manifest.format_path(name)) for name in static_names}
 
     def require_array(name: str) -> list[Any]:
@@ -313,7 +315,8 @@ def acquire_snapshot(
             raise GanjoorAcquisitionError(f"POEM_STRUCTURE_MISSING: {path}")
 
     _download_batch(
-        discovered["poems"], commit, store, fetch_bytes, workers, retries, validate_poem
+        discovered["poems"], commit, store, fetch_bytes, workers, retries, validate_poem,
+        collect_results=False,
     )
 
     person_tag_total = 0
