@@ -632,20 +632,35 @@ private fun RuntimeScreen() {
 @Composable
 private fun LibraryScreen() {
     val context = LocalContext.current
-    val storedClient = remember(context) { EktaRuntimeClient(context) }
+    val runtimeClient = remember(context) { EktaRuntimeClient(context) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var documents by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeDocument>>(emptyList()) }
+    var catalogItems by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeCatalogEntry>>(emptyList()) }
     var selectedPath by rememberSaveable { mutableStateOf("") }
     var documentContent by rememberSaveable { mutableStateOf("") }
-    var status by rememberSaveable { mutableStateOf(context.getString(R.string.docs_loading)) }
+    var status by rememberSaveable { mutableStateOf("") }
     var loading by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(storedClient.endpoint) {
+    LaunchedEffect(runtimeClient.endpoint, selectedTab) {
         loading = true
+        selectedPath = ""
+        documentContent = ""
         try {
-            val index = withContext(Dispatchers.IO) { storedClient.documentationIndex() }
-            documents = index.items
-            status = "${index.count} · ${context.getString(R.string.docs_count)}"
+            if (selectedTab == 0) {
+                val index = withContext(Dispatchers.IO) { runtimeClient.documentationIndex() }
+                documents = index.items
+                status = "${index.count} · ${context.getString(R.string.docs_count)}"
+            } else {
+                catalogItems = withContext(Dispatchers.IO) {
+                    when (selectedTab) {
+                        1 -> runtimeClient.pluginCatalog()
+                        2 -> runtimeClient.agentCatalog()
+                        else -> runtimeClient.capabilityCatalog()
+                    }
+                }
+                status = "${catalogItems.size} · ${context.getString(R.string.catalog_entries)}"
+            }
         } catch (error: Exception) {
             status = error.message ?: context.getString(R.string.docs_empty)
         } finally {
@@ -662,6 +677,17 @@ private fun LibraryScreen() {
             Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.library_notice), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TabRow(selectedTabIndex = selectedTab) {
+                listOf(
+                    R.string.tab_documents, R.string.tab_plugins, R.string.tab_agents, R.string.tab_capabilities
+                ).forEachIndexed { index, label ->
+                    Tab(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        text = { Text(stringResource(label), maxLines = 1) }
+                    )
+                }
+            }
             Text(status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
         if (selectedPath.isNotBlank()) {
@@ -671,38 +697,54 @@ private fun LibraryScreen() {
                 }
                 Text(selectedPath, style = MaterialTheme.typography.titleMedium)
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    Text(
-                        documentContent,
-                        Modifier.fillMaxWidth().padding(16.dp),
-                        style = MaterialTheme.typography.bodySmall
-                    )
+                    Text(documentContent, Modifier.fillMaxWidth().padding(16.dp),
+                        style = MaterialTheme.typography.bodySmall)
                 }
             }
-        } else if (documents.isEmpty()) {
+        } else if (selectedTab == 0) {
+            if (documents.isEmpty()) {
+                item { Text(if (loading) stringResource(R.string.docs_loading) else stringResource(R.string.docs_empty)) }
+            } else {
+                items(documents, key = { it.path }) { document ->
+                    Card(
+                        onClick = {
+                            selectedPath = document.path
+                            loading = true
+                            scope.launch {
+                                try {
+                                    documentContent = withContext(Dispatchers.IO) {
+                                        runtimeClient.documentContent(document.path)
+                                    }
+                                } catch (error: Exception) {
+                                    documentContent = error.message ?: "Document could not be loaded."
+                                } finally {
+                                    loading = false
+                                }
+                            }
+                        },
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                            Text(document.title, style = MaterialTheme.typography.titleSmall)
+                            Text(document.path, style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        } else if (catalogItems.isEmpty()) {
             item { Text(if (loading) stringResource(R.string.docs_loading) else stringResource(R.string.docs_empty)) }
         } else {
-            items(documents, key = { it.path }) { document ->
-                Card(
-                    onClick = {
-                        selectedPath = document.path
-                        loading = true
-                        scope.launch {
-                            try {
-                                documentContent = withContext(Dispatchers.IO) {
-                                    storedClient.documentContent(document.path)
-                                }
-                            } catch (error: Exception) {
-                                documentContent = error.message ?: "Document could not be loaded."
-                            } finally {
-                                loading = false
-                            }
-                        }
-                    },
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                        Text(document.title, style = MaterialTheme.typography.titleSmall)
-                        Text(document.path, style = MaterialTheme.typography.labelSmall,
+            items(catalogItems, key = { it.id }) { item ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text(item.title, style = MaterialTheme.typography.titleSmall)
+                        Text(item.id, style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(item.status.uppercase(), style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary)
+                        if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall)
+                        if (item.details.isNotBlank()) Text(item.details, style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
