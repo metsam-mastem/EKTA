@@ -1,101 +1,217 @@
+#!/usr/bin/env python3
+"""Download every public repository in the Ganjoor organization as verified ZIP archives."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
-import urllib.request
-from datetime import datetime, timezone
+import os
 from pathlib import Path
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+from datetime import datetime, timezone
 
 ORG = "ganjoor"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "ganjoor_direct_zips"
 MANIFEST = OUT / "download_manifest.json"
-EXTRA_REPOS = ["srazi/Saaghar"]
-HEADERS = {"User-Agent": "EKTA-Ganjoor-Direct-Zip-Downloader/1.1",
-           "Accept": "application/vnd.github+json"}
+EXTRA_REPOS = ("srazi/Saaghar",)
+USER_AGENT = "EKTA-Ganjoor-Source-Acquisition/1.2"
+CHUNK_SIZE = 1024 * 1024
+DEFAULT_RETRIES = 4
 
 
-def fetch_json(url):
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))
+def request_json(url: str, retries: int = DEFAULT_RETRIES) -> object:
+    last_error = None
+    for attempt in range(retries):
+        request = Request(url, headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        })
+        try:
+            with urlopen(request, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            last_error = exc
+            if exc.code not in (403, 429, 500, 502, 503, 504):
+                raise
+            delay = exc.headers.get("Retry-After")
+            time.sleep(min(float(delay), 120) if delay else min(2 ** attempt, 30))
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            time.sleep(min(2 ** attempt, 30))
+    raise RuntimeError(f"GITHUB_API_RETRIES_EXHAUSTED: {url}: {last_error}")
 
 
-def metadata(item):
+def repository_metadata(item: dict) -> dict:
+    license_info = item.get("license") or {}
     return {
+        "repository_id": item.get("id"),
         "full_name": item["full_name"],
         "name": item["name"],
         "default_branch": item.get("default_branch") or "master",
         "html_url": item.get("html_url"),
+        "clone_url": item.get("clone_url"),
         "description": item.get("description") or "",
         "language": item.get("language") or "",
-        "license": (item.get("license") or {}).get("spdx_id") or "",
-        "updated_at": item.get("updated_at") or "",
+        "license_spdx": license_info.get("spdx_id"),
+        "license_name": license_info.get("name"),
+        "archived": bool(item.get("archived", False)),
+        "size_kb": item.get("size"),
+        "pushed_at": item.get("pushed_at"),
+        "updated_at": item.get("updated_at"),
     }
 
 
-def list_org_repositories():
-    result, page = [], 1
+def list_org_repositories() -> list[dict]:
+    repositories: list[dict] = []
+    page = 1
     while True:
-        batch = fetch_json(
+        batch = request_json(
             f"https://api.github.com/orgs/{ORG}/repos?type=public&per_page=100&page={page}"
         )
+        if not isinstance(batch, list):
+            raise RuntimeError(f"INVALID_GITHUB_REPOSITORY_PAGE: {page}")
         if not batch:
             break
-        result.extend(metadata(item) for item in batch)
+        repositories.extend(repository_metadata(item) for item in batch)
         if len(batch) < 100:
             break
         page += 1
-    return result
+    unique = {item["full_name"].lower(): item for item in repositories}
+    return sorted(unique.values(), key=lambda item: item["full_name"].casefold())
 
 
-def download(repo, branch, destination):
-    url = f"https://codeload.github.com/{repo}/zip/refs/heads/{branch}"
-    request = urllib.request.Request(url, headers={"User-Agent": HEADERS["User-Agent"]})
+def get_extra_repository(full_name: str) -> dict:
+    item = request_json(f"https://api.github.com/repos/{full_name}")
+    if not isinstance(item, dict) or item.get("full_name", "").lower() != full_name.lower():
+        raise RuntimeError(f"INVALID_EXTRA_REPOSITORY_METADATA: {full_name}")
+    return repository_metadata(item)
+
+
+def sha256_file(path: Path) -> tuple[str, int]:
     digest, size = hashlib.sha256(), 0
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(CHUNK_SIZE), b""):
+            digest.update(chunk)
+            size += len(chunk)
+    return digest.hexdigest(), size
+
+
+def download_archive(item: dict, retries: int) -> dict:
+    full_name = item["full_name"]
+    branch = item["default_branch"]
+    encoded_branch = quote(branch, safe="")
+    url = f"https://codeload.github.com/{full_name}/zip/refs/heads/{encoded_branch}"
+    destination = OUT / f"{full_name.replace('/', '__')}__{branch.replace('/', '__')}.zip"
     partial = destination.with_suffix(destination.suffix + ".part")
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response, partial.open("wb") as out:
-            while True:
-                chunk = response.read(262144)
-                if not chunk:
-                    break
-                out.write(chunk)
-                digest.update(chunk)
-                size += len(chunk)
-        partial.replace(destination)
-    except Exception:
-        partial.unlink(missing_ok=True)
-        raise
-    return {"zip_url": url, "zip_file": str(destination), "size_bytes": size,
-            "sha256": digest.hexdigest(), "status": "downloaded"}
+
+    if destination.is_file() and destination.stat().st_size > 0:
+        digest, size = sha256_file(destination)
+        return {
+            **item, "zip_url": url, "zip_file": str(destination),
+            "size_bytes": size, "sha256": digest, "status": "verified_existing",
+        }
+
+    last_error = None
+    for attempt in range(retries):
+        try:
+            request = Request(url, headers={"User-Agent": USER_AGENT})
+            digest, size = hashlib.sha256(), 0
+            with urlopen(request, timeout=180) as response, partial.open("wb") as output:
+                final_url = response.geturl()
+                if not final_url.startswith("https://"):
+                    raise RuntimeError("UNSAFE_ARCHIVE_REDIRECT")
+                while True:
+                    chunk = response.read(CHUNK_SIZE)
+                    if not chunk:
+                        break
+                    output.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+                output.flush()
+                os.fsync(output.fileno())
+            if size == 0:
+                raise RuntimeError("EMPTY_ARCHIVE")
+            os.replace(partial, destination)
+            return {
+                **item, "zip_url": url, "zip_file": str(destination),
+                "size_bytes": size, "sha256": digest.hexdigest(), "status": "downloaded",
+            }
+        except (HTTPError, URLError, TimeoutError, OSError, RuntimeError) as exc:
+            last_error = str(exc)
+            partial.unlink(missing_ok=True)
+            if attempt + 1 < retries:
+                time.sleep(min(2 ** attempt, 30))
+
+    return {
+        **item, "zip_url": url, "zip_file": str(destination),
+        "status": "failed", "error": last_error or "UNKNOWN_DOWNLOAD_ERROR",
+    }
 
 
-def main():
+def atomic_write_json(path: Path, value: object) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--retries", type=int, default=DEFAULT_RETRIES)
+    parser.add_argument("--skip-archived", action="store_true")
+    args = parser.parse_args(argv)
+    if not 1 <= args.workers <= 8:
+        parser.error("--workers must be between 1 and 8")
+    if not 1 <= args.retries <= 10:
+        parser.error("--retries must be between 1 and 10")
+
     OUT.mkdir(parents=True, exist_ok=True)
-    repos = list_org_repositories()
-    known = {item["full_name"].lower() for item in repos}
+    repositories = list_org_repositories()
+    known = {item["full_name"].lower() for item in repositories}
     for full_name in EXTRA_REPOS:
         if full_name.lower() not in known:
             try:
-                repos.append(metadata(fetch_json(f"https://api.github.com/repos/{full_name}")))
+                repositories.append(get_extra_repository(full_name))
             except Exception as exc:
-                repos.append({"full_name": full_name, "name": full_name.split("/")[-1],
-                              "default_branch": "", "status": "metadata_failed",
-                              "error": str(exc)})
-    manifest = []
-    for index, item in enumerate(repos, 1):
-        full_name = item["full_name"]
-        branch = item.get("default_branch") or "master"
-        destination = OUT / f"{full_name.replace('/', '__')}__{branch}.zip"
-        print(f"[{index}/{len(repos)}] {full_name} ({branch})")
-        try:
-            manifest.append({**item, **download(full_name, branch, destination)})
-        except Exception as exc:
-            manifest.append({**item, "status": "failed", "error": str(exc),
-                             "zip_url": f"https://codeload.github.com/{full_name}/zip/refs/heads/{branch}"})
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Completed at {datetime.now(timezone.utc).isoformat()}: "
-          f"{sum(x.get('status') == 'downloaded' for x in manifest)}/{len(manifest)}")
+                repositories.append({
+                    "full_name": full_name, "name": full_name.split("/")[-1],
+                    "default_branch": "", "status": "metadata_failed", "error": str(exc),
+                })
+
+    if args.skip_archived:
+        repositories = [item for item in repositories if not item.get("archived")]
+    repositories.sort(key=lambda item: item["full_name"].casefold())
+    results: list[dict] = []
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = {
+            executor.submit(download_archive, item, args.retries): item["full_name"]
+            for item in repositories if item.get("default_branch")
+        }
+        for index, future in enumerate(as_completed(futures), 1):
+            result = future.result()
+            results.append(result)
+            print(f"[{index}/{len(futures)}] {result['full_name']}: {result['status']}", flush=True)
+
+    results.sort(key=lambda item: item["full_name"].casefold())
+    summary = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "organization": ORG,
+        "repositories_discovered": len(repositories),
+        "archives_downloaded": sum(x.get("status") in ("downloaded", "verified_existing") for x in results),
+        "archives_failed": sum(x.get("status") == "failed" for x in results),
+        "archives": results,
+    }
+    atomic_write_json(MANIFEST, summary)
+    print(json.dumps({key: value for key, value in summary.items() if key != "archives"},
+                     ensure_ascii=False, indent=2))
+    return 1 if summary["archives_failed"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
