@@ -265,11 +265,13 @@ def discover_content_paths(
     poet_ids: list[int] = []
     category_ids: list[int] = []
     poem_ids: list[int] = []
+    poet_refs: list[dict[str, int | str]] = []
+    category_refs: list[dict[str, int | str]] = []
+    poem_refs: list[dict[str, int | str]] = []
     seen_category_ids: set[int] = set()
     seen_category_paths: set[str] = set()
     seen_poem_ids: set[int] = set()
     seen_poem_paths: set[str] = set()
-    poem_refs: list[dict[str, int | str]] = []
 
     queue: list[tuple[int, str, int | None, int | None]] = []
     for poet in manifest.poets:
@@ -283,7 +285,13 @@ def discover_content_paths(
             raise GanjoorManifestError(f"POET_URL_MISMATCH: {poet_path}")
         poet_paths.append(poet_path)
         poet_ids.append(poet["Id"])
-        queue.append((poet["Id"], manifest_content_path(manifest, full_url, "category"), None, None))
+        poet_refs.append({"id": poet["Id"], "full_url": full_url, "path": poet_path})
+        queue.append((
+            poet["Id"],
+            manifest_content_path(manifest, full_url, "category"),
+            None,
+            None,
+        ))
 
     cursor = 0
     while cursor < len(queue):
@@ -300,13 +308,27 @@ def discover_content_paths(
             raise GanjoorManifestError(f"INVALID_CATEGORY_ID: {category_path}")
         if category_id in seen_category_ids:
             raise GanjoorManifestError(f"DUPLICATE_CATEGORY_ID: {category_id}")
+        if expected_category_id is not None and category_id != expected_category_id:
+            raise GanjoorManifestError(f"CATEGORY_ID_MISMATCH: {category_path}")
         if category_payload.get("PoetId") != poet_id:
             raise GanjoorManifestError(f"CATEGORY_POET_MISMATCH: {category_path}")
-        if category_payload.get("FullUrl") not in (None, "/" + category_path.removeprefix("poets/").removesuffix("/_cat.json")):
+        expected_parent_values = (None, 0) if expected_parent_id is None else (expected_parent_id,)
+        if category_payload.get("ParentId") not in expected_parent_values:
+            raise GanjoorManifestError(f"CATEGORY_PARENT_MISMATCH: {category_path}")
+        expected_full_url = "/" + category_path.removeprefix("poets/").removesuffix("/_cat.json")
+        if category_payload.get("FullUrl") not in (None, expected_full_url):
             raise GanjoorManifestError(f"CATEGORY_URL_MISMATCH: {category_path}")
+
         seen_category_ids.add(category_id)
         category_ids.append(category_id)
         category_paths.append(category_path)
+        category_refs.append({
+            "id": category_id,
+            "poet_id": poet_id,
+            "parent_id": expected_parent_id,
+            "full_url": expected_full_url,
+            "path": category_path,
+        })
 
         child_categories = category_payload.get("ChildCats", [])
         poems = category_payload.get("Poems", [])
@@ -315,8 +337,11 @@ def discover_content_paths(
         for child in child_categories:
             if not isinstance(child, Mapping) or not isinstance(child.get("FullUrl"), str):
                 raise GanjoorManifestError(f"INVALID_CHILD_CATEGORY: {category_path}")
+            child_id = child.get("Id")
+            if isinstance(child_id, bool) or not isinstance(child_id, int) or child_id <= 0:
+                raise GanjoorManifestError(f"INVALID_CHILD_CATEGORY_ID: {category_path}")
             child_path = manifest_content_path(manifest, child["FullUrl"], "category")
-            queue.append((poet_id, child_path))
+            queue.append((poet_id, child_path, child_id, category_id))
         for poem in poems:
             if not isinstance(poem, Mapping) or not isinstance(poem.get("FullUrl"), str):
                 raise GanjoorManifestError(f"INVALID_POEM_REFERENCE: {category_path}")
@@ -332,6 +357,13 @@ def discover_content_paths(
             seen_poem_paths.add(poem_path)
             poem_ids.append(poem_id)
             poem_paths.append(poem_path)
+            poem_refs.append({
+                "id": poem_id,
+                "path": poem_path,
+                "full_url": poem["FullUrl"],
+                "category_id": category_id,
+                "poet_id": poet_id,
+            })
 
     if len(poem_ids) != manifest.poems_count:
         raise GanjoorManifestError(
@@ -344,4 +376,7 @@ def discover_content_paths(
         "poet_ids": poet_ids,
         "category_ids": category_ids,
         "poem_ids": poem_ids,
+        "poet_refs": poet_refs,
+        "category_refs": category_refs,
+        "poem_refs": poem_refs,
     }
