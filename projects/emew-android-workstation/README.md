@@ -6,6 +6,7 @@ Canonical product specification: [docs/EMEW/README.md](../../docs/EMEW/README.md
 Architecture: [docs/EMEW/ARCHITECTURE.md](../../docs/EMEW/ARCHITECTURE.md)  
 UI/UX system: [docs/EMEW/UI_UX_SPECIFICATION.md](../../docs/EMEW/UI_UX_SPECIFICATION.md)  
 Build and CI/CD pipeline: [docs/EMEW/BUILD_PIPELINE.md](../../docs/EMEW/BUILD_PIPELINE.md)  
+Implementation status: [docs/EMEW/IMPLEMENTATION_STATUS.md](../../docs/EMEW/IMPLEMENTATION_STATUS.md)  
 Source acquisition: [docs/EMEW/SOURCE_ACQUISITION_PLAN.md](../../docs/EMEW/SOURCE_ACQUISITION_PLAN.md)  
 JAF project manifest: [forge.project.json](forge.project.json)
 
