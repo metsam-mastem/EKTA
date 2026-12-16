@@ -33,7 +33,7 @@ JAF project manifest: [forge.project.json](forge.project.json)
 
 | Component | Version |
 |---|---:|
-| Android Gradle Plugin | 9.6.0 |
+| Android Gradle Plugin | 9.5.3 |
 | Gradle Wrapper | 9.9.4 |
 | Kotlin Compose plugin | 2.5.0 |
 | Compose BOM | 2026.12.00 |
