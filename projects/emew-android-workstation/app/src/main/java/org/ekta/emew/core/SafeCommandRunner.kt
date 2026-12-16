@@ -32,7 +32,7 @@ class SafeCommandRunner {
         if (!validation.allowed) return CommandResult(validation.reason, exitCode = null)
 
         return try {
-            val process = ProcessBuilder("/system/bin/sh", "-c", validation.normalizedCommand)
+            val process = ProcessBuilder(*validation.normalizedCommand.split(Regex("\\s+")).toTypedArray())
                 .redirectErrorStream(true)
                 .start()
             val output = StringBuilder()
