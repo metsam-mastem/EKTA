@@ -199,7 +199,7 @@ jobs:
 
   commit-verified-dependency-metadata:
     name: Commit verified dependency metadata to same-repository feature PR
-    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation' && needs.preflight.result != 'cancelled' && (needs.emulator.result == 'success' || needs.emulator.result == 'skipped')
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation' && needs.preflight.result == 'success' && (needs.emulator.result == 'success' || needs.emulator.result == 'skipped')
     needs: [preflight, emulator]
     runs-on: ubuntu-latest
     permissions:
