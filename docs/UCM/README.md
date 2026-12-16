@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-UCM-README-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED — documentation and reference contracts; production runtime NOT IMPLEMENTED  
+**Status:** SPECIFICATION + FIRST RUNTIME SLICE IN PR; verification pending  
 **Date:** 2026-12-16
 
 ## Purpose
@@ -12,6 +12,8 @@ UCM is EKTA's proposed universal, offline-first memory representation, transform
 UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable identifiers, typed relations, provenance/evidence conventions, repository governance, graph and search services. It MUST NOT create a competing master taxonomy, parallel concept registry or replacement graph runtime.
 
 ## Navigation
+
+- [Runtime v0.1](RUNTIME_V0.1.md)
 
 - [Specification](SPECIFICATION.md)
 - [Architecture](ARCHITECTURE.md)
@@ -52,6 +54,10 @@ Maturity labels used here:
 ## First vertical slice
 
 A local CLI ingests Markdown, TXT and JSON, preserves the source, creates source-linked canonical records, validates them against JSON Schema, stores records in SQLite, and exports a portable JSON package. PDF/OCR, multimodal models, vector search and graph reasoning are later adapters.
+
+## Runtime implementation status
+
+A first deterministic runtime slice is proposed in the companion implementation PR: content-addressed raw preservation, source-linked canonical records, SQLite/FTS5, idempotent ingestion, JSONL export and dry-run cleanup planning. It is not yet verified until focused tests and repository CI pass on the exact PR head. See [Runtime v0.1](RUNTIME_V0.1.md).
 
 ## Non-goals for v0.1
 
