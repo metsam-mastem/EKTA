@@ -107,6 +107,7 @@ Every transition must leave a machine-readable record. Failed or incomplete stat
 - [Source register](SOURCE_REGISTER.md)
 - [Offline acquisition and transfer](OFFLINE_ACQUISITION.md)
 - [Hardware profiling](HARDWARE_PROFILING.md)
+- [Governed Agent Inference Adapter](AGENT_INFERENCE_ADAPTER.md)
 - [License and security policy](LICENSE_AND_SECURITY.md)
 - [Media & Motion Foundry](../MEDIA_MOTION_FOUNDRY/README.md)
 - [Local-first/offline programme](../LOCAL_FIRST_OFFLINE/README.md)
