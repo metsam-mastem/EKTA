@@ -568,7 +568,9 @@ private fun RuntimeScreen() {
                             val snapshot = withContext(Dispatchers.IO) {
                                 val liveHealth = active.health()
                                 val liveGraph = active.graphSummary()
-                                val liveRepository = active.repositoryActivity(".")
+                                val liveRepository = if (org.ekta.emew.core.RuntimeEndpointPolicy.isLoopback(active.endpoint)) {
+                                    active.repositoryActivity(".")
+                                } else null
                                 Triple(liveHealth, liveGraph, liveRepository)
                             }
                             health = snapshot.first
@@ -595,13 +597,14 @@ private fun RuntimeScreen() {
         }
         item {
             SectionTitle(stringResource(R.string.system_status))
-            RuntimeValue(stringResource(R.string.android_version), RuntimeInspector.inspect(context).androidVersion)
-            RuntimeValue(stringResource(R.string.api_level), RuntimeInspector.inspect(context).apiLevel.toString())
-            RuntimeValue(stringResource(R.string.supported_abis), RuntimeInspector.inspect(context).supportedAbis)
-            RuntimeValue(stringResource(R.string.cpu_cores), RuntimeInspector.inspect(context).cpuCores.toString())
-            RuntimeValue(stringResource(R.string.heap_limit), "${RuntimeInspector.inspect(context).maxHeapMb} MB")
-            RuntimeValue(stringResource(R.string.total_memory), "${RuntimeInspector.inspect(context).totalMemoryMb} MB")
-            RuntimeValue(stringResource(R.string.available_memory), "${RuntimeInspector.inspect(context).availableMemoryMb} MB")
+            val runtime = remember(context) { RuntimeInspector.inspect(context) }
+            RuntimeValue(stringResource(R.string.android_version), runtime.androidVersion)
+            RuntimeValue(stringResource(R.string.api_level), runtime.apiLevel.toString())
+            RuntimeValue(stringResource(R.string.supported_abis), runtime.supportedAbis)
+            RuntimeValue(stringResource(R.string.cpu_cores), runtime.cpuCores.toString())
+            RuntimeValue(stringResource(R.string.heap_limit), "${runtime.maxHeapMb} MB")
+            RuntimeValue(stringResource(R.string.total_memory), "${runtime.totalMemoryMb} MB")
+            RuntimeValue(stringResource(R.string.available_memory), "${runtime.availableMemoryMb} MB")
         }
         graph?.let { value ->
             item {
