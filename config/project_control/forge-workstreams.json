@@ -143,7 +143,7 @@
       "impact": 5,
       "effort": 8,
       "risk": "HIGH",
-      "status": "BACKLOG",
+      "status": "DONE",
       "depends_on": [
         "FORGE-001"
       ],
@@ -155,8 +155,27 @@
       "owner_role": "ARCHITECT_AND_IMPLEMENTER",
       "safe_to_automate": true,
       "requires_human_approval": false,
-      "next_action": "Inspect the existing offline wheelhouse and AI Foundry manifests; reuse contracts rather than duplicate them.",
-      "evidence": []
+      "next_action": "Start WB-001: expose the Forge plan as a read-only Workbench board; keep AI-002 model acquisition human-gated.",
+      "evidence": [
+        {
+          "kind": "exact-head-push-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49693657325",
+          "notes": "Full EKTA validation passed on exact candidate SHA b1755a78fe2ae6817edbb10fee4d3f4072d16c12."
+        },
+        {
+          "kind": "exact-head-pull-request-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49693664942",
+          "notes": "Full EKTA validation passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "merge-commit",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/commit/57dc702930d9f60c6dff5b937326b61988a54cef",
+          "notes": "PR #289 squash-merged; immutable local vault CLI, schema, tests and guide are on main."
+        }
+      ]
     },
     {
       "task_id": "OFF-002",
