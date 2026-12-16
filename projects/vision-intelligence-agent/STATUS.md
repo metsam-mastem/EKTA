@@ -12,11 +12,11 @@
 | Data model | PROPOSED | DATA_MODEL.md |
 | Security/privacy policy | PROPOSED | SECURITY_AND_PRIVACY.md |
 | Machine-readable contracts | PROPOSED | schemas/ |
-| Runtime intake | NOT RUN | Not implemented |
+| Runtime intake | PARTIAL | Dropbox metadata-only worker and fixture tests; binary acquisition and general visual runtime not implemented |
 | Model inference | NOT RUN | Not implemented |
 | Dataset annotation/training | NOT RUN | Not implemented |
 | Android gallery integration | NOT RUN | Not implemented |
-| Benchmarks and CI | NOT RUN | No test evidence yet |
+| Benchmarks and CI | PARTIAL | Exact-head CI for metadata intake is required on PR #280; VIA model/performance benchmarks NOT RUN |
 
 ## Current blockers
 
@@ -29,7 +29,7 @@
 
 ## Next action
 
-Implement P1 media intake with TDD on a follow-up branch after this architecture foundation is reviewed and merged.
+Complete the next bounded VIA milestone with TDD: revision-pinned local binary acquisition, streaming SHA-256, quotas, resume/retry safety and source-revision checks. Keep OCR/VLM/ASR and knowledge-graph promotion as separate, independently gated milestones.
 
 
 ## Additive status correction — Dropbox metadata intake
