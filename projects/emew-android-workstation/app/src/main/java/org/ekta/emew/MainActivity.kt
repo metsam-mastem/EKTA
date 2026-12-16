@@ -263,6 +263,11 @@ private fun WorkspacesScreen() {
     var message by rememberSaveable { mutableStateOf("") }
     var selectedTree by remember { mutableStateOf(safRepository.selectedTreeUri()) }
     var entries by remember { mutableStateOf(safRepository.listChildren()) }
+    var entryName by rememberSaveable { mutableStateOf("") }
+    var selectedFileId by rememberSaveable { mutableStateOf("") }
+    var selectedFileName by rememberSaveable { mutableStateOf("") }
+    var editorText by rememberSaveable { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
 
     val folderPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -354,16 +359,134 @@ private fun WorkspacesScreen() {
                 )
             }
         }
-        if (entries.isNotEmpty()) {
-            item { SectionTitle(stringResource(R.string.folder_contents)) }
-            items(entries, key = { it.documentId }) { entry ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(if (entry.isDirectory) "DIR" else "FILE", color = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(12.dp))
-                    Text(entry.displayName, style = MaterialTheme.typography.bodyMedium)
+        if (selectedTree != null) {
+            item {
+                SectionTitle(stringResource(R.string.folder_contents))
+                OutlinedTextField(
+                    value = entryName,
+                    onValueChange = { entryName = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("File or folder name") },
+                    singleLine = true
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        enabled = entryName.isNotBlank(),
+                        onClick = {
+                            scope.launch {
+                                message = runCatching {
+                                    withContext(Dispatchers.IO) { safRepository.createDirectory(entryName) }
+                                    entries = withContext(Dispatchers.IO) { safRepository.listChildren() }
+                                    entryName = ""
+                                    "Folder created."
+                                }.getOrElse { it.message ?: "Folder creation failed." }
+                            }
+                        }
+                    ) { Text("New folder") }
+                    Button(
+                        enabled = entryName.isNotBlank(),
+                        onClick = {
+                            scope.launch {
+                                message = runCatching {
+                                    withContext(Dispatchers.IO) { safRepository.createTextFile(entryName) }
+                                    entries = withContext(Dispatchers.IO) { safRepository.listChildren() }
+                                    entryName = ""
+                                    "Text file created."
+                                }.getOrElse { it.message ?: "File creation failed." }
+                            }
+                        }
+                    ) { Text("New text file") }
+                }
+            }
+            if (entries.isEmpty()) {
+                item { Text("The selected folder is empty.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            } else {
+                items(entries, key = { it.documentId }) { entry ->
+                    Card(
+                        onClick = {
+                            if (!entry.isDirectory) {
+                                selectedFileId = entry.documentId
+                                selectedFileName = entry.displayName
+                                scope.launch {
+                                    message = runCatching {
+                                        editorText = withContext(Dispatchers.IO) {
+                                            safRepository.readText(entry.documentId)
+                                        }
+                                        "File opened."
+                                    }.getOrElse { it.message ?: "File could not be opened." }
+                                }
+                            }
+                        },
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    ) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(if (entry.isDirectory) "DIR · " + entry.displayName else "FILE · " + entry.displayName)
+                                Text(entry.mimeType, style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            TextButton(
+                                onClick = {
+                                    scope.launch {
+                                        message = runCatching {
+                                            withContext(Dispatchers.IO) { safRepository.delete(entry.documentId) }
+                                            entries = withContext(Dispatchers.IO) { safRepository.listChildren() }
+                                            if (selectedFileId == entry.documentId) {
+                                                selectedFileId = ""
+                                                editorText = ""
+                                            }
+                                            "Item deleted."
+                                        }.getOrElse { it.message ?: "Delete failed." }
+                                    }
+                                }
+                            ) { Text("Delete") }
+                        }
+                    }
+                }
+            }
+        }
+        if (selectedFileId.isNotBlank()) {
+            item {
+                SectionTitle(selectedFileName)
+                OutlinedTextField(
+                    value = editorText,
+                    onValueChange = { editorText = it },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp),
+                    label = { Text("UTF-8 text editor · 1 MiB limit") },
+                    textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                message = runCatching {
+                                    withContext(Dispatchers.IO) { safRepository.writeText(selectedFileId, editorText) }
+                                    "File saved."
+                                }.getOrElse { it.message ?: "Save failed." }
+                            }
+                        }
+                    ) { Text("Save") }
+                    OutlinedButton(
+                        enabled = entryName.isNotBlank(),
+                        onClick = {
+                            scope.launch {
+                                message = runCatching {
+                                    selectedFileName = withContext(Dispatchers.IO) {
+                                        safRepository.rename(selectedFileId, entryName)
+                                    }
+                                    entries = withContext(Dispatchers.IO) { safRepository.listChildren() }
+                                    entryName = ""
+                                    "File renamed."
+                                }.getOrElse { it.message ?: "Rename failed." }
+                            }
+                        }
+                    ) { Text("Rename") }
+                    TextButton(onClick = { selectedFileId = ""; selectedFileName = ""; editorText = "" }) {
+                        Text("Close")
+                    }
                 }
             }
         }
