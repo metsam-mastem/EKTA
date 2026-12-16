@@ -151,13 +151,26 @@ def normalize_entry(entry: dict[str, Any], discovered_at: str | None = None) -> 
 
 
 def open_store(path: Path) -> sqlite3.Connection:
-    if str(path) != ":memory:":
+    is_memory = str(path) == ":memory:"
+    if not is_memory:
+        if path.is_symlink():
+            raise ValueError("The private SQLite database path must not be a symlink.")
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        # The default store lives in EKTA's dedicated private directory. Do not
+        # chmod arbitrary caller-selected parents such as /tmp or a shared mount.
+        if path == DEFAULT_DB:
+            path.parent.chmod(0o700)
     db = sqlite3.connect(path)
-    if str(path) != ":memory:" and path.exists():
+    if not is_memory:
         path.chmod(0o600)
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA foreign_keys=ON")
+    if not is_memory:
+        # SQLite creates WAL sidecars after the connection is opened.
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(f"{path}{suffix}")
+            if sidecar.exists():
+                sidecar.chmod(0o600)
     db.execute(
         """CREATE TABLE IF NOT EXISTS objects (
             asset_id TEXT PRIMARY KEY,
@@ -263,18 +276,26 @@ def inventory(
 
 
 def export_jsonl(db: sqlite3.Connection, destination: Path) -> int:
-    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temp = destination.with_suffix(destination.suffix + ".tmp")
+    if temp.is_symlink():
+        raise ValueError("The temporary JSONL export path must not be a symlink.")
     rows = db.execute("SELECT record_json FROM objects ORDER BY asset_id")
     count = 0
-    with temp.open("w", encoding="utf-8", newline="\n") as handle:
-        if hasattr(os, "fchmod"):
-            os.fchmod(handle.fileno(), 0o600)
-        for (record_json,) in rows:
-            handle.write(record_json + "\n")
-            count += 1
-        handle.flush()
-        os.fsync(handle.fileno())
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(temp, flags, 0o600)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            if hasattr(os, "fchmod"):
+                os.fchmod(handle.fileno(), 0o600)
+            for (record_json,) in rows:
+                handle.write(record_json + "\n")
+                count += 1
+            handle.flush()
+            os.fsync(handle.fileno())
+    except Exception:
+        temp.unlink(missing_ok=True)
+        raise
     temp.replace(destination)
     return count
 
