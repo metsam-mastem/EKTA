@@ -28,4 +28,9 @@
     <string name="docs_empty">No documents returned by Runtime.</string>
     <string name="docs_back">Back to index</string>
     <string name="docs_open">Open document</string>
+    <string name="open_termux_pty">Open interactive Termux terminal (PTY)</string>
+    <string name="termux_not_installed">Termux is not installed. This optional terminal backend requires Termux.</string>
+    <string name="termux_permission_required">Termux command permission is required. Grant “Run commands in Termux environment” to EMEW in Android App Info.</string>
+    <string name="termux_launch_failed">Could not launch the Termux terminal.</string>
+    <string name="termux_setup_notice">In Termux, set allow-external-apps=true in ~/.termux/termux.properties and restart Termux. EMEW opens only an interactive Bash session; it does not inject arbitrary commands.</string>
 </resources>
