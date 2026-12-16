@@ -229,9 +229,9 @@ def discover_content_paths(
     seen_category_ids: set[int] = set()
     seen_category_paths: set[str] = set()
     seen_poem_ids: set[int] = set()
-    seen_poem_paths: set[str] = set()
+    seen_poem_paths: set[str] = set()\n    poem_refs: list[dict[str, int | str]] = []
 
-    queue: list[tuple[int, str]] = []
+    queue: list[tuple[int, str, int | None, int | None]] = []
     for poet in manifest.poets:
         full_url = poet["FullUrl"]
         slug = full_url.strip("/").split("/")[0]
@@ -243,11 +243,11 @@ def discover_content_paths(
             raise GanjoorManifestError(f"POET_URL_MISMATCH: {poet_path}")
         poet_paths.append(poet_path)
         poet_ids.append(poet["Id"])
-        queue.append((poet["Id"], path_from_full_url(full_url, "category")))
+        queue.append((poet["Id"], path_from_full_url(full_url, "category"), None, None))
 
     cursor = 0
     while cursor < len(queue):
-        poet_id, category_path = queue[cursor]
+        poet_id, category_path, expected_category_id, expected_parent_id = queue[cursor]
         cursor += 1
         if category_path in seen_category_paths:
             raise GanjoorManifestError(f"CATEGORY_CYCLE_OR_DUPLICATE_PATH: {category_path}")
