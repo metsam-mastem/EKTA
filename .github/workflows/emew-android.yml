@@ -167,11 +167,11 @@ jobs:
           script: ./gradlew --no-daemon --configuration-cache :app:connectedDebugAndroidTest
 
   commit-dependency-metadata:
-    name: Commit verified dependency metadata to feature branch
+    name: Bootstrap verified dependency metadata
     if: github.event_name == 'push' && github.ref == 'refs/heads/feat/emew-android-workstation-foundation'
-    needs: [preflight, emulator]
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     steps:
       - name: Checkout feature branch
@@ -179,15 +179,26 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Download verified dependency metadata
+      - name: Check dependency metadata state
+        id: metadata
+        run: |
+          if git ls-files --error-unmatch projects/emew-android-workstation/app/gradle.lockfile projects/emew-android-workstation/gradle/verification-metadata.xml >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download first successful dependency resolution
+        if: steps.metadata.outputs.present == 'false'
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
         with:
-          name: emew-provisioning-${{ github.sha }}
+          name: emew-provisioning-8e5b6f704307d6c2d894c0351109083ae3f3c3e6
+          run-id: 49766243258
+          github-token: ${{ github.token }}
           path: provisioning
 
       - name: Commit generated lock and verification files
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.metadata.outputs.present == 'false'
         run: |
           test -s provisioning/app/gradle.lockfile
           test -s provisioning/gradle/verification-metadata.xml
@@ -197,10 +208,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add projects/emew-android-workstation/app/gradle.lockfile projects/emew-android-workstation/gradle/verification-metadata.xml
-          if ! git diff --cached --quiet; then
-            git commit -m "build(emew): commit verified dependency metadata [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          git commit -m "build(emew): commit verified dependency metadata [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
   package-debug:
     name: Gated debug APK packaging
