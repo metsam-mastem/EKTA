@@ -94,10 +94,10 @@ jobs:
           "$HOME/go/bin/osv-scanner" scan source --recursive --format json --output-file build/reports/osv-vulnerabilities.json .
 
       - name: Generate SPDX SBOM
-        run: "$HOME/go/bin/osv-scanner" scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+        run: $HOME/go/bin/osv-scanner scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
 
       - name: Run license inventory
-        run: "$HOME/go/bin/osv-scanner" --licenses .
+        run: $HOME/go/bin/osv-scanner --licenses .
 
       - name: Run Android lint and JVM unit tests
         run: ./gradlew --no-daemon --configuration-cache :app:lintDebug :app:testDebugUnitTest
