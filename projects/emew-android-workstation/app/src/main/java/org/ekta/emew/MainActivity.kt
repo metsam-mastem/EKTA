@@ -28,7 +28,9 @@ import kotlinx.coroutines.withContext
 import org.ekta.emew.core.EktaRuntimeClient
 import org.ekta.emew.core.RuntimeInspector
 import org.ekta.emew.core.SafeCommandRunner
-import org.ekta.emew.core.SafTreeRepository\nimport org.ekta.emew.core.TermuxIntegration\nimport org.ekta.emew.core.TermuxLaunchResult
+import org.ekta.emew.core.SafTreeRepository
+import org.ekta.emew.core.TermuxIntegration
+import org.ekta.emew.core.TermuxLaunchResult
 import org.ekta.emew.core.WorkspaceRepository
 import org.ekta.emew.ui.theme.EmewTheme
 
