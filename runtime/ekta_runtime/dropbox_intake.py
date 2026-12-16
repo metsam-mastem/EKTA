@@ -165,12 +165,6 @@ def open_store(path: Path) -> sqlite3.Connection:
         path.chmod(0o600)
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA foreign_keys=ON")
-    if not is_memory:
-        # SQLite creates WAL sidecars after the connection is opened.
-        for suffix in ("-wal", "-shm"):
-            sidecar = Path(f"{path}{suffix}")
-            if sidecar.exists():
-                sidecar.chmod(0o600)
     db.execute(
         """CREATE TABLE IF NOT EXISTS objects (
             asset_id TEXT PRIMARY KEY,
@@ -192,6 +186,12 @@ def open_store(path: Path) -> sqlite3.Connection:
         )"""
     )
     db.commit()
+    if not is_memory:
+        # Schema creation may be the first write that creates SQLite sidecars.
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(f"{path}{suffix}")
+            if sidecar.exists():
+                sidecar.chmod(0o600)
     return db
 
 
