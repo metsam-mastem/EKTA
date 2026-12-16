@@ -2,7 +2,7 @@
 
 **Product ID:** EMEW  
 **Version:** 0.1.0  
-**Status:** PROPOSED / DESIGN FOUNDATION  
+**Status:** LOCAL CORE IMPLEMENTED — BUILD AND DEVICE VALIDATION PENDING  
 **Repository:** EKTA  
 **Target:** Android 16+, ARM64 first; Redmi Note 13 Pro 5G is the initial compatibility target  
 **Execution posture:** Local-first, offline-capable, hybrid by explicit policy
@@ -74,7 +74,7 @@ The first executable slice must prove one complete, useful path:
 ## 7. Research and acquisition
 
 - [Research register](RESEARCH_REGISTER.md) records primary platform, runtime, terminal, MCP, vector and device-integration sources.
-- [Source acquisition plan](SOURCE_ACQUISITION_PLAN.md), [source register](SOURCE_REGISTER.csv) and [intake checklist](ACQUISITION_CHECKLIST.md) govern exact upstream imports.
+- [Source acquisition plan](SOURCE_ACQUISITION_PLAN.md), [source register](SOURCE_REGISTER.csv), [intake checklist](ACQUISITION_CHECKLIST.md) and [upstream reuse matrix](UPSTREAM_REUSE_MATRIX.md) govern exact upstream imports.
 - [UI/UX specification](UI_UX_SPECIFICATION.md) and [machine-readable design tokens](../../projects/emew-android-workstation/design/design-tokens.json) define the initial visual system.
 
 ## 8. Status vocabulary
