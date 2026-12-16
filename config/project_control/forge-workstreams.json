@@ -192,7 +192,7 @@
       "impact": 4,
       "effort": 5,
       "risk": "HIGH",
-      "status": "BACKLOG",
+      "status": "DONE",
       "depends_on": [],
       "acceptance_criteria": [
         "Exact upstream revision semantics are documented from authoritative API evidence.",
@@ -202,8 +202,27 @@
       "owner_role": "RESEARCHER_AND_IMPLEMENTER",
       "safe_to_automate": true,
       "requires_human_approval": false,
-      "next_action": "Verify Dropbox revision and download semantics before choosing the acquisition contract.",
-      "evidence": []
+      "next_action": "Start OFF-001: design the Offline Vault Manager by reusing the existing wheelhouse and AI Foundry provenance contracts.",
+      "evidence": [
+        {
+          "kind": "exact-head-push-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49691522684",
+          "notes": "Full EKTA validation passed on exact candidate SHA b3c1093d466fbd006f4ae5403d25f00f96a20e0f."
+        },
+        {
+          "kind": "exact-head-pull-request-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49691530322",
+          "notes": "Full EKTA validation passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "merge-commit",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/commit/5df09eb9f569491200dd5d9566d92680aecbdb95",
+          "notes": "PR #287 squash-merged; revision-pinned Dropbox staging adapter and tests are on main."
+        }
+      ]
     },
     {
       "task_id": "WB-001",

@@ -33,6 +33,7 @@ class FakeDropboxHandler(BaseHTTPRequestHandler):
     list_requests = []
     content = PAYLOAD
     delay = 0.0
+    drop_after_delay = False
     truncate = False
     mismatch_rev = False
     mismatch_hash = False
@@ -78,6 +79,8 @@ class FakeDropboxHandler(BaseHTTPRequestHandler):
                 return self._json(409, {"error_summary": "wrong_revision"})
             if type(self).delay:
                 time.sleep(type(self).delay)
+                if type(self).drop_after_delay:
+                    return
             content = type(self).content
             content_hash = compute_dropbox_content_hash(content)
             metadata = {
@@ -136,6 +139,7 @@ class DropboxRevisionTests(unittest.TestCase):
         FakeDropboxHandler.list_requests = []
         FakeDropboxHandler.content = PAYLOAD
         FakeDropboxHandler.delay = 0.0
+        FakeDropboxHandler.drop_after_delay = False
         FakeDropboxHandler.truncate = False
         FakeDropboxHandler.mismatch_rev = False
         FakeDropboxHandler.mismatch_hash = False
@@ -212,6 +216,7 @@ class DropboxRevisionTests(unittest.TestCase):
 
     def test_timeout_is_bounded_and_leaves_no_artifact(self):
         FakeDropboxHandler.delay = 1.2
+        FakeDropboxHandler.drop_after_delay = True
         client = self.client(timeout=1.0, max_attempts=1)
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaises(DropboxTransportError):
