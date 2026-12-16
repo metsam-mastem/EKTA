@@ -148,13 +148,13 @@ def manifest_content_path(manifest: GanjoorManifest, full_url: str, kind: str) -
     """Resolve content paths through the pinned manifest's URL templates."""
     if not isinstance(full_url, str) or not full_url.startswith("/") or full_url.startswith("//"):
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: FullUrl must be an absolute site path")
-    if "?" in full_url or "#" in full_url or "\\\\" in full_url:
+    if "?" in full_url or "#" in full_url or "\\" in full_url:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl")
     decoded = unquote(full_url)
     segments = decoded.strip("/").split("/")
     if not segments or any(segment in ("", ".", "..") for segment in segments):
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl segment")
-    if any("/" in segment or "\\\\" in segment for segment in segments):
+    if any("/" in segment or "\\" in segment for segment in segments):
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: encoded path separator")
     poet_slug = segments[0]
     if kind == "category":
@@ -174,7 +174,6 @@ def manifest_content_path(manifest: GanjoorManifest, full_url: str, kind: str) -
             "Poem", poetSlug=poet_slug, catPath=cat_path, poemSlug=segments[-1]
         )
     raise GanjoorManifestError(f"UNKNOWN_CONTENT_KIND: {kind}")
-
 
 def validate_manifest(raw: Mapping[str, Any]) -> GanjoorManifest:
     if not isinstance(raw, Mapping):
@@ -262,7 +261,8 @@ def discover_content_paths(
     seen_category_ids: set[int] = set()
     seen_category_paths: set[str] = set()
     seen_poem_ids: set[int] = set()
-    seen_poem_paths: set[str] = set()\n    poem_refs: list[dict[str, int | str]] = []
+    seen_poem_paths: set[str] = set()
+    poem_refs: list[dict[str, int | str]] = []
 
     queue: list[tuple[int, str, int | None, int | None]] = []
     for poet in manifest.poets:
