@@ -293,7 +293,12 @@ def acquire_snapshot(
     index_payloads = _download_batch(index_paths, commit, store, fetch_bytes, workers, retries)
     index_by_path = dict(zip(index_paths, index_payloads))
 
-    def verify_index(template_name: str, ids: list[int], shard_size: int, id_field: str) -> None:
+    def verify_index(
+        template_name: str,
+        ids: list[int],
+        shard_size: int,
+        expected_urls: dict[int, str],
+    ) -> None:
         for bucket in index_shard_paths(ids, shard_size):
             path = manifest.format_path(template_name, bucket=bucket)
             payload = index_by_path[path]
@@ -303,16 +308,19 @@ def acquire_snapshot(
             if set(payload) != expected:
                 raise GanjoorAcquisitionError(f"INDEX_ID_MISMATCH: {path}")
             for key, value in payload.items():
-                if not isinstance(value, str) or not value.startswith("/"):
-                    raise GanjoorAcquisitionError(f"INVALID_INDEX_PATH: {path}:{key}")
+                if value != expected_urls[int(key)]:
+                    raise GanjoorAcquisitionError(f"INDEX_PATH_MISMATCH: {path}:{key}")
 
-    verify_index("CatIdIndexShard", discovered["category_ids"], manifest.id_index_shard_size, "Id")
-    verify_index("PoemIdIndexShard", discovered["poem_ids"], manifest.id_index_shard_size, "Id")
+    category_urls = {item["id"]: item["full_url"] for item in discovered["category_refs"]}
+    poem_urls = {item["id"]: item["full_url"] for item in discovered["poem_refs"]}
+    verify_index("CatIdIndexShard", discovered["category_ids"], manifest.id_index_shard_size, category_urls)
+    verify_index("PoemIdIndexShard", discovered["poem_ids"], manifest.id_index_shard_size, poem_urls)
 
     poet_index_path = manifest.format_path("PoetIdIndex")
     poet_index = index_by_path[poet_index_path]
-    if not isinstance(poet_index, dict) or set(poet_index) != {str(x) for x in discovered["poet_ids"]}:
-        raise GanjoorAcquisitionError("POET_INDEX_ID_MISMATCH")
+    expected_poet_urls = {str(item["id"]): item["full_url"] for item in discovered["poet_refs"]}
+    if poet_index != expected_poet_urls:
+        raise GanjoorAcquisitionError("POET_INDEX_ID_OR_PATH_MISMATCH")
 
     poem_expected = {item["path"]: item for item in discovered["poem_refs"]}
     def validate_poem(path: str, payload: Any) -> None:
