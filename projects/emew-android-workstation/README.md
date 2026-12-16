@@ -1,24 +1,57 @@
 # EMEW Android Engineering Workstation
 
-This directory is reserved for the native Android application implementation.
+Native Android application project for the EMEW product.
 
 Canonical product specification: [docs/EMEW/README.md](../../docs/EMEW/README.md)  
 Architecture: [docs/EMEW/ARCHITECTURE.md](../../docs/EMEW/ARCHITECTURE.md)  
 UI/UX system: [docs/EMEW/UI_UX_SPECIFICATION.md](../../docs/EMEW/UI_UX_SPECIFICATION.md)  
-Source acquisition: [docs/EMEW/SOURCE_ACQUISITION_PLAN.md](../../docs/EMEW/SOURCE_ACQUISITION_PLAN.md)
+Source acquisition: [docs/EMEW/SOURCE_ACQUISITION_PLAN.md](../../docs/EMEW/SOURCE_ACQUISITION_PLAN.md)  
+JAF project manifest: [forge.project.json](forge.project.json)
 
-## Implementation state
+## Implemented in this branch
 
-**NOT IMPLEMENTED.** This directory currently contains only the implementation entry point. No Gradle project, Kotlin source, APK, runtime package, SDK bundle or vendored third-party source is included yet.
+- Standalone Android Gradle project using Kotlin and Jetpack Compose.
+- PTP-01 light/dark color schemes.
+- Five-destination adaptive navigation (bottom bar on compact widths; navigation rail at 600 dp and wider).
+- Home dashboard with quick-action routes and explicit capability/status labels.
+- Initial Terminal, Workspaces, Intelligence and Documentation screens. These are UI shells; no process, Git, MCP or RAG backend is connected.
+- English and Persian Android string resources. The app follows the device locale; Persian resources use Android RTL layout direction.
+- JAF-compatible project manifest.
+- Unit test for primary navigation contract.
+- GitHub Actions workflow to assemble a debug APK, run JVM unit tests and compile instrumentation-test sources.
 
-The implementation must use JARYAN Android Forge (JAF) as the project-generation/build subsystem where applicable, rather than duplicating its engine orchestration. The first code change must inspect JAF's current project manifest, adapter contracts and tests, then add a dedicated EMEW application template or project using the established contracts.
+## Build baseline
 
-## Required first implementation slice
+| Component | Pinned version |
+|---|---:|
+| Android Gradle Plugin | 9.5.0 |
+| Gradle | 9.6.0 |
+| Kotlin | 2.4.10 |
+| Compose BOM | 2026.12.00 |
+| Android compile / target SDK | 36 |
+| Minimum SDK | 26 |
+| Java toolchain | 17 |
 
-1. Kotlin + Jetpack Compose Android application shell.
-2. PTP-01 color tokens and accessible light/dark theme.
-3. Adaptive navigation and Home dashboard.
-4. Terminal screen shell with a tested PTY adapter boundary.
-5. App-private file browser plus SAF picker.
-6. Runtime and package catalog with truthful install states.
-7. Unit/UI tests and CI build evidence.
+The Gradle executable is provisioned explicitly by CI. A Gradle Wrapper JAR/scripts have not been committed in this slice; wrapper generation and verification remain follow-up work.
+
+## Explicit non-claims
+
+- No APK build or device installation is claimed until CI/device evidence exists.
+- Terminal is not executable: PTY, process broker, runtime adapters and command approval are not connected.
+- No Python/Node/Rust/Go runtime, compiler, SDK or IDE is bundled.
+- File access, SAF, Git, MCP, RAG, knowledge graph, package acquisition and overlays are not implemented.
+- No privileged access, Shizuku or root integration is enabled.
+- No third-party source repository or binary is vendored.
+
+## JAF boundary
+
+The project manifest conforms to schemas/android-forge-project.schema.json. JAF remains the shared project manifest, engine registry and future build-orchestration authority. This Android project does not introduce a second engine registry or a replacement build broker.
+
+## Next implementation gates
+
+1. Obtain green Android CI and resolve every compiler/test issue.
+2. Add instrumented navigation and localization verification on an emulator.
+3. Implement app-private workspace storage and SAF document selection.
+4. Define and test PTY/process-broker contracts before integrating a terminal backend.
+5. Evaluate Python runtime choices on ARM64 with package, ABI, licensing and storage evidence.
+6. Implement runtime/package registries and signed, checksum-verified artifact intake.
