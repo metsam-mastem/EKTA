@@ -107,5 +107,25 @@ class OfflineVaultTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), before)
 
 
+    def test_source_locator_rejects_credentials_and_query_strings(self):
+        with self.assertRaisesRegex(ValueError, "credentials"):
+            import_artifact(self.vault, self.source, kind="source_archive", provider="remote",
+                            source_ref="https://user:pass@example.invalid/path?token=secret")
+
+    def test_staging_orphans_fail_closed_verification_and_backup(self):
+        (self.vault / "staging" / "abandoned-partial").mkdir()
+        self.assertTrue(any("Incomplete staging" in item for item in verify_vault(self.vault)))
+        with self.assertRaisesRegex(VaultError, "verification failed"):
+            backup_vault(self.vault, self.base / "should-not-exist.tar")
+
+    def test_license_state_cannot_be_falsely_promoted(self):
+        record = self.import_one()
+        path = self.vault / "records" / (record["artifact_id"][7:] + ".json")
+        altered = json.loads(path.read_text(encoding="utf-8"))
+        altered["license"]["review_status"] = "REVIEWED"
+        path.write_text(json.dumps(altered), encoding="utf-8")
+        self.assertTrue(any("license state is immutable" in item for item in verify_vault(self.vault)))
+
+
 if __name__ == "__main__":
     unittest.main()
