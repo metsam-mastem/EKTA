@@ -1,7 +1,7 @@
 # کتاب راهبری EKTA Forge
 ## موتور اجرای چابک، حافظه عملیاتی و گردش‌کار عامل‌محور
 
-**شناسه:** EKTA-FORGE-BOOK-0001  
+**Document ID:** EKTA-FORGE-BOOK-0001  
 **نسخه:** 1.0.0  
 **وضعیت:** IMPLEMENTATION BASELINE  
 **مرجع:** مخزن اصلی EKTA؛ شاخه main
