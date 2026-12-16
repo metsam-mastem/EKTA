@@ -7,6 +7,7 @@ Architecture: [docs/EMEW/ARCHITECTURE.md](../../docs/EMEW/ARCHITECTURE.md)
 UI/UX system: [docs/EMEW/UI_UX_SPECIFICATION.md](../../docs/EMEW/UI_UX_SPECIFICATION.md)  
 Build and CI/CD pipeline: [docs/EMEW/BUILD_PIPELINE.md](../../docs/EMEW/BUILD_PIPELINE.md)  
 Implementation status: [docs/EMEW/IMPLEMENTATION_STATUS.md](../../docs/EMEW/IMPLEMENTATION_STATUS.md)  
+Dependency verification: [docs/EMEW/DEPENDENCY_VERIFICATION_REVIEW.md](../../docs/EMEW/DEPENDENCY_VERIFICATION_REVIEW.md)  
 Source acquisition: [docs/EMEW/SOURCE_ACQUISITION_PLAN.md](../../docs/EMEW/SOURCE_ACQUISITION_PLAN.md)  
 JAF project manifest: [forge.project.json](forge.project.json)
 
@@ -23,29 +24,28 @@ JAF project manifest: [forge.project.json](forge.project.json)
 - Unit tests for command policy and workspace name/path policy.
 - Instrumentation smoke tests for command execution and workspace creation.
 - JAF-compatible project manifest.
-- Gradle Wrapper 9.6.0 with the official distribution SHA-256 pinned.
-- Strict Gradle dependency locking enabled for every configuration, with committed `app/gradle.lockfile` and `gradle/verification-metadata.xml` SHA-256 checksums.
-- Gradle configuration cache and build cache enabled.
-- Multi-stage GitHub Actions pipeline with SDK provisioning, wrapper verification, dependency locking, SHA-256 verification metadata, OSV vulnerability scanning, SPDX SBOM generation, license inventory, lint, JVM tests and emulator instrumentation tests.
+- Gradle Wrapper 9.9.4 with official distribution and wrapper JAR SHA-256 checks.
+- Strict Gradle dependency locking and SHA-256 dependency verification metadata.
+- Multi-stage CI with OSV all-findings scan, zero-finding gate, SPDX SBOM, license inventory, lint, JVM tests and emulator instrumentation.
 - Debug APK packaging is a separate manual gate and runs only after preflight and emulator tests pass.
 
 ## Pinned build baseline
 
 | Component | Version |
 |---|---:|
-| Android Gradle Plugin | 9.5.0 |
-| Gradle Wrapper | 9.6.0 |
-| Kotlin Compose plugin | 2.4.10 |
+| Android Gradle Plugin | 9.6.0 |
+| Gradle Wrapper | 9.9.4 |
+| Kotlin Compose plugin | 2.5.0 |
 | Compose BOM | 2026.12.00 |
-| Android compile SDK | 37.1 |
+| Android compile SDK | 37 |
 | Android target SDK | 36 |
 | Minimum SDK | 26 |
 | Java toolchain | 17 |
 
-CI workflow: `.github/workflows/emew-android.yml`. The workflow runs preparation and test gates first; debug APK packaging requires an explicit manual dispatch with `build_debug_apk=true`.
+CI workflow: `.github/workflows/emew-android.yml`. Debug APK packaging requires an explicit manual dispatch with `build_debug_apk=true`.
 
 ## Capability status
 
-The local core is now functional but intentionally bounded. Full PTY sessions, a general process broker, Git operations, MCP, RAG, knowledge graph, package/runtime installation, Shizuku, overlays and root integration are not implemented. SAF currently selects and lists a granted folder; full file editing, copy/move and deletion are pending. Do not infer capabilities from navigation labels.
+The local core is functional but bounded. Full PTY sessions, a general process broker, Git operations, MCP, RAG, knowledge graph, package/runtime installation, Shizuku, overlays and root integration are not implemented. SAF currently selects and lists a granted folder; full file editing, copy/move and deletion remain pending. Do not infer capabilities from navigation labels.
 
 No release-signed APK is produced. Debug packaging is opt-in and gated; release signing requires a separately approved signing design and secret configuration.

@@ -4,11 +4,7 @@ plugins {
 }
 android {
     namespace = "org.ekta.emew"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
     defaultConfig {
         applicationId = "org.ekta.emew"
         minSdk = 26
