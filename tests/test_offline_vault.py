@@ -127,5 +127,18 @@ class OfflineVaultTests(unittest.TestCase):
         self.assertTrue(any("license state is immutable" in item for item in verify_vault(self.vault)))
 
 
+    def test_unexpected_vault_root_file_fails_verification(self):
+        (self.vault / "untracked.txt").write_text("untracked", encoding="utf-8")
+        self.assertTrue(any("Unexpected vault root entry" in item for item in verify_vault(self.vault)))
+
+    def test_lifecycle_cannot_be_promoted_by_editing_record(self):
+        record = self.import_one()
+        path = self.vault / "records" / (record["artifact_id"][7:] + ".json")
+        altered = json.loads(path.read_text(encoding="utf-8"))
+        altered["lifecycle"] = "REDISTRIBUTION_APPROVED"
+        path.write_text(json.dumps(altered), encoding="utf-8")
+        self.assertTrue(any("lifecycle state" in item for item in verify_vault(self.vault)))
+
+
 if __name__ == "__main__":
     unittest.main()
