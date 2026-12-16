@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.ekta.emew.core.EktaRuntimeClient
 import org.ekta.emew.core.RuntimeInspector
 import org.ekta.emew.core.SafeCommandRunner
 import org.ekta.emew.core.SafTreeRepository
@@ -372,7 +373,15 @@ private fun WorkspacesScreen() {
 @Composable
 private fun RuntimeScreen() {
     val context = LocalContext.current
-    val runtime = remember(context) { RuntimeInspector.inspect(context) }
+    val storedClient = remember(context) { EktaRuntimeClient(context) }
+    var endpoint by rememberSaveable { mutableStateOf(storedClient.endpoint) }
+    var status by rememberSaveable { mutableStateOf(context.getString(R.string.runtime_not_connected)) }
+    var loading by rememberSaveable { mutableStateOf(false) }
+    var health by remember { mutableStateOf<org.ekta.emew.core.RuntimeHealth?>(null) }
+    var graph by remember { mutableStateOf<org.ekta.emew.core.RuntimeGraphSummary?>(null) }
+    var repository by remember { mutableStateOf<org.ekta.emew.core.RuntimeRepositoryActivity?>(null) }
+    val scope = rememberCoroutineScope()
+
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
@@ -387,34 +396,160 @@ private fun RuntimeScreen() {
             )
         }
         item {
-            RuntimeValue(stringResource(R.string.android_version), runtime.androidVersion)
-            RuntimeValue(stringResource(R.string.api_level), runtime.apiLevel.toString())
-            RuntimeValue(stringResource(R.string.supported_abis), runtime.supportedAbis)
-            RuntimeValue(stringResource(R.string.cpu_cores), runtime.cpuCores.toString())
-            RuntimeValue(stringResource(R.string.heap_limit), "${runtime.maxHeapMb} MB")
-            RuntimeValue(stringResource(R.string.total_memory), "${runtime.totalMemoryMb} MB")
-            RuntimeValue(stringResource(R.string.available_memory), "${runtime.availableMemoryMb} MB")
+            OutlinedTextField(
+                value = endpoint,
+                onValueChange = { endpoint = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.runtime_endpoint)) },
+                singleLine = true
+            )
+            Button(
+                onClick = {
+                    loading = true
+                    scope.launch {
+                        try {
+                            storedClient.saveEndpoint(endpoint)
+                            val active = EktaRuntimeClient(context, endpoint)
+                            val snapshot = withContext(Dispatchers.IO) {
+                                val liveHealth = active.health()
+                                val liveGraph = active.graphSummary()
+                                val liveRepository = active.repositoryActivity(".")
+                                Triple(liveHealth, liveGraph, liveRepository)
+                            }
+                            health = snapshot.first
+                            graph = snapshot.second
+                            repository = snapshot.third
+                            status = context.getString(R.string.runtime_connected) +
+                                " · ${snapshot.first.runtime} ${snapshot.first.version}"
+                        } catch (error: Exception) {
+                            health = null
+                            graph = null
+                            repository = null
+                            status = context.getString(R.string.runtime_unavailable) +
+                                ": ${error.message ?: error.javaClass.simpleName}"
+                        } finally {
+                            loading = false
+                        }
+                    }
+                },
+                enabled = !loading && endpoint.isNotBlank()
+            ) {
+                Text(if (loading) stringResource(R.string.command_running) else stringResource(R.string.connect_runtime))
+            }
+            Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         }
         item {
-            SectionTitle(stringResource(R.string.integration_status))
-            StatusCard(Modifier.fillMaxWidth(), "MCP / RAG / Git", stringResource(R.string.integration_pending))
+            SectionTitle(stringResource(R.string.system_status))
+            RuntimeValue(stringResource(R.string.android_version), RuntimeInspector.inspect(context).androidVersion)
+            RuntimeValue(stringResource(R.string.api_level), RuntimeInspector.inspect(context).apiLevel.toString())
+            RuntimeValue(stringResource(R.string.supported_abis), RuntimeInspector.inspect(context).supportedAbis)
+            RuntimeValue(stringResource(R.string.cpu_cores), RuntimeInspector.inspect(context).cpuCores.toString())
+            RuntimeValue(stringResource(R.string.heap_limit), "${RuntimeInspector.inspect(context).maxHeapMb} MB")
+            RuntimeValue(stringResource(R.string.total_memory), "${RuntimeInspector.inspect(context).totalMemoryMb} MB")
+            RuntimeValue(stringResource(R.string.available_memory), "${RuntimeInspector.inspect(context).availableMemoryMb} MB")
+        }
+        graph?.let { value ->
+            item {
+                SectionTitle(stringResource(R.string.integration_status))
+                RuntimeValue(stringResource(R.string.runtime_graph_nodes), value.nodeCount.toString())
+                RuntimeValue(stringResource(R.string.runtime_graph_edges), value.edgeCount.toString())
+                RuntimeValue(stringResource(R.string.runtime_resolved_edges), value.resolvedEdgeCount.toString())
+                RuntimeValue("Unresolved edges", value.unresolvedEdgeCount.toString())
+            }
+        }
+        repository?.let { value ->
+            item {
+                SectionTitle(stringResource(R.string.runtime_repo_activity))
+                RuntimeValue(stringResource(R.string.runtime_branch), value.branch)
+                RuntimeValue(stringResource(R.string.runtime_head), value.head.take(12))
+                RuntimeValue(stringResource(R.string.runtime_tracked_files), value.trackedFileCount.toString())
+                RuntimeValue(stringResource(R.string.runtime_changes), value.workingTreeChangeCount.toString())
+                RuntimeValue(stringResource(R.string.runtime_commits_3d), value.commitCount3d.toString())
+                RuntimeValue(stringResource(R.string.runtime_commits_30d), value.commitCount30d.toString())
+            }
         }
     }
 }
 
 @Composable
 private fun LibraryScreen() {
-    Column(
-        Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+    val context = LocalContext.current
+    val storedClient = remember(context) { EktaRuntimeClient(context) }
+    var documents by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeDocument>>(emptyList()) }
+    var selectedPath by rememberSaveable { mutableStateOf("") }
+    var documentContent by rememberSaveable { mutableStateOf("") }
+    var status by rememberSaveable { mutableStateOf(context.getString(R.string.docs_loading)) }
+    var loading by rememberSaveable { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(storedClient.endpoint) {
+        loading = true
+        try {
+            val index = withContext(Dispatchers.IO) { storedClient.documentationIndex() }
+            documents = index.items
+            status = "${index.count} · ${context.getString(R.string.docs_count)}"
+        } catch (error: Exception) {
+            status = error.message ?: context.getString(R.string.docs_empty)
+        } finally {
+            loading = false
+        }
+    }
+
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium)
-        Text(
-            stringResource(R.string.library_notice),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        StatusCard(Modifier.fillMaxWidth(), stringResource(R.string.offline_catalog), stringResource(R.string.catalog_pending))
+        item {
+            Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.library_notice), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        }
+        if (selectedPath.isNotBlank()) {
+            item {
+                OutlinedButton(onClick = { selectedPath = ""; documentContent = "" }) {
+                    Text(stringResource(R.string.docs_back))
+                }
+                Text(selectedPath, style = MaterialTheme.typography.titleMedium)
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Text(
+                        documentContent,
+                        Modifier.fillMaxWidth().padding(16.dp),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+        } else if (documents.isEmpty()) {
+            item { Text(if (loading) stringResource(R.string.docs_loading) else stringResource(R.string.docs_empty)) }
+        } else {
+            items(documents, key = { it.path }) { document ->
+                Card(
+                    onClick = {
+                        selectedPath = document.path
+                        loading = true
+                        scope.launch {
+                            try {
+                                documentContent = withContext(Dispatchers.IO) {
+                                    storedClient.documentContent(document.path)
+                                }
+                            } catch (error: Exception) {
+                                documentContent = error.message ?: "Document could not be loaded."
+                            } finally {
+                                loading = false
+                            }
+                        }
+                    },
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                        Text(document.title, style = MaterialTheme.typography.titleSmall)
+                        Text(document.path, style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
     }
 }
 
