@@ -166,6 +166,18 @@ jobs:
         with:
           cache-provider: basic
 
+      - name: Download generated dependency verification metadata
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
+
+      - name: Apply generated dependency verification metadata
+        run: |
+          mkdir -p projects/emew-android-workstation/app projects/emew-android-workstation/gradle
+          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
+          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
+
       - name: Run connected Android tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -177,6 +189,40 @@ jobs:
           disable-animations: true
           working-directory: projects/emew-android-workstation
           script: ./gradlew --no-daemon --configuration-cache :app:connectedDebugAndroidTest
+
+  commit-verified-dependency-metadata:
+    name: Commit verified dependency metadata to same-repository feature PR
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation'
+    needs: [preflight, emulator]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: true
+
+      - name: Download verified metadata from preflight
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
+
+      - name: Commit dependency verification metadata update
+        run: |
+          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
+          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
+          git add projects/emew-android-workstation/gradle/verification-metadata.xml projects/emew-android-workstation/app/gradle.lockfile
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build(emew): add verified build-time dependency checksums [skip ci]"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
 
   package-debug:
     name: Gated debug APK packaging
