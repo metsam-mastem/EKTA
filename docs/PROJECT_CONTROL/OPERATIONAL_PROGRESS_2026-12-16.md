@@ -121,3 +121,38 @@ The PowerBox asset intake tool copies originals byte-for-byte, rejects symlinks 
 - A source catalog is not an installed runtime; a checksum is not a license grant; documentation is not execution evidence.
 - Keep unknown facts as **UNKNOWN** and unrun tests as **NOT RUN**.
 - The repository is canonical project memory. Chat summaries are secondary.
+
+
+---
+
+## Execution addendum — 2026-12-16T03:10+03:30
+
+This addendum supersedes the earlier open-PR and mainline-state snapshots above. Historical entries are retained for audit traceability.
+
+### Current mainline
+
+- Current `main` is exactly `6604991d82c781185bfb293abff65bde4352ea4a` (confirmed by commit comparison).
+- PR #278 — loopback-only local inference gateway — merged as `3ff033b8c102191a6e2f26c2609580a79a7e5b5a`; exact merge-commit push workflows: EKTA validation run 4785 and AI Foundry CI run 20, both **PASS**.
+- PR #277 — governed immutable-revision model acquisition — merged as `6604991d82c781185bfb293abff65bde4352ea4a`; exact merge-commit push workflows: EKTA validation run 4786 and AI Foundry CI run 21, both **PASS**.
+- PR #277 was based on a main revision two commits behind at review time; GitHub reported it mergeable, and the merge completed against the unchanged expected head SHA. Post-merge mainline validation passed.
+
+### Remaining open PR
+
+- PR #241 — VIA Dropbox metadata intake — remains **OPEN / DRAFT**. Its branch is 26 commits ahead and 33 commits behind current main at this inspection; it is not ready to merge.
+- PR #241's own record states that no live Dropbox inventory, binary acquisition, content hashing, modality extraction, taxonomy/graph mapping, backup/restore test or human review has been completed. Its metadata-only scope and private-data boundary are preserved.
+- Do not merge this draft merely because its earlier PR CI passed. First reconcile it with current main, review its full diff and permissions, then run exact-head CI. A live account scan requires the user's own authorized local OAuth flow; no credentials or private Dropbox metadata are to be requested in chat or committed.
+- At the start of this refresh, #241 was the only open PR returned after #277 merged; PR #279 is this additive continuity update.
+
+### AI Foundry state after PR #277
+
+- The model-acquisition command requires a catalog-listed model, exact Hugging Face repository identity, immutable 40-character commit SHA, model-specific license review, written review note and explicit acquisition approval.
+- The example lock remains deliberately unapproved. No model weights were downloaded or committed; no inference runtime or clean-machine offline installation is claimed by this PR.
+- Acquisition tests use a fake local Hugging Face CLI and make no network request. Hash manifests provide byte-integrity evidence, not publisher authenticity or redistribution permission.
+- Local inference gateway from PR #278 is loopback-only; do not infer network/SaaS readiness or tenant isolation from this merge.
+
+### Resume order
+
+1. Keep #241 draft and rebase/reconcile it onto current main without overwriting existing VIA work.
+2. Run its full exact-head validation after reconciliation; preserve metadata-only and private-data boundaries.
+3. Complete only with an authorized local Dropbox OAuth scan and human-reviewed evidence; do not claim those gates are done before execution.
+4. Continue remaining system-wide acceptance work: clean-machine offline install/restore, branch governance, route authorization and tenant-isolation evidence, repository coverage denominator, licensing/provenance review and hardware qualification.
