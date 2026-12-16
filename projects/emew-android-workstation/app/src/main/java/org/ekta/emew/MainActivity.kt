@@ -638,6 +638,9 @@ private fun LibraryScreen() {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var documents by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeDocument>>(emptyList()) }
     var catalogItems by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeCatalogEntry>>(emptyList()) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var searchResults by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeSearchResult>>(emptyList()) }
+    var searchStatus by rememberSaveable { mutableStateOf("") }
     var selectedPath by rememberSaveable { mutableStateOf("") }
     var documentContent by rememberSaveable { mutableStateOf("") }
     var status by rememberSaveable { mutableStateOf("") }
@@ -658,7 +661,8 @@ private fun LibraryScreen() {
                     when (selectedTab) {
                         1 -> runtimeClient.pluginCatalog()
                         2 -> runtimeClient.agentCatalog()
-                        else -> runtimeClient.capabilityCatalog()
+                        3 -> runtimeClient.capabilityCatalog()
+                        else -> emptyList()
                     }
                 }
                 status = "${catalogItems.size} · ${context.getString(R.string.catalog_entries)}"
@@ -681,7 +685,8 @@ private fun LibraryScreen() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             TabRow(selectedTabIndex = selectedTab) {
                 listOf(
-                    R.string.tab_documents, R.string.tab_plugins, R.string.tab_agents, R.string.tab_capabilities
+                    R.string.tab_documents, R.string.tab_plugins, R.string.tab_agents, R.string.tab_capabilities,
+                    R.string.tab_search
                 ).forEachIndexed { index, label ->
                     Tab(
                         selected = selectedTab == index,
@@ -729,6 +734,54 @@ private fun LibraryScreen() {
                         Column(Modifier.fillMaxWidth().padding(14.dp)) {
                             Text(document.title, style = MaterialTheme.typography.titleSmall)
                             Text(document.path, style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        } else if (selectedTab == 4) {
+            item {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.knowledge_search)) },
+                    singleLine = true
+                )
+                Button(
+                    enabled = searchQuery.isNotBlank() && !loading,
+                    onClick = {
+                        loading = true
+                        scope.launch {
+                            try {
+                                searchResults = withContext(Dispatchers.IO) {
+                                    runtimeClient.searchKnowledge(searchQuery)
+                                }
+                                searchStatus = "${searchResults.size} · ${context.getString(R.string.search_results)}"
+                            } catch (error: Exception) {
+                                searchStatus = error.message ?: context.getString(R.string.docs_empty)
+                            } finally {
+                                loading = false
+                            }
+                        }
+                    }
+                ) { Text(stringResource(R.string.search_action)) }
+                Text(searchStatus, style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary)
+            }
+            if (searchResults.isEmpty()) {
+                item { Text(if (loading) stringResource(R.string.docs_loading) else stringResource(R.string.search_empty)) }
+            } else {
+                items(searchResults, key = { it.id }) { result ->
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(result.title, style = MaterialTheme.typography.titleSmall)
+                            Text(result.id + " · " + result.kind + " · " + result.score,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary)
+                            if (result.snippet.isNotBlank()) Text(result.snippet, style = MaterialTheme.typography.bodySmall)
+                            if (result.sourceFile.isNotBlank()) Text(result.sourceFile,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
