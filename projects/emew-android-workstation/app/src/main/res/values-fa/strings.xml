@@ -8,4 +8,24 @@
 <string name="runtime_title">بازرس Runtime</string><string name="runtime_notice">اطلاعات فقط‌خواندنی گزارش‌شده توسط Android و فرایند برنامه.</string><string name="android_version">نسخه Android</string><string name="api_level">سطح API</string><string name="supported_abis">ABIهای پشتیبانی‌شده</string><string name="cpu_cores">هسته‌های CPU در دسترس</string><string name="heap_limit">حد حافظه Heap برنامه</string><string name="total_memory">حافظه دستگاه</string><string name="available_memory">حافظه در دسترس</string><string name="integration_status">وضعیت یکپارچه‌سازی</string><string name="integration_pending">آداپتورهای Git / MCP / RAG در انتظار توسعه</string>
 <string name="library_title">کتابخانه مستندات</string><string name="library_notice">کاتالوگ مستندات آفلاین هنوز داده‌گذاری نشده است.</string><string name="offline_catalog">کاتالوگ آفلاین</string><string name="catalog_pending">داده‌گذاری نشده</string>
 <string name="status_proposed">پیشنهادی</string><string name="status_not_connected">متصل‌نشده</string>
+    <string name="runtime_endpoint">نشانی EKTA Runtime</string>
+    <string name="connect_runtime">اتصال و همگام‌سازی</string>
+    <string name="runtime_connected">اتصال برقرار شد</string>
+    <string name="runtime_unavailable">اتصال برقرار نشد</string>
+    <string name="runtime_graph_nodes">گره‌های دانش</string>
+    <string name="runtime_graph_edges">یال‌های دانش</string>
+    <string name="runtime_resolved_edges">یال‌های معتبر حل‌شده</string>
+    <string name="runtime_repo_activity">فعالیت مخزن متصل</string>
+    <string name="runtime_branch">شاخه</string>
+    <string name="runtime_head">Commit</string>
+    <string name="runtime_tracked_files">فایل‌های رهگیری‌شده</string>
+    <string name="runtime_changes">تغییرات محلی</string>
+    <string name="runtime_commits_3d">Commitهای ۳ روز اخیر</string>
+    <string name="runtime_commits_30d">Commitهای ۳۰ روز اخیر</string>
+    <string name="runtime_not_connected">برای نمایش داده‌های واقعی EKTA، Runtime محلی را اجرا و متصل کنید.</string>
+    <string name="docs_count">اسناد قابل مرور</string>
+    <string name="docs_loading">در حال دریافت فهرست اسناد…</string>
+    <string name="docs_empty">سندی از Runtime دریافت نشد.</string>
+    <string name="docs_back">بازگشت به فهرست</string>
+    <string name="docs_open">باز کردن سند</string>
 </resources>
