@@ -20,7 +20,7 @@ from parse_zips_to_sources import (  # noqa: E402
 
 class GanjoorSourceIngestionTests(unittest.TestCase):
     def test_rejects_posix_and_windows_traversal(self):
-        for value in ("../escape.txt", "/absolute.txt", r"..\\escape.txt", "C:/escape.txt"):
+        for value in ("../escape.txt", "/absolute.txt", r"..\escape.txt", r"..\\escape.txt", r"\\server\share\file", "C:/escape.txt"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 safe_relative_member(value)
 
