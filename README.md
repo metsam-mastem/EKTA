@@ -655,3 +655,8 @@ The [Human Performance, Physical Education, Sport and Nutrition Atlas](docs/SPOR
 ## Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas
 
 The [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) covers graph and network theory, vectors and fields, charts and diagrams, signals and spectra, oscillators and resonators, waves and waveguides, detection, estimation, filtering, prediction and control-system bridges. It reuses MUA, graph runtime, electronics and control contracts; no parallel mathematical schema or graph registry is introduced.
+
+
+## Human–AI Collaboration Engineering
+
+The human–AI specialization of the existing [Collaboration Engineering method](encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md) covers the collaboration model, operating protocol, formation history, memory/context governance, learning, gap analysis and evaluation: [Human–AI Collaboration Engineering](docs/HUMAN_AI_COLLABORATION/README.md). It reuses EKTA-DAEES, existing templates, agent/tool registries, DARBAST, Project Continuity and EKTA-CSE; it does not create a parallel runtime or registry.

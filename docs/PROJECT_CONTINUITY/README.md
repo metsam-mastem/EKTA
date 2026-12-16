@@ -14,3 +14,8 @@ The archive is a structured summary, not a verbatim transcript. Git history and 
 ## Automated integrity check
 
 Run `python tools/validate_continuity.py` from the repository root. CI executes this check to ensure required handoff files and manifest references remain present. It verifies structural completeness; it does not prove a human can successfully restore the project.
+
+## Human–AI collaboration method
+
+- [Human–AI Collaboration Engineering](../HUMAN_AI_COLLABORATION/README.md) — collaboration model, operating protocol, reconstructed formation history, memory/context governance, learning guide, gap analysis and evaluation.
+- This specialization supplements existing continuity and DAEES contracts. The repository remains canonical project memory; account personalization memory and chat history are not complete project archives.

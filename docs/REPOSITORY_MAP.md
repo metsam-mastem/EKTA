@@ -276,3 +276,10 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/AI_BUSINESS_ECOSYSTEM/` — product blueprint, target architecture, open-source candidate stack, security/governance, commercial hypotheses, source register and conversation handoff.
 - Reuses Agent Ecosystem, Plugin Orchestration, Knowledge Intelligence and EKTA Studio/UWIA; does not introduce a parallel agent runtime, plugin registry, workflow engine, knowledge store or permission authority.
 - **Maturity:** researched/proposed documentation package. SaaS portal, tenant control plane, business connectors, billing, production RAG and autonomous execution are not implemented or validated by this deposit.
+
+
+## Human–AI Collaboration Engineering
+
+- `docs/HUMAN_AI_COLLABORATION/` — collaboration model, operating protocol, formation history, memory/context governance, learning guide, gap analysis, evaluation, research register and implementation roadmap.
+- Extends `encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md`; reuses EKTA-DAEES, existing collaboration templates, DARBAST, UPDS/Project Continuity, Agent Ecosystem, Plugin Orchestration, EEF and EKTA-CSE.
+- No parallel collaboration atlas, agent registry, skill registry, work-package schema, memory store or workflow runtime is introduced.
