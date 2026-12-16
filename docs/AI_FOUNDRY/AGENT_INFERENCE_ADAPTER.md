@@ -41,4 +41,4 @@ The endpoint uses the same loopback and origin checks as the local chat endpoint
 
 ## Validation
 
-Tests use a fake local HTTP provider and verify routing, output trust labels, no-tool behavior, blocked-agent behavior, loopback restrictions and strict request validation.
+Tests use a fake local HTTP provider and verify routing, output trust labels, no-tool behavior, blocked-agent behavior, loopback restrictions, strict request validation, HTTP failures, timeouts, unavailable providers and missing models.
