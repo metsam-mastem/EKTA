@@ -153,7 +153,8 @@
       "owner_role": "WORKBENCH_ENGINEER",
       "safe_to_automate": true,
       "requires_human_approval": false,
-      "next_action": "Inspect the current Workbench API and choose a derived read-only projection contract."
+      "next_action": "Inspect the current Workbench API and choose a derived read-only projection contract.",
+      "evidence": []
     }
   ]
 }
