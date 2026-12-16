@@ -130,9 +130,9 @@ class EktaRuntimeClient(context: Context, endpoint: String? = null) {
                 add(RuntimeCatalogEntry(
                     id = id,
                     title = item.optString("name", item.optString("title", id)),
-                    status = item.optString("status", "unknown"),
-                    description = item.optString("description", item.optString("purpose")),
-                    details = listOf(capabilityText, autonomy, license).filter { it.isNotBlank() }.joinToString(" · ")
+                    status = item.optString("status", item.optString("implementation_status", "unknown")),
+                    description = item.optString("description", item.optString("purpose", item.optString("implementation_status"))),
+                    details = listOf(capabilityText, autonomy, item.optString("domain"), item.optString("risk_class"), item.optString("execution_mode"), license).filter { it.isNotBlank() }.joinToString(" · ")
                 ))
             }
         }
