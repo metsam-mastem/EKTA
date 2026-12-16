@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/projects/vision-intelligence-agent/schemas/dropbox-source-object.schema.json",
+  "title": "VIA Dropbox Source Object",
+  "description": "Private ingestion-manifest record for a Dropbox object. This is not a canonical EKTA knowledge record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "asset_id",
+    "source",
+    "object_type",
+    "byte_size",
+    "privacy_class",
+    "rights_status",
+    "processing_status",
+    "discovered_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^dba_[a-f0-9]{24}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "file_id", "namespace_ref", "path_display"],
+      "properties": {
+        "provider": { "const": "dropbox" },
+        "file_id": { "type": "string", "minLength": 1 },
+        "namespace_ref": { "type": ["string", "null"] },
+        "path_display": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "revision": { "type": ["string", "null"] },
+        "object_type": { "enum": ["file", "folder", "mount", "paper", "unknown"] },
+        "client_modified": { "type": ["string", "null"], "format": "date-time" },
+        "server_modified": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "object_type": {
+      "enum": ["image", "video", "audio", "document", "code", "dataset", "engineering", "archive", "other", "unknown"]
+    },
+    "mime_type": { "type": ["string", "null"] },
+    "extension": { "type": ["string", "null"] },
+    "byte_size": { "type": "integer", "minimum": 0 },
+    "content_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^([a-fA-F0-9]{64})?$"
+    },
+    "integrity_status": {
+      "enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED"]
+    },
+    "privacy_class": {
+      "enum": ["PUBLIC", "PERSONAL", "SENSITIVE", "RESTRICTED", "UNKNOWN"]
+    },
+    "rights_status": {
+      "enum": ["USER_OWNED", "USER_PROVIDED", "LICENSED", "ANALYSIS_ONLY", "UNKNOWN", "RESTRICTED"]
+    },
+    "permitted_purposes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["METADATA", "PERSONAL_ANALYSIS", "TRAINING", "REDISTRIBUTION", "COMMERCIAL_USE", "PUBLICATION"]
+      }
+    },
+    "processing_status": {
+      "enum": [
+        "DISCOVERED",
+        "METADATA_CAPTURED",
+        "POLICY_CHECKED",
+        "ACQUISITION_QUEUED",
+        "ACQUIRED",
+        "HASH_VERIFIED",
+        "EXTRACTED",
+        "ANALYZED",
+        "CLASSIFIED",
+        "RELATIONS_CANDIDATE",
+        "VALIDATION_PENDING",
+        "REVIEWED",
+        "INDEXED",
+        "RETENTION_REVIEW",
+        "DELETE_ELIGIBLE",
+        "UNSUPPORTED",
+        "ACCESS_DENIED",
+        "QUOTA_BLOCKED",
+        "EXTRACTION_FAILED",
+        "INTEGRITY_FAILED",
+        "AMBIGUOUS",
+        "REVIEW_REJECTED",
+        "NOT_RUN"
+      ]
+    },
+    "extractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["adapter_id", "adapter_version", "status"],
+        "properties": {
+          "adapter_id": { "type": "string", "minLength": 1 },
+          "adapter_version": { "type": "string", "minLength": 1 },
+          "model_id": { "type": ["string", "null"] },
+          "model_version": { "type": ["string", "null"] },
+          "status": { "enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED", "PARTIAL"] },
+          "output_refs": { "type": "array", "items": { "type": "string" } },
+          "error_code": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domain_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "taxonomy_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "topic_candidates": { "type": "array", "items": { "type": "string" } },
+        "language": { "type": ["string", "null"] },
+        "review_status": { "enum": ["PROPOSED", "ACCEPTED", "REJECTED", "NEEDS_REVIEW", "UNKNOWN"] }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parent_asset_id": { "type": ["string", "null"] },
+        "derivative_refs": { "type": "array", "items": { "type": "string" } },
+        "source_group_id": { "type": ["string", "null"] }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision": { "enum": ["RETAIN", "REVIEW_REQUIRED", "DELETE_ELIGIBLE", "DELETE_PENDING", "DELETED_FROM_DROPBOX", "UNKNOWN"] },
+        "reason": { "type": ["string", "null"] },
+        "backup_verification_ref": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}
