@@ -24,6 +24,7 @@ data class RuntimeRepositoryActivity(
 )
 data class RuntimeDocument(val title: String, val path: String)
 data class RuntimeCatalogEntry(val id: String, val title: String, val status: String, val description: String, val details: String)
+data class RuntimeSearchResult(val id: String, val title: String, val kind: String, val snippet: String, val sourceFile: String, val score: Int)
 data class RuntimeDocumentIndex(val count: Int, val items: List<RuntimeDocument>)
 
 class RuntimeApiException(message: String) : Exception(message)
@@ -110,6 +111,25 @@ class EktaRuntimeClient(context: Context, endpoint: String? = null) {
         )
     }
 
+    fun searchKnowledge(query: String, limit: Int = 30): List<RuntimeSearchResult> {
+        require(query.isNotBlank() && query.length <= 500) { "Search query must contain 1–500 characters." }
+        require(limit in 1..100) { "Search limit must be between 1 and 100." }
+        val encoded = java.net.URLEncoder.encode(query, Charsets.UTF_8.name())
+        val results = get("/api/v1/search?q=$encoded&limit=$limit").optJSONArray("results") ?: return emptyList()
+        return buildList {
+            for (index in 0 until results.length()) {
+                val item = results.optJSONObject(index) ?: continue
+                add(RuntimeSearchResult(
+                    id = item.optString("id"),
+                    title = item.optString("title", item.optString("id")),
+                    kind = item.optString("kind"),
+                    snippet = item.optString("snippet", item.optString("summary")),
+                    sourceFile = item.optString("source_file"),
+                    score = item.optInt("score")
+                ))
+            }
+        }
+    }
     fun pluginCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/orchestration/plugins", "plugin_id")
     fun agentCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/orchestration/agents", "agent_id")
     fun capabilityCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/ueil/capabilities", "capability_id")
