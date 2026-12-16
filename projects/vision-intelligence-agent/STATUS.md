@@ -30,3 +30,19 @@
 ## Next action
 
 Implement P1 media intake with TDD on a follow-up branch after this architecture foundation is reviewed and merged.
+
+
+## Additive status correction — Dropbox metadata intake
+
+| Work item | Status | Evidence / limitation |
+|---|---|---|
+| Metadata-only Dropbox API adapter | IMPLEMENTED | `runtime/ekta_runtime/dropbox_intake.py` |
+| Resumable pagination and private SQLite/JSONL | IMPLEMENTED | Fixture tests in `tests/test_via_dropbox_intake.py` |
+| Manifest schema validation | IMPLEMENTED | `tests/test_via_dropbox_schema.py` and CI |
+| Live Dropbox account scan | NOT RUN | Requires user-authorized local OAuth |
+| Binary acquisition / content hashing | NOT IMPLEMENTED | Separate TDD milestone |
+| OCR / VLM / ASR / video extraction | NOT RUN | No modality processing claimed |
+| VIA knowledge graph promotion | NOT RUN | Requires evidence-linked extraction and human review |
+| Backup/restore and retention qualification | NOT RUN | Required before any deletion eligibility |
+
+This is a bounded metadata-intake milestone, not completion of the full VIA media-processing pipeline. See [Dropbox operational handoff](docs/dropbox-intake/OPERATIONAL_HANDOFF.md).
