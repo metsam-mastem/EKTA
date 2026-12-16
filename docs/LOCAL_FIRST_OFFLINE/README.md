@@ -132,6 +132,10 @@ A gate is not PASS until a reproducible test and exact revision are recorded.
 The first increment adds an auditor and CLI entry point only. It does not vendor packages, download model weights, remove submodules, alter existing data stores, or claim offline acceptance. Those changes require license, compatibility, security and reproducibility evidence.
 
 
+## Offline Vault Manager
+
+The [Offline Vault Manager](OFFLINE_VAULT_MANAGER.md) provides immutable local artifact storage, provenance, verification and backup/restore. It reuses the wheelhouse, AI Foundry and VIA source-specific validators; it is not a second package manager. License status defaults to REVIEW_REQUIRED and distribution remains LOCAL_ONLY.
+
 ## AI model and source acquisition
 
 The model registry, immutable source checkout helper, hardware inventory and transferable model-bundle verification are defined in [EKTA AI Foundry](../AI_FOUNDRY/README.md). The first loopback-only adapters for local Ollama and llama.cpp inference are documented in the [Local Inference Gateway](../AI_FOUNDRY/LOCAL_INFERENCE_GATEWAY.md). These extend the offline distribution plan; they do not claim that model weights or third-party source bundles are already vendored or that a local model runtime is installed.
