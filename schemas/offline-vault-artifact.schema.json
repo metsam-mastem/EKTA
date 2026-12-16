@@ -13,7 +13,7 @@
     "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "size": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
     "total_bytes": {"type": "integer", "minimum": 0},
     "source": {"type": "object", "additionalProperties": false, "required": ["provider", "locator", "revision"], "properties": {"provider": {"type": "string", "minLength": 1}, "locator": {"type": "string", "minLength": 1}, "revision": {"type": "string", "minLength": 1}}},
-    "license": {"type": "object", "additionalProperties": false, "required": ["identifier", "review_status", "distribution", "review_note"], "properties": {"identifier": {"type": "string", "minLength": 1}, "review_status": {"enum": ["REVIEW_REQUIRED", "REVIEWED", "RESTRICTED"]}, "distribution": {"const": "LOCAL_ONLY"}, "review_note": {"type": "string"}}},
+    "license": {"type": "object", "additionalProperties": false, "required": ["identifier", "review_status", "distribution", "review_note"], "properties": {"identifier": {"type": "string", "minLength": 1}, "review_status": {"const": "REVIEW_REQUIRED"}, "distribution": {"const": "LOCAL_ONLY"}, "review_note": {"const": ""}}},
     "lifecycle": {"const": "VERIFIED_LOCAL_ONLY"},
     "created_utc": {"type": "string", "minLength": 1}
   }
