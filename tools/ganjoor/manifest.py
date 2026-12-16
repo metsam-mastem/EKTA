@@ -110,6 +110,8 @@ def validate_relative_path(path: str) -> str:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: path must be relative")
     if "?" in path or "#" in path or "\x00" in path:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: query, fragment or NUL is forbidden")
+    if re.search(r"%(?:2f|5c)", path, flags=re.IGNORECASE):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: encoded path separator")
     decoded = unquote(path)
     if "\\" in decoded or decoded.startswith("/"):
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid path separator")
@@ -152,6 +154,8 @@ def manifest_content_path(manifest: GanjoorManifest, full_url: str, kind: str) -
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: FullUrl must be an absolute site path")
     if "?" in full_url or "#" in full_url or "\\" in full_url:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl")
+    if re.search(r"%(?:2f|5c)", full_url, flags=re.IGNORECASE):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: encoded path separator")
     decoded = unquote(full_url)
     segments = decoded.strip("/").split("/")
     if not segments or any(segment in ("", ".", "..") for segment in segments):
