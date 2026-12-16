@@ -28,17 +28,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  dependency-review:
-    name: Dependency and license review
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
-
   preflight:
     name: Provisioning and static validation
     runs-on: ubuntu-latest
@@ -94,6 +83,22 @@ jobs:
       - name: Resolve dependencies and generate lock and checksum metadata
         run: ./gradlew --no-daemon --write-locks --write-verification-metadata sha256 :app:dependencies
 
+      - name: Install pinned OSV-Scanner
+        run: |
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          "$HOME/go/bin/osv-scanner" --version
+
+      - name: Scan resolved dependencies for known vulnerabilities
+        run: |
+          mkdir -p build/reports
+          "$HOME/go/bin/osv-scanner" scan source --recursive --format json --output-file build/reports/osv-vulnerabilities.json .
+
+      - name: Generate SPDX SBOM
+        run: "$HOME/go/bin/osv-scanner" scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+
+      - name: Run license inventory
+        run: "$HOME/go/bin/osv-scanner" --licenses .
+
       - name: Run Android lint and JVM unit tests
         run: ./gradlew --no-daemon --configuration-cache :app:lintDebug :app:testDebugUnitTest
 
@@ -107,6 +112,8 @@ jobs:
             projects/emew-android-workstation/gradle/verification-metadata.xml
             projects/emew-android-workstation/app/build/reports/lint-results-debug.html
             projects/emew-android-workstation/app/build/test-results/testDebugUnitTest/*.xml
+            projects/emew-android-workstation/build/reports/osv-vulnerabilities.json
+            projects/emew-android-workstation/build/reports/emew.spdx.json
           if-no-files-found: warn
           retention-days: 30
 
