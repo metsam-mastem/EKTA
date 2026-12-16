@@ -337,13 +337,55 @@ def acquire_snapshot(
         collect_results=False,
     )
 
+    known_poem_ids = set(discovered["poem_ids"])
+    known_category_ids = set(discovered["category_ids"])
+    known_person_ids = set(person_ids)
+    known_location_ids = {item["Id"] for item in require_array("Locations") if isinstance(item, dict) and isinstance(item.get("Id"), int)}
     person_tag_total = 0
     for path in index_paths:
-        if "/person-tags/" in path:
-            payload = index_by_path[path]
-            if not isinstance(payload, dict):
-                raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_INDEX: {path}")
-            person_tag_total += sum(len(items) for items in payload.values() if isinstance(items, list))
+        if "/person-tags/" not in path:
+            continue
+        payload = index_by_path[path]
+        if not isinstance(payload, dict):
+            raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_INDEX: {path}")
+        try:
+            bucket = int(path.rsplit("/", 1)[1].removesuffix(".json"))
+        except ValueError as exc:
+            raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_SHARD_NAME: {path}") from exc
+        for person_key, records in payload.items():
+            if not person_key.isdigit():
+                raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_KEY: {path}:{person_key}")
+            person_id = int(person_key)
+            if person_id not in known_person_ids or person_id // manifest.person_index_shard_size != bucket:
+                raise GanjoorAcquisitionError(f"PERSON_TAG_PERSON_REFERENCE_MISMATCH: {path}:{person_key}")
+            if not isinstance(records, list):
+                raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_LIST: {path}:{person_key}")
+            for record in records:
+                if not isinstance(record, dict) or record.get("PoemId") not in known_poem_ids:
+                    raise GanjoorAcquisitionError(f"PERSON_TAG_POEM_REFERENCE_MISMATCH: {path}:{person_key}")
+                if record.get("PersonMention") not in ("Participant", "Allusion"):
+                    raise GanjoorAcquisitionError(f"INVALID_PERSON_MENTION: {path}:{person_key}")
+                if isinstance(record.get("CoupletIndex"), bool) or not isinstance(record.get("CoupletIndex"), int) or record["CoupletIndex"] < -1:
+                    raise GanjoorAcquisitionError(f"INVALID_PERSON_TAG_COUPLET_INDEX: {path}:{person_key}")
+            person_tag_total += len(records)
+
+    for tag in require_array("GeoTags"):
+        if not isinstance(tag, dict) or tag.get("PoemId") not in known_poem_ids or tag.get("LocationId") not in known_location_ids:
+            raise GanjoorAcquisitionError("GEOTAG_REFERENCE_MISMATCH")
+        if isinstance(tag.get("CoupletIndex"), bool) or not isinstance(tag.get("CoupletIndex"), int) or tag["CoupletIndex"] < -1:
+            raise GanjoorAcquisitionError("INVALID_GEOTAG_COUPLET_INDEX")
+
+    for relation_name in ("PersonRelations", "PersonAffiliations"):
+        for relation in require_array(relation_name):
+            if not isinstance(relation, dict) or relation.get("Person1Id") not in known_person_ids or relation.get("Person2Id") not in known_person_ids:
+                raise GanjoorAcquisitionError(f"{relation_name.upper()}_PERSON_REFERENCE_MISMATCH")
+            evidence = relation.get("Evidence", [])
+            if not isinstance(evidence, list):
+                raise GanjoorAcquisitionError(f"INVALID_{relation_name.upper()}_EVIDENCE")
+            for item in evidence:
+                if not isinstance(item, dict) or item.get("PoemId") not in known_poem_ids or item.get("MasterCatId") not in known_category_ids:
+                    raise GanjoorAcquisitionError(f"{relation_name.upper()}_EVIDENCE_REFERENCE_MISMATCH")
+
     if person_tag_total != manifest.raw["PersonTagsCount"]:
         raise GanjoorAcquisitionError(
             f"SOURCE_COUNT_MISMATCH: PersonTags: {manifest.raw['PersonTagsCount']} != {person_tag_total}"
