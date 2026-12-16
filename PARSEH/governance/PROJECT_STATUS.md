@@ -1,7 +1,7 @@
 # Project Status
 
 ## Baseline status
-- Workspace isolation: PASS (dedicated branch; additive tree; 146 PARSEH files; zero deletions against main)
+- Workspace isolation: PASS (dedicated branch; additive tree; 148 PARSEH files; zero deletions against main)
 - Lovable source recovery: 99/99 text files plus SVG favicon transferred (100 assets total)
 - Binary ICO asset: BLOCKED / not transferred; SVG favicon: TRANSFERRED
 - Concept intake: 159 candidate records imported; JSON parse PASS; semantic review NOT RUN
@@ -10,8 +10,8 @@
 - Application build: NOT RUN
 - Unit tests: NOT RUN
 - Lint/typecheck: NOT RUN
-- UI refactor: NOT STARTED
-- Graph direction fix: NOT STARTED
+- UI refactor: NOT STARTED; source-level defects recorded in `quality/BUG_REGISTER.md`
+- Graph direction fix: NOT STARTED; BUG-001 through BUG-003 recorded
 - FSRS: NOT IMPLEMENTED
 - PWA/offline verification: NOT RUN
 
