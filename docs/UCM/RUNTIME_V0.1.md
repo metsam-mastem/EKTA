@@ -24,6 +24,8 @@ The runtime stores its private database under `data/ucm/ucm.sqlite3` and content
 - Separate source identities for identical bytes acquired from distinct URIs.
 - Canonical UCM envelope with source provenance and integrity digest.
 - SQLite FTS5 full-text index for extracted UTF-8 text.
+- Optional validation against the repository UCM JSON Schema.
+- TTL-aware derived cache read/write helpers and approval-gated expiry with audit records.
 - Binary files are preserved without pretending they were semantically decoded.
 - JSONL export of canonical memory records.
 - Cleanup planning is dry-run only; no source or canonical memory deletion.
@@ -33,8 +35,8 @@ The runtime stores its private database under `data/ucm/ucm.sqlite3` and content
 - No PDF/OCR/ASR/video parser in this slice.
 - No semantic entity resolution, automatic merge or contradiction adjudication.
 - No direct access to other processes' RAM, CPU cache or private application caches.
-- No automatic cache eviction yet; cleanup reports expired candidates only.
-- JSON Schema validation is a separate conformance gate to add before production.
+- Cache expiry is explicit and restricted to derived cache rows; source and canonical memory deletion is not implemented.
+- JSON Schema validation is available when the repository schema path is supplied; broader conformance fixtures remain pending.
 - No vector database, graph write adapter, API or dashboard.
 - File-system watcher and database CDC are deferred.
 
