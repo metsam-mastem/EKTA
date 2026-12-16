@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-EMEW-ARCH-0001  
 **Version:** 0.1.0  
-**Status:** IMPLEMENTATION FOUNDATION — BUILD VALIDATION PENDING
+**Status:** LOCAL CORE IMPLEMENTED — BUILD AND DEVICE VALIDATION PENDING
 
 ## 1. Architecture decision
 
@@ -10,7 +10,7 @@ EMEW uses an Android-native control plane with isolated capability adapters. Kot
 
 ## 2. Implemented application slice
 
-The initial Android project is located at projects/emew-android-workstation/. It currently implements the Compose application shell, PTP-01 theme, adaptive five-destination navigation, dashboard, bilingual string resources and honest placeholder screens. The terminal, workspace, intelligence and library screens do not yet connect to execution or data services. Build/test validation is pending CI evidence; no APK or device validation is claimed.
+The Android project at projects/emew-android-workstation/ implements the Compose shell, PTP-01 theme, adaptive navigation, dashboard and bilingual resources. Local capabilities now include app-private workspace creation/listing, a read-only allowlisted command runner with timeout/output limits, SAF folder selection and child listing, and a runtime inspector. Full PTY/process brokering, file mutations, Git, MCP, RAG and package installation remain unimplemented. Build and emulator validation are pending CI evidence; device validation is not claimed.
 
 ## 3. Logical planes
 
@@ -80,7 +80,7 @@ Separate terminal presentation from terminal execution:
 - Process broker: allowlisted executable, structured argv, working directory, environment allowlist, quotas and cancellation.
 - Audit: start/end time, executable identity, exit code, output digest and approval reference.
 
-An interactive shell and a one-shot command executor are different APIs. Never emulate a PTY by launching commands through a WebView or string-concatenated shell.
+Current implementation: a one-shot, read-only command runner supports a fixed allowlist (pwd, id, uname, getprop, date, df, ls), rejects shell operators/quotes/substitutions, enforces a 4-second timeout and caps output at 16 KiB. It is not a PTY, does not support stdin/resize/signals and does not provide a general shell. The full PTY/process broker remains a separate gate. Never emulate a PTY by launching commands through a WebView or unrestricted string-concatenated shell.
 
 ## 7. Package and resource architecture
 
@@ -105,7 +105,7 @@ Registry entries are metadata; they do not grant execution permission.
 
 ## 9. Android integration
 
-Default: app-private files, Storage Access Framework, MediaStore, Android lifecycle and documented public APIs.
+Default: app-private workspace storage, user-selected Storage Access Framework trees with persisted grants, MediaStore, Android lifecycle and documented public APIs. Current SAF support lists immediate child documents only; create/read/write/rename/delete operations are not yet exposed.
 
 Optional adapters:
 - Overlay: user-granted SYSTEM_ALERT_WINDOW only for a user-visible floating control.
