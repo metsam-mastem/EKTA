@@ -38,4 +38,9 @@
     <string name="tab_agents">Agents</string>
     <string name="tab_capabilities">Capabilities</string>
     <string name="catalog_entries">catalog entries</string>
+    <string name="tab_search">Search</string>
+    <string name="knowledge_search">Search EKTA knowledge</string>
+    <string name="search_action">Search</string>
+    <string name="search_results">results</string>
+    <string name="search_empty">Enter a search query.</string>
 </resources>
