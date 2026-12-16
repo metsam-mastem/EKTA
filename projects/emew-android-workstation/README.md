@@ -19,7 +19,7 @@ JAF project manifest: [forge.project.json](forge.project.json)
 - Gradle Wrapper 9.6.0 with the official distribution SHA-256 pinned.
 - Dependency locking enabled for every configuration.
 - Gradle configuration cache and build cache enabled.
-- Multi-stage GitHub Actions pipeline with dependency review, SDK provisioning, wrapper verification, dependency metadata generation, lint, JVM tests and emulator instrumentation tests.
+- Multi-stage GitHub Actions pipeline with SDK provisioning, wrapper verification, dependency locking, SHA-256 verification metadata, OSV vulnerability scanning, SPDX SBOM generation, license inventory, lint, JVM tests and emulator instrumentation tests.
 - Debug APK packaging is a separate manual gate and runs only after preflight and emulator tests pass.
 
 ## Pinned build baseline
