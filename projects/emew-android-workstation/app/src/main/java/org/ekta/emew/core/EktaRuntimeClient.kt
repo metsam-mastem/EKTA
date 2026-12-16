@@ -23,6 +23,7 @@ data class RuntimeRepositoryActivity(
     val commitCount30d: Int
 )
 data class RuntimeDocument(val title: String, val path: String)
+data class RuntimeCatalogEntry(val id: String, val title: String, val status: String, val description: String, val details: String)
 data class RuntimeDocumentIndex(val count: Int, val items: List<RuntimeDocument>)
 
 class RuntimeApiException(message: String) : Exception(message)
@@ -109,6 +110,33 @@ class EktaRuntimeClient(context: Context, endpoint: String? = null) {
         )
     }
 
+    fun pluginCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/orchestration/plugins", "plugin_id")
+    fun agentCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/orchestration/agents", "agent_id")
+    fun capabilityCatalog(): List<RuntimeCatalogEntry> = catalog("/api/v1/ueil/capabilities", "capability_id")
+
+    private fun catalog(path: String, idField: String): List<RuntimeCatalogEntry> {
+        val items = get(path).optJSONArray("items") ?: return emptyList()
+        return buildList {
+            for (index in 0 until items.length()) {
+                val item = items.optJSONObject(index) ?: continue
+                val id = item.optString(idField)
+                if (id.isBlank()) continue
+                val capabilities = item.optJSONArray("capabilities")
+                val capabilityText = capabilities?.let { array ->
+                    (0 until array.length()).joinToString(", ") { array.optString(it) }
+                }.orEmpty()
+                val license = item.optString("license")
+                val autonomy = item.optString("autonomy_mode")
+                add(RuntimeCatalogEntry(
+                    id = id,
+                    title = item.optString("name", item.optString("title", id)),
+                    status = item.optString("status", "unknown"),
+                    description = item.optString("description", item.optString("purpose")),
+                    details = listOf(capabilityText, autonomy, license).filter { it.isNotBlank() }.joinToString(" · ")
+                ))
+            }
+        }
+    }
     fun documentContent(path: String): String {\n        require(path.startsWith("docs/") && path.endsWith(".md") && !path.contains("..")) {\n            "Only indexed Markdown documents under docs/ can be opened."\n        }\n        val encoded = path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, Charsets.UTF_8.name()).replace("+", "%20") }\n        return get("/api/v1/workspace/docs/$encoded").optString("content")\n    }\n\n    fun documentationIndex(): RuntimeDocumentIndex {
         val json = get("/api/v1/workspace/docs")
         val items = json.optJSONArray("items")
