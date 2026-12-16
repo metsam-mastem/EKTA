@@ -48,7 +48,7 @@ Ordinary PR validation does not publish an APK. Emulator test APKs are temporary
 | Job | Purpose | Gate |
 |---|---|---|
 | preflight | Toolchain, wrapper, dependency bootstrap, lint, JVM tests, OSV, SBOM, license inventory | Required |
-| emulator | Compose instrumentation on API 36 x86_64 emulator | Required before APK |
+| emulator | Compose instrumentation on API 37.1 x86_64 emulator | Required before APK |
 | metadata commit | Commit regenerated lock/verification files to same-repository feature PR | After preflight/emulator |
 | package-debug | Debug APK, checksum, SBOM and security evidence | Manual dispatch only |
 | provenance | Attest APK build provenance and SBOM | Package job only |
