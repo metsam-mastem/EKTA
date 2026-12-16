@@ -256,3 +256,46 @@ The deterministic planner now unblocks dependent work. The highest-scoring ready
 6. Build Forge v2 Run Ledger, then sandboxed capability execution only after a threat model and approval design.
 
 No project-wide completion percentage is inferred from this merge.
+
+
+---
+
+## Execution addendum — governed local AgentRuntime inference — 2026-12-16
+
+### Merged implementation
+
+- PR #284 — \`feat(ai-runtime): connect governed agents to local inference\` — merged as \`e012ca4d11df71faab51f2610b58aab4a08a856d\`.
+- PR #285 — provider failure, timeout, unavailable-provider and missing-model test gates — merged as \`edfac0776b8288a723f3e0391923dbdd3f5f42cc\`.
+- PR #284 exact-head checks on \`20dd3b7d7e7834fab119e4e06e8d9b8588917743\`: EKTA validation push [49689153362](https://github.com/metsam-mastem/EKTA/actions/runs/49689153362) **PASS**, pull_request [49689197935](https://github.com/metsam-mastem/EKTA/actions/runs/49689197935) **PASS**, AI Foundry CI [49689197952](https://github.com/metsam-mastem/EKTA/actions/runs/49689197952) **PASS**.
+- PR #285 exact-head checks on \`7fdf5606f265ca8786e38a98b9385cc69ba96ea6\`: EKTA validation push [49689534368](https://github.com/metsam-mastem/EKTA/actions/runs/49689534368) **PASS**, pull_request [49689557163](https://github.com/metsam-mastem/EKTA/actions/runs/49689557163) **PASS**, AI Foundry CI [49689557194](https://github.com/metsam-mastem/EKTA/actions/runs/49689557194) **PASS**.
+- Post-merge mainline validation [49689931908](https://github.com/metsam-mastem/EKTA/actions/runs/49689931908) was **IN PROGRESS** at this snapshot; refresh before claiming post-merge PASS.
+
+### What is now implemented
+
+- New \`AgentInferenceService\` selects a registered agent through \`AgentRuntime.plan\` before sending a request to the existing \`LocalInferenceGateway\`.
+- New loopback-only endpoint: \`POST /api/v1/ai/agent/infer\`.
+- Provider and model are explicit inputs; no model is downloaded or selected automatically.
+- The adapter sends one bounded, non-streaming text request to Ollama or llama.cpp.
+- Responses are explicitly marked \`UNTRUSTED\`; execution_enabled, tools_invoked and side_effects remain false.
+- Unknown/unregistered preferred agents are BLOCKED before provider contact.
+- Tests cover registered-agent routing, strict API fields, loopback restrictions, HTTP provider failure, timeout, unavailable local provider and missing model.
+- Task AI-001 is marked DONE with exact-head and merge evidence in the canonical Forge registry.
+
+### Important limitation
+
+This proves the adapter and its safety contract against fake local HTTP providers. It does **not** prove that a real model is installed, that the user's hardware can run it, or that a real Ollama/llama.cpp inference smoke test has passed. Those belong to AI-002 and require a selected, explicitly reviewed model and local runtime.
+
+### Updated Forge queue
+
+With FORGE-001 and AI-001 DONE, the next highest-scoring ready task is **VIA-001 — revision-safe bounded binary intake**. OFF-001 (Offline Vault Manager), AI-002 (approved model acquisition) and WB-001 (read-only Workbench task board) are also ready. AI-002 remains human-gated: no model download occurs without model-specific license review and explicit acquisition approval.
+
+### Next execution order
+
+1. Confirm post-merge mainline validation run 49689931908.
+2. Research authoritative Dropbox API revision and download semantics before coding VIA-001.
+3. Build bounded streaming acquisition with atomic persistence and interruption/revision tests.
+4. Design OFF-001 by reusing existing wheelhouse and AI Foundry provenance contracts.
+5. For AI-002, prepare a hardware-aware candidate shortlist but keep acquisition approval human-controlled.
+6. Add the read-only Forge projection to Workbench after the task-plan API contract stabilizes.
+
+No real-model, live Dropbox, clean-offline-install or hardware qualification claim is made by this update.
