@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "project": "metsam-mastem/EKTA",
+  "tasks": [
+    {
+      "task_id": "FORGE-001",
+      "title": "Validate and operationalize Forge planner v1",
+      "objective": "Prove the planner, task contract and seed registry work together and integrate their commands into repository validation.",
+      "workstream": "PROJECT_CONTROL",
+      "priority": 5,
+      "impact": 5,
+      "effort": 2,
+      "risk": "LOW",
+      "status": "BACKLOG",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Forge unit tests pass on the exact candidate SHA.",
+        "Registry validates and plan output is deterministic.",
+        "Repository documentation links to the operating book and quickstart."
+      ],
+      "owner_role": "INTEGRATOR",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Run focused Forge tests and repository validation; fix any integration findings.",
+      "evidence": []
+    },
+    {
+      "task_id": "AI-001",
+      "title": "Connect local inference gateway to the governed agent runtime",
+      "objective": "Define and implement a narrow provider-backed inference path while preserving plan-only agent execution and untrusted model-output boundaries.",
+      "workstream": "AI_FOUNDRY",
+      "priority": 5,
+      "impact": 5,
+      "effort": 5,
+      "risk": "HIGH",
+      "status": "BACKLOG",
+      "depends_on": ["FORGE-001"],
+      "acceptance_criteria": [
+        "Agent runtime calls only configured local providers through the existing gateway contract.",
+        "Model output is treated as untrusted data and cannot invoke tools or commands.",
+        "Provider failures, timeouts and unavailable models have deterministic tests."
+      ],
+      "owner_role": "ARCHITECT_AND_IMPLEMENTER",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Inspect AgentRuntime and gateway contracts; write a small interface decision before implementation.",
+      "evidence": []
+    },
+    {
+      "task_id": "AI-002",
+      "title": "Complete approved model acquisition and local runtime smoke tests",
+      "objective": "Acquire a specifically reviewed model into a local bundle and verify its integrity and runtime compatibility without committing model weights.",
+      "workstream": "AI_FOUNDRY",
+      "priority": 4,
+      "impact": 5,
+      "effort": 8,
+      "risk": "HIGH",
+      "status": "BACKLOG",
+      "depends_on": ["AI-001"],
+      "acceptance_criteria": [
+        "A model-specific license and acceptable-use review is recorded by the authorized operator.",
+        "The immutable revision and bundle manifest verify on the target machine.",
+        "A real local inference smoke test is recorded with hardware and runtime details."
+      ],
+      "owner_role": "HUMAN_OPERATOR_AND_AI_ASSISTANT",
+      "safe_to_automate": false,
+      "requires_human_approval": true,
+      "next_action": "Prepare a hardware-aware candidate shortlist; do not download until the model lock has an explicit human approval.",
+      "evidence": []
+    },
+    {
+      "task_id": "OFF-001",
+      "title": "Design the Offline Vault Manager",
+      "objective": "Create a versioned local artifact vault for source packages, model bundles, manifests, provenance, licenses and restore metadata.",
+      "workstream": "LOCAL_FIRST_OFFLINE",
+      "priority": 4,
+      "impact": 5,
+      "effort": 8,
+      "risk": "HIGH",
+      "status": "BACKLOG",
+      "depends_on": ["FORGE-001"],
+      "acceptance_criteria": [
+        "Vault manifest schema defines immutable artifact identity, hashes, source, license and lifecycle state.",
+        "Import and verify operations reject traversal, symlinks and silent overwrite.",
+        "Backup and restore are tested against a disposable fixture."
+      ],
+      "owner_role": "ARCHITECT_AND_IMPLEMENTER",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Inspect the existing offline wheelhouse and AI Foundry manifests; reuse contracts rather than duplicate them.",
+      "evidence": []
+    },
+    {
+      "task_id": "OFF-002",
+      "title": "Qualify a network-disabled clean installation",
+      "objective": "Demonstrate reproducible installation and restoration from a complete local wheelhouse on a clean target with networking disabled.",
+      "workstream": "LOCAL_FIRST_OFFLINE",
+      "priority": 3,
+      "impact": 5,
+      "effort": 5,
+      "risk": "MEDIUM",
+      "status": "BACKLOG",
+      "depends_on": ["OFF-001", "AI-002"],
+      "acceptance_criteria": [
+        "Target OS, architecture, Python version and native prerequisites are recorded.",
+        "Installation succeeds with network access disabled and pip --no-index.",
+        "Application smoke test and restore verification pass."
+      ],
+      "owner_role": "TEST_ENGINEER",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Define the first supported target platform and capture a reproducible environment inventory.",
+      "evidence": []
+    },
+    {
+      "task_id": "VIA-001",
+      "title": "Implement revision-safe bounded binary intake",
+      "objective": "Extend metadata-only VIA intake with tested streaming acquisition, revision consistency and atomic persistence after confirming the upstream API semantics.",
+      "workstream": "VIA",
+      "priority": 4,
+      "impact": 4,
+      "effort": 5,
+      "risk": "HIGH",
+      "status": "BACKLOG",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Exact upstream revision semantics are documented from authoritative API evidence.",
+        "Interrupted streams, changed revisions, quotas, truncation and timeouts are covered by mocked tests.",
+        "Original files are immutable and partial writes cannot appear as complete assets."
+      ],
+      "owner_role": "RESEARCHER_AND_IMPLEMENTER",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Verify Dropbox revision and download semantics before choosing the acquisition contract.",
+      "evidence": []
+    },
+    {
+      "task_id": "WB-001",
+      "title": "Integrate Forge task board into EKTA Workbench",
+      "objective": "Expose task status, dependency graph, ready queue, evidence and human approval gates through a read-only Workbench view.",
+      "workstream": "UNIVERSAL_WORKBENCH",
+      "priority": 3,
+      "impact": 4,
+      "effort": 8,
+      "risk": "MEDIUM",
+      "status": "BACKLOG",
+      "depends_on": ["FORGE-001"],
+      "acceptance_criteria": [
+        "Workbench displays the same derived plan as the CLI without mutating canonical task records.",
+        "Blocked tasks show their dependency reasons.",
+        "Human-gated tasks are visually distinguished and cannot be launched from the read-only board."
+      ],
+      "owner_role": "WORKBENCH_ENGINEER",
+      "safe_to_automate": true,
+      "requires_human_approval": false,
+      "next_action": "Inspect the current Workbench API and choose a derived read-only projection contract.",
+      "evidence": []
+    }
+  ]
+}
