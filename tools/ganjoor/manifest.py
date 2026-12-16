@@ -170,8 +170,15 @@ def manifest_content_path(manifest: GanjoorManifest, full_url: str, kind: str) -
         if len(segments) < 2:
             raise GanjoorManifestError("INVALID_POEM_FULL_URL")
         cat_path = "/".join(segments[1:-1])
-        return manifest.format_path(
-            "Poem", poetSlug=poet_slug, catPath=cat_path, poemSlug=segments[-1]
+        if cat_path:
+            return manifest.format_path(
+                "Poem", poetSlug=poet_slug, catPath=cat_path, poemSlug=segments[-1]
+            )
+        root_template = manifest.url_templates["Poem"].replace("/{catPath}/", "/")
+        if root_template == manifest.url_templates["Poem"]:
+            raise GanjoorManifestError("INVALID_URL_TEMPLATE: root poem path")
+        return validate_relative_path(
+            root_template.format(poetSlug=poet_slug, poemSlug=segments[-1])
         )
     raise GanjoorManifestError(f"UNKNOWN_CONTENT_KIND: {kind}")
 
