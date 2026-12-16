@@ -299,3 +299,53 @@ With FORGE-001 and AI-001 DONE, the next highest-scoring ready task is **VIA-001
 6. Add the read-only Forge projection to Workbench after the task-plan API contract stabilizes.
 
 No real-model, live Dropbox, clean-offline-install or hardware qualification claim is made by this update.
+
+
+---
+
+## Execution addendum — VIA revision-safe Dropbox staging — 2026-12-16
+
+### Merged implementation
+
+- PR #287 — \`feat(via): add revision-pinned Dropbox staging adapter\` — merged as \`5df09eb9f569491200dd5d9566d92680aecbdb95\`.
+- Exact-head candidate \`b3c1093d466fbd006f4ae5403d25f00f96a20e0f\`: EKTA validation push [49691522684](https://github.com/metsam-mastem/EKTA/actions/runs/49691522684) **PASS** and pull_request [49691530322](https://github.com/metsam-mastem/EKTA/actions/runs/49691530322) **PASS**.
+- Post-merge mainline validation [49691766253](https://github.com/metsam-mastem/EKTA/actions/runs/49691766253) was **IN PROGRESS** at this snapshot; refresh before claiming post-merge PASS.
+
+### Delivered files and behavior
+
+- \`tools/via/dropbox_revision.py\`: standard-library-only read-only Dropbox revision client.
+- \`tests/test_dropbox_revision.py\`: fake local HTTP provider tests.
+- \`schemas/dropbox-revision-manifest.schema.json\`: strict VERIFIED artifact manifest contract.
+- \`docs/VIA/DROPBOX_REVISION_INTAKE.md\` and \`docs/VIA/README.md\`: API semantics, security boundaries and official references.
+- Supports files/list_revisions with path/id modes; path-mode before_rev pagination; explicit failure instead of silently truncating ID-mode history.
+- Downloads a specific immutable rev via files/download; checks response file ID, revision, size and Dropbox content_hash.
+- Implements Dropbox's 4 MiB block content_hash and also records a local SHA-256.
+- Streams under a configurable byte cap; only promotes payload and writes the VERIFIED manifest after all checks pass.
+- Existing revision staging directories are never overwritten. Failed attempts clean their own staging directory.
+- Bounded retry for 429/5xx/transient transport failures; respects Retry-After; no blind retry on 401/403/409.
+- Rejects non-downloadable cloud-native files rather than silently exporting a different representation.
+- Task VIA-001 is marked DONE with exact-head and merge evidence in the canonical Forge registry.
+
+### Boundaries and not-yet-run work
+
+- No live Dropbox OAuth flow, account scan or user credential was used.
+- Access token is injected by a caller at runtime; it is never persisted in source or manifest.
+- Tests use a fake local HTTP server; a live account smoke test remains **NOT RUN**.
+- Range resume is deliberately deferred; interrupted streams are discarded and restarted from byte zero.
+- Export of Dropbox Paper/Google/Microsoft cloud-native documents is a separate future workflow.
+- The adapter does not move, rename, delete, share or upload anything to Dropbox.
+
+### Updated Forge queue
+
+With FORGE-001, AI-001 and VIA-001 DONE, **OFF-001 — Offline Vault Manager** is the next recommended task. AI-002 is also dependency-ready but remains human-gated for model-specific license review and explicit acquisition approval. WB-001 is ready for a read-only Workbench projection.
+
+### Next execution order
+
+1. Confirm post-merge mainline validation run 49691766253.
+2. Build OFF-001 by reusing the existing offline wheelhouse manifest/verification and AI Foundry provenance patterns; do not create a second package manager.
+3. Define artifact identity, immutable storage, license/provenance, safe import, verification, backup and restore.
+4. Add clean-fixture tests for traversal, symlinks, duplicate IDs, hash mismatch, partial imports and restore.
+5. Keep AI-002 human-gated; do not acquire model weights until a candidate and license are reviewed and explicitly approved.
+6. Add a read-only Forge projection to Workbench after the task-plan API contract stabilizes.
+
+No live Dropbox ingestion, live model download, clean offline install or hardware qualification is claimed by this update.
