@@ -74,13 +74,15 @@ class EIMSCLITests(unittest.TestCase):
         self.prepare_signed_manifest()
         record = json.loads(self.manifest.read_text(encoding="utf-8"))
         record["status"] = "revoked"
-        # Re-sign the modified record to isolate status enforcement.
-        record["integrity"]["manifest_digest"] = "0" * 64
-        record["signature"] = None
         self.manifest.write_text(json.dumps(record), encoding="utf-8")
-        # A revoked identity must never pass, even if its old signature is now invalid.
+        # Re-sign the revoked record so this test isolates status enforcement.
+        self.run_cli(
+            "sign", self.manifest, "--private-key", self.private,
+            "--key-id", "test-key-01",
+            input_text="correct horse battery\\n",
+        )
         result = self.run_cli("verify", self.manifest, "--public-key", self.public, expect=1)
-        self.assertIn("digest mismatch", result.stderr)
+        self.assertIn("identity status is revoked", result.stderr)
 
     def test_qr_requires_signed_manifest(self):
         self.run_cli(
