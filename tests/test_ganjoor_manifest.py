@@ -6,6 +6,7 @@ from ganjoor.manifest import (
     GanjoorManifestError,
     discover_content_paths,
     index_shard_paths,
+    manifest_content_path,
     path_from_full_url,
     validate_manifest,
 )
