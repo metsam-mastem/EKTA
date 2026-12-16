@@ -5,6 +5,7 @@ import argparse, hashlib, io, json, os, re, shutil, stat, tarfile, tempfile, uui
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
+from urllib.parse import urlsplit
 
 SCHEMA_VERSION = "1.0.0"
 VAULT_FILE, RECORDS, OBJECTS, STAGING = "vault.json", "records", "objects", "staging"
@@ -99,8 +100,8 @@ def _tree_manifest(root: Path, *, max_files: int = DEFAULT_MAX_FILES,
     return {"files": entries, "total_bytes": total, "tree_hash": hashlib.sha256(canonical).hexdigest()}
 
 
-def _artifact_id(kind: str, source: dict[str, str], object_hash: str) -> str:
-    descriptor = {"kind": kind, "source": source, "object_hash": object_hash}
+def _artifact_id(kind: str, source: dict[str, str], object_hash: str, license_id: str) -> str:
+    descriptor = {"kind": kind, "source": source, "object_hash": object_hash, "license_identifier": license_id}
     canonical = json.dumps(descriptor, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return "sha256:" + hashlib.sha256(canonical).hexdigest()
 
@@ -170,14 +171,15 @@ def import_artifact(vault: Path, source_path: Path, *, kind: str, provider: str,
     for name, value in (("provider", provider), ("source_ref", source_ref), ("revision", revision), ("license_id", license_id)):
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{name} must be a non-empty string")
-    if "?" in source_ref or "#" in source_ref:
-        raise ValueError("source_ref must not contain query strings or fragments that may hold credentials")
+    parsed_ref = urlsplit(source_ref)
+    if parsed_ref.query or parsed_ref.fragment or parsed_ref.username or parsed_ref.password:
+        raise ValueError("source_ref must not contain credentials, query strings or fragments")
     source = {"provider": provider.strip(), "locator": source_ref.strip(), "revision": revision.strip()}
     files_before = _source_files(Path(source_path), max_files=max_files, max_bytes=max_bytes)
     initial = [{"path": rel, "size": path.stat().st_size, "sha256": _sha256_file(path)} for path, rel in files_before]
     canonical = json.dumps(initial, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     object_hash = hashlib.sha256(canonical).hexdigest()
-    artifact_id = _artifact_id(kind, source, object_hash)
+    artifact_id = _artifact_id(kind, source, object_hash, license_id.strip())
     record_path = root / RECORDS / (artifact_id[7:] + ".json")
     stage_dir = root / STAGING / str(uuid.uuid4())
     stage_dir.mkdir()
@@ -258,14 +260,16 @@ def verify_vault(vault: Path, artifact_id: str | None = None) -> list[str]:
             object_hash = record["object_hash"]
             if not isinstance(object_hash, str) or SHA256_RE.fullmatch(object_hash) is None:
                 raise VaultError("Invalid object hash")
-            expected_id = _artifact_id(record["kind"], source, object_hash)
-            if record["artifact_id"] != expected_id or path.name != expected_id[7:] + ".json":
-                raise VaultError("Artifact identity does not match provenance and object hash")
             lic = record["license"]
-            if not isinstance(lic, dict) or lic.get("review_status") not in {"REVIEW_REQUIRED", "REVIEWED", "RESTRICTED"}:
-                raise VaultError("Invalid license review state")
-            if lic.get("distribution") != "LOCAL_ONLY":
-                raise VaultError("Vault v1 only permits LOCAL_ONLY distribution")
+            if not isinstance(lic, dict) or set(lic) != {"identifier", "review_status", "distribution", "review_note"}:
+                raise VaultError("Invalid license record")
+            if not isinstance(lic.get("identifier"), str) or not lic["identifier"]:
+                raise VaultError("Invalid license identifier")
+            if lic.get("review_status") != "REVIEW_REQUIRED" or lic.get("distribution") != "LOCAL_ONLY" or lic.get("review_note") != "":
+                raise VaultError("Vault v1 license state is immutable and local-only")
+            expected_id = _artifact_id(record["kind"], source, object_hash, lic["identifier"])
+            if record["artifact_id"] != expected_id or path.name != expected_id[7:] + ".json":
+                raise VaultError("Artifact identity does not match provenance, license identifier and object hash")
             actual = _tree_manifest(root / OBJECTS / object_hash)
             if actual["tree_hash"] != object_hash or actual["files"] != record["files"]:
                 raise VaultError("Object tree does not match its immutable record")
@@ -274,6 +278,8 @@ def verify_vault(vault: Path, artifact_id: str | None = None) -> list[str]:
             referenced.add(object_hash)
         except (OSError, ValueError, KeyError, TypeError, VaultError) as exc:
             errors.append(f"{path.name}: {exc}")
+    for pending in (root / STAGING).iterdir():
+        errors.append(f"Incomplete staging item: {pending.name}")
     if not artifact_id:
         for object_path in (root / OBJECTS).iterdir():
             if object_path.is_symlink() or not object_path.is_dir():
