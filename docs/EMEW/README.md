@@ -76,6 +76,7 @@ The first executable slice must prove one complete, useful path:
 - [Research register](RESEARCH_REGISTER.md) records primary platform, runtime, terminal, MCP, vector and device-integration sources.
 - [Source acquisition plan](SOURCE_ACQUISITION_PLAN.md), [source register](SOURCE_REGISTER.csv), [intake checklist](ACQUISITION_CHECKLIST.md) and [upstream reuse matrix](UPSTREAM_REUSE_MATRIX.md) govern exact upstream imports.
 - [UI/UX specification](UI_UX_SPECIFICATION.md) and [machine-readable design tokens](../../projects/emew-android-workstation/design/design-tokens.json) define the initial visual system.
+- [Upstream reuse matrix](UPSTREAM_REUSE_MATRIX.md) and [delivery orchestration plan](ORCHESTRATION_PLAN.md) define the reuse candidates, parallel work lanes and acceptance gates.
 
 ## 8. Status vocabulary
 
