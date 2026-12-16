@@ -14,7 +14,7 @@ main{max-width:1200px;margin:26px auto;padding:0 16px}.hero{margin-bottom:20px}.
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.step,.check,.doc,.result{border:1px solid var(--line);border-radius:10px;padding:12px;background:#101c25}.step strong{display:block;margin-bottom:3px}.check{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.status{font:11px ui-monospace,monospace;color:var(--accent)}.status.FAIL{color:var(--bad)}
 label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0c1820;color:var(--text);padding:10px;font:inherit}textarea{min-height:170px;resize:vertical}button.primary{background:var(--accent);color:#08211f;border:0;border-radius:9px;padding:10px 15px;font-weight:750;cursor:pointer;margin-top:10px}button.secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;margin-top:10px}
 .notice{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.doc button{background:none;border:0;color:var(--accent);padding:0;text-align:right;cursor:pointer;font-weight:700}.doc small{display:block;color:var(--muted);direction:ltr;text-align:right}.doc-view{margin-top:14px;padding:14px;background:#0d1921;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;direction:auto;max-height:480px;overflow:auto}
-.progress-card{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c25}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-track{display:block;width:100%;height:13px;margin:10px 0 5px;accent-color:var(--accent)}.progress-meta{color:var(--muted);font-size:12px}
+.progress-card{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c25}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-track{display:block;width:100%;height:13px;margin:10px 0 5px;accent-color:var(--accent)}.progress-meta{color:var(--muted);font-size:12px}.forge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.forge-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#101c25}.forge-card strong{display:block}.forge-meta{font-size:12px;color:var(--muted);margin-top:5px}.forge-flag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:5px 4px 0 0;font-size:11px;color:var(--warn)}.forge-empty{color:var(--muted);padding:10px}
 @media(max-width:700px){.grid,.doc-list{grid-template-columns:1fr}.hero h1{font-size:22px}header span{display:none}.progress-head{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body>
@@ -28,6 +28,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,te
 <button class="tab" data-panel="editor" aria-selected="false">۴. ویرایشگر</button>
 <button class="tab" data-panel="backup" aria-selected="false">۵. پشتیبان‌گیری</button>
 <button class="tab" data-panel="docs" aria-selected="false">۶. مستندات</button>
+<button class="tab" data-panel="forge" aria-selected="false">۷. موتور کار</button>
 </nav>
 
 <section class="panel active" id="onboarding">
@@ -81,6 +82,19 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,te
 <section class="panel" id="docs">
 <h2>مرکز مستندات</h2><p class="muted">اسناد Markdown از پوشه docs مخزن خوانده می‌شوند.</p>
 <div id="docs-list" class="doc-list">در حال بارگذاری فهرست مستندات…</div><article id="doc-view" class="doc-view">یک سند را انتخاب کن.</article>
+</section>
+
+<section class="panel" id="forge">
+<h2>EKTA Forge — موتور برنامه‌ریزی کار</h2>
+<p class="muted">نمای زنده و فقط‌خواندنی از دفتر تسک‌ها، وابستگی‌ها، شواهد و اولویت‌ها. این پنل هیچ فرمانی اجرا نمی‌کند و هیچ تسکی را تغییر نمی‌دهد.</p>
+<div class="progress-card"><div class="progress-head"><strong>وضعیت دفتر تسک‌ها</strong><button class="secondary" id="refresh-forge">به‌روزرسانی</button></div><div id="forge-summary" class="progress-meta">در حال دریافت برنامه…</div></div>
+<div class="forge-grid">
+  <div><h3>صف آماده اجرا</h3><div id="forge-ready"></div></div>
+  <div><h3>مسدود و وابسته</h3><div id="forge-blocked"></div></div>
+  <div><h3>در حال انجام</h3><div id="forge-active"></div></div>
+  <div><h3>تکمیل‌شده با شواهد</h3><div id="forge-done"></div></div>
+</div>
+<div class="notice">مرز ایمنی: این پنل فقط برنامه را نمایش می‌دهد. اجرای خودکار، تغییر وضعیت، تأیید انسانی و عملیات GitHub در این نسخه غیرفعال‌اند.</div>
 </section>
 </main>
 <script>
@@ -141,6 +155,44 @@ async function loadDocs(){
     });
   }catch(error){$("#docs-list").textContent=error.message}
 }
+function renderForgeItems(selector,items,kind){
+  const host=$(selector);host.replaceChildren();
+  if(!items||!items.length){const empty=document.createElement("div");empty.className="forge-empty";empty.textContent="موردی برای نمایش وجود ندارد.";host.append(empty);return;}
+  items.forEach(item=>{
+    const card=document.createElement("article");card.className="forge-card";
+    const title=document.createElement("strong");title.textContent=item.task_id+" — "+item.title;card.append(title);
+    const meta=document.createElement("div");meta.className="forge-meta";
+    if(kind==="ready"){
+      meta.textContent="امتیاز "+item.score+" · اولویت "+item.priority+" · اثر "+item.impact+" · تلاش "+item.effort+" · ریسک "+item.risk;
+      card.append(meta);
+      const flags=document.createElement("div");
+      const safe=document.createElement("span");safe.className="forge-flag";safe.textContent=item.safe_to_automate?"قابل اتوماسیون در محدوده مجاز":"بدون اجرای خودکار";flags.append(safe);
+      if(item.requires_human_approval){const approval=document.createElement("span");approval.className="forge-flag";approval.textContent="نیازمند تأیید انسانی";flags.append(approval);}
+      card.append(flags);
+      const next=document.createElement("div");next.className="forge-meta";next.textContent="گام بعدی: "+item.next_action;card.append(next);
+    }else if(kind==="blocked"){
+      meta.textContent=(item.reasons||[]).join("؛ ");card.append(meta);
+    }else if(kind==="active"){
+      meta.textContent="وابستگی‌های باز: "+((item.pending_dependencies||[]).join(", ")||"ندارد");card.append(meta);
+    }else{
+      meta.textContent="در دفتر به‌عنوان تکمیل‌شده ثبت شده است؛ شواهد در جزئیات تسک قابل مشاهده‌اند.";card.append(meta);
+    }
+    host.append(card);
+  });
+}
+async function loadForge(){
+  try{
+    const data=await api("/api/v1/forge/plan?limit=30");
+    const s=data.summary;
+    $("#forge-summary").textContent="کل "+s.total+" · تکمیل‌شده "+s.done+" · آماده "+s.ready+" · مسدود "+s.blocked+" · درحال‌انجام "+s.in_progress+" · اجرای واقعی: غیرفعال";
+    renderForgeItems("#forge-ready",data.ready_queue,"ready");
+    renderForgeItems("#forge-blocked",data.blocked_tasks,"blocked");
+    renderForgeItems("#forge-active",data.active_tasks,"active");
+    renderForgeItems("#forge-done",data.completed_tasks,"done");
+  }catch(error){$("#forge-summary").textContent="خطا در خواندن دفتر تسک‌ها: "+error.message;}
+}
+$("#refresh-forge").addEventListener("click",loadForge);
 loadDocs();
+loadForge();
 </script>
 </body></html>
