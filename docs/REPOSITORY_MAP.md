@@ -281,6 +281,6 @@ The initial coordinator does not execute models, adapters, external processes or
 ## EMEW — Android Engineering Workstation
 
 - `docs/EMEW/` — product definition, requirements, architecture, integration contract, UI/UX design system, source acquisition policy, source register and intake checklist.
-- `projects/emew-android-workstation/` — reserved native Android application implementation; current content is design tokens, screen catalog and implementation handoff only.
-- EMEW is a separate Android application product. It reuses JARYAN Android Forge for project scaffolding/build orchestration and existing EKTA Runtime, SOURCE, Plugin Orchestration, Agent Ecosystem and Knowledge Intelligence authorities.
-- **Maturity:** proposed design foundation. No Android application source, Gradle build, APK, vendored dependency or on-device validation is included in this deposit.
+- `projects/emew-android-workstation/` — native Android Gradle project, Kotlin/Compose application shell, PTP-01 theme, adaptive navigation, dashboard, Persian/English resources, JAF-compatible manifest and initial tests.
+- EMEW is a separate Android application product. It reuses JARYAN Android Forge for project manifest and future build orchestration; it does not duplicate JAF's engine registry or execution broker.
+- **Maturity:** native UI/build foundation IMPLEMENTED; Android CI build, emulator/device validation, PTY, runtime adapters, file access, Git, MCP and RAG remain pending or NOT RUN. See the project README for exact scope.
