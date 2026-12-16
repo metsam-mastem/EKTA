@@ -14,7 +14,7 @@ import os
 import sqlite3
 import stat
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -128,6 +128,7 @@ def ingest_bytes(
     source_uri: str,
     media_type: str | None = None,
     memory_class: str = "working",
+    schema_path: Path | None = None,
 ) -> dict[str, Any]:
     """Preserve bytes and idempotently create one source-linked memory record."""
     if not isinstance(data, bytes):
@@ -186,6 +187,15 @@ def ingest_bytes(
         "lifecycle": {"status": "active", "supersedes": []},
         "extensions": {"ekta": {"ingestion_mode": "deterministic-v0.1"}},
     }
+    if schema_path is not None:
+        from jsonschema import Draft202012Validator, FormatChecker
+        schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        errors = sorted(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(record),
+                        key=lambda error: list(error.absolute_path))
+        if errors:
+            details = "; ".join(f"{list(error.absolute_path)}: {error.message}" for error in errors)
+            raise ValueError(f"UCM schema validation failed: {details}")
     encoded = json.dumps(record, ensure_ascii=False, sort_keys=True)
     with db:
         db.execute(
@@ -232,6 +242,46 @@ def cleanup_plan(db: sqlite3.Connection, now: str | None = None) -> dict[str, An
     }
 
 
+def cache_set(db: sqlite3.Connection, cache_key: str, value: Any, ttl_seconds: int | None = None) -> None:
+    """Store derived/cache data. Cache entries are never canonical knowledge."""
+    if not cache_key:
+        raise ValueError("cache_key is required")
+    if ttl_seconds is not None and ttl_seconds < 0:
+        raise ValueError("ttl_seconds must be non-negative or None")
+    now = datetime.now(timezone.utc)
+    created = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+    expires = (now + timedelta(seconds=ttl_seconds)).isoformat(timespec="seconds").replace("+00:00", "Z") if ttl_seconds is not None else None
+    with db:
+        db.execute("""INSERT INTO cache_entries(cache_key,value_json,created_at,expires_at)
+            VALUES(?,?,?,?) ON CONFLICT(cache_key) DO UPDATE SET
+            value_json=excluded.value_json, created_at=excluded.created_at,
+            expires_at=excluded.expires_at""",
+            (cache_key, json.dumps(value, ensure_ascii=False, sort_keys=True), created, expires))
+
+
+def cache_get(db: sqlite3.Connection, cache_key: str, now: str | None = None) -> Any:
+    """Return a cache value only while valid; expired values behave as misses."""
+    now = now or _utc_now()
+    row = db.execute("SELECT value_json, expires_at FROM cache_entries WHERE cache_key=?", (cache_key,)).fetchone()
+    if row is None or (row["expires_at"] is not None and row["expires_at"] <= now):
+        return None
+    return json.loads(row["value_json"])
+
+
+def apply_cache_cleanup(db: sqlite3.Connection, approved: bool = False, now: str | None = None) -> dict[str, Any]:
+    """Delete expired cache rows only, and only after explicit approval."""
+    plan = cleanup_plan(db, now)
+    if not approved:
+        return {**plan, "status": "APPROVAL_REQUIRED", "deleted_cache_entries": 0}
+    timestamp = now or _utc_now()
+    keys = [item["cache_key"] for item in plan["expired_cache_candidates"]]
+    with db:
+        for key in keys:
+            db.execute("DELETE FROM cache_entries WHERE cache_key=?", (key,))
+            db.execute("INSERT INTO cleanup_audit(action,target,decision,created_at) VALUES(?,?,?,?)",
+                       ("EXPIRE_CACHE", key, "APPROVED", timestamp))
+    return {**plan, "status": "APPLIED", "deleted_cache_entries": len(keys)}
+
 def export_jsonl(db: sqlite3.Connection, output: Path) -> int:
     rows = db.execute("SELECT record_json FROM memories ORDER BY memory_id").fetchall()
     payload = b"".join((row["record_json"] + "\n").encode("utf-8") for row in rows)
@@ -260,7 +310,7 @@ def main() -> None:
         if args.command == "ingest":
             result = ingest_bytes(db, data_root / "raw", args.file.read_bytes(),
                                   args.source_uri or args.file.resolve().as_uri(),
-                                  memory_class=args.memory_class)
+                                  memory_class=args.memory_class,\n                                  schema_path=args.root / "schemas" / "ucm" / "memory-record.schema.json")
             print(json.dumps({k: v for k, v in result.items() if k != "record"},
                              ensure_ascii=False, indent=2))
         elif args.command == "search":
