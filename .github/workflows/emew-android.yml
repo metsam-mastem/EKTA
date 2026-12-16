@@ -55,7 +55,7 @@ jobs:
           packages: platform-tools
 
       - name: Install pinned Android SDK platform
-        run: sdkmanager "platforms;android-37.1" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Provision Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -63,7 +63,7 @@ jobs:
           cache-provider: basic
 
       - name: Verify official Gradle Wrapper JAR checksum
-        run: echo "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
+        run: sha256sum --check gradle/wrapper/gradle-wrapper.jar.sha256
 
       - name: Verify pinned Gradle distribution
         run: ./gradlew --no-daemon --version
@@ -84,7 +84,7 @@ jobs:
 
       - name: Bootstrap checksums for build-time artifacts
         id: verification_bootstrap
-        run: ./gradlew --no-daemon --no-configuration-cache --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
+        run: ./gradlew --no-daemon --no-configuration-cache --write-locks --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
 
       - name: Re-run lint and JVM tests under strict verification
         id: strict_tests
@@ -104,12 +104,20 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p build/reports
-          osv-scanner scan source --recursive --format json --output-file build/reports/osv-vulnerabilities.json .
+          osv-scanner scan source --recursive --all-vulns --fail-on-vuln --format json --output-file build/reports/osv-vulnerabilities.json .
+
+      - name: Run OSV zero-finding report gate
+        id: osv_gate
+        continue-on-error: true
+        run: python tools/check_osv_report.py --report build/reports/osv-vulnerabilities.json --summary build/reports/osv-gate-summary.json
 
       - name: Generate SPDX SBOM
         id: sbom
         continue-on-error: true
         run: osv-scanner scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+
+      - name: Run OSV report gate unit tests
+        run: python -m unittest discover -s tools -p "test_*.py"
 
       - name: Run license inventory
         id: license_inventory
@@ -120,6 +128,7 @@ jobs:
         if: always()
         run: |
           test "${{ steps.osv_scan.outcome }}" = "success"
+          test "${{ steps.osv_gate.outcome }}" = "success"
           test "${{ steps.sbom.outcome }}" = "success"
           test "${{ steps.license_inventory.outcome }}" = "success"
           test "${{ steps.verification_bootstrap.outcome }}" = "success"
@@ -136,6 +145,7 @@ jobs:
             projects/emew-android-workstation/app/build/reports/lint-results-debug.html
             projects/emew-android-workstation/app/build/test-results/testDebugUnitTest/*.xml
             projects/emew-android-workstation/build/reports/osv-vulnerabilities.json
+            projects/emew-android-workstation/build/reports/osv-gate-summary.json
             projects/emew-android-workstation/build/reports/emew.spdx.json
             projects/emew-android-workstation/build/reports/osv-license-inventory.txt
           if-no-files-found: warn
@@ -189,7 +199,7 @@ jobs:
 
   commit-verified-dependency-metadata:
     name: Commit verified dependency metadata to same-repository feature PR
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation'
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation' && needs.preflight.result != 'cancelled' && (needs.emulator.result == 'success' || needs.emulator.result == 'skipped')
     needs: [preflight, emulator]
     runs-on: ubuntu-latest
     permissions:
