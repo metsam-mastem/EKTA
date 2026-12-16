@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.via.dropbox_revision import (
+    CONTENT_BASE,
     DropboxAPIError,
     DropboxContentHasher,
     DropboxIntegrityError,
