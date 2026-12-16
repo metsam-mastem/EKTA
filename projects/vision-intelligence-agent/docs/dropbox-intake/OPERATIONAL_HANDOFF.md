@@ -4,12 +4,12 @@
 **Revision:** 0.1.0  
 **Snapshot date:** 2026-12-15  
 **Repository:** `metsam-mastem/EKTA`  
-**Work branch:** `feat/dropbox-knowledge-intake-v0.1.0`  
-**Pull request:** [#241 — VIA: define Dropbox knowledge intake and retention contract](https://github.com/metsam-mastem/EKTA/pull/241)  
-**Latest recorded PR head:** `93d1dccc16e7ec2d14751533aae0b164fb5440bf`  
-**Latest recorded CI:** run `49628827860` (#4435) — PASS, including documentation validation and runtime tests on commit `fd4cadfddd47cf8646d08ee59e4c2ae73985c7af`  
-**Review state:** HUMAN REVIEW NOT RECORDED  
-**Merge state:** OPEN / DRAFT / NOT MERGED
+**Work branch:** `feat/via-dropbox-metadata-intake-current-main`  
+**Current pull request:** [#280 — carry Dropbox metadata intake onto current main](https://github.com/metsam-mastem/EKTA/pull/280)  
+**Superseded source PR:** [#241 — original Draft branch](https://github.com/metsam-mastem/EKTA/pull/241), retained open/Draft until #280 is merged  
+**CI state:** Check the latest head SHA and required checks on PR #280 before merge. The historical #241 run is not evidence for the current branch.  
+**Review state:** Technical self-review performed; independent human review is not recorded. Do not fabricate a formal self-approval.  
+**Merge state:** #280 OPEN / NOT MERGED; #241 OPEN / DRAFT / SUPERSEDED PENDING #280
 
 > This handoff is the authoritative continuation brief for a new model or engineer. Re-check the live PR head and CI before acting; the values above are a dated snapshot, not a live assertion.
 
@@ -30,7 +30,7 @@ The pipeline must:
 
 ## 2. Current implementation and verified evidence
 
-### Implemented in PR #241
+### Implemented in PR #280 (ported additively from #241)
 - `runtime/ekta_runtime/dropbox_intake.py`: standard-library Python metadata-only Dropbox API adapter.
 - Recursive `files/list_folder` and cursor continuation.
 - Stable asset ID derived from provider + Dropbox file ID.
@@ -39,7 +39,7 @@ The pipeline must:
 - Optional atomic JSONL export.
 - Owner-only output permissions (directory 0700, database/export 0600 where supported).
 - Tests for normalization, pagination/resume, export and private file permissions.
-- Latest recorded CI run `49624811332` passed schema validation, runtime/unit tests, pytest integration/adapter tests, graph export and analytics projection.
+- The historical #241 CI passed on an earlier branch revision; it is not current-head evidence. PR #280 includes the schema test in the current validation workflow and adds tests for symlink rejection and private-file permissions. Exact-head CI is the merge gate.
 
 ### Not implemented / not run
 - Live Dropbox scan from the user's account.
@@ -156,13 +156,13 @@ References:
 | No live Dropbox API authorization | User authorizes a Dropbox app locally with metadata-read scope (and content-read only when acquisition milestone is approved) | OAuth in local browser/Termux; never send token to chat |
 | No local execution result | Run the worker on the user's Termux/device or workstation | Record exact command, stdout summary, exit code and runtime |
 | No binary acquisition implementation | TDD implementation in VIA runtime | Separate scoped PR; tests before code |
-| No human review | Reviewer must inspect PR #241 diff and policy boundaries | Record review decision; do not self-approve |
-| No merge authorization/review | Human review plus explicit merge decision | Keep PR Draft/unmerged until satisfied |
+| No independent human review | A reviewer other than the PR author must inspect PR #280 and its privacy boundary | Record review if available; do not fabricate self-approval |
+
 | No backup/restore proof | Independent backup and restore test | Record evidence before any retention/deletion decision |
 
 ## 10. Next actions in strict order
 
-1. Re-fetch PR #241 head, CI and review state; do not rely on this snapshot if it changed.
+1. Re-fetch PR #280 head, mergeability, review state and exact-head CI; merge only when all required checks pass. Keep #241 open until the port is safely merged.
 2. Run the local metadata inventory using the Termux guide.
 3. Save the private manifest locally; do not commit it to Git.
 4. Review the inventory and decide whether the first acquisition batch is a small, user-selected folder (name kept private) or another bounded folder.
@@ -171,12 +171,12 @@ References:
 7. Add modality-specific extractors in separate testable increments.
 8. Map reviewed outputs to existing VIA/EKTA IDs and relations.
 9. Run backup/restore validation.
-10. Complete human PR review; merge only after explicit approval and all required checks.
+10. Record independent review if repository policy requires it; the user has authorized completion, but do not fabricate an approval. Merge only after all required checks pass.
 
 ## 11. Handoff protocol for another model
 
 The next model must:
-- read this file first, then inspect the linked PR and current branch;
+- read this file first, then inspect PR #280 and the current branch; #241 is the preserved historical source branch;
 - inspect `runtime/ekta_runtime/dropbox_intake.py` and its tests;
 - verify exact current SHA and CI before claiming PASS;
 - use the existing VIA/EKTA taxonomy, graph and provenance contracts;
