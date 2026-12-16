@@ -165,7 +165,7 @@ References:
 1. Re-fetch PR #241 head, CI and review state; do not rely on this snapshot if it changed.
 2. Run the local metadata inventory using the Termux guide.
 3. Save the private manifest locally; do not commit it to Git.
-4. Review the inventory and decide whether the first acquisition batch is `jet brain/` or another bounded folder.
+4. Review the inventory and decide whether the first acquisition batch is a small, user-selected folder (name kept private) or another bounded folder.
 5. Implement revision-pinned, streaming acquisition with TDD and quota controls.
 6. Verify hashes and record a reproducible acquisition report.
 7. Add modality-specific extractors in separate testable increments.
