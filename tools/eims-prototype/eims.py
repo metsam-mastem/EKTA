@@ -10,6 +10,7 @@ import argparse
 import base64
 import copy
 import hashlib
+import hmac
 import json
 import os
 import sys
@@ -128,6 +129,11 @@ def command_sign(args: argparse.Namespace) -> None:
         raise SystemExit(f"Cannot load private key: {exc}") from exc
     if not isinstance(private_key, Ed25519PrivateKey):
         raise SystemExit("The supplied private key is not Ed25519.")
+    if record.get("status") == "draft":
+        record["status"] = "active"
+        record.setdefault("events", []).append(
+            {"event": "issued", "at": utc_now(), "actor_ref": record["issuer"]["issuer_id"], "note": "Signed by EIMS prototype"}
+        )
     record["integrity"] = {
         "algorithm": "SHA-256",
         "manifest_digest": digest_record(record),
@@ -136,14 +142,9 @@ def command_sign(args: argparse.Namespace) -> None:
     record["signature"] = {
         "algorithm": "Ed25519",
         "key_id": args.key_id,
-        "signature_ref": base64.b64encode(signature).decode("ascii"),
+        "signature_base64": base64.b64encode(signature).decode("ascii"),
         "signed_at": utc_now(),
     }
-    if record.get("status") == "draft":
-        record["status"] = "active"
-        record.setdefault("events", []).append(
-            {"event": "issued", "at": utc_now(), "actor_ref": record["issuer"]["issuer_id"], "note": "Signed by EIMS prototype"}
-        )
     write_json(path, record)
     print(f"Signed {record.get('ekta_id')} with key {args.key_id}")
 
@@ -155,7 +156,7 @@ def command_verify(args: argparse.Namespace) -> None:
     if integrity.get("algorithm") != "SHA-256":
         raise SystemExit("FAIL: unsupported or missing integrity algorithm.")
     expected = digest_record(record)
-    if not hashlib.compare_digest(expected, str(integrity.get("manifest_digest", ""))):
+    if not hmac.compare_digest(expected, str(integrity.get("manifest_digest", ""))):
         raise SystemExit("FAIL: manifest digest mismatch (content changed).")
     if signature.get("algorithm") != "Ed25519":
         raise SystemExit("FAIL: missing or unsupported signature.")
@@ -165,7 +166,7 @@ def command_verify(args: argparse.Namespace) -> None:
         public_key = serialization.load_pem_public_key(Path(args.public_key).read_bytes())
         if not isinstance(public_key, Ed25519PublicKey):
             raise SystemExit("FAIL: supplied public key is not Ed25519.")
-        raw_signature = base64.b64decode(signature["signature_ref"], validate=True)
+        raw_signature = base64.b64decode(signature["signature_base64"], validate=True)
         public_key.verify(raw_signature, signature_payload(record))
     except Exception as exc:
         raise SystemExit(f"FAIL: signature verification failed: {exc}") from exc
