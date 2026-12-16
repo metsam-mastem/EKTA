@@ -2,13 +2,17 @@
 
 **Document ID:** EKTA-EMEW-ARCH-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED
+**Status:** IMPLEMENTATION FOUNDATION — BUILD VALIDATION PENDING
 
 ## 1. Architecture decision
 
 EMEW uses an Android-native control plane with isolated capability adapters. Kotlin and Jetpack Compose own the application lifecycle, UI and Android API integration. Native libraries (Rust/C/C++) are introduced only where measured requirements justify them. A language runtime is an independently versioned provider, not a UI dependency.
 
-## 2. Logical planes
+## 2. Implemented application slice
+
+The initial Android project is located at projects/emew-android-workstation/. It currently implements the Compose application shell, PTP-01 theme, adaptive five-destination navigation, dashboard, bilingual string resources and honest placeholder screens. The terminal, workspace, intelligence and library screens do not yet connect to execution or data services. Build/test validation is pending CI evidence; no APK or device validation is claimed.
+
+## 3. Logical planes
 
 | Plane | Components | Authority |
 |---|---|---|
@@ -21,7 +25,7 @@ EMEW uses an Android-native control plane with isolated capability adapters. Kot
 | Android integration | SAF, MediaStore, notifications, foreground services, overlay, Shizuku/ADB adapters | Android permissions |
 | Native foundation | JNI, NDK, Rust/C/C++ libraries | ABI-specific implementation |
 
-## 3. Data and control flow
+## 4. Data and control flow
 
 ```text
 User Interface
@@ -48,7 +52,7 @@ Device-local SQLite / FTS / vector / graph projections
 
 Local indexes and caches are disposable projections. Canonical knowledge remains Git-governed and revisioned.
 
-## 4. Runtime adapter contract
+## 5. Runtime adapter contract
 
 Each adapter declares:
 - stable adapter ID and semantic version;
@@ -67,7 +71,7 @@ Each adapter declares:
 
 The UI renders adapter capabilities and status; it does not construct arbitrary shell commands.
 
-## 5. Terminal architecture
+## 6. Terminal architecture
 
 Separate terminal presentation from terminal execution:
 - Terminal UI: text grid, selection, scrollback, keyboard toolbar, tabs and split panes.
@@ -78,7 +82,7 @@ Separate terminal presentation from terminal execution:
 
 An interactive shell and a one-shot command executor are different APIs. Never emulate a PTY by launching commands through a WebView or string-concatenated shell.
 
-## 6. Package and resource architecture
+## 7. Package and resource architecture
 
 Separate:
 1. Package acquisition: resolves and downloads an exact artifact.
@@ -91,7 +95,7 @@ Separate:
 
 Registry entries are metadata; they do not grant execution permission.
 
-## 7. Git, MCP, RAG and knowledge
+## 8. Git, MCP, RAG and knowledge
 
 - Git operations reuse a Git adapter and repository identity; writes require explicit scope and audit.
 - MCP follows the current protocol and official Kotlin SDK where compatible; transport and capability support are negotiated, not assumed.
@@ -99,7 +103,7 @@ Registry entries are metadata; they do not grant execution permission.
 - Knowledge graph uses EKTA typed relation contracts; navigation trees are projections, not duplicate canonical records.
 - Agents request capabilities through policy. Model output never authorizes tools by itself.
 
-## 8. Android integration
+## 9. Android integration
 
 Default: app-private files, Storage Access Framework, MediaStore, Android lifecycle and documented public APIs.
 
@@ -112,7 +116,7 @@ Optional adapters:
 
 No component claims access to other apps' private data, protected system partitions or unrestricted Android/data access without a verified privilege path.
 
-## 9. Reliability and failure behavior
+## 10. Reliability and failure behavior
 
 - Missing permission: return BLOCKED with the exact required user action.
 - Missing runtime: show NOT_INSTALLED; never imply execution is available.
