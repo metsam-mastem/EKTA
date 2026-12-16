@@ -26,11 +26,11 @@ class ForgeRuntimeTests(unittest.TestCase):
         second = build_plan(self.data, limit=20)
         self.assertEqual(first, second)
         self.assertEqual(first["execution_boundary"], "PLAN_ONLY_NO_COMMANDS_OR_EXTERNAL_ACTIONS")
-        self.assertIn("FORGE-001", [item["task_id"] for item in first["completed_tasks"]])
+        completed_ids = {item["task_id"] for item in first["completed_tasks"]}
+        self.assertTrue({"FORGE-001", "AI-001"}.issubset(completed_ids))
         ready_ids = {item["task_id"] for item in first["ready_queue"]}
-        self.assertTrue({"AI-001", "VIA-001", "OFF-001", "WB-001"}.issubset(ready_ids))
+        self.assertTrue({"AI-002", "VIA-001", "OFF-001", "WB-001"}.issubset(ready_ids))
         blocked = {item["task_id"]: item for item in first["blocked_tasks"]}
-        self.assertIn("AI-002", blocked)
         self.assertIn("OFF-002", blocked)
 
     def test_done_task_requires_referenced_pass_evidence(self):
@@ -67,7 +67,7 @@ class ForgeRuntimeTests(unittest.TestCase):
         self.assertEqual(plan.returncode, 0, plan.stdout + plan.stderr)
         output = json.loads(plan.stdout)
         self.assertEqual(len(output["recommended_batch"]), 3)
-        self.assertEqual(output["recommended_batch"][0]["task_id"], "AI-001")
+        self.assertEqual(output["recommended_batch"][0]["task_id"], "VIA-001")
 
     def test_cli_does_not_mutate_registry(self):
         before = REGISTRY.read_bytes()
