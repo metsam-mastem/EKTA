@@ -1,48 +1,83 @@
-name: EMEW Android validation
+name: EMEW Android CI/CD
 
 on:
   pull_request:
     paths:
       - "projects/emew-android-workstation/**"
+      - "docs/EMEW/**"
       - ".github/workflows/emew-android.yml"
   push:
-    branches: ["**"]
+    branches: ["main", "feat/**"]
     paths:
       - "projects/emew-android-workstation/**"
+      - "docs/EMEW/**"
       - ".github/workflows/emew-android.yml"
   workflow_dispatch:
+    inputs:
+      build_debug_apk:
+        description: "Build and publish a debug APK after all preparation and test gates pass"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: emew-android-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  android:
+  dependency-review:
+    name: Dependency and license review
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+
+  preflight:
+    name: Provisioning and static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: projects/emew-android-workstation
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v4.0.2
+
+      - name: Provision Android SDK
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
         with:
           packages: platform-tools
-      - name: Install Android SDK platform and build tools
+
+      - name: Install pinned Android SDK platform
         run: sdkmanager "platforms;android-37.1" "build-tools;37.0.0" "platform-tools"
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Provision Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          gradle-version: "9.6.0"
-      - name: Validate JAF project manifest
+          cache-provider: basic
+
+      - name: Verify official Gradle Wrapper JAR checksum
+        run: echo "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check -
+
+      - name: Verify pinned Gradle distribution
+        run: ./gradlew --no-daemon --version
+
+      - name: Validate JAF manifest and SDK contract
         run: |
           python - <<'PY'
           import json
@@ -52,14 +87,108 @@ jobs:
           assert manifest["package_id"] == "org.ekta.emew"
           assert manifest["android"]["min_sdk"] <= manifest["android"]["target_sdk"]
           assert manifest["android"]["compile_sdk"] >= manifest["android"]["target_sdk"]
-          print("EMEW JAF manifest contract: PASS")
+          assert manifest["toolchain"]["java"] == "17"
+          print("EMEW manifest contract: PASS")
           PY
-      - name: Assemble debug APK and compile test sources
-        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+
+      - name: Resolve dependencies and generate lock and checksum metadata
+        run: ./gradlew --no-daemon --write-locks --write-verification-metadata sha256 :app:dependencies
+
+      - name: Run Android lint and JVM unit tests
+        run: ./gradlew --no-daemon --configuration-cache :app:lintDebug :app:testDebugUnitTest
+
+      - name: Publish provisioning evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: |
+            projects/emew-android-workstation/app/gradle.lockfile
+            projects/emew-android-workstation/gradle/verification-metadata.xml
+            projects/emew-android-workstation/app/build/reports/lint-results-debug.html
+            projects/emew-android-workstation/app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: warn
+          retention-days: 30
+
+  emulator:
+    name: Instrumented tests on Android Emulator
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Provision Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+
+      - name: Run connected Android tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: projects/emew-android-workstation
+          script: ./gradlew --no-daemon --configuration-cache :app:connectedDebugAndroidTest
+
+  package-debug:
+    name: Gated debug APK packaging
+    if: github.event_name == 'workflow_dispatch' && inputs.build_debug_apk == true
+    needs: [preflight, emulator]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: projects/emew-android-workstation
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Provision Android SDK
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
+        with:
+          packages: platform-tools
+
+      - name: Provision Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon --configuration-cache :app:assembleDebug
+
+      - name: Generate APK checksum
+        run: sha256sum app/build/outputs/apk/debug/*.apk | tee app/build/outputs/apk/debug/SHA256SUMS
+
+      - name: Publish debug APK and checksum
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
         with:
           name: emew-debug-${{ github.sha }}
-          path: projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+          path: |
+            projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+            projects/emew-android-workstation/app/build/outputs/apk/debug/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
