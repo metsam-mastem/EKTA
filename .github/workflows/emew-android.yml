@@ -104,7 +104,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p build/reports
-          osv-scanner scan source --recursive --all-vulns --fail-on-vuln --format json --output-file build/reports/osv-vulnerabilities.json .
+          osv-scanner scan source --recursive --all-vulns --format json --output-file build/reports/osv-vulnerabilities.json .
 
       - name: Run OSV zero-finding report gate
         id: osv_gate
