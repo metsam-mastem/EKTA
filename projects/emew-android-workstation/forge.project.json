@@ -5,13 +5,51 @@
   "description": "Native Android engineering workstation shell for EKTA.",
   "package_id": "org.ekta.emew",
   "version": "0.1.0",
-  "engine": {"id": "android-native", "adapter_api": "1.0", "framework_version": "Jetpack Compose"},
+  "engine": {
+    "id": "android-native",
+    "adapter_api": "1.0",
+    "framework_version": "Jetpack Compose"
+  },
   "scope": "personal",
-  "android": {"min_sdk": 26, "target_sdk": 36, "compile_sdk": 36, "build_targets": ["apk-debug"]},
-  "metadata": {"kotlin_compose_plugin": "2.5.0", "compile_sdk_minor": 1},
-  "features": ["compose-ui","ptp-01-theme","adaptive-navigation","persian-english-localization","app-private-workspaces","workspace-path-policy","allowlisted-read-only-command-runner","saf-tree-selection-and-listing","runtime-inspector"],
-  "toolchain": {"java": "17", "android_gradle_plugin": "9.5.3", "gradle": "9.9.4", "lockfile_required": true},
-  "build": {"default_variant": "debug", "allow_network": true, "timeout_seconds": 1800},
+  "android": {
+    "min_sdk": 26,
+    "target_sdk": 36,
+    "compile_sdk": 37,
+    "build_targets": [
+      "apk-debug"
+    ],
+    "compile_sdk_minor": 1
+  },
+  "metadata": {
+    "kotlin_compose_plugin": "2.5.0",
+    "compile_sdk_minor": 1
+  },
+  "features": [
+    "compose-ui",
+    "ptp-01-theme",
+    "adaptive-navigation",
+    "persian-english-localization",
+    "app-private-workspaces",
+    "workspace-path-policy",
+    "allowlisted-read-only-command-runner",
+    "saf-tree-selection-and-listing",
+    "runtime-inspector"
+  ],
+  "toolchain": {
+    "java": "17",
+    "android_gradle_plugin": "9.5.3",
+    "gradle": "9.9.4",
+    "lockfile_required": true
+  },
+  "build": {
+    "default_variant": "debug",
+    "allow_network": true,
+    "timeout_seconds": 1800
+  },
   "created_at": "2026-12-16T12:00:00+03:30",
-  "source_control": {"provider": "git", "repository": "https://github.com/metsam-mastem/EKTA", "branch": "feat/emew-android-workstation-foundation"}
+  "source_control": {
+    "provider": "git",
+    "repository": "https://github.com/metsam-mastem/EKTA",
+    "branch": "feat/emew-android-workstation-foundation"
+  }
 }
