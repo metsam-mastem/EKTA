@@ -54,8 +54,8 @@ def validate_registry(data: Any) -> dict[str, dict[str, Any]]:
             _require(type(value) is int and 1 <= value <= 5, f"{task_id}.{field} must be an integer from 1 to 5")
         effort = task.get("effort")
         _require(type(effort) is int and 1 <= effort <= 8, f"{task_id}.effort must be an integer from 1 to 8")
-        _require(task.get("risk") in RISKS, f"{task_id}.risk is invalid")
-        _require(task.get("status") in STATUSES, f"{task_id}.status is invalid")
+        _require(isinstance(task.get("risk"), str) and task["risk"] in RISKS, f"{task_id}.risk is invalid")
+        _require(isinstance(task.get("status"), str) and task["status"] in STATUSES, f"{task_id}.status is invalid")
         _require(type(task.get("safe_to_automate")) is bool, f"{task_id}.safe_to_automate must be boolean")
         _require(type(task.get("requires_human_approval")) is bool, f"{task_id}.requires_human_approval must be boolean")
         deps = task.get("depends_on")
@@ -71,7 +71,7 @@ def validate_registry(data: Any) -> dict[str, dict[str, Any]]:
             _require(isinstance(item, dict) and set(item) == {"kind", "status", "reference", "notes"},
                      f"{task_id}.evidence entries must contain kind, status, reference and notes")
             _require(isinstance(item["kind"], str) and item["kind"].strip(), f"{task_id}.evidence.kind is required")
-            _require(item["status"] in EVIDENCE_STATUSES, f"{task_id}.evidence.status is invalid")
+            _require(isinstance(item["status"], str) and item["status"] in EVIDENCE_STATUSES, f"{task_id}.evidence.status is invalid")
             _require(isinstance(item["reference"], str) and isinstance(item["notes"], str),
                      f"{task_id}.evidence reference and notes must be strings")
         if task["status"] == "DONE":
