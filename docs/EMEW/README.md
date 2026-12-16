@@ -71,6 +71,12 @@ The first executable slice must prove one complete, useful path:
 - Large SDKs, source trees, model weights and datasets do not belong in ordinary Git history.
 - No third-party project is copied until exact code, documentation, model and data licenses have been reviewed independently.
 
-## 7. Status vocabulary
+## 7. Research and acquisition
+
+- [Research register](RESEARCH_REGISTER.md) records primary platform, runtime, terminal, MCP, vector and device-integration sources.
+- [Source acquisition plan](SOURCE_ACQUISITION_PLAN.md), [source register](SOURCE_REGISTER.csv) and [intake checklist](ACQUISITION_CHECKLIST.md) govern exact upstream imports.
+- [UI/UX specification](UI_UX_SPECIFICATION.md) and [machine-readable design tokens](../../projects/emew-android-workstation/design/design-tokens.json) define the initial visual system.
+
+## 8. Status vocabulary
 
 Use EKTA's evidence states: PROPOSED, RESEARCHED, VERIFIED, IMPLEMENTED, VALIDATED, NOT_RUN, BLOCKED and DEPRECATED. This document establishes design intent only; it does not assert that an APK or runtime has been built.
