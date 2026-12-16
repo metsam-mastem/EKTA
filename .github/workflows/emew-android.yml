@@ -7,7 +7,7 @@ on:
       - "docs/EMEW/**"
       - ".github/workflows/emew-android.yml"
   push:
-    branches: ["main"]
+    branches: ["main", "feat/emew-android-workstation-foundation"]
     paths:
       - "projects/emew-android-workstation/**"
       - "docs/EMEW/**"
