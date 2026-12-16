@@ -32,9 +32,10 @@ Pull-request and push validation does not publish a user-installable APK. Emulat
 ## 3. Dependency controls
 
 - Gradle dependency locking is enabled across configurations and uses strict lock mode.
-- Preflight resolves the dependency graph and generates `app/gradle.lockfile`.
-- Preflight generates `gradle/verification-metadata.xml` using SHA-256 checksums.
-- Generated lock and verification files are uploaded as a provisioning evidence artifact. They must be reviewed and committed before treating dependency pinning as fully enforced in subsequent runs.
+- The reviewed `app/gradle.lockfile` is committed and Gradle strict lock mode is enabled across configurations.
+- The committed `gradle/verification-metadata.xml` pins SHA-256 checksums for resolved artifacts and metadata.
+- CI resolves the dependency graph in verification mode; lockfile drift or checksum mismatch fails the preflight gate.
+- The generated lock and verification files are also included in the provisioning evidence artifact for audit.
 - OSV-Scanner checks the resolved Gradle lockfile and verification metadata against OSV advisories.
 - OSV-Scanner emits an SPDX 2.3 SBOM and a license inventory.
 - GitHub Dependency Review Action is not used because GitHub's Dependency Graph is currently disabled for this repository; its API explicitly rejected the run. The OSV CLI scan is the active vulnerability gate; GitHub's dependency graph can be enabled later by a repository administrator.
