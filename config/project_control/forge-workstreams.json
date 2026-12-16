@@ -11,7 +11,7 @@
       "impact": 5,
       "effort": 2,
       "risk": "LOW",
-      "status": "BACKLOG",
+      "status": "DONE",
       "depends_on": [],
       "acceptance_criteria": [
         "Forge unit tests pass on the exact candidate SHA.",
@@ -21,8 +21,27 @@
       "owner_role": "INTEGRATOR",
       "safe_to_automate": true,
       "requires_human_approval": false,
-      "next_action": "Run focused Forge tests and repository validation; fix any integration findings.",
-      "evidence": []
+      "next_action": "Start AI-001: inspect AgentRuntime and the local inference gateway contract, then define the smallest safe adapter integration.",
+      "evidence": [
+        {
+          "kind": "exact-head-push-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49688195474",
+          "notes": "Full EKTA validation passed on exact candidate SHA 9f7909c804d0b0bee7c9798c07d96d6b9fd791ef."
+        },
+        {
+          "kind": "exact-head-pull-request-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49688206522",
+          "notes": "Full EKTA validation passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "merge-commit",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/commit/675cc4ae41a503e63860bc99be488936c8b239bc",
+          "notes": "PR #282 squash-merged; Forge v1 is now in main."
+        }
+      ]
     },
     {
       "task_id": "AI-001",
@@ -34,7 +53,9 @@
       "effort": 5,
       "risk": "HIGH",
       "status": "BACKLOG",
-      "depends_on": ["FORGE-001"],
+      "depends_on": [
+        "FORGE-001"
+      ],
       "acceptance_criteria": [
         "Agent runtime calls only configured local providers through the existing gateway contract.",
         "Model output is treated as untrusted data and cannot invoke tools or commands.",
@@ -56,7 +77,9 @@
       "effort": 8,
       "risk": "HIGH",
       "status": "BACKLOG",
-      "depends_on": ["AI-001"],
+      "depends_on": [
+        "AI-001"
+      ],
       "acceptance_criteria": [
         "A model-specific license and acceptable-use review is recorded by the authorized operator.",
         "The immutable revision and bundle manifest verify on the target machine.",
@@ -78,7 +101,9 @@
       "effort": 8,
       "risk": "HIGH",
       "status": "BACKLOG",
-      "depends_on": ["FORGE-001"],
+      "depends_on": [
+        "FORGE-001"
+      ],
       "acceptance_criteria": [
         "Vault manifest schema defines immutable artifact identity, hashes, source, license and lifecycle state.",
         "Import and verify operations reject traversal, symlinks and silent overwrite.",
@@ -100,7 +125,10 @@
       "effort": 5,
       "risk": "MEDIUM",
       "status": "BACKLOG",
-      "depends_on": ["OFF-001", "AI-002"],
+      "depends_on": [
+        "OFF-001",
+        "AI-002"
+      ],
       "acceptance_criteria": [
         "Target OS, architecture, Python version and native prerequisites are recorded.",
         "Installation succeeds with network access disabled and pip --no-index.",
@@ -144,7 +172,9 @@
       "effort": 8,
       "risk": "MEDIUM",
       "status": "BACKLOG",
-      "depends_on": ["FORGE-001"],
+      "depends_on": [
+        "FORGE-001"
+      ],
       "acceptance_criteria": [
         "Workbench displays the same derived plan as the CLI without mutating canonical task records.",
         "Blocked tasks show their dependency reasons.",
