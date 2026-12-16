@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-OA-ROADMAP-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED
+**Status:** IN_PROGRESS
 
 ## Phase 0 — Repository alignment and research baseline
 - Inspect existing EKTA registries, schemas, runtime modules, API routes and tests.
@@ -18,6 +18,8 @@
 - Expose deterministic plan preview through existing API conventions.
 - Add tests for invalid dependencies, cycles, denied capabilities and deterministic waves.
 - No task execution.
+
+**Initial implementation started:** a versioned read-only workflow fixture is stored at `examples/orchestration-atlas/readonly-research-workflow.json`. Regression tests validate it against the canonical workflow schema and exercise the existing planner. The expected plan has two deterministic waves; all tasks remain blocked because the caller has no grants. This is intentional and demonstrates deny-by-default behavior.
 
 ## Phase 2 — Local job ledger and event journal
 - Define job/attempt/event state model.
@@ -61,7 +63,7 @@ A phase is complete only when its requirements, implementation, tests, security 
 ## Current execution state
 
 - Phase 0: repository baseline inspected; source and architecture seed created.
-- Phase 1: NOT_STARTED.
-- Runtime behavior changes: NOT_STARTED.
-- Pull request: not yet created.
-- Merge: not authorized or performed.
+- Phase 1: initial plan-only fixture and regression tests committed to the feature branch; CI result pending.
+- Runtime behavior changes: none; existing planner reused.
+- Pull request: draft PR #298.
+- Merge: not performed.
