@@ -199,10 +199,17 @@ def extract_archive(
                     if is_data_file(relative):
                         data_target = safe_destination(DATA / slug, relative)
                         data_target.parent.mkdir(parents=True, exist_ok=True)
-                        if not data_target.exists():
+                        if data_target.exists():
+                            if data_target.stat().st_size != destination.stat().st_size:
+                                raise ValueError(f"DATA_MIRROR_SIZE_CONFLICT: {relative}")
+                            if digest_file(data_target) != digest_file(destination):
+                                raise ValueError(f"DATA_MIRROR_HASH_CONFLICT: {relative}")
+                        else:
                             temporary_data = data_target.with_name(data_target.name + ".part")
                             try:
                                 shutil.copyfile(destination, temporary_data)
+                                if digest_file(temporary_data) != digest_file(destination):
+                                    raise ValueError(f"DATA_MIRROR_COPY_VERIFY_FAILED: {relative}")
                                 os.replace(temporary_data, data_target)
                             finally:
                                 temporary_data.unlink(missing_ok=True)
