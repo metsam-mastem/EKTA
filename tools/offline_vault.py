@@ -188,11 +188,22 @@ def import_artifact(vault: Path, source_path: Path, *, kind: str, provider: str,
     object_path = root / OBJECTS / object_hash
     object_created = False
     try:
+        expected_sizes = {item["path"]: item["size"] for item in initial}
         for original, relative in files_before:
             destination = payload.joinpath(*PurePosixPath(relative).parts)
             destination.parent.mkdir(parents=True, exist_ok=True)
+            copied_bytes = 0
             with original.open("rb") as src, destination.open("xb") as dst:
-                shutil.copyfileobj(src, dst, 1024 * 1024)
+                while True:
+                    chunk = src.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    copied_bytes += len(chunk)
+                    if copied_bytes > expected_sizes[relative] or copied_bytes > max_bytes:
+                        raise VaultError(f"Source grew beyond its recorded size during import: {relative}")
+                    dst.write(chunk)
+                if copied_bytes != expected_sizes[relative]:
+                    raise VaultError(f"Source size changed during import: {relative}")
                 dst.flush()
                 os.fsync(dst.fileno())
         copied = _tree_manifest(payload, max_files=max_files, max_bytes=max_bytes)
@@ -238,6 +249,7 @@ def verify_vault(vault: Path, artifact_id: str | None = None) -> list[str]:
         _require_vault(root)
     except (OSError, ValueError, VaultError) as exc:
         return [str(exc)]
+    errors: list[str] = []
     allowed_root = {VAULT_FILE, RECORDS, OBJECTS, STAGING}
     for entry in root.iterdir():
         if entry.name not in allowed_root:
@@ -251,13 +263,19 @@ def verify_vault(vault: Path, artifact_id: str | None = None) -> list[str]:
         if not artifact_id.startswith("sha256:") or SHA256_RE.fullmatch(artifact_id[7:]) is None:
             return ["Invalid artifact_id"]
         record_files = [root / RECORDS / (artifact_id[7:] + ".json")]
-    errors, referenced = [], set()
+    referenced: set[str] = set()
     for path in record_files:
         try:
             record = _load_json(path)
             required = {"schema_version", "artifact_id", "kind", "object_hash", "files", "total_bytes", "source", "license", "lifecycle", "created_utc"}
             if set(record) != required or record["schema_version"] != SCHEMA_VERSION:
                 raise VaultError("Artifact record schema mismatch")
+            if record["lifecycle"] != "VERIFIED_LOCAL_ONLY":
+                raise VaultError("Invalid or promoted artifact lifecycle state")
+            if type(record["total_bytes"]) is not int or record["total_bytes"] < 0:
+                raise VaultError("Invalid artifact total byte count")
+            if not isinstance(record["files"], list) or not isinstance(record["created_utc"], str):
+                raise VaultError("Invalid artifact file inventory or timestamp")
             if not isinstance(record["kind"], str) or KIND_RE.fullmatch(record["kind"]) is None:
                 raise VaultError("Invalid artifact kind")
             source = record["source"]
