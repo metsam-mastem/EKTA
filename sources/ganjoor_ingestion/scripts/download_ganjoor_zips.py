@@ -105,7 +105,7 @@ def sha256_file(path: Path) -> tuple[str, int]:
 def download_archive(item: dict, retries: int) -> dict:
     full_name = item["full_name"]
     branch = item["default_branch"]
-    encoded_branch = quote(branch, safe="")
+    encoded_branch = quote(branch, safe="/")
     url = f"https://codeload.github.com/{full_name}/zip/refs/heads/{encoded_branch}"
     destination = OUT / f"{full_name.replace('/', '__')}__{branch.replace('/', '__')}.zip"
     partial = destination.with_suffix(destination.suffix + ".part")
