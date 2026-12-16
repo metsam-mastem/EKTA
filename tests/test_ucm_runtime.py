@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ekta_runtime.ucm import cleanup_plan, ingest_bytes, open_store, search_memory
+from ekta_runtime.ucm import (apply_cache_cleanup, cache_get, cache_set, cleanup_plan, ingest_bytes, open_store, search_memory)
 
 
 class UCMRuntimeTests(unittest.TestCase):
@@ -20,7 +20,8 @@ class UCMRuntimeTests(unittest.TestCase):
 
     def test_ingest_preserves_source_and_emits_canonical_record(self):
         payload = b"# Field note\nMemory becomes knowledge when provenance is preserved."
-        result = ingest_bytes(self.db, self.raw, payload, "file:///notes/field-note.md", "text/markdown")
+        schema = Path(__file__).resolve().parents[1] / "schemas" / "ucm" / "memory-record.schema.json"
+        result = ingest_bytes(self.db, self.raw, payload, "file:///notes/field-note.md", "text/markdown", schema_path=schema)
         self.assertEqual(result["status"], "INGESTED")
         self.assertEqual(Path(result["record"]["content"]["payload_ref"]).read_bytes(), payload)
         self.assertEqual(result["record"]["integrity"]["digest"], hashlib.sha256(payload).hexdigest())
@@ -60,6 +61,16 @@ class UCMRuntimeTests(unittest.TestCase):
         self.assertEqual(plan["source_deletions"], 0)
         self.assertEqual(plan["memory_deletions"], 0)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM memories").fetchone()[0], 1)
+
+    def test_cache_ttl_and_approval_gated_cleanup(self):
+        cache_set(self.db, "short-lived", {"answer": 42}, ttl_seconds=0)
+        self.assertIsNone(cache_get(self.db, "short-lived", "2999-01-01T00:00:00Z"))
+        plan = apply_cache_cleanup(self.db, approved=False, now="2999-01-01T00:00:00Z")
+        self.assertEqual(plan["status"], "APPROVAL_REQUIRED")
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM cache_entries").fetchone()[0], 1)
+        applied = apply_cache_cleanup(self.db, approved=True, now="2999-01-01T00:00:00Z")
+        self.assertEqual(applied["deleted_cache_entries"], 1)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM cleanup_audit").fetchone()[0], 1)
 
     def test_binary_payload_is_preserved_without_fake_text_extraction(self):
         payload = b"\x00\x01\xff\x10"
