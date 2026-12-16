@@ -35,6 +35,21 @@ Do not treat these as one rename:
 - No assumption that the name is available or that every integration follows redirects.
 - No merge of this plan into the default branch without review.
 
-## 4. Approval gate
+## 5. Preliminary impact inventory (2026-12-16)
+
+A read-only GitHub repository search for the current canonical URL found references in, among other locations:
+- repository identity and state records (`docs/PROJECT_STATE.md`, `docs/MASTER_HANDOFF.md`, `docs/SESSION_HANDOFF.md`, `docs/CONTEXT_CONTINUITY.md`);
+- license and evidence records (`LICENSES.md`, `docs/EVIDENCE_INDEX.md`);
+- clone and recovery instructions (`docs/RUNTIME_MODES/DEPLOYMENT_GUIDE.md`, `docs/PROJECT_CONTINUITY/RECOVERY_RUNBOOK.md`, `docs/INDEPENDENCE_AND_RECOVERY.md`);
+- workstream and integration records (`projects/vel/`, `projects/ecps/`, `docs/UNIFIED_ARCHITECTURE.md`, `docs/ORCHESTRATION/`);
+- executable UI references (`runtime/web/workbench.html`).
+
+This is a search-index sample, not a complete repository-wide count. It establishes that the current URL is embedded in documentation, operating instructions, integration records and runtime UI. A full recursive-tree scan and content search are required before changing the canonical URL.
+
+A repository lookup for `metsam-mastem/PARSEH` returned HTTP 404 at inspection time. This means no accessible repository was found at that path; it is not a formal guarantee of future name availability or a completed reservation.
+
+**Impact assessment:** HIGH. Do not execute a repository rename as part of the current documentation PR. First decide whether PARSEH is the umbrella identity or a new product/repository, then produce a complete path-by-path migration manifest and compatibility test plan.
+
+## 6. Approval gate
 
 This change set only records the migration plan. The actual repository rename, default-branch changes, mass link updates and external publication are separate actions requiring explicit approval after impact inventory.
