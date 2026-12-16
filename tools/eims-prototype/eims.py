@@ -11,6 +11,7 @@ import base64
 import copy
 import hashlib
 import hmac
+import getpass
 import json
 import os
 import sys
@@ -77,10 +78,14 @@ def command_keygen(args: argparse.Namespace) -> None:
     private_path.parent.mkdir(parents=True, exist_ok=True)
     public_path.parent.mkdir(parents=True, exist_ok=True)
     private_key = Ed25519PrivateKey.generate()
+    passphrase = getpass.getpass("Set a passphrase for the private key: ")
+    confirm = getpass.getpass("Confirm passphrase: ")
+    if not passphrase or passphrase != confirm:
+        raise SystemExit("A non-empty matching passphrase is required.")
     private_bytes = private_key.private_bytes(
         encoding=serialization.Encoding.PEM,
         format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption(),
+        encryption_algorithm=serialization.BestAvailableEncryption(passphrase.encode("utf-8")),
     )
     public_bytes = private_key.public_key().public_bytes(
         encoding=serialization.Encoding.PEM,
@@ -122,8 +127,10 @@ def command_sign(args: argparse.Namespace) -> None:
     path = Path(args.manifest)
     record = read_json(path)
     try:
+        passphrase = getpass.getpass("Private key passphrase: ")
         private_key = serialization.load_pem_private_key(
-            Path(args.private_key).read_bytes(), password=None
+            Path(args.private_key).read_bytes(),
+            password=passphrase.encode("utf-8") if passphrase else None,
         )
     except (OSError, ValueError) as exc:
         raise SystemExit(f"Cannot load private key: {exc}") from exc
