@@ -44,13 +44,14 @@ def digest_file(path: Path) -> str:
 def safe_relative_member(name: str) -> PurePosixPath:
     if not isinstance(name, str) or not name or "\x00" in name:
         raise ValueError("UNSAFE_ARCHIVE_PATH: empty path or NUL")
-    normalized = name.replace("\\", "/")
-    path = PurePosixPath(normalized)
-    if path.is_absolute() or normalized.startswith("//"):
+    normalized = name.replace("\\\\", "/")
+    if normalized.startswith("/"):
         raise ValueError("UNSAFE_ARCHIVE_PATH: absolute path")
-    parts = path.parts
-    if not parts or any(part in ("", ".", "..") for part in parts):
+    raw_parts = normalized.split("/")
+    if any(part in ("", ".", "..") for part in raw_parts):
         raise ValueError("UNSAFE_ARCHIVE_PATH: traversal or empty segment")
+    path = PurePosixPath(normalized)
+    parts = path.parts
     if ":" in parts[0]:
         raise ValueError("UNSAFE_ARCHIVE_PATH: drive-qualified path")
     return path
