@@ -35,6 +35,8 @@ JAF project manifest: [forge.project.json](forge.project.json)
 | Minimum SDK | 26 |
 | Java toolchain | 17 |
 
+CI workflow: `.github/workflows/emew-android.yml`. The workflow runs preparation and test gates first; debug APK packaging requires an explicit manual dispatch with `build_debug_apk=true`.
+
 ## Capability status
 
 The current UI is a foundation, not a finished all-in-one workstation. Terminal PTY, process broker, runtime adapters, SAF file operations, Git, MCP, RAG, knowledge graph, package acquisition, Shizuku and overlay controls are separate implementation gates. Do not infer these capabilities from navigation labels.
