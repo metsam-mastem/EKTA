@@ -16,3 +16,8 @@
 4. Separate informal working agreements from legally binding contracts.
 5. Legal, privacy, employment, IP, and regulatory documents require jurisdiction-specific qualified review.
 6. Record changes; never silently replace an approved agreement.
+
+
+## Human–AI collaboration
+
+For the human–AI specialization, working-agreement guidance and evaluation principles, see [Human–AI Collaboration Engineering](../../docs/HUMAN_AI_COLLABORATION/README.md). Reuse the existing charter, team agreement and RACI templates. For bounded human/AI execution, consult EKTA-DAEES and its work-package contract rather than creating a second template/schema authority.

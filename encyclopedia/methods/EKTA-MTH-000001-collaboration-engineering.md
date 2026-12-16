@@ -218,3 +218,8 @@ The current registry does not contain GOVERNED_BY or MEASURED_BY; do not use tho
 Initial knowledge-area baseline. Not a certified management system, legal advice, or exhaustive global standards catalogue. Standard editions and status must be checked with the issuer before operational adoption.
 
 **Status:** PROPOSED — structured baseline added; taxonomy mapping, source verification, and automated validation remain.
+
+
+## 18. Human–AI Collaboration Engineering specialization
+
+The detailed human–AI extension is maintained in [Human–AI Collaboration Engineering](../../docs/HUMAN_AI_COLLABORATION/README.md). It covers agency and autonomy, complementarity, calibrated reliance, cognitive offloading and skill retention, interaction protocols, memory/context governance, collaboration formation history, learning, gap analysis and evaluation. It reuses EKTA-DAEES and existing collaboration templates; it does not create a parallel collaboration method or execution runtime.
