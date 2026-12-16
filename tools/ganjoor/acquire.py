@@ -192,6 +192,40 @@ def _inside_git_worktree(path: Path) -> bool:
     return False
 
 
+def build_rights_ledger(sources: list[Any], source_commit: str) -> list[dict[str, Any]]:
+    """Record declared source metadata without inferring redistribution permission."""
+    if not isinstance(sources, list):
+        raise GanjoorAcquisitionError("INVALID_LITERARY_SOURCE_LEDGER")
+    ledger: list[dict[str, Any]] = [{
+        "source_key": f"{SOURCE_REPOSITORY}@{source_commit}",
+        "license": None,
+        "attribution": "Ganjoor public data export; see the upstream repository README and API documentation.",
+        "source_url": f"https://github.com/{SOURCE_REPOSITORY}",
+        "redistribution_allowed": None,
+        "rights_status": "rights_unverified",
+    }]
+    seen: set[str] = set()
+    for item in sources:
+        if not isinstance(item, dict):
+            raise GanjoorAcquisitionError("INVALID_LITERARY_SOURCE_RECORD")
+        key = item.get("Key")
+        if not isinstance(key, str) or not key.strip() or key in seen:
+            raise GanjoorAcquisitionError("INVALID_OR_DUPLICATE_SOURCE_KEY")
+        seen.add(key)
+        license_name = item.get("License")
+        authors = item.get("Authors")
+        url = item.get("Url")
+        ledger.append({
+            "source_key": key,
+            "license": license_name if isinstance(license_name, str) and license_name.strip() else None,
+            "attribution": authors if isinstance(authors, str) and authors.strip() else None,
+            "source_url": url if isinstance(url, str) and url.strip() else None,
+            "redistribution_allowed": None,
+            "rights_status": "rights_unverified",
+        })
+    return ledger
+
+
 def acquire_snapshot(
     commit: str,
     output_root: Path,
@@ -407,6 +441,7 @@ def acquire_snapshot(
     if len(discovered["poems"]) != manifest.poems_count:
         raise GanjoorAcquisitionError("POEM_COUNT_MISMATCH")
     artifact_entries = sorted(store.entries.values(), key=lambda item: item["path"])
+    rights_ledger = build_rights_ledger(require_array("LiteraryTagSources"), commit)
     report = {
         "status": "PASS",
         "source_repository": SOURCE_REPOSITORY,
@@ -415,8 +450,9 @@ def acquire_snapshot(
         "generated_at_utc": manifest.raw["GeneratedAtUtc"],
         "acquired_at_utc": datetime.now(timezone.utc).isoformat(),
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
-        "rights_status": "UNREVIEWED_LOCAL_ONLY",
+        "rights_status": "RIGHTS_UNVERIFIED_LOCAL_ONLY",
         "redistribution_status": "BLOCKED",
+        "rights_ledger": rights_ledger,
         "counts": {
             "poets": len(discovered["poets"]),
             "categories": len(discovered["categories"]),
