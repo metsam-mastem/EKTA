@@ -7,11 +7,13 @@ on:
       - "docs/EMEW/**"
       - ".github/workflows/emew-android.yml"
   push:
-    branches: ["main", "feat/**"]
+    branches: ["main"]
     paths:
       - "projects/emew-android-workstation/**"
       - "docs/EMEW/**"
       - ".github/workflows/emew-android.yml"
+  schedule:
+    - cron: "17 4 * * 1"
   workflow_dispatch:
     inputs:
       build_debug_apk:
@@ -83,24 +85,41 @@ jobs:
       - name: Verify locked dependency graph and SHA-256 metadata
         run: ./gradlew --no-daemon --configuration-cache :app:dependencies
 
-      - name: Install pinned OSV-Scanner
+      - name: Install pinned OSV-Scanner and verify release digest
         run: |
-          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
-          "$HOME/go/bin/osv-scanner" --version
+          curl --fail --location --retry 3 --retry-all-errors \
+            https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 \
+            --output /usr/local/bin/osv-scanner
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  /usr/local/bin/osv-scanner" | sha256sum --check -
+          chmod 0755 /usr/local/bin/osv-scanner
+          osv-scanner --version
 
       - name: Scan resolved dependencies for known vulnerabilities
+        id: osv_scan
+        continue-on-error: true
         run: |
           mkdir -p build/reports
-          "$HOME/go/bin/osv-scanner" scan source --recursive --format json --output-file build/reports/osv-vulnerabilities.json .
+          osv-scanner scan source --recursive --format json --output-file build/reports/osv-vulnerabilities.json .
 
       - name: Generate SPDX SBOM
-        run: $HOME/go/bin/osv-scanner scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+        id: sbom
+        continue-on-error: true
+        run: osv-scanner scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
 
       - name: Run license inventory
-        run: $HOME/go/bin/osv-scanner --licenses .
+        id: license_inventory
+        continue-on-error: true
+        run: osv-scanner --licenses . | tee build/reports/osv-license-inventory.txt
 
       - name: Run Android lint and JVM unit tests
         run: ./gradlew --no-daemon --configuration-cache :app:lintDebug :app:testDebugUnitTest
+
+      - name: Enforce security evidence gates
+        if: always()
+        run: |
+          test "${{ steps.osv_scan.outcome }}" = "success"
+          test "${{ steps.sbom.outcome }}" = "success"
+          test "${{ steps.license_inventory.outcome }}" = "success"
 
       - name: Publish provisioning evidence
         if: always()
@@ -114,6 +133,7 @@ jobs:
             projects/emew-android-workstation/app/build/test-results/testDebugUnitTest/*.xml
             projects/emew-android-workstation/build/reports/osv-vulnerabilities.json
             projects/emew-android-workstation/build/reports/emew.spdx.json
+            projects/emew-android-workstation/build/reports/osv-license-inventory.txt
           if-no-files-found: warn
           retention-days: 30
 
@@ -159,6 +179,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      id-token: write
+      attestations: write
     defaults:
       run:
         working-directory: projects/emew-android-workstation
@@ -167,6 +189,12 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
         with:
           persist-credentials: false
+
+      - name: Download verified provisioning and SBOM evidence
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
 
       - name: Provision Java toolchain
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
@@ -190,12 +218,22 @@ jobs:
       - name: Generate APK checksum
         run: sha256sum app/build/outputs/apk/debug/*.apk | tee app/build/outputs/apk/debug/SHA256SUMS
 
-      - name: Publish debug APK and checksum
+      - name: Publish debug APK, checksum and security evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
         with:
           name: emew-debug-${{ github.sha }}
           path: |
             projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
             projects/emew-android-workstation/app/build/outputs/apk/debug/SHA256SUMS
+            provisioning/build/reports/emew.spdx.json
+            provisioning/build/reports/osv-vulnerabilities.json
+            provisioning/build/reports/osv-license-inventory.txt
           if-no-files-found: error
           retention-days: 14
+
+      - name: Attest APK provenance and SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # actions/attest v4.2.2
+        with:
+          subject-path: projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+          sbom-path: provisioning/build/reports/emew.spdx.json
+          show-summary: true
