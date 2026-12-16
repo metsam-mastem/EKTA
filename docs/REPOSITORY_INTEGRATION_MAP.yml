@@ -129,6 +129,10 @@ areas:
     paths: ["docs/AI_BUSINESS_ECOSYSTEM/"]
     role: "Business-facing AI ecosystem product blueprint: business discovery, agent/workflow composition, integrations, tenant architecture, governance and commercialization."
     authority: "Product and target-architecture documentation only. Reuses Agent Ecosystem, Plugin Orchestration, Knowledge Intelligence, EKTA Studio/UWIA and canonical EKTA registries; no parallel agent, plugin, workflow, taxonomy or knowledge runtime."
+  - id: "universal-canonical-memory"
+    paths: ["docs/UCM/", "schemas/ucm/", "docs/UCM/reference/"]
+    role: "Universal memory envelope, source-preserving canonicalization, provenance/versioning contracts and interchange; planned runtime adapters integrate with existing EKTA services."
+    authority: "UCM memory representation and transformation contracts; subordinate to existing EKTA taxonomy, graph, search, evidence, Knowledge Intelligence and governance owners. Documentation/schema foundation only; runtime NOT IMPLEMENTED."
 integration_rules:
   - "No existing path is moved or renamed by this map."
   - "Stable IDs and taxonomy values are immutable; changes require a reviewed migration."
