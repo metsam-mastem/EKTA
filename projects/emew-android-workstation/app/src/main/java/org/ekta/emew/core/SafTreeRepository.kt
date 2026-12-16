@@ -44,10 +44,10 @@ class SafTreeRepository(context: Context) {
         preferences.edit().putString(KEY_TREE_URI, uri.toString()).apply()
     }
 
-    fun listChildren(): List<SafEntry> {
+    fun listChildren(parentDocumentId: String? = null): List<SafEntry> {
         val treeUri = selectedTreeUri() ?: return emptyList()
         return try {
-            val rootDocumentId = DocumentsContract.getTreeDocumentId(treeUri)
+            val rootDocumentId = parentDocumentId ?: DocumentsContract.getTreeDocumentId(treeUri)
             val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, rootDocumentId)
             val projection = arrayOf(
                 DocumentsContract.Document.COLUMN_DOCUMENT_ID,
@@ -80,11 +80,11 @@ class SafTreeRepository(context: Context) {
         }
     }
 
-    fun createDirectory(rawName: String): SafEntry {
+    fun createDirectory(rawName: String, parentDocumentId: String? = null): SafEntry {
         val name = SafNamePolicy.normalize(rawName)
-        val root = rootDocumentUri()
+        val parent = parentDocumentId?.let { documentUri(it) } ?: rootDocumentUri()
         val created = DocumentsContract.createDocument(
-            resolver, root, DocumentsContract.Document.MIME_TYPE_DIR, name
+            resolver, parent, DocumentsContract.Document.MIME_TYPE_DIR, name
         ) ?: throw IOException("The document provider could not create the folder.")
         return SafEntry(
             DocumentsContract.getDocumentId(created), name,
@@ -92,12 +92,13 @@ class SafTreeRepository(context: Context) {
         )
     }
 
-    fun createTextFile(rawName: String, content: String = ""): SafEntry {
+    fun createTextFile(rawName: String, content: String = "", parentDocumentId: String? = null): SafEntry {
         val name = SafNamePolicy.normalize(rawName)
         require(listOf(".txt", ".md", ".json", ".yaml", ".yml").any { name.endsWith(it, true) }) {
             "Supported text files: .txt, .md, .json, .yaml and .yml."
         }
-        val created = DocumentsContract.createDocument(resolver, rootDocumentUri(), "text/plain", name)
+        val parent = parentDocumentId?.let { documentUri(it) } ?: rootDocumentUri()
+        val created = DocumentsContract.createDocument(resolver, parent, "text/plain", name)
             ?: throw IOException("The document provider could not create the file.")
         val id = DocumentsContract.getDocumentId(created)
         try {
