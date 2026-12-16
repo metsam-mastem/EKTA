@@ -28,6 +28,12 @@ data class RuntimeDocumentIndex(val count: Int, val items: List<RuntimeDocument>
 class RuntimeApiException(message: String) : Exception(message)
 
 object RuntimeEndpointPolicy {
+    fun isLoopback(raw: String): Boolean = try {
+        URI(raw).host?.lowercase() == "localhost" && URI(raw).scheme.equals("http", true)
+    } catch (_: Exception) {
+        false
+    }
+
     fun normalize(raw: String): String {
         val value = raw.trim().trimEnd('/')
         require(value.isNotEmpty()) { "Runtime endpoint is required." }
@@ -42,7 +48,7 @@ object RuntimeEndpointPolicy {
         val host = uri.host?.lowercase() ?: throw IllegalArgumentException("Runtime endpoint must include a host.")
         val secure = uri.scheme.equals("https", ignoreCase = true)
         val local = uri.scheme.equals("http", ignoreCase = true) &&
-            host in setOf("localhost", "127.0.0.1", "::1")
+            host == "localhost"
         require(secure || local) {
             "Use HTTPS, or HTTP on localhost only. Remote cleartext endpoints are blocked."
         }
@@ -103,7 +109,7 @@ class EktaRuntimeClient(context: Context, endpoint: String? = null) {
         )
     }
 
-    fun documentContent(path: String): String {\n        require(path.startsWith("docs/") && path.endsWith(".md") && !path.contains("..")) {\n            "Only indexed Markdown documents under docs/ can be opened."\n        }\n        val encoded = path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, Charsets.UTF_8.name()) }\n        return get("/api/v1/workspace/docs/$encoded").optString("content")\n    }\n\n    fun documentationIndex(): RuntimeDocumentIndex {
+    fun documentContent(path: String): String {\n        require(path.startsWith("docs/") && path.endsWith(".md") && !path.contains("..")) {\n            "Only indexed Markdown documents under docs/ can be opened."\n        }\n        val encoded = path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, Charsets.UTF_8.name()).replace("+", "%20") }\n        return get("/api/v1/workspace/docs/$encoded").optString("content")\n    }\n\n    fun documentationIndex(): RuntimeDocumentIndex {
         val json = get("/api/v1/workspace/docs")
         val items = json.optJSONArray("items")
         val documents = buildList {
