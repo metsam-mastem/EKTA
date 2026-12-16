@@ -24,7 +24,7 @@ eims qr ./records/device-000001.json --output ./records/device-000001.png
 
 ## Security notes
 
-- The private key is created with restrictive file permissions, but file permissions alone are not a hardware security module.
+- The private key is encrypted with a passphrase and created with restrictive file permissions; this is still not a hardware security module.
 - Keep private keys outside Git and preferably on an offline signing device; back them up securely.
 - QR output contains a public identity URI and digest only. A QR code is copyable and is not authentication.
 - This prototype checks the manifest signature and expiry/status fields. It does not yet implement a trusted issuer registry, signed revocation snapshots, secure NFC challenge-response, FIDO2, hardware key storage or formal certification.
