@@ -1,13 +1,16 @@
-"""Loopback-only API for local model discovery and chat inference."""
+"""Loopback-only API for local model discovery, chat and governed agent inference."""
 from __future__ import annotations
 
 import ipaddress
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from .agent_factory import AgentFactoryError
+from .agent_inference import AgentInferenceService
 from .inference import InferenceError, LocalInferenceGateway
 
 
@@ -22,6 +25,16 @@ class ChatRequest(BaseModel):
     provider_id: Literal["ollama", "llama_cpp"]
     model: str = Field(min_length=1, max_length=120)
     messages: list[ChatMessage] = Field(min_length=1, max_length=50)
+    temperature: float | None = Field(default=None, ge=0, le=2)
+    max_tokens: int | None = Field(default=None, ge=1, le=8192)
+
+
+class AgentInferenceRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    provider_id: Literal["ollama", "llama_cpp"]
+    model: str = Field(min_length=1, max_length=120)
+    objective: str = Field(min_length=1, max_length=32000)
+    preferred_agent_id: str | None = Field(default=None, max_length=80)
     temperature: float | None = Field(default=None, ge=0, le=2)
     max_tokens: int | None = Field(default=None, ge=1, le=8192)
 
@@ -45,12 +58,22 @@ def _require_loopback(request: Request) -> None:
         raise HTTPException(status_code=403, detail="Cross-site local inference requests are blocked")
 
 
-def create_inference_router(gateway: LocalInferenceGateway | None = None) -> APIRouter:
+def create_inference_router(
+    gateway: LocalInferenceGateway | None = None,
+    *,
+    root: Path | None = None,
+    agent_service: AgentInferenceService | None = None,
+) -> APIRouter:
     local_gateway = gateway or LocalInferenceGateway()
+    project_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    local_agent_service = agent_service or AgentInferenceService(project_root, local_gateway)
     router = APIRouter(tags=["local-inference"])
 
     def get_gateway(request: Request) -> LocalInferenceGateway:
         return getattr(request.app.state, "local_inference_gateway", local_gateway)
+
+    def get_agent_service(request: Request) -> AgentInferenceService:
+        return getattr(request.app.state, "agent_inference_service", local_agent_service)
 
     @router.get("/api/v1/ai/providers")
     def list_local_providers(request: Request) -> dict:
@@ -77,6 +100,23 @@ def create_inference_router(gateway: LocalInferenceGateway | None = None) -> API
                 temperature=payload.temperature,
                 max_tokens=payload.max_tokens,
             )
+        except InferenceError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+    @router.post("/api/v1/ai/agent/infer")
+    def local_agent_inference(payload: AgentInferenceRequest, request: Request) -> dict:
+        _require_loopback(request)
+        try:
+            return get_agent_service(request).infer(
+                provider_id=payload.provider_id,
+                model=payload.model,
+                objective=payload.objective,
+                preferred_agent_id=payload.preferred_agent_id,
+                temperature=payload.temperature,
+                max_tokens=payload.max_tokens,
+            )
+        except AgentFactoryError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         except InferenceError as exc:
             raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 

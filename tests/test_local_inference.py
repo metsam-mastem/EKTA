@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "runtime"))
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from ekta_runtime.agent_inference import AgentInferenceService
 from ekta_runtime.inference import InferenceError, LocalInferenceGateway
 from ekta_runtime.inference_api import create_inference_router
 
@@ -166,6 +167,73 @@ class LocalInferenceTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 422)
         self.assertEqual(client.get("/api/v1/ai/models/unknown").status_code, 404)
+
+
+    def test_agent_inference_uses_registered_agent_and_marks_output_untrusted(self):
+        FakeProviderHandler.received = []
+        service = AgentInferenceService(ROOT, LocalInferenceGateway({"ollama": self.base_url}))
+        result = service.infer(
+            provider_id="ollama",
+            model="qwen3:4b",
+            objective="Inspect the local runtime integration boundary.",
+            preferred_agent_id="ekta.orchestrator",
+            max_tokens=64,
+        )
+        self.assertEqual(result["status"], "INFERENCE_COMPLETED")
+        self.assertEqual(result["agent_id"], "ekta.orchestrator")
+        self.assertEqual(result["output_trust"], "UNTRUSTED")
+        self.assertFalse(result["execution_enabled"])
+        self.assertFalse(result["tools_invoked"])
+        self.assertFalse(result["side_effects"])
+        path, payload = FakeProviderHandler.received[-1]
+        self.assertEqual(path, "/api/chat")
+        self.assertEqual([item["role"] for item in payload["messages"]], ["system", "user"])
+        self.assertIn("must not claim to access files", payload["messages"][0]["content"])
+        self.assertEqual(payload["messages"][1]["content"], "Inspect the local runtime integration boundary.")
+
+    def test_agent_inference_blocks_unregistered_agent_without_provider_call(self):
+        FakeProviderHandler.received = []
+        service = AgentInferenceService(ROOT, LocalInferenceGateway({"ollama": self.base_url}))
+        result = service.infer(
+            provider_id="ollama",
+            model="qwen3:4b",
+            objective="Inspect a task.",
+            preferred_agent_id="ekta.not-registered",
+        )
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["tools_invoked"])
+        self.assertEqual(FakeProviderHandler.received, [])
+
+    def test_agent_inference_api_route_is_loopback_only(self):
+        app = FastAPI()
+        gateway = LocalInferenceGateway({"ollama": self.base_url})
+        app.include_router(create_inference_router(gateway, root=ROOT))
+        client = TestClient(app, client=("127.0.0.1", 12345))
+        response = client.post("/api/v1/ai/agent/infer", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "objective": "Inspect the inference boundary.",
+            "preferred_agent_id": "ekta.orchestrator",
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["status"], "INFERENCE_COMPLETED")
+        remote = TestClient(app, client=("10.0.0.5", 12345))
+        denied = remote.post("/api/v1/ai/agent/infer", json={
+            "provider_id": "ollama", "model": "qwen3:4b", "objective": "Inspect."
+        })
+        self.assertEqual(denied.status_code, 403)
+
+    def test_agent_inference_api_rejects_extra_execution_fields(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url}), root=ROOT))
+        client = TestClient(app, client=("127.0.0.1", 12345))
+        response = client.post("/api/v1/ai/agent/infer", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "objective": "Inspect safely.",
+            "execute_tools": True,
+        })
+        self.assertEqual(response.status_code, 422)
 
 
 if __name__ == "__main__":
