@@ -238,7 +238,15 @@ def verify_vault(vault: Path, artifact_id: str | None = None) -> list[str]:
         _require_vault(root)
     except (OSError, ValueError, VaultError) as exc:
         return [str(exc)]
-    record_files = sorted((root / RECORDS).glob("*.json"))
+    allowed_root = {VAULT_FILE, RECORDS, OBJECTS, STAGING}
+    for entry in root.iterdir():
+        if entry.name not in allowed_root:
+            errors.append(f"Unexpected vault root entry: {entry.name}")
+    record_entries = list((root / RECORDS).iterdir())
+    for entry in record_entries:
+        if entry.is_symlink() or not entry.is_file() or entry.suffix != ".json":
+            errors.append(f"Unsafe or unindexed record entry: {entry.name}")
+    record_files = sorted(entry for entry in record_entries if entry.is_file() and entry.suffix == ".json" and not entry.is_symlink())
     if artifact_id:
         if not artifact_id.startswith("sha256:") or SHA256_RE.fullmatch(artifact_id[7:]) is None:
             return ["Invalid artifact_id"]
