@@ -9,6 +9,7 @@ from ganjoor.acquire import (
     GanjoorAcquisitionError,
     SnapshotStore,
     acquire_snapshot,
+    build_rights_ledger,
     source_url,
 )
 
@@ -17,6 +18,26 @@ COMMIT = "0a5a4da0d1b57e635750e869a347506bf093a602"
 
 
 class GanjoorAcquireTests(unittest.TestCase):
+    def test_rights_ledger_preserves_attribution_and_does_not_infer_permission(self):
+        ledger = build_rights_ledger(
+            [{
+                "Key": "sample-corpus",
+                "License": "MIT",
+                "Authors": "Author One",
+                "Url": "https://example.invalid/source",
+            }],
+            COMMIT,
+        )
+        self.assertEqual(ledger[0]["source_key"], f"ganjoor/ganjoor-data@{COMMIT}")
+        self.assertIsNone(ledger[0]["redistribution_allowed"])
+        self.assertEqual(ledger[1]["license"], "MIT")
+        self.assertEqual(ledger[1]["attribution"], "Author One")
+        self.assertEqual(ledger[1]["rights_status"], "rights_unverified")
+
+    def test_rights_ledger_rejects_duplicate_source_keys(self):
+        with self.assertRaisesRegex(GanjoorAcquisitionError, "INVALID_OR_DUPLICATE_SOURCE_KEY"):
+            build_rights_ledger([{"Key": "same"}, {"Key": "same"}], COMMIT)
+
     def test_source_url_requires_pinned_commit_and_safe_relative_path(self):
         self.assertEqual(
             source_url(COMMIT, "manifest.json"),
