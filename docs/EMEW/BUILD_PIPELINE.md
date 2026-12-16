@@ -35,7 +35,9 @@ Pull-request and push validation does not publish a user-installable APK. Emulat
 - Preflight resolves the dependency graph and generates `app/gradle.lockfile`.
 - Preflight generates `gradle/verification-metadata.xml` using SHA-256 checksums.
 - Generated lock and verification files are uploaded as a provisioning evidence artifact. They must be reviewed and committed before treating dependency pinning as fully enforced in subsequent runs.
-- Dependency Review Action checks changed dependencies for vulnerable components and license policy violations on pull requests.
+- OSV-Scanner checks the resolved Gradle lockfile and verification metadata against OSV advisories.
+- OSV-Scanner emits an SPDX 2.3 SBOM and a license inventory.
+- GitHub Dependency Review Action is not used because GitHub's Dependency Graph is currently disabled for this repository; its API explicitly rejected the run. The OSV CLI scan is the active vulnerability gate; GitHub's dependency graph can be enabled later by a repository administrator.
 
 ## 4. CI jobs
 
