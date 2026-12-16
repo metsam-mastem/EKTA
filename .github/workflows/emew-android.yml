@@ -80,10 +80,7 @@ jobs:
           print("EMEW manifest contract: PASS")
           PY
 
-      - name: Resolve dependencies and generate lock and checksum metadata
-        run: ./gradlew --no-daemon --write-locks --write-verification-metadata sha256 :app:dependencies
-
-      - name: Verify generated lock and checksum metadata
+      - name: Verify locked dependency graph and SHA-256 metadata
         run: ./gradlew --no-daemon --configuration-cache :app:dependencies
 
       - name: Install pinned OSV-Scanner
@@ -142,18 +139,6 @@ jobs:
         with:
           cache-provider: basic
 
-      - name: Download generated dependency metadata
-        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
-        with:
-          name: emew-provisioning-${{ github.sha }}
-          path: provisioning
-
-      - name: Apply generated dependency metadata
-        run: |
-          mkdir -p projects/emew-android-workstation/app projects/emew-android-workstation/gradle
-          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
-          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
-
       - name: Run connected Android tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -165,51 +150,6 @@ jobs:
           disable-animations: true
           working-directory: projects/emew-android-workstation
           script: ./gradlew --no-daemon --configuration-cache :app:connectedDebugAndroidTest
-
-  commit-dependency-metadata:
-    name: Bootstrap verified dependency metadata
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/emew-android-workstation-foundation'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - name: Checkout feature branch
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
-        with:
-          persist-credentials: true
-
-      - name: Check dependency metadata state
-        id: metadata
-        run: |
-          if git ls-files --error-unmatch projects/emew-android-workstation/app/gradle.lockfile projects/emew-android-workstation/gradle/verification-metadata.xml >/dev/null 2>&1; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Download first successful dependency resolution
-        if: steps.metadata.outputs.present == 'false'
-        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
-        with:
-          name: emew-provisioning-8e5b6f704307d6c2d894c0351109083ae3f3c3e6
-          run-id: 49766243258
-          github-token: ${{ github.token }}
-          path: provisioning
-
-      - name: Commit generated lock and verification files
-        if: steps.metadata.outputs.present == 'false'
-        run: |
-          test -s provisioning/app/gradle.lockfile
-          test -s provisioning/gradle/verification-metadata.xml
-          mkdir -p projects/emew-android-workstation/app projects/emew-android-workstation/gradle
-          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
-          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/emew-android-workstation/app/gradle.lockfile projects/emew-android-workstation/gradle/verification-metadata.xml
-          git commit -m "build(emew): commit verified dependency metadata [skip ci]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
 
   package-debug:
     name: Gated debug APK packaging
