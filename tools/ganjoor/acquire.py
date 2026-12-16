@@ -184,6 +184,14 @@ def _download_batch(
     return results
 
 
+def _inside_git_worktree(path: Path) -> bool:
+    resolved = path.expanduser().resolve()
+    for parent in (resolved, *resolved.parents):
+        if (parent / ".git").exists():
+            return True
+    return False
+
+
 def acquire_snapshot(
     commit: str,
     output_root: Path,
@@ -200,6 +208,8 @@ def acquire_snapshot(
         )
     if not COMMIT_PATTERN.fullmatch(commit):
         raise GanjoorAcquisitionError("INVALID_SOURCE_COMMIT")
+    if _inside_git_worktree(output_root):
+        raise GanjoorAcquisitionError("GIT_WORKTREE_TARGET_BLOCKED: choose an external local archive path")
     if isinstance(workers, bool) or workers < 1 or workers > 32:
         raise GanjoorAcquisitionError("INVALID_WORKER_COUNT")
     if isinstance(retries, bool) or retries < 0 or retries > 8:
