@@ -52,20 +52,13 @@ The pipeline must:
 
 The worker is **metadata-only**. Its `content_sha256` is null and `integrity_status` is `NOT_RUN`; do not describe inventory as downloaded or content-verified.
 
-## 3. Dropbox source inventory snapshot (connector observation)
+## 3. Historical connector observation and privacy boundary
 
-A prior Dropbox connector scan observed 1,526 files, 5 folders and 1 mounted shared folder (1,532 total items), approximately 2.1477 GB decimal. This is a historical connector snapshot, not a fresh API scan and not a local download.
+A prior authorized connector session inspected Dropbox metadata and a boardview document. Its exact counts, filenames, folder names, paths, timestamps and per-object metadata are private account data and are intentionally not reproduced in this public repository. Preserve any full inventory only in the user's private local store, with access controls and source timestamps.
 
-| Area | Observed content |
-|---|---|
-| `Camera Uploads/` | 1,477 files; 1,446 JPG + 31 MP4; approx. 2.0866 GB |
-| `jet brain/` | 46 files; 41 JPG + 4 PNG + 1 MP3; approx. 48.6 MB |
-| Root extras | 1 MP4, 1 JPG, 1 Dell boardview `.GR` |
-| Empty folders | `Jufa Source code/`, `Jufa-Recommendation/`, `PRISMA/`, `PKS_1_0/` |
+The prior boardview inspection was structural parsing only. It must not be represented as electrical verification, and no private source document is included in this repository.
 
-A structural parse of `Dell Inspiron N5110 10260-1 boardview.GR` observed 2,393 nets, 2,160 parts, 9,660 pins and 1,889 nails. This was structural extraction only, not electrical verification.
-
-Dropbox connector limitations observed: metadata/listing, previews and limited text fetch; no reliable bulk binary acquisition, OCR, video frame extraction, ASR or general semantic processing. A previous temporary signed download URL failed in the local download path. Do not treat preview thumbnails as semantic analysis or use temporary download URLs as durable source identifiers.
+Connector capability limits observed in that historical session: metadata/listing, previews and limited text fetch were available; reliable bulk binary acquisition, OCR, video-frame extraction, ASR and general semantic processing were not established. Treat that as a dated observation, not a current provider guarantee. Temporary signed URLs are not durable source identifiers.
 
 ## 4. Architecture and data boundaries
 
