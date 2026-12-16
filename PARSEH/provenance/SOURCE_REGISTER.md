@@ -8,7 +8,7 @@
 | SRC-LOVABLE-004 | Lovable project documents | generated images/documents/diagrams/videos | NONE LISTED |
 | SRC-LEXICON-001 | EKTA isolated working branch | 159 candidate concepts | IMPORTED / PROVISIONAL |
 | SRC-RELATIONS-001 | EKTA isolated working branch | 110 candidate relations | IMPORTED / PROVISIONAL |
-| SRC-FLASHCARDS-001 | ChatGPT Library | 20-card PARSEH learning deck | PENDING EXPORT VALIDATION |
+| SRC-FLASHCARDS-001 | ChatGPT Library | 20-card PARSEH learning deck | TRANSFERRED to `learning/decks/foundations.fa.json`; JSON parse PASS |
 
 ## External research
 References must be registered with URL, publisher, title, author/date where available, retrieval date and claim linkage. Search results alone are not canonical evidence.

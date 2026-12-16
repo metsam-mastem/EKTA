@@ -24,8 +24,8 @@
 ## Learning artifact
 - Library artifact: `PARSEH — مبانی اطلس مفاهیم`
 - Stable library file ID: `libfile_921e71827a308191b54175ffa2d9e443`
-- Cards: 20
-- Saved review history: 3 known, 17 not reviewed (history may lag current session).
+- Cards: 20; repository copy: `learning/decks/foundations.fa.json` (JSON parse PASS)
+- Saved review history: 3 known, 17 not reviewed (history may lag current session); copied to `learning/review-history.initial.json`.
 
 ## Limitations
 This inventory covers sources visible through the current conversation, available file library search and the Lovable project connector. It cannot prove that every historical conversation or every external app contains no other artifact. Additional inaccessible artifacts must remain BLOCKED until discoverable.

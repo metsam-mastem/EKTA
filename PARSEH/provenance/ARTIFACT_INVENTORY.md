@@ -7,7 +7,7 @@
 | Lovable generated documents | 0 | Empty listing recorded | None listed |
 | Concept lexicon | 159 | Imported intake | Needs normalization/review |
 | Typed relations | 110 | Imported intake | Needs predicate/direction review |
-| Flashcards | 20 | Saved Library deck known | JSON export to repository pending |
+| Flashcards | 20 | `learning/decks/foundations.fa.json`; review history separate | JSON syntax PASS; scheduling semantics not yet upgraded |
 | External research references | Multiple in prior context | Source register rules created | Consolidated bibliographic register pending |
 | UI screenshots/design exports | Not established | Not claimed | Search further across conversation files |
 | Video/audio/animation assets | Not established | Not claimed | No Lovable documents listed |

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "project": "PARSEH",
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "checks": [
+    {
+      "id": "DATA-001",
+      "check": "JSON syntax for lexicon, relation intake, schemas, taxonomy, predicates and learning deck",
+      "status": "PASS",
+      "evidence": "All inspected JSON documents parsed successfully."
+    },
+    {
+      "id": "DATA-002",
+      "check": "Concept record count",
+      "status": "PASS",
+      "expected": 159,
+      "actual": 159
+    },
+    {
+      "id": "DATA-003",
+      "check": "Concept identifier uniqueness",
+      "status": "PASS",
+      "expected_unique": 159,
+      "actual_unique": 159
+    },
+    {
+      "id": "DATA-004",
+      "check": "Relation candidate count",
+      "status": "PASS",
+      "expected": 110,
+      "actual": 110
+    },
+    {
+      "id": "DATA-005",
+      "check": "Relation endpoint resolution",
+      "status": "PASS",
+      "missing_endpoints": 0
+    },
+    {
+      "id": "DATA-006",
+      "check": "Legacy predicate mapping",
+      "status": "PASS",
+      "used_legacy_predicates": 11,
+      "mapped_predicates": 11,
+      "unmapped": 0
+    },
+    {
+      "id": "DATA-007",
+      "check": "Duplicate relation triples",
+      "status": "REVIEW_REQUIRED",
+      "duplicate_triples": 1,
+      "details": [
+        {
+          "triple": "parseh:concept/context | RELATED_TO | parseh:concept/co-text",
+          "conflicting_labels": [
+            "حرکت از صورت زبانی به تفسیر",
+            "بافت و هم‌بافت؛ با تفکیک کاربرد"
+          ],
+          "action": "Retain both source statements; editorially decide whether to qualify, split or consolidate. Do not silently delete."
+        }
+      ]
+    },
+    {
+      "id": "DATA-008",
+      "check": "Predicate inverse consistency",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "id": "DATA-009",
+      "check": "Flashcard count and ID uniqueness",
+      "status": "PASS",
+      "cards": 20,
+      "unique_ids": 20
+    },
+    {
+      "id": "DATA-010",
+      "check": "Formal JSON Schema validation",
+      "status": "NOT RUN",
+      "reason": "No schema validator/build environment executed in this transfer."
+    },
+    {
+      "id": "DATA-011",
+      "check": "Semantic and lexical review",
+      "status": "NOT RUN",
+      "reason": "Candidate records have not undergone source-by-source editorial review."
+    }
+  ],
+  "intake_sources": {
+    "concepts": "data/intake/INITIAL_LEXICON.json",
+    "relations": "data/intake/BRIDGE_RELATIONS.json",
+    "predicate_map": "data/registry/PREDICATE_MIGRATION_MAP.json",
+    "flashcards": "learning/decks/foundations.fa.json"
+  },
+  "review_constraints": [
+    "Do not promote candidate records to ACCEPTED automatically.",
+    "Do not delete duplicate relation statements before editorial adjudication.",
+    "Legacy predicate mappings remain PROPOSED until domain review."
+  ]
+}
