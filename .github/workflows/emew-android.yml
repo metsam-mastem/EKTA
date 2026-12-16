@@ -82,12 +82,9 @@ jobs:
           print("EMEW manifest contract: PASS")
           PY
 
-      - name: Verify locked dependency graph and SHA-256 metadata
-        run: ./gradlew --no-daemon --configuration-cache :app:dependencies
-
       - name: Bootstrap checksums for build-time artifacts
         id: verification_bootstrap
-        run: ./gradlew --no-daemon --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
+        run: ./gradlew --no-daemon --no-configuration-cache --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
 
       - name: Re-run lint and JVM tests under strict verification
         id: strict_tests
