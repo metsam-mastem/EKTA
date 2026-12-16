@@ -187,11 +187,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.skip_archived:
         repositories = [item for item in repositories if not item.get("archived")]
     repositories.sort(key=lambda item: item["full_name"].casefold())
-    results: list[dict] = []
+    results: list[dict] = [
+        item for item in repositories if item.get("status") == "metadata_failed"
+    ]
+    eligible = [item for item in repositories if item.get("default_branch")]
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
             executor.submit(download_archive, item, args.retries): item["full_name"]
-            for item in repositories if item.get("default_branch")
+            for item in eligible
         }
         for index, future in enumerate(as_completed(futures), 1):
             result = future.result()
