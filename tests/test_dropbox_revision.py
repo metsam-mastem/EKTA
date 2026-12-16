@@ -35,6 +35,7 @@ class FakeDropboxHandler(BaseHTTPRequestHandler):
     truncate = False
     mismatch_rev = False
     mismatch_hash = False
+    non_downloadable = False
     statuses = []
     retry_after = "0"
 
@@ -65,6 +66,10 @@ class FakeDropboxHandler(BaseHTTPRequestHandler):
             else:
                 entries = [revision("c" * 10), revision("b" * 10)]
                 more = True
+            if type(self).non_downloadable:
+                for item in entries:
+                    item["is_downloadable"] = False
+                    item["content_hash"] = None
             return self._json(200, {"entries": entries, "has_more": more, "is_deleted": False}, {"X-Dropbox-Request-Id": "fake-list-id"})
         if self.path == "/2/files/download":
             arg = json.loads(self.headers.get("Dropbox-API-Arg", "{}"))
@@ -133,6 +138,7 @@ class DropboxRevisionTests(unittest.TestCase):
         FakeDropboxHandler.truncate = False
         FakeDropboxHandler.mismatch_rev = False
         FakeDropboxHandler.mismatch_hash = False
+        FakeDropboxHandler.non_downloadable = False
         FakeDropboxHandler.statuses = []
         FakeDropboxHandler.retry_after = "0"
 
@@ -233,6 +239,18 @@ class DropboxRevisionTests(unittest.TestCase):
         page = client.list_revisions("/source/sample.bin")
         self.assertEqual(len(page["entries"]), 2)
         self.assertEqual(delays, [0.0])
+
+
+    def test_non_downloadable_revision_is_listed_but_never_downloaded(self):
+        FakeDropboxHandler.non_downloadable = True
+        client = self.client(max_attempts=1)
+        page = client.list_revisions("/source/sample.bin")
+        selected = page["entries"][0]
+        self.assertFalse(selected.is_downloadable)
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(DropboxIntegrityError, "not downloadable"):
+                client.stage_revision(selected, Path(temp))
+            self.assertEqual(list(Path(temp).iterdir()), [])
 
 
 class LocalEndpointClient(DropboxRevisionClient):
