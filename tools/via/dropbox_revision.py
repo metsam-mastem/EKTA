@@ -279,6 +279,12 @@ class DropboxRevisionClient:
         seen: set[str] = set()
         for _ in range(max_pages):
             page = self.list_revisions(path_or_id, mode=mode, limit=limit, before_rev=before_rev)
+            if page["has_more"] and mode != "path":
+                raise DropboxPaginationError(
+                    "Dropbox reports more revisions in id mode, but before_rev pagination is path-mode only"
+                )
+            if page["has_more"] and not page["entries"]:
+                raise DropboxPaginationError("Dropbox reports has_more with an empty revision page")
             previously_seen = set(seen)
             for revision in page["entries"]:
                 if revision.rev not in seen:
@@ -286,12 +292,6 @@ class DropboxRevisionClient:
                     yield revision
             if not page["has_more"]:
                 return
-            if mode != "path":
-                raise DropboxPaginationError(
-                    "Dropbox reports more revisions in id mode, but before_rev pagination is path-mode only"
-                )
-            if not page["entries"]:
-                raise DropboxPaginationError("Dropbox reports has_more with an empty revision page")
             next_rev = page["entries"][-1].rev
             if next_rev == before_rev or next_rev in previously_seen or all(item.rev in previously_seen for item in page["entries"]):
                 raise DropboxPaginationError("Dropbox revision pagination did not advance")
