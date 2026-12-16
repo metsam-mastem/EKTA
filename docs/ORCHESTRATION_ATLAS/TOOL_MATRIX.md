@@ -112,3 +112,27 @@ Score each candidate from 0–5, with evidence:
 9. Observability and testability (5%)
 
 Do not compute an aggregate score until each criterion has source-backed observations. Unknown values remain UNKNOWN, not zero or inferred.
+
+
+## 9. Additional candidates identified during discovery
+
+These candidates should be included in the next evidence review rather than silently omitted from the landscape.
+
+| Project | Primary role | Research question |
+|---|---|---|
+| Netflix Conductor | Microservice/workflow orchestration | Compare event/task model, persistence, deployment and license |
+| Trigger.dev | Durable background jobs and AI workflows | Compare TypeScript ergonomics, durability, self-hosting and edition boundaries |
+| Hatchet | Background task and workflow orchestration | Compare worker model, retries, concurrency and license |
+| Inngest | Event-driven durable functions | Verify exact license/terms and self-hosted feature parity |
+| Dapr Workflows | Workflow capability within distributed application runtime | Compare state store, pub/sub and sidecar operational cost |
+| Apache DolphinScheduler | Distributed data workflow scheduling | Compare UI, worker architecture, resource needs and connector ecosystem |
+
+Discovery references:
+- https://github.com/Netflix/conductor
+- https://github.com/triggerdotdev/trigger.dev
+- https://github.com/hatchet-dev/hatchet
+- https://github.com/inngest/inngest
+- https://github.com/dapr/dapr
+- https://github.com/apache/dolphinscheduler
+
+Discovery evidence includes current orchestration landscape comparisons and project listings; it does not replace primary-source license, release, security and compatibility review. See https://awesome-alternatives.com/categories/workflow-orchestration/ and https://prosperinoss.com/open-source/workflow-orchestration.
