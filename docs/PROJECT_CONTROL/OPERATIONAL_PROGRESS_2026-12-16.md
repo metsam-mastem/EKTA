@@ -349,3 +349,50 @@ With FORGE-001, AI-001 and VIA-001 DONE, **OFF-001 — Offline Vault Manager** i
 6. Add a read-only Forge projection to Workbench after the task-plan API contract stabilizes.
 
 No live Dropbox ingestion, live model download, clean offline install or hardware qualification is claimed by this update.
+
+
+---
+
+## Execution addendum — Offline Vault Manager v1 — 2026-12-16
+
+### Merged implementation
+
+- PR #289 — feat(offline): add immutable local artifact vault manager — merged as 57dc702930d9f60c6dff5b937326b61988a54cef.
+- Exact-head candidate b1755a78fe2ae6817edbb10fee4d3f4072d16c12: EKTA validation push [49693657325](https://github.com/metsam-mastem/EKTA/actions/runs/49693657325) **PASS** and pull_request [49693664942](https://github.com/metsam-mastem/EKTA/actions/runs/49693664942) **PASS**.
+- Post-merge mainline validation [49693870707](https://github.com/metsam-mastem/EKTA/actions/runs/49693870707) was **IN PROGRESS** at this snapshot; refresh before claiming post-merge PASS.
+
+### Delivered
+
+- tools/offline_vault.py: standard-library CLI with init, import, verify, list, backup and restore.
+- Content-addressed object storage keyed by a deterministic tree SHA-256; separate artifact IDs bind kind, source locator/revision, object hash and license identifier.
+- Import stages files, rejects symlinks/special files/unsafe paths, enforces byte/file limits, copies with bounded reads and re-hashes before promotion.
+- Existing records and objects are not silently overwritten; duplicate identical imports are idempotent.
+- Verify checks artifact identity, file list, sizes, per-file SHA-256, tree hash, immutable lifecycle and license policy; incomplete staging and orphan objects fail closed.
+- Backup only runs on a verified vault and records a per-file hash inventory.
+- Restore manually extracts regular files only, rejects traversal/links/special entries, verifies sizes and hashes, recreates empty vault directories, verifies the restored vault and requires a new target path.
+- License state is fixed to REVIEW_REQUIRED and LOCAL_ONLY in v1. Integrity does not grant redistribution rights.
+- Added artifact JSON Schema, tests and operational guide. Task OFF-001 is DONE with exact-head and merge evidence.
+
+### Integration boundary
+
+The vault is not a second package manager or downloader:
+- Offline wheelhouse retains dependency resolution and wheel verification.
+- AI Foundry retains model acquisition, revision and model-bundle validation.
+- VIA retains provider-specific revision and source-byte validation.
+- The vault stores already verified artifacts, common provenance and backup/restore.
+
+Provider-specific validation remains an explicit pre-import step in v1; no live provider account, model weights, OAuth or cloud sync is included.
+
+### Updated Forge queue
+
+With FORGE-001, AI-001, VIA-001 and OFF-001 DONE, WB-001 is the next safe implementation: a read-only Forge board in Workbench. AI-002 is dependency-ready but still requires a model-specific license review and explicit human approval before any model download. The planner may recommend it; the runtime must not execute it automatically.
+
+### Next execution order
+
+1. Confirm post-merge mainline validation run 49693870707.
+2. Implement WB-001 as a read-only projection of Forge plan, dependencies, evidence and progress; no write/execute controls.
+3. Prepare the AI-002 hardware-aware candidate shortlist using the known workstation constraints, but stop before acquisition.
+4. After an explicit model choice and approval, implement controlled acquisition and a real local inference smoke test.
+5. Extend vault with provider-specific validator adapters only after wheelhouse, AI Foundry and VIA contracts stabilize.
+
+No clean OS restore qualification, real model inference, redistribution approval or live cloud ingestion is claimed.
