@@ -38,10 +38,10 @@ def _private_dir(path: Path) -> None:
 
 def _write_private(path: Path, payload: bytes) -> None:
     _private_dir(path.parent)
-    if path.exists() and path.is_symlink():
+    if path.is_symlink():
         raise ValueError(f"refusing symlink target: {path}")
     temporary = path.with_name(path.name + ".tmp")
-    if temporary.exists() and temporary.is_symlink():
+    if temporary.is_symlink():
         raise ValueError(f"refusing symlink temporary file: {temporary}")
     fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     try:
