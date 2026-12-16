@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
 import org.ekta.emew.core.EktaRuntimeClient
 import org.ekta.emew.core.RuntimeInspector
 import org.ekta.emew.core.SafeCommandRunner
-import org.ekta.emew.core.SafTreeRepository
+import org.ekta.emew.core.SafTreeRepository\nimport org.ekta.emew.core.TermuxIntegration\nimport org.ekta.emew.core.TermuxLaunchResult
 import org.ekta.emew.core.WorkspaceRepository
 import org.ekta.emew.ui.theme.EmewTheme
 
@@ -171,6 +171,8 @@ private fun HomeScreen(onNavigate: (NavigationDestination) -> Unit) {
 
 @Composable
 private fun TerminalScreen() {
+    val context = LocalContext.current
+    var termuxStatus by rememberSaveable { mutableStateOf("") }
     var command by rememberSaveable { mutableStateOf("pwd") }
     var output by rememberSaveable { mutableStateOf("") }
     var status by rememberSaveable { mutableStateOf("READY") }
@@ -228,6 +230,36 @@ private fun TerminalScreen() {
                 modifier = Modifier.padding(top = 10.dp)
             ) {
                 Text(if (running) stringResource(R.string.command_running) else stringResource(R.string.run_command))
+            }
+        }
+        item {
+            SectionTitle("PTY runtime")
+            Text(
+                stringResource(R.string.termux_setup_notice),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            OutlinedButton(
+                onClick = {
+                    termuxStatus = when (val result = TermuxIntegration.launchInteractiveShell(context)) {
+                        TermuxLaunchResult.Launched -> "Termux terminal session requested."
+                        TermuxLaunchResult.NotInstalled -> context.getString(R.string.termux_not_installed)
+                        TermuxLaunchResult.PermissionRequired -> context.getString(R.string.termux_permission_required)
+                        is TermuxLaunchResult.Failed -> context.getString(R.string.termux_launch_failed) + ": " + result.reason
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.open_termux_pty))
+            }
+            if (termuxStatus.isNotBlank()) {
+                Text(termuxStatus, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary)
+                if (termuxStatus == context.getString(R.string.termux_permission_required)) {
+                    TextButton(onClick = { TermuxIntegration.openPermissionSettings(context) }) {
+                        Text("Open EMEW app permissions")
+                    }
+                }
             }
         }
         item {
