@@ -279,6 +279,7 @@ class DropboxRevisionClient:
         seen: set[str] = set()
         for _ in range(max_pages):
             page = self.list_revisions(path_or_id, mode=mode, limit=limit, before_rev=before_rev)
+            previously_seen = set(seen)
             for revision in page["entries"]:
                 if revision.rev not in seen:
                     seen.add(revision.rev)
@@ -292,7 +293,7 @@ class DropboxRevisionClient:
             if not page["entries"]:
                 raise DropboxPaginationError("Dropbox reports has_more with an empty revision page")
             next_rev = page["entries"][-1].rev
-            if next_rev == before_rev or next_rev in seen and len(page["entries"]) == 1:
+            if next_rev == before_rev or next_rev in previously_seen or all(item.rev in previously_seen for item in page["entries"]):
                 raise DropboxPaginationError("Dropbox revision pagination did not advance")
             before_rev = next_rev
         raise DropboxPaginationError("Dropbox revision history exceeded the configured page limit")
@@ -324,8 +325,8 @@ class DropboxRevisionClient:
             raise DropboxIntegrityError("Revision exceeds the configured maximum download size")
 
         root = Path(staging_root)
-        if root.exists() and root.is_symlink():
-            raise DropboxIntegrityError("Staging root must not be a symlink")
+        if any(parent.exists() and parent.is_symlink() for parent in (root, *root.parents)):
+            raise DropboxIntegrityError("Staging path must not contain symlink components")
         root.mkdir(parents=True, exist_ok=True)
         if not root.is_dir():
             raise DropboxIntegrityError("Staging root must be a directory")
