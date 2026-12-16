@@ -13,8 +13,14 @@ JAF project manifest: [forge.project.json](forge.project.json)
 
 - Native Android Gradle project using Kotlin and Jetpack Compose.
 - PTP-01 light/dark color schemes and adaptive navigation.
-- Dashboard plus initial Terminal, Workspaces, Intelligence and Library screens.
+- Dashboard plus Terminal, Workspaces, Runtime and Library screens.
+- App-private workspace creation/listing with path traversal and name validation.
+- Read-only device command runner with a strict command allowlist, shell-operator rejection, timeout and output cap; this is not a PTY shell.
+- Android Storage Access Framework folder selection, persisted permission and immediate child listing; no broad storage permission.
+- Runtime inspector for Android/API version, ABIs, CPU cores, app heap and device memory.
 - Persian and English Android string resources.
+- Unit tests for command policy and workspace name/path policy.
+- Instrumentation smoke tests for command execution and workspace creation.
 - JAF-compatible project manifest.
 - Gradle Wrapper 9.6.0 with the official distribution SHA-256 pinned.
 - Dependency locking enabled for every configuration.
@@ -39,6 +45,6 @@ CI workflow: `.github/workflows/emew-android.yml`. The workflow runs preparation
 
 ## Capability status
 
-The current UI is a foundation, not a finished all-in-one workstation. Terminal PTY, process broker, runtime adapters, SAF file operations, Git, MCP, RAG, knowledge graph, package acquisition, Shizuku and overlay controls are separate implementation gates. Do not infer these capabilities from navigation labels.
+The local core is now functional but intentionally bounded. Full PTY sessions, a general process broker, Git operations, MCP, RAG, knowledge graph, package/runtime installation, Shizuku, overlays and root integration are not implemented. SAF currently selects and lists a granted folder; full file editing, copy/move and deletion are pending. Do not infer capabilities from navigation labels.
 
 No release-signed APK is produced. Debug packaging is opt-in and gated; release signing requires a separately approved signing design and secret configuration.
