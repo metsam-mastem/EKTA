@@ -143,6 +143,39 @@ def path_from_full_url(full_url: str, kind: str) -> str:
     return validate_relative_path(path)
 
 
+
+def manifest_content_path(manifest: GanjoorManifest, full_url: str, kind: str) -> str:
+    """Resolve content paths through the pinned manifest's URL templates."""
+    if not isinstance(full_url, str) or not full_url.startswith("/") or full_url.startswith("//"):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: FullUrl must be an absolute site path")
+    if "?" in full_url or "#" in full_url or "\\\\" in full_url:
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl")
+    decoded = unquote(full_url)
+    segments = decoded.strip("/").split("/")
+    if not segments or any(segment in ("", ".", "..") for segment in segments):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl segment")
+    if any("/" in segment or "\\\\" in segment for segment in segments):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: encoded path separator")
+    poet_slug = segments[0]
+    if kind == "category":
+        cat_path = "/".join(segments[1:])
+        template = manifest.url_templates["Category"]
+        if cat_path:
+            return manifest.format_path("Category", poetSlug=poet_slug, catPath=cat_path)
+        root_template = template.replace("/{catPath}/", "/")
+        if root_template == template:
+            raise GanjoorManifestError("INVALID_URL_TEMPLATE: Category root path")
+        return validate_relative_path(root_template.format(poetSlug=poet_slug))
+    if kind == "poem":
+        if len(segments) < 2:
+            raise GanjoorManifestError("INVALID_POEM_FULL_URL")
+        cat_path = "/".join(segments[1:-1])
+        return manifest.format_path(
+            "Poem", poetSlug=poet_slug, catPath=cat_path, poemSlug=segments[-1]
+        )
+    raise GanjoorManifestError(f"UNKNOWN_CONTENT_KIND: {kind}")
+
+
 def validate_manifest(raw: Mapping[str, Any]) -> GanjoorManifest:
     if not isinstance(raw, Mapping):
         raise GanjoorManifestError("INVALID_MANIFEST: root must be an object")
@@ -243,7 +276,7 @@ def discover_content_paths(
             raise GanjoorManifestError(f"POET_URL_MISMATCH: {poet_path}")
         poet_paths.append(poet_path)
         poet_ids.append(poet["Id"])
-        queue.append((poet["Id"], path_from_full_url(full_url, "category"), None, None))
+        queue.append((poet["Id"], manifest_content_path(manifest, full_url, "category"), None, None))
 
     cursor = 0
     while cursor < len(queue):
@@ -275,7 +308,7 @@ def discover_content_paths(
         for child in child_categories:
             if not isinstance(child, Mapping) or not isinstance(child.get("FullUrl"), str):
                 raise GanjoorManifestError(f"INVALID_CHILD_CATEGORY: {category_path}")
-            child_path = path_from_full_url(child["FullUrl"], "category")
+            child_path = manifest_content_path(manifest, child["FullUrl"], "category")
             queue.append((poet_id, child_path))
         for poem in poems:
             if not isinstance(poem, Mapping) or not isinstance(poem.get("FullUrl"), str):
@@ -285,7 +318,7 @@ def discover_content_paths(
                 raise GanjoorManifestError(f"INVALID_POEM_ID: {category_path}")
             if poem_id in seen_poem_ids:
                 raise GanjoorManifestError(f"DUPLICATE_POEM_ID: {poem_id}")
-            poem_path = path_from_full_url(poem["FullUrl"], "poem")
+            poem_path = manifest_content_path(manifest, poem["FullUrl"], "poem")
             if poem_path in seen_poem_paths:
                 raise GanjoorManifestError(f"DUPLICATE_POEM_PATH: {poem_path}")
             seen_poem_ids.add(poem_id)
