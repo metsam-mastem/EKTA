@@ -76,8 +76,13 @@ class DropboxRevision:
             raise DropboxIntegrityError("Revision entry has no valid immutable revision id")
         if type(size) is not int or size < 0:
             raise DropboxIntegrityError("Revision entry has invalid size")
-        if not isinstance(content_hash, str) or HASH_RE.fullmatch(content_hash) is None:
-            raise DropboxIntegrityError("Revision entry has no valid Dropbox content_hash")
+        downloadable = item.get("is_downloadable") is True
+        if downloadable and (not isinstance(content_hash, str) or HASH_RE.fullmatch(content_hash) is None):
+            raise DropboxIntegrityError("Downloadable revision has no valid Dropbox content_hash")
+        if not downloadable and content_hash is None:
+            content_hash = ""
+        elif not isinstance(content_hash, str) or (content_hash and HASH_RE.fullmatch(content_hash) is None):
+            raise DropboxIntegrityError("Revision entry has invalid Dropbox content_hash")
         return cls(
             file_id=file_id,
             rev=rev,
@@ -86,7 +91,7 @@ class DropboxRevision:
             path_display=str(item.get("path_display") or ""),
             name=str(item.get("name") or ""),
             server_modified=str(item.get("server_modified") or ""),
-            is_downloadable=item.get("is_downloadable") is True,
+            is_downloadable=downloadable,
         )
 
 
