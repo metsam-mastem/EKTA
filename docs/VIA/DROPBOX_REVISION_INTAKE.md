@@ -46,7 +46,7 @@ The implementation streams blocks and does not load the complete file into memor
 
 Dropbox content-download endpoints support a single HTTP byte range. A valid partial response is 206 with Content-Range; 416 indicates an unsatisfiable range. If Dropbox ignores Range it can return 200 with the full file. Never append a response to a partial file unless status and Content-Range match the requested offset and total length.
 
-V1 intentionally restarts a revision from byte zero after an interrupted stream. Resume support is deferred until a separate test contract exists; immutable rev pinning plus content_hash verification is preferred over unsafe partial append.
+V1 intentionally restarts a revision from byte zero after an interrupted stream. Resume support is deferred until a separate test contract exists; immutable rev pinning plus content_hash verification is preferred over unsafe partial append. No partial response is ever appended to a prior attempt.
 
 ### Errors and throttling
 
@@ -72,7 +72,7 @@ The client retries only 429/5xx and transient transport failures, with a maximum
 
 ## Non-downloadable files
 
-Some cloud-native files (for example Google Docs/Sheets/Slides and Dropbox Paper) are not directly downloadable. Dropbox documents an export endpoint for supported types. V1 rejects non-downloadable revisions rather than silently exporting a different representation.
+Some cloud-native files (including Google Docs/Sheets/Slides, Dropbox Paper and certain Microsoft Office documents) are not directly downloadable. Dropbox documents an export endpoint for supported types. V1 rejects non-downloadable revisions rather than silently exporting a different representation.
 
 ## Commands / integration boundary
 
@@ -90,3 +90,16 @@ Fake local HTTP server tests cover:
 - cleanup of failed staging directories.
 
 No live Dropbox credentials, account access or external network call is used by tests.
+
+
+## Authoritative references
+
+All references below are Dropbox's current developer documentation, checked 2026-12-16:
+
+1. [Files/List Revisions API](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-revisions) — request mode, before_rev pagination, has_more, is_deleted and files.metadata.read scope.
+2. [Files/Download API](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/download) — POST endpoint, Dropbox-API-Arg, Dropbox-API-Result, request ID and files.content.read scope.
+3. [File Access guide](https://docs.dropboxapi.com/dropbox-api/docs/file-access) — file ID stability, revision references, folder pagination and non-downloadable files.
+4. [Content Hash guide](https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash) — exact 4 MiB block hashing algorithm.
+5. [Error Handling guide](https://docs.dropboxapi.com/dropbox-api/docs/error-handling) — 400/401/403/409/429/500 behavior, Retry-After and backoff guidance.
+
+The adapter intentionally implements only the documented read-only operations required for revision listing and pinned download. OAuth consent, account scanning, exports and resumable range transfers are separate future capabilities.
