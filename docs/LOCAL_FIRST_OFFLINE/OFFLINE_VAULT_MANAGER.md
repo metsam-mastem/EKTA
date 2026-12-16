@@ -27,10 +27,10 @@ The object key is a deterministic SHA-256 over a sorted manifest of relative pat
 ## Lifecycle and license boundary
 
 - VERIFIED_LOCAL_ONLY means bytes match the stored manifest.
-- license.review_status starts at REVIEW_REQUIRED.
-- license.distribution is fixed to LOCAL_ONLY in v1.
+- license.review_status is fixed to REVIEW_REQUIRED in v1; the record cannot be promoted by editing JSON.
+- license.distribution is fixed to LOCAL_ONLY in v1; the license identifier participates in artifact identity.
 - Integrity verification does not grant redistribution rights.
-- There is no approve, publish, upload or delete command in v1.
+- There is no approve, publish, upload or delete command in v1. A future review workflow must add an attributable review record rather than editing this field.
 
 ## CLI
 
@@ -60,7 +60,7 @@ python tools/offline_vault.py restore --backup ./backups/ekta-vault.tar --target
 - verify recomputes every file hash and tree identity.
 - Backup is created only from a verified vault and records a per-file hash inventory.
 - Restore manually extracts only regular files with safe relative paths, rejects symlinks/hardlinks/devices, verifies sizes and hashes, validates the restored vault, then renames it into a new non-existing target.
-- Restore never overwrites an existing vault.
+- Restore never overwrites an existing vault. A non-empty staging directory makes verification and backup fail closed.
 - Tokens and credentials are not accepted as source metadata; source references with query strings/fragments are rejected.
 
 ## Reuse and integration
