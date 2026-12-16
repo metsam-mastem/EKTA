@@ -1,11 +1,11 @@
 # Project Status
 
 ## Baseline status
-- Workspace isolation: IMPLEMENTED (branch created; tree publication pending)
-- Lovable source recovery: 99/99 text files read and blobs created
-- Binary assets: BLOCKED / not transferred
-- Concept intake: 159 candidate records available in source branch
-- Relation intake: 110 candidate records available in source branch
+- Workspace isolation: PASS (dedicated branch; additive tree; 142 PARSEH files; zero deletions against main)
+- Lovable source recovery: 99/99 text files plus SVG favicon transferred (100 assets total)
+- Binary ICO asset: BLOCKED / not transferred; SVG favicon: TRANSFERRED
+- Concept intake: 159 candidate records imported; JSON parse PASS; semantic review NOT RUN
+- Relation intake: 110 candidate relations imported; JSON parse PASS; predicate mapping PROPOSED; semantic review NOT RUN
 - Learning deck: 20 cards known; repository export pending
 - Application build: NOT RUN
 - Unit tests: NOT RUN

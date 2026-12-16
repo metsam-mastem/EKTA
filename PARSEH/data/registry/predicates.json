@@ -5,114 +5,267 @@
       "id": "is_a",
       "label_fa": "نوعی از",
       "directionality": "DIRECTED",
-      "inverse": "has_subtype"
+      "inverse": "has_subtype",
+      "legacy_aliases": [
+        "IS_A"
+      ]
     },
     {
       "id": "instance_of",
       "label_fa": "نمونه‌ای از",
       "directionality": "DIRECTED",
-      "inverse": "has_instance"
+      "inverse": "has_instance",
+      "legacy_aliases": []
     },
     {
       "id": "part_of",
       "label_fa": "جزئی از",
       "directionality": "DIRECTED",
-      "inverse": "has_part"
+      "inverse": "has_part",
+      "legacy_aliases": [
+        "PART_OF"
+      ]
     },
     {
       "id": "has_part",
       "label_fa": "دارای جزء",
       "directionality": "DIRECTED",
-      "inverse": "part_of"
+      "inverse": "part_of",
+      "legacy_aliases": []
     },
     {
       "id": "derived_from",
       "label_fa": "مشتق‌شده از",
       "directionality": "DIRECTED",
-      "inverse": "derives"
+      "inverse": "derives",
+      "legacy_aliases": [
+        "DERIVED_FROM"
+      ]
     },
     {
       "id": "causes",
       "label_fa": "باعث می‌شود",
       "directionality": "DIRECTED",
-      "inverse": "caused_by"
+      "inverse": "caused_by",
+      "legacy_aliases": []
     },
     {
       "id": "caused_by",
       "label_fa": "ناشی از",
       "directionality": "DIRECTED",
-      "inverse": "causes"
+      "inverse": "causes",
+      "legacy_aliases": []
     },
     {
       "id": "depends_on",
       "label_fa": "وابسته به",
       "directionality": "DIRECTED",
-      "inverse": "required_by"
+      "inverse": "required_by",
+      "legacy_aliases": []
     },
     {
       "id": "required_by",
       "label_fa": "پیش‌نیازِ",
       "directionality": "DIRECTED",
-      "inverse": "depends_on"
+      "inverse": "depends_on",
+      "legacy_aliases": []
     },
     {
       "id": "precedes",
       "label_fa": "مقدم بر",
       "directionality": "ORDERED",
-      "inverse": "follows"
+      "inverse": "follows",
+      "legacy_aliases": []
     },
     {
       "id": "follows",
       "label_fa": "پس از",
       "directionality": "ORDERED",
-      "inverse": "precedes"
+      "inverse": "precedes",
+      "legacy_aliases": []
     },
     {
       "id": "produces",
       "label_fa": "تولید می‌کند",
       "directionality": "DIRECTED",
-      "inverse": "produced_by"
+      "inverse": "produced_by",
+      "legacy_aliases": [
+        "PRODUCES"
+      ]
     },
     {
       "id": "used_for",
       "label_fa": "به‌کار می‌رود برای",
       "directionality": "DIRECTED",
-      "inverse": "uses"
+      "inverse": "uses",
+      "legacy_aliases": []
     },
     {
       "id": "synonym_of",
       "label_fa": "هم‌معنا با",
-      "directionality": "SYMMETRIC"
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": []
     },
     {
       "id": "antonym_of",
       "label_fa": "متضاد با",
-      "directionality": "SYMMETRIC"
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": []
     },
     {
       "id": "contrasts_with",
       "label_fa": "متمایز است از",
-      "directionality": "SYMMETRIC"
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": []
     },
     {
       "id": "related_to",
       "label_fa": "مرتبط است با",
-      "directionality": "SYMMETRIC"
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": [
+        "RELATED_TO"
+      ]
     },
     {
       "id": "analogous_to",
       "label_fa": "هم‌ساخت با",
-      "directionality": "SYMMETRIC"
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": []
     },
     {
       "id": "supported_by",
       "label_fa": "پشتیبانی می‌شود با",
-      "directionality": "DIRECTED"
+      "directionality": "DIRECTED",
+      "legacy_aliases": []
     },
     {
       "id": "refuted_by",
       "label_fa": "رد می‌شود با",
-      "directionality": "DIRECTED"
+      "directionality": "DIRECTED",
+      "legacy_aliases": []
+    },
+    {
+      "id": "has_subtype",
+      "label_fa": "نوع زیرمجموعه‌ای",
+      "directionality": "DIRECTED",
+      "inverse": "is_a",
+      "legacy_aliases": []
+    },
+    {
+      "id": "has_instance",
+      "label_fa": "دارای نمونه",
+      "directionality": "DIRECTED",
+      "inverse": "instance_of",
+      "legacy_aliases": []
+    },
+    {
+      "id": "derives",
+      "label_fa": "مشتق می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "derived_from",
+      "legacy_aliases": []
+    },
+    {
+      "id": "produced_by",
+      "label_fa": "تولیدشده توسط",
+      "directionality": "DIRECTED",
+      "inverse": "produces",
+      "legacy_aliases": []
+    },
+    {
+      "id": "uses",
+      "label_fa": "استفاده می‌کند از",
+      "directionality": "DIRECTED",
+      "inverse": "used_for",
+      "legacy_aliases": [
+        "USES"
+      ]
+    },
+    {
+      "id": "defines",
+      "label_fa": "تعریف می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "defined_by",
+      "legacy_aliases": []
+    },
+    {
+      "id": "defined_by",
+      "label_fa": "تعریف‌شده توسط",
+      "directionality": "DIRECTED",
+      "inverse": "defines",
+      "legacy_aliases": [
+        "DEFINED_BY"
+      ]
+    },
+    {
+      "id": "connects_to",
+      "label_fa": "متصل است به",
+      "directionality": "SYMMETRIC",
+      "legacy_aliases": [
+        "CONNECTS_TO"
+      ]
+    },
+    {
+      "id": "verified_by",
+      "label_fa": "راستی‌آزمایی‌شده توسط",
+      "directionality": "DIRECTED",
+      "inverse": "verifies",
+      "legacy_aliases": [
+        "VERIFIED_BY"
+      ]
+    },
+    {
+      "id": "verifies",
+      "label_fa": "راستی‌آزمایی می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "verified_by",
+      "legacy_aliases": []
+    },
+    {
+      "id": "controls",
+      "label_fa": "کنترل می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "controlled_by",
+      "legacy_aliases": [
+        "CONTROLS"
+      ]
+    },
+    {
+      "id": "controlled_by",
+      "label_fa": "کنترل‌شده توسط",
+      "directionality": "DIRECTED",
+      "inverse": "controls",
+      "legacy_aliases": []
+    },
+    {
+      "id": "observes",
+      "label_fa": "مشاهده می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "observed_by",
+      "legacy_aliases": [
+        "OBSERVES"
+      ]
+    },
+    {
+      "id": "observed_by",
+      "label_fa": "مشاهده‌شده توسط",
+      "directionality": "DIRECTED",
+      "inverse": "observes",
+      "legacy_aliases": []
+    },
+    {
+      "id": "contributes_to",
+      "label_fa": "مشارکت دارد در",
+      "directionality": "DIRECTED",
+      "inverse": "receives_contribution_from",
+      "legacy_aliases": []
+    },
+    {
+      "id": "receives_contribution_from",
+      "label_fa": "دریافت‌کننده مشارکت از",
+      "directionality": "DIRECTED",
+      "inverse": "contributes_to",
+      "legacy_aliases": []
     }
   ]
 }

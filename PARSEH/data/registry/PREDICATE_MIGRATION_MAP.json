@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "source": "PARSEH/data/intake/BRIDGE_RELATIONS.json",
+  "source_predicate_registry": "taxonomy/relations.yml (legacy intake reference only)",
+  "status": "PROPOSED",
+  "mappings": [
+    {
+      "source_predicate": "RELATED_TO",
+      "target_predicate": "related_to",
+      "directionality": "SYMMETRIC",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "DEFINED_BY",
+      "target_predicate": "defined_by",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "IS_A",
+      "target_predicate": "is_a",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "PART_OF",
+      "target_predicate": "part_of",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "CONNECTS_TO",
+      "target_predicate": "connects_to",
+      "directionality": "SYMMETRIC",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "USES",
+      "target_predicate": "uses",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "VERIFIED_BY",
+      "target_predicate": "verified_by",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "CONTROLS",
+      "target_predicate": "controls",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "OBSERVES",
+      "target_predicate": "observes",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "PRODUCES",
+      "target_predicate": "produces",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    },
+    {
+      "source_predicate": "DERIVED_FROM",
+      "target_predicate": "derived_from",
+      "directionality": "DIRECTED",
+      "status": "PROPOSED"
+    }
+  ]
+}

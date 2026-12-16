@@ -4,9 +4,9 @@
 - Captured commit: `7622166eef6bdf29aa52bf3fa0650a227fb6b008`
 - Commit message: `Built PARSEH Persian workbench`
 - Captured edit timestamp: 2026-12-16T01:50:04Z
-- Source listing: 101 files in two pages.
-- Text files copied: 99.
-- Binary files omitted: `public/favicon.ico`, `public/favicon.svg`.
+- Source listing: 101 paths in two pages.
+- Text files copied: 99; SVG favicon also copied as text (100 total source assets preserved).
+- Binary file omitted: `public/favicon.ico`. The SVG favicon is preserved at `public/favicon.svg`.
 - Project documents listing: empty.
 - Project knowledge: empty.
 - Agent state at latest inspection: `needs_attention`, reason `out_of_credits`.

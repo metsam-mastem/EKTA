@@ -31,7 +31,7 @@ PARSEH is a Persian-first, evidence-aware concept atlas and learning environment
 ## Current baseline
 - Prior web application: Lovable project `eb0a16a9-1c5d-44fc-8fb6-826bcde74530`
 - Captured source commit: `7622166eef6bdf29aa52bf3fa0650a227fb6b008`
-- 101 listed files: 99 text files, 2 binary favicon assets. Text files are preserved under `source-baseline/lovable/`; binary favicon files are explicitly recorded as not transferred.
+- 101 listed source paths: 99 text files and 2 favicon assets. All 99 text files plus the SVG favicon are preserved under `source-baseline/lovable/`; the ICO binary remains unavailable and is recorded as a transfer gap.
 - Separate project documents in Lovable: none listed at capture time.
 - Previous candidate lexicon: 159 entries; bridge relations: 110; imported as provisional intake, not yet canonical.
 - Learning deck: 20 cards, preserved separately.
@@ -43,4 +43,4 @@ PARSEH is not an EKTA subdomain, does not inherit EKTA runtime contracts, IDs, r
 `PASS` requires recorded evidence. `FAIL` indicates a failed check. `NOT RUN` means no execution evidence. `BLOCKED` means a dependency or access barrier prevents execution. `PROPOSED` is not an implementation claim.
 
 ## First entry points
-Read `governance/PROJECT_CHARTER.md`, `architecture/SYSTEM_ARCHITECTURE.md`, `architecture/INTEGRATION_BOUNDARY.md`, `content/CONTENT_MODEL.md`, and `provenance/TRANSFER_MANIFEST.md`.
+Read `governance/PROJECT_CHARTER.md`, `architecture/SYSTEM_ARCHITECTURE.md`, `architecture/INTEGRATION_BOUNDARY.md`, `content/EDITORIAL_STANDARD.md`, and `provenance/TRANSFER_MANIFEST.md`.

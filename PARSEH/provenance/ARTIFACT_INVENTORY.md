@@ -3,7 +3,7 @@
 | Artifact class | Found | Transferred / recorded | Gap |
 |---|---:|---|---|
 | Application text source | 99 | Source baseline | None known in listed paths |
-| Binary source assets | 2 | Recorded only | Exact binary bytes not retrieved |
+| Favicon assets | 2 | SVG transferred; ICO recorded | ICO binary bytes not retrieved |
 | Lovable generated documents | 0 | Empty listing recorded | None listed |
 | Concept lexicon | 159 | Imported intake | Needs normalization/review |
 | Typed relations | 110 | Imported intake | Needs predicate/direction review |
