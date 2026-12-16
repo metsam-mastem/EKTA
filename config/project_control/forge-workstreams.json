@@ -52,7 +52,7 @@
       "impact": 5,
       "effort": 5,
       "risk": "HIGH",
-      "status": "BACKLOG",
+      "status": "DONE",
       "depends_on": [
         "FORGE-001"
       ],
@@ -64,8 +64,51 @@
       "owner_role": "ARCHITECT_AND_IMPLEMENTER",
       "safe_to_automate": true,
       "requires_human_approval": false,
-      "next_action": "Inspect AgentRuntime and gateway contracts; write a small interface decision before implementation.",
-      "evidence": []
+      "next_action": "Start VIA-001: verify Dropbox revision/download semantics from authoritative API documentation before implementing bounded binary intake.",
+      "evidence": [
+        {
+          "kind": "exact-head-push-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689153362",
+          "notes": "PR #284 full EKTA validation passed on exact candidate SHA 20dd3b7d7e7834fab119e4e06e8d9b8588917743."
+        },
+        {
+          "kind": "exact-head-pull-request-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689197935",
+          "notes": "PR #284 full EKTA validation passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "ai-foundry-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689197952",
+          "notes": "AI Foundry CI passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "exact-head-push-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689534368",
+          "notes": "PR #285 provider failure/timeout test candidate passed full EKTA validation on exact SHA 7fdf5606f265ca8786e38a98b9385cc69ba96ea6."
+        },
+        {
+          "kind": "exact-head-pull-request-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689557163",
+          "notes": "PR #285 full EKTA validation passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "ai-foundry-ci",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/actions/runs/49689557194",
+          "notes": "AI Foundry CI passed on the same exact candidate SHA."
+        },
+        {
+          "kind": "merge-commit",
+          "status": "PASS",
+          "reference": "https://github.com/metsam-mastem/EKTA/commit/edfac0776b8288a723f3e0391923dbdd3f5f42cc",
+          "notes": "PR #285 merged; governed local AgentInferenceService and failure-path tests are on main."
+        }
+      ]
     },
     {
       "task_id": "AI-002",
