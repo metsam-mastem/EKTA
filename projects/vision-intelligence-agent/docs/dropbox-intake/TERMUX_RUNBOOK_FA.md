@@ -74,11 +74,11 @@ install -d -m 700 "$HOME/.local/share/ekta/dropbox-bridge/reports"
 
 ## 6. دریافت آزمایشی محدود
 
-ابتدا فقط پوشه کوچک‌تر `jet brain/` را دریافت کن:
+ابتدا فقط یک پوشه کوچک و غیرحساس را انتخاب کن؛ نام واقعی پوشه را فقط در محیط محلی خودت جایگزین کن:
 
 ```bash
-rclone copy "dbx:jet brain" \
-  "$HOME/.local/share/ekta/dropbox-bridge/objects/jet-brain" \
+rclone copy "dbx:YOUR_FOLDER_NAME" \
+  "$HOME/.local/share/ekta/dropbox-bridge/objects/selected-folder" \
   --progress --transfers 2 --checkers 4
 ```
 
@@ -87,7 +87,7 @@ rclone copy "dbx:jet brain" \
 ## 7. تولید SHA-256 محلی
 
 ```bash
-cd "$HOME/.local/share/ekta/dropbox-bridge/objects/jet-brain"
+cd "$HOME/.local/share/ekta/dropbox-bridge/objects/selected-folder"
 find . -type f -print0 | sort -z | xargs -0 sha256sum > ../reports/jet-brain-SHA256SUMS.txt
 chmod 600 ../reports/jet-brain-SHA256SUMS.txt
 ```
