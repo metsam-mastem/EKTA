@@ -197,3 +197,62 @@ This addendum supersedes earlier open-PR snapshots above. Historical entries rem
 6. Promote only reviewed candidates into existing EKTA/VIA IDs, taxonomy and graph; preserve originals by default.
 
 No whole-project completion percentage is published without a complete SHA-bound acceptance denominator.
+
+
+---
+
+## Execution addendum — EKTA Forge v1 merged — 2026-12-16
+
+This addendum supersedes earlier open-PR, mainline and work-order snapshots above. Historical entries remain for audit traceability.
+
+### Current repository state
+
+- Current main: \`675cc4ae41a503e63860bc99be488936c8b239bc\`.
+- PR #277 — governed immutable-revision model acquisition — merged as \`6604991d82c781185bfb293abff65bde4352ea4a\`.
+- PR #278 — loopback-only local inference gateway — merged as \`3ff033b8c102191a6e2f26c2609580a79a7e5b5a\`.
+- PR #281 — VIA metadata-intake continuity reconciliation — merged as \`b4f1e4a66c978fc18ebec7b39313756f401d80b6\`.
+- PR #282 — EKTA Forge planner and operating book — merged as \`675cc4ae41a503e63860bc99be488936c8b239bc\`.
+- PR #282 exact-head EKTA validation on \`9f7909c804d0b0bee7c9798c07d96d6b9fd791ef\`: push run [49688195474](https://github.com/metsam-mastem/EKTA/actions/runs/49688195474) **PASS** and pull_request run [49688206522](https://github.com/metsam-mastem/EKTA/actions/runs/49688206522) **PASS**.
+- Post-merge mainline validation run [49688398736](https://github.com/metsam-mastem/EKTA/actions/runs/49688398736) was **QUEUED** at this snapshot; refresh before claiming post-merge PASS.
+- Open PR inventory: **0 open PRs** at snapshot time.
+
+### Forge v1 delivered
+
+- Persian operating book: \`docs/PROJECT_CONTROL/EKTA_FORGE_OPERATING_BOOK_FA.md\`.
+- Deterministic read-only planner: \`tools/forge/forge.py\`.
+- Quickstart: \`tools/forge/README.md\`.
+- Seven-task seed registry: \`config/project_control/forge-workstreams.json\`.
+- Task contract: \`schemas/forge-task.schema.json\`.
+- Unit tests: \`tests/test_forge_runtime.py\`.
+- Repository agent operating loop and Project Control navigation updated.
+- Planner validates strict task envelopes, duplicate/unknown IDs, dependency cycles, evidence gates and deterministic priority order. It reports ready, blocked, active, done and NOT_RUN work.
+- Version 1 is PLAN-ONLY: no shell execution, task-state mutation, API calls, downloads, Git changes, merge or deployment.
+- Task FORGE-001 is marked DONE with exact-head CI and merge evidence in the canonical registry.
+
+### Efficiency and workflow learning
+
+The first Forge delivery exposed a concrete CI-cost optimization: separate GitHub file-content writes each trigger a branch push and validation run. Future multi-file work should be staged as one tree/commit and one branch update, then validated once on the final exact SHA. This reduces redundant CI churn without weakening the final acceptance gate.
+
+### Current queue after FORGE-001 completion
+
+The deterministic planner now unblocks dependent work. The highest-scoring ready item is **AI-001 — connect the local inference gateway to the governed AgentRuntime**. Other independent ready work includes **VIA-001 — revision-safe bounded binary intake**. OFF-001 and WB-001 become ready after the Forge dependency is complete. Scores are advisory; security, blockers and human gates remain authoritative.
+
+### Remaining limitations
+
+- Forge v1 is a planner, not an execution runner or multi-agent scheduler.
+- No local model weights have been installed or hardware-qualified.
+- The inference gateway exists, but AgentRuntime integration remains a separate task.
+- Offline Vault Manager and network-disabled clean-install/restore qualification remain open.
+- VIA metadata intake is merged; live OAuth scan and binary acquisition remain NOT RUN.
+- Whole-project completion percentage remains intentionally unpublished until the full SHA-bound acceptance denominator exists.
+
+### Next execution order
+
+1. Confirm post-merge mainline validation run 49688398736.
+2. Execute AI-001 with a narrow provider adapter and tests; preserve plan-only tool execution boundaries.
+3. Execute VIA-001 only after authoritative Dropbox revision/download semantics are confirmed.
+4. Design OFF-001 by reusing the existing wheelhouse and AI Foundry provenance contracts.
+5. Add a read-only Forge projection to Workbench after the runtime contract stabilizes.
+6. Build Forge v2 Run Ledger, then sandboxed capability execution only after a threat model and approval design.
+
+No project-wide completion percentage is inferred from this merge.
