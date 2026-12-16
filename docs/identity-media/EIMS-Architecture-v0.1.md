@@ -4,6 +4,10 @@
 **Status:** Proposed architecture — not yet a certified or deployed security standard  
 **Repository:** `metsam-mastem/EKTA`
 
+## Architecture diagram
+
+Editable SVG: [EIMS architecture](../../assets/identity-media/eims-architecture.svg).
+
 ## 1. Purpose
 
 EIMS defines one interoperable identity and provenance layer for EKTA cards, physical objects, hardware nodes, NFC/RFID tags, removable storage, optical media and archival media. A physical token is a pointer and proof carrier; the authoritative identity record and signed claims live in the EKTA registry.
