@@ -186,12 +186,13 @@
         "key_id": {
           "type": "string"
         },
-        "signature_ref": {
-          "type": "string"
-        },
         "signed_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "signature_base64": {
+          "type": "string",
+          "description": "Base64-encoded Ed25519 signature bytes."
         }
       }
     },
