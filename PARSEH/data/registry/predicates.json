@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "predicates": [
+    {
+      "id": "is_a",
+      "label_fa": "نوعی از",
+      "directionality": "DIRECTED",
+      "inverse": "has_subtype"
+    },
+    {
+      "id": "instance_of",
+      "label_fa": "نمونه‌ای از",
+      "directionality": "DIRECTED",
+      "inverse": "has_instance"
+    },
+    {
+      "id": "part_of",
+      "label_fa": "جزئی از",
+      "directionality": "DIRECTED",
+      "inverse": "has_part"
+    },
+    {
+      "id": "has_part",
+      "label_fa": "دارای جزء",
+      "directionality": "DIRECTED",
+      "inverse": "part_of"
+    },
+    {
+      "id": "derived_from",
+      "label_fa": "مشتق‌شده از",
+      "directionality": "DIRECTED",
+      "inverse": "derives"
+    },
+    {
+      "id": "causes",
+      "label_fa": "باعث می‌شود",
+      "directionality": "DIRECTED",
+      "inverse": "caused_by"
+    },
+    {
+      "id": "caused_by",
+      "label_fa": "ناشی از",
+      "directionality": "DIRECTED",
+      "inverse": "causes"
+    },
+    {
+      "id": "depends_on",
+      "label_fa": "وابسته به",
+      "directionality": "DIRECTED",
+      "inverse": "required_by"
+    },
+    {
+      "id": "required_by",
+      "label_fa": "پیش‌نیازِ",
+      "directionality": "DIRECTED",
+      "inverse": "depends_on"
+    },
+    {
+      "id": "precedes",
+      "label_fa": "مقدم بر",
+      "directionality": "ORDERED",
+      "inverse": "follows"
+    },
+    {
+      "id": "follows",
+      "label_fa": "پس از",
+      "directionality": "ORDERED",
+      "inverse": "precedes"
+    },
+    {
+      "id": "produces",
+      "label_fa": "تولید می‌کند",
+      "directionality": "DIRECTED",
+      "inverse": "produced_by"
+    },
+    {
+      "id": "used_for",
+      "label_fa": "به‌کار می‌رود برای",
+      "directionality": "DIRECTED",
+      "inverse": "uses"
+    },
+    {
+      "id": "synonym_of",
+      "label_fa": "هم‌معنا با",
+      "directionality": "SYMMETRIC"
+    },
+    {
+      "id": "antonym_of",
+      "label_fa": "متضاد با",
+      "directionality": "SYMMETRIC"
+    },
+    {
+      "id": "contrasts_with",
+      "label_fa": "متمایز است از",
+      "directionality": "SYMMETRIC"
+    },
+    {
+      "id": "related_to",
+      "label_fa": "مرتبط است با",
+      "directionality": "SYMMETRIC"
+    },
+    {
+      "id": "analogous_to",
+      "label_fa": "هم‌ساخت با",
+      "directionality": "SYMMETRIC"
+    },
+    {
+      "id": "supported_by",
+      "label_fa": "پشتیبانی می‌شود با",
+      "directionality": "DIRECTED"
+    },
+    {
+      "id": "refuted_by",
+      "label_fa": "رد می‌شود با",
+      "directionality": "DIRECTED"
+    }
+  ]
+}

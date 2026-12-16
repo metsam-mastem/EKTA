@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "domains": [
+    {
+      "id": "LEX",
+      "label_fa": "زبان و معناشناسی",
+      "label_en": "Language & Semantics"
+    },
+    {
+      "id": "EPI",
+      "label_fa": "معرفت و روش‌شناسی",
+      "label_en": "Epistemology & Methodology"
+    },
+    {
+      "id": "MAT",
+      "label_fa": "ریاضیات و منطق",
+      "label_en": "Mathematics & Logic"
+    },
+    {
+      "id": "COM",
+      "label_fa": "رایانش و اطلاعات",
+      "label_en": "Computing & Information"
+    },
+    {
+      "id": "SYS",
+      "label_fa": "سیستم و مهندسی",
+      "label_en": "Systems & Engineering"
+    },
+    {
+      "id": "NET",
+      "label_fa": "ارتباطات و شبکه",
+      "label_en": "Communication & Networks"
+    },
+    {
+      "id": "MATL",
+      "label_fa": "مواد و ساخت",
+      "label_en": "Materials & Fabrication"
+    },
+    {
+      "id": "ART",
+      "label_fa": "هنر و طراحی",
+      "label_en": "Art & Design"
+    },
+    {
+      "id": "COG",
+      "label_fa": "شناخت و یادگیری",
+      "label_en": "Cognition & Learning"
+    },
+    {
+      "id": "HIS",
+      "label_fa": "تاریخ و میراث فرهنگی",
+      "label_en": "History & Cultural Heritage"
+    },
+    {
+      "id": "OPS",
+      "label_fa": "عملیات و اندازه‌گیری",
+      "label_en": "Operations & Metrology"
+    },
+    {
+      "id": "SAF",
+      "label_fa": "ایمنی و قابلیت اطمینان",
+      "label_en": "Safety & Reliability"
+    }
+  ]
+}

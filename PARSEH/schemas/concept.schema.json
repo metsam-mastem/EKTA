@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parseh.invalid/schemas/concept.schema.json",
+  "title": "PARSEH Concept",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "preferred_terms",
+    "definitions",
+    "content_kind",
+    "abstraction_level",
+    "epistemic_status",
+    "lifecycle_status",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PARSEH-C-[A-Z0-9-]+$"
+    },
+    "preferred_terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "language",
+          "label"
+        ],
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transliteration": {
+            "type": "string"
+          },
+          "pronunciation": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "alternate_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "language",
+          "label"
+        ],
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "term_type": {
+            "enum": [
+              "synonym",
+              "variant",
+              "historical",
+              "abbreviation",
+              "transliteration",
+              "deprecated"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "scope",
+          "epistemic_status"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string"
+          },
+          "domain_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "epistemic_status": {
+            "enum": [
+              "ATTESTED",
+              "TECHNICAL_DEFINITION",
+              "INTERPRETATION",
+              "HYPOTHESIS",
+              "BRAND_METAPHOR",
+              "UNVERIFIED"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "domain_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "primary_domain_id": {
+      "type": "string"
+    },
+    "content_kind": {
+      "enum": [
+        "TERM",
+        "CONCEPT",
+        "ENTITY",
+        "PROPERTY",
+        "PROCESS",
+        "METHOD",
+        "MODEL",
+        "METRIC",
+        "STANDARD",
+        "ARTIFACT",
+        "NARRATIVE"
+      ]
+    },
+    "abstraction_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+    },
+    "epistemic_status": {
+      "enum": [
+        "ATTESTED",
+        "TECHNICAL_DEFINITION",
+        "INTERPRETATION",
+        "HYPOTHESIS",
+        "BRAND_METAPHOR",
+        "UNVERIFIED"
+      ]
+    },
+    "lifecycle_status": {
+      "enum": [
+        "CANDIDATE",
+        "NORMALIZED",
+        "REVIEWED",
+        "ACCEPTED",
+        "DEPRECATED"
+      ]
+    },
+    "distinctions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_id",
+          "note"
+        ],
+        "properties": {
+          "concept_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

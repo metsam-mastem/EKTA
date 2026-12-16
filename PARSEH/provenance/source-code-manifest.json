@@ -1,0 +1,622 @@
+{
+  "project": "PARSEH",
+  "source": {
+    "provider": "Lovable",
+    "project_id": "eb0a16a9-1c5d-44fc-8fb6-826bcde74530",
+    "commit": "7622166eef6bdf29aa52bf3fa0650a227fb6b008"
+  },
+  "counts": {
+    "listed": 101,
+    "text_transferred": 99,
+    "binary_listed": 2,
+    "binary_transferred": 1
+  },
+  "files": [
+    {
+      "source_path": ".gitignore",
+      "destination_path": "PARSEH/source-baseline/lovable/.gitignore",
+      "git_blob_sha": "0eb16e5942b2bef0e7aa536179c894a5b5529a4a",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": ".lovable/project.json",
+      "destination_path": "PARSEH/source-baseline/lovable/.lovable/project.json",
+      "git_blob_sha": "79d2887a5b116d8a8fb62121f49c8e991d0e843e",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": ".prettierignore",
+      "destination_path": "PARSEH/source-baseline/lovable/.prettierignore",
+      "git_blob_sha": "d9fabb7694c2db1c3716edf73e32306e1e5ba7ba",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": ".prettierrc",
+      "destination_path": "PARSEH/source-baseline/lovable/.prettierrc",
+      "git_blob_sha": "0e579bfd0fcea3fa6e9d9c2bde70cb927d109f36",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "AGENTS.md",
+      "destination_path": "PARSEH/source-baseline/lovable/AGENTS.md",
+      "git_blob_sha": "0a28906bed2cbb335addaf13d6513fc4fa43cf35",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "README.md",
+      "destination_path": "PARSEH/source-baseline/lovable/README.md",
+      "git_blob_sha": "79f0699b38e6585463e7278af11ae7902eae293d",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "bun.lock",
+      "destination_path": "PARSEH/source-baseline/lovable/bun.lock",
+      "git_blob_sha": "203dadef2586048dc368b7181db197f478c28616",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "bunfig.toml",
+      "destination_path": "PARSEH/source-baseline/lovable/bunfig.toml",
+      "git_blob_sha": "61449cebc225f6dd1fe6ff25461539cf39b3c704",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "components.json",
+      "destination_path": "PARSEH/source-baseline/lovable/components.json",
+      "git_blob_sha": "5ee914eb45f0df4b5b54c7b30817561fab08ee05",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "eslint.config.js",
+      "destination_path": "PARSEH/source-baseline/lovable/eslint.config.js",
+      "git_blob_sha": "4b77ca5ea8b80a7a1e7f0a1e00f61591a0cd52a2",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "package.json",
+      "destination_path": "PARSEH/source-baseline/lovable/package.json",
+      "git_blob_sha": "7863c44d0aa894896e2eeeef3e0dc97aa65f58a3",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "public/robots.txt",
+      "destination_path": "PARSEH/source-baseline/lovable/public/robots.txt",
+      "git_blob_sha": "cee9ff21543f35f71452d951fcfc09d1d21e18be",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "roadmap.md",
+      "destination_path": "PARSEH/source-baseline/lovable/roadmap.md",
+      "git_blob_sha": "a9b14f1a311caf4cccc66e16b888977ccfd02c39",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/AppShell.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/AppShell.tsx",
+      "git_blob_sha": "927e68708bf41733180fefc04a83e413da6da372",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/Brand.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/Brand.tsx",
+      "git_blob_sha": "77d19ef3c9354a932ad5b3714678320ab7df35d6",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ConceptDetail.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ConceptDetail.tsx",
+      "git_blob_sha": "a6ecfca42c285c03218b3eb56842948c157c1209",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/GlobalSearch.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/GlobalSearch.tsx",
+      "git_blob_sha": "05f5e438d42187887beb43c6c88bcd49402e4c92",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/KnowledgeGraph.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/KnowledgeGraph.tsx",
+      "git_blob_sha": "f501cd300c84f4f5db545aca67404884db9d1f4a",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/PageHeader.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/PageHeader.tsx",
+      "git_blob_sha": "a0da2976d6c7bd0b6801ee9457f9e3d6e1763455",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/accordion.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/accordion.tsx",
+      "git_blob_sha": "8eaccd93d83de6ade8b9af3b6f9d71078b94185d",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/alert-dialog.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/alert-dialog.tsx",
+      "git_blob_sha": "a0d9f92235fa6e04343ca83e9b5147e07a96855d",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/alert.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/alert.tsx",
+      "git_blob_sha": "fcae771429a99b168166f3a4b6307a6e618107a3",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/aspect-ratio.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/aspect-ratio.tsx",
+      "git_blob_sha": "7d9802450634dbb346580b3fbb825228c87b39a2",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/avatar.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/avatar.tsx",
+      "git_blob_sha": "4ace6c8b2380f6df10609574f80a96760af8d356",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/badge.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/badge.tsx",
+      "git_blob_sha": "e381e39072c4aaf07ff1e1af6e78bace38e5f283",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/breadcrumb.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/breadcrumb.tsx",
+      "git_blob_sha": "dee546d8a5b936cf646ff2d0c308e34fbba48b43",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/button.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/button.tsx",
+      "git_blob_sha": "fe9bee9d4a9e7776d6462a430524c909908b612e",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/calendar.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/calendar.tsx",
+      "git_blob_sha": "656c44a554ecc35dbe787d81b1fe42af3df7ea16",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/card.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/card.tsx",
+      "git_blob_sha": "fe8654a6f5eb5b06b98e12f38f22613b3b7c4c8c",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/carousel.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/carousel.tsx",
+      "git_blob_sha": "9e613169ee0b02216eaab3fa34a6f686b3c24dbb",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/chart.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/chart.tsx",
+      "git_blob_sha": "c436074c7c40e30c7f1334e9785b0cc36c4e7578",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/checkbox.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/checkbox.tsx",
+      "git_blob_sha": "553a4c93cb10eb4743aa83b42bc915116444a2d8",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/collapsible.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/collapsible.tsx",
+      "git_blob_sha": "6644ded534f50bb504f06468bfef2839151be936",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/command.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/command.tsx",
+      "git_blob_sha": "84cb440fec16b44c4de6486c32bd7d4aeec56bcc",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/context-menu.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/context-menu.tsx",
+      "git_blob_sha": "f586754f854ded94b6f68f4c4187af3c4cd63c28",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/dialog.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/dialog.tsx",
+      "git_blob_sha": "a09a747cf0ac256989f88eb28453ddd768dbf6c5",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/drawer.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/drawer.tsx",
+      "git_blob_sha": "2b0b5c111d5e1145b9b59a3d04f25fa7934866fb",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/dropdown-menu.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/dropdown-menu.tsx",
+      "git_blob_sha": "38eb10650245adf19d9a36a3d9e5f62144a2ec9d",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/form.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/form.tsx",
+      "git_blob_sha": "8601232aadbe896d1318e7a5c568b85329ba08c5",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/hover-card.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/hover-card.tsx",
+      "git_blob_sha": "06268a2f8404ac1a65816f7591ee8c8701dcca53",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/input-otp.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/input-otp.tsx",
+      "git_blob_sha": "76e75ab06adca9742f390dd06741fec624aa61de",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/input.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/input.tsx",
+      "git_blob_sha": "d7c01bbf2e76ac6114096660165bb7d56c8612aa",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/label.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/label.tsx",
+      "git_blob_sha": "e91c442360abe39b8fc9365b93ba63b6bf044af7",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/menubar.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/menubar.tsx",
+      "git_blob_sha": "9b6a856427f1866378b3d8020b1c97d0692f7d2c",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/navigation-menu.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/navigation-menu.tsx",
+      "git_blob_sha": "ab386b991ff22e2350845d90302de705b819086f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/pagination.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/pagination.tsx",
+      "git_blob_sha": "2ea8d1f2183ec5350208b7b9a86e655d55a2b7a6",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/popover.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/popover.tsx",
+      "git_blob_sha": "19a3d7c528a8a7a37b741d84e07040821901037f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/progress.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/progress.tsx",
+      "git_blob_sha": "4ff5a0849933fd9e8f984e5b1cf54a94591751fa",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/radio-group.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/radio-group.tsx",
+      "git_blob_sha": "f625e59126def6e82904f4bb7b40cfedaa3e2957",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/resizable.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/resizable.tsx",
+      "git_blob_sha": "8b0ba11e5aa7214f86fdc7c1ab2c91a22d720168",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/scroll-area.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/scroll-area.tsx",
+      "git_blob_sha": "2fbc4f6dc2d08fc53f0141db86b5ea903e36a172",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/select.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/select.tsx",
+      "git_blob_sha": "cbfdd1522bcaa0109af6c208f32693a8d8426fbe",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/separator.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/separator.tsx",
+      "git_blob_sha": "de8c7db0598d87ae68641a3bdfafa52c6d3f3845",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/sheet.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/sheet.tsx",
+      "git_blob_sha": "c140844feb20b66e234296cb6d6b7ef0ae12ddbf",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/sidebar.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/sidebar.tsx",
+      "git_blob_sha": "df9b81b54f7ae6babe83035e207790cca3dc1c07",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/skeleton.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/skeleton.tsx",
+      "git_blob_sha": "f5e14997ab5205e1292e99adadddf55da334fd0a",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/slider.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/slider.tsx",
+      "git_blob_sha": "93fac9e8961d514bf53f64040b21badac04014f1",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/sonner.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/sonner.tsx",
+      "git_blob_sha": "4b3c4356d76b83eaca9b7987da5004fa3783aecb",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/switch.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/switch.tsx",
+      "git_blob_sha": "be870e182c05afb234fd03f222e2c35badcc8df6",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/table.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/table.tsx",
+      "git_blob_sha": "238486080b97c58a96a387acd253f8d4652b5c6f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/tabs.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/tabs.tsx",
+      "git_blob_sha": "9e3e470b718e42cbc6955f6108defd0077411561",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/textarea.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/textarea.tsx",
+      "git_blob_sha": "0931d687f8d4845c6e2d90aa3220ce8525edaf1f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/toggle-group.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/toggle-group.tsx",
+      "git_blob_sha": "533fc1575bbb66548b79dc3cef49ab87b0bfd7fb",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/toggle.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/toggle.tsx",
+      "git_blob_sha": "e718b5f4271671da1cb88adad64e02dc2ff20b5e",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/components/ui/tooltip.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/components/ui/tooltip.tsx",
+      "git_blob_sha": "3ec5e668cf9e31c8d62a78c74b6c43ce5ac47e81",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/hooks/use-mobile.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/hooks/use-mobile.tsx",
+      "git_blob_sha": "a41d3d3fdf5035ca50d7c6496f16d2a35a7df1ed",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/atlas-context.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/atlas-context.tsx",
+      "git_blob_sha": "2274c239dfede44e06e3e834d317ba01ae2c6d17",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/domains.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/domains.ts",
+      "git_blob_sha": "1e0cfdda0f675c4f8491edbaf85190ce8ee19a60",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/error-capture.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/error-capture.ts",
+      "git_blob_sha": "09201de6392bbd02782d4e3d1a3dfc98277e6499",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/error-page.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/error-page.ts",
+      "git_blob_sha": "a962c046feb9fa208c9b51e0beeab0805648fed1",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/export.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/export.ts",
+      "git_blob_sha": "4eb66769d4ab681dc90efcd1874c1f08c3cbb5bd",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/graph.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/graph.ts",
+      "git_blob_sha": "0b7d47caa8080ffc2c375685fd6dbc3ee952596e",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/lovable-error-reporting.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/lovable-error-reporting.ts",
+      "git_blob_sha": "51bbe726cf425acd6c1a4d25cd39102149737d99",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/search.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/search.ts",
+      "git_blob_sha": "42ee4e2e95aa56449ad1a9df818cb14decc5b950",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/seed.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/seed.ts",
+      "git_blob_sha": "435204d7c1843adb721a6c042ad4dde808b60c8b",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/sources.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/sources.ts",
+      "git_blob_sha": "0805d40dfaff96d2a3a9af33aa6ac3070de41574",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/types.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/types.ts",
+      "git_blob_sha": "bf94b83eefeaa2d2660f15745420e2027d3e9c84",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/utils.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/utils.ts",
+      "git_blob_sha": "daab5dec6f4b04f71c07a4eb17c04aeb5049a683",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/lib/validation.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/lib/validation.ts",
+      "git_blob_sha": "c0745766344f0ca34cb4bb662e1deff8b84deee8",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routeTree.gen.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routeTree.gen.ts",
+      "git_blob_sha": "2e2451c01e17aaf0dae085819a249e04746b263f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/router.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/router.tsx",
+      "git_blob_sha": "70d8b286b71c09695fa2bb19cf1d0a0b3f781b4e",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/README.md",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/README.md",
+      "git_blob_sha": "6b67b4e694839f9ca2a73500820551bac7b94d86",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/__root.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/__root.tsx",
+      "git_blob_sha": "7c4bd6fc637a1bcaaa85fd6ad4c99f82cb2793e7",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/atlas.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/atlas.tsx",
+      "git_blob_sha": "155f22c37d3c65544e9312b4ec28aaac4f9197b1",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/concepts.$conceptId.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/concepts.$conceptId.tsx",
+      "git_blob_sha": "2a47538e3624c2a9d99060b57bacf3e1f021fa1a",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/flashcards.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/flashcards.tsx",
+      "git_blob_sha": "bbab8fe3b53146ff07cf955cf82772fcbbd98b6f",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/graph.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/graph.tsx",
+      "git_blob_sha": "e53d3a33fe2ee98c3a09c220255b1d9805e75d67",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/index.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/index.tsx",
+      "git_blob_sha": "31b8eeabb282d8d342047db96f4f6e1a3e68fb40",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/manifesto.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/manifesto.tsx",
+      "git_blob_sha": "e91b5fc39ed17f6aa267f0727d05c3e6e9a52151",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/sources.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/sources.tsx",
+      "git_blob_sha": "6c0baaca677d524b502a55acc7d349a37cc48a90",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/routes/taxonomy.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/routes/taxonomy.tsx",
+      "git_blob_sha": "c5994231baa4845ee41853b02ebe9b068d9674ba",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/server.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/server.ts",
+      "git_blob_sha": "7efd4d5498f7bad35de71eb22bebc467070b2dc8",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/start.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/start.ts",
+      "git_blob_sha": "c42c2cf5905286eda575f952376c6ab4a9c82f71",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/styles.css",
+      "destination_path": "PARSEH/source-baseline/lovable/src/styles.css",
+      "git_blob_sha": "7d4f843e2a6f9a5bc693b5b3f2428dbd1df6acca",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/test/app-routing.test.tsx",
+      "destination_path": "PARSEH/source-baseline/lovable/src/test/app-routing.test.tsx",
+      "git_blob_sha": "6caef97e5b6f8520ec60294654fd07ad2490ec07",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "src/test/setup.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/src/test/setup.ts",
+      "git_blob_sha": "d6156cf12de435663e938b9359d49d4d2d008ce2",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "tsconfig.json",
+      "destination_path": "PARSEH/source-baseline/lovable/tsconfig.json",
+      "git_blob_sha": "6495834e7387a2a75d9301996c5ef8dcaa87cba3",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "vite.config.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/vite.config.ts",
+      "git_blob_sha": "376e947d986ebf2aacc2ab3343a89bd46ec13141",
+      "status": "TRANSFERRED"
+    },
+    {
+      "source_path": "vitest.config.ts",
+      "destination_path": "PARSEH/source-baseline/lovable/vitest.config.ts",
+      "git_blob_sha": "ef1196563b67fa35d9a2ca69ca35008adfcb7f6f",
+      "status": "TRANSFERRED"
+    }
+  ],
+  "binary_gaps": [
+    {
+      "source_path": "public/favicon.ico",
+      "status": "BLOCKED",
+      "reason": "binary bytes are not available through the source reader; do not reconstruct from lossy text decoding"
+    }
+  ],
+  "extra": {
+    "svg": "PARSEH/source-baseline/lovable/public/favicon.svg",
+    "status": "TRANSFERRED",
+    "blob_sha": "1737521f84028f827f4ebb3ee5256e9302a30911"
+  }
+}

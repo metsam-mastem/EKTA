@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "REF-TANSTACK-001",
+      "title": "TanStack Start Overview",
+      "publisher": "TanStack",
+      "url": "https://tanstack.com/start/latest/docs/framework/react/overview",
+      "kind": "official_documentation",
+      "supports": [
+        "routing",
+        "SSR",
+        "server functions",
+        "deployment architecture"
+      ],
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "REF-TANSTACK-002",
+      "title": "Server Functions",
+      "publisher": "TanStack",
+      "url": "https://tanstack.com/start/latest/docs/framework/react/guide/server-functions",
+      "kind": "official_documentation",
+      "supports": [
+        "server-only logic",
+        "CSRF boundary",
+        "server/client separation"
+      ],
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "REF-TANSTACK-003",
+      "title": "Server Routes",
+      "publisher": "TanStack",
+      "url": "https://tanstack.com/start/latest/docs/framework/react/guide/server-routes",
+      "kind": "official_documentation",
+      "supports": [
+        "HTTP route handlers",
+        "server route organization"
+      ],
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "REF-FSRS-001",
+      "title": "ts-fsrs Guide",
+      "publisher": "Open Spaced Repetition",
+      "url": "https://open-spaced-repetition.github.io/ts-fsrs/guide/",
+      "kind": "official_documentation",
+      "supports": [
+        "FSRS scheduling",
+        "TypeScript integration",
+        "scheduler configuration"
+      ],
+      "retrieved_on": "2026-12-16"
+    },
+    {
+      "id": "REF-IRANICA-001",
+      "title": "Gereh-Sazi II. Architecture",
+      "publisher": "Encyclopaedia Iranica",
+      "url": "https://iranicaonline.org/articles/gereh-sazi-ii",
+      "kind": "scholarly_reference",
+      "supports": [
+        "Persian architectural geometric patterning"
+      ],
+      "retrieved_on": "2026-12-16",
+      "status": "URL_NEEDS_REVALIDATION"
+    },
+    {
+      "id": "REF-NIST-001",
+      "title": "Metrological Traceability",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/calibrations/traceability",
+      "kind": "official_metrology_reference",
+      "supports": [
+        "measurement traceability",
+        "calibration chain"
+      ],
+      "retrieved_on": "2026-12-16",
+      "status": "URL_NEEDS_REVALIDATION"
+    }
+  ]
+}

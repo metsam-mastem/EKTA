@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "deck_title": "PARSEH — مبانی اطلس مفاهیم",
+  "source_library_file_id": "libfile_921e71827a308191b54175ffa2d9e443",
+  "history_summary": {
+    "reviewed_cards": 3,
+    "unreviewed_cards": 17,
+    "saved_known": 3,
+    "saved_missed": 0
+  },
+  "reviews": [
+    {
+      "card_id": "7936fce59e1157ee953fbad5aea21af3",
+      "outcome": "known"
+    },
+    {
+      "card_id": "277cd76633035d27a5b727293744e652",
+      "outcome": "known"
+    },
+    {
+      "card_id": "034318044ec5560786975af90e1f4caf",
+      "outcome": "known"
+    }
+  ],
+  "note": "Saved history may lag current widget activity."
+}
