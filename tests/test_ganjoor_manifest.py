@@ -9,6 +9,7 @@ from ganjoor.manifest import (
     manifest_content_path,
     path_from_full_url,
     validate_manifest,
+    validate_relative_path,
 )
 
 
@@ -71,6 +72,15 @@ class GanjoorManifestTests(unittest.TestCase):
     def test_rejects_unsafe_full_url(self):
         with self.assertRaisesRegex(GanjoorManifestError, "UNSAFE_SOURCE_PATH"):
             path_from_full_url("/hafez/../private", "category")
+
+    def test_rejects_encoded_path_separators(self):
+        manifest = validate_manifest(manifest_fixture())
+        for full_url in ("/hafez/ghazal%2Fprivate", "/hafez/ghazal%5cprivate"):
+            with self.subTest(full_url=full_url):
+                with self.assertRaisesRegex(GanjoorManifestError, "encoded path separator"):
+                    manifest_content_path(manifest, full_url, "category")
+        with self.assertRaisesRegex(GanjoorManifestError, "encoded path separator"):
+            validate_relative_path("poets/hafez%2Fprivate/poet.json")
 
     def test_builds_category_and_poem_paths(self):
         self.assertEqual(path_from_full_url("/hafez", "category"), "poets/hafez/_cat.json")
