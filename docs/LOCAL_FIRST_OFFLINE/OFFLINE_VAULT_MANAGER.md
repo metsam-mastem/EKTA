@@ -44,7 +44,7 @@ python tools/offline_vault.py import \
   --provider local-build \
   --source-ref ekta-runtime-core-wheelhouse \
   --revision build-001 \
-  --license-id REVIEW_REQUIRED
+  --license-id UNKNOWN
 
 python tools/offline_vault.py verify --vault ./EKTA-Vault
 python tools/offline_vault.py list --vault ./EKTA-Vault
@@ -61,7 +61,7 @@ python tools/offline_vault.py restore --backup ./backups/ekta-vault.tar --target
 - Backup is created only from a verified vault and records a per-file hash inventory.
 - Restore manually extracts only regular files with safe relative paths, rejects symlinks/hardlinks/devices, verifies sizes and hashes, validates the restored vault, then renames it into a new non-existing target.
 - Restore never overwrites an existing vault. A non-empty staging directory makes verification and backup fail closed.
-- Tokens and credentials are not accepted as source metadata; source references with query strings/fragments are rejected.
+- URL user-info, query strings and fragments are rejected from source references; callers must use opaque non-secret source locators.
 
 ## Reuse and integration
 
