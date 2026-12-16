@@ -37,7 +37,7 @@ JAF project manifest: [forge.project.json](forge.project.json)
 | Gradle Wrapper | 9.9.4 |
 | Kotlin Compose plugin | 2.5.0 |
 | Compose BOM | 2026.12.00 |
-| Android compile SDK | 37 |
+| Android compile SDK | 37.1 |
 | Android target SDK | 36 |
 | Minimum SDK | 26 |
 | Java toolchain | 17 |
