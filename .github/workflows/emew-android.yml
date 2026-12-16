@@ -1,0 +1,61 @@
+name: EMEW Android validation
+
+on:
+  pull_request:
+    paths:
+      - "projects/emew-android-workstation/**"
+      - ".github/workflows/emew-android.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "projects/emew-android-workstation/**"
+      - ".github/workflows/emew-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emew-android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: projects/emew-android-workstation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.0"
+      - name: Validate JAF project manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("forge.project.json").read_text(encoding="utf-8"))
+          assert manifest["engine"]["id"] == "android-native"
+          assert manifest["package_id"] == "org.ekta.emew"
+          assert manifest["android"]["min_sdk"] <= manifest["android"]["target_sdk"]
+          assert manifest["android"]["compile_sdk"] >= manifest["android"]["target_sdk"]
+          print("EMEW JAF manifest contract: PASS")
+          PY
+      - name: Assemble debug APK and compile test sources
+        run: gradle --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: emew-debug-${{ github.sha }}
+          path: projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
