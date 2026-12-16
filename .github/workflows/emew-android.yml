@@ -85,6 +85,14 @@ jobs:
       - name: Verify locked dependency graph and SHA-256 metadata
         run: ./gradlew --no-daemon --configuration-cache :app:dependencies
 
+      - name: Bootstrap checksums for build-time artifacts
+        id: verification_bootstrap
+        run: ./gradlew --no-daemon --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
+
+      - name: Re-run lint and JVM tests under strict verification
+        id: strict_tests
+        run: ./gradlew --no-daemon --dependency-verification strict --configuration-cache :app:lintDebug :app:testDebugUnitTest
+
       - name: Install pinned OSV-Scanner and verify release digest
         run: |
           curl --fail --location --retry 3 --retry-all-errors \
@@ -110,14 +118,6 @@ jobs:
         id: license_inventory
         continue-on-error: true
         run: osv-scanner --licenses . | tee build/reports/osv-license-inventory.txt
-
-      - name: Bootstrap checksums for build-time artifacts
-        id: verification_bootstrap
-        run: ./gradlew --no-daemon --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
-
-      - name: Re-run lint and JVM tests under strict verification
-        id: strict_tests
-        run: ./gradlew --no-daemon --dependency-verification strict --configuration-cache :app:lintDebug :app:testDebugUnitTest
 
       - name: Enforce security and build quality gates
         if: always()
