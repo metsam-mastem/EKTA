@@ -28,7 +28,7 @@ object TermuxIntegration {
     private const val TERMUX_BASH = "/data/data/com.termux/files/usr/bin/bash"
 
     fun isInstalled(context: Context): Boolean = try {
-        context.packageManager.getPackageInfo(PACKAGE_NAME, PackageManager.PackageInfoFlags.of(0))
+        context.packageManager.getPackageInfo(PACKAGE_NAME, PackageManager.0)
         true
     } catch (_: PackageManager.NameNotFoundException) {
         false
@@ -46,7 +46,7 @@ object TermuxIntegration {
                 setClassName(PACKAGE_NAME, SERVICE_NAME)
                 putExtra(EXTRA_COMMAND_PATH, TERMUX_BASH)
                 putExtra(EXTRA_ARGUMENTS, arrayOf("--login"))
-                putExtra(EXTRA_WORKDIR, "$HOME")
+                putExtra(EXTRA_WORKDIR, "\\$HOME")
                 putExtra(EXTRA_BACKGROUND, false)
                 putExtra(EXTRA_SESSION_ACTION, "0")
                 putExtra(EXTRA_COMMAND_LABEL, "EMEW interactive terminal")
