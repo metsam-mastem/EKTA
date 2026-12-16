@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parseh:schema:source:v1",
+  "title": "PARSEH Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "source_class",
+    "lifecycle_status",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PARSEH-S-[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_class": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "P"
+      ]
+    },
+    "license": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "CANDIDATE",
+        "REVIEWED",
+        "ACCEPTED",
+        "DEPRECATED"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    }
+  }
+}

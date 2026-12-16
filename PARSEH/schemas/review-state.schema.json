@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parseh:schema:review-state:v1",
+  "title": "PARSEH Review State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "card_id",
+    "scheduler",
+    "state",
+    "due_at",
+    "schema_version"
+  ],
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "scheduler": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "enum": [
+        "NEW",
+        "LEARNING",
+        "REVIEW",
+        "RELEARNING",
+        "SUSPENDED"
+      ]
+    },
+    "due_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stability": {
+      "type": "number",
+      "minimum": 0
+    },
+    "difficulty": {
+      "type": "number",
+      "minimum": 0
+    },
+    "repetitions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lapses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "review_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reviewed_at",
+          "rating"
+        ],
+        "properties": {
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rating": {
+            "enum": [
+              "AGAIN",
+              "HARD",
+              "GOOD",
+              "EASY"
+            ]
+          },
+          "elapsed_days": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "schema_version": {
+      "const": 1
+    }
+  }
+}

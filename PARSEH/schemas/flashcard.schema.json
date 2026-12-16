@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parseh:schema:flashcard:v1",
+  "title": "PARSEH Flashcard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "card_type",
+    "prompt",
+    "answer",
+    "concept_refs",
+    "status",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PARSEH-F-[A-Z0-9-]+$"
+    },
+    "card_type": {
+      "enum": [
+        "DEFINITION",
+        "DISTINCTION",
+        "RELATION_DIRECTION",
+        "EXAMPLE_CLASSIFICATION",
+        "SEQUENCE",
+        "PATH_REASONING",
+        "APPLICATION"
+      ]
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "concept_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "difficulty": {
+      "enum": [
+        "INTRODUCTORY",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "REVIEWED",
+        "ACCEPTED",
+        "DEPRECATED"
+      ]
+    },
+    "schema_version": {
+      "const": 1
+    }
+  }
+}
