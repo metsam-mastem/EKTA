@@ -127,6 +127,8 @@ def path_from_full_url(full_url: str, kind: str) -> str:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: FullUrl must be an absolute site path")
     if "?" in full_url or "#" in full_url or "\\" in full_url:
         raise GanjoorManifestError("UNSAFE_SOURCE_PATH: invalid FullUrl")
+    if re.search(r"%(?:2f|5c)", full_url, flags=re.IGNORECASE):
+        raise GanjoorManifestError("UNSAFE_SOURCE_PATH: encoded path separator")
     decoded = unquote(full_url)
     segments = decoded.strip("/").split("/")
     if not segments or any(segment in ("", ".", "..") for segment in segments):
