@@ -76,6 +76,13 @@ class GanjoorManifestTests(unittest.TestCase):
         self.assertEqual(path_from_full_url("/hafez/ghazal", "category"), "poets/hafez/ghazal/_cat.json")
         self.assertEqual(path_from_full_url("/hafez/ghazal/sh1", "poem"), "poets/hafez/ghazal/sh1.json")
 
+    def test_manifest_template_supports_root_level_poem_paths(self):
+        manifest = validate_manifest(manifest_fixture())
+        self.assertEqual(
+            manifest_content_path(manifest, "/hafez/masnavi", "poem"),
+            "poets/hafez/masnavi.json",
+        )
+
     def test_index_shards_are_sorted_unique_and_zero_based(self):
         self.assertEqual(index_shard_paths([1, 2000, 2001, 4001, 2001], 2000), [0, 1, 2])
         self.assertEqual(index_shard_paths([], 2000), [])
