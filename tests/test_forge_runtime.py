@@ -63,7 +63,7 @@ class ForgeRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(plan.returncode, 0, plan.stdout + plan.stderr)
         output = json.loads(plan.stdout)
-        self.assertEqual(len(output["recommended_batch"]), 1)
+        self.assertEqual(len(output["recommended_batch"]), 2)
         self.assertEqual(output["recommended_batch"][0]["task_id"], "FORGE-001")
 
     def test_cli_does_not_mutate_registry(self):
