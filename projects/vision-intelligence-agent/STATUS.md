@@ -12,11 +12,11 @@
 | Data model | PROPOSED | DATA_MODEL.md |
 | Security/privacy policy | PROPOSED | SECURITY_AND_PRIVACY.md |
 | Machine-readable contracts | PROPOSED | schemas/ |
-| Runtime intake | NOT RUN | Not implemented |
+| Runtime intake | PARTIAL | Dropbox metadata-only worker and fixture tests; binary acquisition and general visual runtime not implemented |
 | Model inference | NOT RUN | Not implemented |
 | Dataset annotation/training | NOT RUN | Not implemented |
 | Android gallery integration | NOT RUN | Not implemented |
-| Benchmarks and CI | NOT RUN | No test evidence yet |
+| Benchmarks and CI | PARTIAL | Exact-head CI for metadata intake is required on PR #280; VIA model/performance benchmarks NOT RUN |
 
 ## Current blockers
 
@@ -29,4 +29,20 @@
 
 ## Next action
 
-Implement P1 media intake with TDD on a follow-up branch after this architecture foundation is reviewed and merged.
+Complete the next bounded VIA milestone with TDD: revision-pinned local binary acquisition, streaming SHA-256, quotas, resume/retry safety and source-revision checks. Keep OCR/VLM/ASR and knowledge-graph promotion as separate, independently gated milestones.
+
+
+## Additive status correction — Dropbox metadata intake
+
+| Work item | Status | Evidence / limitation |
+|---|---|---|
+| Metadata-only Dropbox API adapter | IMPLEMENTED | `runtime/ekta_runtime/dropbox_intake.py` |
+| Resumable pagination and private SQLite/JSONL | IMPLEMENTED | Fixture tests in `tests/test_via_dropbox_intake.py` |
+| Manifest schema validation | IMPLEMENTED | `tests/test_via_dropbox_schema.py` and CI |
+| Live Dropbox account scan | NOT RUN | Requires user-authorized local OAuth |
+| Binary acquisition / content hashing | NOT IMPLEMENTED | Separate TDD milestone |
+| OCR / VLM / ASR / video extraction | NOT RUN | No modality processing claimed |
+| VIA knowledge graph promotion | NOT RUN | Requires evidence-linked extraction and human review |
+| Backup/restore and retention qualification | NOT RUN | Required before any deletion eligibility |
+
+This is a bounded metadata-intake milestone, not completion of the full VIA media-processing pipeline. See [Dropbox operational handoff](docs/dropbox-intake/OPERATIONAL_HANDOFF.md).

@@ -62,6 +62,18 @@ The initial phone integration must use Android's system picker or explicit share
 
 ## Current evidence
 
-Architecture and contract files are being staged on a feature branch. Runtime implementation, model execution, Android gallery integration, training, benchmarks, provider connectivity and security testing are NOT RUN.
+Architecture and contracts are present. A separate Dropbox metadata-only intake adapter is implemented and tested as a scoped VIA source adapter; it does not constitute a general visual-processing runtime. General image/video inference, model execution, Android gallery integration, training, performance benchmarks, provider connectivity and end-to-end security qualification remain NOT RUN.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [REQUIREMENTS.md](REQUIREMENTS.md), [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md), [ROADMAP.md](ROADMAP.md), [STATUS.md](STATUS.md), and [schemas/](schemas/).
+
+
+## Dropbox knowledge intake workstream
+
+A scoped Dropbox metadata-intake adapter is implemented as an additive VIA source adapter. It does not create a second taxonomy, graph, provenance authority or media archive, and it does not download file bytes.
+
+- [Operational handoff](docs/dropbox-intake/OPERATIONAL_HANDOFF.md) — architecture, evidence, blockers and next milestones.
+- [Termux runbook (Persian)](docs/dropbox-intake/TERMUX_RUNBOOK_FA.md) — local OAuth and safe inventory commands.
+- [Dropbox intake specification](ingestion/dropbox/DROPBOX_INTAKE_SPEC.md) — lifecycle, privacy, evidence and retention gates.
+- Runtime: `runtime/ekta_runtime/dropbox_intake.py`.
+
+**Current boundary:** metadata worker and fixture tests implemented; live account scan NOT RUN; binary acquisition, modality extraction, indexing and human-reviewed knowledge promotion NOT IMPLEMENTED / NOT RUN. Private inventories and media remain outside public Git.
