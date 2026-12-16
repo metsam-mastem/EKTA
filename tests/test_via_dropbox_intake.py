@@ -33,8 +33,8 @@ class FakeDropboxAPI:
                 ".tag": "file",
                 "id": "id:image-001",
                 "name": "photo.jpg",
-                "path_display": "/Camera Uploads/photo.jpg",
-                "path_lower": "/camera uploads/photo.jpg",
+                "path_display": "/sample-media/photo.jpg",
+                "path_lower": "/sample-media/photo.jpg",
                 "size": 1234,
                 "rev": "rev-a",
                 "client_modified": "2026-12-15T10:00:00Z",
@@ -52,8 +52,8 @@ class FakeDropboxAPI:
                 ".tag": "file",
                 "id": "id:video-002",
                 "name": "clip.mp4",
-                "path_display": "/Camera Uploads/clip.mp4",
-                "path_lower": "/camera uploads/clip.mp4",
+                "path_display": "/sample-media/clip.mp4",
+                "path_lower": "/sample-media/clip.mp4",
                 "size": 9876,
                 "rev": "rev-b",
             }],
@@ -76,8 +76,8 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
             ".tag": "file",
             "id": "id:image-001",
             "name": "photo.jpg",
-            "path_display": "/Camera Uploads/photo.jpg",
-            "path_lower": "/camera uploads/photo.jpg",
+            "path_display": "/sample-media/photo.jpg",
+            "path_lower": "/sample-media/photo.jpg",
             "size": 1234,
             "rev": "rev-a",
         }, "2026-12-15T10:00:00Z")
@@ -90,9 +90,9 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
         record = normalize_entry({
             ".tag": "folder",
             "id": "id:folder-001",
-            "name": "Camera Uploads",
-            "path_display": "/Camera Uploads",
-            "path_lower": "/camera uploads",
+            "name": "sample-media",
+            "path_display": "/sample-media",
+            "path_lower": "/sample-media",
         }, "2026-12-15T10:00:00Z")
         self.assertEqual(list(self.validator.iter_errors(record)), [])
         self.assertEqual(record["object_type"], "unknown")
@@ -159,7 +159,7 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
             count = export_jsonl(db, output)
             self.assertEqual(count, 2)
             records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
-            self.assertIn("/Camera Uploads/photo.jpg", [record["source"]["path_display"] for record in records])
+            self.assertIn("/sample-media/photo.jpg", [record["source"]["path_display"] for record in records])
         finally:
             output.unlink(missing_ok=True)
             db.close()
