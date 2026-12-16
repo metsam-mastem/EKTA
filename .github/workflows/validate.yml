@@ -48,6 +48,8 @@ jobs:
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Validate documentation
         run: python tools/validate_docs.py
+      - name: Validate VIA Dropbox intake schema
+        run: python -m unittest tests.test_via_dropbox_schema -v
       - name: Validate TSPA visual assets and structured catalogue
         run: python tools/tspa/validate_tspa_assets.py
       - name: Validate PowerBox P30 repository assets (not hardware safety)
