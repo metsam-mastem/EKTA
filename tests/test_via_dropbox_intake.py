@@ -125,6 +125,31 @@ class DropboxIntakeWorkerTests(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_database_symlink_is_rejected_without_touching_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "target.sqlite3"
+            target.write_text("sentinel", encoding="utf-8")
+            link = Path(directory) / "private.sqlite3"
+            link.symlink_to(target)
+            with self.assertRaises(ValueError):
+                open_store(link)
+            self.assertEqual(target.read_text(encoding="utf-8"), "sentinel")
+
+    def test_export_temp_symlink_is_rejected_without_touching_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "target.jsonl"
+            target.write_text("sentinel", encoding="utf-8")
+            output = Path(directory) / "manifest.jsonl"
+            temp = output.with_suffix(output.suffix + ".tmp")
+            temp.symlink_to(target)
+            db = open_store(Path(":memory:"))
+            try:
+                with self.assertRaises(ValueError):
+                    export_jsonl(db, output)
+                self.assertEqual(target.read_text(encoding="utf-8"), "sentinel")
+            finally:
+                db.close()
+
     def test_manifest_export_is_jsonl_and_private_path_is_not_normalized_away(self):
         api = FakeDropboxAPI()
         db = open_store(Path(":memory:"))
