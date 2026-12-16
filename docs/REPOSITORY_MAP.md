@@ -276,3 +276,11 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/AI_BUSINESS_ECOSYSTEM/` — product blueprint, target architecture, open-source candidate stack, security/governance, commercial hypotheses, source register and conversation handoff.
 - Reuses Agent Ecosystem, Plugin Orchestration, Knowledge Intelligence and EKTA Studio/UWIA; does not introduce a parallel agent runtime, plugin registry, workflow engine, knowledge store or permission authority.
 - **Maturity:** researched/proposed documentation package. SaaS portal, tenant control plane, business connectors, billing, production RAG and autonomous execution are not implemented or validated by this deposit.
+
+
+## EMEW — Android Engineering Workstation
+
+- `docs/EMEW/` — product definition, requirements, architecture, integration contract, UI/UX design system, source acquisition policy, source register and intake checklist.
+- `projects/emew-android-workstation/` — reserved native Android application implementation; current content is design tokens, screen catalog and implementation handoff only.
+- EMEW is a separate Android application product. It reuses JARYAN Android Forge for project scaffolding/build orchestration and existing EKTA Runtime, SOURCE, Plugin Orchestration, Agent Ecosystem and Knowledge Intelligence authorities.
+- **Maturity:** proposed design foundation. No Android application source, Gradle build, APK, vendored dependency or on-device validation is included in this deposit.
