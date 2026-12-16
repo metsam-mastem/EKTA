@@ -1491,6 +1491,1063 @@
         "EKTA:taxonomy/domains.yml",
         "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
       ]
+    },
+    {
+      "id": "parseh:concept/meaning",
+      "preferred_label_fa": "معنا",
+      "preferred_label_en": "meaning",
+      "family": "semantics",
+      "definition": "محتوای دلالی یا تفسیری که به یک صورت، نشانه یا کنش نسبت داده می‌شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/co-bond",
+      "preferred_label_fa": "هم‌بند",
+      "preferred_label_en": "co-bond",
+      "family": "materials-science",
+      "definition": "ترکیب زمینه‌وابسته برای پیونددهنده یا موجودیت‌های هم‌بسته؛ کاربرد مکانیکی، شیمیایی، ریاضی و زبانی باید تفکیک شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/material",
+      "preferred_label_fa": "ماده",
+      "preferred_label_en": "material",
+      "family": "materials-manufacturing",
+      "definition": "آنچه دارای ویژگی‌های فیزیکی یا شیمیایی است و در ساخت، پردازش یا مطالعه به‌کار می‌رود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/construction-material",
+      "preferred_label_fa": "مصالح",
+      "preferred_label_en": "construction material",
+      "family": "construction",
+      "definition": "مواد انتخاب‌شده برای ساخت یا تعمیر اجزای بنا و سازه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/component",
+      "preferred_label_fa": "جزء/مؤلفه",
+      "preferred_label_en": "component",
+      "family": "systems-engineering",
+      "definition": "واحد قابل شناسایی از یک سامانه که نقش یا رابط مشخصی دارد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/subassembly",
+      "preferred_label_fa": "زیرمجموعه مونتاژی",
+      "preferred_label_en": "subassembly",
+      "family": "manufacturing",
+      "definition": "مجموعه‌ای از اجزا که پیش از ادغام در محصول نهایی به‌صورت یک واحد مونتاژ می‌شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/frame",
+      "preferred_label_fa": "قاب",
+      "preferred_label_en": "frame",
+      "family": "construction",
+      "definition": "ساختار نگهدارنده یا مرجع هندسی که اجزا را در موقعیت مشخص نگه می‌دارد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/skeleton",
+      "preferred_label_fa": "اسکلت",
+      "preferred_label_en": "skeleton",
+      "family": "construction",
+      "definition": "چارچوب باربر اصلی که بارها را به تکیه‌گاه‌ها منتقل می‌کند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/load",
+      "preferred_label_fa": "بار",
+      "preferred_label_en": "load",
+      "family": "mechanical-engineering",
+      "definition": "نیرو یا اثر اعمال‌شده بر یک جزء یا سازه، با مقدار، جهت و محل اثر مشخص.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/load-path",
+      "preferred_label_fa": "مسیر انتقال بار",
+      "preferred_label_en": "load path",
+      "family": "mechanical-engineering",
+      "definition": "مسیر پیوسته انتقال بار از محل اعمال تا تکیه‌گاه یا زمین.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/axis",
+      "preferred_label_fa": "محور",
+      "preferred_label_en": "axis",
+      "family": "geometry",
+      "definition": "خط مرجع جهت‌دار برای تعیین موقعیت، تقارن یا حرکت.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/alignment",
+      "preferred_label_fa": "هم‌راستاسازی",
+      "preferred_label_en": "alignment",
+      "family": "measurement",
+      "definition": "قرارگیری اجزا یا محورهای مرجع در راستا و موقعیت موردنظر.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/perpendicularity",
+      "preferred_label_fa": "عمودبودگی",
+      "preferred_label_en": "perpendicularity",
+      "family": "geometry",
+      "definition": "رابطه زاویه‌ای ۹۰ درجه میان دو خط، سطح یا محور در چارچوب تعریف‌شده.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/dimension",
+      "preferred_label_fa": "بُعد/اندازه",
+      "preferred_label_en": "dimension",
+      "family": "geometry",
+      "definition": "ویژگی اندازه‌پذیر مانند طول، عرض، ارتفاع یا زاویه؛ در مدل ریاضی نیز تعداد درجات مستقل.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/coordinate-frame",
+      "preferred_label_fa": "دستگاه مختصات",
+      "preferred_label_en": "coordinate frame",
+      "family": "geometry",
+      "definition": "چارچوبی از مبدأ، محور و جهت برای توصیف موقعیت و جهت.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/data",
+      "preferred_label_fa": "داده",
+      "preferred_label_en": "data",
+      "family": "data-engineering",
+      "definition": "بازنمایی نمادین یا اندازه‌گیری‌شده از واقعیت، رویداد یا وضعیت؛ به‌تنهایی لزوماً معنا یا دانش نیست.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/information",
+      "preferred_label_fa": "اطلاعات",
+      "preferred_label_en": "information",
+      "family": "information-systems",
+      "definition": "داده‌ای که در بافت و با ساختار مشخص برای پاسخ به پرسش یا کاهش ابهام تفسیر شده است.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/content",
+      "preferred_label_fa": "محتوا",
+      "preferred_label_en": "content",
+      "family": "knowledge-management",
+      "definition": "ماده معنایی یا رسانه‌ای قابل ارائه، ذخیره، انتقال یا پردازش.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/knowledge",
+      "preferred_label_fa": "دانش",
+      "preferred_label_en": "knowledge",
+      "family": "epistemology",
+      "definition": "مجموعه‌ای سازمان‌یافته از باورها، مدل‌ها، مهارت‌ها و گزاره‌های توجیه‌شده در یک زمینه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/wisdom",
+      "preferred_label_fa": "خرد/حکمت",
+      "preferred_label_en": "wisdom",
+      "family": "epistemology",
+      "definition": "توان داوری و کاربرد سنجیده دانش در شرایط پیچیده با توجه به پیامدها و ارزش‌ها.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/communication",
+      "preferred_label_fa": "ارتباطات",
+      "preferred_label_en": "communication",
+      "family": "information-systems",
+      "definition": "فرایند انتقال و تفسیر پیام یا سیگنال میان فرستنده، گیرنده و بستر ارتباطی.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/semantics",
+      "preferred_label_fa": "معناشناسی",
+      "preferred_label_en": "semantics",
+      "family": "linguistics",
+      "definition": "مطالعه نظام‌مند معنا در زبان‌ها، نشانه‌ها یا بازنمایی‌های صوری.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/ontology",
+      "preferred_label_fa": "هستی‌شناسی",
+      "preferred_label_en": "ontology",
+      "family": "philosophy",
+      "definition": "شاخه فلسفه درباره بودن و موجودیت؛ در مهندسی دانش، مدل صوری انواع موجودیت و روابط.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/epistemology",
+      "preferred_label_fa": "معرفت‌شناسی",
+      "preferred_label_en": "epistemology",
+      "family": "philosophy",
+      "definition": "مطالعه ماهیت، منابع، حدود و توجیه معرفت و باور.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/logic",
+      "preferred_label_fa": "منطق",
+      "preferred_label_en": "logic",
+      "family": "formal-sciences",
+      "definition": "مطالعه صورت‌های استدلال معتبر و رابطه میان مقدمات و نتیجه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/method",
+      "preferred_label_fa": "روش",
+      "preferred_label_en": "method",
+      "family": "methodology",
+      "definition": "رویه‌ای نظام‌مند برای انجام پژوهش، حل مسئله یا اجرای فعالیت.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/process",
+      "preferred_label_fa": "فرایند",
+      "preferred_label_en": "process",
+      "family": "workflow-process-engineering",
+      "definition": "مجموعه‌ای از فعالیت‌ها و تبدیل‌های مرتبط که ورودی را به خروجی یا وضعیت تازه می‌رسانند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/workflow",
+      "preferred_label_fa": "گردش‌کار",
+      "preferred_label_en": "workflow",
+      "family": "workflow-process-engineering",
+      "definition": "توالی فعالیت‌ها، تصمیم‌ها و انتقال مسئولیت برای تکمیل یک کار.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/architecture",
+      "preferred_label_fa": "معماری",
+      "preferred_label_en": "architecture",
+      "family": "systems-engineering",
+      "definition": "ساختار سطح‌بالا، اجزا، رابط‌ها، اصول و تصمیم‌های سازمان‌دهنده یک سامانه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/design",
+      "preferred_label_fa": "طراحی",
+      "preferred_label_en": "design",
+      "family": "product-project-engineering",
+      "definition": "فرایند تعریف راه‌حل و مشخص‌کردن ساختار، رفتار، ویژگی‌ها و محدودیت‌های آن.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/engineering",
+      "preferred_label_fa": "مهندسی",
+      "preferred_label_en": "engineering",
+      "family": "systems-engineering",
+      "definition": "کاربرد دانش علمی، ریاضی و تجربی برای طراحی، ساخت، ارزیابی و نگهداری راه‌حل‌های عملی.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/graph",
+      "preferred_label_fa": "گراف",
+      "preferred_label_en": "graph",
+      "family": "computer-science",
+      "definition": "ساختار ریاضی متشکل از رأس‌ها و یال‌ها که رابطه میان موجودیت‌ها را مدل می‌کند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/node",
+      "preferred_label_fa": "گره/رأس",
+      "preferred_label_en": "node",
+      "family": "computer-science",
+      "definition": "موجودیت یا نقطه‌ای در گراف؛ در شبکه‌های فنی ممکن است دستگاه یا نقطه اتصال باشد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/edge",
+      "preferred_label_fa": "یال/پیوند",
+      "preferred_label_en": "edge",
+      "family": "computer-science",
+      "definition": "رابطه‌ای میان دو رأس در گراف که می‌تواند جهت‌دار، وزن‌دار و نوع‌دار باشد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/network",
+      "preferred_label_fa": "شبکه",
+      "preferred_label_en": "network",
+      "family": "networking-telecommunications",
+      "definition": "مجموعه گره‌ها و پیوندها که تبادل، دسترسی یا تعامل میان آن‌ها را ممکن می‌کند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/vector",
+      "preferred_label_fa": "بردار",
+      "preferred_label_en": "vector",
+      "family": "mathematics",
+      "definition": "شیء ریاضی دارای اندازه و جهت یا عضو فضای برداری؛ در یادگیری ماشین ممکن است نمایش عددی ویژگی‌ها باشد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/function",
+      "preferred_label_fa": "تابع",
+      "preferred_label_en": "function",
+      "family": "mathematics",
+      "definition": "نگاشتی که به هر عضو دامنه دقیقاً یک عضو از هم‌دامنه نسبت می‌دهد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/model",
+      "preferred_label_fa": "مدل",
+      "preferred_label_en": "model",
+      "family": "systems-engineering",
+      "definition": "بازنمایی گزینشی از یک سامانه یا پدیده برای تحلیل، پیش‌بینی، طراحی یا ارتباط.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/schema",
+      "preferred_label_fa": "شِما/طرح‌واره",
+      "preferred_label_en": "schema",
+      "family": "data-engineering",
+      "definition": "تعریف ساختار، انواع، قیود و روابط مجاز برای داده یا سند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/database",
+      "preferred_label_fa": "پایگاه داده",
+      "preferred_label_en": "database",
+      "family": "data-engineering",
+      "definition": "مجموعه سازمان‌یافته داده همراه با سازوکار ذخیره، بازیابی، کنترل و مدیریت.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/registry",
+      "preferred_label_fa": "رجیستری/ثبت‌گاه",
+      "preferred_label_en": "registry",
+      "family": "knowledge-management",
+      "definition": "فهرست کنترل‌شده و نسخه‌پذیر از موجودیت‌های ثبت‌شده با شناسه و قواعد حاکم.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/audit",
+      "preferred_label_fa": "ممیزی",
+      "preferred_label_en": "audit",
+      "family": "quality-engineering",
+      "definition": "بررسی نظام‌مند و مستند شواهد در برابر معیارها و الزامات مشخص.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/cleaning",
+      "preferred_label_fa": "پاکسازی",
+      "preferred_label_en": "cleaning",
+      "family": "quality-engineering",
+      "definition": "حذف آلودگی یا داده‌های نامعتبر بر اساس روش و معیار تعریف‌شده.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/contamination",
+      "preferred_label_fa": "آلودگی",
+      "preferred_label_en": "contamination",
+      "family": "materials-science",
+      "definition": "وجود ماده یا داده ناخواسته که ویژگی یا قابلیت استفاده را تغییر دهد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/impurity",
+      "preferred_label_fa": "ناخالصی",
+      "preferred_label_en": "impurity",
+      "family": "materials-science",
+      "definition": "جزء ناخواسته در ماده یا نمونه نسبت به ترکیب یا خلوص هدف.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/surface",
+      "preferred_label_fa": "سطح",
+      "preferred_label_en": "surface",
+      "family": "geometry",
+      "definition": "مرز دوبعدی یا پوسته یک جسم که ویژگی‌های هندسی و فیزیکی دارد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/roughness",
+      "preferred_label_fa": "زبری",
+      "preferred_label_en": "roughness",
+      "family": "materials-manufacturing",
+      "definition": "ویژگی ریزناهمواری سطح که با روش و مقیاس مشخص اندازه‌گیری یا توصیف می‌شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/wavelength",
+      "preferred_label_fa": "طول موج",
+      "preferred_label_en": "wavelength",
+      "family": "optics",
+      "definition": "فاصله مکانی متناظر با یک دوره موج در راستای انتشار.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/spectrum",
+      "preferred_label_fa": "طیف",
+      "preferred_label_en": "spectrum",
+      "family": "optics",
+      "definition": "توزیع شدت یا توان بر حسب طول موج، فرکانس یا متغیر طیفی دیگر.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/radiation",
+      "preferred_label_fa": "تابش",
+      "preferred_label_en": "radiation",
+      "family": "physics",
+      "definition": "انتقال انرژی به‌صورت موج یا ذره از منبع به محیط.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/emission",
+      "preferred_label_fa": "گسیل",
+      "preferred_label_en": "emission",
+      "family": "optics",
+      "definition": "تولید و خروج تابش یا ذره از یک سامانه یا ماده.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/color",
+      "preferred_label_fa": "رنگ",
+      "preferred_label_en": "color",
+      "family": "optics",
+      "definition": "ویژگی ادراکی ناشی از طیف نور، پاسخ بینایی و شرایط مشاهده.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/brightness",
+      "preferred_label_fa": "روشنایی/درخشندگی ادراکی",
+      "preferred_label_en": "brightness",
+      "family": "optics",
+      "definition": "ویژگی ادراکی شدت نور؛ باید از کمیت‌های فیزیکی مانند luminance تفکیک شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/reflectance",
+      "preferred_label_fa": "بازتابندگی",
+      "preferred_label_en": "reflectance",
+      "family": "optics",
+      "definition": "نسبت تابش بازتاب‌شده به تابش فرودی تحت شرایط طیفی و هندسی معین.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/safety-hazard",
+      "preferred_label_fa": "خطر ایمنی",
+      "preferred_label_en": "safety hazard",
+      "family": "safety-reliability",
+      "definition": "منبع یا وضعیت بالقوه‌ای که می‌تواند موجب آسیب یا زیان شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/threat",
+      "preferred_label_fa": "تهدید",
+      "preferred_label_en": "threat",
+      "family": "security-privacy",
+      "definition": "عامل یا رویدادی که می‌تواند از آسیب‌پذیری بهره ببرد و به دارایی یا سامانه آسیب بزند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/risk",
+      "preferred_label_fa": "ریسک",
+      "preferred_label_en": "risk",
+      "family": "safety-reliability",
+      "definition": "اثر عدم‌قطعیت بر اهداف؛ در کاربردهای ایمنی/امنیت با سناریو، احتمال و پیامد مدل می‌شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/access-control",
+      "preferred_label_fa": "کنترل دسترسی",
+      "preferred_label_en": "access control",
+      "family": "security-privacy",
+      "definition": "سیاست و سازوکار تعیین اینکه چه هویتی به کدام منبع و عملیات دسترسی دارد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/feedback-loop",
+      "preferred_label_fa": "حلقه بازخورد",
+      "preferred_label_en": "feedback loop",
+      "family": "control-automation",
+      "definition": "مسیر بسته‌ای که خروجی یا وضعیت سامانه را برای اصلاح ورودی یا کنترل دوباره به کار می‌گیرد.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/dashboard-widget",
+      "preferred_label_fa": "ویجت داشبورد",
+      "preferred_label_en": "dashboard widget",
+      "family": "human-factors-ux",
+      "definition": "جزء نمایشی محدود که یک شاخص، وضعیت یا عملیات را در داشبورد ارائه می‌کند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/kpi",
+      "preferred_label_fa": "شاخص کلیدی عملکرد",
+      "preferred_label_en": "KPI",
+      "family": "analytics",
+      "definition": "شاخصی که مستقیماً به هدف یا نتیجه مهم سازمان/سامانه متصل و با تعریف محاسبه مشخص می‌شود.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/data-lineage",
+      "preferred_label_fa": "تبار داده",
+      "preferred_label_en": "data lineage",
+      "family": "data-engineering",
+      "definition": "تاریخچه منابع، تبدیل‌ها و جریان‌هایی که داده را به شکل فعلی رسانده‌اند.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/version",
+      "preferred_label_fa": "نسخه",
+      "preferred_label_en": "version",
+      "family": "software-engineering",
+      "definition": "حالت مشخص و قابل ارجاع از یک آرتیفکت در یک نقطه از تاریخچه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/revision",
+      "preferred_label_fa": "بازنگری",
+      "preferred_label_en": "revision",
+      "family": "knowledge-management",
+      "definition": "تغییر ثبت‌شده در یک رکورد یا سند که تاریخچه و تفاوت آن قابل پیگیری است.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/requirement-traceability",
+      "preferred_label_fa": "ردیابی‌پذیری نیازمندی",
+      "preferred_label_en": "requirement traceability",
+      "family": "systems-engineering",
+      "definition": "قابلیت دنبال‌کردن نیازمندی از منشأ تا طراحی، پیاده‌سازی، آزمون و نتیجه.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
+    },
+    {
+      "id": "parseh:concept/standard",
+      "preferred_label_fa": "استاندارد",
+      "preferred_label_en": "standard",
+      "family": "documentation-standards-governance",
+      "definition": "سند یا مرجع هنجاری منتشرشده توسط نهاد مشخص با دامنه و نسخه معین.",
+      "record_type": "concept",
+      "status": "PROPOSED",
+      "confidence": "medium",
+      "scope_note": "تعریف عملیاتی اولیه؛ نیازمند تطبیق با منابع تخصصی و جلوگیری از هم‌پوشانی با رکوردهای canonical EKTA.",
+      "aliases": [],
+      "sources": [
+        "EKTA:taxonomy/domains.yml",
+        "EKTA:docs/KNOWLEDGE_LIBRARY/LEXICON.md"
+      ]
     }
-  ]
+  ],
+  "records_count": 159
 }
