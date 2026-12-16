@@ -156,3 +156,44 @@ This addendum supersedes the earlier open-PR and mainline-state snapshots above.
 2. Run its full exact-head validation after reconciliation; preserve metadata-only and private-data boundaries.
 3. Complete only with an authorized local Dropbox OAuth scan and human-reviewed evidence; do not claim those gates are done before execution.
 4. Continue remaining system-wide acceptance work: clean-machine offline install/restore, branch governance, route authorization and tenant-isolation evidence, repository coverage denominator, licensing/provenance review and hardware qualification.
+
+
+---
+
+## Execution addendum — VIA metadata intake merged — 2026-12-16
+
+This addendum supersedes earlier open-PR snapshots above. Historical entries remain for audit traceability.
+
+### Current PR reconciliation
+
+- PR #279 — continuity refresh — merged as `68ea87c03835388f08cae72d3377c9eaad1057c9`; exact-head EKTA validation run 4790 passed.
+- PR #280 — Dropbox metadata-only intake carried onto current main — merged as `bafabfaef8f4c6323fb323c9b4a578dcad77a805`.
+- PR #280 exact-head checks on `0fc8ccf3bece8ec648454ce9d8d03288e3399f73`: EKTA validation push run 4823 **PASS** and pull_request run 4824 **PASS**.
+- PR #241 — original stale Draft Dropbox branch — closed as superseded after all 11 changed files and the scoped implementation were carried forward into #280. No work was discarded.
+- Open PR inventory after this reconciliation: **0 open PRs** (snapshot time). This is a point-in-time state, not a claim that all EKTA capabilities are complete.
+
+### VIA Dropbox metadata intake — merged scope
+
+- Metadata-only Dropbox API adapter, recursive cursor pagination, resumable local SQLite inventory, stable intake-local IDs, JSONL export, manifest schema, fixture tests, operational handoff and Persian Termux runbook are merged.
+- Local database/export permissions are restricted; symlink checks protect the database and temporary export path.
+- Public docs and fixtures no longer disclose private Dropbox folder names or account inventory counts.
+- Live Dropbox OAuth scan remains **NOT RUN**. No real user inventory or media was copied into Git.
+- Binary acquisition, streaming SHA-256, revision consistency, modality extraction (OCR/VLM/ASR/video), evidence-linked knowledge promotion, backup/restore and retention qualification remain separate future gates.
+- The worker is not a full VIA visual inference runtime.
+
+### Mainline validation
+
+- Current main at merge: `bafabfaef8f4c6323fb323c9b4a578dcad77a805`.
+- Post-merge EKTA validation run 4825 was **IN PROGRESS** at this snapshot; refresh its result before claiming mainline validation PASS.
+- Successful PR checks are not a substitute for live OAuth, offline install/restore, security qualification, browser/device smoke tests or physical hardware tests.
+
+### Next execution order
+
+1. Confirm post-merge mainline validation run 4825.
+2. Implement revision-safe, bounded, streaming local acquisition as a separate TDD milestone; first verify the Dropbox API's exact revision semantics before coding.
+3. Add mocked tests for changed revisions, interrupted streams, quotas, truncation, duplicate content, timeouts, path safety and atomic persistence.
+4. Only after code/tests are merged, run a user-authorized local OAuth scan; credentials and private manifests stay off-chat and out of Git.
+5. Add modality-specific extractors and evidence linkage as separately testable adapters.
+6. Promote only reviewed candidates into existing EKTA/VIA IDs, taxonomy and graph; preserve originals by default.
+
+No whole-project completion percentage is published without a complete SHA-bound acceptance denominator.
