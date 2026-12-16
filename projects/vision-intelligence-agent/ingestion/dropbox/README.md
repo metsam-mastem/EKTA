@@ -18,8 +18,9 @@ This is not a second media archive, source registry, taxonomy, knowledge graph o
 
 - DROPBOX_INTAKE_SPEC.md — processing, provenance, privacy, extraction and retention contract.
 - schemas/dropbox-source-object.schema.json — private intake-manifest record schema.
-- runtime/ekta_runtime/dropbox_intake.py — resumable metadata-only Dropbox inventory worker.
-- tests/test_via_dropbox_intake.py — fixture tests for schema conformity, pagination resume and private JSONL export.
+- [Runtime worker](../../../../runtime/ekta_runtime/dropbox_intake.py) — resumable metadata-only Dropbox inventory worker.
+- [Worker tests](../../../../tests/test_via_dropbox_intake.py) — fixture tests for schema conformity, pagination resume and private JSONL export.
+- [Schema tests](../../../../tests/test_via_dropbox_schema.py) — manifest contract tests.
 
 ## Storage boundary
 
@@ -27,7 +28,7 @@ Original bytes, personal filenames, EXIF, OCR/transcripts, per-file inventory an
 
 ## Implementation status
 
-The metadata-only local inventory worker, manifest schema and fixture tests are implemented on the feature branch. CI validation is pending after the latest runtime correction. Live Dropbox access, binary acquisition, media extractors, search index, visual/audio analysis and deletion gate remain NOT RUN or NOT IMPLEMENTED.
+The metadata-only local inventory worker, manifest schema and fixture tests are implemented on the feature branch. Exact-head CI is pending for current-main PR #280; do not treat the older Draft #241 run as validation of the current branch. Live Dropbox access, binary acquisition, media extractors, search index, visual/audio analysis and deletion gate remain NOT RUN or NOT IMPLEMENTED.
 
 ## Local inventory worker
 
