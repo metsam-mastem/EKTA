@@ -7,6 +7,8 @@ on:
       - "SOURCE/compute-atlas/curated-repository-set.json"
       - "SOURCE/scripts/tests/test_source_fetcher.py"
       - ".github/workflows/source-acquisition-full.yml"
+      - "SOURCE/scripts/source_fetcher.py"
+      - "SOURCE/scripts/tests/test_source_fetcher.py"
   workflow_dispatch:
 
 permissions:
