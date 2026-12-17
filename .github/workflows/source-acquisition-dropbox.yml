@@ -8,7 +8,7 @@ on:
         description: Curated source profile
         required: true
         default: core
-        options: [core, creative, engineering, ai, simulation, hardware, all]
+        options: [core, creative, engineering, ai, simulation, hardware, large, all]
       max_repos:
         type: choice
         description: Maximum repositories in this batch
@@ -26,13 +26,13 @@ on:
         description: Total source archive budget in MiB
         required: true
         default: "1024"
-        options: ["256", "512", "1024", "2048"]
+        options: ["256", "512", "1024", "2048", "4096", "8192"]
       max_repo_mb:
         type: choice
         description: Per-repository size cap in MiB
         required: true
         default: "300"
-        options: ["100", "200", "300", "500"]
+        options: ["100", "200", "300", "500", "1024", "2048", "4096", "8192"]
       dry_run:
         type: boolean
         description: Resolve metadata only; no source archive downloads
