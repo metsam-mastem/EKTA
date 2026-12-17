@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "purpose": "Audited reuse-first source allowlist. Source snapshots only; package dependencies, binaries, model weights, datasets and documentation use separate acquisition manifests.",
   "source_inventory": "SOURCE/compute-atlas/repository-set.json",
   "audit_report": "SOURCE/compute-atlas/REPOSITORY_AUDIT_2026-12-17.md",
@@ -102,6 +102,9 @@
     "large": [
       "freecad",
       "kicad-source-mirror"
+    ],
+    "special": [
+      "ardour"
     ]
   },
   "repositories": [
@@ -180,7 +183,8 @@
       "id": "ardour",
       "repo": "Ardour/ardour",
       "profiles": [
-        "creative"
+        "creative",
+        "special"
       ],
       "tier": "P0",
       "review": "AUDITED_KEEP",
@@ -188,7 +192,13 @@
       "commit": "2bc002fd6aa57359b237d73250e69802fdb7dd3c",
       "github_size_kb": 309010,
       "license_spdx": "NOASSERTION",
-      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED",
+      "acquisition_mode": "GIT_WORKTREE",
+      "required_paths": [
+        "libs/ardour",
+        "gtk2_ardour",
+        "wscript"
+      ]
     },
     {
       "id": "blender",
