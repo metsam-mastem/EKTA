@@ -78,7 +78,7 @@ jobs:
           assert manifest["package_id"] == "org.ekta.emew"
           assert manifest["android"]["min_sdk"] <= manifest["android"]["target_sdk"]
           assert manifest["android"]["compile_sdk"] >= 37
-assert manifest["android"].get("compile_sdk_minor", 0) >= 1
+          assert manifest["android"].get("compile_sdk_minor", 0) >= 1
           assert manifest["toolchain"]["java"] == "17"
           print("EMEW manifest contract: PASS")
           PY
