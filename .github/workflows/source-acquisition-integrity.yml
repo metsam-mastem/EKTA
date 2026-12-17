@@ -1,0 +1,184 @@
+name: EKTA source archive integrity and acquisition ledger
+
+on:
+  workflow_run:
+    workflows: ["EKTA remaining curated source batches"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: ekta-source-integrity-ledger
+  cancel-in-progress: false
+
+jobs:
+  verify-and-record:
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Download initial bulk artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*-50033242623
+          run-id: 50033242623
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/initial
+
+      - name: Download remaining bulk artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/remainder
+
+      - name: Download corrected Ardour artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-ardour-source-*
+          run-id: 50034882788
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/special
+
+      - name: Verify all source archives and create ledger
+        run: |
+          python - <<'PY'
+          import hashlib, json, tarfile
+          from pathlib import Path
+
+          root=Path("artifacts")
+          curated=json.loads(Path("SOURCE/compute-atlas/curated-repository-set.json").read_text(encoding="utf-8"))
+          expected={x["id"]:x for x in curated["repositories"]}
+          valid={}
+          rejected=[]
+          batch_summaries=[]
+
+          def sha256(path):
+              h=hashlib.sha256()
+              with path.open("rb") as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b""):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          for manifest_path in root.rglob("manifest.json"):
+              if manifest_path.parent.name!="SOURCE_ACQUISITION":
+                  continue
+              manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+              results=manifest.get("results",[])
+              batch_valid=0
+              batch_bytes=0
+              for item in results:
+                  repo=item.get("repo","")
+                  rid=item.get("id","")
+                  if rid not in expected:
+                      rejected.append({"id":rid,"repo":repo,"reason":"NOT_IN_CURATED_ALLOWLIST"})
+                      continue
+                  # The first GitHub archive for Ardour was only a 588-byte README placeholder.
+                  if repo=="Ardour/ardour" and item.get("acquisition_mode")!="GIT_WORKTREE":
+                      rejected.append({"id":rid,"repo":repo,"reason":"EXPORT_IGNORED_PLACEHOLDER_ARCHIVE"})
+                      continue
+                  if item.get("status")!="DOWNLOADED":
+                      rejected.append({"id":rid,"repo":repo,"reason":"STATUS_"+str(item.get("status"))})
+                      continue
+                  archive=manifest_path.parent/item["archive"]
+                  if not archive.is_file():
+                      rejected.append({"id":rid,"repo":repo,"reason":"ARCHIVE_MISSING"})
+                      continue
+                  digest=sha256(archive)
+                  if digest!=item.get("sha256"):
+                      rejected.append({"id":rid,"repo":repo,"reason":"SHA256_MISMATCH"})
+                      continue
+                  try:
+                      with tarfile.open(archive,"r:gz") as tf:
+                          members=tf.getmembers()
+                          files=[m for m in members if m.isfile()]
+                          if not files:
+                              raise ValueError("archive has no files")
+                          if len(files)<2 and item.get("acquisition_mode")!="GIT_WORKTREE":
+                              raise ValueError("archive appears to be a placeholder")
+                          if item.get("acquisition_mode")=="GIT_WORKTREE":
+                              names=[m.name.replace("\\","/") for m in members]
+                              for required in expected[rid].get("required_paths",[]):
+                                  if not any(n.endswith("/"+required) or ("/"+required+"/") in n for n in names):
+                                      raise ValueError("missing required path: "+required)
+                  except Exception as exc:
+                      rejected.append({"id":rid,"repo":repo,"reason":"ARCHIVE_CONTENT_INVALID: "+str(exc)})
+                      continue
+                  if item.get("commit")!=expected[rid].get("commit"):
+                      rejected.append({"id":rid,"repo":repo,"reason":"COMMIT_PIN_MISMATCH"})
+                      continue
+                  if rid in valid:
+                      rejected.append({"id":rid,"repo":repo,"reason":"DUPLICATE_VALID_ARCHIVE"})
+                      continue
+                  valid[rid]={
+                      "id":rid,"repo":repo,"commit":item["commit"],
+                      "archive":str(archive),
+                      "archive_bytes":archive.stat().st_size,
+                      "source_bytes":item.get("bytes",archive.stat().st_size),
+                      "sha256":digest,
+                      "acquisition_mode":item.get("acquisition_mode","GITHUB_TARBALL"),
+                      "file_count":len(files),
+                      "storage":"GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+                      "retention_days":30
+                  }
+                  batch_valid+=1
+                  batch_bytes+=item.get("bytes",0)
+              batch_summaries.append({"manifest":str(manifest_path),"valid_count":batch_valid,"source_bytes":batch_bytes})
+
+          missing=sorted(set(expected)-set(valid))
+          total_source_bytes=sum(x["source_bytes"] for x in valid.values())
+          total_archive_bytes=sum(x["archive_bytes"] for x in valid.values())
+          ledger={
+              "schema_version":"1.0.0",
+              "generated_at":"2026-12-17",
+              "expected_repositories":len(expected),
+              "valid_repositories":len(valid),
+              "missing_ids":missing,
+              "rejected_entries":rejected,
+              "total_source_bytes":total_source_bytes,
+              "total_source_gib":round(total_source_bytes/(1024**3),3),
+              "total_archive_bytes":total_archive_bytes,
+              "storage":"GitHub Actions artifacts; temporary 30-day retention until Dropbox OAuth is configured",
+              "batches":batch_summaries,
+              "repositories":[valid[k] for k in sorted(valid)]
+          }
+          out=Path("SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json")
+          out.write_text(json.dumps(ledger,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:v for k,v in ledger.items() if k not in ("repositories","rejected_entries","batches")},indent=2))
+          if missing or rejected:
+              raise SystemExit(1)
+          PY
+
+      - name: Commit verified acquisition ledger
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data(source): record verified 50-repository acquisition ledger"
+            git push
+          fi
+
+      - name: Preserve verification report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-source-integrity-ledger-${{ github.run_id }}
+          path: SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json
+          if-no-files-found: warn
+          retention-days: 30
