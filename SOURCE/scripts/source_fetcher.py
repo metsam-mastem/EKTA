@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Bounded sequential GitHub archive downloader; never extracts or executes source."""
+import argparse,hashlib,json,os,re,sys,time,urllib.error,urllib.parse,urllib.request
+from datetime import datetime,timezone
+from pathlib import Path
+API="https://api.github.com"
+class AcquisitionError(RuntimeError): pass
+def now(): return datetime.now(timezone.utc).isoformat()
+def safe_id(s): return re.sub(r"[^A-Za-z0-9._-]+","_",s).strip("._-")
+def get_bytes(url,token=None,cap=None,timeout=60):
+ h={"User-Agent":"EKTA-SOURCE-Acquirer/1.0","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+ if token and url.startswith(API+"/"): h["Authorization"]="Bearer "+token
+ req=urllib.request.Request(url,headers=h)
+ for attempt in range(5):
+  try:
+   with urllib.request.urlopen(req,timeout=timeout) as res:
+    declared=res.headers.get("Content-Length")
+    if cap is not None and declared and int(declared)>cap: raise AcquisitionError("Content-Length exceeds cap")
+    data=bytearray()
+    while True:
+     chunk=res.read(1024*1024)
+     if not chunk: break
+     data.extend(chunk)
+     if cap is not None and len(data)>cap: raise AcquisitionError("stream exceeded cap")
+    return bytes(data)
+  except urllib.error.HTTPError as e:
+   if e.code not in (403,429) and e.code<500: raise AcquisitionError("HTTP "+str(e.code)) from e
+   retry=e.headers.get("Retry-After"); reset=e.headers.get("X-RateLimit-Reset")
+   delay=max(1,int(retry)) if retry else (max(1,int(reset)-int(time.time())+2) if reset and e.headers.get("X-RateLimit-Remaining")=="0" else min(60*2**attempt,900))
+   if attempt==4: raise AcquisitionError("rate/server retry budget exhausted") from e
+   time.sleep(delay)
+  except (urllib.error.URLError,TimeoutError) as e:
+   if attempt==4: raise AcquisitionError("network failure: "+str(e)) from e
+   time.sleep(min(3*2**attempt,30))
+ raise AcquisitionError("request failed")
+def get_json(url,token): return json.loads(get_bytes(url,token,8*1024*1024,45).decode("utf-8"))
+def load_registry(path):
+ d=json.loads(path.read_text(encoding="utf-8")); a=d.get("repositories")
+ if not isinstance(a,list): raise AcquisitionError("repositories array missing")
+ ids=[x.get("id") for x in a]; names=[x.get("repo") for x in a]
+ if len(ids)!=len(set(ids)) or len(names)!=len(set(names)): raise AcquisitionError("duplicate IDs/repositories")
+ for x in a:
+  if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",x.get("repo","")): raise AcquisitionError("invalid repo identifier")
+ return d
+def select(d,profile):
+ if profile=="all": a=d["repositories"]
+ else:
+  ids=set(d["profiles"].get(profile,[]))
+  if not ids: raise AcquisitionError("unknown/empty profile")
+  a=[x for x in d["repositories"] if x["id"] in ids]
+ return sorted(a,key=lambda x:(x.get("tier","P9"),x["repo"]))
+def acquire(x,out,token,cap,dry):
+ repo=x["repo"]; meta=get_json(API+"/repos/"+repo,token); lic=meta.get("license") or {}
+ r={"id":x["id"],"repo":repo,"html_url":meta.get("html_url"),"license_spdx":lic.get("spdx_id") or "NOASSERTION","license_name":lic.get("name"),"license_review":"REQUIRED","default_branch":meta.get("default_branch"),"github_size_kb":meta.get("size"),"pushed_at":meta.get("pushed_at"),"profiles":x.get("profiles",[]),"tier":x.get("tier"),"acquired_at":now()}
+ if meta.get("archived"): r["status"]="SKIPPED_ARCHIVED"; return r
+ if int(meta.get("size") or 0)>cap*1024: r["status"]="SKIPPED_REPOSITORY_SIZE"; return r
+ b=meta.get("default_branch")
+ if not b: r["status"]="FAILED_NO_DEFAULT_BRANCH"; return r
+ sha=get_json(API+"/repos/"+repo+"/commits/"+urllib.parse.quote(b,safe=""),token).get("sha")
+ if not sha or not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("could not resolve commit SHA")
+ r["commit"]=sha
+ if dry: r["status"]="DRY_RUN_METADATA_RESOLVED"; return r
+ raw=get_bytes(API+"/repos/"+repo+"/tarball/"+sha,token,cap*1024*1024,180)
+ digest=hashlib.sha256(raw).hexdigest(); name=safe_id(x["id"])+"-"+sha[:12]+".tar.gz"
+ dest=out/"repositories"/name; dest.parent.mkdir(parents=True,exist_ok=True)
+ tmp=dest.with_suffix(dest.suffix+".part"); tmp.write_bytes(raw); tmp.replace(dest)
+ r.update(status="DOWNLOADED",archive=str(dest.relative_to(out)),bytes=len(raw),sha256=digest)
+ return r
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--registry",type=Path,default=Path("SOURCE/compute-atlas/repository-set.json"))
+ p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","all"],default="core")
+ p.add_argument("--output",type=Path,default=Path.home()/".cache/ekta/source-acquisitions")
+ p.add_argument("--max-repos",type=int,default=10);p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
+ if not 1<=a.max_repos<=20:p.error("--max-repos must be 1..20")
+ if not 1<=a.max_total_mb<=8192 or not 1<=a.max_repo_mb<=2048:p.error("invalid size budget")
+ try:
+  d=load_registry(a.registry);chosen=select(d,a.profile)[:a.max_repos];out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+  token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN");results=[];total=0
+  for x in chosen:
+   try:
+    r=acquire(x,out,token,a.max_repo_mb,a.dry_run);n=int(r.get("bytes",0))
+    if total+n>a.max_total_mb*1024*1024:
+     if r.get("archive"):(out/r["archive"]).unlink(missing_ok=True)
+     r.update(status="SKIPPED_TOTAL_BUDGET");r.pop("archive",None);r.pop("bytes",None);r.pop("sha256",None)
+    else:total+=n
+    results.append(r);print(r["status"]+": "+x["repo"],flush=True)
+   except AcquisitionError as e:
+    results.append({"id":x["id"],"repo":x["repo"],"status":"FAILED","error":str(e)});print("FAILED "+x["repo"]+": "+str(e),file=sys.stderr)
+  manifest={"schema_version":"1.0.0","generated_at":now(),"profile":a.profile,"dry_run":a.dry_run,"limits":{"max_repos":a.max_repos,"max_total_mb":a.max_total_mb,"max_repo_mb":a.max_repo_mb,"parallel_downloads":1},"downloaded_bytes":total,"results":results}
+  (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+  (out/"LICENSE-REVIEW.md").write_text("# License review queue\n\nUpstream API metadata only; not legal approval.\n\n"+"\n".join("- "+x["status"]+" — "+x["repo"]+" — SPDX "+x.get("license_spdx","UNKNOWN")+"; review required." for x in results)+"\n",encoding="utf-8")
+  print("Manifest: "+str(out/"manifest.json")+"; bytes="+str(total))
+  return 0 if any(x["status"] in ("DOWNLOADED","DRY_RUN_METADATA_RESOLVED") for x in results) else 2
+ except (AcquisitionError,OSError,json.JSONDecodeError) as e: print("ERROR: "+str(e),file=sys.stderr);return 2
+if __name__=="__main__":raise SystemExit(main())
