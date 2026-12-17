@@ -2391,9 +2391,9 @@
     },
     {
       "id": "gmsh",
-      "name": "Gmsh",
+      "name": "Gmsh (official GitHub mirror)",
       "category": "simulation.mesh_generation",
-      "upstream_url": "https://github.com/live-clones/gmsh",
+      "upstream_url": "https://github.com/gmsh-project/gmsh",
       "version": null,
       "commit": null,
       "license": {
@@ -2412,7 +2412,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openfoam",
