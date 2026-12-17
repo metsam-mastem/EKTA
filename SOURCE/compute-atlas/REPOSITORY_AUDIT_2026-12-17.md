@@ -259,3 +259,17 @@ Correction implemented:
 - Regular GitHub tarballs are checked as gzip tar archives; malformed/empty archives fail.
 - A dedicated workflow `.github/workflows/source-acquisition-special.yml` was triggered automatically to acquire the correct Ardour source. Its final result must be read from its Actions run.
 - The Ardour entry in bulk batch 5 is INVALID and is superseded by the special workflow artifact.
+
+
+### 14.1 Special Ardour acquisition result
+
+<badge>PASS</badge> The dedicated Git worktree workflow completed.
+
+- Upstream commit: `2bc002fd6aa57359b237d73250e69802fdb7dd3c`
+- Captured source tree: 6,782 tar members.
+- Required source paths present: `libs/ardour`, `gtk2_ardour`, `wscript`.
+- Git metadata excluded from source archive.
+- Raw gzip archive: 23,506,063 bytes.
+- Zstandard archive: 23,318,501 bytes.
+- SHA-256: `cf1070211644ea49effd2a99b445bc14bfa597476a35b44e2d208621ba429845`
+- GitHub Actions artifact: `ekta-ardour-source-50034882788`, 44.5 MiB including evidence.
