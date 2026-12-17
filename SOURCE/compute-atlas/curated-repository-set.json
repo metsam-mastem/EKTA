@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.1.0",
+  "purpose": "Audited reuse-first source allowlist. Source snapshots only; package dependencies, binaries, model weights, datasets and documentation use separate acquisition manifests.",
+  "source_inventory": "SOURCE/compute-atlas/repository-set.json",
+  "audit_report": "SOURCE/compute-atlas/REPOSITORY_AUDIT_2026-12-17.md",
+  "review_date": "2026-12-17",
+  "limits": {
+    "max_repositories_per_run": 10,
+    "default_repositories_per_run": 5,
+    "default_total_mb": 1024,
+    "default_per_repo_mb": 300,
+    "parallel_downloads": 1
+  },
+  "profiles": {
+    "core": [
+      "blender",
+      "ffmpeg",
+      "freecad",
+      "godot",
+      "gstreamer",
+      "kicad-source-mirror",
+      "llama.cpp",
+      "onnxruntime",
+      "opencv",
+      "opentimelineio",
+      "openusd",
+      "pytorch"
+    ],
+    "creative": [
+      "ardour",
+      "blender",
+      "comfyui",
+      "diffusers",
+      "faust",
+      "ffmpeg",
+      "godot",
+      "gstreamer",
+      "kdenlive",
+      "mlt",
+      "opencolorio",
+      "openexr",
+      "openimageio",
+      "opentimelineio",
+      "whisper.cpp"
+    ],
+    "engineering": [
+      "cadquery",
+      "freecad",
+      "gmsh",
+      "kicad-source-mirror",
+      "mujoco",
+      "nextpnr",
+      "ngspice",
+      "numpy",
+      "opencascade",
+      "openfoam",
+      "openroad",
+      "openroad-flow",
+      "paraview",
+      "polars",
+      "scipy",
+      "sympy",
+      "verilator",
+      "yosys"
+    ],
+    "ai": [
+      "aider",
+      "comfyui",
+      "diffusers",
+      "duckdb",
+      "executorch",
+      "huggingface-hub",
+      "langgraph",
+      "llama.cpp",
+      "mcp-python-sdk",
+      "onnxruntime",
+      "piper",
+      "pydantic-ai",
+      "pytorch",
+      "qdrant",
+      "sentence-transformers",
+      "tesseract",
+      "transformers",
+      "whisper.cpp"
+    ],
+    "simulation": [
+      "gmsh",
+      "mujoco",
+      "openfoam",
+      "paraview"
+    ],
+    "hardware": [
+      "kicad-source-mirror",
+      "nextpnr",
+      "ngspice",
+      "openroad",
+      "openroad-flow",
+      "verilator",
+      "yocto-poky",
+      "yosys"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "opencolorio",
+      "repo": "AcademySoftwareFoundation/OpenColorIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "رنگ‌مدیریت و تبدیل فضای رنگ برای DCC/VFX"
+    },
+    {
+      "id": "openexr",
+      "repo": "AcademySoftwareFoundation/openexr",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "فرمت HDR چندلایه برای رندر و VFX"
+    },
+    {
+      "id": "openimageio",
+      "repo": "AcademySoftwareFoundation/OpenImageIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "خواندن و نوشتن فرمت‌های تصویر و texture"
+    },
+    {
+      "id": "opentimelineio",
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "مدل و تبادل timeline بین ابزارهای تدوین"
+    },
+    {
+      "id": "aider",
+      "repo": "Aider-AI/aider",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "عامل کدنویسی ترمینالی متصل به Git و مدل محلی"
+    },
+    {
+      "id": "ardour",
+      "repo": "Ardour/ardour",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "DAW ضبط، ویرایش و میکس چندترکه"
+    },
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور DCC مدل‌سازی، انیمیشن و رندر"
+    },
+    {
+      "id": "cadquery",
+      "repo": "CadQuery/cadquery",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "CAD پارامتریک script-first با Python"
+    },
+    {
+      "id": "comfyui",
+      "repo": "Comfy-Org/ComfyUI",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور node-graph برای workflowهای generative"
+    },
+    {
+      "id": "duckdb",
+      "repo": "duckdb/duckdb",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "دیتابیس تحلیلی embedded و SQL روی فایل"
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور codec، demux/mux و filter رسانه"
+    },
+    {
+      "id": "freecad",
+      "repo": "FreeCAD/FreeCAD",
+      "profiles": [
+        "core",
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "CAD پارامتریک و مدل‌سازی مهندسی"
+    },
+    {
+      "id": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "اجرای محلی مدل GGUF روی CPU/GPU و ARM"
+    },
+    {
+      "id": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "پیاده‌سازی C/C++ برای ASR محلی"
+    },
+    {
+      "id": "godot",
+      "repo": "godotengine/godot",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور بازی دوبعدی/سه‌بعدی"
+    },
+    {
+      "id": "mujoco",
+      "repo": "google-deepmind/mujoco",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز فیزیک و رباتیک"
+    },
+    {
+      "id": "faust",
+      "repo": "grame-cncm/faust",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "زبان و compiler برای DSP real-time"
+    },
+    {
+      "id": "gstreamer",
+      "repo": "GStreamer/gstreamer",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب pipeline رسانه و streaming"
+    },
+    {
+      "id": "diffusers",
+      "repo": "huggingface/diffusers",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه pipelineهای diffusion"
+    },
+    {
+      "id": "huggingface-hub",
+      "repo": "huggingface/huggingface_hub",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کلاینت دریافت و مدیریت مدل/dataset"
+    },
+    {
+      "id": "transformers",
+      "repo": "huggingface/transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه مدل‌های زبانی و tokenizerها"
+    },
+    {
+      "id": "kdenlive",
+      "repo": "KDE/kdenlive",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "NLE تدوین ویدئو مبتنی بر MLT"
+    },
+    {
+      "id": "kicad-source-mirror",
+      "repo": "KiCad/kicad-source-mirror",
+      "profiles": [
+        "core",
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سورس EDA شماتیک و PCB"
+    },
+    {
+      "id": "paraview",
+      "repo": "Kitware/ParaView",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "تحلیل و visualization داده‌های علمی و mesh"
+    },
+    {
+      "id": "langgraph",
+      "repo": "langchain-ai/langgraph",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "ارکستراسیون stateful و graph-based برای agent"
+    },
+    {
+      "id": "gmsh",
+      "repo": "live-clones/gmsh",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "مولد هندسه و mesh برای FEM/CFD"
+    },
+    {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "runtime اجرای مدل ONNX"
+    },
+    {
+      "id": "mlt",
+      "repo": "mltframework/mlt",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب multimedia/timeline و backend تدوین"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "repo": "modelcontextprotocol/python-sdk",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "SDK رسمی Python برای MCP server/client"
+    },
+    {
+      "id": "ngspice",
+      "repo": "ngspice/ngspice",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز SPICE مدار آنالوگ/مختلط"
+    },
+    {
+      "id": "numpy",
+      "repo": "numpy/numpy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "آرایه و محاسبات عددی Python"
+    },
+    {
+      "id": "opencascade",
+      "repo": "Open-Cascade-SAS/OCCT",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "هسته هندسه BREP/CAD"
+    },
+    {
+      "id": "opencv",
+      "repo": "opencv/opencv",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه بینایی ماشین و پردازش تصویر"
+    },
+    {
+      "id": "openfoam",
+      "repo": "OpenFOAM/OpenFOAM-dev",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب CFD و مکانیک سیالات محاسباتی"
+    },
+    {
+      "id": "openusd",
+      "repo": "PixarAnimationStudios/OpenUSD",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "استاندارد و ابزار scene interchange سه‌بعدی"
+    },
+    {
+      "id": "polars",
+      "repo": "pola-rs/polars",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "DataFrame engine سریع و lazy"
+    },
+    {
+      "id": "pydantic-ai",
+      "repo": "pydantic/pydantic-ai",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب type-safe برای agentها و ابزار مدل"
+    },
+    {
+      "id": "executorch",
+      "repo": "pytorch/executorch",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "runtime استقرار PyTorch روی edge/mobile"
+    },
+    {
+      "id": "pytorch",
+      "repo": "pytorch/pytorch",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب tensor، آموزش و اجرای مدل"
+    },
+    {
+      "id": "qdrant",
+      "repo": "qdrant/qdrant",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "پایگاه داده برداری قابل اجرای محلی"
+    },
+    {
+      "id": "piper",
+      "repo": "rhasspy/piper",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور TTS محلی و سبک"
+    },
+    {
+      "id": "scipy",
+      "repo": "scipy/scipy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "الگوریتم‌های علمی، optimization و sparse compute"
+    },
+    {
+      "id": "sympy",
+      "repo": "sympy/sympy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "محاسبات نمادین و جبر در Python"
+    },
+    {
+      "id": "tesseract",
+      "repo": "tesseract-ocr/tesseract",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "OCR متن‌باز مبتنی بر LSTM"
+    },
+    {
+      "id": "openroad",
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور طراحی فیزیکی RTL-to-GDS"
+    },
+    {
+      "id": "openroad-flow",
+      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "اسکریپت‌ها و flowهای مرجع OpenROAD"
+    },
+    {
+      "id": "sentence-transformers",
+      "repo": "UKPLab/sentence-transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "ساخت embedding و semantic similarity"
+    },
+    {
+      "id": "verilator",
+      "repo": "verilator/verilator",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز و lint سطح بالا برای RTL"
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سیستم ساخت توزیع Linux سفارشی embedded"
+    },
+    {
+      "id": "nextpnr",
+      "repo": "YosysHQ/nextpnr",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "Place-and-route برای FPGAهای پشتیبانی‌شده"
+    },
+    {
+      "id": "yosys",
+      "repo": "YosysHQ/yosys",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سنتز RTL و logic synthesis"
+    }
+  ]
+}
