@@ -13,7 +13,7 @@ KEEP does not mean legal approval, security approval, platform compatibility or 
 
 ## Acquisition workflow
 
-The GitHub Actions workflow now reads curated-repository-set.json by default. It runs bounded, sequential batches with a 1 GiB default transfer budget, a 300 MiB per-repository cap and a default batch size of five. Use dry_run first; this resolves metadata and immutable commit SHAs without downloading archives. Actual downloads must be limited to the curated registry.
+The GitHub Actions workflow now reads curated-repository-set.json by default. A separate push-triggered preflight workflow resolves metadata and commit SHAs for all 51 curated entries in sequential batches, without downloading source archives. It runs bounded, sequential batches with a 1 GiB default transfer budget, a 300 MiB per-repository cap and a default batch size of five. Use dry_run first; this resolves metadata and immutable commit SHAs without downloading archives. Actual downloads must be limited to the curated registry.
 
 For profile all with max_repos=10, offsets are 0, 10, 20, 30, 40 and 50. Domain profiles use the same zero-based offsets into their own sorted selection. A repository larger than the per-repository cap is skipped rather than partially accepted.
 
