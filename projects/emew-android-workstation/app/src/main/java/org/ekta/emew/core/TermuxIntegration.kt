@@ -26,6 +26,7 @@ object TermuxIntegration {
     private const val EXTRA_COMMAND_LABEL = "com.termux.RUN_COMMAND_COMMAND_LABEL"
     private const val EXTRA_COMMAND_DESCRIPTION = "com.termux.RUN_COMMAND_COMMAND_DESCRIPTION"
     private const val TERMUX_BASH = "/data/data/com.termux/files/usr/bin/bash"
+    private const val TERMUX_HOME = "/data/data/com.termux/files/home"
 
     fun isInstalled(context: Context): Boolean = try {
         context.packageManager.getPackageInfo(PACKAGE_NAME, 0)
