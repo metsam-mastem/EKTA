@@ -48,7 +48,7 @@ object TermuxIntegration {
                 setClassName(PACKAGE_NAME, SERVICE_NAME)
                 putExtra(EXTRA_COMMAND_PATH, termuxBash)
                 putExtra(EXTRA_ARGUMENTS, arrayOf("--login"))
-                putExtra(EXTRA_WORKDIR, "\$HOME")
+                putExtra(EXTRA_WORKDIR, termuxHome)
                 putExtra(EXTRA_BACKGROUND, false)
                 putExtra(EXTRA_SESSION_ACTION, "0")
                 putExtra(EXTRA_COMMAND_LABEL, "EMEW interactive terminal")
