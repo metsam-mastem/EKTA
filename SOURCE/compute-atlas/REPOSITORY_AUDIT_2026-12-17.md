@@ -247,3 +247,15 @@ GitHub Actions → bounded acquisition workers → staging manifest → SHA-256/
 - Wan2.1 T2V 1.3B declares Apache-2.0.
 - HunyuanVideo uses Tencent Hunyuan Community License and the repository reports about 39.8 GB; it is not in the default download set.
 - Model license is not inferred from inference-code license. Voice, tokenizer, training data and model weights require separate terms review.
+
+
+## 14. Archive-content validation discovery: Ardour
+
+The first bulk snapshot of `Ardour/ardour` was marked downloaded by the GitHub API transport, but inspection of the actual gzip archive showed it contained only `README-GITHUB.txt` (588 bytes), not the source tree. The repository marks its source as export-ignored for GitHub archive generation; a normal Git clone is required. This is a transport-valid but content-invalid archive and must not be used.
+
+Correction implemented:
+- `ardour` is tagged `GIT_WORKTREE` with required paths `libs/ardour`, `gtk2_ardour` and `wscript`.
+- `source_fetcher.py` now supports pinned shallow Git worktree acquisition, recursive submodule initialization and source-tree archiving without .git metadata.
+- Regular GitHub tarballs are checked as gzip tar archives; malformed/empty archives fail.
+- A dedicated workflow `.github/workflows/source-acquisition-special.yml` was triggered automatically to acquire the correct Ardour source. Its final result must be read from its Actions run.
+- The Ardour entry in bulk batch 5 is INVALID and is superseded by the special workflow artifact.
