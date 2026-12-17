@@ -39,6 +39,7 @@ Ordinary PR validation does not publish an APK. Emulator test APKs are temporary
 - Bootstrap runs lint/test tasks with `--write-locks --write-verification-metadata sha256`; a second pass runs with strict verification.
 - OSV-Scanner uses `--all-vulns`; a separate Python gate fails on any unique vulnerability in the JSON report, including uncalled dependencies.
 - OSV output, gate summary, SPDX SBOM and license inventory are retained as CI artifacts.
+- Vulnerable transitive build-tool lines are constrained to patched Guava 33.7.2-jre, Bouncy Castle 1.87 and Kotlin 2.5.0; CI regenerates the lockfile and checksum metadata, then verifies the exact resolved graph.
 - License inventory is evidence for review, not legal approval or an automatic allowlist.
 - GitHub Dependency Review is not used because GitHub Dependency Graph is disabled for this repository; OSV scanning is the active vulnerability source.
 - Dependency verification metadata is trust-on-first-use until upstream checksums/signatures are independently reviewed; see `DEPENDENCY_VERIFICATION_REVIEW.md`.
