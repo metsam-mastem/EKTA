@@ -3463,6 +3463,56 @@
         "macOS"
       ],
       "last_reviewed": null
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "inference.training_framework",
+      "upstream_url": "https://github.com/pytorch/pytorch",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — review repository and third-party component terms",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "kicad-source-mirror",
+      "name": "KiCad Source Mirror",
+      "category": "hardware.eda",
+      "upstream_url": "https://github.com/KiCad/kicad-source-mirror",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — review repository and third-party component terms",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
     }
   ],
   "count": 56
