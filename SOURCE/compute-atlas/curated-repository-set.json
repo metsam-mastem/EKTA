@@ -9,7 +9,8 @@
     "default_repositories_per_run": 5,
     "default_total_mb": 1024,
     "default_per_repo_mb": 300,
-    "parallel_downloads": 1
+    "parallel_downloads": 1,
+    "max_per_repository_mb": 8192
   },
   "profiles": {
     "core": [
@@ -35,7 +36,6 @@
       "ffmpeg",
       "godot",
       "gstreamer",
-      "kdenlive",
       "mlt",
       "opencolorio",
       "openexr",
@@ -74,14 +74,14 @@
       "llama.cpp",
       "mcp-python-sdk",
       "onnxruntime",
-      "piper",
       "pydantic-ai",
       "pytorch",
       "qdrant",
       "sentence-transformers",
       "tesseract",
       "transformers",
-      "whisper.cpp"
+      "whisper.cpp",
+      "piper1-gpl"
     ],
     "simulation": [
       "gmsh",
@@ -98,6 +98,10 @@
       "verilator",
       "yocto-poky",
       "yosys"
+    ],
+    "large": [
+      "freecad",
+      "kicad-source-mirror"
     ]
   },
   "repositories": [
@@ -220,7 +224,8 @@
       "repo": "FreeCAD/FreeCAD",
       "profiles": [
         "core",
-        "engineering"
+        "engineering",
+        "large"
       ],
       "tier": "P0",
       "review": "AUDITED_KEEP",
@@ -323,22 +328,13 @@
       "description": "کتابخانه مدل‌های زبانی و tokenizerها"
     },
     {
-      "id": "kdenlive",
-      "repo": "KDE/kdenlive",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P0",
-      "review": "AUDITED_KEEP",
-      "description": "NLE تدوین ویدئو مبتنی بر MLT"
-    },
-    {
       "id": "kicad-source-mirror",
       "repo": "KiCad/kicad-source-mirror",
       "profiles": [
         "core",
         "engineering",
-        "hardware"
+        "hardware",
+        "large"
       ],
       "tier": "P0",
       "review": "AUDITED_KEEP",
@@ -521,16 +517,6 @@
       "description": "پایگاه داده برداری قابل اجرای محلی"
     },
     {
-      "id": "piper",
-      "repo": "rhasspy/piper",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P0",
-      "review": "AUDITED_KEEP",
-      "description": "موتور TTS محلی و سبک"
-    },
-    {
       "id": "scipy",
       "repo": "scipy/scipy",
       "profiles": [
@@ -634,6 +620,16 @@
       "tier": "P0",
       "review": "AUDITED_KEEP",
       "description": "سنتز RTL و logic synthesis"
+    },
+    {
+      "id": "piper1-gpl",
+      "repo": "OHF-Voice/piper1-gpl",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور TTS محلی؛ شاخهٔ فعال جایگزین rhasspy/piper آرشیوشده"
     }
   ]
 }
