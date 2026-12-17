@@ -14,7 +14,6 @@
       "ffmpeg",
       "godot",
       "freecad",
-      "kicad",
       "llama.cpp",
       "onnxruntime",
       "opencv",
@@ -72,7 +71,6 @@
       "paraview",
       "fenicsx",
       "petsc",
-      "kicad",
       "ngspice",
       "verilator",
       "yosys",
@@ -153,7 +151,6 @@
       "open3d"
     ],
     "hardware": [
-      "kicad",
       "ngspice",
       "verilator",
       "yosys",
@@ -275,7 +272,9 @@
       "wan",
       "yocto-poky",
       "nextpnr",
-      "yosys"
+      "yosys",
+      "pytorch",
+      "kicad-source-mirror"
     ]
   },
   "repositories": [
@@ -720,6 +719,17 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "kicad-source-mirror",
+      "repo": "KiCad/kicad-source-mirror",
+      "profiles": [
+        "core",
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "paraview",
       "repo": "Kitware/ParaView",
       "profiles": [
@@ -1086,6 +1096,16 @@
         "ai"
       ],
       "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "pytorch",
+      "repo": "pytorch/pytorch",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
       "review": "DISCOVERED"
     },
     {
