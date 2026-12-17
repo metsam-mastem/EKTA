@@ -1,7 +1,7 @@
 import hashlib,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-from source_fetcher import load_registry,select,safe_id,download_to_file,AcquisitionError
+from source_fetcher import load_registry,select,select_batch,safe_id,download_to_file,AcquisitionError
 class FakeResponse:
  def __init__(self,chunks,headers=None):self.chunks=list(chunks);self.headers=headers or {}
  def __enter__(self):return self
@@ -12,6 +12,11 @@ class Tests(unittest.TestCase):
  def test_profile(self):
   d={"repositories":[{"id":"b","repo":"o/b","tier":"P1"},{"id":"a","repo":"o/a","tier":"P0"}],"profiles":{"core":["a"]}}
   self.assertEqual([x["id"] for x in select(d,"core")],["a"])
+ def test_batch_offsets_cover_disjoint_slices(self):
+  d={"repositories":[{"id":str(i),"repo":f"org/r{i}","tier":"P0"} for i in range(45)],"profiles":{"core":[str(i) for i in range(45)]}}
+  a=select_batch(d,"core",0,20);b=select_batch(d,"core",20,20);c=select_batch(d,"core",40,20)
+  self.assertEqual(len(a),20);self.assertEqual(len(b),20);self.assertEqual(len(c),5)
+  self.assertEqual(len({x["id"] for x in a+b+c}),45)
  def test_duplicate(self):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td)/"r.json";p.write_text(json.dumps({"repositories":[{"id":"a","repo":"o/a"},{"id":"b","repo":"o/a"}]}))
