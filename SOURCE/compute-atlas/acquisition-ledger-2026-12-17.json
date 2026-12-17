@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-17",
+  "expected_repositories": 50,
+  "valid_repositories": 50,
+  "missing_ids": [],
+  "rejected_entries": [],
+  "superseded_entries": [
+    {
+      "id": "ardour",
+      "repo": "Ardour/ardour",
+      "reason": "EXPORT_IGNORED_PLACEHOLDER_ARCHIVE",
+      "replaced_by": "GIT_WORKTREE"
+    }
+  ],
+  "total_source_bytes": 3369550719,
+  "total_source_gib": 3.138,
+  "total_archive_bytes": 3369550719,
+  "storage": "GitHub Actions artifacts; temporary 30-day retention until Dropbox OAuth is configured",
+  "batches": [
+    {
+      "manifest": "artifacts/initial/ekta-source-batch-0-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 168670689
+    },
+    {
+      "manifest": "artifacts/initial/ekta-source-batch-15-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 1064505845
+    },
+    {
+      "manifest": "artifacts/initial/ekta-source-batch-10-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 502780197
+    },
+    {
+      "manifest": "artifacts/initial/ekta-source-batch-5-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 4,
+      "source_bytes": 118491250
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-25-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 315458479
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-40-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 436677588
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-20-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 257187051
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-45-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 46368807
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-35-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 113780313
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-30-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 322124437
+    },
+    {
+      "manifest": "artifacts/special/ekta-ardour-source-50034882788/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 1,
+      "source_bytes": 23506063
+    }
+  ],
+  "repositories": [
+    {
+      "id": "aider",
+      "repo": "Aider-AI/aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 140356,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/aider-5dc9490bb35f.tar.gz",
+      "artifact_name": "ekta-source-batch-0-50033242623",
+      "archive_bytes": 67565427,
+      "source_bytes": 67565427,
+      "sha256": "e8cbcdcf1dbe765a62a366a1950269bf655529174cc89545ced331cdb128f677",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 685,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "ardour",
+      "repo": "Ardour/ardour",
+      "commit": "2bc002fd6aa57359b237d73250e69802fdb7dd3c",
+      "profiles": [
+        "creative",
+        "special"
+      ],
+      "github_size_kb": 309010,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/ardour-2bc002fd6aa5.tar.gz",
+      "artifact_name": "ekta-ardour-source-50034882788",
+      "archive_bytes": 23506063,
+      "source_bytes": 23506063,
+      "sha256": "cf1070211644ea49effd2a99b445bc14bfa597476a35b44e2d208621ba429845",
+      "acquisition_mode": "GIT_WORKTREE",
+      "file_count": 6460,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "commit": "d34ae7860937c2958562cdfce2c59f4b8bcec823",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "github_size_kb": 1490474,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/blender-d34ae7860937.tar.gz",
+      "artifact_name": "ekta-source-batch-20-50035128982",
+      "archive_bytes": 83835900,
+      "source_bytes": 83835900,
+      "sha256": "0f6fa7d320aa3a428674a1c572278f8e5abc56e989a7be8cb7bb94aa14e67603",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 21231,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "cadquery",
+      "repo": "CadQuery/cadquery",
+      "commit": "037c089c891b346ef7522dafad7cbea5d933f960",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 14763,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/cadquery-037c089c891b.tar.gz",
+      "artifact_name": "ekta-source-batch-5-50033242623",
+      "archive_bytes": 7961328,
+      "source_bytes": 7961328,
+      "sha256": "f9fcefe30e975cba0426fb76e3d39fe2b842a044c39c8e7f48fcf1f9d66e646c",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 221,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "comfyui",
+      "repo": "Comfy-Org/ComfyUI",
+      "commit": "d54bc8caa78b93b53f1c04a6e807331fa6d2922d",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "github_size_kb": 111573,
+      "license_spdx": "GPL-3.0",
+      "archive": "repositories/comfyui-d54bc8caa78b.tar.gz",
+      "artifact_name": "ekta-source-batch-5-50033242623",
+      "archive_bytes": 13224732,
+      "source_bytes": 13224732,
+      "sha256": "38d6e3a2648edff0949e0c93c8a3b6a6442b014cfa7858d9e8aac0d2e93ac1e7",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1408,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "diffusers",
+      "repo": "huggingface/diffusers",
+      "commit": "40992e4044186e292c46c3e4a4c9350d51e1b99e",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "github_size_kb": 121370,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/diffusers-40992e404418.tar.gz",
+      "artifact_name": "ekta-source-batch-30-50035128982",
+      "archive_bytes": 12267234,
+      "source_bytes": 12267234,
+      "sha256": "704f6027fa88a6275c578077d8fbf581fcf5241568f464a29b42351a2e578cf7",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 3102,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "duckdb",
+      "repo": "duckdb/duckdb",
+      "commit": "a47980f04f9219d8a885452b7ba9008e2ad5f1f8",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 623102,
+      "license_spdx": "MIT",
+      "archive": "repositories/duckdb-a47980f04f92.tar.gz",
+      "artifact_name": "ekta-source-batch-20-50035128982",
+      "archive_bytes": 124540633,
+      "source_bytes": 124540633,
+      "sha256": "f09392499e46bd17a78b31d31f3a0e57f98a514341b842ad782d8458f2e326be",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 19651,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "executorch",
+      "repo": "pytorch/executorch",
+      "commit": "4cad285ff127f45a78dd9a90f2804e63c1eeb9fe",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 449892,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/executorch-4cad285ff127.tar.gz",
+      "artifact_name": "ekta-source-batch-40-50035128982",
+      "archive_bytes": 92304147,
+      "source_bytes": 92304147,
+      "sha256": "74c191ca9b3b82b4116098f8cf54c29d6978b3c94fccefce99f5259b63cf77db",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 12185,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "faust",
+      "repo": "grame-cncm/faust",
+      "commit": "bbf112ac0969f133802934785e5a712d369ef887",
+      "profiles": [
+        "creative"
+      ],
+      "github_size_kb": 393802,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/faust-bbf112ac0969.tar.gz",
+      "artifact_name": "ekta-source-batch-25-50035128982",
+      "archive_bytes": 83104032,
+      "source_bytes": 83104032,
+      "sha256": "6fd9d8f9f334f920ac825950f61d9490db95bacb9ccb1d0c6939f1fe945affda",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 4525,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "commit": "56e11dfd4ee14ee9984f8bce58006dc173835445",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "github_size_kb": 526590,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/ffmpeg-56e11dfd4ee1.tar.gz",
+      "artifact_name": "ekta-source-batch-5-50033242623",
+      "archive_bytes": 18596613,
+      "source_bytes": 18596613,
+      "sha256": "0fee4e39cd257b5d923ecbfbf6afef275c7136327d2b05a72858d41de439e854",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 12155,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "freecad",
+      "repo": "FreeCAD/FreeCAD",
+      "commit": "d011841625b1fee4ef1034a41b7004ec08a8b0ad",
+      "profiles": [
+        "core",
+        "engineering",
+        "large"
+      ],
+      "github_size_kb": 3084469,
+      "license_spdx": "LGPL-2.1",
+      "archive": "repositories/freecad-d011841625b1.tar.gz",
+      "artifact_name": "ekta-source-batch-5-50033242623",
+      "archive_bytes": 78708577,
+      "source_bytes": 78708577,
+      "sha256": "a937beb128cf9256d6b32ea93e443f4fa7f1047fb30c31a36f43b5b9e2eccda4",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 13374,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "gmsh",
+      "repo": "gmsh-project/gmsh",
+      "commit": "28a0beedd3d3083d1130a7bed6e53ecdb931c66e",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "github_size_kb": 293620,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/gmsh-28a0beedd3d3.tar.gz",
+      "artifact_name": "ekta-source-batch-25-50035128982",
+      "archive_bytes": 55652146,
+      "source_bytes": 55652146,
+      "sha256": "8f732ecf2a71468f396b6700b0a8c77dece5d4c572f6820a52d6b8b1a774130d",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 4954,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "godot",
+      "repo": "godotengine/godot",
+      "commit": "d7d1032fc6fa5c47be38441704dcbcc6fbad22fc",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "github_size_kb": 2028549,
+      "license_spdx": "MIT",
+      "archive": "repositories/godot-d7d1032fc6fa.tar.gz",
+      "artifact_name": "ekta-source-batch-25-50035128982",
+      "archive_bytes": 85409387,
+      "source_bytes": 85409387,
+      "sha256": "a8d3dd47b9d0f1589ec2dc13ecbb50aae2f5dc7f9d1add909f168db632256e77",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 14481,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "gstreamer",
+      "repo": "GStreamer/gstreamer",
+      "commit": "80da7ddf15eab4d8cf01c8a706931dc0cd3b97fc",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "github_size_kb": 394939,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/gstreamer-80da7ddf15ea.tar.gz",
+      "artifact_name": "ekta-source-batch-10-50033242623",
+      "archive_bytes": 43273187,
+      "source_bytes": 43273187,
+      "sha256": "5b5cc6004bf01e061f67cf7599df3f3c3886a6d8f9d3cb5f9a15e04a38932453",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 12476,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "huggingface-hub",
+      "repo": "huggingface/huggingface_hub",
+      "commit": "26eb3445efc739fb3e1131d390b3134065e497d9",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 48097,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/huggingface-hub-26eb3445efc7.tar.gz",
+      "artifact_name": "ekta-source-batch-30-50035128982",
+      "archive_bytes": 1458852,
+      "source_bytes": 1458852,
+      "sha256": "d7ba7c03a2e5cb7743692aa5b1328764a4c091ce34cf15f9eb669c98fbe82fa6",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 405,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "kicad-source-mirror",
+      "repo": "KiCad/kicad-source-mirror",
+      "commit": "920f5f72e656fd99b261e68480d79827396de0e4",
+      "profiles": [
+        "core",
+        "engineering",
+        "hardware",
+        "large"
+      ],
+      "github_size_kb": 4608023,
+      "license_spdx": "GPL-3.0",
+      "archive": "repositories/kicad-source-mirror-920f5f72e656.tar.gz",
+      "artifact_name": "ekta-source-batch-10-50033242623",
+      "archive_bytes": 324185528,
+      "source_bytes": 324185528,
+      "sha256": "ad9bcaef00b1f0d8a339a21595eb786c1060f6a5e837bc173058c46f5fd4eebe",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 21737,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "langgraph",
+      "repo": "langchain-ai/langgraph",
+      "commit": "4748a0f968a89d49985f1a5fdada93897e687afe",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 537209,
+      "license_spdx": "MIT",
+      "archive": "repositories/langgraph-4748a0f968a8.tar.gz",
+      "artifact_name": "ekta-source-batch-30-50035128982",
+      "archive_bytes": 4361449,
+      "source_bytes": 4361449,
+      "sha256": "eeeb66272112c0b5c3f5f0f4d7a8db42c35474cc24d7fc18105390524ba48246",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 714,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "commit": "da7482f889fa0ea9aa5a9141c0554707703456f7",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "github_size_kb": 551320,
+      "license_spdx": "MIT",
+      "archive": "repositories/llama.cpp-da7482f889fa.tar.gz",
+      "artifact_name": "ekta-source-batch-20-50035128982",
+      "archive_bytes": 41425504,
+      "source_bytes": 41425504,
+      "sha256": "8af304ce9972acbdad70f5865f5d32b9cfb4836cafbd0d614eaa234fb4ab3278",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 5246,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "mcp-python-sdk",
+      "repo": "modelcontextprotocol/python-sdk",
+      "commit": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 20867,
+      "license_spdx": "MIT",
+      "archive": "repositories/mcp-python-sdk-ef34c57c9cf1.tar.gz",
+      "artifact_name": "ekta-source-batch-35-50035128982",
+      "archive_bytes": 4370680,
+      "source_bytes": 4370680,
+      "sha256": "a3be58b33173966bf8804a12914774abab0de534899dba0e47b41d4b1c710f0c",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1767,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "mlt",
+      "repo": "mltframework/mlt",
+      "commit": "9307c764a876fb3277e758c17b8cdfd84aecdc9e",
+      "profiles": [
+        "creative"
+      ],
+      "github_size_kb": 19692,
+      "license_spdx": "LGPL-2.1",
+      "archive": "repositories/mlt-9307c764a876.tar.gz",
+      "artifact_name": "ekta-source-batch-35-50035128982",
+      "archive_bytes": 2074299,
+      "source_bytes": 2074299,
+      "sha256": "88736aee891e55c6f2f047375dc146d50de58867619fc42780ecdb34ff855730",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1250,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "mujoco",
+      "repo": "google-deepmind/mujoco",
+      "commit": "8d0fe0def1c9a2b65ea73e368585a6a5c22612ad",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "github_size_kb": 165249,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/mujoco-8d0fe0def1c9.tar.gz",
+      "artifact_name": "ekta-source-batch-25-50035128982",
+      "archive_bytes": 80654002,
+      "source_bytes": 80654002,
+      "sha256": "00b1c310ad956632081e2a66a6780739c1b5b3fb57c1adc2aa8622129be1bdb7",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2553,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "nextpnr",
+      "repo": "YosysHQ/nextpnr",
+      "commit": "276a2f5019a4523576ff3d98b064c1a7cc0fc57c",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 15578,
+      "license_spdx": "ISC",
+      "archive": "repositories/nextpnr-276a2f5019a4.tar.gz",
+      "artifact_name": "ekta-source-batch-20-50035128982",
+      "archive_bytes": 3520795,
+      "source_bytes": 3520795,
+      "sha256": "11134425dd31bdb82894d4876c79a630590160d94f61daf0f5e8d8222d4e3cb9",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1192,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "ngspice",
+      "repo": "ngspice/ngspice",
+      "commit": "a80f6e3e95d51534905b1f23410a951802666656",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 50768,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/ngspice-a80f6e3e95d5.tar.gz",
+      "artifact_name": "ekta-source-batch-35-50035128982",
+      "archive_bytes": 13357443,
+      "source_bytes": 13357443,
+      "sha256": "91e861242fe62521abfb46dcaf7dbf80a953128d8e7e387e543b454b940953a6",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 4613,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "numpy",
+      "repo": "numpy/numpy",
+      "commit": "8513ce02d9e786fc14273f37b3ca67c6d4032d01",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 189935,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/numpy-8513ce02d9e7.tar.gz",
+      "artifact_name": "ekta-source-batch-35-50035128982",
+      "archive_bytes": 10117641,
+      "source_bytes": 10117641,
+      "sha256": "cf3b8e11b4318a959c19381e80b159be904c8ab13ec821c69b9663575ade97e9",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2342,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "commit": "f7ebc1fa7a9b22b195c11893a0ab523d6c6eeaff",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "github_size_kb": 1607958,
+      "license_spdx": "MIT",
+      "archive": "repositories/onnxruntime-f7ebc1fa7a9b.tar.gz",
+      "artifact_name": "ekta-source-batch-30-50035128982",
+      "archive_bytes": 283187913,
+      "source_bytes": 283187913,
+      "sha256": "bee16b6ad02ecaceecd2ae84ff47afb696f61762f2d9a2d02e8d7502aaea46f3",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 11760,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "opencascade",
+      "repo": "Open-Cascade-SAS/OCCT",
+      "commit": "e9852726ce12451b667fa3f35cd72380b108970e",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 228778,
+      "license_spdx": "LGPL-2.1",
+      "archive": "repositories/opencascade-e9852726ce12.tar.gz",
+      "artifact_name": "ekta-source-batch-10-50033242623",
+      "archive_bytes": 45272317,
+      "source_bytes": 45272317,
+      "sha256": "61784bbe2bb3ee0be97e13b570f33446fde8c01e3f3082ec5973ff3eb5e8efdb",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 34582,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "opencolorio",
+      "repo": "AcademySoftwareFoundation/OpenColorIO",
+      "commit": "056325d88424627381572baa039c297ec9411de3",
+      "profiles": [
+        "creative"
+      ],
+      "github_size_kb": 69421,
+      "license_spdx": "BSD-3-Clause",
+      "archive": "repositories/opencolorio-056325d88424.tar.gz",
+      "artifact_name": "ekta-source-batch-0-50033242623",
+      "archive_bytes": 14259098,
+      "source_bytes": 14259098,
+      "sha256": "61c53cede849dceca09fd232a9cf4a1a9393701740af927cdde8f724127a7dd8",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1666,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "opencv",
+      "repo": "opencv/opencv",
+      "commit": "4964a8b699b0ed0037a31b3c9eda621d2d55680c",
+      "profiles": [
+        "core"
+      ],
+      "github_size_kb": 578386,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/opencv-4964a8b699b0.tar.gz",
+      "artifact_name": "ekta-source-batch-35-50035128982",
+      "archive_bytes": 83860250,
+      "source_bytes": 83860250,
+      "sha256": "abcfe056f564ee4cf905a1c88aa5039eceab2326c7beb4f512748ca8b9cd4380",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 7477,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openexr",
+      "repo": "AcademySoftwareFoundation/openexr",
+      "commit": "9e0383ccfff51451c6b7521ca20758830c11a1c2",
+      "profiles": [
+        "creative"
+      ],
+      "github_size_kb": 68420,
+      "license_spdx": "BSD-3-Clause",
+      "archive": "repositories/openexr-9e0383ccfff5.tar.gz",
+      "artifact_name": "ekta-source-batch-0-50033242623",
+      "archive_bytes": 26547523,
+      "source_bytes": 26547523,
+      "sha256": "afbd3f02cf4493b96766b42cabee7c995ab6e4519e1e79c615e67ecd3f4a3a81",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 1363,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openfoam",
+      "repo": "OpenFOAM/OpenFOAM-dev",
+      "commit": "63b9132341f29a087aa8cc20513631e17f9203e4",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "github_size_kb": 159662,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/openfoam-63b9132341f2.tar.gz",
+      "artifact_name": "ekta-source-batch-15-50033242623",
+      "archive_bytes": 58899156,
+      "source_bytes": 58899156,
+      "sha256": "6068b873a9c0fee90ff3800900a8695fc20ba0899c0665823bc9cca19094e2c1",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 17822,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openimageio",
+      "repo": "AcademySoftwareFoundation/OpenImageIO",
+      "commit": "3c394c7000368a5ca7bf89bb4219fff11d5f500d",
+      "profiles": [
+        "creative"
+      ],
+      "github_size_kb": 203549,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/openimageio-3c394c700036.tar.gz",
+      "artifact_name": "ekta-source-batch-0-50033242623",
+      "archive_bytes": 58634797,
+      "source_bytes": 58634797,
+      "sha256": "d85ef137aa84829784cd080f0edc5dd12a8e96fa9c67dd9ee169ffe8369a1c7c",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2074,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openroad",
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "commit": "6cfc71caed308df93d29c6af5e515e9d832be047",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 1060519,
+      "license_spdx": "BSD-3-Clause",
+      "archive": "repositories/openroad-6cfc71caed30.tar.gz",
+      "artifact_name": "ekta-source-batch-15-50033242623",
+      "archive_bytes": 312810235,
+      "source_bytes": 312810235,
+      "sha256": "23594b3d27a4ecbc37e39cfd44993f87b53aea6b7d37a09ee88109e2572a11ab",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 11785,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openroad-flow",
+      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "commit": "eeab674a2d536987651b9409ca5a5002d3c259bf",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 905677,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/openroad-flow-eeab674a2d53.tar.gz",
+      "artifact_name": "ekta-source-batch-15-50033242623",
+      "archive_bytes": 505490537,
+      "source_bytes": 505490537,
+      "sha256": "f967308e7b86465000ee9c9d805e9ff51d54d8358c5c3f6abc7f06468e20b46d",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2542,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "opentimelineio",
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "github_size_kb": 25468,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/opentimelineio-fc952d174990.tar.gz",
+      "artifact_name": "ekta-source-batch-0-50033242623",
+      "archive_bytes": 1663844,
+      "source_bytes": 1663844,
+      "sha256": "55cff0d4c9f9d58af49c12032a254e4740ebaa4267c1281513883cf11e194f0e",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 407,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "openusd",
+      "repo": "PixarAnimationStudios/OpenUSD",
+      "commit": "114ff24e4917c914f4d7d9eb413f597e39eb33dd",
+      "profiles": [
+        "core"
+      ],
+      "github_size_kb": 316241,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/openusd-114ff24e4917.tar.gz",
+      "artifact_name": "ekta-source-batch-15-50033242623",
+      "archive_bytes": 168723059,
+      "source_bytes": 168723059,
+      "sha256": "ed143492d26131d9625ac3cd7ef78e2450fb83e0de1369784dc647273a8ae039",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 13348,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "paraview",
+      "repo": "Kitware/ParaView",
+      "commit": "43cc01ce4aa51ee40a08e8968f7a000b7f8d25e3",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "github_size_kb": 268212,
+      "license_spdx": "BSD-3-Clause",
+      "archive": "repositories/paraview-43cc01ce4aa5.tar.gz",
+      "artifact_name": "ekta-source-batch-10-50033242623",
+      "archive_bytes": 64539965,
+      "source_bytes": 64539965,
+      "sha256": "7d5cc5c409996db501c8c296c0d0b82e27a238235ffd3a8a8f6dcbb1daf31a22",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 10988,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "piper1-gpl",
+      "repo": "OHF-Voice/piper1-gpl",
+      "commit": "d38c23a6bfcd8f35341a01f44136883a622402bd",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 25745,
+      "license_spdx": "GPL-3.0",
+      "archive": "repositories/piper1-gpl-d38c23a6bfcd.tar.gz",
+      "artifact_name": "ekta-source-batch-10-50033242623",
+      "archive_bytes": 25509200,
+      "source_bytes": 25509200,
+      "sha256": "c3e1d32629118afbad32cddcfa4f93e7f1e88b7f9bbcb0b5ce15d5dac265ddba",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 194,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "polars",
+      "repo": "pola-rs/polars",
+      "commit": "ea8fc58af90ede77ea05ebc08c53286e30b213da",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 254537,
+      "license_spdx": "MIT",
+      "archive": "repositories/polars-ea8fc58af90e.tar.gz",
+      "artifact_name": "ekta-source-batch-40-50035128982",
+      "archive_bytes": 8826579,
+      "source_bytes": 8826579,
+      "sha256": "6c7c62e2f409dc458c3635bfbe159dd56f43c696a6d94ab187ac8236563b0659",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 3788,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "pydantic-ai",
+      "repo": "pydantic/pydantic-ai",
+      "commit": "0b39513fdc7aac79dccbc73fe5eec19a634810b6",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 573555,
+      "license_spdx": "MIT",
+      "archive": "repositories/pydantic-ai-0b39513fdc7a.tar.gz",
+      "artifact_name": "ekta-source-batch-40-50035128982",
+      "archive_bytes": 243730900,
+      "source_bytes": 243730900,
+      "sha256": "b09e1d5727ba9fc67d609b6ba441c29dde5c1deca351b3bb5f30426898e635da",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 8146,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "pytorch",
+      "repo": "pytorch/pytorch",
+      "commit": "d2496a1799d5903640c33f6003d54a90bc85cf62",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "github_size_kb": 1793377,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/pytorch-d2496a1799d5.tar.gz",
+      "artifact_name": "ekta-source-batch-40-50035128982",
+      "archive_bytes": 83737224,
+      "source_bytes": 83737224,
+      "sha256": "9e5c722577eee61857503d2ccff4338d974c15216354fbfc0a811be68b951251",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 22300,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "qdrant",
+      "repo": "qdrant/qdrant",
+      "commit": "f3b7a4fba9f7876d436d11018c106e1f2f14e926",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 81323,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/qdrant-f3b7a4fba9f7.tar.gz",
+      "artifact_name": "ekta-source-batch-40-50035128982",
+      "archive_bytes": 8078738,
+      "source_bytes": 8078738,
+      "sha256": "f96bf85fac816af74e5773e211241c704ada2c1af690dab5e2c88e2f30781180",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2774,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "scipy",
+      "repo": "scipy/scipy",
+      "commit": "af57b4eae68f75d06d4d1eb7287b29101374ccfa",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 213523,
+      "license_spdx": "BSD-3-Clause",
+      "archive": "repositories/scipy-af57b4eae68f.tar.gz",
+      "artifact_name": "ekta-source-batch-45-50035128982",
+      "archive_bytes": 26999773,
+      "source_bytes": 26999773,
+      "sha256": "648b31f5d900031d86c7bad02a95ff212733460633db63740b61f29a8d992800",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 3503,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "sentence-transformers",
+      "repo": "UKPLab/sentence-transformers",
+      "commit": "5e5b2d01e73c167d042d1beeda8f7e246f174b51",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 48499,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/sentence-transformers-5e5b2d01e73c.tar.gz",
+      "artifact_name": "ekta-source-batch-15-50033242623",
+      "archive_bytes": 18582858,
+      "source_bytes": 18582858,
+      "sha256": "ba4551588dad5b05d36169a1e24d374c451f47c9f929c28ac93e9f420052d54a",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 878,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "sympy",
+      "repo": "sympy/sympy",
+      "commit": "5a5360a0e55913935aaa93d9a3cbf4272b40b51f",
+      "profiles": [
+        "engineering"
+      ],
+      "github_size_kb": 198733,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/sympy-5a5360a0e559.tar.gz",
+      "artifact_name": "ekta-source-batch-45-50035128982",
+      "archive_bytes": 8493694,
+      "source_bytes": 8493694,
+      "sha256": "11c25847c5392b431270fe0f3c912c7828c1c34db90b01d350d1e342cf943ab0",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2098,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "tesseract",
+      "repo": "tesseract-ocr/tesseract",
+      "commit": "a58c27828704192ed08b57bb4bec13bddde730e1",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 55948,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/tesseract-a58c27828704.tar.gz",
+      "artifact_name": "ekta-source-batch-45-50035128982",
+      "archive_bytes": 2141451,
+      "source_bytes": 2141451,
+      "sha256": "fc6263871d6be72ca6b492d1fde7c4249abf6292d937a61998d49bbc34bbf1f1",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 785,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "transformers",
+      "repo": "huggingface/transformers",
+      "commit": "6426e34ef5d9b9e31cc349a0c57b8b94699df651",
+      "profiles": [
+        "ai"
+      ],
+      "github_size_kb": 600616,
+      "license_spdx": "Apache-2.0",
+      "archive": "repositories/transformers-6426e34ef5d9.tar.gz",
+      "artifact_name": "ekta-source-batch-30-50035128982",
+      "archive_bytes": 20848989,
+      "source_bytes": 20848989,
+      "sha256": "3ad5e83616ae0a6cea74895565d21d6a9f293e45e7ce41675b90b3954403a3ca",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 6435,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "verilator",
+      "repo": "verilator/verilator",
+      "commit": "33beccb5bea872ba69c64f065dec3ca0eddf3228",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 95437,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/verilator-33beccb5bea8.tar.gz",
+      "artifact_name": "ekta-source-batch-45-50035128982",
+      "archive_bytes": 8730856,
+      "source_bytes": 8730856,
+      "sha256": "10637f301603d76366c622163d37b7721935c67ecd371e42915028415f802d70",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 11940,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "github_size_kb": 57002,
+      "license_spdx": "MIT",
+      "archive": "repositories/whisper.cpp-c331e9ca30b5.tar.gz",
+      "artifact_name": "ekta-source-batch-25-50035128982",
+      "archive_bytes": 10638912,
+      "source_bytes": 10638912,
+      "sha256": "cd59db82ad3df1679637269b9b863d20728d13b0bbc89d2b972b67b203bc1fe2",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2340,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
+      "profiles": [
+        "hardware"
+      ],
+      "github_size_kb": 249785,
+      "license_spdx": "NOASSERTION",
+      "archive": "repositories/yocto-poky-5c2b3d184065.tar.gz",
+      "artifact_name": "ekta-source-batch-45-50035128982",
+      "archive_bytes": 3033,
+      "source_bytes": 3033,
+      "sha256": "5588135f9511e105a22b3eadba843572c9587c3bc021cdd58cce0f64e9194ffe",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 2,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    },
+    {
+      "id": "yosys",
+      "repo": "YosysHQ/yosys",
+      "commit": "dd5e7d1e456fc3565803d09a295ff62febb1c0d0",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "github_size_kb": 45565,
+      "license_spdx": "ISC",
+      "archive": "repositories/yosys-dd5e7d1e456f.tar.gz",
+      "artifact_name": "ekta-source-batch-20-50035128982",
+      "archive_bytes": 3864219,
+      "source_bytes": 3864219,
+      "sha256": "07bfe3e39d426088b81b768654588b34fb593ce4ebd99c80217e015739641bdc",
+      "acquisition_mode": "GITHUB_TARBALL",
+      "file_count": 3432,
+      "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
+      "retention_days": 30
+    }
+  ]
+}
