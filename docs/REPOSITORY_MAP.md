@@ -283,3 +283,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/HUMAN_AI_COLLABORATION/` — collaboration model, operating protocol, formation history, memory/context governance, learning guide, gap analysis, evaluation, research register and implementation roadmap.
 - Extends `encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md`; reuses EKTA-DAEES, existing collaboration templates, DARBAST, UPDS/Project Continuity, Agent Ecosystem, Plugin Orchestration, EEF and EKTA-CSE.
 - No parallel collaboration atlas, agent registry, skill registry, work-package schema, memory store or workflow runtime is introduced.
+
+
+## Universal Canonical Memory (UCM)
+
+- `docs/UCM/` — UCM specification draft, architecture, canonical data model, transformation pipeline, validation/security, implementation plan, source register, integration contract and conversation dossier.
+- `schemas/ucm/memory-record.schema.json` — draft portable memory-envelope schema.
+- `docs/UCM/reference/sqlite-schema.sql` — reference SQLite DDL; not yet wired into runtime.
+- UCM reuses existing EKTA taxonomy, relation registry, graph, search and Knowledge Intelligence; no parallel master taxonomy or graph is introduced.
+- **Maturity:** documentation and reference-contract deposit on `feat/ucm-universal-canonical-memory-mainline`; executable ingestion/runtime and tests remain NOT IMPLEMENTED.
