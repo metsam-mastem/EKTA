@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bounded sequential GitHub archive downloader; never extracts or executes source."""
-import argparse,hashlib,json,os,re,sys,time,urllib.error,urllib.parse,urllib.request
+import argparse,hashlib,json,os,re,shutil,subprocess,sys,tarfile,tempfile,time,urllib.error,urllib.parse,urllib.request
 from datetime import datetime,timezone
 from pathlib import Path
 API="https://api.github.com"
@@ -69,6 +69,62 @@ def download_to_file(url,dest,cap,timeout=180):
             if attempt==4: raise AcquisitionError("archive network failure: "+str(e)) from e
             time.sleep(min(3*2**attempt,30))
     raise AcquisitionError("archive download failed")
+def archive_worktree(source,dest,sha,cap,required_paths=None):
+    required_paths=required_paths or []
+    for rel in required_paths:
+        if not (source/rel).exists(): raise AcquisitionError("required source path missing: "+rel)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tarfile.open(dest,"w:gz") as archive:
+        def safe_member(member):
+            if ".git" in Path(member.name).parts: return None
+            return member
+        archive.add(source,arcname=safe_id(source.name)+"-"+sha[:12],filter=safe_member)
+    size=dest.stat().st_size
+    if size>cap:
+        dest.unlink(missing_ok=True)
+        raise AcquisitionError("git worktree archive exceeded cap")
+    digest=hashlib.sha256(dest.read_bytes()).hexdigest()
+    return size,digest
+
+def download_git_worktree(url,sha,dest,cap,required_paths=None):
+    with tempfile.TemporaryDirectory(prefix="ekta-git-") as tmp:
+        worktree=Path(tmp)/"source"
+        def git(args):
+            try:
+                return subprocess.run(["git","-C",str(worktree),*args],check=True,capture_output=True,text=True,timeout=900)
+            except subprocess.CalledProcessError as e:
+                detail=(e.stderr or e.stdout or "git command failed")[-1200:]
+                raise AcquisitionError("git clone/checkout failed: "+detail) from e
+            except subprocess.TimeoutExpired as e:
+                raise AcquisitionError("git clone/checkout timed out") from e
+        try:
+            subprocess.run(["git","clone","--depth","1","--filter=blob:none","--no-checkout",url,str(worktree)],check=True,capture_output=True,text=True,timeout=900)
+        except subprocess.CalledProcessError as e:
+            detail=(e.stderr or e.stdout or "git clone failed")[-1200:]
+            raise AcquisitionError("git clone failed: "+detail) from e
+        head=git(["rev-parse","HEAD"]).stdout.strip()
+        if head!=sha:
+            git(["fetch","--depth","1","origin",sha])
+        git(["checkout","--detach",sha])
+        if (worktree/".gitmodules").exists():
+            git(["submodule","update","--init","--recursive","--depth","1"])
+        actual=git(["rev-parse","HEAD"]).stdout.strip()
+        if actual!=sha: raise AcquisitionError("git worktree commit mismatch")
+        return archive_worktree(worktree,dest,sha,cap,required_paths)
+
+def validate_archive(path,required_paths=None):
+    required_paths=required_paths or []
+    try:
+        with tarfile.open(path,"r:gz") as archive:
+            members=[m for m in archive.getmembers() if m.isfile()]
+            names=[m.name.replace("\\\\","/") for m in members]
+            if not members: raise AcquisitionError("source archive contains no files")
+            for rel in required_paths:
+                if not any(name.endswith("/"+rel) or name==rel for name in names):
+                    raise AcquisitionError("source archive missing required path: "+rel)
+    except (tarfile.TarError,OSError) as e:
+        raise AcquisitionError("source archive is not a valid gzip tarball: "+str(e)) from e
+
 def get_json(url,token): return json.loads(get_bytes(url,token,8*1024*1024,45).decode("utf-8"))
 def load_registry(path):
  d=json.loads(path.read_text(encoding="utf-8")); a=d.get("repositories")
@@ -105,12 +161,16 @@ def acquire(x,out,token,cap,dry):
  if dry: r["status"]="DRY_RUN_METADATA_RESOLVED"; return r
  name=safe_id(x["id"])+"-"+sha[:12]+".tar.gz"
  dest=out/"repositories"/name
- size,digest=download_to_file(API+"/repos/"+repo+"/tarball/"+sha,dest,cap*1024*1024,180)
- r.update(status="DOWNLOADED",archive=str(dest.relative_to(out)),bytes=size,sha256=digest)
+ if x.get("acquisition_mode")=="GIT_WORKTREE":
+  size,digest=download_git_worktree("https://github.com/"+repo+".git",sha,dest,cap*1024*1024,x.get("required_paths",[]))
+ else:
+  size,digest=download_to_file(API+"/repos/"+repo+"/tarball/"+sha,dest,cap*1024*1024,180)
+  validate_archive(dest,x.get("required_paths",[]))
+ r.update(status="DOWNLOADED",archive=str(dest.relative_to(out)),bytes=size,sha256=digest,acquisition_mode=x.get("acquisition_mode","GITHUB_TARBALL"))
  return r
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--registry",type=Path,default=Path("SOURCE/compute-atlas/repository-set.json"))
- p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","large","all"],default="core")
+ p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","large","special","all"],default="core")
  p.add_argument("--output",type=Path,default=Path.home()/".cache/ekta/source-acquisitions")
  p.add_argument("--max-repos",type=int,default=10);p.add_argument("--start-index",type=int,default=0,help="Zero-based offset into the sorted profile list");p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
  if not 1<=a.max_repos<=20:p.error("--max-repos must be 1..20")
