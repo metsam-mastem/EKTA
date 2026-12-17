@@ -11,7 +11,7 @@ class Tests(unittest.TestCase):
  def test_safe_id(self):self.assertEqual(safe_id("a/b:c"),"a_b_c")
  def test_profile(self):
   d={"repositories":[{"id":"b","repo":"o/b","tier":"P1"},{"id":"a","repo":"o/a","tier":"P0"}],"profiles":{"core":["a"]}}
-  self.assertEqual([x["id"] for x in select(d,"core")],["a"])
+  self.assertEqual([x["id"] for x in select(d,"core")],["a"])\n  d["profiles"]["large"]=["b"];self.assertEqual([x["id"] for x in select(d,"large")],["b"])
  def test_batch_offsets_cover_disjoint_slices(self):
   d={"repositories":[{"id":str(i),"repo":f"org/r{i}","tier":"P0"} for i in range(45)],"profiles":{"core":[str(i) for i in range(45)]}}
   a=select_batch(d,"core",0,20);b=select_batch(d,"core",20,20);c=select_batch(d,"core",40,20)
