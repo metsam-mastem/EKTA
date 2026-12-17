@@ -230,3 +230,12 @@ GitHub Actions → bounded acquisition workers → staging manifest → SHA-256/
 - موارد بزرگ: FreeCAD حدود 2.94 GiB، Kdenlive حدود 5.23 GiB، KiCad حدود 4.39 GiB؛ Kdenlive از فهرست دریافت اولیه به CONDITIONAL منتقل شد. FreeCAD و KiCad به profile مستقل large منتقل شدند.
 - Piper قدیمی rhasspy/piper آرشیو شده است؛ OHF-Voice/piper1-gpl جایگزین شد. این upstream حدود 25 MiB repository size و GPL-3.0 اعلام می‌کند؛ مدل‌های voice مجوز مستقل دارند.
 - هیچ source archive یا model weight در این preflight دانلود نشد.
+
+
+## 12. نتایج نهایی preflight فهرست پالایش‌شده
+
+- 50 از 50 مخزن: `DRY_RUN_METADATA_RESOLVED`؛ همهٔ commit SHAها ثبت شدند؛ هیچ آرشیو سورس یا وزن مدل دانلود نشد.
+- مجموع GitHub-reported repository size: **24.77 GiB**. این مقدار اندازهٔ metadata repository است و نباید به‌عنوان حجم tarball یا نصب آفلاین گزارش شود.
+- توزیع اعلام مجوز از GitHub API: 17 `NOASSERTION`، 11 `Apache-2.0`، 9 `MIT`، 5 `BSD-3-Clause`، 3 `GPL-3.0`، 3 `LGPL-2.1` و 2 `ISC`.
+- 17 مورد `NOASSERTION` پیش از استفاده تجاری نیازمند بررسی فایل LICENSE/NOTICE و وابستگی‌های bundled هستند؛ API metadata به‌تنهایی مجوز را اثبات نمی‌کند.
+- manifest و commit pins در `preflight-manifest-2026-12-17.json` و `curated-repository-set.json` ثبت شده‌اند.
