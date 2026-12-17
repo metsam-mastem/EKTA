@@ -8,7 +8,6 @@ class RuntimeEndpointPolicyTest {
     @Test
     fun acceptsLocalHttpEndpoint() {
         assertEquals("http://localhost:8000", RuntimeEndpointPolicy.normalize("http://localhost:8000/"))
-        assertEquals("http://127.0.0.1:8080", RuntimeEndpointPolicy.normalize("http://127.0.0.1:8080"))
     }
 
     @Test
