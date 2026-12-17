@@ -59,3 +59,6 @@ No upstream source was executed, extracted, built, installed, or committed. No 1
 - The original `rhasspy/piper` repository is archived and marked REJECTED in the SOURCE catalog. It is replaced in the curated allowlist by `OHF-Voice/piper1-gpl` (GPL-3.0 code; voice models have separate license terms).
 - Kdenlive is CONDITIONAL rather than a source-download default: MLT is the selected media backend, and GitHub reports the Kdenlive repository at approximately 5.2 GiB.
 - FreeCAD and KiCad remain KEEP but are isolated in the `large` profile; their GitHub repository-size metadata is approximately 2.94 GiB and 4.39 GiB respectively. The downloader cap was raised to 8 GiB with sequential transfer and no parallel jobs.
+
+- Content audit found that GitHub's generated Ardour tarball contained only a 588-byte README-GITHUB.txt placeholder. It is not accepted as source. A separate pinned Git-worktree acquisition workflow now validates the required Ardour source directories.
+- Bulk acquisition must be evaluated by archive content, not HTTP 200 or SHA-256 alone. The special Ardour workflow is in progress; the placeholder archive is excluded from valid-source counts.
