@@ -1,7 +1,7 @@
-import hashlib,json,tempfile,unittest
+import hashlib,json,tarfile,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-from source_fetcher import load_registry,select,select_batch,safe_id,download_to_file,AcquisitionError,acquire
+from source_fetcher import load_registry,select,select_batch,safe_id,download_to_file,AcquisitionError,acquire,archive_worktree
 class FakeResponse:
  def __init__(self,chunks,headers=None):self.chunks=list(chunks);self.headers=headers or {}
  def __enter__(self):return self
@@ -21,6 +21,20 @@ class Tests(unittest.TestCase):
    self.assertEqual(result["commit"],pinned)
    self.assertEqual(result["status"],"DRY_RUN_METADATA_RESOLVED")
    self.assertEqual(mocked.call_count,1)
+ def test_archive_worktree_preserves_source_and_excludes_git(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td)/"repo";(root/"libs/ardour").mkdir(parents=True);(root/"gtk2_ardour").mkdir();(root/".git").mkdir()
+   (root/"libs/ardour/core.cc").write_text("int main(){}")
+   (root/"gtk2_ardour/editor.cc").write_text("editor")
+   (root/"wscript").write_text("build")
+   (root/".git/config").write_text("private git metadata")
+   dest=Path(td)/"ardour.tar.gz"
+   size,digest=archive_worktree(root,dest,"a"*40,1024*1024,["libs/ardour","gtk2_ardour","wscript"])
+   self.assertGreater(size,0);self.assertEqual(len(digest),64)
+   with tarfile.open(dest,"r:gz") as archive:
+    names=archive.getnames()
+   self.assertTrue(any("libs/ardour/core.cc" in name for name in names))
+   self.assertFalse(any("/.git/" in name for name in names))
  def test_batch_offsets_cover_disjoint_slices(self):
   d={"repositories":[{"id":str(i),"repo":f"org/r{i}","tier":"P0"} for i in range(45)],"profiles":{"core":[str(i) for i in range(45)]}}
   a=select_batch(d,"core",0,20);b=select_batch(d,"core",20,20);c=select_batch(d,"core",40,20)
