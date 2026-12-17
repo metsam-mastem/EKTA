@@ -51,6 +51,10 @@ jobs:
           python-version: "3.12"
       - name: Validate registries
         run: python SOURCE/scripts/validate_compute_catalog.py
+      - name: Run downloader unit tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: python -m unittest discover -s SOURCE/scripts/tests -v
       - name: Acquire allowlisted source archives
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
