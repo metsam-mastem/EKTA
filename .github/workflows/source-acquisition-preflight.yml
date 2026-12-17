@@ -51,7 +51,7 @@ jobs:
               --max-repos 20 \
               --start-index "$offset" \
               --max-total-mb 8192 \
-              --max-repo-mb 2048 \
+              --max-repo-mb 8192 \
               --dry-run \
               --output "SOURCE_PREFLIGHT/batch-$offset"
           done
