@@ -1,0 +1,94 @@
+name: EKTA curated source preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SOURCE/compute-atlas/curated-repository-set.json"
+      - "SOURCE/scripts/source_fetcher.py"
+      - "SOURCE/scripts/dropbox_uploader.py"
+      - ".github/workflows/source-acquisition-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-curated-source-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Validate source registries and tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: |
+          python SOURCE/scripts/validate_compute_catalog.py
+          python -m unittest discover -s SOURCE/scripts/tests -v
+
+      - name: Resolve all curated repositories sequentially without downloading
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for offset in 0 20 40; do
+            python SOURCE/scripts/source_fetcher.py \
+              --registry SOURCE/compute-atlas/curated-repository-set.json \
+              --profile all \
+              --max-repos 20 \
+              --start-index "$offset" \
+              --max-total-mb 8192 \
+              --max-repo-mb 2048 \
+              --dry-run \
+              --output "SOURCE_PREFLIGHT/batch-$offset"
+          done
+
+      - name: Merge preflight manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("SOURCE_PREFLIGHT")
+          batches = []
+          for offset in (0, 20, 40):
+              path = root / f"batch-{offset}" / "manifest.json"
+              batches.append(json.loads(path.read_text(encoding="utf-8")))
+          results = [item for batch in batches for item in batch["results"]]
+          ids = [item["id"] for item in results]
+          assert len(ids) == len(set(ids)), "duplicate repository across preflight batches"
+          summary = {
+              "schema_version": "1.0.0",
+              "mode": "metadata_preflight_only",
+              "downloaded": False,
+              "repository_count": len(results),
+              "status_counts": {},
+              "results": results,
+          }
+          for item in results:
+              status = item.get("status", "UNKNOWN")
+              summary["status_counts"][status] = summary["status_counts"].get(status, 0) + 1
+          (root / "manifest.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({k: v for k, v in summary.items() if k != "results"}, indent=2))
+          PY
+
+      - name: Publish preflight evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-curated-source-preflight-${{ github.run_id }}
+          path: SOURCE_PREFLIGHT/
+          if-no-files-found: warn
+          retention-days: 30
