@@ -174,6 +174,9 @@ private fun HomeScreen(onNavigate: (NavigationDestination) -> Unit) {
 @Composable
 private fun TerminalScreen() {
     val context = LocalContext.current
+    val termuxNotInstalledMessage = stringResource(R.string.termux_not_installed)
+    val termuxPermissionRequiredMessage = stringResource(R.string.termux_permission_required)
+    val termuxLaunchFailedMessage = stringResource(R.string.termux_launch_failed)
     var termuxStatus by rememberSaveable { mutableStateOf("") }
     var command by rememberSaveable { mutableStateOf("pwd") }
     var output by rememberSaveable { mutableStateOf("") }
@@ -245,9 +248,9 @@ private fun TerminalScreen() {
                 onClick = {
                     termuxStatus = when (val result = TermuxIntegration.launchInteractiveShell(context)) {
                         TermuxLaunchResult.Launched -> "Termux terminal session requested."
-                        TermuxLaunchResult.NotInstalled -> context.getString(R.string.termux_not_installed)
-                        TermuxLaunchResult.PermissionRequired -> context.getString(R.string.termux_permission_required)
-                        is TermuxLaunchResult.Failed -> context.getString(R.string.termux_launch_failed) + ": " + result.reason
+                        TermuxLaunchResult.NotInstalled -> termuxNotInstalledMessage
+                        TermuxLaunchResult.PermissionRequired -> termuxPermissionRequiredMessage
+                        is TermuxLaunchResult.Failed -> termuxLaunchFailedMessage + ": " + result.reason
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -257,7 +260,7 @@ private fun TerminalScreen() {
             if (termuxStatus.isNotBlank()) {
                 Text(termuxStatus, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary)
-                if (termuxStatus == context.getString(R.string.termux_permission_required)) {
+                if (termuxStatus == termuxPermissionRequiredMessage) {
                     TextButton(onClick = { TermuxIntegration.openPermissionSettings(context) }) {
                         Text("Open EMEW app permissions")
                     }
@@ -290,6 +293,10 @@ private fun TerminalScreen() {
 @Composable
 private fun WorkspacesScreen() {
     val context = LocalContext.current
+    val folderAccessSavedMessage = stringResource(R.string.folder_access_saved)
+    val folderAccessFailedMessage = stringResource(R.string.folder_access_failed)
+    val workspaceCreatedMessage = stringResource(R.string.workspace_created)
+    val workspaceCreateFailedMessage = stringResource(R.string.workspace_create_failed)
     val workspaceRepository = remember(context) { WorkspaceRepository(context) }
     val safRepository = remember(context) { SafTreeRepository(context) }
     var workspaceName by rememberSaveable { mutableStateOf("") }
@@ -311,9 +318,9 @@ private fun WorkspacesScreen() {
             if (saved) {
                 selectedTree = uri
                 entries = safRepository.listChildren()
-                message = context.getString(R.string.folder_access_saved)
+                message = folderAccessSavedMessage
             } else {
-                message = context.getString(R.string.folder_access_failed)
+                message = folderAccessFailedMessage
             }
         }
     }
@@ -346,9 +353,9 @@ private fun WorkspacesScreen() {
                         workspaceRepository.create(workspaceName)
                         workspaceName = ""
                         workspaces = workspaceRepository.list()
-                        context.getString(R.string.workspace_created)
+                        workspaceCreatedMessage
                     }.getOrElse { error ->
-                        error.message ?: context.getString(R.string.workspace_create_failed)
+                        error.message ?: workspaceCreateFailedMessage
                     }
                 },
                 modifier = Modifier.padding(top = 10.dp),
@@ -530,9 +537,12 @@ private fun WorkspacesScreen() {
 @Composable
 private fun RuntimeScreen() {
     val context = LocalContext.current
+    val runtimeNotConnectedMessage = stringResource(R.string.runtime_not_connected)
+    val runtimeConnectedMessage = stringResource(R.string.runtime_connected)
+    val runtimeUnavailableMessage = stringResource(R.string.runtime_unavailable)
     val storedClient = remember(context) { EktaRuntimeClient(context) }
     var endpoint by rememberSaveable { mutableStateOf(storedClient.endpoint) }
-    var status by rememberSaveable { mutableStateOf(context.getString(R.string.runtime_not_connected)) }
+    var status by rememberSaveable { mutableStateOf(runtimeNotConnectedMessage) }
     var loading by rememberSaveable { mutableStateOf(false) }
     var health by remember { mutableStateOf<org.ekta.emew.core.RuntimeHealth?>(null) }
     var graph by remember { mutableStateOf<org.ekta.emew.core.RuntimeGraphSummary?>(null) }
@@ -578,13 +588,13 @@ private fun RuntimeScreen() {
                             health = snapshot.first
                             graph = snapshot.second
                             repository = snapshot.third
-                            status = context.getString(R.string.runtime_connected) +
+                            status = runtimeConnectedMessage +
                                 " · ${snapshot.first.runtime} ${snapshot.first.version}"
                         } catch (error: Exception) {
                             health = null
                             graph = null
                             repository = null
-                            status = context.getString(R.string.runtime_unavailable) +
+                            status = runtimeUnavailableMessage +
                                 ": ${error.message ?: error.javaClass.simpleName}"
                         } finally {
                             loading = false
@@ -634,6 +644,10 @@ private fun RuntimeScreen() {
 @Composable
 private fun LibraryScreen() {
     val context = LocalContext.current
+    val docsCountLabel = stringResource(R.string.docs_count)
+    val catalogEntriesLabel = stringResource(R.string.catalog_entries)
+    val docsEmptyMessage = stringResource(R.string.docs_empty)
+    val searchResultsLabel = stringResource(R.string.search_results)
     val runtimeClient = remember(context) { EktaRuntimeClient(context) }
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var documents by remember { mutableStateOf<List<org.ekta.emew.core.RuntimeDocument>>(emptyList()) }
@@ -655,7 +669,7 @@ private fun LibraryScreen() {
             if (selectedTab == 0) {
                 val index = withContext(Dispatchers.IO) { runtimeClient.documentationIndex() }
                 documents = index.items
-                status = "${index.count} · ${context.getString(R.string.docs_count)}"
+                status = "${index.count} · ${docsCountLabel}"
             } else {
                 catalogItems = withContext(Dispatchers.IO) {
                     when (selectedTab) {
@@ -665,10 +679,10 @@ private fun LibraryScreen() {
                         else -> emptyList()
                     }
                 }
-                status = "${catalogItems.size} · ${context.getString(R.string.catalog_entries)}"
+                status = "${catalogItems.size} · ${catalogEntriesLabel}"
             }
         } catch (error: Exception) {
-            status = error.message ?: context.getString(R.string.docs_empty)
+            status = error.message ?: docsEmptyMessage
         } finally {
             loading = false
         }
@@ -757,9 +771,9 @@ private fun LibraryScreen() {
                                 searchResults = withContext(Dispatchers.IO) {
                                     runtimeClient.searchKnowledge(searchQuery)
                                 }
-                                searchStatus = "${searchResults.size} · ${context.getString(R.string.search_results)}"
+                                searchStatus = "${searchResults.size} · ${searchResultsLabel}"
                             } catch (error: Exception) {
-                                searchStatus = error.message ?: context.getString(R.string.docs_empty)
+                                searchStatus = error.message ?: docsEmptyMessage
                             } finally {
                                 loading = false
                             }
