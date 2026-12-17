@@ -7,7 +7,7 @@ on:
         description: Source portfolio profile
         required: true
         default: core
-        options: [core, creative, engineering, ai, simulation, hardware, all]
+        options: [core, creative, engineering, ai, simulation, hardware, large, all]
       max_repos:
         type: choice
         description: Maximum repositories per bounded batch
@@ -25,13 +25,13 @@ on:
         description: Total archive budget in MiB
         required: true
         default: "1024"
-        options: ["256", "512", "1024", "2048"]
+        options: ["256", "512", "1024", "2048", "4096", "8192"]
       max_repo_mb:
         type: choice
         description: Per-repository cap in MiB
         required: true
         default: "300"
-        options: ["100", "200", "300", "500"]
+        options: ["100", "200", "300", "500", "1024", "2048", "4096", "8192"]
       dry_run:
         type: boolean
         description: Resolve metadata and commit SHAs without downloading
