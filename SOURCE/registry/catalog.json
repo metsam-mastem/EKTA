@@ -11,17 +11,17 @@
       "category": "generative.image_video_audio",
       "upstream_url": "https://github.com/Comfy-Org/ComfyUI",
       "version": null,
-      "commit": null,
+      "commit": "d54bc8caa78b93b53f1c04a6e807331fa6d2922d",
       "license": {
-        "code": "GNU GPL v3 (LICENSE file; confirm exact SPDX expression during release review)",
+        "code": "GPL-3.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED",
         "spdx_id": null
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -30,7 +30,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": "2026-12-15"
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "invokeai",
@@ -90,16 +90,16 @@
       "category": "generative.image_audio_video",
       "upstream_url": "https://github.com/huggingface/diffusers",
       "version": null,
-      "commit": null,
+      "commit": "40992e4044186e292c46c3e4a4c9350d51e1b99e",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -108,7 +108,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "llama.cpp",
@@ -116,16 +116,16 @@
       "category": "inference.llm_multimodal",
       "upstream_url": "https://github.com/ggml-org/llama.cpp",
       "version": null,
-      "commit": null,
+      "commit": "da7482f889fa0ea9aa5a9141c0554707703456f7",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -134,7 +134,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "ollama",
@@ -220,16 +220,16 @@
       "category": "inference.cross_platform",
       "upstream_url": "https://github.com/microsoft/onnxruntime",
       "version": null,
-      "commit": null,
+      "commit": "f7ebc1fa7a9b22b195c11893a0ab523d6c6eeaff",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -238,7 +238,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "executorch",
@@ -246,16 +246,16 @@
       "category": "inference.edge_mobile",
       "upstream_url": "https://github.com/pytorch/executorch",
       "version": null,
-      "commit": null,
+      "commit": "4cad285ff127f45a78dd9a90f2804e63c1eeb9fe",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -264,7 +264,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "transformers",
@@ -272,16 +272,16 @@
       "category": "models.llm_vision_audio",
       "upstream_url": "https://github.com/huggingface/transformers",
       "version": null,
-      "commit": null,
+      "commit": "6426e34ef5d9b9e31cc349a0c57b8b94699df651",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -290,7 +290,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "sentence-transformers",
@@ -298,16 +298,16 @@
       "category": "models.embedding",
       "upstream_url": "https://github.com/UKPLab/sentence-transformers",
       "version": null,
-      "commit": null,
+      "commit": "5e5b2d01e73c167d042d1beeda8f7e246f174b51",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -316,7 +316,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "whisper",
@@ -558,16 +558,16 @@
       "category": "generative.3d_content",
       "upstream_url": "https://github.com/blender/blender",
       "version": null,
-      "commit": null,
+      "commit": "d34ae7860937c2958562cdfce2c59f4b8bcec823",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -576,7 +576,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "tripo-sr",
@@ -636,16 +636,16 @@
       "category": "agents.orchestration",
       "upstream_url": "https://github.com/langchain-ai/langgraph",
       "version": null,
-      "commit": null,
+      "commit": "4748a0f968a89d49985f1a5fdada93897e687afe",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -654,7 +654,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "autogen",
@@ -870,16 +870,16 @@
       "category": "robotics.physics_simulation",
       "upstream_url": "https://github.com/google-deepmind/mujoco",
       "version": null,
-      "commit": null,
+      "commit": "8d0fe0def1c9a2b65ea73e368585a6a5c22612ad",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -888,7 +888,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "opencascade",
@@ -896,16 +896,16 @@
       "category": "engineering.cad_geometry",
       "upstream_url": "https://github.com/Open-Cascade-SAS/OCCT",
       "version": null,
-      "commit": null,
+      "commit": "e9852726ce12451b667fa3f35cd72380b108970e",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "LGPL-2.1",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -914,7 +914,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "freecad",
@@ -922,16 +922,16 @@
       "category": "engineering.cad",
       "upstream_url": "https://github.com/FreeCAD/FreeCAD",
       "version": null,
-      "commit": null,
+      "commit": "d011841625b1fee4ef1034a41b7004ec08a8b0ad",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "LGPL-2.1",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -940,7 +940,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openscad",
@@ -1000,16 +1000,16 @@
       "category": "engineering.circuit_simulation",
       "upstream_url": "https://github.com/ngspice/ngspice",
       "version": null,
-      "commit": null,
+      "commit": "a80f6e3e95d51534905b1f23410a951802666656",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1018,7 +1018,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "verilator",
@@ -1026,16 +1026,16 @@
       "category": "hardware.rtl_simulation",
       "upstream_url": "https://github.com/verilator/verilator",
       "version": null,
-      "commit": null,
+      "commit": "33beccb5bea872ba69c64f065dec3ca0eddf3228",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1044,7 +1044,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "yosys",
@@ -1052,16 +1052,16 @@
       "category": "hardware.fpga_synthesis",
       "upstream_url": "https://github.com/YosysHQ/yosys",
       "version": null,
-      "commit": null,
+      "commit": "dd5e7d1e456fc3565803d09a295ff62febb1c0d0",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "ISC",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1070,7 +1070,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "tvm",
@@ -1234,16 +1234,16 @@
       "category": "data.vector_database",
       "upstream_url": "https://github.com/qdrant/qdrant",
       "version": null,
-      "commit": null,
+      "commit": "f3b7a4fba9f7876d436d11018c106e1f2f14e926",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1252,7 +1252,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "milvus",
@@ -1286,16 +1286,16 @@
       "category": "data.analytics",
       "upstream_url": "https://github.com/duckdb/duckdb",
       "version": null,
-      "commit": null,
+      "commit": "a47980f04f9219d8a885452b7ba9008e2ad5f1f8",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1304,7 +1304,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "dvc",
@@ -1338,16 +1338,16 @@
       "category": "artifacts.model_dataset_hub",
       "upstream_url": "https://github.com/huggingface/huggingface_hub",
       "version": null,
-      "commit": null,
+      "commit": "26eb3445efc739fb3e1131d390b3134065e497d9",
       "license": {
-        "code": "UNVERIFIED",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1356,7 +1356,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "oras",
@@ -1470,16 +1470,16 @@
       "category": "engines.game",
       "upstream_url": "https://github.com/godotengine/godot",
       "version": null,
-      "commit": null,
+      "commit": "d7d1032fc6fa5c47be38441704dcbcc6fbad22fc",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1487,7 +1487,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "cadquery",
@@ -1495,16 +1495,16 @@
       "category": "engines.cad.parametric",
       "upstream_url": "https://github.com/CadQuery/cadquery",
       "version": null,
-      "commit": null,
+      "commit": "037c089c891b346ef7522dafad7cbea5d933f960",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1512,7 +1512,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "solvespace",
@@ -1545,16 +1545,16 @@
       "category": "interchange.3d_scene",
       "upstream_url": "https://github.com/PixarAnimationStudios/OpenUSD",
       "version": null,
-      "commit": null,
+      "commit": "114ff24e4917c914f4d7d9eb413f597e39eb33dd",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1562,7 +1562,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openimageio",
@@ -1570,16 +1570,16 @@
       "category": "imaging.pipeline",
       "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
       "version": null,
-      "commit": null,
+      "commit": "3c394c7000368a5ca7bf89bb4219fff11d5f500d",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1587,7 +1587,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "opencolorio",
@@ -1595,16 +1595,16 @@
       "category": "imaging.color_management",
       "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
       "version": null,
-      "commit": null,
+      "commit": "056325d88424627381572baa039c297ec9411de3",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "BSD-3-Clause",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1612,7 +1612,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openexr",
@@ -1620,16 +1620,16 @@
       "category": "imaging.hdr",
       "upstream_url": "https://github.com/AcademySoftwareFoundation/openexr",
       "version": null,
-      "commit": null,
+      "commit": "9e0383ccfff51451c6b7521ca20758830c11a1c2",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "BSD-3-Clause",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1637,7 +1637,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "embree",
@@ -1845,16 +1845,16 @@
       "category": "media.video_audio_codec",
       "upstream_url": "https://github.com/FFmpeg/FFmpeg",
       "version": null,
-      "commit": null,
+      "commit": "56e11dfd4ee14ee9984f8bce58006dc173835445",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1862,7 +1862,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "gstreamer",
@@ -1870,16 +1870,16 @@
       "category": "media.streaming_pipeline",
       "upstream_url": "https://github.com/GStreamer/gstreamer",
       "version": null,
-      "commit": null,
+      "commit": "80da7ddf15eab4d8cf01c8a706931dc0cd3b97fc",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1887,7 +1887,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "mlt",
@@ -1895,16 +1895,16 @@
       "category": "media.video_timeline",
       "upstream_url": "https://github.com/mltframework/mlt",
       "version": null,
-      "commit": null,
+      "commit": "9307c764a876fb3277e758c17b8cdfd84aecdc9e",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "LGPL-2.1",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1912,7 +1912,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "kdenlive",
@@ -1970,16 +1970,16 @@
       "category": "media.timeline_interchange",
       "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
       "version": null,
-      "commit": null,
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -1987,7 +1987,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "natron",
@@ -2120,16 +2120,16 @@
       "category": "media.audio_daw",
       "upstream_url": "https://github.com/Ardour/ardour",
       "version": null,
-      "commit": null,
+      "commit": "2bc002fd6aa57359b237d73250e69802fdb7dd3c",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2137,7 +2137,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "supercollider",
@@ -2170,16 +2170,16 @@
       "category": "media.audio_dsp",
       "upstream_url": "https://github.com/grame-cncm/faust",
       "version": null,
-      "commit": null,
+      "commit": "bbf112ac0969f133802934785e5a712d369ef887",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2187,7 +2187,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "carla",
@@ -2270,16 +2270,16 @@
       "category": "imaging.computer_vision",
       "upstream_url": "https://github.com/opencv/opencv",
       "version": null,
-      "commit": null,
+      "commit": "4964a8b699b0ed0037a31b3c9eda621d2d55680c",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2287,7 +2287,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "gimp",
@@ -2395,16 +2395,16 @@
       "category": "simulation.mesh_generation",
       "upstream_url": "https://github.com/gmsh-project/gmsh",
       "version": null,
-      "commit": null,
+      "commit": "28a0beedd3d3083d1130a7bed6e53ecdb931c66e",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2420,16 +2420,16 @@
       "category": "simulation.cfd",
       "upstream_url": "https://github.com/OpenFOAM/OpenFOAM-dev",
       "version": null,
-      "commit": null,
+      "commit": "63b9132341f29a087aa8cc20513631e17f9203e4",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2437,7 +2437,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "bullet3",
@@ -2570,16 +2570,16 @@
       "category": "simulation.scientific_visualization",
       "upstream_url": "https://github.com/Kitware/ParaView",
       "version": null,
-      "commit": null,
+      "commit": "43cc01ce4aa51ee40a08e8968f7a000b7f8d25e3",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "BSD-3-Clause",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2587,7 +2587,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "petsc",
@@ -2620,16 +2620,16 @@
       "category": "scientific.numerical_computing",
       "upstream_url": "https://github.com/numpy/numpy",
       "version": null,
-      "commit": null,
+      "commit": "8513ce02d9e786fc14273f37b3ca67c6d4032d01",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2637,7 +2637,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "scipy",
@@ -2645,16 +2645,16 @@
       "category": "scientific.numerical_computing",
       "upstream_url": "https://github.com/scipy/scipy",
       "version": null,
-      "commit": null,
+      "commit": "af57b4eae68f75d06d4d1eb7287b29101374ccfa",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "BSD-3-Clause",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2662,7 +2662,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "sympy",
@@ -2670,16 +2670,16 @@
       "category": "scientific.symbolic_math",
       "upstream_url": "https://github.com/sympy/sympy",
       "version": null,
-      "commit": null,
+      "commit": "5a5360a0e55913935aaa93d9a3cbf4272b40b51f",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2687,7 +2687,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "jax",
@@ -2720,16 +2720,16 @@
       "category": "dataframe.analytics",
       "upstream_url": "https://github.com/pola-rs/polars",
       "version": null,
-      "commit": null,
+      "commit": "ea8fc58af90ede77ea05ebc08c53286e30b213da",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2737,7 +2737,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "arrow",
@@ -2770,16 +2770,16 @@
       "category": "inference.speech_asr",
       "upstream_url": "https://github.com/ggml-org/whisper.cpp",
       "version": null,
-      "commit": null,
+      "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2787,7 +2787,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "tesseract",
@@ -2795,16 +2795,16 @@
       "category": "vision.ocr",
       "upstream_url": "https://github.com/tesseract-ocr/tesseract",
       "version": null,
-      "commit": null,
+      "commit": "a58c27828704192ed08b57bb4bec13bddde730e1",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2812,7 +2812,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "paddleocr",
@@ -2845,16 +2845,16 @@
       "category": "agents.code_assistant",
       "upstream_url": "https://github.com/Aider-AI/aider",
       "version": null,
-      "commit": null,
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "Apache-2.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2862,7 +2862,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openhands",
@@ -2895,16 +2895,16 @@
       "category": "protocols.mcp",
       "upstream_url": "https://github.com/modelcontextprotocol/python-sdk",
       "version": null,
-      "commit": null,
+      "commit": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2912,7 +2912,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "mcp-servers",
@@ -2945,16 +2945,16 @@
       "category": "agents.typed_orchestration",
       "upstream_url": "https://github.com/pydantic/pydantic-ai",
       "version": null,
-      "commit": null,
+      "commit": "0b39513fdc7aac79dccbc73fe5eec19a634810b6",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "MIT",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -2962,7 +2962,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "langchain",
@@ -3095,16 +3095,16 @@
       "category": "hardware.fpga_place_route",
       "upstream_url": "https://github.com/YosysHQ/nextpnr",
       "version": null,
-      "commit": null,
+      "commit": "276a2f5019a4523576ff3d98b064c1a7cc0fc57c",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "ISC",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3112,7 +3112,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "librepcb",
@@ -3195,16 +3195,16 @@
       "category": "hardware.asic_eda",
       "upstream_url": "https://github.com/The-OpenROAD-Project/OpenROAD",
       "version": null,
-      "commit": null,
+      "commit": "6cfc71caed308df93d29c6af5e515e9d832be047",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "BSD-3-Clause",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3212,7 +3212,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openroad-flow",
@@ -3220,16 +3220,16 @@
       "category": "hardware.asic_flow",
       "upstream_url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
       "version": null,
-      "commit": null,
+      "commit": "eeab674a2d536987651b9409ca5a5002d3c259bf",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3237,7 +3237,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "vcpkg",
@@ -3345,16 +3345,16 @@
       "category": "embedded.linux_build",
       "upstream_url": "https://github.com/yoctoproject/poky",
       "version": null,
-      "commit": null,
+      "commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
       "license": {
-        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3362,7 +3362,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "openmdao",
@@ -3470,16 +3470,16 @@
       "category": "inference.training_framework",
       "upstream_url": "https://github.com/pytorch/pytorch",
       "version": null,
-      "commit": null,
+      "commit": "d2496a1799d5903640c33f6003d54a90bc85cf62",
       "license": {
-        "code": "UNVERIFIED — review repository and third-party component terms",
+        "code": "NOASSERTION — GitHub API did not assert a license; inspect upstream LICENSE/NOTICE manually",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3487,7 +3487,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "kicad-source-mirror",
@@ -3495,16 +3495,16 @@
       "category": "hardware.eda",
       "upstream_url": "https://github.com/KiCad/kicad-source-mirror",
       "version": null,
-      "commit": null,
+      "commit": "920f5f72e656fd99b261e68480d79827396de0e4",
       "license": {
-        "code": "UNVERIFIED — review repository and third-party component terms",
+        "code": "GPL-3.0",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -3512,7 +3512,7 @@
         "Windows",
         "macOS"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "piper1-gpl",
@@ -3520,17 +3520,17 @@
       "category": "audio.tts",
       "upstream_url": "https://github.com/OHF-Voice/piper1-gpl",
       "version": "1.9.2",
-      "commit": null,
+      "commit": "d38c23a6bfcd8f35341a01f44136883a622402bd",
       "license": {
-        "code": "GPL-3.0 (upstream declaration; review bundled components)",
+        "code": "GPL-3.0",
         "model": "UNVERIFIED — each voice model has its own terms",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED",
         "spdx_id": "GPL-3.0"
       },
-      "acquisition_mode": "METADATA_ONLY",
+      "acquisition_mode": "GIT_REFERENCE",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "METADATA_RECORDED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
