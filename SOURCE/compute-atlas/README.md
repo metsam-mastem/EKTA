@@ -1,16 +1,28 @@
 # Compute Engine Atlas
 
-Full-scope, offline-first processing engine research and controlled source acquisition. See the existing EKTA SOURCE registry and Processing Engine Architecture; this is an additive extension, not a parallel runtime.
+Offline-first processing engine research, curated source acquisition and adapter planning. The 111-entry discovery inventory is retained for audit only; acquisition now defaults to the reuse-first curated allowlist.
 
-## Running the downloader
+## Source sets
 
-1. Open the repository **Actions** tab.
-2. Select **EKTA SOURCE controlled acquisition**.
-3. Start with profile `core` and `dry_run=true` to resolve repository metadata and immutable commit SHAs without downloading.
-4. Review the manifest and license signals. Then run the same profile with `dry_run=false`.
-5. Select a domain profile (`creative`, `engineering`, `ai`, `simulation`, `hardware`) or `all`. Use `start_index=0` for the first batch. A run is capped at 20 repositories. For profile `all`, use `start_index` values 0, 20, 40, 60, 80 and 100 with `max_repos=20`; this partitions the 111 unique entries into non-overlapping batches (the last batch contains 11). For a single domain profile, start at 0 unless you intentionally want the next page.
-6. Download the Actions artifact from the completed run. It contains tarballs, SHA-256 values, commit pins and a license-review queue. Artifacts expire after 7 days.
+- Discovery inventory (111 candidates): [repository-set.json](repository-set.json)
+- Audited decisions for all 111 candidates and the supplied Dropbox PDF: [REPOSITORY_AUDIT_2026-12-17.md](REPOSITORY_AUDIT_2026-12-17.md)
+- Acquisition allowlist (51 KEEP candidates): [curated-repository-set.json](curated-repository-set.json)
+- Model candidates (weights are a separate acquisition class): [model-candidates.json](model-candidates.json)
 
-The workflow does not commit downloaded archives into Git. This is deliberate: source archives can rapidly inflate Git history and may not be redistributable. Keep durable copies in an external content-addressed cache; only promote a source into Git/submodules/LFS after license, security, size and integration review.
+KEEP does not mean legal approval, security approval, platform compatibility or offline readiness. Each acquisition still needs commit pinning, license/NOTICE inspection, dependency closure and size preflight.
 
-See [Validation Report](VALIDATION_REPORT.md) for what has actually been checked versus what remains NOT RUN.
+## Acquisition workflow
+
+The GitHub Actions workflow now reads curated-repository-set.json by default. It runs bounded, sequential batches with a 1 GiB default transfer budget, a 300 MiB per-repository cap and a default batch size of five. Use dry_run first; this resolves metadata and immutable commit SHAs without downloading archives. Actual downloads must be limited to the curated registry.
+
+For profile all with max_repos=10, offsets are 0, 10, 20, 30, 40 and 50. Domain profiles use the same zero-based offsets into their own sorted selection. A repository larger than the per-repository cap is skipped rather than partially accepted.
+
+## Archive strategy
+
+Raw source archives are not committed into EKTA Git history. GitHub Actions is a bounded acquisition/staging worker, not permanent storage. Durable storage should use Dropbox with resumable upload sessions, per-file Dropbox content_hash verification, SHA-256 manifests and restore tests. The Dropbox workflow requires a one-time OAuth refresh token and app credentials stored as GitHub Secrets; the current connected GitHub integration cannot create those secrets.
+
+Package caches are not downloaded wholesale. Build a separate dependency closure from each pinned project lockfile for each target triple (for example Android ARM64, Linux x86_64 and Windows x86_64). Model weights, datasets, installers and technical documents use separate manifests and license gates.
+
+## Validation
+
+See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for verified checks and NOT RUN items. The current adapter runtime is a limited local execution slice; it does not yet provide a general worker scheduler, sandbox, vector database, hardware I/O or production process isolation.
