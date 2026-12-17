@@ -73,3 +73,14 @@ No upstream source was executed, extracted, built, installed, or committed. No 1
 - Ardour special acquisition: PASS; 23,506,063-byte source archive, 6,782 members, required source paths present, SHA-256 verified.
 - Remaining batches 20, 25, 30, 35, 40 and 45 are being acquired by the sequential remainder workflow.
 - Dropbox: BLOCKED because GitHub Actions does not yet have Dropbox OAuth secrets. Source artifacts are temporarily retained in Actions for 30 days.
+
+
+## Final source acquisition status
+
+- Selected repositories: **50/50 source snapshots downloaded**.
+- Corrected Ardour snapshot replaces the 588-byte GitHub export-ignore placeholder.
+- Total raw upstream archive bytes: **3,369,550,719 bytes (3.138 GiB)**.
+- Per-batch download and SHA-256 generation: PASS.
+- Cross-batch verification of all 50 archives against the immutable commit pins: PENDING; integrity-ledger workflow is queued.
+- Dropbox persistence: BLOCKED pending OAuth secrets. GitHub Actions artifacts are retained for 30 days.
+- Model weights, package dependency closures, SDKs and documentation/data packs: NOT RUN.
