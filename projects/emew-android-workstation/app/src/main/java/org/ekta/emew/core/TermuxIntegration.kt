@@ -25,8 +25,6 @@ object TermuxIntegration {
     private const val EXTRA_SESSION_ACTION = "com.termux.RUN_COMMAND_SESSION_ACTION"
     private const val EXTRA_COMMAND_LABEL = "com.termux.RUN_COMMAND_COMMAND_LABEL"
     private const val EXTRA_COMMAND_DESCRIPTION = "com.termux.RUN_COMMAND_COMMAND_DESCRIPTION"
-    private const val TERMUX_BASH = "/data/data/com.termux/files/usr/bin/bash"
-    private const val TERMUX_HOME = "/data/data/com.termux/files/home"
 
     fun isInstalled(context: Context): Boolean = try {
         context.packageManager.getPackageInfo(PACKAGE_NAME, 0)
@@ -43,9 +41,12 @@ object TermuxIntegration {
             return TermuxLaunchResult.PermissionRequired
         }
         return try {
+            val termuxDataDir = context.packageManager.getApplicationInfo(PACKAGE_NAME, 0).dataDir
+            val termuxBash = "$termuxDataDir/files/usr/bin/bash"
+            val termuxHome = "$termuxDataDir/files/home"
             val intent = Intent(ACTION_RUN_COMMAND).apply {
                 setClassName(PACKAGE_NAME, SERVICE_NAME)
-                putExtra(EXTRA_COMMAND_PATH, TERMUX_BASH)
+                putExtra(EXTRA_COMMAND_PATH, termuxBash)
                 putExtra(EXTRA_ARGUMENTS, arrayOf("--login"))
                 putExtra(EXTRA_WORKDIR, "\$HOME")
                 putExtra(EXTRA_BACKGROUND, false)
@@ -67,7 +68,7 @@ object TermuxIntegration {
 
     fun openPermissionSettings(context: Context) {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-            data = Uri.parse("package:${context.packageName}")
+            data = Uri.fromParts("package", context.packageName, null)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
