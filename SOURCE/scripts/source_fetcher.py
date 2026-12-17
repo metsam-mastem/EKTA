@@ -85,6 +85,10 @@ def select(d,profile):
   if not ids: raise AcquisitionError("unknown/empty profile")
   a=[x for x in d["repositories"] if x["id"] in ids]
  return sorted(a,key=lambda x:(x.get("tier","P9"),x["repo"]))
+def select_batch(data,profile,start_index,max_repos):
+ if start_index<0 or not 1<=max_repos<=20: raise AcquisitionError("invalid batch offset or size")
+ ordered=select(data,profile)
+ return ordered[start_index:start_index+max_repos]
 def acquire(x,out,token,cap,dry):
  repo=x["repo"]; meta=get_json(API+"/repos/"+repo,token); lic=meta.get("license") or {}
  r={"id":x["id"],"repo":repo,"html_url":meta.get("html_url"),"license_spdx":lic.get("spdx_id") or "NOASSERTION","license_name":lic.get("name"),"license_review":"REQUIRED","default_branch":meta.get("default_branch"),"github_size_kb":meta.get("size"),"pushed_at":meta.get("pushed_at"),"profiles":x.get("profiles",[]),"tier":x.get("tier"),"acquired_at":now()}
@@ -110,7 +114,7 @@ def main():
  if not 0<=a.start_index<=1000:p.error("--start-index must be 0..1000")
  if not 1<=a.max_total_mb<=8192 or not 1<=a.max_repo_mb<=2048:p.error("invalid size budget")
  try:
-  d=load_registry(a.registry);ordered=select(d,a.profile);chosen=ordered[a.start_index:a.start_index+a.max_repos];out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+  d=load_registry(a.registry);ordered=select(d,a.profile);chosen=select_batch(d,a.profile,a.start_index,a.max_repos);out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
   token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN");results=[];total=0
   for x in chosen:
    try:
