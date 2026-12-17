@@ -1,0 +1,29 @@
+{
+  "workflow_id": "orchestration-atlas-readonly-discovery",
+  "version": "0.1.0",
+  "description": "Read-only discovery and synthesis plan using existing EKTA capabilities; planning only.",
+  "tasks": [
+    {
+      "task_id": "inspect-knowledge-core",
+      "plugin_id": "ekta.knowledge.core",
+      "capability": "INSPECT",
+      "timeout_seconds": 30
+    },
+    {
+      "task_id": "view-knowledge-index",
+      "plugin_id": "ekta.knowledge.core",
+      "capability": "VIEW",
+      "timeout_seconds": 30
+    },
+    {
+      "task_id": "validate-workflow-plan",
+      "plugin_id": "ekta.hes.workflow-planner",
+      "capability": "INSPECT",
+      "depends_on": [
+        "inspect-knowledge-core",
+        "view-knowledge-index"
+      ],
+      "timeout_seconds": 30
+    }
+  ]
+}
