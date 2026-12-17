@@ -157,7 +157,15 @@ class EktaRuntimeClient(context: Context, endpoint: String? = null) {
             }
         }
     }
-    fun documentContent(path: String): String {\n        require(path.startsWith("docs/") && path.endsWith(".md") && !path.contains("..")) {\n            "Only indexed Markdown documents under docs/ can be opened."\n        }\n        val encoded = path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, Charsets.UTF_8.name()).replace("+", "%20") }\n        return get("/api/v1/workspace/docs/$encoded").optString("content")\n    }\n\n    fun documentationIndex(): RuntimeDocumentIndex {
+    fun documentContent(path: String): String {
+        require(path.startsWith("docs/") && path.endsWith(".md") && !path.contains("..")) {
+            "Only indexed Markdown documents under docs/ can be opened."
+        }
+        val encoded = path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, Charsets.UTF_8.name()).replace("+", "%20") }
+        return get("/api/v1/workspace/docs/$encoded").optString("content")
+    }
+
+    fun documentationIndex(): RuntimeDocumentIndex {
         val json = get("/api/v1/workspace/docs")
         val items = json.optJSONArray("items")
         val documents = buildList {
