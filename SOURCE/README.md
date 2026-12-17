@@ -82,3 +82,8 @@ The catalog is an intake inventory, not an endorsement. Each candidate requires 
 ## Artifact pipeline architecture
 
 See [Artifact Pipeline Architecture](architecture/ARTIFACT_PIPELINE.md) for the adapter strategy using Hugging Face Hub, DVC, OCI/ORAS, content-addressed caching and offline bundle verification. These are complementary protocols, not competing registries.
+
+
+## Compute Engine Atlas and Controlled Acquisition
+
+See [Compute Engine Atlas](compute-atlas/README.md), [Base Engine Selection](compute-atlas/ENGINE_SELECTION.md), [Capability Gap Matrix](compute-atlas/CAPABILITY_GAP_MATRIX.md), [Acquisition Policy](compute-atlas/ACQUISITION_POLICY.md), [Repository Acquisition Set](compute-atlas/repository-set.json) and [Model Candidates](compute-atlas/model-candidates.json). The downloader and manual GitHub Actions workflow acquire bounded public source archives into temporary artifacts; raw archives are not committed into EKTA history.
