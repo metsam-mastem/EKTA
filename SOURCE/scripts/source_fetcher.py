@@ -116,9 +116,11 @@ def validate_archive(path,required_paths=None):
     required_paths=required_paths or []
     try:
         with tarfile.open(path,"r:gz") as archive:
-            members=[m for m in archive.getmembers() if m.isfile()]
+            members=archive.getmembers()
+            if any(m.name.startswith("/") or ".." in Path(m.name).parts for m in members): raise AcquisitionError("source archive contains unsafe path")
             names=[m.name.replace("\\\\","/") for m in members]
-            if not members: raise AcquisitionError("source archive contains no files")
+            files=[m for m in members if m.isfile()]
+            if not files: raise AcquisitionError("source archive contains no files")
             for rel in required_paths:
                 if not any(name.endswith("/"+rel) or name==rel for name in names):
                     raise AcquisitionError("source archive missing required path: "+rel)
