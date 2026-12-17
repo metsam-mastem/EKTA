@@ -239,3 +239,11 @@ GitHub Actions → bounded acquisition workers → staging manifest → SHA-256/
 - توزیع اعلام مجوز از GitHub API: 17 `NOASSERTION`، 11 `Apache-2.0`، 9 `MIT`، 5 `BSD-3-Clause`، 3 `GPL-3.0`، 3 `LGPL-2.1` و 2 `ISC`.
 - 17 مورد `NOASSERTION` پیش از استفاده تجاری نیازمند بررسی فایل LICENSE/NOTICE و وابستگی‌های bundled هستند؛ API metadata به‌تنهایی مجوز را اثبات نمی‌کند.
 - manifest و commit pins در `preflight-manifest-2026-12-17.json` و `curated-repository-set.json` ثبت شده‌اند.
+
+
+## 13. Model weight licensing: commercial gate
+
+- FLUX.1-dev is explicitly non-commercial; it is excluded from commercial production. FLUX.1-schnell is the candidate alternative with Apache-2.0 signal.
+- Wan2.1 T2V 1.3B declares Apache-2.0.
+- HunyuanVideo uses Tencent Hunyuan Community License and the repository reports about 39.8 GB; it is not in the default download set.
+- Model license is not inferred from inference-code license. Voice, tokenizer, training data and model weights require separate terms review.
