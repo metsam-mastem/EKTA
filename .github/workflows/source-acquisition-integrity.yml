@@ -3,18 +3,10 @@ name: EKTA source archive integrity and acquisition ledger
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["EKTA remaining curated source batches"]
-    types: [completed]
-    branches: [main]
 
 permissions:
   actions: read
   contents: write
-
-concurrency:
-  group: ekta-source-integrity-ledger
-  cancel-in-progress: true
 
 jobs:
   verify-and-record:
