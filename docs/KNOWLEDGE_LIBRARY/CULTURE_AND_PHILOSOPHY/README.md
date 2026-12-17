@@ -1,6 +1,6 @@
 # فرهنگ و فلسفه — قلمرو مفاهیم و واژگان
 
-**شناسهٔ بسته:** EKTA-KL-CULTURE-PHILOSOPHY-0001  
+**ID:** EKTA-KL-CULTURE-PHILOSOPHY-0001 — شناسهٔ بسته  
 **نسخه:** 0.1.0  
 **وضعیت:** PROPOSED / RESEARCHED (initial lexical research)  
 **جایگاه:** `docs/KNOWLEDGE_LIBRARY/CULTURE_AND_PHILOSOPHY/`  
