@@ -62,3 +62,14 @@ No upstream source was executed, extracted, built, installed, or committed. No 1
 
 - Content audit found that GitHub's generated Ardour tarball contained only a 588-byte README-GITHUB.txt placeholder. It is not accepted as source. A separate pinned Git-worktree acquisition workflow now validates the required Ardour source directories.
 - Bulk acquisition must be evaluated by archive content, not HTTP 200 or SHA-256 alone. The special Ardour workflow is in progress; the placeholder archive is excluded from valid-source counts.
+
+
+## Source acquisition progress (2026-12-17)
+
+- Batch 0: 5/5 GitHub source snapshots downloaded; raw archives total 168,670,689 bytes; artifact successfully finalized.
+- Batch 5: 4/5 valid source snapshots. Ardour's GitHub tarball was only 588 bytes and contained one README placeholder; this item is excluded and superseded by the special Git worktree archive.
+- Batch 10: 5/5 source snapshots downloaded; artifact finalized at 985,345,076 bytes.
+- Batch 15: 5/5 source snapshots downloaded; artifact finalized at 2,047,410,537 bytes. The workflow run was subsequently cancelled while queued batches were being resumed; the finalized artifact remains available.
+- Ardour special acquisition: PASS; 23,506,063-byte source archive, 6,782 members, required source paths present, SHA-256 verified.
+- Remaining batches 20, 25, 30, 35, 40 and 45 are being acquired by the sequential remainder workflow.
+- Dropbox: BLOCKED because GitHub Actions does not yet have Dropbox OAuth secrets. Source artifacts are temporarily retained in Actions for 30 days.
