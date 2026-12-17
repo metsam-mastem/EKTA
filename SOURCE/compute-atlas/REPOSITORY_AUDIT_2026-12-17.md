@@ -263,7 +263,7 @@ Correction implemented:
 
 ### 14.1 Special Ardour acquisition result
 
-<badge>PASS</badge> The dedicated Git worktree workflow completed.
+**PASS** The dedicated Git worktree workflow completed.
 
 - Upstream commit: `2bc002fd6aa57359b237d73250e69802fdb7dd3c`
 - Captured source tree: 6,782 tar members.
