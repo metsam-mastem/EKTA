@@ -55,7 +55,7 @@ jobs:
           packages: platform-tools
 
       - name: Install pinned Android SDK platform
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0" "platform-tools"
 
       - name: Provision Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
