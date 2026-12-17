@@ -79,3 +79,8 @@ Hardware, firmware flashing, external publication, cloud dispatch, destructive f
 5. Validation/evidence aggregation.
 6. Isolated worker execution only after security architecture and approvals.
 7. Vision, simulation, signal and instrument adapters with domain-specific validation.
+
+
+## External Engine Source Portfolio
+
+The full-domain external engine portfolio, source acquisition controls, model candidates and capability-gap analysis are maintained by the existing SOURCE subsystem: [Compute Engine Atlas](../SOURCE/compute-atlas/README.md). SOURCE records upstream provenance and acquisition state; `orchestration/processing-engines.yml` remains the canonical EKTA processing capability declaration. External engine registration does not authorize execution or establish implementation maturity.

@@ -1,9 +1,9 @@
 {
   "schema_version": "0.1.0",
   "catalog_id": "ekta.source.catalog",
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-17",
   "status": "candidate_inventory",
-  "notice": "Candidates are discovery targets only. Versions, exact artifact URLs, checksums, license compatibility, maintenance and offline execution have not been verified by this catalog.",
+  "notice": "Candidate inventory only. License, revision, third-party components, platform compatibility and offline operation require verification. The acquisition workflow is manual, bounded and artifact-based; upstream archives are not committed into EKTA Git history.",
   "resources": [
     {
       "id": "comfyui",
@@ -1461,6 +1461,2056 @@
         "Linux",
         "Windows",
         "Server"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "category": "engines.game",
+      "upstream_url": "https://github.com/godotengine/godot",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "cadquery",
+      "name": "CadQuery",
+      "category": "engines.cad.parametric",
+      "upstream_url": "https://github.com/CadQuery/cadquery",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "solvespace",
+      "name": "SolveSpace",
+      "category": "engines.cad.parametric",
+      "upstream_url": "https://github.com/solvespace/solvespace",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openusd",
+      "name": "OpenUSD",
+      "category": "interchange.3d_scene",
+      "upstream_url": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openimageio",
+      "name": "OpenImageIO",
+      "category": "imaging.pipeline",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "opencolorio",
+      "name": "OpenColorIO",
+      "category": "imaging.color_management",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openexr",
+      "name": "OpenEXR",
+      "category": "imaging.hdr",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/openexr",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "embree",
+      "name": "Embree",
+      "category": "rendering.ray_tracing",
+      "upstream_url": "https://github.com/RenderKit/embree",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "pbrt-v4",
+      "name": "PBRT v4",
+      "category": "rendering.path_tracing",
+      "upstream_url": "https://github.com/mmp/pbrt-v4",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "luxcorerender",
+      "name": "LuxCoreRender",
+      "category": "rendering.path_tracing",
+      "upstream_url": "https://github.com/LuxCoreRender/LuxCore",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "engines.realtime_3d_web",
+      "upstream_url": "https://github.com/mrdoob/three.js",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "category": "engines.realtime_3d_web",
+      "upstream_url": "https://github.com/BabylonJS/Babylon.js",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "category": "engines.game_ecs",
+      "upstream_url": "https://github.com/bevyengine/bevy",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "open3d",
+      "name": "Open3D",
+      "category": "geometry.point_cloud",
+      "upstream_url": "https://github.com/isl-org/Open3D",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openvdb",
+      "name": "OpenVDB",
+      "category": "geometry.sparse_volumes",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/openvdb",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "media.video_audio_codec",
+      "upstream_url": "https://github.com/FFmpeg/FFmpeg",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "gstreamer",
+      "name": "GStreamer",
+      "category": "media.streaming_pipeline",
+      "upstream_url": "https://github.com/GStreamer/gstreamer",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mlt",
+      "name": "MLT Framework",
+      "category": "media.video_timeline",
+      "upstream_url": "https://github.com/mltframework/mlt",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "category": "media.video_editor",
+      "upstream_url": "https://github.com/KDE/kdenlive",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "category": "media.video_editor",
+      "upstream_url": "https://github.com/mltframework/shotcut",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "opentimelineio",
+      "name": "OpenTimelineIO",
+      "category": "media.timeline_interchange",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "natron",
+      "name": "Natron",
+      "category": "media.compositing_vfx",
+      "upstream_url": "https://github.com/NatronGitHub/Natron",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "opentoonz",
+      "name": "OpenToonz",
+      "category": "media.2d_animation",
+      "upstream_url": "https://github.com/opentoonz/opentoonz",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "synfig",
+      "name": "Synfig",
+      "category": "media.2d_animation",
+      "upstream_url": "https://github.com/synfig/synfig",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "category": "media.video_editor",
+      "upstream_url": "https://github.com/olive-editor/olive",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "libplacebo",
+      "name": "libplacebo",
+      "category": "media.gpu_video_processing",
+      "upstream_url": "https://github.com/haasn/libplacebo",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "category": "media.audio_daw",
+      "upstream_url": "https://github.com/Ardour/ardour",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "supercollider",
+      "name": "SuperCollider",
+      "category": "media.audio_synthesis",
+      "upstream_url": "https://github.com/supercollider/supercollider",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "faust",
+      "name": "Faust",
+      "category": "media.audio_dsp",
+      "upstream_url": "https://github.com/grame-cncm/faust",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "carla",
+      "name": "Carla",
+      "category": "media.audio_plugin_host",
+      "upstream_url": "https://github.com/falkTX/Carla",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "category": "media.audio_editor",
+      "upstream_url": "https://github.com/audacity/audacity",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "librosa",
+      "name": "Librosa",
+      "category": "media.audio_analysis",
+      "upstream_url": "https://github.com/librosa/librosa",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "imaging.computer_vision",
+      "upstream_url": "https://github.com/opencv/opencv",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "category": "imaging.raster_editor",
+      "upstream_url": "https://github.com/GNOME/gimp",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "category": "imaging.digital_painting",
+      "upstream_url": "https://github.com/KDE/krita",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "category": "imaging.image_processing",
+      "upstream_url": "https://github.com/ImageMagick/ImageMagick",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "libvips",
+      "name": "libvips",
+      "category": "imaging.high_performance",
+      "upstream_url": "https://github.com/libvips/libvips",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "gmsh",
+      "name": "Gmsh",
+      "category": "simulation.mesh_generation",
+      "upstream_url": "https://github.com/live-clones/gmsh",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openfoam",
+      "name": "OpenFOAM",
+      "category": "simulation.cfd",
+      "upstream_url": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "bullet3",
+      "name": "Bullet Physics",
+      "category": "simulation.rigid_body",
+      "upstream_url": "https://github.com/bulletphysics/bullet3",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "chrono",
+      "name": "Project Chrono",
+      "category": "simulation.multibody",
+      "upstream_url": "https://github.com/projectchrono/chrono",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "box2d",
+      "name": "Box2D",
+      "category": "simulation.2d_physics",
+      "upstream_url": "https://github.com/erincatto/box2d",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "sofa",
+      "name": "SOFA",
+      "category": "simulation.medical_mechanics",
+      "upstream_url": "https://github.com/sofa-framework/sofa",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "fenicsx",
+      "name": "FEniCSx",
+      "category": "simulation.fem",
+      "upstream_url": "https://github.com/FEniCS/dolfinx",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "paraview",
+      "name": "ParaView",
+      "category": "simulation.scientific_visualization",
+      "upstream_url": "https://github.com/Kitware/ParaView",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "petsc",
+      "name": "PETSc",
+      "category": "scientific.numerical_solver",
+      "upstream_url": "https://github.com/petsc/petsc",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "scientific.numerical_computing",
+      "upstream_url": "https://github.com/numpy/numpy",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "scientific.numerical_computing",
+      "upstream_url": "https://github.com/scipy/scipy",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "sympy",
+      "name": "SymPy",
+      "category": "scientific.symbolic_math",
+      "upstream_url": "https://github.com/sympy/sympy",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "category": "scientific.accelerated_computing",
+      "upstream_url": "https://github.com/jax-ml/jax",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "polars",
+      "name": "Polars",
+      "category": "dataframe.analytics",
+      "upstream_url": "https://github.com/pola-rs/polars",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "arrow",
+      "name": "Apache Arrow",
+      "category": "data.interchange_columnar",
+      "upstream_url": "https://github.com/apache/arrow",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "whisper.cpp",
+      "name": "whisper.cpp",
+      "category": "inference.speech_asr",
+      "upstream_url": "https://github.com/ggml-org/whisper.cpp",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract OCR",
+      "category": "vision.ocr",
+      "upstream_url": "https://github.com/tesseract-ocr/tesseract",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "paddleocr",
+      "name": "PaddleOCR",
+      "category": "vision.ocr",
+      "upstream_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "category": "agents.code_assistant",
+      "upstream_url": "https://github.com/Aider-AI/aider",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "category": "agents.software_engineering",
+      "upstream_url": "https://github.com/All-Hands-AI/OpenHands",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mcp-python-sdk",
+      "name": "MCP Python SDK",
+      "category": "protocols.mcp",
+      "upstream_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "mcp-servers",
+      "name": "MCP Servers",
+      "category": "protocols.mcp_reference_servers",
+      "upstream_url": "https://github.com/modelcontextprotocol/servers",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "category": "agents.typed_orchestration",
+      "upstream_url": "https://github.com/pydantic/pydantic-ai",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "agents.llm_framework",
+      "upstream_url": "https://github.com/langchain-ai/langchain",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "semantic-kernel",
+      "name": "Semantic Kernel",
+      "category": "agents.orchestration",
+      "upstream_url": "https://github.com/microsoft/semantic-kernel",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "haystack",
+      "name": "Haystack",
+      "category": "agents.rag_framework",
+      "upstream_url": "https://github.com/deepset-ai/haystack",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "llama-index",
+      "name": "LlamaIndex",
+      "category": "agents.rag_framework",
+      "upstream_url": "https://github.com/run-llama/llama_index",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "category": "inference.model_gateway",
+      "upstream_url": "https://github.com/BerriAI/litellm",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "nextpnr",
+      "name": "nextpnr",
+      "category": "hardware.fpga_place_route",
+      "upstream_url": "https://github.com/YosysHQ/nextpnr",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "librepcb",
+      "name": "LibrePCB",
+      "category": "hardware.eda",
+      "upstream_url": "https://github.com/LibrePCB/LibrePCB",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "horizon-eda",
+      "name": "Horizon EDA",
+      "category": "hardware.eda",
+      "upstream_url": "https://github.com/horizon-eda/horizon",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "freerouting",
+      "name": "FreeRouting",
+      "category": "hardware.pcb_autorouter",
+      "upstream_url": "https://github.com/freerouting/freerouting",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openroad",
+      "name": "OpenROAD",
+      "category": "hardware.asic_eda",
+      "upstream_url": "https://github.com/The-OpenROAD-Project/OpenROAD",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openroad-flow",
+      "name": "OpenROAD Flow",
+      "category": "hardware.asic_flow",
+      "upstream_url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "vcpkg",
+      "name": "vcpkg",
+      "category": "build.package_manager_cpp",
+      "upstream_url": "https://github.com/microsoft/vcpkg",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "conan",
+      "name": "Conan",
+      "category": "build.package_manager_cpp",
+      "upstream_url": "https://github.com/conan-io/conan",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "category": "build.system",
+      "upstream_url": "https://github.com/bazelbuild/bazel",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "buildroot",
+      "name": "Buildroot",
+      "category": "embedded.linux_build",
+      "upstream_url": "https://github.com/buildroot/buildroot",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "yocto-poky",
+      "name": "Yocto Poky",
+      "category": "embedded.linux_build",
+      "upstream_url": "https://github.com/yoctoproject/poky",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openmdao",
+      "name": "OpenMDAO",
+      "category": "simulation.multidisciplinary_optimization",
+      "upstream_url": "https://github.com/OpenMDAO/OpenMDAO",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "meshroom",
+      "name": "Meshroom",
+      "category": "geometry.photogrammetry",
+      "upstream_url": "https://github.com/alicevision/Meshroom",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "alicevision",
+      "name": "AliceVision",
+      "category": "geometry.photogrammetry",
+      "upstream_url": "https://github.com/alicevision/AliceVision",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "openxr-sdk",
+      "name": "OpenXR SDK",
+      "category": "realtime.xr_runtime",
+      "upstream_url": "https://github.com/KhronosGroup/OpenXR-SDK",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — resolve upstream metadata; review all bundled components",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "inference.training_framework",
+      "upstream_url": "https://github.com/pytorch/pytorch",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — review repository and third-party component terms",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "last_reviewed": null
+    },
+    {
+      "id": "kicad-source-mirror",
+      "name": "KiCad Source Mirror",
+      "category": "hardware.eda",
+      "upstream_url": "https://github.com/KiCad/kicad-source-mirror",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED — review repository and third-party component terms",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
       ],
       "last_reviewed": null
     }

@@ -1,0 +1,136 @@
+{
+  "schema_version": "0.1.0",
+  "status": "CANDIDATE_MODEL_INVENTORY",
+  "notice": "Model weights, tokenizer, datasets and inference code may have different terms. These candidates are not approved downloads. Pin immutable revisions and review model cards before commercial use.",
+  "download_policy": "Do not fetch model weights in the GitHub source workflow. Use Hugging Face snapshot_download with immutable revision, file filters, size preflight, local cache and a separate license gate.",
+  "candidates": [
+    {
+      "id": "qwen2.5-coder-7b",
+      "repo_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "task": "code_generation",
+      "format": "safetensors",
+      "target": "desktop_gpu_or_high_ram",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "repo_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "task": "code_generation",
+      "format": "safetensors",
+      "target": "mobile_or_low_memory",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "llama-3.2-3b",
+      "repo_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "task": "general_llm",
+      "format": "safetensors",
+      "target": "edge_or_mobile",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-7b",
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "task": "reasoning",
+      "format": "safetensors",
+      "target": "desktop",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "qwen2.5-vl-3b",
+      "repo_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "task": "vision_language",
+      "format": "safetensors",
+      "target": "desktop",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "bge-m3",
+      "repo_id": "BAAI/bge-m3",
+      "task": "embedding",
+      "format": "safetensors",
+      "target": "edge_or_server",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "nomic-embed-text-v1.5",
+      "repo_id": "nomic-ai/nomic-embed-text-v1.5",
+      "task": "embedding",
+      "format": "safetensors",
+      "target": "edge_or_server",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "task": "speech_asr",
+      "format": "safetensors",
+      "target": "desktop_or_server",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "kokoro-82m",
+      "repo_id": "hexgrad/Kokoro-82M",
+      "task": "speech_tts",
+      "format": "safetensors",
+      "target": "edge_or_server",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "flux1-dev",
+      "repo_id": "black-forest-labs/FLUX.1-dev",
+      "task": "image_generation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "wan2.1-t2v-1.3b",
+      "repo_id": "Wan-AI/Wan2.1-T2V-1.3B",
+      "task": "video_generation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "hunyuanvideo",
+      "repo_id": "tencent/HunyuanVideo",
+      "task": "video_generation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "sam2",
+      "repo_id": "facebook/sam2-hiera-large",
+      "task": "segmentation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "depth-anything-v2",
+      "repo_id": "depth-anything/Depth-Anything-V2-Large",
+      "task": "depth_estimation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "sdxl-base",
+      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "task": "image_generation",
+      "format": "safetensors",
+      "target": "gpu_workstation",
+      "review_state": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "llama32-3b-gguf",
+      "repo_id": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+      "task": "general_llm",
+      "format": "gguf",
+      "target": "android_arm64_edge",
+      "review_state": "REVIEW_REQUIRED"
+    }
+  ]
+}
