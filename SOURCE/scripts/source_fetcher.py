@@ -33,6 +33,42 @@ def get_bytes(url,token=None,cap=None,timeout=60):
    if attempt==4: raise AcquisitionError("network failure: "+str(e)) from e
    time.sleep(min(3*2**attempt,30))
  raise AcquisitionError("request failed")
+def download_to_file(url,dest,cap,timeout=180):
+    """Stream a public archive to disk with bounded bytes and incremental SHA-256."""
+    headers={"User-Agent":"EKTA-SOURCE-Acquirer/1.0","Accept":"application/vnd.github+json"}
+    req=urllib.request.Request(url,headers=headers)
+    tmp=dest.with_suffix(dest.suffix+".part")
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req,timeout=timeout) as res:
+                declared=res.headers.get("Content-Length")
+                if declared and int(declared)>cap: raise AcquisitionError("archive Content-Length exceeds cap")
+                digest=hashlib.sha256(); total=0
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                with tmp.open("wb") as stream:
+                    while True:
+                        chunk=res.read(1024*1024)
+                        if not chunk: break
+                        total+=len(chunk)
+                        if total>cap: raise AcquisitionError("archive stream exceeded cap")
+                        digest.update(chunk); stream.write(chunk)
+                tmp.replace(dest)
+                return total,digest.hexdigest()
+        except AcquisitionError:
+            tmp.unlink(missing_ok=True)
+            raise
+        except urllib.error.HTTPError as e:
+            tmp.unlink(missing_ok=True)
+            if e.code not in (403,429) and e.code<500: raise AcquisitionError("archive HTTP "+str(e.code)) from e
+            retry=e.headers.get("Retry-After"); reset=e.headers.get("X-RateLimit-Reset")
+            delay=max(1,int(retry)) if retry else (max(1,int(reset)-int(time.time())+2) if reset and e.headers.get("X-RateLimit-Remaining")=="0" else min(60*2**attempt,900))
+            if attempt==4: raise AcquisitionError("archive retry budget exhausted") from e
+            time.sleep(delay)
+        except (urllib.error.URLError,TimeoutError) as e:
+            tmp.unlink(missing_ok=True)
+            if attempt==4: raise AcquisitionError("archive network failure: "+str(e)) from e
+            time.sleep(min(3*2**attempt,30))
+    raise AcquisitionError("archive download failed")
 def get_json(url,token): return json.loads(get_bytes(url,token,8*1024*1024,45).decode("utf-8"))
 def load_registry(path):
  d=json.loads(path.read_text(encoding="utf-8")); a=d.get("repositories")
@@ -60,11 +96,10 @@ def acquire(x,out,token,cap,dry):
  if not sha or not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("could not resolve commit SHA")
  r["commit"]=sha
  if dry: r["status"]="DRY_RUN_METADATA_RESOLVED"; return r
- raw=get_bytes(API+"/repos/"+repo+"/tarball/"+sha,None,cap*1024*1024,180)
- digest=hashlib.sha256(raw).hexdigest(); name=safe_id(x["id"])+"-"+sha[:12]+".tar.gz"
- dest=out/"repositories"/name; dest.parent.mkdir(parents=True,exist_ok=True)
- tmp=dest.with_suffix(dest.suffix+".part"); tmp.write_bytes(raw); tmp.replace(dest)
- r.update(status="DOWNLOADED",archive=str(dest.relative_to(out)),bytes=len(raw),sha256=digest)
+ name=safe_id(x["id"])+"-"+sha[:12]+".tar.gz"
+ dest=out/"repositories"/name
+ size,digest=download_to_file(API+"/repos/"+repo+"/tarball/"+sha,dest,cap*1024*1024,180)
+ r.update(status="DOWNLOADED",archive=str(dest.relative_to(out)),bytes=size,sha256=digest)
  return r
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--registry",type=Path,default=Path("SOURCE/compute-atlas/repository-set.json"))
