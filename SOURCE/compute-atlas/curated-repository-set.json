@@ -367,7 +367,7 @@
     },
     {
       "id": "gmsh",
-      "repo": "live-clones/gmsh",
+      "repo": "gmsh-project/gmsh",
       "profiles": [
         "engineering",
         "simulation"
