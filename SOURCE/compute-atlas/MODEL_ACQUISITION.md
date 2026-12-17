@@ -21,3 +21,13 @@ If the model card omits license metadata, the download is blocked unless `--allo
 Set `HF_TOKEN` only for gated repositories after obtaining access from the model owner. Review model card, tokenizer, dataset and code terms separately. The resulting manifest always records `commercial_use_cleared=false`.
 
 Official references: https://huggingface.co/docs/huggingface_hub/guides/download and https://huggingface.co/docs/huggingface_hub/guides/manage-cache.
+
+
+## Commercial-use audit update (2026-12-17)
+
+- Qwen2.5-Coder model cards report Apache-2.0; the code, tokenizer, datasets and dependencies still require their own checks. The 1.5B variant is the first mobile/low-memory candidate.
+- Llama 3.2 uses Meta's Community License, not an OSI open-source license. Commercial use is subject to Meta's terms and restrictions.
+- FLUX.1-dev is under the FLUX.1-dev Non-Commercial License and is **not approved for commercial production**. The candidate is retained only for non-commercial evaluation. FLUX.1-schnell is added as an Apache-2.0 alternative, subject to model/dependency review.
+- Wan2.1 T2V 1.3B declares Apache-2.0; model/data and dependency review is still required.
+- HunyuanVideo uses the Tencent Hunyuan Community License and its Hugging Face repository reports about 39.8 GB. It is not a default download.
+- No model weights have been downloaded. Model revisions, file-size preflight and acceptance of terms remain mandatory.
