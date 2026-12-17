@@ -125,6 +125,12 @@ Android Forge is documented as an additive software-engineering subsystem. Its p
 The current V0.1 implementation includes the `jaf` local CLI, environment inspection, engine registry, manifest validation, non-overwriting project initialization and Kotlin source scaffold under `runtime/ekta_runtime/android_forge.py`, with regression coverage in `tests/test_android_forge.py`. Gradle project generation, build execution, APK/AAB packaging, signing and additional engine adapters remain unimplemented. Exact-main CI verifies the current test suite; real Android builds and device validation remain NOT RUN.
 
 
+## EMEW — Android Engineering Workstation
+
+- `docs/EMEW/` — product definition, requirements, architecture, integration contract, UI/UX design system, source acquisition policy, source register and intake checklist.
+- `projects/emew-android-workstation/` — native Android Gradle project, Kotlin/Compose application shell, PTP-01 theme, adaptive navigation, dashboard, Persian/English resources, JAF-compatible manifest and initial tests.
+- EMEW is a separate Android application product. It reuses JARYAN Android Forge for project manifest and future build orchestration; it does not duplicate JAF's engine registry or execution broker.
+- **Maturity:** native UI/build foundation IMPLEMENTED; Android CI build, emulator/device validation, PTY, runtime adapters, file access, Git, MCP and RAG remain pending or NOT RUN. See the project README for exact scope.
 
 
 ## Texture, Structure & Pattern Atlas (TSPA)
@@ -292,11 +298,3 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/UCM/reference/sqlite-schema.sql` — reference SQLite DDL; not yet wired into runtime.
 - UCM reuses existing EKTA taxonomy, relation registry, graph, search and Knowledge Intelligence; no parallel master taxonomy or graph is introduced.
 - **Maturity:** documentation and reference-contract deposit on `feat/ucm-universal-canonical-memory-mainline`; executable ingestion/runtime and tests remain NOT IMPLEMENTED.
-
-
-## EMEW — Android Engineering Workstation
-
-- `docs/EMEW/` — product definition, requirements, architecture, integration contract, UI/UX design system, source acquisition policy, source register and intake checklist.
-- `projects/emew-android-workstation/` — native Android Gradle project, Kotlin/Compose application shell, PTP-01 theme, adaptive navigation, dashboard, Persian/English resources, JAF-compatible manifest and initial tests.
-- EMEW is a separate Android application product. It reuses JARYAN Android Forge for project manifest and future build orchestration; it does not duplicate JAF's engine registry or execution broker.
-- **Maturity:** native UI/build foundation IMPLEMENTED; Android CI build, emulator/device validation, PTY, runtime adapters, file access, Git, MCP and RAG remain pending or NOT RUN. See the project README for exact scope.
