@@ -378,14 +378,14 @@
       "version": null,
       "commit": null,
       "license": {
-        "code": "UNVERIFIED",
+        "code": "MIT — archived upstream; retained only as historical record",
         "model": "UNVERIFIED",
         "data": "UNVERIFIED",
         "documentation": "UNVERIFIED"
       },
       "acquisition_mode": "METADATA_ONLY",
       "offline_state": "METADATA_ONLY",
-      "review_state": "DISCOVERED",
+      "review_state": "REJECTED",
       "artifact_refs": [],
       "checksum": null,
       "platforms": [
@@ -394,7 +394,7 @@
         "Windows",
         "Server"
       ],
-      "last_reviewed": null
+      "last_reviewed": "2026-12-17"
     },
     {
       "id": "kokoro",
@@ -3513,6 +3513,33 @@
         "macOS"
       ],
       "last_reviewed": null
+    },
+    {
+      "id": "piper1-gpl",
+      "name": "Piper TTS (Open Home Foundation)",
+      "category": "audio.tts",
+      "upstream_url": "https://github.com/OHF-Voice/piper1-gpl",
+      "version": "1.9.2",
+      "commit": null,
+      "license": {
+        "code": "GPL-3.0 (upstream declaration; review bundled components)",
+        "model": "UNVERIFIED — each voice model has its own terms",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": "GPL-3.0"
+      },
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Android/Termux (build verification required)"
+      ],
+      "last_reviewed": "2026-12-17"
     }
   ],
   "count": 56
