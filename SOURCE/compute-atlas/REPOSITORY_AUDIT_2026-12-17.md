@@ -273,3 +273,12 @@ Correction implemented:
 - Zstandard archive: 23,318,501 bytes.
 - SHA-256: `cf1070211644ea49effd2a99b445bc14bfa597476a35b44e2d208621ba429845`
 - GitHub Actions artifact: `ekta-ardour-source-50034882788`, 44.5 MiB including evidence.
+
+
+## 15. Completed source acquisition
+
+- **50/50** selected repositories have source snapshots: 49 standard GitHub snapshots plus the corrected Ardour Git worktree.
+- Total downloaded upstream archive bytes, after replacing Ardour's invalid 588-byte placeholder: **3,369,550,719 bytes (3.138 GiB)**.
+- The GitHub API repository-size sum remains **24.77 GiB**; it is metadata, not the actual source snapshot volume.
+- Each batch produced a manifest and SHA-256. Cross-batch archive, commit and content validation is pending in the integrity-ledger workflow.
+- No package dependency caches, SDKs, model weights or knowledge datasets are included in the 3.138 GiB figure.
