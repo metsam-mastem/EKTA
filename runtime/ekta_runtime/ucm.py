@@ -310,7 +310,8 @@ def main() -> None:
         if args.command == "ingest":
             result = ingest_bytes(db, data_root / "raw", args.file.read_bytes(),
                                   args.source_uri or args.file.resolve().as_uri(),
-                                  memory_class=args.memory_class,\n                                  schema_path=args.root / "schemas" / "ucm" / "memory-record.schema.json")
+                                  memory_class=args.memory_class,
+                                  schema_path=args.root / "schemas" / "ucm" / "memory-record.schema.json")
             print(json.dumps({k: v for k, v in result.items() if k != "record"},
                              ensure_ascii=False, indent=2))
         elif args.command == "search":
