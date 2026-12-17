@@ -1,0 +1,106 @@
+name: EKTA special Git worktree acquisition
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/source-acquisition-special.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-special-source-acquisition
+  cancel-in-progress: true
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout pinned EKTA revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install Zstandard
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+
+      - name: Validate registry and tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: |
+          python SOURCE/scripts/validate_compute_catalog.py
+          python -m unittest discover -s SOURCE/scripts/tests -v
+
+      - name: Acquire Ardour using full Git worktree strategy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python SOURCE/scripts/source_fetcher.py \
+            --registry SOURCE/compute-atlas/curated-repository-set.json \
+            --profile special \
+            --max-repos 1 \
+            --start-index 0 \
+            --max-total-mb 1024 \
+            --max-repo-mb 1024 \
+            --output SOURCE_ACQUISITION
+
+      - name: Verify Ardour source tree
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path("SOURCE_ACQUISITION/manifest.json").read_text(encoding="utf-8"))
+          assert len(manifest["results"]) == 1
+          item=manifest["results"][0]
+          assert item["repo"] == "Ardour/ardour"
+          assert item["status"] == "DOWNLOADED"
+          assert item["acquisition_mode"] == "GIT_WORKTREE"
+          assert item["bytes"] > 1024 * 1024
+          print("PASS: Ardour full source worktree captured at", item["commit"])
+          PY
+
+      - name: Build source archive and checksum
+        run: |
+          tar -cf - SOURCE_ACQUISITION | zstd -19 -T0 -o "ekta-ardour-source.tar.zst"
+          sha256sum ekta-ardour-source.tar.zst > ekta-ardour-source.tar.zst.sha256
+
+      - name: Upload to Dropbox when credentials are configured
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          if [[ -z "$DROPBOX_APP_KEY" || -z "$DROPBOX_APP_SECRET" || -z "$DROPBOX_REFRESH_TOKEN" ]]; then
+            echo "BLOCKED: Dropbox OAuth secrets are not configured." | tee dropbox-upload-status.txt
+          else
+            python SOURCE/scripts/dropbox_uploader.py \
+              --file ekta-ardour-source.tar.zst \
+              --dropbox-path "/EKTA/source-acquisitions/ardour/${{ github.run_id }}/ekta-ardour-source.tar.zst" \
+              --receipt dropbox-upload-receipt.json
+            echo "PASS: Dropbox upload and remote content_hash verified." | tee dropbox-upload-status.txt
+          fi
+
+      - name: Preserve Ardour source and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-ardour-source-${{ github.run_id }}
+          path: |
+            SOURCE_ACQUISITION/
+            ekta-ardour-source.tar.zst
+            ekta-ardour-source.tar.zst.sha256
+            dropbox-upload-status.txt
+            dropbox-upload-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
