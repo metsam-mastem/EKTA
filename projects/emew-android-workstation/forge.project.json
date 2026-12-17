@@ -21,7 +21,7 @@
     "compile_sdk_minor": 1
   },
   "metadata": {
-    "kotlin_compose_plugin": "2.5.0",
+    "kotlin_compose_plugin": "2.5.0"
   },
   "features": [
     "compose-ui",
