@@ -49,5 +49,5 @@ for profile,values in curated["profiles"].items():
 for source in curated["repositories"]:
  for profile in source["profiles"]:
   assert source["id"] in curated["profiles"].get(profile,[]),(source["id"],profile)
-assert all(x.get("review")=="AUDITED_KEEP" for x in curated["repositories"])
+assert all(x.get("review")=="AUDITED_KEEP" for x in curated["repositories"])\nfor x in curated["repositories"]:\n assert re.fullmatch(r"[0-9a-f]{40,64}",x.get("commit","")),("missing/invalid pinned commit",x["id"])
 print(f"PASS: {len(ids)} SOURCE records; {len(names)} discovery repositories; {len(mids)} model candidates; {len(curated_names)} curated repositories")
