@@ -132,7 +132,7 @@
 - Agent orchestration: LangGraph و PydanticAI انتخاب شدند؛ CrewAI، AutoGen، LangChain و Semantic Kernel حذف شدند.
 - RAG: ingestion/provenance موجود EKTA به‌همراه Qdrant و sentence-transformers؛ Haystack/LlamaIndex/Milvus فقط جایگزین‌های مشروط.
 - ASR: whisper.cpp انتخاب شد؛ Whisper Python حذف و faster-whisper مشروط شد.
-- TTS: Piper انتخاب شد؛ Kokoro مشروط به آزمون زبان و کیفیت.
+- TTS: مخزن قدیمی rhasspy/piper آرشیو شده است؛ OHF-Voice/piper1-gpl به‌عنوان upstream فعال جایگزین شد. مجوز کد GPL-3.0 است و voice models مجوز مستقل دارند؛ Kokoro همچنان جایگزین مشروط است.
 - EDA: KiCad انتخاب شد؛ HorizonEDA و LibrePCB حذف شدند؛ FreeRouting مکمل مشروط است.
 - تدوین: FFmpeg + OpenTimelineIO + MLT/Kdenlive؛ Shotcut و Olive حذف شدند.
 - CAD: FreeCAD + Open CASCADE + CadQuery؛ SolveSpace حذف و OpenSCAD مشروط شد.
@@ -221,3 +221,12 @@ GitHub Actions → bounded acquisition workers → staging manifest → SHA-256/
 - Runtime: ../../docs/PROCESSING_ADAPTER_RUNTIME.md
 - Source tools: ../../docs/SOURCE_TOOLS.md
 - Gmsh mirror فعلی live-clones/gmsh بهتر است به gmsh-project/gmsh یا upstream رسمی GitLab pin شود.
+
+
+## 11. یافته‌های خودکار preflight (51 ورودی قبلی)
+
+- GitHub metadata preflight اجرا شد؛ 51 ورودی بررسی شدند: 47 مورد metadata/commit resolve شدند، 3 مورد به‌دلیل سقف 2 GiB/repository skip شدند و 1 مورد archived بود.
+- GitHub-reported repository size مجموع 51 مورد حدود **30.19 GiB** است؛ این عدد اندازهٔ repository metadata است، نه اندازهٔ tarball snapshot و نه حجم نهایی نصب آفلاین.
+- موارد بزرگ: FreeCAD حدود 2.94 GiB، Kdenlive حدود 5.23 GiB، KiCad حدود 4.39 GiB؛ Kdenlive از فهرست دریافت اولیه به CONDITIONAL منتقل شد. FreeCAD و KiCad به profile مستقل large منتقل شدند.
+- Piper قدیمی rhasspy/piper آرشیو شده است؛ OHF-Voice/piper1-gpl جایگزین شد. این upstream حدود 25 MiB repository size و GPL-3.0 اعلام می‌کند؛ مدل‌های voice مجوز مستقل دارند.
+- هیچ source archive یا model weight در این preflight دانلود نشد.
