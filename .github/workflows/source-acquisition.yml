@@ -10,28 +10,28 @@ on:
         options: [core, creative, engineering, ai, simulation, hardware, all]
       max_repos:
         type: choice
-        description: Maximum repositories (1-20)
+        description: Maximum repositories per bounded batch
         required: true
-        default: "10"
+        default: "5"
         options: ["5", "10", "15", "20"]
       start_index:
         type: choice
-        description: Zero-based batch offset (use 0, 20, 40, 60, 80, 100 for all sources)
+        description: Zero-based batch offset in curated source set (use 0, 10, 20, 30, 40, 50 with max_repos=10)
         required: true
         default: "0"
-        options: ["0", "20", "40", "60", "80", "100"]
+        options: ["0", "10", "20", "30", "40", "50"]
       max_total_mb:
         type: choice
         description: Total archive budget in MiB
         required: true
-        default: "2048"
-        options: ["512", "1024", "2048", "4096"]
+        default: "1024"
+        options: ["256", "512", "1024", "2048"]
       max_repo_mb:
         type: choice
         description: Per-repository cap in MiB
         required: true
-        default: "500"
-        options: ["100", "250", "500", "1000"]
+        default: "300"
+        options: ["100", "200", "300", "500"]
       dry_run:
         type: boolean
         description: Resolve metadata and commit SHAs without downloading
@@ -65,7 +65,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          args=(--registry SOURCE/compute-atlas/repository-set.json --profile "${{ inputs.profile }}" --max-repos "${{ inputs.max_repos }}" --start-index "${{ inputs.start_index }}" --max-total-mb "${{ inputs.max_total_mb }}" --max-repo-mb "${{ inputs.max_repo_mb }}" --output SOURCE_ACQUISITION)
+          args=(--registry SOURCE/compute-atlas/curated-repository-set.json --profile "${{ inputs.profile }}" --max-repos "${{ inputs.max_repos }}" --start-index "${{ inputs.start_index }}" --max-total-mb "${{ inputs.max_total_mb }}" --max-repo-mb "${{ inputs.max_repo_mb }}" --output SOURCE_ACQUISITION)
           if [[ "${{ inputs.dry_run }}" == "true" ]]; then args+=(--dry-run); fi
           python SOURCE/scripts/source_fetcher.py "${args[@]}"
       - name: Upload source archives and manifest
