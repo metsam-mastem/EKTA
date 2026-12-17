@@ -6,6 +6,7 @@ on:
     paths:
       - "SOURCE/compute-atlas/curated-repository-set.json"
       - "SOURCE/scripts/tests/test_source_fetcher.py"
+      - "SOURCE/scripts/validate_compute_catalog.py"
       - ".github/workflows/source-acquisition-full.yml"
       - "SOURCE/scripts/source_fetcher.py"
       - "SOURCE/scripts/tests/test_source_fetcher.py"
