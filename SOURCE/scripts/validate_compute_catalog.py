@@ -27,7 +27,12 @@ catalog_ids=set(ids);repo_ids={x["id"] for x in reg["repositories"]}
 assert repo_ids<=catalog_ids,"repository entry missing SOURCE catalog resource"
 for x in reg["repositories"]:
  assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",x["repo"]),x["repo"]
-for profile,values in reg["profiles"].items(): assert set(values)<=repo_ids,profile
+for profile,values in reg["profiles"].items():
+ assert set(values)<=repo_ids,profile
+ if profile!="all":
+  for source_id in values: assert profile in next(x for x in reg["repositories"] if x["id"]==source_id)["profiles"],(profile,source_id)
+for source in reg["repositories"]:
+ for profile in source["profiles"]: assert source["id"] in reg["profiles"].get(profile,[]),(source["id"],profile)
 models=json.loads((root/"SOURCE/compute-atlas/model-candidates.json").read_text(encoding="utf-8"))
 mids=[x["id"] for x in models["candidates"]]
 assert len(mids)==len(set(mids)),"duplicate model IDs"
