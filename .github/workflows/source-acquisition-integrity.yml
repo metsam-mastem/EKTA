@@ -65,6 +65,7 @@ jobs:
           expected={x["id"]:x for x in curated["repositories"]}
           valid={}
           rejected=[]
+          superseded=[]
           batch_summaries=[]
 
           def sha256(path):
@@ -89,7 +90,7 @@ jobs:
                       continue
                   # The first GitHub archive for Ardour was only a 588-byte README placeholder.
                   if repo=="Ardour/ardour" and item.get("acquisition_mode")!="GIT_WORKTREE":
-                      rejected.append({"id":rid,"repo":repo,"reason":"EXPORT_IGNORED_PLACEHOLDER_ARCHIVE"})
+                      superseded.append({"id":rid,"repo":repo,"reason":"EXPORT_IGNORED_PLACEHOLDER_ARCHIVE","replaced_by":"GIT_WORKTREE"})
                       continue
                   if item.get("status")!="DOWNLOADED":
                       rejected.append({"id":rid,"repo":repo,"reason":"STATUS_"+str(item.get("status"))})
@@ -126,7 +127,8 @@ jobs:
                       continue
                   valid[rid]={
                       "id":rid,"repo":repo,"commit":item["commit"],
-                      "archive":str(archive),
+                      "archive":item["archive"],
+                      "artifact_name":manifest_path.parents[1].name,
                       "archive_bytes":archive.stat().st_size,
                       "source_bytes":item.get("bytes",archive.stat().st_size),
                       "sha256":digest,
@@ -149,6 +151,7 @@ jobs:
               "valid_repositories":len(valid),
               "missing_ids":missing,
               "rejected_entries":rejected,
+              "superseded_entries":superseded,
               "total_source_bytes":total_source_bytes,
               "total_source_gib":round(total_source_bytes/(1024**3),3),
               "total_archive_bytes":total_archive_bytes,
