@@ -47,11 +47,15 @@ No upstream source was executed, extracted, built, installed, or committed. No 1
 ## 2026-12-17 audit extension
 
 - Discovery inventory: 111 unique repository candidates.
-- Capability audit: 51 KEEP, 43 CONDITIONAL, 17 DROP.
-- Acquisition allowlist: `curated-repository-set.json` with 51 KEEP candidates.
+- Capability audit of original 111: 49 KEEP, 44 CONDITIONAL, 18 DROP.
+- Acquisition allowlist: `curated-repository-set.json` with 50 entries (49 original KEEP candidates plus the maintained Piper replacement).
 - Original 111-entry inventory is retained unchanged for traceability.
 - Downloader workflow now defaults to the curated allowlist.
 - New push-triggered preflight workflow resolves metadata and immutable commit SHAs for all 51 curated repositories sequentially in three batches (0, 20, 40); it performs no source downloads.
 - Full audit and PDF review: [REPOSITORY_AUDIT_2026-12-17.md](REPOSITORY_AUDIT_2026-12-17.md).
 - Dropbox archival workflow and resumable uploader have been added. Live Dropbox transfer remains BLOCKED until OAuth app credentials and refresh token are configured as GitHub Secrets.
-- The new Python uploader tests and curated-registry validator have been added; their execution result must be taken from GitHub Actions, not inferred from the file changes.
+- The new Python uploader tests and curated-registry validator have been added; the preflight workflow completed with PASS for registry validation and the full Python unit-test suite. A second preflight run is resolving the revised 50-entry set.
+
+- The original `rhasspy/piper` repository is archived and marked REJECTED in the SOURCE catalog. It is replaced in the curated allowlist by `OHF-Voice/piper1-gpl` (GPL-3.0 code; voice models have separate license terms).
+- Kdenlive is CONDITIONAL rather than a source-download default: MLT is the selected media backend, and GitHub reports the Kdenlive repository at approximately 5.2 GiB.
+- FreeCAD and KiCad remain KEEP but are isolated in the `large` profile; their GitHub repository-size metadata is approximately 2.94 GiB and 4.39 GiB respectively. The downloader cap was raised to 8 GiB with sequential transfer and no parallel jobs.
