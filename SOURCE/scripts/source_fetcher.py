@@ -112,7 +112,7 @@ def main():
  p.add_argument("--max-repos",type=int,default=10);p.add_argument("--start-index",type=int,default=0,help="Zero-based offset into the sorted profile list");p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
  if not 1<=a.max_repos<=20:p.error("--max-repos must be 1..20")
  if not 0<=a.start_index<=1000:p.error("--start-index must be 0..1000")
- if not 1<=a.max_total_mb<=8192 or not 1<=a.max_repo_mb<=2048:p.error("invalid size budget")
+ if not 1<=a.max_total_mb<=8192 or not 1<=a.max_repo_mb<=8192:p.error("invalid size budget")
  try:
   d=load_registry(a.registry);ordered=select(d,a.profile);chosen=select_batch(d,a.profile,a.start_index,a.max_repos);out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
   token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN");results=[];total=0
