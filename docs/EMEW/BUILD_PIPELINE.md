@@ -24,7 +24,7 @@ Ordinary PR validation does not publish an APK. Emulator test APKs are temporary
 - Java 17 / Temurin.
 - Gradle Wrapper 9.9.4; distribution SHA-256: `b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b`.
 - Gradle Wrapper JAR SHA-256: `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8`.
-- Android SDK platform 36.1 and Build Tools 36.0.0.
+- Android SDK platform 37.2 and Build Tools 37.0.0.
 - Android Gradle Plugin 9.5.3.
 - Kotlin Compose plugin 2.5.0.
 - Compose BOM 2026.12.00.
