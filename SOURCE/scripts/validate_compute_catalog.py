@@ -37,4 +37,17 @@ models=json.loads((root/"SOURCE/compute-atlas/model-candidates.json").read_text(
 mids=[x["id"] for x in models["candidates"]]
 assert len(mids)==len(set(mids)),"duplicate model IDs"
 assert all("/" in x["repo_id"] for x in models["candidates"])
-print(f"PASS: {len(ids)} SOURCE records; {len(names)} GitHub repositories; {len(mids)} model candidates")
+curated=json.loads((root/"SOURCE/compute-atlas/curated-repository-set.json").read_text(encoding="utf-8"))
+curated_names=[x["repo"] for x in curated["repositories"]]
+curated_ids={x["id"] for x in curated["repositories"]}
+assert len(curated_names)==len(set(curated_names)),"duplicate curated repositories"
+assert curated_ids<=catalog_ids,"curated repository entry missing SOURCE catalog resource"
+for profile,values in curated["profiles"].items():
+ assert set(values)<=curated_ids,("curated profile",profile)
+ for source_id in values:
+  assert profile in next(x for x in curated["repositories"] if x["id"]==source_id)["profiles"],(profile,source_id)
+for source in curated["repositories"]:
+ for profile in source["profiles"]:
+  assert source["id"] in curated["profiles"].get(profile,[]),(source["id"],profile)
+assert all(x.get("review")=="AUDITED_KEEP" for x in curated["repositories"])
+print(f"PASS: {len(ids)} SOURCE records; {len(names)} discovery repositories; {len(mids)} model candidates; {len(curated_names)} curated repositories")
