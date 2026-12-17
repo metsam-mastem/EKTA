@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "SOURCE/compute-atlas/curated-repository-set.json"
+      - "SOURCE/scripts/tests/test_source_fetcher.py"
       - ".github/workflows/source-acquisition-full.yml"
   workflow_dispatch:
 
