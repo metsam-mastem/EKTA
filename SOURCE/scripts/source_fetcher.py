@@ -105,11 +105,12 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--registry",type=Path,default=Path("SOURCE/compute-atlas/repository-set.json"))
  p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","all"],default="core")
  p.add_argument("--output",type=Path,default=Path.home()/".cache/ekta/source-acquisitions")
- p.add_argument("--max-repos",type=int,default=10);p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
+ p.add_argument("--max-repos",type=int,default=10);p.add_argument("--start-index",type=int,default=0,help="Zero-based offset into the sorted profile list");p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
  if not 1<=a.max_repos<=20:p.error("--max-repos must be 1..20")
+ if not 0<=a.start_index<=1000:p.error("--start-index must be 0..1000")
  if not 1<=a.max_total_mb<=8192 or not 1<=a.max_repo_mb<=2048:p.error("invalid size budget")
  try:
-  d=load_registry(a.registry);chosen=select(d,a.profile)[:a.max_repos];out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
+  d=load_registry(a.registry);ordered=select(d,a.profile);chosen=ordered[a.start_index:a.start_index+a.max_repos];out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
   token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN");results=[];total=0
   for x in chosen:
    try:
@@ -121,7 +122,7 @@ def main():
     results.append(r);print(r["status"]+": "+x["repo"],flush=True)
    except AcquisitionError as e:
     results.append({"id":x["id"],"repo":x["repo"],"status":"FAILED","error":str(e)});print("FAILED "+x["repo"]+": "+str(e),file=sys.stderr)
-  manifest={"schema_version":"1.0.0","generated_at":now(),"profile":a.profile,"dry_run":a.dry_run,"limits":{"max_repos":a.max_repos,"max_total_mb":a.max_total_mb,"max_repo_mb":a.max_repo_mb,"parallel_downloads":1},"downloaded_bytes":total,"results":results}
+  manifest={"schema_version":"1.0.0","generated_at":now(),"profile":a.profile,"dry_run":a.dry_run,"limits":{"max_repos":a.max_repos,"start_index":a.start_index,"selected_count":len(chosen),"profile_count":len(ordered),"max_total_mb":a.max_total_mb,"max_repo_mb":a.max_repo_mb,"parallel_downloads":1},"downloaded_bytes":total,"results":results}
   (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
   (out/"LICENSE-REVIEW.md").write_text("# License review queue\n\nUpstream API metadata only; not legal approval.\n\n"+"\n".join("- "+x["status"]+" — "+x["repo"]+" — SPDX "+x.get("license_spdx","UNKNOWN")+"; review required." for x in results)+"\n",encoding="utf-8")
   print("Manifest: "+str(out/"manifest.json")+"; bytes="+str(total))
