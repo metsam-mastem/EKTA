@@ -95,8 +95,11 @@ def acquire(x,out,token,cap,dry):
  if meta.get("archived"): r["status"]="SKIPPED_ARCHIVED"; return r
  if int(meta.get("size") or 0)>cap*1024: r["status"]="SKIPPED_REPOSITORY_SIZE"; return r
  b=meta.get("default_branch")
- if not b: r["status"]="FAILED_NO_DEFAULT_BRANCH"; return r
- sha=x.get("commit")\n if sha is not None and not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("invalid pinned commit SHA")\n if not sha:\n  if not b: raise AcquisitionError("repository has no default branch")\n  sha=get_json(API+"/repos/"+repo+"/commits/"+urllib.parse.quote(b,safe=""),token).get("sha")
+ sha=x.get("commit")
+ if sha is not None and not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("invalid pinned commit SHA")
+ if not sha:
+  if not b: r["status"]="FAILED_NO_DEFAULT_BRANCH"; return r
+  sha=get_json(API+"/repos/"+repo+"/commits/"+urllib.parse.quote(b,safe=""),token).get("sha")
  if not sha or not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("could not resolve commit SHA")
  r["commit"]=sha
  if dry: r["status"]="DRY_RUN_METADATA_RESOLVED"; return r
