@@ -60,7 +60,7 @@ def acquire(x,out,token,cap,dry):
  if not sha or not re.fullmatch(r"[0-9a-f]{40,64}",sha): raise AcquisitionError("could not resolve commit SHA")
  r["commit"]=sha
  if dry: r["status"]="DRY_RUN_METADATA_RESOLVED"; return r
- raw=get_bytes(API+"/repos/"+repo+"/tarball/"+sha,token,cap*1024*1024,180)
+ raw=get_bytes(API+"/repos/"+repo+"/tarball/"+sha,None,cap*1024*1024,180)
  digest=hashlib.sha256(raw).hexdigest(); name=safe_id(x["id"])+"-"+sha[:12]+".tar.gz"
  dest=out/"repositories"/name; dest.parent.mkdir(parents=True,exist_ok=True)
  tmp=dest.with_suffix(dest.suffix+".part"); tmp.write_bytes(raw); tmp.replace(dest)
