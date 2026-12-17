@@ -42,3 +42,16 @@ The API-reported license values are preliminary. For several projects GitHub ret
 ## Operational boundary
 
 No upstream source was executed, extracted, built, installed, or committed. No 111-repository acquisition was started. The next safe operation is a `core` dry run from GitHub Actions, followed by a small actual acquisition batch after reviewing its metadata manifest.
+
+
+## 2026-12-17 audit extension
+
+- Discovery inventory: 111 unique repository candidates.
+- Capability audit: 51 KEEP, 43 CONDITIONAL, 17 DROP.
+- Acquisition allowlist: `curated-repository-set.json` with 51 KEEP candidates.
+- Original 111-entry inventory is retained unchanged for traceability.
+- Downloader workflow now defaults to the curated allowlist.
+- New push-triggered preflight workflow resolves metadata and immutable commit SHAs for all 51 curated repositories sequentially in three batches (0, 20, 40); it performs no source downloads.
+- Full audit and PDF review: [REPOSITORY_AUDIT_2026-12-17.md](REPOSITORY_AUDIT_2026-12-17.md).
+- Dropbox archival workflow and resumable uploader have been added. Live Dropbox transfer remains BLOCKED until OAuth app credentials and refresh token are configured as GitHub Secrets.
+- The new Python uploader tests and curated-registry validator have been added; their execution result must be taken from GitHub Actions, not inferred from the file changes.
