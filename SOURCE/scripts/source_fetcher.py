@@ -78,11 +78,11 @@ def main():
   token=os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN");results=[];total=0
   for x in chosen:
    try:
-    r=acquire(x,out,token,a.max_repo_mb,a.dry_run);n=int(r.get("bytes",0))
-    if total+n>a.max_total_mb*1024*1024:
-     if r.get("archive"):(out/r["archive"]).unlink(missing_ok=True)
-     r.update(status="SKIPPED_TOTAL_BUDGET");r.pop("archive",None);r.pop("bytes",None);r.pop("sha256",None)
-    else:total+=n
+    remaining_mb=(a.max_total_mb*1024*1024-total)//(1024*1024)
+    if remaining_mb < 1:
+     results.append({"id":x["id"],"repo":x["repo"],"status":"SKIPPED_TOTAL_BUDGET"});continue
+    effective_cap=min(a.max_repo_mb,remaining_mb)
+    r=acquire(x,out,token,effective_cap,a.dry_run);n=int(r.get("bytes",0));total+=n
     results.append(r);print(r["status"]+": "+x["repo"],flush=True)
    except AcquisitionError as e:
     results.append({"id":x["id"],"repo":x["repo"],"status":"FAILED","error":str(e)});print("FAILED "+x["repo"]+": "+str(e),file=sys.stderr)
