@@ -5,8 +5,8 @@ plugins {
 android {
     namespace = "org.ekta.emew"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
+        version = release(37) {
+            minorApiLevel = 2
         }
     }
     defaultConfig {
