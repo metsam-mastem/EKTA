@@ -1,0 +1,86 @@
+{
+  "registry_version": "0.1.0",
+  "relation_types": [
+    "DEPENDS_ON",
+    "USES_TAXONOMY",
+    "MAPS_TO_FIELD",
+    "OVERLAPS_WITH",
+    "COMPLEMENTS",
+    "CONTRIBUTES_TO",
+    "INTEGRATES_WITH",
+    "SUPERSEDES",
+    "REFERENCES"
+  ],
+  "relations": [
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "DOCUMENTED",
+      "rationale": "The existing engineering knowledge foundation is extended by the universal navigation layer.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "EKTA-ATL-000001",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "CESA specializes computational and spatial engineering capabilities within the wider EKTA environment.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "EID reuses EKTA taxonomy, evidence and governance.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "HES uses the shared EKTA knowledge and evidence core.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "PAPERFORGE is an additive specialist domain under EKTA governance.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "EKTA-ATL-000001",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EKTA Studio is a workbench layer for the wider knowledge and engineering environment.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "EKTA-ATL-000007",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "Android Forge is a specialist application factory within the broader creation/workbench ecosystem.",
+      "evidence": [
+        "README.md"
+      ]
+    }
+  ]
+}
