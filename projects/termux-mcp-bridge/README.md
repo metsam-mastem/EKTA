@@ -16,7 +16,7 @@ In Termux:
 pkg update -y
 pkg install -y git python
 termux-setup-storage
-git clone https://github.com/metsam-mastem/EKTA.git
+git clone --branch feat/termux-mcp-bridge-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
 cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
 ```
