@@ -13,7 +13,7 @@ termux-setup-storage
 ## مرحله ۲ — دریافت کد از EKTA
 
 ```bash
-git clone https://github.com/metsam-mastem/EKTA.git
+git clone --branch feat/termux-mcp-bridge-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
 cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
 ```
