@@ -42,7 +42,7 @@ Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`.
 - Create directories.
 - Copy and move files/directories.
 - Delete only with an explicit confirmation argument.
-- Responsive browser file panel with browse, search, preview, edit, create-folder and delete actions.
+- Responsive browser file panel with browse, search, preview, edit, create-folder, upload, download and delete actions.
 - MCP tools exposed at `/mcp`.
 
 ## Filesystem scope
@@ -52,6 +52,10 @@ Default allowlist:
 - Android shared storage: `$HOME/storage/shared` only when Termux storage setup has created it.
 
 The bridge refuses paths outside these roots, resolves symlinks before access, caps text reads and search results, and does not expose arbitrary shell execution. Do not expand the allowlist to the Android root filesystem.
+
+## ChatGPT connection compatibility
+
+The Termux service is a generic MCP server and can be used by compatible MCP clients. Current ChatGPT custom MCP server/plugin creation is documented for Business and Enterprise/Edu workspaces on ChatGPT web; the Help Center currently says custom MCP connections are not supported in ChatGPT mobile. A Free-plan Android app session therefore cannot be assumed to add this server directly. Check current account/workspace eligibility before attempting the ChatGPT plugin setup. Codex/local MCP clients are a separate route and support bearer-token Streamable HTTP connections.
 
 ## Remote connection and limitations
 
@@ -79,7 +83,7 @@ The browser panel is a separate responsive web interface. A GitHub repository or
 |---|---|
 | Source and architecture committed to feature branch | IMPLEMENTED |
 | Unit tests authored | IMPLEMENTED |
-| CI execution | NOT RUN |
+| CI execution | PENDING |
 | Termux installation on target phone | NOT RUN |
 | Live tunnel | NOT RUN |
 | MCP client connection | NOT RUN |
