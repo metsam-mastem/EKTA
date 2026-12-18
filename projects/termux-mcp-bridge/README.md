@@ -1,0 +1,89 @@
+# JARYAN Termux Bridge
+
+**Version:** 0.1.0  
+**Status:** MVP implementation — device execution pending  
+**Host:** Android / Termux, no root  
+**Remote transport:** Cloudflare Quick Tunnel + bearer-token authentication  
+**MCP transport:** Streamable HTTP
+
+JARYAN Termux Bridge connects an Android device's Termux filesystem to an MCP client. EKTA hosts the source, install scripts, architecture contract and CI; the phone runs the actual service and initiates the outbound tunnel.
+
+## Quick install
+
+In Termux:
+
+```bash
+pkg update -y
+pkg install -y git python
+termux-setup-storage
+git clone https://github.com/metsam-mastem/EKTA.git
+cd EKTA/projects/termux-mcp-bridge
+bash scripts/install-termux.sh
+```
+
+Then start the bridge:
+
+```bash
+bash scripts/start.sh
+```
+
+The startup script prints the local MCP endpoint, dashboard URL and bearer token location. Start the tunnel in a second Termux session:
+
+```bash
+bash scripts/tunnel-quick.sh
+```
+
+Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`. The bearer token is stored locally in `~/.config/jaryan-termux-bridge/token`; do not paste it into public issues, commits or chat messages. Configure the MCP client to send it as an HTTP Bearer token. The dashboard is at the same HTTPS host root; enter the token in its access field.
+
+## What it provides
+
+- Directory listing and recursive filename search.
+- Read and write UTF-8 text files.
+- Create directories.
+- Copy and move files/directories.
+- Delete only with an explicit confirmation argument.
+- Responsive browser file panel with browse, search, preview, edit, create-folder and delete actions.
+- MCP tools exposed at `/mcp`.
+
+## Filesystem scope
+
+Default allowlist:
+- Termux home: `$HOME`
+- Android shared storage: `$HOME/storage/shared` only when Termux storage setup has created it.
+
+The bridge refuses paths outside these roots, resolves symlinks before access, caps text reads and search results, and does not expose arbitrary shell execution. Do not expand the allowlist to the Android root filesystem.
+
+## Remote connection and limitations
+
+Cloudflare Quick Tunnel creates an ephemeral HTTPS address. It is suitable for initial connection tests, not a stable production hostname. The bearer token remains mandatory at the bridge. For a stable endpoint, configure a named Cloudflare Tunnel and an Access policy; never remove bridge authentication.
+
+The phone must remain powered, online and running both Termux processes. Android battery management can suspend background work. This bridge cannot wake a powered-off phone or bypass Android permissions.
+
+A GitHub repository cannot itself start a process on your phone. The device-side install/start command is the execution boundary. GitHub Actions validates source changes; it is not the phone's runtime.
+
+The browser panel is a separate responsive web interface. A GitHub repository or generic MCP connector cannot force ChatGPT to open an embedded interactive popup. Native in-chat UI requires a ChatGPT-compatible MCP Apps/Apps SDK registration and client support; it is a separate integration milestone.
+
+## Security
+
+- Keep the token private; the installer creates it with restrictive permissions.
+- The HTTP service binds to `127.0.0.1`; cloudflared creates the outbound tunnel.
+- All API and MCP requests require `Authorization: Bearer <token>`.
+- Dashboard token is held in page memory, not persisted in localStorage.
+- Destructive deletion requires `confirm=true`.
+- No shell-command tool is exposed.
+- Use only a trusted tunnel provider and review the code before installing.
+
+## Status
+
+| Gate | State |
+|---|---|
+| Source and architecture committed to feature branch | IMPLEMENTED |
+| Unit tests authored | IMPLEMENTED |
+| CI execution | NOT RUN |
+| Termux installation on target phone | NOT RUN |
+| Live tunnel | NOT RUN |
+| MCP client connection | NOT RUN |
+| Real filesystem operation from ChatGPT | NOT RUN |
+| Native in-chat popup | NOT IMPLEMENTED |
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [USER_SETUP_FA.md](USER_SETUP_FA.md).
