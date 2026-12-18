@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/pamga-proportion.schema.json",
+  "title": "PAMGA Proportion Record",
+  "description": "Domain-level proportion record; canonical identity and provenance remain governed by EKTA schemas.",
+  "type": "object",
+  "required": ["record_id", "name", "family", "expression", "definition", "evidence_state"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^PAMGA-(RATIO|ROOT|METALLIC)-[A-Z0-9-]+$"},
+    "name": {"type": "object", "required": ["en"], "properties": {"fa": {"type": "string"}, "en": {"type": "string"}, "ar": {"type": "string"}}, "additionalProperties": false},
+    "family": {"enum": ["rational", "root", "metallic", "fibonacci", "harmonic", "trigonometric", "modular", "empirical", "other"]},
+    "expression": {"type": "string", "minLength": 1},
+    "definition": {"type": "string", "minLength": 1},
+    "approximation": {"type": "number"},
+    "unit": {"const": "dimensionless"},
+    "construction_method": {"type": "string"},
+    "historical_context": {"type": "string"},
+    "evidence_state": {"enum": ["DISCOVERED", "RESEARCHED", "VERIFIED", "PROPOSED", "NOT_RUN", "BLOCKED"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "related_ekta_concept_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
