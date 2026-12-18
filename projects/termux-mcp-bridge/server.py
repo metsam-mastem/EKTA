@@ -1,0 +1,375 @@
+from __future__ import annotations
+
+import hmac
+import json
+import os
+import secrets
+import shutil
+import time
+from pathlib import Path
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+from starlette.requests import Request
+from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+from starlette.routing import Route
+from uvicorn import run as uvicorn_run
+
+APP_NAME = "JARYAN Termux Bridge"
+HOST = "127.0.0.1"
+PORT = int(os.environ.get("JARYAN_MCP_PORT", "8765"))
+TOKEN_FILE = Path(os.environ.get("JARYAN_TOKEN_FILE", str(Path.home() / ".config/jaryan-termux-bridge/token")))
+TOKEN = os.environ.get("JARYAN_MCP_TOKEN", "").strip()
+if not TOKEN and TOKEN_FILE.exists():
+    TOKEN = TOKEN_FILE.read_text(encoding="utf-8").strip()
+if not TOKEN:
+    raise RuntimeError("Missing bearer token. Run scripts/install-termux.sh first.")
+
+HOME = Path.home().resolve()
+SHARED = (HOME / "storage" / "shared").resolve()
+ROOTS = [HOME]
+if SHARED.exists():
+    ROOTS.append(SHARED)
+
+MAX_TEXT_BYTES = 1_000_000
+MAX_UPLOAD_BYTES = 8_000_000
+MAX_RESULTS = 300
+
+mcp = FastMCP(APP_NAME, instructions="Scoped Termux file manager. Never request or expose secrets. No shell execution is available.")
+
+
+def safe_path(raw: str) -> Path:
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError("A non-empty path is required.")
+    candidate = Path(raw).expanduser()
+    if not candidate.is_absolute():
+        candidate = HOME / candidate
+    resolved = candidate.resolve(strict=False)
+    for root in ROOTS:
+        try:
+            resolved.relative_to(root)
+            return resolved
+        except ValueError:
+            continue
+    raise PermissionError("Path is outside the approved Termux roots.")
+
+
+def require_directory(path: Path) -> Path:
+    if not path.exists() or not path.is_dir():
+        raise ValueError("Directory does not exist.")
+    return path
+
+
+def require_file(path: Path) -> Path:
+    if not path.exists() or not path.is_file():
+        raise ValueError("File does not exist.")
+    return path
+
+
+def entry_info(item: Path) -> dict[str, Any]:
+    st = item.stat()
+    return {
+        "name": item.name,
+        "path": str(item),
+        "kind": "directory" if item.is_dir() else "file",
+        "size_bytes": st.st_size,
+        "modified": int(st.st_mtime),
+    }
+
+
+@mcp.tool()
+def bridge_status() -> dict[str, Any]:
+    """Return bridge health and approved filesystem roots."""
+    return {"name": APP_NAME, "status": "online", "host": HOST, "port": PORT,
+            "roots": [str(p) for p in ROOTS], "time_unix": int(time.time())}
+
+
+@mcp.tool()
+def list_directory(path: str = ".") -> list[dict[str, Any]]:
+    """List immediate files and directories within an approved root."""
+    folder = require_directory(safe_path(path))
+    items = sorted(folder.iterdir(), key=lambda p: (not p.is_dir(), p.name.casefold()))
+    return [entry_info(p) for p in items[:MAX_RESULTS]]
+
+
+@mcp.tool()
+def search_files(path: str, query: str, max_results: int = 100) -> list[str]:
+    """Search names recursively; hidden cache and dependency folders are skipped."""
+    root = require_directory(safe_path(path))
+    needle = query.casefold().strip()
+    if not needle:
+        raise ValueError("Search query cannot be empty.")
+    limit = max(1, min(int(max_results), MAX_RESULTS))
+    found: list[str] = []
+    for current, dirs, files in os.walk(root, followlinks=False):
+        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "node_modules", "__pycache__"}]
+        for name in dirs + files:
+            if needle in name.casefold():
+                found.append(str(Path(current) / name))
+                if len(found) >= limit:
+                    return found
+    return found
+
+
+@mcp.tool()
+def read_text_file(path: str, max_chars: int = 30000) -> str:
+    """Read a UTF-8 text file up to 1 MB; response is capped at 100,000 characters."""
+    file = require_file(safe_path(path))
+    if file.stat().st_size > MAX_TEXT_BYTES:
+        raise ValueError("File exceeds the 1 MB text-read limit.")
+    return file.read_text(encoding="utf-8", errors="replace")[:max(1, min(int(max_chars), 100000))]
+
+
+@mcp.tool()
+def write_text_file(path: str, content: str, overwrite: bool = False) -> str:
+    """Write UTF-8 text. Existing files require overwrite=true."""
+    file = safe_path(path)
+    encoded = content.encode("utf-8")
+    if len(encoded) > MAX_TEXT_BYTES:
+        raise ValueError("Text exceeds the 1 MB write limit.")
+    if file.exists() and not overwrite:
+        raise FileExistsError("Destination exists; set overwrite=true after approval.")
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(encoded)
+    return f"Written: {file}"
+
+
+@mcp.tool()
+def make_directory(path: str) -> str:
+    """Create a directory inside an approved root."""
+    folder = safe_path(path)
+    folder.mkdir(parents=True, exist_ok=True)
+    return f"Created: {folder}"
+
+
+@mcp.tool()
+def copy_path(source: str, destination: str) -> str:
+    """Copy a file or directory; destination must not already exist."""
+    src, dst = safe_path(source), safe_path(destination)
+    if not src.exists():
+        raise ValueError("Source does not exist.")
+    if dst.exists():
+        raise FileExistsError("Destination already exists.")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dst) if src.is_dir() else shutil.copy2(src, dst)
+    return f"Copied {src} -> {dst}"
+
+
+@mcp.tool()
+def move_path(source: str, destination: str) -> str:
+    """Move a file or directory; destination must not already exist."""
+    src, dst = safe_path(source), safe_path(destination)
+    if not src.exists():
+        raise ValueError("Source does not exist.")
+    if dst.exists():
+        raise FileExistsError("Destination already exists.")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(src), str(dst))
+    return f"Moved {src} -> {dst}"
+
+
+@mcp.tool()
+def delete_path(path: str, confirm: bool = False) -> str:
+    """Irreversibly delete a file or directory; requires confirm=true."""
+    if confirm is not True:
+        raise PermissionError("Deletion blocked. Explicit confirmation is required.")
+    target = safe_path(path)
+    if target in ROOTS or target == HOME or not target.exists():
+        raise ValueError("Refusing to delete an approved root or a missing path.")
+    shutil.rmtree(target) if target.is_dir() else target.unlink()
+    return f"Deleted: {target}"
+
+
+DASHBOARD = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARYAN Termux Bridge</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#192330;--line:#2c3a4b;--fg:#e8eef5;--muted:#9aabba;--accent:#69b8ff;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+input,textarea,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:10px;background:#111a25;color:var(--fg);min-width:0}
+input{width:100%}textarea{width:100%;min-height:220px;resize:vertical;font-family:ui-monospace,monospace}
+button{cursor:pointer;background:#22364b}button.primary{background:#145b91;border-color:#287db7}button.danger{background:#582b32;border-color:#87414b}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}
+.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:8px}.path{overflow-wrap:anywhere;color:var(--accent)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);align-items:center}
+.item:last-child{border:0}.item button{padding:7px 10px}.name{overflow-wrap:anywhere}.status{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:600px){main{padding:12px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.item{align-items:flex-start}.row>*{flex-basis:100%}}
+</style></head><body><main>
+<div class="top"><div><h1>JARYAN Termux Bridge</h1><div class="muted">Secure mobile file workspace · MCP Streamable HTTP</div></div><div id="state" class="muted">Disconnected</div></div>
+<section class="panel"><div class="row"><input id="token" type="password" placeholder="Paste local bridge token"><button class="primary" onclick="connect()">Connect</button></div><div class="status">Token is kept in this page's memory only.</div></section>
+<section class="panel"><div class="toolbar"><input id="path" value="." aria-label="Path"><button onclick="browse()">Open</button><button onclick="newFolder()">New folder</button></div><div class="row" style="margin-top:10px"><input id="query" placeholder="Search file names"><button onclick="search()">Search</button></div><div id="listing" style="margin-top:12px"></div></section>
+<section class="panel"><div class="top"><strong id="editorTitle">File editor</strong><div class="row" style="flex:0 1 auto"><button onclick="downloadCurrent()">Download</button><button class="primary" onclick="save()">Save</button></div></div><textarea id="editor" placeholder="Select a text file to preview or edit"></textarea><div class="status" id="message"></div></section>
+<section class="panel"><div class="row"><input id="upload" type="file"><button onclick="uploadFile()">Upload file</button></div><div class="status">Upload limit: 8 MB. Binary files are stored without text preview.</div></section>
+</main><script>
+let token="",currentFile="";
+const el=id=>document.getElementById(id);
+function auth(){return {"Authorization":"Bearer "+token}}
+async function api(url,opts={}){if(!token)throw Error("Connect with your token first");opts.headers={...(opts.headers||{}),...auth()};let r=await fetch(url,opts);let data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||("HTTP "+r.status));return data}
+function msg(s){el("message").textContent=s}
+async function connect(){token=el("token").value.trim();try{await api("/api/status");el("state").textContent="Connected";await browse()}catch(e){token="";el("state").textContent="Connection failed";msg(e.message)}}
+async function browse(){try{let p=el("path").value||".";let d=await api("/api/list?path="+encodeURIComponent(p));el("listing").innerHTML="";el("path").value=d.path;d.items.forEach(x=>{let row=document.createElement("div");row.className="item";let name=document.createElement("span");name.className="name";name.textContent=(x.kind==="directory"?"📁 ":"📄 ")+x.name;let actions=document.createElement("div");actions.className="row";let open=document.createElement("button");open.textContent=x.kind==="directory"?"Open":"Read";open.onclick=()=>x.kind==="directory"?(el("path").value=x.path,browse()):read(x.path);let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>remove(x.path);actions.append(open,del);row.append(name,actions);el("listing").append(row)})}catch(e){msg(e.message)}}
+async function read(p){try{let d=await api("/api/read?path="+encodeURIComponent(p));currentFile=p;el("editorTitle").textContent=p;el("editor").value=d.content;msg("Loaded "+p)}catch(e){msg(e.message)}}
+async function save(){try{if(!currentFile)throw Error("Select a text file first");let d=await api("/api/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:currentFile,content:el("editor").value,overwrite:true})});msg(d.result)}catch(e){msg(e.message)}}
+async function newFolder(){let n=prompt("New folder name");if(!n)return;try{await api("/api/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:(el("path").value.replace(/\/$/,"")+"/"+n)})});browse()}catch(e){msg(e.message)}}
+async function remove(p){if(!confirm("Permanently delete "+p+"?"))return;try{await api("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p,confirm:true})});msg("Deleted "+p);browse()}catch(e){msg(e.message)}}
+async function search(){try{let d=await api("/api/search?path="+encodeURIComponent(el("path").value)+"&query="+encodeURIComponent(el("query").value));el("listing").innerHTML="";d.results.forEach(p=>{let b=document.createElement("button");b.textContent=p;b.style.display="block";b.style.margin="5px 0";b.onclick=()=>read(p);el("listing").append(b)})}catch(e){msg(e.message)}}
+async function downloadCurrent(){if(!currentFile)return msg("Select a file first");try{let r=await fetch("/api/download?path="+encodeURIComponent(currentFile),{headers:auth()});if(!r.ok)throw Error("Download failed");let blob=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=currentFile.split("/").pop();a.click();URL.revokeObjectURL(a.href)}catch(e){msg(e.message)}}
+async function uploadFile(){let f=el("upload").files[0];if(!f)return msg("Choose a file");let p=(el("path").value.replace(/\/$/,"")+"/"+f.name);try{let fd=new FormData();fd.append("file",f);fd.append("path",p);let r=await fetch("/api/upload",{method:"POST",headers:auth(),body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");msg(d.result);browse()}catch(e){msg(e.message)}}
+</script></body></html>"""
+
+
+class BearerGate:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        path = scope.get("path", "/")
+        if path == "/" or path == "/favicon.ico":
+            return await self.app(scope, receive, send)
+        headers = {k.lower(): v for k, v in scope.get("headers", [])}
+        supplied = headers.get(b"authorization", b"").decode("latin1")
+        expected = "Bearer " + TOKEN
+        if not hmac.compare_digest(supplied, expected):
+            response = JSONResponse({"error": "Unauthorized"}, status_code=401)
+            return await response(scope, receive, send)
+        return await self.app(scope, receive, send)
+
+
+async def dashboard(request: Request) -> Response:
+    return HTMLResponse(DASHBOARD)
+
+
+async def api_status(request: Request) -> Response:
+    return JSONResponse({"status": "online", "name": APP_NAME, "roots": [str(p) for p in ROOTS]})
+
+
+async def api_list(request: Request) -> Response:
+    try:
+        folder = require_directory(safe_path(request.query_params.get("path", ".")))
+        return JSONResponse({"path": str(folder), "items": [entry_info(p) for p in sorted(folder.iterdir(), key=lambda p: (not p.is_dir(), p.name.casefold()))[:MAX_RESULTS]]})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_read(request: Request) -> Response:
+    try:
+        file = require_file(safe_path(request.query_params.get("path", "")))
+        if file.stat().st_size > MAX_TEXT_BYTES:
+            raise ValueError("File exceeds 1 MB text-preview limit.")
+        return JSONResponse({"path": str(file), "content": file.read_text(encoding="utf-8")})
+    except UnicodeDecodeError:
+        return JSONResponse({"error": "Binary file cannot be previewed as UTF-8 text."}, status_code=415)
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_write(request: Request) -> Response:
+    try:
+        data = await request.json()
+        file = safe_path(data.get("path", ""))
+        content = data.get("content", "")
+        if not isinstance(content, str) or len(content.encode("utf-8")) > MAX_TEXT_BYTES:
+            raise ValueError("Invalid or oversized text content.")
+        if file.exists() and data.get("overwrite") is not True:
+            raise FileExistsError("File exists; overwrite confirmation required.")
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content, encoding="utf-8")
+        return JSONResponse({"result": f"Written: {file}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_mkdir(request: Request) -> Response:
+    try:
+        data = await request.json()
+        folder = safe_path(data.get("path", ""))
+        folder.mkdir(parents=True, exist_ok=True)
+        return JSONResponse({"result": f"Created: {folder}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_delete(request: Request) -> Response:
+    try:
+        data = await request.json()
+        if data.get("confirm") is not True:
+            raise PermissionError("Explicit confirmation required.")
+        target = safe_path(data.get("path", ""))
+        if target in ROOTS or target == HOME or not target.exists():
+            raise ValueError("Refusing to delete root or missing path.")
+        shutil.rmtree(target) if target.is_dir() else target.unlink()
+        return JSONResponse({"result": f"Deleted: {target}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_search(request: Request) -> Response:
+    try:
+        root = require_directory(safe_path(request.query_params.get("path", ".")))
+        query = request.query_params.get("query", "").casefold().strip()
+        if not query:
+            raise ValueError("Search query cannot be empty.")
+        results = []
+        for current, dirs, files in os.walk(root, followlinks=False):
+            dirs[:] = [d for d in dirs if d not in {".git", ".venv", "node_modules", "__pycache__"}]
+            for name in dirs + files:
+                if query in name.casefold():
+                    results.append(str(Path(current) / name))
+                    if len(results) >= MAX_RESULTS:
+                        break
+            if len(results) >= MAX_RESULTS:
+                break
+        return JSONResponse({"results": results})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_upload(request: Request) -> Response:
+    try:
+        form = await request.form()
+        upload = form.get("file")
+        if upload is None or not hasattr(upload, "read"):
+            raise ValueError("File upload is missing.")
+        target = safe_path(str(form.get("path", "")))
+        content = await upload.read(MAX_UPLOAD_BYTES + 1)
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise ValueError("Upload exceeds 8 MB.")
+        if target.exists():
+            raise FileExistsError("Destination already exists.")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+        return JSONResponse({"result": f"Uploaded: {target}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_download(request: Request) -> Response:
+    try:
+        file = require_file(safe_path(request.query_params.get("path", "")))
+        if file.stat().st_size > MAX_UPLOAD_BYTES:
+            raise ValueError("Download exceeds 8 MB limit.")
+        return Response(file.read_bytes(), media_type="application/octet-stream",
+                        headers={"Content-Disposition": f'attachment; filename="{file.name}"'})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+app = mcp.streamable_http_app()
+app.routes.insert(0, Route("/", dashboard, methods=["GET"]))
+app.routes.insert(1, Route("/api/status", api_status, methods=["GET"]))
+app.routes.insert(2, Route("/api/list", api_list, methods=["GET"]))
+app.routes.insert(3, Route("/api/read", api_read, methods=["GET"]))
+app.routes.insert(4, Route("/api/write", api_write, methods=["POST"]))
+app.routes.insert(5, Route("/api/mkdir", api_mkdir, methods=["POST"]))
+app.routes.insert(6, Route("/api/delete", api_delete, methods=["POST"]))
+app.routes.insert(7, Route("/api/search", api_search, methods=["GET"]))
+app.routes.insert(8, Route("/api/upload", api_upload, methods=["POST"]))
+app.routes.insert(9, Route("/api/download", api_download, methods=["GET"]))
+app.add_middleware(BearerGate)
+
+if __name__ == "__main__":
+    uvicorn_run(app, host=HOST, port=PORT, log_level="warning")
