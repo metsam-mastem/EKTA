@@ -1,0 +1,71 @@
+# راه‌اندازی JARYAN Termux Bridge
+
+## مرحله ۱ — آماده‌سازی گوشی
+
+در Termux اجرا کن:
+
+```bash
+pkg update -y
+pkg install -y git python
+termux-setup-storage
+```
+
+## مرحله ۲ — دریافت کد از EKTA
+
+```bash
+git clone https://github.com/metsam-mastem/EKTA.git
+cd EKTA/projects/termux-mcp-bridge
+bash scripts/install-termux.sh
+```
+
+## مرحله ۳ — روشن‌کردن موتور محلی
+
+```bash
+bash scripts/start.sh
+```
+
+این ترمینال را باز نگه دار. توکن در مسیر زیر ساخته می‌شود:
+
+```text
+~/.config/jaryan-termux-bridge/token
+```
+
+محتوای توکن را در Issue یا مخزن Git قرار نده.
+
+## مرحله ۴ — ایجاد تونل اینترنتی
+
+در یک نشست دوم Termux:
+
+```bash
+bash scripts/tunnel-quick.sh
+```
+
+آدرس HTTPS خروجی را کپی کن. نشانی MCP برابر است با:
+
+```text
+https://YOUR-TUNNEL-URL/mcp
+```
+
+داشبورد در ریشه همان دامنه باز می‌شود. توکن محلی را در کادر ورود داشبورد وارد کن.
+
+## مرحله ۵ — اتصال MCP
+
+در MCP client سازگار، یک سرور Streamable HTTP با URL بالا بساز و احراز هویت Bearer Token را با مقدار فایل token تنظیم کن. اگر کلاینت امکان تنظیم Bearer Token یا هدر Authorization را ندارد، آن کلاینت با این نسخه سازگار نیست؛ توکن را داخل URL قرار نده.
+
+## مرحله ۶ — آزمون
+
+ابتدا فقط ابزارهای خواندن را آزمایش کن:
+- `bridge_status`
+- `list_directory`
+- `search_files`
+- `read_text_file`
+
+سپس با یک فایل آزمایشی، ایجاد و ویرایش را بررسی کن. حذف فقط با تأیید صریح انجام می‌شود.
+
+## توقف
+
+در هر دو نشست Termux کلیدهای Ctrl+C را بزن. برای قطع فوری دسترسی راه دور، فرایند cloudflared را متوقف کن.
+
+## نکته
+
+اتصال واقعی ChatGPT تا زمانی که URL و توکن در یک اتصال MCP سازگار تنظیم نشده باشند برقرار نیست. من نمی‌توانم بدون اجرای فرمان روی گوشی، Termux یا تونل را از راه دور روشن کنم.
