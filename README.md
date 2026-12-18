@@ -1,3 +1,16 @@
+## Atlas of Atlases Explorer
+
+The Atlas of Atlases is EKTA's registry and navigation layer for specialist knowledge systems. A local-first read-only explorer and registry validator are available:
+
+- [Open Atlas Explorer source](apps/atlas-explorer/index.html)
+- [Atlas of Atlases documentation](docs/ATLAS_OF_ATLASES/README.md)
+- [Run the registry validator](tools/atlas/README.md)
+- [Registry data](registry/atlases.json)
+
+Run from the repository root with `python -m http.server 8000`, then open `http://localhost:8000/apps/atlas-explorer/`. The explorer reads Git-tracked JSON files and exports reviewable drafts; it does not directly edit canonical data.
+
+---
+
 # EKTA
 ## Engineering Knowledge & Techniques Atlas
 
