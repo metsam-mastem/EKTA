@@ -36,7 +36,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){
  try{
- const [a,r,c]=await Promise.all([fetch("../../../registry/atlases.json"),fetch("../../../registry/relations.json"),fetch("../../../registry/candidate-atlases.json")]);
+ const [a,r,c]=await Promise.all([fetch("../../registry/atlases.json"),fetch("../../registry/relations.json"),fetch("../../registry/candidate-atlases.json")]);
  if(!a.ok||!r.ok||!c.ok)throw Error("فایل رجیستری در دسترس نیست");
  state.atlases=(await a.json()).entries||[];state.relations=(await r.json()).relations||[];state.candidates=(await c.json()).candidates||[];
  const fields=new Set(state.atlases.flatMap(x=>x.uka_fields||[]));
