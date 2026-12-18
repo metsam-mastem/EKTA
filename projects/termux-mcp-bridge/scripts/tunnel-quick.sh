@@ -1,6 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 BIN="$PREFIX/bin/cloudflared"
+if ! command -v curl >/dev/null 2>&1; then
+  pkg install -y curl
+fi
 if [ ! -x "$BIN" ]; then
   mkdir -p "$PREFIX/bin"
   ARCH="$(uname -m)"
