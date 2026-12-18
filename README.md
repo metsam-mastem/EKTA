@@ -420,6 +420,22 @@ EKTA includes a governed electronics initiative for component, module and device
 
 Start here: [EKTA / EID documentation index](encyclopedia/electronics/eid/README.md) · EID browser workbench route: `/eid`. EID reuses EKTA's taxonomy, evidence model, source hierarchy and governance; it does not create a parallel master taxonomy.
 
+## Atlas of Atlases (AoA)
+
+The **Atlas of Atlases** is EKTA's top-level registry and federation index for universal and specialist knowledge atlases. It records each atlas identity, scope, canonical location, maturity, evidence, UKA field mappings and typed relationships without duplicating specialist content.
+
+- [Atlas of Atlases — entry point](docs/ATLAS_OF_ATLASES/README.md)
+- [Atlas registry](registry/atlases.json)
+- [Candidate atlas backlog](registry/candidate-atlases.json)
+- [Atlas relationships](registry/relations.json)
+- [Architecture](docs/ATLAS_OF_ATLASES/ARCHITECTURE.md)
+- [Integration contract](docs/ATLAS_OF_ATLASES/INTEGRATION_CONTRACT.md)
+- [Roadmap](docs/ATLAS_OF_ATLASES/ROADMAP.md)
+
+**Maturity:** registry and federation documentation foundation. A visual Atlas Explorer, automated validation, coverage engine and live adapters remain staged work.
+
+---
+
 ## Universal Knowledge Atlas (UKA)
 
 EKTA is extending its engineering knowledge foundation into a universal, evidence-aware atlas for sciences, humanities, arts, engineering, industry, services, practical skills and situated knowledge. This is an additive layer: the existing 26 engineering territories and canonical registries remain intact.
