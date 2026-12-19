@@ -95,6 +95,8 @@ def wbr_generate_artifact(task: dict[str, Any]) -> dict[str, Any]:
         result = json.loads(_remote_request("/api/v1/wbr/jobs", token, task))
         download_path = result.get("artifact", {}).get("download_path", "")
         task_id = result.get("task_id")
+        if not isinstance(task_id, str) or not _TASK_ID_RE.fullmatch(task_id):
+            raise ValueError("Remote WBR returned an invalid task_id")
         if download_path != f"/api/v1/wbr/artifacts/{task_id}":
             raise ValueError("Remote WBR returned an unexpected artifact path")
         result["artifact"]["remote_url"] = base + download_path
