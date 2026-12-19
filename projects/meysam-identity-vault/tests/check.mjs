@@ -19,7 +19,7 @@ const jsFiles=['owner-sw.js','app/app.js','app/sw.js','app/claims-ui.js','engine
 for(const f of jsFiles){const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);}
 for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json']) JSON.parse(readFileSync(join(root,f),'utf8'));
 const sw=readFileSync(join(root,'owner-sw.js'),'utf8');
-if(!sw.includes("u.pathname.includes('/api/')")||!sw.includes("p!=='./'")) throw new Error('Owner service worker must bypass APIs and restrict caching to explicit assets');
+if(!sw.includes('url.pathname.includes("/api/")')||!sw.includes("CORE.some(path => url.pathname.endsWith(path.replace")) throw new Error('Owner service worker must bypass API paths and cache only allowlisted static assets');
 for(const asset of ['./app/claims.html','./app/claims-ui.js','./app/claims-ui.css','./engine/identity/claims.js']) if(!sw.includes(asset)) throw new Error('Root owner service worker must precache '+asset);
 const networkSw=readFileSync(join(root,'miv-sw.js'),'utf8');
 if(!networkSw.includes('STATIC_PATHS')||!networkSw.includes('/api/')) throw new Error('Network service worker must cache only static assets and bypass API paths');
