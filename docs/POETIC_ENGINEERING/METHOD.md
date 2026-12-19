@@ -1,7 +1,7 @@
 # Method — Cross-Domain Coherence and Meaning Alignment
 ## روش هم‌ترازی، انسجام، ترکیب و مربوط‌سازی
 
-**Method ID:** EKTA-PE-METHOD-0001  
+**Document ID:** EKTA-PE-METHOD-0001  
 **Version:** 0.1.0
 
 ## 1. The core question
