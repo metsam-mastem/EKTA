@@ -7,25 +7,27 @@
 ## Architecture principles
 
 1. Claim producers and claim verifiers are logically separated.
-2. Evidence collection is separated from verdict policy.
+2. Observation collection is separated from verdict policy.
 3. Every verdict is scoped to a revision, environment and acceptance criterion.
 4. Probes are typed, bounded adapters; no unrestricted execution in the core.
-5. Canonical EKTA registries are reused; no parallel taxonomy or global ID system.
-6. Missing evidence is represented explicitly, never converted into success.
-7. Evidence and reports preserve source provenance and tool versions.
+5. EKTA canonical claim, evidence and traceability schemas remain authoritative.
+6. Missing observations are represented explicitly, never converted into success.
+7. Reports preserve source provenance and tool versions.
+8. Probe observations are transient until explicitly promoted through EKTA's canonical traceability workflow.
 
 ## Logical components
 
 | Component | Input | Output | Boundary |
 |---|---|---|---|
-| Claim Parser | JSON claim manifest | normalized claim | schema validation only |
+| Request Parser | assessment request JSON | normalized request | schema validation only |
 | Scope Resolver | subject, revision, environment | resolved target scope | no implicit target expansion |
 | Probe Registry | approved probe IDs | probe adapters | allowlisted probes |
 | Filesystem Probe | explicit root and paths | metadata and digests | read-only, root-confined |
 | Git Probe | repository path | branch, HEAD, dirty state | local Git metadata only |
-| Evidence Store | evidence records | JSON evidence ledger | append-oriented; local MVP file output |
+| Observation Collector | probe results | run-scoped observations | not canonical EKTA evidence |
 | Evaluation Engine | criteria and check results | scoped verdict | deterministic policy |
-| Report Renderer | claim, evidence, verdict | JSON report | no new factual inference |
+| Report Renderer | request, observations, verdict | JSON report | no new factual inference |
+| EKTA Traceability Adapter | validated report and canonical references | canonical evidence/link candidates | promotion and ID allocation remain governed |
 
 ## Runtime topology
 
@@ -33,10 +35,10 @@
 Claim Producer (human / agent / CI)
               |
               v
-       Claim Manifest
+       Assessment Request
               |
               v
-       Claim Validator
+       Request Validator
               |
               v
        Scope Resolver
@@ -48,56 +50,38 @@ Claim Producer (human / agent / CI)
        |             |
        +------+------+
               v
-       Evidence Ledger
+       Run Observations
               |
               v
        Verdict Engine
               |
               v
-       JSON / Markdown Report
+       JSON Report
+              |
+              v
+ EKTA Traceability Promotion (separate governed operation)
+              |
+              v
+ Canonical Claim / Evidence / Traceability records
 ```
 
 ## Component interfaces
 
-A probe returns a list of check records. Each check has:
-- stable check ID;
-- status: PASS, FAIL, NOT_RUN or BLOCKED;
-- summary;
-- optional observed value;
-- evidence references;
-- limitations.
+A probe returns check records containing stable check ID, status (`PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`), summary, criterion references, observation references and limitations.
 
-Evidence records include:
-- evidence ID;
-- claim ID;
-- source locator;
-- collection method;
-- collection timestamp (UTC);
-- media/content type;
-- SHA-256 digest when bytes or canonical JSON are available;
-- tool name and version;
-- target revision/environment.
+An observation records run-local ID, request ID, source locator, collection method, UTC timestamp, content digest, tool/version and target context.
 
-A probe must not decide the global verdict. The verdict engine alone applies aggregation rules.
+The verdict engine alone applies aggregation rules. A probe cannot issue the global verdict.
 
 ## Extension points
 
-Future adapters may cover:
-- source and dependency analysis;
-- build and test execution in isolated sandboxes;
-- API contract and runtime observation;
-- CI/CD deployment evidence;
-- AI agent tool-call traces and policy compliance;
-- data pipeline lineage and freshness;
-- hardware measurement via explicitly authorized instrument adapters;
-- research reproducibility and source-quality assessment.
-
-Each adapter requires a threat model, schema, permissions, deterministic fixtures and acceptance tests before registration.
+Future adapters may cover source/dependency analysis, isolated builds and tests, API contracts, runtime behavior, CI/CD evidence, AI agent traces, data lineage, hardware instruments and research reproducibility. Each adapter requires a threat model, schema, permissions, deterministic fixtures and acceptance tests.
 
 ## Integration map
 
-- EKTA evidence/provenance conventions: source of record.
+- `docs/TRACEABILITY_MODEL.md` and `schemas/claim.schema.json`, `evidence.schema.json`, `traceability-link.schema.json`: canonical traceability.
+- `tools/validate_traceability.py`: canonical schema validation.
 - EKTA VES / verification engineering: method and lifecycle crosswalk.
 - EKTA AI Systems Engineering Atlas: agent evaluation and runtime telemetry crosswalk.
 - EKTA Knowledge Intelligence: retrieval may supply context, but retrieval relevance is not verification.
-- JARYAN Agent Engine: submits claims and receives verdicts; cannot self-approve its own work.
+- JARYAN Agent Engine: submits requests and consumes verdicts; cannot self-approve its own work.
