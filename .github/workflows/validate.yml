@@ -26,6 +26,12 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
+      - name: Compile JARYAN Termux Bridge runtime
+        run: python -m py_compile projects/termux-mcp-bridge/server.py
+      - name: Install JARYAN Termux Bridge test dependencies
+        run: python -m pip install -r projects/termux-mcp-bridge/requirements.txt
+      - name: Test JARYAN Termux Bridge security and approval controls
+        run: python -m unittest discover -s projects/termux-mcp-bridge/tests -v
       - name: Verify pinned project submodules
         shell: bash
         run: |
