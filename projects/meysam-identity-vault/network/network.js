@@ -174,4 +174,7 @@ async function init() {
     form.querySelectorAll("input,textarea,button").forEach(control => { control.disabled = true; });
   }
 }
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  addEventListener("load", () => navigator.serviceWorker.register("../miv-sw.js", { scope: "./" }).catch(() => {}));
+}
 init();
