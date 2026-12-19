@@ -99,14 +99,18 @@ async function saveProfile(event) {
 async function exportProfile() {
   if (!ownId) { status.textContent = "ابتدا نمایه را ذخیره کن."; return; }
   const profile = await store.get("profiles", ownId);
-  const format = profile.visibility === "public" ? "miv-public-profile" : "miv-profile-bundle";
-  const payload = JSON.stringify({ format, version: 1, profile }, null, 2);
+  if (!profile) throw new Error("نمایهٔ ذخیره‌شده پیدا نشد.");
+  const isPublic = profile.visibility === "public";
+  const exportedProfile = isPublic ? buildPublicDirectoryRecord(profile) : profile;
+  const format = isPublic ? "miv-public-profile" : "miv-profile-bundle";
+  const payload = JSON.stringify({ format, version: 1, profile: exportedProfile }, null, 2);
   const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = "miv-profile-" + profile.handle + ".json";
   anchor.click();
   URL.revokeObjectURL(url);
+  status.textContent = isPublic ? "نسخهٔ عمومیِ پالایش‌شده صادر شد." : "نسخهٔ خصوصی صادر شد؛ فایل را در محل امن نگه‌دار.";
 }
 async function exportBackup() {
   const backup = await exportNetworkBackup(store);
