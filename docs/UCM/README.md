@@ -1,7 +1,7 @@
 # EKTA Universal Canonical Memory (UCM)
 
 **Document ID:** EKTA-UCM-README-0001  
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Status:** SPECIFICATION + FIRST RUNTIME SLICE; verification pending  
 **Date:** 2026-12-20
 
@@ -20,7 +20,9 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 - [Transformation pipeline](PIPELINE.md)
 - [Validation and security](VALIDATION_SECURITY.md)
 - [Implementation plan](IMPLEMENTATION_PLAN.md)
-- [Conversation dossier](CONVERSATION_DOSSIER_2026-12-16.md)
+- [Project execution control and WBS](PROJECT_EXECUTION_CONTROL.md)
+- [Applications, operational value and commercialization](APPLICATIONS_AND_VALUE.md)
+- [Conversation dossier — 2026-12-16](CONVERSATION_DOSSIER_2026-12-16.md)
 - [Conversation archive — 2026-12-20](CONVERSATION_ARCHIVE/2026-12-20-UMCKA-DESIGN.md)
 - [Narrative memory](NARRATIVE_MEMORY.md)
 - [Temporal memory and heartbeat capture](TEMPORAL_MEMORY.md)
@@ -68,7 +70,7 @@ The existing local runtime slice describes Markdown, TXT and JSON ingestion, raw
 
 ## v0.2 extension
 
-The v0.2 documentation adds narrative projections, temporal dimensions, memory/domain classification, context retrieval governance, consolidation/replay contracts, conversation coverage policy and source mapping. These are specifications on the feature branch; implementation and test status remain separate.
+The v0.2 documentation adds narrative projections, temporal dimensions, memory/domain classification, context retrieval governance, consolidation/replay contracts, conversation coverage policy, project execution control and operational/commercial use cases. These are specifications on the feature branch; implementation and test status remain separate.
 
 ## Non-goals
 
