@@ -14,7 +14,7 @@ assert.equal(validateMivClaim(claim).valid, true);
 assert.equal(assessClaimEvidence(claim, []).eligibleForVerification, false);
 assert.equal(assessClaimEvidence(claim, [review]).eligibleForVerification, false);
 assert.equal(assessClaimEvidence(claim, [review], { trustedReviewers: ["reviewer:trusted"] }).eligibleForVerification, true);
-assert.throws(() => transitionClaimStatus(claim, "VERIFIED", [review]), /review gate failed/);
+assert.throws(() => transitionClaimStatus(claim, "VERIFIED", [review]), /not allowed/);
 const reviewed = transitionClaimStatus(claim, "REVIEWED", [review], { trustedReviewers: ["reviewer:trusted"], reviewedAt: "2026-12-19T01:00:00.000Z" });
 assert.equal(reviewed.status, "REVIEWED");
 assert.equal(transitionClaimStatus(reviewed, "VERIFIED", [review], { trustedReviewers: ["reviewer:trusted"] }).status, "VERIFIED");
