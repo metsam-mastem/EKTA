@@ -38,6 +38,10 @@ for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schema
 
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
 if(!sw.includes("u.pathname.includes('/api/')")) throw new Error('Owner service worker must bypass API paths');
+const networkSw=readFileSync(join(root,'miv-sw.js'),'utf8');
+if(!networkSw.includes('STATIC_PATHS') || !networkSw.includes('/api/')) throw new Error('Network service worker must cache only static assets and bypass API paths');
+const networkApp=readFileSync(join(root,'network/network.js'),'utf8');
+if(!networkApp.includes('scope: "../"')) throw new Error('Network PWA must register its service worker at project scope');
 const html=readFileSync(join(root,'app/index.html'),'utf8');
 if(!html.includes('manifest.webmanifest')) throw new Error('Owner app manifest is not linked');
 
