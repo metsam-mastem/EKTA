@@ -5,6 +5,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CFG="$HOME/.config/jaryan-termux-bridge"
 mkdir -p "$CFG"
 chmod 700 "$CFG"
+mkdir -p "$HOME/JARYAN-Bridge-Workspace"
+chmod 700 "$HOME/JARYAN-Bridge-Workspace"
 
 pkg update -y
 pkg install -y python
