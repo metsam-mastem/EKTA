@@ -72,7 +72,7 @@ Commands implemented in the current full-stack branch:
 - `serve`: loopback-only read-only local API and static workbench.
 - `bundle`: portable Python wheelhouse archive with wheel checksums.
 
-Current branch CI is pending; implementation must not be described as validated until the latest head's jobs complete. The text-audit script labels are heuristics, not a full Unicode Script property or UAX #9 implementation. The offline bundle contains Python wheels, not native FontForge binaries.
+Latest head `01a4ade88e93106b7985cd42307d4a80b9aee072` passed the six-platform CLI matrix, engine-tool smoke test and docs/runtime workflow. See runs 50440565415 and 50440565378. The engine smoke test built a UFO fixture and exercised HarfBuzz/FreeType on the resulting font. The text-audit script labels are heuristics, not a full Unicode Script property or UAX #9 implementation. The offline bundle contains Python wheels, not native FontForge binaries.
 
 ## Status vocabulary
 
@@ -97,4 +97,4 @@ Never upgrade a status without evidence.
 
 ## Completion boundary
 
-The current branch establishes a usable foundation and chat-independent continuity, not the finished long-term FontLab product. Source pinning, license review, source acquisition, engine adapters, multiscript QA, UI/API, offline bundles and production font artifacts require implementation and evidence.
+The current branch establishes a CI-validated local-first foundation and chat-independent continuity, not the finished long-term FontLab product. Source pinning, license review, source acquisition, engine adapters, multiscript QA, UI/API, offline bundles and production font artifacts require implementation and evidence.
