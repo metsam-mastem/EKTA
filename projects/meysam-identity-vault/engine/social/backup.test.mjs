@@ -49,6 +49,10 @@ const tampered = structuredClone(backup);
 tampered.records.profiles[0].displayName = "Changed";
 await assert.rejects(() => restoreNetworkBackup(memoryStore(), tampered, { cryptoImpl: webcrypto }), /integrity/);
 
+const badProfile = structuredClone(backup);
+badProfile.records.profiles[0].handle = "Meysam.Dev";
+await assert.rejects(() => restoreNetworkBackup(memoryStore(), badProfile, { cryptoImpl: webcrypto }), /Invalid or non-normalized profile handle/);
+
 const badDuplicate = structuredClone(backup);
 badDuplicate.records.profiles.push({ ...badDuplicate.records.profiles[0], id: "miv:person-002" });
 await assert.rejects(() => restoreNetworkBackup(memoryStore(), badDuplicate, { cryptoImpl: webcrypto }), /Duplicate profile handle/);
