@@ -55,4 +55,6 @@ const pending=cancellable.run({id:'cancel-smoke',input:0,steps:[{id:'wait',run:a
 await Promise.resolve();if(!cancellable.cancel('cancel-smoke')) throw new Error('Active workflow could not be cancelled');releaseStep(1);
 try{await pending;throw new Error('Cancelled workflow unexpectedly succeeded');}catch(error){if(error.message==='Cancelled workflow unexpectedly succeeded') throw error;}
 if(!cancelEvents.some(event=>event.type==='job.cancelled')) throw new Error('Cancellation event was not emitted');
-console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, claims workspace, deterministic routing, workflow execution, journal persistence, device policy and progress events');
+const pythonTests=spawnSync('python3',['-m','unittest','discover','-s',join(root,'server'),'-p','test_*.py'],{encoding:'utf8',cwd:root});
+if(pythonTests.status!==0) throw new Error('MIV local API tests failed: '+pythonTests.stdout+'\\n'+pythonTests.stderr);
+console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, claims workspace, deterministic routing, workflow execution, journal persistence, device policy, progress events and local API tests');
