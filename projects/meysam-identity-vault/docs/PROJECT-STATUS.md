@@ -7,7 +7,7 @@ Project owner approval boundary: production release, external account connection
 
 **Estimated implementation progress: 39%**  
 **Production readiness: not achieved**  
-**Latest delivery tranche: PR #328 — claims workspace + local read-only FTS5 API (draft; CI re-run pending)**
+**Latest delivery tranche: PR #328 — claims workspace + loopback PWA/FTS5 API + backup integrity checks (draft; exact-head CI pending)**
 
 The 39% is a weighted engineering-scope estimate, not a production-readiness score. The project includes merged foundations and implementation in open review branches; unmerged code is not released capability. Recalculate after acceptance criteria or scope change.
 
@@ -44,7 +44,8 @@ Weighted total: **38.6% ≈ 39%**. PR #328 is not counted as released capability
 | MIV-018 | Offline PWA shell for local network UI | P5 | Merged in PR #324 | Service-worker static checks; offline browser test pending |
 | MIV-019 | Evidence-backed claim lifecycle, conflict detection and audience projection | P2 | Implemented in draft PR #328; CI pending | Deterministic tests wired into npm run check; exact-head CI pending |
 | MIV-020 | Local claims workspace: IndexedDB, evidence linking, conflict view, JSON import/export and offline shell | P5/P2 | Implemented in draft PR #328; browser QA pending | Source syntax check, offline asset precache assertion and manual browser tests pending |
-| MIV-021 | Loopback-only SQLite FTS5 read-only API for PUBLIC portfolio search | P6 | Implemented in draft PR #328; Python security tests wired into CI | Loopback binding, Origin/Host checks, read-only DB, public-only index, bounded search and negative tests |
+| MIV-021 | Loopback-only SQLite FTS5 read-only API + same-origin owner PWA server | P6/P5 | Implemented in draft PR #328; Python security tests wired into CI | Loopback binding, static asset allowlist, Origin/Host checks, read-only DB, public-only index, bounded search and negative tests |
+| MIV-022 | Claims backup structural and referential integrity validation | P2 | Implemented in draft PR #328; deterministic tests added | Rejects duplicate IDs, orphan evidence, broken claim/evidence links, malformed revisions and oversized imports |
 | MIV-009 | Profile schema migrations and recovery compatibility | P2 | Not started | Migration fixtures and forward/backward compatibility tests |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
