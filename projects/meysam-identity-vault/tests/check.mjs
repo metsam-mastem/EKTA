@@ -5,15 +5,16 @@ import { spawnSync } from 'node:child_process';
 import { createWorkflowEngine } from '../engine/core/workflow-engine.js';
 import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
 import { classifyDevice, getExecutionBudget, canRunLocalModel, DEVICE_TIER } from '../engine/core/device-policy.js';
+import { detectRuntimeCapabilities } from '../engine/adapters/runtime-capabilities.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
-  'README.md','docs/DEVICE-BASELINE.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
+  'README.md','docs/DEVICE-BASELINE.md','docs/OPEN-SOURCE-ATLAS.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
   'docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
-  'schemas/claim.schema.json',
-  'engine/README.md','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/THIRD-PARTY-NOTICES.md',
+  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -21,13 +22,13 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
+  'engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
   if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);
 }
-for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json'])
+for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json'])
   JSON.parse(readFileSync(join(root,f),'utf8'));
 
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
@@ -48,6 +49,13 @@ if(!events.some(event=>event.type==='step.completed') || !events.some(event=>eve
   throw new Error('Workflow events were not emitted');
 if(events.at(-1).progress!==100) throw new Error('Final progress must be 100 percent');
 
+const runtimeHints=await detectRuntimeCapabilities({
+  navigatorRef:{deviceMemory:4,hardwareConcurrency:8,userAgent:'Android',onLine:false},
+  storageRef:{estimate:async()=>({quota:1000,usage:250})}
+});
+if(runtimeHints.platform!=='android' || runtimeHints.online!==false || runtimeHints.storage.usageBytes!==250)
+  throw new Error('Runtime capability detection failed');
+
 const phoneTier=classifyDevice({memoryGiB:4,logicalCores:8,platform:'android'});
 if(phoneTier!==DEVICE_TIER.MOBILE_BASELINE) throw new Error('Conservative mobile tier classification failed');
 const phoneBudget=getExecutionBudget({memoryGiB:4,logicalCores:8,platform:'android'});
@@ -56,6 +64,22 @@ if(phoneBudget.allowLocalModel || canRunLocalModel({budget:phoneBudget,modelInst
 const workstationBudget=getExecutionBudget({memoryGiB:32,logicalCores:16,platform:'linux'});
 if(!canRunLocalModel({budget:workstationBudget,modelInstalled:true,userOptIn:true,estimatedPeakMemoryGiB:1.5}))
   throw new Error('Explicitly enabled model should be allowed on a suitable workstation');
+
+const persisted=[];
+const fakeJournal={
+  async createJob(job){persisted.push({kind:'job',...job});},
+  async appendEvent(event){persisted.push({kind:'event',...event});},
+  async updateJob(id,patch){persisted.push({kind:'update',id,...patch});}
+};
+const durableEngine=createWorkflowEngine({journal:fakeJournal});
+const durableRun=await durableEngine.run({id:'journal-smoke',name:'Journal smoke',input:'private-input',steps:[
+  {id:'one',run:value=>value+'-processed'}
+]});
+if(durableRun.result!=='private-input-processed') throw new Error('Journal-backed workflow result mismatch');
+if(!persisted.some(item=>item.kind==='event' && item.type==='job.completed'))
+  throw new Error('Journal-backed workflow did not persist completion event');
+if(persisted.some(item=>JSON.stringify(item).includes('private-input')))
+  throw new Error('Workflow journal must not persist raw task input');
 
 const unknown=chooseExecutionLane({type:'unregistered.task'});
 if(unknown.lane!==LANE.HUMAN || !unknown.requiresApproval)
@@ -80,4 +104,4 @@ catch(error) { if(error.message==='Cancelled workflow unexpectedly succeeded') t
 if(!cancelEvents.some(event=>event.type==='job.cancelled'))
   throw new Error('Cancellation event was not emitted');
 
-console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution and progress events');
+console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution, journal persistence, device policy and progress events');
