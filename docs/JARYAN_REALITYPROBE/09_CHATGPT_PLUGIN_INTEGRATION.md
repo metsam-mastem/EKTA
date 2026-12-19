@@ -31,7 +31,7 @@ The adapter must preserve:
 
 ## Status semantics
 
-RealityProbe check statuses and claim verdicts are distinct. EKTA canonical Claim lifecycle statuses remain governed by `docs/TRACEABILITY_MODEL.md`. Evidence Debt levels are defined in `02_REQUIREMENTS_AND_ACCEPTANCE.md`.
+RealityProbe check statuses and claim verdicts are distinct. EKTA canonical Claim lifecycle statuses remain governed by `docs/TRACEABILITY_MODEL.md`. The provisional RealityProbe Evidence Debt scale is defined in `02_REQUIREMENTS_AND_ACCEPTANCE.md`; it is not part of EKTA's canonical Claim/Evidence schemas.
 
 ## Validation boundary
 
