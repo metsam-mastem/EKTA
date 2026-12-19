@@ -8,15 +8,17 @@
 | Repository placement and navigation | IMPLEMENTED | Main README and atlas links |
 | Source catalog | IMPLEMENTED | YAML human-readable catalog and JSON machine-readable registry |
 | Source registry validation | IMPLEMENTED | CLI validates schema essentials, duplicate IDs, HTTPS, license state and evidence |
-| Immutable upstream pinning | NOT COMPLETE | Registry entries remain unpinned; pin reviewed versions |
-| License approval | NOT COMPLETE | All source entries remain UNREVIEWED; collect evidence |
+| Immutable upstream pinning | PARTIAL | fontmake, ufo2ft and FontBakery pinned to exact commits; 12 candidates remain unpinned |
+| Upstream engine license evidence | PARTIAL | Three exact upstream license files recorded; 12 catalog entries remain UNREVIEWED |
 | Local file inventory | IMPLEMENTED | Single file/directory, extension filter, symlink avoidance |
 | SHA-256 provenance | IMPLEMENTED | Streaming hash and automated test defined |
 | Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
 | SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
-| Source acquisition/sync | PLANNED | Pinned downloads, archive safety and checksum verification |\n| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout and output hashes |\n| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs |
+| Source acquisition/sync | PLANNED | Explicit pinned fetch, archive safety and checksum verification |
+| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout and output hashes |
+| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs |
 | FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
-| fontmake/ufo2ft adapter | PLANNED | Reproducible build fixture |
+
 | HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
 | FreeType rasterization | PLANNED | Golden render tests |
 | FontBakery QA | PLANNED | Reproducible reports and policy |
