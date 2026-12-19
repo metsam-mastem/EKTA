@@ -2,12 +2,12 @@ const FORMAT = "miv-network-backup";
 const VERSION = 1;
 export const NETWORK_STORES = Object.freeze(["profiles", "connections", "follows", "blocks", "posts", "events"]);
 
-function stablePayload(records) {
+function stablePayload(records, createdAt) {
   const ordered = {};
   for (const store of NETWORK_STORES) {
     ordered[store] = [...(records[store] || [])].sort((a, b) => String(a.id).localeCompare(String(b.id)));
   }
-  return { format: FORMAT, version: VERSION, records: ordered };
+  return { format: FORMAT, version: VERSION, createdAt, records: ordered };
 }
 async function sha256(value, cryptoImpl) {
   if (!cryptoImpl?.subtle?.digest) throw new Error("WebCrypto is required for backup integrity checks");
@@ -35,7 +35,7 @@ async function readAll(store, name, maximum) {
 export async function exportNetworkBackup(store, { cryptoImpl = globalThis.crypto, createdAt = new Date().toISOString(), maximumPerStore = 5000 } = {}) {
   const records = {};
   for (const name of NETWORK_STORES) records[name] = await readAll(store, name, maximumPerStore);
-  const payload = stablePayload(records);
+  const payload = stablePayload(records, createdAt);
   const checksum = await sha256(JSON.stringify(payload), cryptoImpl);
   return { ...payload, createdAt, checksum, checksumAlgorithm: "SHA-256" };
 }
@@ -43,6 +43,7 @@ export async function exportNetworkBackup(store, { cryptoImpl = globalThis.crypt
 export async function restoreNetworkBackup(store, backup, { cryptoImpl = globalThis.crypto, maximumPerStore = 5000 } = {}) {
   if (!backup || backup.format !== FORMAT || backup.version !== VERSION) throw new TypeError("Unsupported MIV network backup format or version");
   if (backup.checksumAlgorithm !== "SHA-256" || typeof backup.checksum !== "string") throw new TypeError("Backup checksum metadata is missing");
+  if (typeof backup.createdAt !== "string" || !Number.isFinite(Date.parse(backup.createdAt))) throw new TypeError("Backup creation timestamp is invalid");
   const records = backup.records;
   if (!records || typeof records !== "object" || Array.isArray(records)) throw new TypeError("Backup records are invalid");
   const extraStores = Object.keys(records).filter(name => !NETWORK_STORES.includes(name));
@@ -64,7 +65,7 @@ export async function restoreNetworkBackup(store, backup, { cryptoImpl = globalT
     }
     normalized[name] = items;
   }
-  const payload = stablePayload(normalized);
+  const payload = stablePayload(normalized, backup.createdAt);
   const expected = await sha256(JSON.stringify(payload), cryptoImpl);
   if (expected !== backup.checksum) throw new Error("Backup integrity check failed; no data was restored");
   if (typeof store.putMany !== "function") throw new Error("Storage adapter does not support atomic restore");
