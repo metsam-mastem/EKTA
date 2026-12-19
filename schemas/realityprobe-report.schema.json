@@ -84,6 +84,33 @@
       "items": {
         "$ref": "realityprobe-observation.schema.json"
       }
+    },
+    "adapter": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "canonical_evidence_promotion"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "JARYAN RealityProbe MCP Adapter"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "const": "READ_ONLY"
+        },
+        "canonical_evidence_promotion": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,
