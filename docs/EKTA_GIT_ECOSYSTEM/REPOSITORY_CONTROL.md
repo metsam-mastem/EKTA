@@ -122,3 +122,45 @@ Exit codes:
 The current exporter does not cover every GitHub data surface, including Discussions, Wiki contents, Packages, Actions artifacts, environments, webhooks, and complete permission/configuration state. Therefore the verifier deliberately reports PARTIAL and does not produce a deletion-eligible attestation. Do not manually change `metadata_export_complete` to true to bypass this limitation.
 
 This verifier is an integrity gate, not a complete backup certification. A deletion attestation remains prohibited until the missing export surfaces are handled or explicitly classified with a defensible, owner-approved retention policy, and a separate restore exercise is recorded.
+
+
+## 11. Local Control Bridge — read-only v0.1
+
+Component: `tools/git-ecosystem/local_control_bridge.py`.
+
+The bridge exposes only:
+- `GET /health`: local process health.
+- `GET /v1/repos?owner={login}&organization=false`: repository listing.
+- `GET /v1/repos/{owner}/{repository}`: repository metadata inspection.
+
+Security constraints:
+- The listener is hard-bound to `127.0.0.1`; there is no bind-address option.
+- API routes require a bearer token of at least 32 characters, supplied only through `EKTA_BRIDGE_TOKEN`.
+- Token comparison uses constant-time comparison.
+- Only GET is supported; POST, PUT, PATCH and DELETE are rejected.
+- No arbitrary command, path, GitHub endpoint, or mutation proxy is exposed.
+- Audit records omit credentials and query values. The configured audit file is created with mode 0600; inability to write the audit log rejects the request.
+- No CORS access is enabled. Do not reverse-proxy or port-forward this service to a LAN or public interface.
+
+Termux startup:
+
+```bash
+pkg install python gh curl
+gh auth status
+export EKTA_BRIDGE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+python tools/git-ecosystem/local_control_bridge.py --port 8765
+```
+
+In a second local Termux session:
+
+```bash
+curl http://127.0.0.1:8765/health
+curl -H "Authorization: Bearer $EKTA_BRIDGE_TOKEN" \
+  "http://127.0.0.1:8765/v1/repos?owner=metsam-mastem"
+curl -H "Authorization: Bearer $EKTA_BRIDGE_TOKEN" \
+  "http://127.0.0.1:8765/v1/repos/metsam-mastem/EKTA"
+```
+
+The token must be provisioned independently to any local client that is allowed to query the bridge. Do not paste it into ChatGPT or commit it. The bridge is a local HTTP interface, not a remote ChatGPT connection: a ChatGPT-hosted session cannot reach the phone's loopback interface. A separate authenticated transport/MCP client is required for remote orchestration and must preserve this same allow-list and approval model.
+
+Verification status: unit/integration tests are authored. Device execution and CI result for the bridge are pending. The bridge does not create, edit, archive, or delete repositories.
