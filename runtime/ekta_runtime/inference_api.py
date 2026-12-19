@@ -116,8 +116,8 @@ def create_inference_router(
         model_gateway = ModelGateway([local_adapter], remote_access_enabled=False)
         try:
             result = model_gateway.complete(ModelRequest(
-                request_id=__import__("uuid").uuid4().hex,
-                messages=tuple(item.model_dump() for item in payload.messages),
+                request_id=uuid.uuid4().hex,
+                messages=messages,
                 capability="text_generation",
                 locality="local_only",
                 provider_hint=payload.provider_id,
