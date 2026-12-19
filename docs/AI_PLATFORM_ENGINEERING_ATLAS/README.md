@@ -39,6 +39,7 @@ No parallel taxonomy, graph runtime, memory store, RAG index, plugin registry or
 ## Navigation
 - [Reference architecture](ARCHITECTURE.md)
 - [Capability registry](capability-registry.json)
+- [Capability registry schema](../../schemas/ai-platform-capability-registry.schema.json)
 - [Interface and integration contracts](INTEGRATION_CONTRACTS.md)
 - [Technology and source register](SOURCE_REGISTER.md)
 - [Implementation roadmap and acceptance gates](IMPLEMENTATION_ROADMAP.md)
