@@ -86,17 +86,17 @@ export function createIndexedDbJournal({ indexedDB = globalThis.indexedDB, datab
       }));
     },
     async updateJob(id, patch) {
-      const db = await open();
-      const tx = db.transaction(["jobs"], "readwrite");
-      const done = transactionDone(tx);
-      const store = tx.objectStore("jobs");
-      const current = await requestResult(store.get(id));
-      if (!current) {
-        tx.abort();
-        throw new Error("Cannot update missing workflow job: " + id);
-      }
-      store.put({ ...current, ...patch, updatedAt: new Date().toISOString() });
-      await done;
+      return write(["jobs"], (tx) => {
+        const store = tx.objectStore("jobs");
+        const request = store.get(id);
+        request.onsuccess = () => {
+          if (!request.result) {
+            tx.abort();
+            return;
+          }
+          store.put({ ...request.result, ...patch, updatedAt: new Date().toISOString() });
+        };
+      });
     },
     async appendEvent(event) {
       const id = event.jobId + ":" + event.timestamp + ":" + event.type + ":" + event.stepIndex;
