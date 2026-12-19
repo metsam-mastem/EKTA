@@ -65,7 +65,7 @@ The gateway is not a worker scheduler. Agent lifecycle, workflow DAG planning, t
 6. Connect tool execution only through Plugin Orchestration authorization and broker.
 7. Add evaluation, cost accounting and audit references before enabling production traffic.
 
-No new API route is claimed by this vertical slice.
+A loopback-only facade is integrated at `POST /api/v1/ai/platform/chat`; it routes local Ollama/llama.cpp requests through the provider-neutral gateway while reusing the existing local inference transport. Remote routing remains disabled.
 
 ## Verification
 
