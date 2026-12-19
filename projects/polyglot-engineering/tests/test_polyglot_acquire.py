@@ -138,3 +138,25 @@ class VaultImportTests(unittest.TestCase):
             self.assertEqual(len(result), 1)
             self.assertEqual(result[0]["license_review"], "REQUIRED")
             mocked.assert_called_once()
+
+
+    def test_real_vault_round_trip_imports_docs_and_source_archive(self):
+        from tools import polyglot_vault_import as importer
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp); vault=base/"vault"; docs=base/"docs"; sources=base/"sources"
+            importer.offline_vault.init_vault(vault)
+            (docs/"artifacts").mkdir(parents=True)
+            doc=b"manual fixture"; doc_hash=hashlib.sha256(doc).hexdigest()
+            (docs/"artifacts"/"manual.bin").write_bytes(doc)
+            (docs/"acquisition-manifest.json").write_text(json.dumps({"schema_version":"1.0.0","profile":"docs","created_utc":"2026-12-20T00:00:00Z","results":[{"id":"manual","status":"DOWNLOADED","sha256":doc_hash,"size_bytes":len(doc),"url":"https://doc.rust-lang.org/book/","license":"CC-BY-SA-4.0"}]}),encoding="utf-8")
+            (sources/"repositories").mkdir(parents=True)
+            archive=b"source archive fixture"; archive_hash=hashlib.sha256(archive).hexdigest()
+            (sources/"repositories"/"repo.tar.gz").write_bytes(archive)
+            (sources/"manifest.json").write_text(json.dumps({"schema_version":"1.0.0","results":[{"id":"repo","status":"DOWNLOADED","archive":"repositories/repo.tar.gz","bytes":len(archive),"sha256":archive_hash,"html_url":"https://github.com/example/repo","commit":"a"*40,"license_spdx":"MIT","license_review":"REQUIRED"}]}),encoding="utf-8")
+            importer.import_docs(vault,docs,"test")
+            importer.import_sources(vault,sources,"test")
+            self.assertEqual(importer.offline_vault.verify_vault(vault),[])
+            records=importer.offline_vault.list_artifacts(vault)
+            self.assertEqual(len(records),2)
+            self.assertTrue(all(x["license"]["review_status"]=="REVIEW_REQUIRED" for x in records))
+            self.assertTrue(all(x["license"]["distribution"]=="LOCAL_ONLY" for x in records))

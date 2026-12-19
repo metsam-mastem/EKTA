@@ -60,4 +60,4 @@ GitHub-hosted Actions runners are connected cloud machines. They can acquire and
 
 ## Offline Vault integration
 
-The Polyglot Vault Import Adapter reads the two acquisition manifests, rejects unsafe relative paths and symlinks, verifies each payload's exact byte count and SHA-256, then calls the existing EKTA Offline Vault import API. It does not initialize, overwrite, extract or execute anything in the vault. Vault records remain LOCAL_ONLY and REVIEW_REQUIRED until a separate license review is completed.
+The Polyglot Vault Import Adapter reads the two acquisition manifests, rejects unsafe relative paths and symlinks, verifies each payload's exact byte count and SHA-256, then calls the existing EKTA Offline Vault import API. It does not initialize, overwrite, extract or execute anything in the vault. The GitHub Actions acquisition path initializes a fresh temporary vault, imports the acquired records, verifies the complete vault and exports a portable vault backup. Vault records remain LOCAL_ONLY and REVIEW_REQUIRED until a separate license review is completed.

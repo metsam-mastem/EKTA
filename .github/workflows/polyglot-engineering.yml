@@ -134,6 +134,14 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Build and verify EKTA Offline Vault
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.acquire_docs && inputs.acquire_sources) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-docs]') && contains(github.event.head_commit.message, '[acquire-polyglot-sources]'))) }}
+        run: |
+          python tools/offline_vault.py init --vault build/polyglot-vault
+          python projects/polyglot-engineering/tools/polyglot_vault_import.py --vault build/polyglot-vault --docs-root build/polyglot-docs --sources-root build/polyglot-sources > build/polyglot-vault-import-report.json
+          python tools/offline_vault.py verify --vault build/polyglot-vault
+          python tools/offline_vault.py backup --vault build/polyglot-vault --output build/polyglot-vault.tar
+
       - name: Upload acquisition artifacts and CI evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -142,6 +150,8 @@ jobs:
           path: |
             build/polyglot-docs/
             build/polyglot-sources/
+            build/polyglot-vault.tar
+            build/polyglot-vault-import-report.json
             build-polyglot-doctor.json
           if-no-files-found: warn
           retention-days: 30

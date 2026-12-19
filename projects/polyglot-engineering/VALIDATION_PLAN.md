@@ -63,3 +63,5 @@ CI trigger sequencing note: this documentation-only follow-up is separate from t
 ## Offline Vault integration tests
 
 The Polyglot Vault Import Adapter adds regression coverage for path traversal rejection, documentation hash verification, source-archive hash verification, and preservation of the REVIEW_REQUIRED license state. The adapter requires an already initialized, verified Offline Vault and never extracts source archives.
+
+The Offline Vault adapter now has a real-vault round-trip test using the repository's existing vault API. The acquisition workflow's optional full path creates and verifies a vault backup after importing documentation and source archives.
