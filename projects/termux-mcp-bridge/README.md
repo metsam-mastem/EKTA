@@ -16,24 +16,37 @@ In Termux:
 pkg update -y
 pkg install -y git python
 termux-setup-storage
-git clone --branch feat/termux-mcp-bridge-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
+git clone --branch feat/jaryan-orchestration-unification-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
 cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
 ```
 
-Then start the bridge:
+Then start the bridge. Browser approvals require the exact dashboard origin to be configured before startup. For a tunnel, set `JARYAN_ALLOWED_ORIGINS` to its exact HTTPS origin:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+```
+
+For local-only access, start the bridge:
 
 ```bash
 bash scripts/start.sh
 ```
 
-The startup script prints the local MCP endpoint, dashboard URL and bearer token location. Start the tunnel in a second Termux session:
+For remote browser/MCP access, start the tunnel first in one Termux session:
 
 ```bash
 bash scripts/tunnel-quick.sh
 ```
 
-Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`. The bearer token is stored locally in `~/.config/jaryan-termux-bridge/token`; do not paste it into public issues, commits or chat messages. Configure the MCP client to send it as an HTTP Bearer token. The dashboard is at the same HTTPS host root; enter the token in its access field.
+Copy the HTTPS hostname printed by cloudflared. In a second Termux session, configure that exact origin and start the bridge:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+bash scripts/start.sh
+```
+
+The tunnel may show an origin connection error until the bridge starts. MCP endpoint is the HTTPS hostname plus `/mcp`. The bearer token is stored locally in `~/.config/jaryan-termux-bridge/token`; do not paste it into public issues, commits or chat messages. Configure the MCP client to send it as an HTTP Bearer token. The dashboard is at the same HTTPS host root; enter the token in its access field. If you change the tunnel hostname, restart the bridge with the new exact origin.
 
 ## What it provides
 
@@ -41,17 +54,20 @@ Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`.
 - Read and write UTF-8 text files.
 - Create directories.
 - Copy and move files/directories.
-- Delete only with an explicit confirmation argument.
-- Responsive browser file panel with browse, search, preview, edit, create-folder, upload, download and delete actions.
+- All filesystem mutations require a short-lived, single-use approval ticket issued by the trusted dashboard after an explicit confirmation.
+- Responsive browser file panel with browse, search, preview, edit, create-folder, copy, move, upload, download and delete actions.
+- Manual MCP approval console that issues a one-time `approval_id` bound to one operation and exact path(s), valid for 90 seconds.
 - MCP tools exposed at `/mcp`.
 
 ## Filesystem scope
 
 Default allowlist:
-- Termux home: `$HOME`
-- Android shared storage: `$HOME/storage/shared` only when Termux storage setup has created it.
+- Dedicated workspace: `$HOME/JARYAN-Bridge-Workspace`
+- No other directory is exposed by default.
 
-The bridge refuses paths outside these roots, resolves symlinks before access, caps text reads and search results, and does not expose arbitrary shell execution. Do not expand the allowlist to the Android root filesystem.
+Optional shared-storage access must be enabled explicitly by setting `JARYAN_SHARED_ROOT` to one exact existing directory before starting the service. Do not point it at all of Termux HOME or the Android root filesystem. The token file must remain outside every approved root.
+
+Credential-oriented paths (including `.ssh`, `.config`, `.gnupg`, `.aws`, `.kube`, `.env*`, private-key and token filenames) are denied and hidden from listings/search. The bridge resolves paths and rejects symlink escapes. A residual local-process TOCTOU risk remains and must be considered before exposing the service to untrusted clients.
 
 ## ChatGPT connection compatibility
 
@@ -73,7 +89,8 @@ The browser panel is a separate responsive web interface. A GitHub repository or
 - The HTTP service binds to `127.0.0.1`; cloudflared creates the outbound tunnel.
 - All API and MCP requests require `Authorization: Bearer <token>`.
 - Dashboard token is held in page memory, not persisted in localStorage.
-- Destructive deletion requires `confirm=true`.
+- Every mutation (write, mkdir, copy, move, upload and delete) requires a 90-second, single-use approval ticket bound to the exact operation and path.
+- Tickets are issued only through the authenticated dashboard origin. The legacy `confirm=true` flag is not an authorization mechanism.
 - No shell-command tool is exposed.
 - Use only a trusted tunnel provider and review the code before installing.
 
