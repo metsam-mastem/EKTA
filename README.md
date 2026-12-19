@@ -25,6 +25,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ---
 
+## Atlas of Atlases — Registry and Explorer
+
+برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
+
 ## Offline, Online and Hybrid Runtime Modes
 
 برای معماری مستقل اجرای آفلاین، آنلاین و ترکیبی، ظرفیت سخت‌افزار، راه‌اندازی، همگام‌سازی، امنیت و آزمون‌های پذیرش به [EKTA Runtime Modes](docs/RUNTIME_MODES/README.md) مراجعه کنید. این بسته وضعیت قابلیت‌های موجود را از طرح‌های پیشنهادی و آزمون‌های اجرا‌نشده تفکیک می‌کند.
