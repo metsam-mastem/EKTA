@@ -1,8 +1,4 @@
-"""Small, offline-first font inventory CLI.
-
-The core uses only the Python standard library. FontTools is an optional,
-read-only metadata adapter. Font files are never installed or rewritten.
-"""
+"""Offline-first FontLab CLI for inventory and source governance."""
 from __future__ import annotations
 
 import argparse
@@ -13,28 +9,21 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
+LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS font_artifacts (
-    path TEXT PRIMARY KEY,
-    sha256 TEXT NOT NULL,
-    size_bytes INTEGER NOT NULL,
-    extension TEXT NOT NULL,
-    detected_format TEXT,
-    family TEXT,
-    style TEXT,
-    codepoint_count INTEGER,
-    inspected_at TEXT NOT NULL,
-    metadata_status TEXT,
-    metadata_error TEXT,
-    axes_json TEXT
+    path TEXT PRIMARY KEY, sha256 TEXT NOT NULL, size_bytes INTEGER NOT NULL,
+    extension TEXT NOT NULL, detected_format TEXT, family TEXT, style TEXT,
+    codepoint_count INTEGER, inspected_at TEXT NOT NULL,
+    metadata_status TEXT, metadata_error TEXT, axes_json TEXT
 );
 """
 
 
 def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
-    """Return a streaming SHA-256 digest without loading the file into memory."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         while chunk := stream.read(chunk_size):
@@ -43,17 +32,14 @@ def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
 
 
 def read_font_metadata(path: Path) -> dict[str, Any]:
-    """Read basic name/cmap/variation metadata when FontTools is installed."""
     try:
         from fontTools.ttLib import TTFont  # type: ignore
     except ImportError:
         return {"metadata_status": "fonttools-unavailable"}
-
     font = None
     try:
         font = TTFont(str(path), lazy=True)
         names = font["name"].names if "name" in font else []
-
         def get_name(name_id: int) -> str | None:
             for record in names:
                 if record.nameID == name_id:
@@ -62,7 +48,6 @@ def read_font_metadata(path: Path) -> dict[str, Any]:
                     except Exception:
                         continue
             return None
-
         cmap = font.getBestCmap() or {}
         result: dict[str, Any] = {
             "metadata_status": "inspected",
@@ -72,17 +57,11 @@ def read_font_metadata(path: Path) -> dict[str, Any]:
         }
         if "fvar" in font:
             result["axes"] = [
-                {
-                    "tag": axis.axisTag,
-                    "min": axis.minValue,
-                    "default": axis.defaultValue,
-                    "max": axis.maxValue,
-                }
-                for axis in font["fvar"].axes
+                {"tag": a.axisTag, "min": a.minValue, "default": a.defaultValue, "max": a.maxValue}
+                for a in font["fvar"].axes
             ]
         return result
     except Exception as exc:
-        # Keep the scan alive; malformed or unsupported files are data, not fatal errors.
         return {"metadata_status": "inspection-error", "metadata_error": str(exc)}
     finally:
         if font is not None:
@@ -92,113 +71,139 @@ def read_font_metadata(path: Path) -> dict[str, Any]:
                 pass
 
 
-def inventory(root: Path) -> list[dict[str, Any]]:
-    """Inventory a file or directory recursively; do not follow network sources."""
+def inventory(root: Path, max_file_mb: int = 128) -> list[dict[str, Any]]:
     if not root.exists():
         raise FileNotFoundError(f"Path does not exist: {root}")
-
+    if max_file_mb < 1:
+        raise ValueError("max_file_mb must be at least 1")
     if root.is_file():
         candidates = [root] if root.suffix.lower() in FONT_EXTENSIONS else []
     elif root.is_dir():
         candidates = sorted(
-            path for path in root.rglob("*")
-            if path.is_file() and path.suffix.lower() in FONT_EXTENSIONS
+            p for p in root.rglob("*")
+            if not p.is_symlink() and p.is_file() and p.suffix.lower() in FONT_EXTENSIONS
         )
     else:
         raise OSError(f"Path is neither a regular file nor directory: {root}")
-
     records: list[dict[str, Any]] = []
     for path in candidates:
         try:
+            if path.is_symlink():
+                records.append({"path": str(path), "inspection_status": "symlink-skipped"})
+                continue
             stat = path.stat()
             record: dict[str, Any] = {
-                "path": str(path.resolve()),
-                "filename": path.name,
-                "extension": path.suffix.lower(),
-                "size_bytes": stat.st_size,
+                "path": str(path.resolve()), "filename": path.name,
+                "extension": path.suffix.lower(), "size_bytes": stat.st_size,
                 "sha256": sha256_file(path),
                 "detected_format": path.suffix.lower().lstrip(".").upper(),
                 "inspected_at": datetime.now(timezone.utc).isoformat(),
             }
-            record.update(read_font_metadata(path))
+            if stat.st_size > max_file_mb * 1024 * 1024:
+                record["metadata_status"] = "size-limit-exceeded"
+            else:
+                record.update(read_font_metadata(path))
             records.append(record)
         except OSError as exc:
-            records.append({
-                "path": str(path),
-                "inspection_status": "io-error",
-                "error": str(exc),
-            })
+            records.append({"path": str(path), "inspection_status": "io-error", "error": str(exc)})
     return records
 
 
 def initialize_database(path: Path) -> None:
-    """Create or safely extend the local SQLite projection."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(path) as connection:
-        connection.executescript(SCHEMA)
-        existing = {
-            row[1] for row in connection.execute("PRAGMA table_info(font_artifacts)")
-        }
-        migrations = {
-            "metadata_status": "TEXT",
-            "metadata_error": "TEXT",
-            "axes_json": "TEXT",
-        }
-        for column, sql_type in migrations.items():
+    with sqlite3.connect(path) as con:
+        con.executescript(SCHEMA)
+        existing = {r[1] for r in con.execute("PRAGMA table_info(font_artifacts)")}
+        for column, sql_type in {"metadata_status":"TEXT","metadata_error":"TEXT","axes_json":"TEXT"}.items():
             if column not in existing:
-                connection.execute(
-                    f"ALTER TABLE font_artifacts ADD COLUMN {column} {sql_type}"
-                )
+                con.execute(f"ALTER TABLE font_artifacts ADD COLUMN {column} {sql_type}")
 
 
 def store_records(database: Path, records: list[dict[str, Any]]) -> None:
     initialize_database(database)
-    with sqlite3.connect(database) as connection:
-        for record in records:
-            if "sha256" not in record:
+    with sqlite3.connect(database) as con:
+        for r in records:
+            if "sha256" not in r:
                 continue
-            connection.execute(
+            con.execute(
                 """INSERT INTO font_artifacts
-                (path, sha256, size_bytes, extension, detected_format,
-                 family, style, codepoint_count, inspected_at,
-                 metadata_status, metadata_error, axes_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(path) DO UPDATE SET
-                    sha256=excluded.sha256,
-                    size_bytes=excluded.size_bytes,
-                    extension=excluded.extension,
-                    detected_format=excluded.detected_format,
-                    family=excluded.family,
-                    style=excluded.style,
-                    codepoint_count=excluded.codepoint_count,
-                    inspected_at=excluded.inspected_at,
-                    metadata_status=excluded.metadata_status,
-                    metadata_error=excluded.metadata_error,
-                    axes_json=excluded.axes_json
-                """,
-                (
-                    record["path"], record["sha256"], record["size_bytes"],
-                    record["extension"], record.get("detected_format"),
-                    record.get("family"), record.get("style"),
-                    record.get("codepoint_count"), record["inspected_at"],
-                    record.get("metadata_status"), record.get("metadata_error"),
-                    json.dumps(record.get("axes", []), ensure_ascii=False),
-                ),
+                (path,sha256,size_bytes,extension,detected_format,family,style,codepoint_count,
+                 inspected_at,metadata_status,metadata_error,axes_json)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(path) DO UPDATE SET sha256=excluded.sha256,size_bytes=excluded.size_bytes,
+                extension=excluded.extension,detected_format=excluded.detected_format,
+                family=excluded.family,style=excluded.style,codepoint_count=excluded.codepoint_count,
+                inspected_at=excluded.inspected_at,metadata_status=excluded.metadata_status,
+                metadata_error=excluded.metadata_error,axes_json=excluded.axes_json""",
+                (r["path"],r["sha256"],r["size_bytes"],r["extension"],r.get("detected_format"),
+                 r.get("family"),r.get("style"),r.get("codepoint_count"),r["inspected_at"],
+                 r.get("metadata_status"),r.get("metadata_error"),
+                 json.dumps(r.get("axes", []), ensure_ascii=False)),
             )
+
+
+def validate_source_manifest(path: Path) -> dict[str, Any]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    errors: list[str] = []
+    warnings: list[str] = []
+    if data.get("schema_version") != 1:
+        errors.append("schema_version must equal 1")
+    sources = data.get("sources")
+    if not isinstance(sources, list):
+        errors.append("sources must be a list")
+        sources = []
+    seen: set[str] = set()
+    for i, source in enumerate(sources):
+        prefix = f"sources[{i}]"
+        if not isinstance(source, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
+        sid = source.get("id")
+        if not isinstance(sid, str) or not sid.strip():
+            errors.append(f"{prefix}.id is required")
+        elif sid in seen:
+            errors.append(f"duplicate source id: {sid}")
+        else:
+            seen.add(sid)
+        for key in ("name", "role"):
+            if not isinstance(source.get(key), str) or not source[key].strip():
+                errors.append(f"{prefix}.{key} is required")
+        url = source.get("url")
+        parsed = urlparse(url) if isinstance(url, str) else None
+        if not parsed or parsed.scheme != "https" or not parsed.netloc:
+            errors.append(f"{prefix}.url must be an absolute HTTPS URL")
+        state = source.get("license_state")
+        if state not in LICENSE_STATES:
+            errors.append(f"{prefix}.license_state is invalid")
+        if not source.get("pinned_revision"):
+            warnings.append(f"{sid or prefix}: no immutable revision pinned")
+        if state != "VERIFIED_OPEN":
+            warnings.append(f"{sid or prefix}: license is not verified open")
+        if state == "VERIFIED_OPEN" and not source.get("license_evidence"):
+            errors.append(f"{sid or prefix}: verified-open requires license_evidence")
+    return {
+        "valid": not errors, "source_count": len(sources),
+        "pinned_count": sum(bool(s.get("pinned_revision")) for s in sources if isinstance(s, dict)),
+        "verified_open_count": sum(s.get("license_state") == "VERIFIED_OPEN" for s in sources if isinstance(s, dict)),
+        "errors": errors, "warnings": warnings,
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ekta-fontlab")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("doctor", help="Check the local Python environment")
-
-    init_db = sub.add_parser("init-db", help="Create or migrate the local SQLite index")
-    init_db.add_argument("database", type=Path)
-
+    sub.add_parser("doctor", help="Check local environment")
+    db = sub.add_parser("init-db", help="Create or migrate SQLite index")
+    db.add_argument("database", type=Path)
     scan = sub.add_parser("inventory", help="Inventory local font files")
     scan.add_argument("path", type=Path)
     scan.add_argument("--output", type=Path)
     scan.add_argument("--db", type=Path)
+    scan.add_argument("--max-file-mb", type=int, default=128)
+    sources = sub.add_parser("sources", help="Validate source and license registry")
+    sources_sub = sources.add_subparsers(dest="sources_command", required=True)
+    validate = sources_sub.add_parser("validate")
+    validate.add_argument("manifest", nargs="?", type=Path, default=Path("sources.lock.json"))
     return parser
 
 
@@ -207,35 +212,32 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "doctor":
         try:
             import fontTools  # type: ignore
-            fonttools_version = getattr(fontTools, "__version__", "installed")
+            version = getattr(fontTools, "__version__", "installed")
         except ImportError:
-            fonttools_version = None
-        print(json.dumps({
-            "python": sys.version.split()[0],
-            "fonttools": fonttools_version,
-            "offline_capable": True,
-            "network_required": False,
-        }, indent=2))
+            version = None
+        print(json.dumps({"python":sys.version.split()[0],"fonttools":version,
+                          "offline_capable":True,"network_required":False}, indent=2))
         return 0
-
     if args.command == "init-db":
         initialize_database(args.database)
         print(f"Database initialized: {args.database}")
         return 0
-
+    if args.command == "sources":
+        try:
+            result = validate_source_manifest(args.manifest)
+        except (OSError, json.JSONDecodeError) as exc:
+            print(json.dumps({"valid":False,"errors":[str(exc)]}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2))
+        return 0 if result["valid"] else 2
     if args.command == "inventory":
         try:
-            records = inventory(args.path)
-        except OSError as exc:
+            records = inventory(args.path, args.max_file_mb)
+        except (OSError, ValueError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        payload = {
-            "schema_version": 1,
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "root": str(args.path.resolve()),
-            "count": len(records),
-            "records": records,
-        }
+        payload = {"schema_version":1,"generated_at":datetime.now(timezone.utc).isoformat(),
+                   "root":str(args.path.resolve()),"count":len(records),"records":records}
         rendered = json.dumps(payload, ensure_ascii=False, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -245,7 +247,6 @@ def main(argv: list[str] | None = None) -> int:
         if args.db:
             store_records(args.db, records)
         return 0
-
     return 2
 
 
