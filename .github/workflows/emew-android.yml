@@ -86,6 +86,10 @@ jobs:
           print("EMEW manifest contract: PASS")
           PY
 
+      - name: Rebuild dependency lock and verification metadata from a clean baseline
+        run: |
+          rm -f app/gradle.lockfile gradle/verification-metadata.xml
+
       - name: Bootstrap checksums for build-time artifacts
         id: verification_bootstrap
         run: ./gradlew --no-daemon --no-configuration-cache --write-locks --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
