@@ -1,8 +1,8 @@
 """OpenAI-compatible chat-completions adapter with injected transport.
 
 No HTTP client is created implicitly. The application must inject a transport,
-endpoint, and credential. This supports local OpenAI-compatible servers and
-remote gateways without coupling the runtime to a vendor SDK.
+endpoint, and credential. This supports local model servers and remote gateways
+without coupling the runtime to a vendor SDK.
 """
 from __future__ import annotations
 
@@ -65,8 +65,10 @@ class OpenAICompatibleAdapter:
         payload = {
             "model": self.model_id,
             "messages": list(request.messages),
-            "max_tokens": request.max_output_tokens,\n        }\n        if request.temperature is not None:\n            payload["temperature"] = request.temperature\n        #
+            "max_tokens": request.max_output_tokens,
         }
+        if request.temperature is not None:
+            payload["temperature"] = request.temperature
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
