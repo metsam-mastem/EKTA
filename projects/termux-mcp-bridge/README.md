@@ -48,10 +48,12 @@ Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`.
 ## Filesystem scope
 
 Default allowlist:
-- Termux home: `$HOME`
-- Android shared storage: `$HOME/storage/shared` only when Termux storage setup has created it.
+- Dedicated workspace: `$HOME/JARYAN-Bridge-Workspace`
+- No other directory is exposed by default.
 
-The bridge refuses paths outside these roots, resolves symlinks before access, caps text reads and search results, and does not expose arbitrary shell execution. Do not expand the allowlist to the Android root filesystem.
+Optional shared-storage access must be enabled explicitly by setting `JARYAN_SHARED_ROOT` to one exact existing directory before starting the service. Do not point it at all of Termux HOME or the Android root filesystem. The token file must remain outside every approved root.
+
+Credential-oriented paths (including `.ssh`, `.config`, `.gnupg`, `.aws`, `.kube`, `.env*`, private-key and token filenames) are denied and hidden from listings/search. The bridge resolves paths and rejects symlink escapes. A residual local-process TOCTOU risk remains and must be considered before exposing the service to untrusted clients.
 
 ## ChatGPT connection compatibility
 
