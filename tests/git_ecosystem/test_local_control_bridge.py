@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import os
+import tempfile
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -75,6 +77,42 @@ class LocalControlBridgeTests(unittest.TestCase):
     def test_server_refuses_short_tokens(self):
         with self.assertRaisesRegex(ValueError, "at least 32"):
             BRIDGE.make_handler("short")
+
+
+    def test_audit_log_is_created_with_restrictive_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            audit = Path(directory) / "bridge.jsonl"
+            server = ThreadingHTTPServer(("127.0.0.1", 0), BRIDGE.make_handler("t" * 48, audit))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with urlopen(f"http://127.0.0.1:{server.server_port}/health", timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                self.assertEqual(os.stat(audit).st_mode & 0o777, 0o600)
+                record = json.loads(audit.read_text(encoding="utf-8").splitlines()[0])
+                self.assertEqual(record["route"], "/health")
+                self.assertNotIn("token", record)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=2)
+
+    def test_request_is_rejected_when_audit_log_cannot_be_written(self):
+        with tempfile.TemporaryDirectory() as directory:
+            blocker = Path(directory) / "not-a-directory"
+            blocker.write_text("block", encoding="utf-8")
+            audit = blocker / "bridge.jsonl"
+            server = ThreadingHTTPServer(("127.0.0.1", 0), BRIDGE.make_handler("t" * 48, audit))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with self.assertRaises(HTTPError) as caught:
+                    urlopen(f"http://127.0.0.1:{server.server_port}/health", timeout=3)
+                self.assertEqual(caught.exception.code, 503)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=2)
 
 
 if __name__ == "__main__":
