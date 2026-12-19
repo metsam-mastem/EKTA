@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) · [SHEED-FORGE](projects/sheed-forge/README.md) · [inference shell Reference](docs/INFERENCE_SHELL/README.md)
 
 برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
 
@@ -32,6 +32,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 ## Offline, Online and Hybrid Runtime Modes
 
 برای معماری مستقل اجرای آفلاین، آنلاین و ترکیبی، ظرفیت سخت‌افزار، راه‌اندازی، همگام‌سازی، امنیت و آزمون‌های پذیرش به [EKTA Runtime Modes](docs/RUNTIME_MODES/README.md) مراجعه کنید. این بسته وضعیت قابلیت‌های موجود را از طرح‌های پیشنهادی و آزمون‌های اجرا‌نشده تفکیک می‌کند.
+
+## SHEED-FORGE — Geometry Build & Delivery Workbench
+
+برای معماری ساخت چندموتوره CAD/Mesh، قرارداد Manifest، کنترل کیفیت هندسه، اجرای محلی/ابری و اتصال اختیاری Agent/Flow به [SHEED-FORGE](projects/sheed-forge/README.md) مراجعه کنید. مرجع پلتفرم inference shell نیز در [Inference Shell Reference](docs/INFERENCE_SHELL/README.md) ثبت شده است.
 
 ## StickerForge — Sticker Production Studio
 
