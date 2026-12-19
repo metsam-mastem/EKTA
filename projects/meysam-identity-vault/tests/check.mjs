@@ -45,5 +45,29 @@ const run=await engine.run({id:'ci-smoke',name:'CI smoke',input:2,steps:[
 if(run.result!==5 || run.progress!==100 || run.state!=='SUCCEEDED') throw new Error('Workflow result/state mismatch');
 if(!events.some(event=>event.type==='step.completed') || !events.some(event=>event.type==='job.completed'))
   throw new Error('Workflow events were not emitted');
+if(events.at(-1).progress!==100) throw new Error('Final progress must be 100 percent');
+
+const unknown=chooseExecutionLane({type:'unregistered.task'});
+if(unknown.lane!==LANE.HUMAN || !unknown.requiresApproval)
+  throw new Error('Unknown tasks must require human review');
+
+let releaseStep;
+const waiting=new Promise(resolve=>{releaseStep=resolve;});
+const cancelEvents=[];
+const cancellable=createWorkflowEngine({onEvent:event=>cancelEvents.push(event)});
+const pending=cancellable.run({id:'cancel-smoke',input:0,steps:[
+  {id:'wait',run:async(_value,{signal})=>new Promise((resolve,reject)=>{
+    const onAbort=()=>reject(new Error('aborted'));
+    signal.addEventListener('abort',onAbort,{once:true});
+    waiting.then(resolve);
+  })}
+]});
+await Promise.resolve();
+if(!cancellable.cancel('cancel-smoke')) throw new Error('Active workflow could not be cancelled');
+releaseStep(1);
+try { await pending; throw new Error('Cancelled workflow unexpectedly succeeded'); }
+catch(error) { if(error.message==='Cancelled workflow unexpectedly succeeded') throw error; }
+if(!cancelEvents.some(event=>event.type==='job.cancelled'))
+  throw new Error('Cancellation event was not emitted');
 
 console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution and progress events');
