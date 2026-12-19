@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .engines import build_with_fontmake, run_fontbakery
+from .acquisition import acquire_github_source\nfrom .engines import build_with_fontmake, run_fontbakery\nfrom .rendering import rasterize_text\nfrom .shaping import shape_text
 
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
