@@ -27,7 +27,7 @@ This package starts the executable AI Platform runtime without creating a second
 - runtime/ekta_runtime/model_gateway.py: provider adapter protocol, explicit locality policy, capability filtering, deterministic provider ordering and bounded retryable fallback.
 - schemas/ai-platform-request.schema.json: request envelope contract.
 - tests/test_model_gateway.py: fake-adapter conformance and policy tests.
-- No provider SDK, credential handling, remote network call, persistent job queue or model download is included.
+- The OpenAI-compatible adapter uses an injected transport. `LocalInferenceAdapter` bridges the gateway to EKTA's existing loopback-only Ollama/llama.cpp inference service; it does not duplicate that HTTP client. No provider SDK, credential discovery, persistent job queue or model download is included.
 
 ## Locality and privacy invariants
 
