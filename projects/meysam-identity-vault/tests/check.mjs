@@ -13,7 +13,7 @@ const must=[
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
   'schemas/claim.schema.json',
-  'engine/README.md','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/indexeddb-journal.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -57,6 +57,22 @@ const workstationBudget=getExecutionBudget({memoryGiB:32,logicalCores:16,platfor
 if(!canRunLocalModel({budget:workstationBudget,modelInstalled:true,userOptIn:true,estimatedPeakMemoryGiB:1.5}))
   throw new Error('Explicitly enabled model should be allowed on a suitable workstation');
 
+const persisted=[];
+const fakeJournal={
+  async createJob(job){persisted.push({kind:'job',...job});},
+  async appendEvent(event){persisted.push({kind:'event',...event});},
+  async updateJob(id,patch){persisted.push({kind:'update',id,...patch});}
+};
+const durableEngine=createWorkflowEngine({journal:fakeJournal});
+const durableRun=await durableEngine.run({id:'journal-smoke',name:'Journal smoke',input:'private-input',steps:[
+  {id:'one',run:value=>value+'-processed'}
+]});
+if(durableRun.result!=='private-input-processed') throw new Error('Journal-backed workflow result mismatch');
+if(!persisted.some(item=>item.kind==='event' && item.type==='job.completed'))
+  throw new Error('Journal-backed workflow did not persist completion event');
+if(persisted.some(item=>JSON.stringify(item).includes('private-input')))
+  throw new Error('Workflow journal must not persist raw task input');
+
 const unknown=chooseExecutionLane({type:'unregistered.task'});
 if(unknown.lane!==LANE.HUMAN || !unknown.requiresApproval)
   throw new Error('Unknown tasks must require human review');
@@ -80,4 +96,4 @@ catch(error) { if(error.message==='Cancelled workflow unexpectedly succeeded') t
 if(!cancelEvents.some(event=>event.type==='job.cancelled'))
   throw new Error('Cancellation event was not emitted');
 
-console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution and progress events');
+console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution, journal persistence, device policy and progress events');
