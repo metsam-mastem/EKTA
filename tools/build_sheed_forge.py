@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from importlib.metadata import version
 import sys
 from pathlib import Path
 
@@ -116,12 +117,12 @@ def build_job(manifest: dict, output_root: Path) -> dict:
         "report_version": "1.0.0",
         "job_id": manifest["job_id"],
         "status": "PASS",
-        "engine": {"name": "build123d", "version": __import__("build123d").__version__},
+        "engine": {"name": "build123d", "version": version("build123d")},
         "geometry": {
             "model": geometry["model"],
             "units": "mm",
             "dimensions_mm": {"width": width, "depth": depth, "height": height},
-            "bounds_mm": [float(v) for v in bbox.min.to_tuple() + bbox.max.to_tuple()],
+            "bounds_mm": [float(bbox.min.X), float(bbox.min.Y), float(bbox.min.Z),\n                          float(bbox.max.X), float(bbox.max.Y), float(bbox.max.Z)],
             "volume_mm3": float(shape.volume),
             "solid_count": len(solids),
         },
