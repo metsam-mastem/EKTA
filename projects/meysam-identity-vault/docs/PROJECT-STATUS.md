@@ -9,14 +9,14 @@ Project owner approval boundary: production release, external account connection
 **Production readiness: not achieved**  
 **Current delivery branch: `feat/miv-network-profile-and-relationships` (PR #323, draft)**
 
-The 37% is a weighted engineering-scope estimate, not a claim that the product is 37% production-ready. It includes implemented work in open branches; it does not count unmerged code as released. The percentage must be recalculated when acceptance criteria or scope change.
+The 39% is a weighted engineering-scope estimate, not a claim that the product is 37% production-ready. It includes implemented work in open branches; it does not count unmerged code as released. The percentage must be recalculated when acceptance criteria or scope change.
 
 ## Weighted phase ledger
 
 | Phase | Weight | Current completion | Evidence / status |
 |---|---:|---:|---|
 | P0 — Product definition, architecture and safety boundaries | 10% | 90% | Architecture and security docs exist; production threat review remains |
-| P1 — Local execution engine and workflow foundation | 12% | 45% | Workflow runner and routing exist; durable journal is in PR #318, not production-integrated |
+| P1 — Local execution engine and workflow foundation | 12% | 45% | Workflow runner and routing exist; durable journal was merged in PR #318; browser persistence tests remain pending |
 | P2 — Identity/profile model and local persistence | 12% | 45% | Public schema, IndexedDB store and versioned integrity-checked backup/restore are in PR #323; migrations/encryption incomplete |
 | P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection implemented in PR #323 |
 | P4 — Relationship and activity domain | 12% | 45% | Connection/follow/block/post rules implemented; no server authorization or UI workflow yet |
@@ -34,7 +34,7 @@ Weighted total: **38.6% ≈ 39%**.
 |---|---|---|---|---|
 | MIV-001 | Dependency-light project shell and baseline architecture | P0 | Implemented, partially validated | Repo docs and checks |
 | MIV-002 | Deterministic workflow runner and task routing | P1 | Implemented | MIV CI smoke checks |
-| MIV-003 | Durable workflow journal and runtime hints | P1 | Draft PR #318 | CI pass exists for recorded head; browser persistence still pending |
+| MIV-003 | Durable workflow journal and runtime hints | P1 | Merged in PR #318 | CI pass exists for recorded head; browser persistence still pending |
 | MIV-004 | Public profile schema and safe projection | P2 | Implemented in PR #323 | Unit and schema checks |
 | MIV-005 | Local IndexedDB network repository | P2 | Implemented in PR #323 | Static checks; real browser test pending |
 | MIV-006 | Local directory search by MIV ID and handle | P3 | Implemented in PR #323 | Unit tests and privacy assertions |
@@ -53,8 +53,8 @@ Weighted total: **38.6% ≈ 39%**.
 
 ## Current pull requests
 
-- PR #318 — durable local journal and open-source integrations: draft; not merged.
-- PR #322 — earlier directory-only tranche: superseded by PR #323; do not merge both.
+- PR #318 — durable local journal and open-source integrations: merged; browser persistence QA remains pending.
+- PR #322 — earlier directory-only tranche: closed and superseded by PR #323; no duplicate merge.
 - PR #323 — current profile, directory, relationships and local UI tranche: draft; CI running/awaiting final result at last status check.
 
 ## Definition of done
