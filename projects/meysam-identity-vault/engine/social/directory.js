@@ -42,11 +42,12 @@ function searchableText(profile) {
 
 function scoreProfile(profile, query, normalizedQuery) {
   const handle = normalizeSearchText(profile.handle);
+  const queryHandle = normalizeHandle(query);
   const name = normalizeSearchText(profile.displayName);
   const id = String(profile.id).toLowerCase();
   if (id === query.toLowerCase()) return 1000;
-  if (handle === normalizedQuery.replace(/^@/, "")) return 950;
-  if (handle.startsWith(normalizedQuery.replace(/^@/, ""))) return 850;
+  if (handle === queryHandle) return 950;
+  if (handle.startsWith(queryHandle) && queryHandle) return 850;
   if (name === normalizedQuery) return 800;
   if (name.startsWith(normalizedQuery)) return 700;
   const haystack = searchableText(profile);
