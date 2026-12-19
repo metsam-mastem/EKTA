@@ -172,3 +172,42 @@ def test_registry_backed_planning_ignores_request_injected_candidates():
     assert result["selected_adapter_id"] is None
     assert "caller.injected" not in result["considered"]
     assert result["execution_started"] is False
+
+
+def test_execution_capability_catalog_is_schema_validated_and_descriptive():
+    from pathlib import Path
+    from ekta_runtime.jaryan_crx_registry import (
+        find_execution_capabilities,
+        load_execution_capability_catalog,
+    )
+
+    root = Path(__file__).parents[1]
+    catalog = load_execution_capability_catalog(
+        root / "execution-lab" / "execution-capabilities.json"
+    )
+    assert catalog["catalog_id"] == "EKTA-EXEC-CATALOG-0001"
+    atlas_inventory = find_execution_capabilities(catalog, "EKTA-CAP-0001")
+    assert len(atlas_inventory) == 1
+    assert atlas_inventory[0]["execution_mode"] == "read-only"
+    assert atlas_inventory[0]["verification"]["status"] == "NOT RUN"
+    assert find_execution_capabilities(catalog, "UNKNOWN-CAPABILITY") == []
+
+
+def test_execution_capability_catalog_rejects_invalid_document(tmp_path):
+    import json
+    from ekta_runtime.jaryan_crx_registry import load_execution_capability_catalog
+
+    catalog_path = tmp_path / "catalog.json"
+    schema_path = tmp_path / "schema.json"
+    catalog_path.write_text(json.dumps({"catalog_id": "bad", "entries": []}))
+    schema_path.write_text(json.dumps({
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": ["catalog_id", "entries"],
+        "properties": {
+            "catalog_id": {"type": "string", "pattern": "^GOOD$"},
+            "entries": {"type": "array", "minItems": 1},
+        },
+    }))
+    with pytest.raises(RegistryCatalogError, match="validation failed"):
+        load_execution_capability_catalog(catalog_path, schema_path)
