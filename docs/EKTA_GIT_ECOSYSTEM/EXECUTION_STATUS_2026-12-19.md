@@ -42,8 +42,11 @@ The backup scripts are now committed:
 - `tools/git-ecosystem/backup_repositories.sh`
 - `tools/git-ecosystem/verify_backup.sh`
 
-The new CI workflow was observed queued after commit:
-- [EKTA Git Ecosystem Tooling run](https://github.com/metsam-mastem/EKTA/actions/runs/50429523515)
+The new CI workflow completed successfully on the backup tooling + schema commit:
+- [EKTA Git Ecosystem Tooling — PASS](https://github.com/metsam-mastem/EKTA/actions/runs/50429523515)
+- Passed steps: shell syntax for both scripts, JSON Schema parsing, YAML parsing.
+
+A later documentation-only update triggered another workflow run; that newer run was queued at the last observation and does not invalidate the successful tooling validation above.
 
 No independent backup was created in this environment. The GitHub connector can inspect repository data and write text files, but it cannot materialize complete binary Git mirrors, LFS objects and bundles onto owner-controlled encrypted storage. The script must be run on an owner-controlled machine with Git, Git LFS, GitHub CLI, jq and sufficient read permissions. A separate encrypted copy and restore test are mandatory.
 
