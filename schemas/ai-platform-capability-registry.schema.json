@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/ai-platform-capability-registry.schema.json",
+  "title": "EKTA AI Platform Capability Registry",
+  "type": "object",
+  "required": ["registry_id", "version", "status", "authority", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "registry_id": {"type": "string", "pattern": "^EKTA-AIPEA-[A-Z0-9-]+$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"enum": ["PROPOSED", "RESEARCHED", "IMPLEMENTED", "VALIDATED"]},
+    "authority": {"type": "string", "minLength": 1},
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "domain", "name", "owner", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^aipea\\.[a-z0-9.-]+$"},
+          "domain": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "status": {"enum": ["EXISTS", "RESEARCHED", "PROPOSED", "IMPLEMENTED", "VALIDATED", "NOT RUN", "BLOCKED"]}
+        }
+      }
+    }
+  }
+}
