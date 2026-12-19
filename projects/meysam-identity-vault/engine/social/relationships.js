@@ -3,8 +3,6 @@ const ID_RE = /^miv:[a-z0-9][a-z0-9._:-]{2,127}$/i;
 function requireId(value, label) {
   if (!ID_RE.test(String(value || ""))) throw new TypeError(label + " must be a stable MIV id");
 }
-function pairKey(a, b) { return [a, b].sort().join("::"); }
-
 /** Pure relationship rules. Persistence and authorization belong to the caller/server. */
 export function createConnectionRequest({ id, from, to, createdAt = new Date().toISOString() }) {
   if (typeof id !== "string" || !id.trim()) throw new TypeError("connection id is required");
