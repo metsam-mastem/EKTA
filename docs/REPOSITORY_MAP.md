@@ -30,7 +30,8 @@ EKTA/
 ├── execution-lab/        # playbooks, checklists and workflows
 ├── workflows/            # knowledge intake and maintenance procedures
 ├── projects/             # project implementations and subsystem specifications
-│   └── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
+│   ├── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
+│   └── sheed-forge/      # Manifest-driven multi-engine geometry build, QA and artifact delivery
 ├── runtime/
 │   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
 │   └── web/               # Persian RTL browser workbench, including /eid
@@ -297,3 +298,12 @@ The initial coordinator does not execute models, adapters, external processes or
 
 - `projects/fontlab/` — local-first font engineering workbench: architecture, source registry, data model, offline synchronization policy, research register, build/test plan, roadmap and initial Python CLI.
 - `docs/TYPE_ATLAS/` remains the canonical typography knowledge atlas; `docs/TYPE_ATLAS/VAZIR_NEXT/` remains the flagship typeface design project.
+
+
+## SHEED-FORGE and inference shell reference
+
+- projects/sheed-forge/ — geometry workbench architecture, manifest contract, engine adapters, QA/security, implementation plan, source register and sample job.
+- schemas/sheed-forge-job.schema.json — versioned job manifest contract.
+- tools/validate_sheed_forge_manifest.py and tests/sheed_forge/ — manifest validation tooling and contract tests.
+- .github/workflows/sheed-forge-contract.yml — read-only CI contract validation; does not execute CAD builds or publish artifacts.
+- docs/INFERENCE_SHELL/ — external platform reference and H2H orchestration pattern derived from Hth.pdf and checked against official sources.
