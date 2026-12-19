@@ -77,3 +77,64 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(ValueError): probe.smoke("javascript")
 
 if __name__ == "__main__": unittest.main()
+
+
+class VaultImportTests(unittest.TestCase):
+    def test_rejects_traversal_paths(self):
+        from tools.polyglot_vault_import import ImportErrorSafe, safe_payload
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaises(ImportErrorSafe):
+                safe_payload(Path(temp), "../escape.bin")
+            with self.assertRaises(ImportErrorSafe):
+                safe_payload(Path(temp), r"..\\escape.bin")
+
+    def test_import_docs_verifies_payload_hash_before_vault_write(self):
+        from tools import polyglot_vault_import as importer
+        payload = b"offline manual snapshot"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "artifacts").mkdir()
+            (root / "artifacts" / "manual.bin").write_bytes(payload)
+            manifest = {"schema_version":"1.0.0", "profile":"docs", "created_utc":"2026-12-20T00:00:00Z",
+                "results":[{"id":"manual", "status":"DOWNLOADED", "sha256":digest,
+                "size_bytes":len(payload), "url":"https://doc.rust-lang.org/book/", "license":"CC-BY-SA-4.0"}]}
+            (root / "acquisition-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(importer, "import_one", return_value={"artifact_id":"sha256:"+"a"*64,"total_bytes":len(payload)}) as mocked:
+                result = importer.import_docs(Path(temp) / "vault", root, "test-provider")
+            self.assertEqual(len(result), 1)
+            mocked.assert_called_once()
+
+    def test_hash_mismatch_blocks_vault_write(self):
+        from tools import polyglot_vault_import as importer
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/"artifacts").mkdir()
+            (root/"artifacts"/"manual.bin").write_bytes(b"bad")
+            manifest={"schema_version":"1.0.0","profile":"docs","results":[{"id":"manual","status":"DOWNLOADED",
+                "sha256":"0"*64,"size_bytes":3,"url":"https://doc.rust-lang.org/book/","license":"CC-BY-SA-4.0"}]}
+            (root/"acquisition-manifest.json").write_text(json.dumps(manifest),encoding="utf-8")
+            with patch.object(importer, "import_one") as mocked:
+                with self.assertRaises(importer.ImportErrorSafe):
+                    importer.import_docs(Path(temp)/"vault",root,"test")
+                mocked.assert_not_called()
+
+    def test_import_sources_verifies_archive_and_preserves_license_review(self):
+        from tools import polyglot_vault_import as importer
+        payload = b"pinned repository tarball"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "repositories").mkdir()
+            (root / "repositories" / "pyo3.tar.gz").write_bytes(payload)
+            manifest = {"schema_version":"1.0.0", "results":[
+                {"id":"pyo3", "status":"DOWNLOADED", "archive":"repositories/pyo3.tar.gz",
+                 "bytes":len(payload), "sha256":digest, "html_url":"https://github.com/PyO3/pyo3",
+                 "commit":"a"*40, "license_spdx":"MIT OR Apache-2.0", "license_review":"REQUIRED"},
+                {"id":"large", "status":"SKIPPED_REPOSITORY_SIZE"}]}
+            (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(importer, "import_one", return_value={"artifact_id":"sha256:"+"b"*64,"total_bytes":len(payload)}) as mocked:
+                result = importer.import_sources(Path(temp) / "vault", root, "test-provider")
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]["license_review"], "REQUIRED")
+            mocked.assert_called_once()

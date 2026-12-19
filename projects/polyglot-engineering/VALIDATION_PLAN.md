@@ -59,3 +59,7 @@ CI trigger sequencing note: this documentation-only follow-up is separate from t
 - GitHub repositories: 17/20 downloaded, 17/17 SHA-256 verified; php-src, cpython and ggplot2 skipped by the configured size ceiling.
 - Redistribution license review for source snapshots remains REQUIRED.
 - Offline readiness on Linux ARM64, Android/Termux, Windows and macOS remains NOT RUN.
+
+## Offline Vault integration tests
+
+The Polyglot Vault Import Adapter adds regression coverage for path traversal rejection, documentation hash verification, source-archive hash verification, and preservation of the REVIEW_REQUIRED license state. The adapter requires an already initialized, verified Offline Vault and never extracts source archives.

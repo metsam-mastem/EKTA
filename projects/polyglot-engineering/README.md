@@ -21,6 +21,7 @@ Provide a reproducible engineering environment for Rust, Go, R, Python and PHP w
 | Source Acquisition | Pinned GitHub source snapshots | Existing SOURCE/scripts/source_fetcher.py |
 | Artifact Storage | Verified immutable local storage and provenance | Existing tools/offline_vault.py |
 | Repository Analysis | Existing inventory and architecture maps | Existing tools/repo_intelligence.py |
+| Vault Import Adapter | SHA-256 verified transfer into the canonical offline vault | tools/polyglot_vault_import.py |
 
 ## Language responsibilities
 
@@ -60,9 +61,15 @@ python tools/polyglot_acquire.py --output build/polyglot-docs --profile docs --d
 python tools/polyglot_acquire.py --output build/polyglot-docs --profile docs --max-total-mb 100
 python SOURCE/scripts/source_fetcher.py --registry projects/polyglot-engineering/catalog/github-repositories.json --profile all --max-repos 20 --max-total-mb 2048 --max-repo-mb 500 --output build/polyglot-sources
 python -m unittest discover -s tests -v
+
+# Initialize an empty vault once, then import verified acquisition payloads
+python tools/offline_vault.py init --vault .local/polyglot-vault
+python projects/polyglot-engineering/tools/polyglot_vault_import.py --vault .local/polyglot-vault --docs-root build/polyglot-docs --sources-root build/polyglot-sources
+python tools/offline_vault.py verify --vault .local/polyglot-vault
+python tools/offline_vault.py backup --vault .local/polyglot-vault --output build/polyglot-vault.tar
 ~~~
 
-After acquisition, verified bytes can be imported into the existing vault using python tools/offline_vault.py import. The vault remains the canonical immutable storage layer.
+The vault import adapter verifies every manifest SHA-256 and size before import. The existing vault remains the canonical immutable storage layer; source archives are stored as opaque bytes, and license records remain LOCAL_ONLY / REVIEW_REQUIRED.
 
 ## Acquisition constraints
 

@@ -20,6 +20,8 @@ Polyglot Project Descriptor + CLI
         |        +--> size limits, redirect checks, SHA-256
         |        +--> inert staging; no extraction or execution
         |
+        +--> Vault Import Adapter (hash/size verification; no archive extraction)
+        |
         +--> Existing Offline Vault (immutable storage)
         |
         +--> Existing EKTA evidence / validation contracts
@@ -54,3 +56,8 @@ A profile is VALIDATED_OFFLINE only when toolchain binaries and exact versions a
 ## Known constraints
 
 GitHub-hosted Actions runners are connected cloud machines. They can acquire and package files, but they do not prove that the local EKTA device can execute them offline. The downloaded artifact must be transferred to the target device and tested with network access disabled.
+
+
+## Offline Vault integration
+
+The Polyglot Vault Import Adapter reads the two acquisition manifests, rejects unsafe relative paths and symlinks, verifies each payload's exact byte count and SHA-256, then calls the existing EKTA Offline Vault import API. It does not initialize, overwrite, extract or execute anything in the vault. Vault records remain LOCAL_ONLY and REVIEW_REQUIRED until a separate license review is completed.
