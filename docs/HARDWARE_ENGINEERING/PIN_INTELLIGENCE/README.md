@@ -37,6 +37,8 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 - [Core PCB layout specification](CORE_PCB_LAYOUT.md)
 - [Dual-controller interface board](INTERFACE_BOARD_DESIGN.md)
 - [Build and test gates](BUILD_AND_TEST_PLAN.md)
+- [Mechanical and assembly plan](MECHANICAL_ASSEMBLY.md)
+- [Revision A release checklist](REV_A_RELEASE_CHECKLIST.md)
 - [Open-source research register](OPEN_SOURCE_RESEARCH.md)
 - [Bare-chip C SDK firmware](firmware/rp2040_c/README.md)
 
