@@ -10,7 +10,7 @@ function stablePayload(records) {
   return { format: FORMAT, version: VERSION, records: ordered };
 }
 async function sha256(value, cryptoImpl) {
-  if (!cryptoImpl?.subtle?.digest || !cryptoImpl?.getRandomValues) throw new Error("WebCrypto is required for backup integrity checks");
+  if (!cryptoImpl?.subtle?.digest) throw new Error("WebCrypto is required for backup integrity checks");
   const bytes = new TextEncoder().encode(value);
   const digest = await cryptoImpl.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
@@ -25,7 +25,10 @@ async function readAll(store, name, maximum) {
     afterId = page.at(-1)?.id;
     if (!afterId) break;
   }
-  if (output.length >= maximum) throw new Error("Backup record limit exceeded for " + name);
+  if (output.length >= maximum) {
+    const extra = await store.list(name, { limit: 1, afterId: output.at(-1)?.id });
+    if (extra.length) throw new Error("Backup record limit exceeded for " + name);
+  }
   return output;
 }
 
