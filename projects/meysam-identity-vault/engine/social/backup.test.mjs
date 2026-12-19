@@ -41,6 +41,10 @@ assert.equal(restored.profiles, 1);
 assert.equal(target.data.profiles[0].handle, "meysam.dev");
 assert.equal(target.data.posts[0].visibility, "private");
 
+const timestampTampered = structuredClone(backup);
+timestampTampered.createdAt = "2026-12-20T00:00:00.000Z";
+await assert.rejects(() => restoreNetworkBackup(memoryStore(), timestampTampered, { cryptoImpl: webcrypto }), /integrity/);
+
 const tampered = structuredClone(backup);
 tampered.records.profiles[0].displayName = "Changed";
 await assert.rejects(() => restoreNetworkBackup(memoryStore(), tampered, { cryptoImpl: webcrypto }), /integrity/);
