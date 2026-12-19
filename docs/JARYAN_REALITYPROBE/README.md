@@ -27,7 +27,7 @@ EKTA remains the canonical knowledge repository. RealityProbe's product identity
 
 - [Requirements and acceptance](02_REQUIREMENTS_AND_ACCEPTANCE.md)
 - [Architecture and component contracts](03_ARCHITECTURE.md)
-- [Claim and evidence data model](04_DATA_MODEL.md)
+- [Assessment request, observations and canonical traceability](04_DATA_MODEL.md)
 - [Verification protocol and verdict semantics](05_VERIFICATION_PROTOCOL.md)
 - [Security and trust model](06_SECURITY_MODEL.md)
 - [Historical decision and provenance record](07_HISTORY_AND_PROVENANCE.md)
@@ -51,7 +51,7 @@ Use the repository evidence statuses and RealityProbe verdicts distinctly. A che
 
 ## Initial MVP boundary
 
-The 0.1.0 reference implementation accepts a JSON claim manifest, performs bounded filesystem and Git observations, records evidence digests, and emits a JSON verdict. It does not execute arbitrary user-supplied commands, scan remote repositories, call an LLM, inspect hardware, or claim production readiness.
+The 0.1.0 reference implementation accepts a run-scoped assessment request, performs bounded filesystem and Git observations, records observation digests, and emits a JSON verdict. It does not create canonical EKTA Claim or Evidence records. It does not execute arbitrary user-supplied commands, scan remote repositories, call an LLM, inspect hardware, or claim production readiness.
 
 ## Integration
 
