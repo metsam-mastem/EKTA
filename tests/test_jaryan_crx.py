@@ -155,3 +155,20 @@ def test_registry_loader_rejects_missing_file(tmp_path):
 
     with pytest.raises(RegistryCatalogError, match="cannot load plugin registry"):
         load_plugin_registry(tmp_path / "missing.yml")
+
+
+def test_registry_backed_planning_ignores_request_injected_candidates():
+    from pathlib import Path
+    from ekta_runtime.jaryan_crx import build_plan_from_registry
+
+    registry_path = Path(__file__).parents[1] / "orchestration" / "plugins.yml"
+    result = build_plan_from_registry({
+        "request_id": "registry-backed-001",
+        "capability": "INSPECT",
+        "candidates": [candidate("caller.injected")],
+        "required_permissions": [],
+    }, registry_path)
+    assert result["status"] == "blocked"
+    assert result["selected_adapter_id"] is None
+    assert "caller.injected" not in result["considered"]
+    assert result["execution_started"] is False
