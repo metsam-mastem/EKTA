@@ -28,7 +28,7 @@ class RepositoryIntelligenceDocumentationTests(unittest.TestCase):
                 self.assertTrue((DOCS / relative).is_file())
 
     def test_local_markdown_links_resolve(self):
-        pattern = re.compile(r"!??\[[^\]]*\]\(([^)]+)\)")
+        pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
         markdown_files = list(DOCS.glob("*.md")) + [
             ROOT / "docs" / "REPOSITORY_INTELLIGENCE.md",
             ROOT / "docs" / "EKTA_GIT_ECOSYSTEM" / "README.md",
