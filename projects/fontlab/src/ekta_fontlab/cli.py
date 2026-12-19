@@ -187,12 +187,20 @@ def validate_source_manifest(path: Path) -> dict[str, Any]:
         state = source.get("license_state")
         if not isinstance(state, str) or state not in LICENSE_STATES:
             errors.append(f"{prefix}.license_state is invalid")
-        if not source.get("pinned_revision"):
+        revision = source.get("pinned_revision")
+        if not revision:
             warnings.append(f"{sid or prefix}: no immutable revision pinned")
+        elif not isinstance(revision, str) or len(revision) != 40 or any(ch not in "0123456789abcdef" for ch in revision):
+            errors.append(f"{sid or prefix}: pinned_revision must be a full lowercase 40-character commit SHA")
+        evidence = source.get("license_evidence")
+        if state == "VERIFIED_OPEN":
+            parsed_evidence = urlparse(evidence) if isinstance(evidence, str) else None
+            if not parsed_evidence or parsed_evidence.scheme != "https" or not parsed_evidence.netloc:
+                errors.append(f"{sid or prefix}: verified-open requires an HTTPS license_evidence URL")
+        elif evidence is not None and not isinstance(evidence, str):
+            errors.append(f"{sid or prefix}: license_evidence must be a string or null")
         if state != "VERIFIED_OPEN":
             warnings.append(f"{sid or prefix}: license is not verified open")
-        if state == "VERIFIED_OPEN" and not source.get("license_evidence"):
-            errors.append(f"{sid or prefix}: verified-open requires license_evidence")
     return {
         "valid": not errors, "source_count": len(sources),
         "pinned_count": sum(bool(s.get("pinned_revision")) for s in sources if isinstance(s, dict)),
