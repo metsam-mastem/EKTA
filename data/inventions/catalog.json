@@ -433,7 +433,7 @@
       "evidence_state": "UNVERIFIED_LEADS",
       "source_urls": [],
       "related_ekta_paths": [
-        "docs/DECISION_LAB/",
+        "decision-lab/",
         "docs/EKTA_EXECUTION_ENVIRONMENT/",
         "docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/"
       ],
@@ -461,8 +461,8 @@
       "evidence_state": "UNVERIFIED_LEADS",
       "source_urls": [],
       "related_ekta_paths": [
-        "docs/SOFTWARE_ENGINEERING_ATLAS/",
-        "docs/DECISION_LAB/"
+        "docs/ENGINEERING_TERMINOLOGY.md",
+        "decision-lab/"
       ],
       "related_ids": [],
       "risks": [
@@ -541,7 +541,7 @@
       "source_urls": [],
       "related_ekta_paths": [
         "docs/INVENTION_FACTORY/",
-        "docs/EXECUTION_LAB/",
+        "execution-lab/",
         "docs/COMPUTATIONAL_ENGINEERING_ATLAS/",
         "docs/EKTA_STUDIO/"
       ],
