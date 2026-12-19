@@ -58,13 +58,17 @@ def load_claim(path: Path) -> dict[str, Any]:
 
 def evidence_record(claim_id: str, source: str, method: str, payload: Any) -> dict[str, Any]:
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    collected_at = utc_now()
+    digest = hashlib.sha256(raw).hexdigest()
+    evidence_id = "EV-" + hashlib.sha256(
+        (claim_id + source + method + digest + collected_at).encode()
+    ).hexdigest()[:16]
     return {
-        "evidence_id": "EV-" + hashlib.sha256((claim_id + source + method).encode()).hexdigest()[:12],
-        "claim_id": claim_id, "source": source, "method": method, "collected_at": utc_now(),
-        "sha256": hashlib.sha256(raw).hexdigest(), "tool": "JARYAN RealityProbe",
+        "evidence_id": evidence_id,
+        "claim_id": claim_id, "source": source, "method": method, "collected_at": collected_at,
+        "sha256": digest, "tool": "JARYAN RealityProbe",
         "tool_version": VERSION, "payload": payload,
     }
-
 
 def within_root(root: Path, candidate: Path) -> bool:
     try:
