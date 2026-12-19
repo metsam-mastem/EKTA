@@ -66,16 +66,18 @@ export function searchProfiles(profiles, query, options = {}) {
   const normalized = normalizeSearchText(raw);
   if (!normalized) return [];
   const limit = Math.max(1, Math.min(Number(options.limit) || 20, 100));
-  const includeOwnPrivate = options.viewerRole === "owner";
   const results = [];
   const seen = new Set();
 
   for (const profile of profiles || []) {
-    if (!profile || seen.has(profile.id)) continue;
-    seen.add(profile.id);
-    if (profile.visibility !== "public" && !(includeOwnPrivate && profile.isOwnProfile === true)) continue;
-    const score = scoreProfile(profile, raw, normalized);
-    if (score > 0) results.push({ profile, score });
+    if (!profile || profile.visibility !== "public") continue;
+    const validation = validatePublicProfile(profile);
+    if (!validation.valid) continue;
+    const safeProfile = buildPublicDirectoryRecord(profile);
+    if (seen.has(safeProfile.id)) continue;
+    seen.add(safeProfile.id);
+    const score = scoreProfile(safeProfile, raw, normalized);
+    if (score > 0) results.push({ profile: safeProfile, score });
   }
 
   return results
