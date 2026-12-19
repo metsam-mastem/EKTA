@@ -1,0 +1,36 @@
+name: ASEA Record Validation
+
+on:
+  push:
+    paths:
+      - "schemas/asea/**"
+      - "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/examples/**"
+      - "tools/asea/**"
+      - "tests/test_asea_records.py"
+      - ".github/workflows/asea-validation.yml"
+  pull_request:
+    paths:
+      - "schemas/asea/**"
+      - "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/examples/**"
+      - "tools/asea/**"
+      - "tests/test_asea_records.py"
+      - ".github/workflows/asea-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-asea:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install JSON Schema validator
+        run: python -m pip install "jsonschema>=4.22,<5.0"
+      - name: Validate ASEA records
+        run: python tools/asea/validate_records.py
+      - name: Run ASEA unit tests
+        run: python -m unittest tests.test_asea_records -v
