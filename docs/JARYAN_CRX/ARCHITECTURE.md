@@ -7,7 +7,7 @@
 
 ## Components
 1. **Request Intake:** accepts a capability ID, constraints, required permissions, platform and offline requirement.
-2. **Registry Discovery:** reads canonical plugin and execution capability registries. It must not infer trust or availability from a name alone.
+2. **Registry Discovery:** reads canonical plugin and execution capability registries as separate data sources. Plugin records are normalized into ECCS candidates; execution capability records remain descriptive and retain their verification/approval metadata. It must not infer trust or availability from a name alone.
 3. **Normalizer:** maps canonical records into the ECCS candidate shape without mutating source records.
 4. **ECCS Resolver:** calls `resolve_fallback` for deterministic, deny-by-default selection.
 5. **Plan Envelope:** emits a revision-bound plan with selected adapter, rejected candidates and explicit `execution_started=false`.
