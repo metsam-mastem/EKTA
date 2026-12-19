@@ -10,7 +10,13 @@ let ownId = null;
 let cachedProfiles = [];
 
 function stableId() {
-  return "miv:" + (globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36));
+  if (globalThis.crypto?.randomUUID) return "miv:" + globalThis.crypto.randomUUID();
+  if (globalThis.crypto?.getRandomValues) {
+    const bytes = new Uint8Array(16);
+    globalThis.crypto.getRandomValues(bytes);
+    return "miv:" + Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+  }
+  throw new Error("این مرورگر مولد شناسهٔ امن ندارد.");
 }
 function normalizeProfileInput() {
   const handle = $("#handle").value.trim().replace(/^@/, "").toLowerCase();
@@ -57,6 +63,17 @@ function renderProfiles(items) {
 }
 async function refresh() {
   const all = await store.list("profiles", { limit: 500 });
+  const own = all.find(profile => profile.isOwnProfile === true);
+  if (own) {
+    ownId = own.id;
+    $("#displayName").value = own.displayName || "";
+    $("#handle").value = own.handle || "";
+    $("#headline").value = own.headline || "";
+    $("#summary").value = own.summary || "";
+    $("#skills").value = (own.skills || []).join(", ");
+    $("#isPublic").checked = own.visibility === "public";
+    status.textContent = "نمایهٔ ذخیره‌شده بارگذاری شد.";
+  }
   cachedProfiles = all.filter(profile => profile.visibility === "public" && profile.isOwnProfile !== true);
 }
 function runSearch() {
@@ -81,7 +98,7 @@ async function saveProfile(event) {
 async function exportProfile() {
   if (!ownId) { status.textContent = "ابتدا نمایه را ذخیره کن."; return; }
   const profile = await store.get("profiles", ownId);
-  const payload = JSON.stringify({ format: "miv-public-profile", version: 1, profile }, null, 2);
+  const payload = JSON.stringify({ format: "miv-profile-bundle", version: 1, profile }, null, 2);
   const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url;
@@ -91,10 +108,17 @@ async function exportProfile() {
 }
 async function importProfiles(file) {
   const parsed = JSON.parse(await file.text());
-  const incoming = parsed.format === "miv-public-profile" ? [parsed.profile] : parsed.format === "miv-directory" && Array.isArray(parsed.profiles) ? parsed.profiles : [];
+  const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format) ? [parsed.profile] : parsed.format === "miv-directory" && Array.isArray(parsed.profiles) ? parsed.profiles : [];
   if (!incoming.length) throw new Error("ساختار فایل MIV شناخته نشد.");
   let imported = 0;
   for (const item of incoming) {
+    if (parsed.format === "miv-profile-bundle") {
+      if (!item || typeof item.id !== "string" || !item.id.startsWith("miv:")) continue;
+      await store.put("profiles", { ...item, isOwnProfile: true });
+      ownId = item.id;
+      imported += 1;
+      continue;
+    }
     if (item.visibility !== "public") continue;
     const publicRecord = buildPublicDirectoryRecord(item);
     await store.put("profiles", publicRecord);
