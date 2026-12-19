@@ -45,6 +45,8 @@ export async function restoreNetworkBackup(store, backup, { cryptoImpl = globalT
   if (backup.checksumAlgorithm !== "SHA-256" || typeof backup.checksum !== "string") throw new TypeError("Backup checksum metadata is missing");
   const records = backup.records;
   if (!records || typeof records !== "object" || Array.isArray(records)) throw new TypeError("Backup records are invalid");
+  const extraStores = Object.keys(records).filter(name => !NETWORK_STORES.includes(name));
+  if (extraStores.length) throw new TypeError("Unknown backup stores: " + extraStores.join(", "));
   const normalized = {};
   for (const name of NETWORK_STORES) {
     const items = records[name];
