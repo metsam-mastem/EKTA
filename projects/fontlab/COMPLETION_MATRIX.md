@@ -1,30 +1,42 @@
 # FontLab Completion Matrix
 
-**Rule:** completion is evidence-based. This matrix intentionally distinguishes a documented plan from a working and validated feature.
+**Rule:** maturity is evidence-based. A written plan is not a working feature.
 
-| Capability | Current maturity | Evidence required for completion |
+| Capability | Current maturity | Evidence / remaining work |
 |---|---|---|
-| Product scope and architecture | IMPLEMENTED | Reviewed architecture and handoff docs |
+| Product scope, architecture and handoff | IMPLEMENTED | Versioned documents and session archive |
 | Repository placement and navigation | IMPLEMENTED | Main README and atlas links |
-| Source register and offline policy | IMPLEMENTED | Versioned manifest and policy |
-| Local file inventory | IMPLEMENTED; hardening in progress | Unit and CLI tests on supported OS |
-| SHA-256 provenance | IMPLEMENTED | Known digest test and report |
-| SQLite index | IMPLEMENTED; schema expansion | Round-trip, migration and idempotence tests |
-| Font metadata | IMPLEMENTED via optional FontTools | Real licensed fixtures and malformed-file tests |
-| Upstream source sync | PLANNED | Pinned sync, checksum and license gates |
-| FontForge adapter | PLANNED | Version probe, import/export test and isolated execution |
+| Source catalog | IMPLEMENTED | YAML human-readable catalog and JSON machine-readable registry |
+| Source registry validation | IMPLEMENTED | CLI validates schema essentials, duplicate IDs, HTTPS, license state and evidence |
+| Immutable upstream pinning | NOT COMPLETE | Registry entries remain unpinned; pin reviewed versions |
+| License approval | NOT COMPLETE | All source entries remain UNREVIEWED; collect evidence |
+| Local file inventory | IMPLEMENTED | Single file/directory, extension filter, symlink avoidance |
+| SHA-256 provenance | IMPLEMENTED | Streaming hash and automated test defined |
+| Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
+| SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
+| Source acquisition/sync | PLANNED | Pinned downloads, archive safety and checksum verification |
+| FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
 | fontmake/ufo2ft adapter | PLANNED | Reproducible build fixture |
-| HarfBuzz shaping | PLANNED | Script-specific shaping corpus |
-| FreeType rasterization | PLANNED | Golden render and cross-platform checks |
+| HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
+| FreeType rasterization | PLANNED | Golden render tests |
 | FontBakery QA | PLANNED | Reproducible reports and policy |
 | Unicode/bidi integration | PLANNED | ICU/FriBidi test matrix |
-| Graphical UI/local API | PLANNED | Offline workflow and accessibility tests |
-| Basic AI assistance | PLANNED | Evidence-grounded output and permission checks |
-| Offline portable bundle | PLANNED | Clean-machine installation and smoke tests |
-| Vazir Next font artifacts | NOT IMPLEMENTED | Glyph source, build, QA, license and release evidence |
+| Local API / graphical UI | PLANNED | Offline workflow and accessibility tests |
+| Basic AI assistance | PLANNED | Evidence-grounded, optional, permission-limited |
+| Portable offline bundle | PLANNED | Clean-machine installation and smoke tests |
+| Vazir Next production artifacts | NOT IMPLEMENTED | Glyph source, build, QA, rights review and release evidence |
+
+## Release gates
+
+- **G0 Documentation:** complete.
+- **G1 Core CLI:** code implemented; automated execution evidence pending.
+- **G2 Source governance:** validator implemented; upstream pinning and license review pending.
+- **G3 Engine adapters:** not complete.
+- **G4 Multiscript QA:** not complete.
+- **G5 Local UI/API:** not complete.
+- **G6 Portable offline bundle:** not complete.
+- **G7 Production release:** not complete.
 
 ## Exit condition
 
-FontLab can be called operationally independent when a contributor can install it from repository instructions, inventory local fonts, inspect provenance, run tests, reproduce outputs, understand all safety constraints and continue work from the roadmap without chat history.
-
-The complete long-term product is not considered finished until all required gates are validated. This is a staged engineering product; no document can substitute for missing engines, UI or test evidence.
+FontLab can be called operationally independent only when installation, local inventory, source validation, reproducible tests and recovery instructions work from repository files alone. The broader product is not complete until all required gates have evidence. Do not equate this foundation with a finished multilingual font editor.
