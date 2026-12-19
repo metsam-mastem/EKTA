@@ -174,6 +174,16 @@ class SafePathTests(unittest.TestCase):
             )
             self.assertEqual(response.status_code, 403)
 
+    def test_missing_origin_cannot_issue_approval_ticket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            response = TestClient(module.app).post(
+                "/api/approvals/issue",
+                headers={"Authorization": "Bearer test-token"},
+                json={"operation": "delete", "path": str(workspace / "notes.txt")},
+            )
+            self.assertEqual(response.status_code, 403)
+
     def test_http_write_without_ticket_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             module, workspace, _ = self.load_module(Path(tmp))
