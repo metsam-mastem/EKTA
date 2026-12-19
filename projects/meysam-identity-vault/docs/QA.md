@@ -26,5 +26,8 @@ This repository commit contains documentation and a UI scaffold. It does not cla
 - PWA cache behavior needs device/browser testing; do not cache private endpoints.
 - The original V1 HTML is retained separately; the V2 redesign does not yet reproduce every V1 cinematic scene.
 
+## Automated checks
+A zero-dependency Node smoke checker is provided at `tests/check.mjs`; run `npm run check` from this project directory. It verifies required files, JavaScript syntax, JSON parsing, the owner manifest link and exclusion of `/api/` paths from the owner shell cache. It does not replace browser, accessibility, auth or device testing. Execution in CI is still required.
+
 ## Defect workflow
 Report exact device/browser, steps, expected result, actual result, screenshot/console output and whether issue reproduces offline. Fix → regression test → record evidence. Do not mark PASS based only on static inspection.
