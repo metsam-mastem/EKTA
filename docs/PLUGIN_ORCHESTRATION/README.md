@@ -108,6 +108,20 @@ Future endpoints for jobs, approvals, events and evidence require separate secur
 
 Do not replace orchestration/WORKSTREAMS.yml, existing PR governance, or the current EKTA Studio adapter contract. This plugin control plane references and extends those systems through explicit versioned contracts.
 
+## 14. JARYAN Plugin Autopilot expansion
+
+The selected capability families are now mapped into the existing control plane without creating a parallel registry:
+
+- [JARYAN Autopilot architecture](JARYAN_AUTOPILOT_ARCHITECTURE.md)
+- [Capability catalog](JARYAN_CAPABILITY_CATALOG.yml)
+- [Integration matrix](INTEGRATION_MATRIX.md)
+- [Adapter contract](ADAPTER_CONTRACT.md)
+- [Execution roadmap](EXECUTION_ROADMAP.md)
+
+The catalog records installed skills and capability families as `skill_guidance` / `manual_handoff` until a real adapter is implemented and validated. It does not claim that a skill name is an executable API. Execution remains deny-by-default and requires the canonical manifest/workflow schemas, adapter health, exact version pinning, and an external policy grant.
+
+The initial Termux Bridge hardening work is tracked in the separate implementation branch. The bridge is a restricted filesystem adapter, not an unrestricted phone shell.
+
 ## 13. Machine-readable workflow contract
 
 Workflow payloads can be validated against `schemas/plugin-workflow.schema.json`. This schema validates structure and basic references; the runtime planner separately validates dependency existence, cycle freedom, plugin status and capability policy. Schema validity does not authorize execution.
