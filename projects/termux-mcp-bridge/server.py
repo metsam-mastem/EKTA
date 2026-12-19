@@ -67,8 +67,8 @@ MAX_TEXT_BYTES = 1_000_000
 MAX_UPLOAD_BYTES = 8_000_000
 MAX_RESULTS = 300
 ALLOWED_ORIGINS = {
-    "http://127.0.0.1:8765",
-    "http://localhost:8765",
+    f"http://127.0.0.1:{PORT}",
+    f"http://localhost:{PORT}",
 }
 ALLOWED_ORIGINS.update(
     origin.strip().rstrip("/")
