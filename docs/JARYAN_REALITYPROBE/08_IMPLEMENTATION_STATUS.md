@@ -25,12 +25,12 @@ The current branch adds:
 | Feature branch created | PASS | `feat/jaryan-realityprobe-v0.1.0` |
 | Specification files authored | IMPLEMENTED | Files committed to feature branch; see commit record in handoff |
 | Reference MVP source authored | IMPLEMENTED | `tools/realityprobe/` |
-| Automated tests executed | NOT RUN | No test runner executed against the remote branch in this task |
+| Python syntax check | PASS | Exact authored CLI source was compiled in an isolated Python 3 runtime after retrieval; SHA `819235e1babde2251c2631df776073e504b4072e` |\n| Focused logic smoke checks | PASS | 6/6 checks: aggregation, manifest validation, filesystem evidence and non-Git partial verdict; executed against the retrieved source logic |\n| Repository unittest suite | NOT RUN | `python -m unittest discover -s tools/realityprobe/tests -v` has not been run against a checkout of this branch |
 | CI workflow executed | NOT RUN | No CI result retrieved |
 | Security review | NOT RUN | Threat model documented; independent review pending |
 | Integration with EKTA runtime | NOT RUN | Adapter contracts documented; no runtime wiring claimed |
 | Integration with JARYAN runtime | NOT RUN | Adapter contracts documented; no runtime wiring claimed |
-| PR merge | NOT AUTHORIZED | Owner approval required |
+| PR creation | NOT REQUESTED | Branch remains available for review; no PR opened |\n| PR merge | NOT AUTHORIZED | Owner approval required |
 
 ## Release gate
 
@@ -51,3 +51,4 @@ Do not label the subsystem VALIDATED or production-ready until:
 5. Add EKTA VES and CI adapters.
 6. Add JARYAN Agent Engine adapter with independent reviewer identity.
 7. Add hardware probe interface only after instrument permissions and safety model are defined.
+\n\n## Latest implementation references\n\n- Feature branch: `feat/jaryan-realityprobe-v0.1.0`\n- Latest inspected CLI blob: `819235e1babde2251c2631df776073e504b4072e`\n- Main branch remains unchanged.\n- Validation is limited to the exact source logic and focused smoke checks described above; full repository tests, CI and independent security review remain NOT RUN.\n
