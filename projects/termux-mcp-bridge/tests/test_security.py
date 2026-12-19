@@ -197,6 +197,56 @@ class SafePathTests(unittest.TestCase):
             self.assertFalse(target.exists())
 
 
+    def test_http_copy_and_move_require_scoped_dashboard_tickets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            client = TestClient(module.app)
+            headers = {
+                "Authorization": "Bearer test-token",
+                "Origin": "http://127.0.0.1:8765",
+            }
+            source = workspace / "source.txt"
+            copied = workspace / "copied.txt"
+            moved = workspace / "moved.txt"
+            source.write_text("payload")
+            blocked = client.post(
+                "/api/copy",
+                headers=headers,
+                json={"source": str(source), "destination": str(copied)},
+            )
+            self.assertEqual(blocked.status_code, 400)
+            self.assertFalse(copied.exists())
+
+            issued = client.post(
+                "/api/approvals/issue",
+                headers=headers,
+                json={"operation": "copy", "source": str(source), "destination": str(copied)},
+            )
+            self.assertEqual(issued.status_code, 200)
+            copied_response = client.post(
+                "/api/copy",
+                headers=headers,
+                json={"source": str(source), "destination": str(copied), "approval_id": issued.json()["approval_id"]},
+            )
+            self.assertEqual(copied_response.status_code, 200)
+            self.assertEqual(copied.read_text(), "payload")
+
+            issued_move = client.post(
+                "/api/approvals/issue",
+                headers=headers,
+                json={"operation": "move", "source": str(source), "destination": str(moved)},
+            )
+            self.assertEqual(issued_move.status_code, 200)
+            moved_response = client.post(
+                "/api/move",
+                headers=headers,
+                json={"source": str(source), "destination": str(moved), "approval_id": issued_move.json()["approval_id"]},
+            )
+            self.assertEqual(moved_response.status_code, 200)
+            self.assertFalse(source.exists())
+            self.assertEqual(moved.read_text(), "payload")
+
+
     def test_http_write_consumes_dashboard_ticket_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             module, workspace, _ = self.load_module(Path(tmp))
