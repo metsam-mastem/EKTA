@@ -9,7 +9,7 @@
     "claim",
     "scope",
     "checks",
-    "evidence",
+    "observations",
     "verdict",
     "limitations"
   ],
@@ -63,12 +63,6 @@
         }
       }
     },
-    "evidence": {
-      "type": "array",
-      "items": {
-        "$ref": "realityprobe-evidence.schema.json"
-      }
-    },
     "verdict": {
       "enum": [
         "VERIFIED",
@@ -84,7 +78,14 @@
       "items": {
         "type": "string"
       }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "realityprobe-observation.schema.json"
+      }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Run-scoped assessment report. Observations are transient and are not canonical EKTA evidence records."
 }
