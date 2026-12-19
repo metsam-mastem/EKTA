@@ -17,6 +17,7 @@ from .engines import build_with_fontmake, run_fontbakery, run_fontforge
 from .rendering import rasterize_text
 from .shaping import shape_text
 from .server import serve
+from .text_audit import audit_text
 
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
@@ -252,6 +253,9 @@ def build_parser() -> argparse.ArgumentParser:
     bundle.add_argument("--project-dir", type=Path, default=Path.cwd())
     bundle.add_argument("--output", type=Path, required=True)
     bundle.add_argument("--timeout", type=int, default=1800)
+    audit = sub.add_parser("text-audit", help="Inspect Unicode, script hints and bidi classes")
+    audit.add_argument("text")
+    audit.add_argument("--output", type=Path)
     return parser
 
 
@@ -294,6 +298,19 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["success"] else 2
+    if args.command == "text-audit":
+        try:
+            result = audit_text(args.text)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        rendered = json.dumps(result, ensure_ascii=False, indent=2)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered + "\\n", encoding="utf-8")
+        else:
+            print(rendered)
+        return 0
     if args.command == "bundle":
         try:
             result = create_offline_bundle(args.project_dir, args.output, args.timeout)
