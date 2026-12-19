@@ -62,7 +62,7 @@ def _walk_structured(
     if isinstance(value, dict):
         for key, child in value.items():
             key_text = str(key).casefold()
-            if key_text in {"id", "manifest_id", "map_id", "model_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+            if key_text in {"id", "manifest_id", "map_id", "model_id", "atlas_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 if "EXAMPLE" in child:
                     registrations.add(child)
                 else:
