@@ -1,0 +1,317 @@
+name: EMEW Android CI/CD
+
+on:
+  pull_request:
+    paths:
+      - "projects/emew-android-workstation/**"
+      - "docs/EMEW/**"
+      - ".github/workflows/emew-android.yml"
+  push:
+    branches: ["main", "feat/emew-android-workstation-foundation"]
+    paths:
+      - "projects/emew-android-workstation/**"
+      - "docs/EMEW/**"
+      - ".github/workflows/emew-android.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      build_debug_apk:
+        description: "Build and publish a debug APK after all preparation and test gates pass"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emew-android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    name: Provisioning and static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: projects/emew-android-workstation
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Provision Android SDK
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
+        with:
+          packages: platform-tools
+
+      - name: Install pinned Android SDK platform
+        run: |
+          sdkmanager --update
+          sdkmanager --list --channel=3
+          sdkmanager --channel=3 "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
+
+      - name: Provision Gradle and validate wrapper
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+
+      - name: Verify official Gradle Wrapper JAR checksum
+        run: sha256sum --check gradle/wrapper/gradle-wrapper.jar.sha256
+
+      - name: Verify pinned Gradle distribution
+        run: ./gradlew --no-daemon --version
+
+      - name: Validate JAF manifest and SDK contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("forge.project.json").read_text(encoding="utf-8"))
+          assert manifest["engine"]["id"] == "android-native"
+          assert manifest["package_id"] == "org.ekta.emew"
+          assert manifest["android"]["min_sdk"] <= manifest["android"]["target_sdk"]
+          assert manifest["android"]["compile_sdk"] >= 37
+          assert manifest["android"].get("compile_sdk_minor", 0) >= 2
+          assert manifest["toolchain"]["java"] == "17"
+          print("EMEW manifest contract: PASS")
+          PY
+
+      - name: Rebuild dependency lock and verification metadata from a clean baseline
+        run: |
+          rm -f app/gradle.lockfile gradle/verification-metadata.xml
+
+      - name: Bootstrap checksums for build-time artifacts
+        id: verification_bootstrap
+        run: ./gradlew --no-daemon --no-configuration-cache --write-locks --write-verification-metadata sha256 :app:lintDebug :app:testDebugUnitTest
+
+      - name: Re-run lint and JVM tests under strict verification
+        id: strict_tests
+        run: ./gradlew --no-daemon --dependency-verification strict --configuration-cache :app:lintDebug :app:testDebugUnitTest
+
+      - name: Install pinned OSV-Scanner and verify release digest
+        run: |
+          curl --fail --location --retry 3 --retry-all-errors \
+            https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 \
+            --output /usr/local/bin/osv-scanner
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  /usr/local/bin/osv-scanner" | sha256sum --check -
+          chmod 0755 /usr/local/bin/osv-scanner
+          osv-scanner --version
+
+      - name: Scan resolved dependencies for known vulnerabilities
+        id: osv_scan
+        continue-on-error: true
+        run: |
+          mkdir -p build/reports
+          osv-scanner scan source --lockfile=app/gradle.lockfile --lockfile=gradle/verification-metadata.xml --all-vulns --format json --output-file build/reports/osv-vulnerabilities.json .
+
+      - name: Run OSV zero-finding report gate
+        id: osv_gate
+        continue-on-error: true
+        run: python tools/check_osv_report.py --report build/reports/osv-vulnerabilities.json --summary build/reports/osv-gate-summary.json
+
+      - name: Generate SPDX SBOM
+        id: sbom
+        continue-on-error: true
+        run: osv-scanner scan source --lockfile=app/gradle.lockfile --lockfile=gradle/verification-metadata.xml --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+
+      - name: Run OSV report gate unit tests
+        run: python -m unittest discover -s tools -p "test_*.py"
+
+      - name: Run license inventory
+        id: license_inventory
+        continue-on-error: true
+        run: osv-scanner --licenses app | tee build/reports/osv-license-inventory.txt
+
+      - name: Enforce security and build quality gates
+        if: always()
+        run: |
+          test "${{ steps.osv_scan.outcome }}" = "success"
+          test "${{ steps.osv_gate.outcome }}" = "success"
+          test "${{ steps.sbom.outcome }}" = "success"
+          test "${{ steps.license_inventory.outcome }}" = "success"
+          test "${{ steps.verification_bootstrap.outcome }}" = "success"
+          test "${{ steps.strict_tests.outcome }}" = "success"
+
+      - name: Publish provisioning evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: |
+            projects/emew-android-workstation/app/gradle.lockfile
+            projects/emew-android-workstation/gradle/verification-metadata.xml
+            projects/emew-android-workstation/app/build/reports/lint-results-debug.html
+            projects/emew-android-workstation/app/build/test-results/testDebugUnitTest/*.xml
+            projects/emew-android-workstation/build/reports/osv-vulnerabilities.json
+            projects/emew-android-workstation/build/reports/osv-gate-summary.json
+            projects/emew-android-workstation/build/reports/emew.spdx.json
+            projects/emew-android-workstation/build/reports/osv-license-inventory.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+  emulator:
+    name: Instrumented tests on Android Emulator
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Provision Android SDK
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
+        with:
+          packages: platform-tools
+
+      - name: Install pinned Android SDK platform for emulator build
+        run: |
+          sdkmanager --update
+          sdkmanager --channel=3 "platforms;android-37.2" "build-tools;37.0.0" "platform-tools"
+
+      - name: Provision Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+
+      - name: Download generated dependency verification metadata
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
+
+      - name: Apply generated dependency verification metadata
+        run: |
+          mkdir -p projects/emew-android-workstation/app projects/emew-android-workstation/gradle
+          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
+          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
+
+      - name: Run connected Android tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          working-directory: projects/emew-android-workstation
+          script: ./gradlew --no-daemon --configuration-cache :app:connectedDebugAndroidTest
+
+  commit-verified-dependency-metadata:
+    name: Commit verified dependency metadata to same-repository feature PR
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feat/emew-android-workstation-foundation' && needs.preflight.result == 'success' && (needs.emulator.result == 'success' || needs.emulator.result == 'skipped')
+    needs: [preflight, emulator]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: true
+
+      - name: Download verified metadata from preflight
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
+
+      - name: Commit dependency verification metadata update
+        run: |
+          cp provisioning/gradle/verification-metadata.xml projects/emew-android-workstation/gradle/verification-metadata.xml
+          cp provisioning/app/gradle.lockfile projects/emew-android-workstation/app/gradle.lockfile
+          git add projects/emew-android-workstation/gradle/verification-metadata.xml projects/emew-android-workstation/app/gradle.lockfile
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build(emew): add verified build-time dependency checksums [skip ci]"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
+  package-debug:
+    name: Gated debug APK packaging
+    if: github.event_name == 'workflow_dispatch' && inputs.build_debug_apk == true
+    needs: [preflight, emulator]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    defaults:
+      run:
+        working-directory: projects/emew-android-workstation
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download verified provisioning and SBOM evidence
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # download-artifact v6
+        with:
+          name: emew-provisioning-${{ github.sha }}
+          path: provisioning
+
+      - name: Provision Java toolchain
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # actions/setup-java v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Provision Android SDK
+        uses: android-actions/setup-android@7731365548f3f81c15d4c49c8f1d29101e02cdcf # v4.0.2
+        with:
+          packages: platform-tools
+
+      - name: Provision Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon --configuration-cache :app:assembleDebug
+
+      - name: Generate APK checksum
+        run: sha256sum app/build/outputs/apk/debug/*.apk | tee app/build/outputs/apk/debug/SHA256SUMS
+
+      - name: Publish debug APK, checksum and security evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
+        with:
+          name: emew-debug-${{ github.sha }}
+          path: |
+            projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+            projects/emew-android-workstation/app/build/outputs/apk/debug/SHA256SUMS
+            provisioning/build/reports/emew.spdx.json
+            provisioning/build/reports/osv-vulnerabilities.json
+            provisioning/build/reports/osv-license-inventory.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attest APK provenance and SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # actions/attest v4.2.2
+        with:
+          subject-path: projects/emew-android-workstation/app/build/outputs/apk/debug/*.apk
+          sbom-path: provisioning/build/reports/emew.spdx.json
+          show-summary: true
