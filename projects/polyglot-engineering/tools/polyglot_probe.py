@@ -9,16 +9,16 @@ LANGUAGES = ("rust", "go", "r", "python", "php")
 MARKER = "EKTA_POLYGLOT_OK"
 EXECUTABLES = {"rust": "rustc", "go": "go", "r": "Rscript", "python": sys.executable, "php": "php"}
 PROGRAMS = {
-    "rust": ('fn main() { println!("EKTA_POLYGLOT_OK:rust"); }\\n', "main.rs"),
-    "go": ('package main\\nimport "fmt"\\nfunc main() { fmt.Println("EKTA_POLYGLOT_OK:go") }\\n', "main.go"),
-    "r": ('cat("EKTA_POLYGLOT_OK:r\\\\n")\\n', "main.R"),
-    "python": ('print("EKTA_POLYGLOT_OK:python")\\n', "main.py"),
-    "php": ('<?php echo "EKTA_POLYGLOT_OK:php\\\\n";\\n', "main.php"),
+    "rust": ('fn main() { println!("EKTA_POLYGLOT_OK:rust"); }\n', "main.rs"),
+    "go": ('package main\nimport "fmt"\nfunc main() { fmt.Println("EKTA_POLYGLOT_OK:go") }\n', "main.go"),
+    "r": ('cat("EKTA_POLYGLOT_OK:r\\n")\n', "main.R"),
+    "python": ('print("EKTA_POLYGLOT_OK:python")\n', "main.py"),
+    "php": ('<?php echo "EKTA_POLYGLOT_OK:php\\n";\n', "main.php"),
 }
 
 
 def clean_env() -> dict[str, str]:
-    keep = ("PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "WINDIR")
+    keep = ("PATH", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "WINDIR", "LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH", "DYLD_FALLBACK_LIBRARY_PATH")
     env = {key: value for key, value in os.environ.items() if key in keep}
     env.update({"LANG": "C", "LC_ALL": "C", "GOTOOLCHAIN": "local", "GOPROXY": "off", "GOSUMDB": "off", "GO111MODULE": "off"})
     return env
