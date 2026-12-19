@@ -29,6 +29,10 @@ Local means the orchestrator and project workspace run on the user's own machine
 5. [Local Setup and Operations](LOCAL_SETUP.md) — workstation prerequisites and intended commands.
 6. [Project Manifest Schema](../../schemas/android-forge-project.schema.json) — machine-readable project contract.
 
+## Integration with EMEW
+
+EMEW (Android Engineering Workstation) is a separate end-user Android application product. JAF remains the project scaffolding and build orchestration subsystem used to create and package EMEW when its Gradle generator and build adapter are implemented. EMEW must not duplicate JAF's engine registry, manifest validator or build orchestration. See [EMEW product specification](../EMEW/README.md) and [integration contract](../EMEW/INTEGRATION_CONTRACT.md).
+
 ## Integration with EKTA
 
 Android Forge is an engineering subsystem, not a second taxonomy or an unrelated product repository. It reuses EKTA's existing engineering territories, domains, layers, knowledge types, evidence/provenance conventions, decision records, templates, tools, tests and execution workflows. The subsystem owns its project-specific engine registry and manifest schema beneath the paths documented here.
