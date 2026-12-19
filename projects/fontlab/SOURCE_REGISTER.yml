@@ -13,7 +13,9 @@ sources:
     name: FontTools
     url: https://github.com/fonttools/fonttools
     role: font parsing, inspection and manipulation
-    license_status: verify-at-sync
+    pinned_revision: ff8c937ebb9184b7b6223dcc7ebd006de14927f3
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fonttools/fonttools/blob/4.69.1/LICENSE
     priority: critical
   - id: FL-SRC-002
     name: FontForge
@@ -65,13 +67,17 @@ sources:
     name: ICU
     url: https://github.com/unicode-org/icu
     role: Unicode and internationalization services
-    license_status: verify-at-sync
+    pinned_revision: ddc6b66926bfac6036144ca9902992a0d6d50af9
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/unicode-org/icu/blob/release-79.1/LICENSE
     priority: high
   - id: FL-SRC-009
     name: FriBidi
     url: https://github.com/fribidi/fribidi
     role: bidirectional text algorithm
-    license_status: verify-at-sync
+    pinned_revision: 15393e4937aa95bcf865d92143735746aeb654fa
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fribidi/fribidi/blob/v1.0.18/COPYING
     priority: high
   - id: FL-SRC-010
     name: Pango
@@ -83,7 +89,9 @@ sources:
     name: Graphite
     url: https://github.com/silnrsi/graphite
     role: smart font shaping engine
-    license_status: verify-at-sync
+    pinned_revision: ca8d821e60a15b6c24e404c9086992c975d8e1cf
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/silnrsi/graphite/blob/1.3.15/COPYING
     priority: medium
   - id: FL-SRC-012
     name: Google Fonts
