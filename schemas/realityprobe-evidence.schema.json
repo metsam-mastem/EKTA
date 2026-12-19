@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Deprecated draft filename retained for history. Runtime observations are defined by realityprobe-observation.schema.json; canonical EKTA evidence is defined by evidence.schema.json.",
+  "$ref": "realityprobe-observation.schema.json"
+}
