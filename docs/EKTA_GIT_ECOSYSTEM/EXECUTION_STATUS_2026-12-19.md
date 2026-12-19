@@ -136,3 +136,23 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 - The GitHub Actions run lookup returned no run associated with this commit for the targeted push event, and the commit combined-status endpoint returned no status checks.
 - Therefore the new verifier and workflow-trigger adjustment are **NOT VERIFIED** by CI at this observation point. The earlier PASS on run `50439739861` applies only to its recorded commit and does not cover this correction.
 - No local Termux execution or real backup/restore test was performed.
+
+
+### Local Control Bridge implementation — 2026-12-19
+
+- Added `tools/git-ecosystem/local_control_bridge.py`: a Python standard-library HTTP bridge bound exclusively to `127.0.0.1`.
+- Exposed routes: unauthenticated `GET /health`; bearer-authenticated `GET /v1/repos`; bearer-authenticated `GET /v1/repos/{owner}/{repository}`.
+- Mutating HTTP methods are rejected. No arbitrary shell, filesystem, GitHub endpoint, or mutation proxy is exposed.
+- Requires an environment-provided bearer token of at least 32 characters and uses constant-time token comparison.
+- Writes credential-free JSONL audit records with mode 0600; requests are rejected with 503 if audit logging cannot be written.
+- Added bridge integration tests for health, authentication, list/inspect routes, unknown routes, method rejection, token length, audit permissions and audit failure.
+- Updated PR #335 description to accurately distinguish the earlier PASS run from the latest unverified code head.
+- Latest observed PR head: `bae5c92a0a54ffb879bd08067399bc5eb4b4390c`; PR #335 remains open and Draft.
+- Latest-head workflow lookup and combined commit status returned no checks. New bridge and fail-closed verifier changes: **NOT VERIFIED** by CI.
+- Local test execution and Termux/device acceptance: NOT RUN.
+- Branch comparison at latest observation: 29 commits ahead and 3 commits behind `main`; no rebase or merge from main was performed.
+- No repository lifecycle mutation, PR merge, publication, or external network exposure was performed.
+
+### Local bridge execution procedure
+
+Termux setup and local-only curl checks are documented in `REPOSITORY_CONTROL.md`. The bridge does not create a remote connection from ChatGPT to the phone: the phone's loopback interface is not reachable from a hosted ChatGPT session. A separately authenticated transport/MCP client is required for remote orchestration; this bridge intentionally remains read-only until its threat model and approval flow are independently reviewed.
