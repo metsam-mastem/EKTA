@@ -18,18 +18,50 @@ from uvicorn import run as uvicorn_run
 APP_NAME = "JARYAN Termux Bridge"
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("JARYAN_MCP_PORT", "8765"))
-TOKEN_FILE = Path(os.environ.get("JARYAN_TOKEN_FILE", str(Path.home() / ".config/jaryan-termux-bridge/token")))
+HOME = Path.home().resolve()
+TOKEN_FILE = Path(os.environ.get("JARYAN_TOKEN_FILE", str(HOME / ".config/jaryan-termux-bridge/token"))).expanduser()
+if not TOKEN_FILE.is_absolute():
+    TOKEN_FILE = HOME / TOKEN_FILE
+TOKEN_FILE = TOKEN_FILE.resolve(strict=False)
+
+WORKSPACE = Path(os.environ.get("JARYAN_WORKSPACE_ROOT", str(HOME / "JARYAN-Bridge-Workspace"))).expanduser()
+if not WORKSPACE.is_absolute():
+    WORKSPACE = HOME / WORKSPACE
+WORKSPACE = WORKSPACE.resolve(strict=False)
+if WORKSPACE == HOME or HOME.is_relative_to(WORKSPACE):
+    raise RuntimeError("Workspace root must not be HOME or an ancestor of HOME.")
+
+ROOTS = [WORKSPACE]
+SHARED_ROOT = os.environ.get("JARYAN_SHARED_ROOT", "").strip()
+if SHARED_ROOT:
+    shared = Path(SHARED_ROOT).expanduser()
+    if not shared.is_absolute():
+        shared = HOME / shared
+    shared = shared.resolve(strict=False)
+    if shared == HOME or HOME.is_relative_to(shared):
+        raise RuntimeError("Shared root must not be HOME or an ancestor of HOME.")
+    if not shared.exists() or not shared.is_dir():
+        raise RuntimeError("Configured JARYAN_SHARED_ROOT must exist and be a directory.")
+    ROOTS.append(shared)
+
+if any(TOKEN_FILE.is_relative_to(root) for root in ROOTS):
+    raise RuntimeError("Bearer token file must be outside every approved filesystem root.")
+
 TOKEN = os.environ.get("JARYAN_MCP_TOKEN", "").strip()
 if not TOKEN and TOKEN_FILE.exists():
     TOKEN = TOKEN_FILE.read_text(encoding="utf-8").strip()
 if not TOKEN:
     raise RuntimeError("Missing bearer token. Run scripts/install-termux.sh first.")
 
-HOME = Path.home().resolve()
-SHARED = (HOME / "storage" / "shared").resolve()
-ROOTS = [HOME]
-if SHARED.exists():
-    ROOTS.append(SHARED)
+BLOCKED_COMPONENTS = {
+    ".ssh", ".gnupg", ".aws", ".azure", ".kube", ".config",
+    ".local", ".pki", ".android", ".termux"
+}
+BLOCKED_FILENAMES = {
+    ".env", "id_rsa", "id_ed25519", "authorized_keys", "known_hosts",
+    "credentials", "token", "secrets"
+}
+BLOCKED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".jks", ".keystore"}
 
 MAX_TEXT_BYTES = 1_000_000
 MAX_UPLOAD_BYTES = 8_000_000
@@ -38,20 +70,51 @@ MAX_RESULTS = 300
 mcp = FastMCP(APP_NAME, instructions="Scoped Termux file manager. Never request or expose secrets. No shell execution is available.")
 
 
+def is_sensitive_path(path: Path) -> bool:
+    resolved = path.resolve(strict=False)
+    for root in ROOTS:
+        try:
+            relative = resolved.relative_to(root)
+        except ValueError:
+            continue
+        if any(part.casefold() in BLOCKED_COMPONENTS for part in relative.parts):
+            return True
+        name = resolved.name.casefold()
+        if name in BLOCKED_FILENAMES or name.startswith(".env."):
+            return True
+        if resolved.suffix.casefold() in BLOCKED_SUFFIXES:
+            return True
+        return False
+    return False
+
+
 def safe_path(raw: str) -> Path:
     if not isinstance(raw, str) or not raw.strip():
         raise ValueError("A non-empty path is required.")
     candidate = Path(raw).expanduser()
     if not candidate.is_absolute():
-        candidate = HOME / candidate
+        candidate = WORKSPACE / candidate
     resolved = candidate.resolve(strict=False)
     for root in ROOTS:
         try:
             resolved.relative_to(root)
+            if is_sensitive_path(resolved):
+                raise PermissionError("Sensitive paths are excluded from the bridge.")
             return resolved
         except ValueError:
             continue
-    raise PermissionError("Path is outside the approved Termux roots.")
+    raise PermissionError("Path is outside the approved Termux workspace roots.")
+
+
+def visible_children(folder: Path) -> list[Path]:
+    visible = []
+    for item in folder.iterdir():
+        try:
+            safe_path(str(item))
+        except (ValueError, PermissionError, OSError):
+            continue
+        visible.append(item)
+    return sorted(visible, key=lambda p: (not p.is_dir(), p.name.casefold()))
 
 
 def require_directory(path: Path) -> Path:
@@ -88,8 +151,7 @@ def bridge_status() -> dict[str, Any]:
 def list_directory(path: str = ".") -> list[dict[str, Any]]:
     """List immediate files and directories within an approved root."""
     folder = require_directory(safe_path(path))
-    items = sorted(folder.iterdir(), key=lambda p: (not p.is_dir(), p.name.casefold()))
-    return [entry_info(p) for p in items[:MAX_RESULTS]]
+    return [entry_info(p) for p in visible_children(folder)[:MAX_RESULTS]]
 
 
 @mcp.tool()
@@ -102,10 +164,17 @@ def search_files(path: str, query: str, max_results: int = 100) -> list[str]:
     limit = max(1, min(int(max_results), MAX_RESULTS))
     found: list[str] = []
     for current, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "node_modules", "__pycache__"}]
+        dirs[:] = [
+            d for d in dirs
+            if d not in {".git", ".venv", "node_modules", "__pycache__"}
+            and not is_sensitive_path(Path(current) / d)
+        ]
         for name in dirs + files:
+            candidate = Path(current) / name
+            if is_sensitive_path(candidate):
+                continue
             if needle in name.casefold():
-                found.append(str(Path(current) / name))
+                found.append(str(candidate))
                 if len(found) >= limit:
                     return found
     return found
@@ -250,7 +319,7 @@ async def api_status(request: Request) -> Response:
 async def api_list(request: Request) -> Response:
     try:
         folder = require_directory(safe_path(request.query_params.get("path", ".")))
-        return JSONResponse({"path": str(folder), "items": [entry_info(p) for p in sorted(folder.iterdir(), key=lambda p: (not p.is_dir(), p.name.casefold()))[:MAX_RESULTS]]})
+        return JSONResponse({"path": str(folder), "items": [entry_info(p) for p in visible_children(folder)[:MAX_RESULTS]]})
     except Exception as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)
 
@@ -315,10 +384,17 @@ async def api_search(request: Request) -> Response:
             raise ValueError("Search query cannot be empty.")
         results = []
         for current, dirs, files in os.walk(root, followlinks=False):
-            dirs[:] = [d for d in dirs if d not in {".git", ".venv", "node_modules", "__pycache__"}]
+            dirs[:] = [
+                d for d in dirs
+                if d not in {".git", ".venv", "node_modules", "__pycache__"}
+                and not is_sensitive_path(Path(current) / d)
+            ]
             for name in dirs + files:
+                candidate = Path(current) / name
+                if is_sensitive_path(candidate):
+                    continue
                 if query in name.casefold():
-                    results.append(str(Path(current) / name))
+                    results.append(str(candidate))
                     if len(results) >= MAX_RESULTS:
                         break
             if len(results) >= MAX_RESULTS:
