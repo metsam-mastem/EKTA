@@ -7,7 +7,7 @@ import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
-  'README.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
+  'README.md','docs/DEVICE-BASELINE.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
   'docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
