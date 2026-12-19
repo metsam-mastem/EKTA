@@ -1,6 +1,8 @@
 import { createWorkflowEngine } from "../core/workflow-engine.js";
 import { chooseExecutionLane } from "../core/task-router.js";
 import { createIndexedDbJournal } from "../adapters/indexeddb-journal.js";
+import { detectRuntimeCapabilities } from "../adapters/runtime-capabilities.js";
+import { getExecutionBudget } from "../core/device-policy.js";
 
 const $ = (id) => document.getElementById(id);
 const runButton = $("runBtn");
@@ -42,6 +44,11 @@ function handleEvent(event) {
     appendEvent("ERROR  ·  " + event.error);
   }
 }
+
+const runtime = await detectRuntimeCapabilities();
+const budget = getExecutionBudget(runtime);
+const memoryLabel = Number.isFinite(runtime.memoryGiB) ? `${runtime.memoryGiB} GiB browser hint` : "memory unknown";
+$("deviceStatus").textContent = `DEVICE · ${budget.tier.toUpperCase()} · ${memoryLabel} · batch ${budget.maxBatchItems} · local LLM ${budget.allowLocalModel ? "eligible after opt-in" : "disabled"}`;
 
 let journal = null;
 try {
