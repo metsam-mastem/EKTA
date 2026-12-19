@@ -173,8 +173,11 @@ class Handler(BaseHTTPRequestHandler):
         if not self._rate_allowed():
             return self._json(429, {"error": "RATE_LIMITED"})
         origin = self.headers.get("Origin")
-        if origin and origin not in ALLOWED_ORIGINS:
-            return self._json(403, {"error": "ORIGIN_REJECTED"})
+        if origin:
+            parsed_origin = urlsplit(origin)
+            if (parsed_origin.scheme != "http" or parsed_origin.hostname not in ALLOWED_HOSTS
+                    or parsed_origin.port != self.server.server_port):
+                return self._json(403, {"error": "ORIGIN_REJECTED"})
         if self.headers.get_content_type() != "application/json":
             return self._json(415, {"error": "JSON_REQUIRED"})
         try:
