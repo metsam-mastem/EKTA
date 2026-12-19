@@ -1,5 +1,6 @@
 import { openLocalNetworkStore } from "../engine/social/indexeddb-network-store.js";
 import { buildPublicDirectoryRecord, searchProfiles } from "../engine/social/directory.js";
+import { exportNetworkBackup, restoreNetworkBackup } from "../engine/social/backup.js";
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("#profileForm");
@@ -106,6 +107,22 @@ async function exportProfile() {
   anchor.click();
   URL.revokeObjectURL(url);
 }
+async function exportBackup() {
+  const backup = await exportNetworkBackup(store);
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "miv-network-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  anchor.click();
+  URL.revokeObjectURL(url);
+  status.textContent = "پشتیبان کامل ساخته شد؛ آن را در محل امن نگه‌دار.";
+}
+async function importBackup(file) {
+  const backup = JSON.parse(await file.text());
+  const counts = await restoreNetworkBackup(store, backup);
+  await refresh();
+  status.textContent = "بازیابی کامل شد: " + Object.values(counts).reduce((sum, count) => sum + count, 0) + " رکورد ادغام شد.";
+}
 async function importProfiles(file) {
   const parsed = JSON.parse(await file.text());
   const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format) ? [parsed.profile] : parsed.format === "miv-directory" && Array.isArray(parsed.profiles) ? parsed.profiles : [];
@@ -135,6 +152,15 @@ async function init() {
     $("#searchBtn").addEventListener("click", runSearch);
     $("#searchInput").addEventListener("keydown", event => { if (event.key === "Enter") runSearch(); });
     $("#exportBtn").addEventListener("click", exportProfile);
+    $("#backupBtn").addEventListener("click", async () => {
+      try { await exportBackup(); } catch (error) { status.textContent = error.message || "ساخت پشتیبان ناموفق بود."; }
+    });
+    $("#backupFile").addEventListener("change", async event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try { await importBackup(file); } catch (error) { status.textContent = error.message || "بازیابی پشتیبان ناموفق بود."; }
+      event.target.value = "";
+    });
     $("#importFile").addEventListener("change", async event => {
       const file = event.target.files?.[0];
       if (!file) return;
