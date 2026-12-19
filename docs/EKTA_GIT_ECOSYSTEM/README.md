@@ -60,3 +60,5 @@
 - CI workflow: `.github/workflows/ekta-git-ecosystem.yml`
 
 The audit is read-only. Backup scripts must be run on an owner-controlled machine with encrypted storage; their successful execution and restore evidence are prerequisites for any future archive operation.
+
+- [Execution status update (2026-12-19)](EXECUTION_STATUS_2026-12-19.md)
