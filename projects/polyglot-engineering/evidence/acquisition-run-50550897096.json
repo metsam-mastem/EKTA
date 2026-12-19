@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "project": "EKTA Polyglot Engineering",
+  "validation": {
+    "run_id": 50551351409,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50551351409",
+    "head_sha": "fef80f0df6e97d1adc8d18669a2f6235d61f4b58",
+    "conclusion": "success",
+    "polyglot_unit_tests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "existing_source_fetcher_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "smoke": {
+      "rust": {
+        "status": "PASS",
+        "version": "1.100.1"
+      },
+      "go": {
+        "status": "PASS",
+        "version": "1.26.12"
+      },
+      "r": {
+        "status": "PASS",
+        "version": "4.6.2"
+      },
+      "python": {
+        "status": "PASS",
+        "version": "3.12.16"
+      },
+      "php": {
+        "status": "PASS",
+        "version": "8.5.4"
+      }
+    }
+  },
+  "acquisition": {
+    "run_id": 50550897096,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50550897096",
+    "artifact_id": 17335296505,
+    "artifact_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50550897096/artifacts/17335296505",
+    "github_artifact_sha256": "73e71e3f764eb6f59abf9683d900d5b5d09d5d745166f905549c8b9d4435766f",
+    "repaired_bundle_sha256": "e92bfdd5786f8d56c42c66a7f27e2be9afca13f3ffe87eeb529cf48c78cb39d5",
+    "repaired_bundle_size_bytes": 95116141,
+    "documentation": {
+      "selected": 29,
+      "downloaded": 29,
+      "failed": 0,
+      "downloaded_bytes": 3216926,
+      "sha256_verified": 29
+    },
+    "repositories": {
+      "selected": 20,
+      "downloaded": 17,
+      "failed": 0,
+      "skipped_by_size": 3,
+      "downloaded_bytes": 95011685,
+      "sha256_verified": 17,
+      "skipped_ids": [
+        "php-src",
+        "cpython",
+        "ggplot2"
+      ],
+      "license_review": "REQUIRED"
+    }
+  },
+  "status": {
+    "merge": "NOT_PERFORMED",
+    "publication": "NOT_PERFORMED",
+    "offline_acceptance": "NOT_RUN",
+    "redistribution_approval": "NOT_GRANTED"
+  },
+  "notes": [
+    "The first documentation manifest contained an invalid literal backslash-n suffix; the writer and regression test were corrected after acquisition.",
+    "The repaired ZIP changes only the manifest serialization and adds a repair receipt; downloaded documentation and source payloads were not modified.",
+    "GitHub Actions artifacts expire after the configured 30-day retention period.",
+    "The verified bundle is delivered separately in this conversation; large archives are not committed into normal Git history."
+  ]
+}

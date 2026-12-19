@@ -36,7 +36,7 @@ PHP is not a required runtime dependency of the core. Rust or Go should be intro
 
 1. python tools/polyglot_probe.py doctor emits a JSON inventory of all five toolchains.
 2. python tools/polyglot_probe.py smoke --language python runs a fixed isolated Python probe.
-3. python tools/polyglot_probe.py smoke --language all tests every installed compiler/interpreter and reports missing toolchains as NOT_RUN.
+3. python tools/polyglot_probe.py smoke --language all tests all five compiler/interpreters; GitHub Actions provisions R using a commit-pinned r-lib/actions/setup-r action.
 4. python tools/polyglot_acquire.py --output build/polyglot-docs --profile docs --dry-run validates the documentation catalog without network access.
 5. An explicit docs acquisition downloads inert documentation snapshots from exact allowlisted HTTPS hosts and records local SHA-256 values.
 6. GitHub source snapshots use the existing source_fetcher.py and the immutable catalog/github-repositories.json; the new domain does not implement a second GitHub repository downloader.
@@ -79,9 +79,9 @@ The acquisition engine does not extract, install, import or execute downloaded a
 | Five-language probe implemented | IMPLEMENTED | tools/polyglot_probe.py |
 | Documentation and source catalogs implemented | IMPLEMENTED | catalog/sources.json and catalog/github-repositories.json |
 | Documentation acquisition controls implemented | IMPLEMENTED | tools/polyglot_acquire.py |
-| Local unit tests | NOT RUN until CI evidence is attached | GitHub Actions workflow |
-| Five-language end-to-end execution | NOT RUN until each toolchain is installed | polyglot_probe.py smoke --language all |
-| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
+| Local unit tests | PASS | 9 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50551351409 |
+| Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50551351409 |
+| Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 |\n| GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
 
 ## Non-goals for 0.1
 

@@ -13,12 +13,12 @@
 
 ## TEIR record
 
-1. Test: first GitHub Actions run executed eight Polyglot tests.
-2. Evaluate: seven passed; Python smoke failed.
-3. Identify deviation: source literals contained excess escaping after the file was serialized into Git.
-4. Correct: source literal escaping was corrected in the feature branch; dynamic-library environment variables were preserved for host toolchains.
-5. Retest: pending a new GitHub Actions run on the corrected commit.
-6. Re-evaluate: pending new run logs and exact commit evidence.
+1. Test: initial CI exposed an escaping defect in the Python smoke source.
+2. Evaluate: the smoke probe failed because the generated source contained literal backslash-n text.
+3. Identify deviation: source serialization added excess escaping; a later acquisition run also exposed an invalid JSON manifest suffix.
+4. Correct: fixed the smoke source, preserved dynamic-library paths, corrected manifest newline serialization, added a JSON parsing regression test, and pinned R setup in CI.
+5. Retest: PASS on Actions Run #50551351409: 9 Polyglot tests, 8 existing source-fetcher tests, and five language smoke probes.
+6. Re-evaluate: 29/29 documentation snapshots and 17/20 source archives acquired; all 46 downloaded payloads passed SHA-256 verification. Three oversized repositories were skipped; offline acceptance remains NOT RUN.
 
 ## Offline acceptance matrix
 
@@ -34,7 +34,7 @@ For each target, record toolchain versions, package lockfiles, cached/vendor art
 
 ## Current limitations
 
-- The current GitHub Actions workflow validates the acquisition engine and the Python smoke path; it does not install all five language toolchains.
+- GitHub Actions provisions all five toolchains for smoke testing; this validates the cloud Linux runner only, not the user's target device.
 - Documentation acquisition and source snapshot acquisition are separate manual workflow inputs.
 - Source archives are GitHub Actions artifacts, not permanent Git history.
 - Package-manager dependency bundles require project-specific lockfiles and target platform selection.
@@ -49,3 +49,13 @@ The CI workflow now runs smoke probes for every toolchain available on the runne
 The feature branch requests one GitHub Actions acquisition run for the curated official documentation profile and the 20 immutable source snapshots. The workflow commit-message markers make this a one-shot operation; ordinary future validation pushes do not repeat bulk acquisition. Limits: 100 MiB documentation, 2 GiB total source archives, 500 MiB per repository, sequential download, 30-day artifact retention.
 
 CI trigger sequencing note: this documentation-only follow-up is separate from the one-shot acquisition request recorded in the preceding commit. The acquisition predicates match only the explicit marker commit; this follow-up does not request another acquisition.
+
+## Final CI and acquisition evidence
+
+- Validation run: https://github.com/metsam-mastem/EKTA/actions/runs/50551351409 — PASS.
+- Acquisition run: https://github.com/metsam-mastem/EKTA/actions/runs/50550897096 — documentation and source acquisition completed; the first JSON report required a formatting repair.
+- Repaired bundle SHA-256: e92bfdd5786f8d56c42c66a7f27e2be9afca13f3ffe87eeb529cf48c78cb39d5.
+- Documentation: 29/29 downloaded, 29/29 SHA-256 verified.
+- GitHub repositories: 17/20 downloaded, 17/17 SHA-256 verified; php-src, cpython and ggplot2 skipped by the configured size ceiling.
+- Redistribution license review for source snapshots remains REQUIRED.
+- Offline readiness on Linux ARM64, Android/Termux, Windows and macOS remains NOT RUN.
