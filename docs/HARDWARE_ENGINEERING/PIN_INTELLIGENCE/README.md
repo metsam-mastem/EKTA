@@ -32,6 +32,8 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 ## Bare-chip design
 - [Bare RP2040 QFN-56 core design](BARE_CHIP_DESIGN.md)
 - [Core BOM](CORE_BOM.csv)
+- [Core connection/net schedule](CORE_NETLIST.csv)
+- [Interface connector net schedule](INTERFACE_NETLIST.csv)
 - [Core PCB layout specification](CORE_PCB_LAYOUT.md)
 - [Dual-controller interface board](INTERFACE_BOARD_DESIGN.md)
 - [Build and test gates](BUILD_AND_TEST_PLAN.md)
