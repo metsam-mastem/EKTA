@@ -67,11 +67,11 @@ jobs:
         run: python -m unittest discover -s SOURCE/scripts/tests -p test_source_fetcher.py -v
 
       - name: Run Python smoke probe
-        run: python projects/polyglot-engineering/tools/polyglot_probe.py smoke --language python
+        run: python projects/polyglot-engineering/tools/polyglot_probe.py smoke --language all
 
       - name: Capture local toolchain inventory
         if: always()
-        run: python projects/polyglot-engineering/tools/polyglot_probe.py doctor > build-polyglot-doctor.json
+        run: python projects/polyglot-engineering/tools/polyglot_probe.py doctor | tee build-polyglot-doctor.json
 
       - name: Acquire official documentation snapshots
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.acquire_docs }}
@@ -88,8 +88,8 @@ jobs:
             --max-total-mb 2048 --max-repo-mb 500 \
             --output build/polyglot-sources
 
-      - name: Upload acquired resources and evidence
-        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.acquire_docs || inputs.acquire_sources) && always() }}
+      - name: Upload acquisition artifacts and CI evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ekta-polyglot-acquisition-${{ github.run_id }}

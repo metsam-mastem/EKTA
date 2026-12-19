@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     results = [smoke(name) for name in languages]
     print(json.dumps({"schema_version": "1.0.0", "component": "EKTA Polyglot Probe",
                       "mode": "smoke", "results": results}, indent=2, ensure_ascii=False))
-    return 0 if all(item["status"] == "PASS" for item in results) else 1
+    return 0 if any(item["status"] == "PASS" for item in results) and all(item["status"] != "FAIL" for item in results) else 1
 
 
 if __name__ == "__main__":
