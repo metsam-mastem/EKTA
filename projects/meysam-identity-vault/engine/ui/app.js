@@ -43,7 +43,18 @@ function handleEvent(event) {
   }
 }
 
-let journal = null;\ntry {\n  journal = createIndexedDbJournal();\n  const recovered = await journal.recoverInterrupted();\n  const previous = await journal.listJobs({ limit: 5 });\n  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} interrupted jobs marked`;\n  if (previous.length) appendEvent(`HISTORY · ${previous.length} saved workflow records restored`);\n} catch (error) {\n  $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;\n}\nconst engine = createWorkflowEngine({ onEvent: handleEvent, journal });\n\nfunction normalizeText(value) {
+let journal = null;
+try {
+  journal = createIndexedDbJournal();
+  const recovered = await journal.recoverInterrupted();
+  const previous = await journal.listJobs({ limit: 5 });
+  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} interrupted jobs marked`;
+  if (previous.length) appendEvent(`HISTORY · ${previous.length} saved workflow records restored`);
+} catch (error) {
+  $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;
+}
+const engine = createWorkflowEngine({ onEvent: handleEvent, journal });
+\nfunction normalizeText(value) {
   return value.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
 }
 
