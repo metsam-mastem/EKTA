@@ -307,3 +307,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - tools/validate_sheed_forge_manifest.py and tests/sheed_forge/ — manifest validation tooling and contract tests.
 - .github/workflows/sheed-forge-contract.yml — read-only CI contract validation; does not execute CAD builds or publish artifacts.
 - docs/INFERENCE_SHELL/ — external platform reference and H2H orchestration pattern derived from Hth.pdf and checked against official sources.
+
+
+## Software Intelligence Atlas (ESIA)
+
+- `docs/SOFTWARE_INTELLIGENCE_ATLAS/` — discovery, architecture, evidence protocol and commercialization assessment.
+- `data/software-catalog.json` — curated software seed catalog; upstream identity links require item-level metadata verification.
+- `schemas/software-record.schema.json` — software record contract.
+- `tools/validate_software_atlas.py`, `tests/test_software_atlas.py` — standard-library structural validation and focused tests.
+- `.github/workflows/software-atlas.yml` — focused catalog validation workflow.
