@@ -14,7 +14,7 @@ A connector does not itself implement a protocol. A GPIO pin cannot become an ar
 ## 2. Initial EPF interface scope
 | Interface | Initial role | Required hardware |
 |---|---|---|
-| USB CDC | Host link to RP2040 | Pico-class RP2040 USB device support |
+| USB CDC | Host link to RP2040 | Bare RP2040 USB device support, QFN-56 core circuit |
 | UART | RP2040 ↔ AVR | Compatible 3.3 V logic |
 | I2C | Future sensor/module bus | Pull-ups and voltage-domain review |
 | SPI | Future peripheral bus | Clock/data routing and target selection |
