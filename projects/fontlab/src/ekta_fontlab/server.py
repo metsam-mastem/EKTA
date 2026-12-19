@@ -7,7 +7,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from typing import Any, Callable
 
-from .cli import inventory
 
 
 def create_handler(root: Path) -> type[BaseHTTPRequestHandler]:
@@ -56,6 +55,7 @@ def create_handler(root: Path) -> type[BaseHTTPRequestHandler]:
                     self._json(404, {"ok": False, "error": "path not found"})
                     return
                 try:
+                    from .cli import inventory
                     records = inventory(candidate)
                 except (OSError, ValueError) as exc:
                     self._json(400, {"ok": False, "error": str(exc)})
