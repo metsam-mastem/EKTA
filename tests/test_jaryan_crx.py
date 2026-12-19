@@ -1,0 +1,86 @@
+import pytest
+
+from ekta_runtime.jaryan_crx import CRXRequestError, build_recovery_plan
+
+
+def candidate(adapter_id="local.python", **updates):
+    value = {
+        "adapter_id": adapter_id,
+        "status": "available",
+        "trusted": True,
+        "capabilities": ["DOCUMENT_EXPORT"],
+        "permissions": ["filesystem.write"],
+        "platforms": ["linux", "android"],
+        "offline": True,
+        "execution_mode": "local_process",
+        "priority": 5,
+    }
+    value.update(updates)
+    return value
+
+
+def request(candidates=None, **updates):
+    value = {
+        "request_id": "crx-test-001",
+        "capability": "DOCUMENT_EXPORT",
+        "candidates": [candidate()] if candidates is None else candidates,
+        "required_permissions": ["filesystem.write"],
+        "platform": "android",
+        "offline_required": True,
+    }
+    value.update(updates)
+    return value
+
+
+def test_resolved_plan_is_deterministic_and_never_executes():
+    first = build_recovery_plan(request())
+    second = build_recovery_plan(request())
+    assert first == second
+    assert first["status"] == "resolved"
+    assert first["selected_adapter_id"] == "local.python"
+    assert first["execution_started"] is False
+    assert first["plan_version"] == "0.1.0"
+
+
+def test_untrusted_or_unavailable_candidate_is_blocked():
+    result = build_recovery_plan(request([candidate(trusted=False)]))
+    assert result["status"] == "blocked"
+    assert result["selected_adapter_id"] is None
+    assert "not_explicitly_trusted" in result["rejected"]["local.python"]
+
+
+def test_platform_permission_and_offline_constraints_are_enforced():
+    result = build_recovery_plan(request([
+        candidate(permissions=[], platforms=["linux"], offline=False)
+    ]))
+    reasons = result["rejected"]["local.python"]
+    assert any(reason.startswith("missing_permissions:") for reason in reasons)
+    assert "platform_not_supported" in reasons
+    assert "offline_requirement_not_met" in reasons
+
+
+def test_explicit_exclusion_blocks_candidate():
+    result = build_recovery_plan(request(excluded_adapter_ids=["local.python"]))
+    assert result["status"] == "blocked"
+    assert "explicitly_excluded" in result["rejected"]["local.python"]
+
+
+@pytest.mark.parametrize("payload", [
+    None,
+    {},
+    {"request_id": "", "capability": "X", "candidates": []},
+    {"request_id": "x", "capability": "", "candidates": []},
+    {"request_id": "x", "capability": "X", "candidates": "not-a-list"},
+    {"request_id": "x", "capability": "X", "candidates": [], "offline_required": "yes"},
+])
+def test_malformed_requests_fail_closed(payload):
+    with pytest.raises(CRXRequestError):
+        build_recovery_plan(payload)
+
+
+def test_preferred_adapter_precedes_priority():
+    result = build_recovery_plan(request(
+        [candidate("preferred", priority=1), candidate("high-priority", priority=100)],
+        preferred_adapter_ids=["preferred"],
+    ))
+    assert result["selected_adapter_id"] == "preferred"

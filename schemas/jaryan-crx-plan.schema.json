@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/jaryan-crx-plan.schema.json",
+  "title": "JARYAN CRX Recovery Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "capability",
+    "status",
+    "selected_adapter_id",
+    "considered",
+    "rejected",
+    "rationale",
+    "execution_started",
+    "plan_version"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "capability": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "blocked"
+      ]
+    },
+    "selected_adapter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "considered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rejected": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "rationale": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution_started": {
+      "const": false
+    },
+    "plan_version": {
+      "const": "0.1.0"
+    }
+  }
+}
