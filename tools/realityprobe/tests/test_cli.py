@@ -44,10 +44,10 @@ class RealityProbeTests(unittest.TestCase):
     def test_filesystem_probe_collects_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "sample.txt").write_text("evidence", encoding="utf-8")
-            check, evidence = probe_filesystem(Path(tmp), "claim-1")
+            check, observations = probe_filesystem(Path(tmp), "claim-1")
             self.assertEqual(check["status"], "PASS")
-            self.assertEqual(len(evidence), 1)
-            self.assertTrue(evidence[0]["sha256"])
+            self.assertEqual(len(observations), 1)
+            self.assertTrue(observations[0]["sha256"])\n            self.assertTrue(observations[0]["observation_id"].startswith("RP-OBS-"))
 
 
 if __name__ == "__main__":
