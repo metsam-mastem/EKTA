@@ -9,7 +9,9 @@
 ## Stage 1 — Product foundation
 - [x] Philosophy, architecture, security and data model.
 - [x] Create owner-console UI scaffold.
-- [ ] Add JSON Schemas and validators.
+- [x] Initial claim JSON Schema.
+- [x] Add dependency-free source smoke-check script.
+- [ ] Add broader domain schemas and validators.
 - [ ] Add browser automation and accessibility tests.
 
 ## Stage 2 — Content engine
@@ -39,7 +41,9 @@
 - [ ] Audit/replay and kill switch.
 
 ## Stage 6 — Offline and Android
-- [ ] Public-only offline cache.
+- [x] Add static-only owner-console service-worker cache (API paths bypass cache).
+- [x] Add owner-console PWA manifest.
+- [ ] Verify public-only offline cache on physical devices.
 - [ ] Native wrapper build and OS-backed secure storage.
 - [ ] Android share/export intents and local backup.
 - [ ] Private offline vault only after threat model and encryption review.
