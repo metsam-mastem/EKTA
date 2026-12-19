@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { assessClaimEvidence, findClaimConflicts, projectClaimForAudience, transitionClaimStatus, validateMivClaim, validateClaimsBackup } from "../engine/identity/claims.js";
+import { assessClaimEvidence, findClaimConflicts, projectClaimForAudience, transitionClaimStatus, validateMivClaim, validateClaimsBackup } from "../identity/claims.js";
 
 const claim = {
   id: "MIV-CLM-0001", text: "Completed embedded systems project", status: "EVIDENCE_ATTACHED",
