@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-VERSION = "0.1.0"
+VERSION = "0.1.0"\nMAX_ENTRIES = 5000\nMAX_HASH_BYTES = 32 * 1024 * 1024
 ALLOWED_CHECKS = {"filesystem.root_exists", "git.repository_state"}
 
 
@@ -102,15 +102,15 @@ def probe_git(root: Path, claim_id: str) -> tuple[dict[str, Any], list[dict[str,
             capture_output=True, text=True, timeout=5, check=True,
         ).stdout.strip()
         head = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "rev-parse", "HEAD"],
             capture_output=True, text=True, timeout=5, check=True,
         ).stdout.strip()
         branch = subprocess.run(
-            ["git", "-C", str(root), "branch", "--show-current"],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "branch", "--show-current"],
             capture_output=True, text=True, timeout=5, check=True,
         ).stdout.strip()
         dirty = bool(subprocess.run(
-            ["git", "-C", str(root), "status", "--porcelain"],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "status", "--porcelain"],
             capture_output=True, text=True, timeout=5, check=True,
         ).stdout.strip())
     except (FileNotFoundError, subprocess.SubprocessError):
@@ -172,7 +172,7 @@ def run(claim: dict[str, Any], root: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("claim", type=Path, help="JSON claim manifest")
-    parser.add_argument("--root", type=Path, default=Path.cwd(), help="explicit target root (default: current directory)")
+    parser.add_argument("--root", type=Path, required=True, help="explicit target root")
     args = parser.parse_args()
     try:
         claim = load_claim(args.claim)
