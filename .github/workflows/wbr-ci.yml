@@ -1,6 +1,16 @@
 name: WBR Foundation Checks
 
 on:
+  push:
+    branches:
+      - feat/ekta-wbr-three-runtime-foundation
+    paths:
+      - "runtime/ekta_runtime/wbr.py"
+      - "tests/test_wbr.py"
+      - "schemas/wbr-task.schema.json"
+      - "docs/WBR/**"
+      - ".github/workflows/wbr-ci.yml"
+      - "runtime/ekta_runtime/api.py"
   pull_request:
     paths:
       - "runtime/ekta_runtime/wbr.py"
