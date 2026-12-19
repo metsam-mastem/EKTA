@@ -1,7 +1,8 @@
 # FontLab Progress Ledger
 
 **Last updated:** 2026-12-19  
-**Branch:** feature/ekta-fontlab-foundation-2026-12-19
+**Branch:** feature/ekta-fontlab-foundation-2026-12-19  
+**Draft PR:** https://github.com/metsam-mastem/EKTA/pull/316
 
 | Work item | State | Evidence / next action |
 |---|---|---|
