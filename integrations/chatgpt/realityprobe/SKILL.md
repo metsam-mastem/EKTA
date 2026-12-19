@@ -39,7 +39,7 @@ A digest establishes byte-level identity, not source authenticity, correctness o
 
 ## Evidence Debt levels
 
-Use EKTA's canonical levels; do not reinterpret them as confidence percentages:
+Use RealityProbe's provisional E0–E3 operational scale defined in `docs/JARYAN_REALITYPROBE/02_REQUIREMENTS_AND_ACCEPTANCE.md`. These levels are not part of EKTA's canonical Claim/Evidence schemas and must not be represented as repository-wide canonical status until separately approved. Do not reinterpret them as confidence percentages:
 - `E0`: no evidence requirement or claim not yet normalized.
 - `E1`: evidence identified but not collected.
 - `E2`: evidence collected but incomplete, stale or not independently checked.
@@ -100,7 +100,7 @@ Ask what observable result would make the claim false, whether that result is pr
 
 ### 5. Calculate evidence debt
 
-Assign the canonical E0–E3 level. Explain the missing evidence and the minimum artifact or observation needed to reduce the debt. Do not confuse Evidence Debt with claim verdict.
+Assign the provisional RealityProbe E0–E3 level. Explain the missing evidence and the minimum artifact or observation needed to reduce the debt. Do not confuse Evidence Debt with claim verdict.
 
 ### 6. Select the minimum decisive probe
 
