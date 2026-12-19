@@ -38,25 +38,21 @@ def collect_findings(report: dict[str, Any]) -> list[dict[str, Any]]:
                 }
     return sorted(findings.values(), key=lambda item: (item["severity"], item["package"], item["id"]))
 
-def count_packages(report: dict[str, Any]) -> int:
-    results = report.get("results")
-    if not isinstance(results, list):
-        raise ValueError("OSV report is missing the results array.")
-    total = 0
-    for result in results:
-        packages = result.get("packages", [])
-        if not isinstance(packages, list):
-            raise ValueError("OSV report contains an invalid packages collection.")
-        total += len(packages)
-    return total
+def count_packages(sbom: dict[str, Any]) -> int:
+    packages = sbom.get("packages")
+    if not isinstance(packages, list):
+        raise ValueError("SPDX SBOM is missing the packages array.")
+    return len(packages)
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--summary", required=True, type=Path)
+    parser.add_argument("--sbom", required=True, type=Path)
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8"))
-    package_count = count_packages(report)
+    sbom = json.loads(args.sbom.read_text(encoding="utf-8"))
+    package_count = count_packages(sbom)
     if package_count == 0:
         raise ValueError("OSV scan extracted zero packages; refusing to treat an empty scan as a clean security result.")
     findings = collect_findings(report)
