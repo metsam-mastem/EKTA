@@ -48,7 +48,7 @@ Included:
 
 ## CI findings and corrective action
 
-Workflow run `50444926725` completed the focused RealityProbe steps successfully: MCP adapter import, four schema meta-validation checks, CLI unit tests and MCP contract tests. The full repository unittest step then ran 679 tests and failed one existing offline-readiness assertion because the new optional `realityprobe-mcp` dependency group had not yet been added to `config/offline/dependency-policy.json`. The policy inventory was corrected in commit `fc5b7a9207b12a2b1ced6707df8692bbf02e1bb5`. Two additional MCP symlink-parent regression tests were added afterward. A clean rerun covering the policy correction and latest tests is pending; therefore the full repository suite is NOT PASS.
+Workflow run `50444926725` completed the focused RealityProbe steps successfully: MCP adapter import, four schema meta-validation checks, CLI unit tests and MCP contract tests. The full repository unittest step then ran 679 tests and failed one existing offline-readiness assertion because the new optional `realityprobe-mcp` dependency group had not yet been added to `config/offline/dependency-policy.json`. The policy inventory was corrected in commit `fc5b7a9207b12a2b1ced6707df8692bbf02e1bb5`. Two additional MCP symlink-parent regression tests were added afterward. A separate workflow run `50445029045` was observed pending for an earlier revision, before the dependency-policy correction. No post-correction CI result was retrieved for the latest branch revision; therefore the full repository suite remains NOT VERIFIED.
 
 ## Release gates
 
