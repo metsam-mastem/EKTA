@@ -42,6 +42,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up R
+        uses: r-lib/actions/setup-r@c8f08bbf55ff133d4f0303f94278e553ff6a2986
+        with:
+          r-version: "release"
+
       - name: Validate source catalogs without network
         run: |
           python projects/polyglot-engineering/tools/polyglot_acquire.py --catalog projects/polyglot-engineering/catalog/sources.json --output build/polyglot-docs --profile docs --dry-run
