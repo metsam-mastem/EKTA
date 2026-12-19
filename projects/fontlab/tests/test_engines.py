@@ -27,8 +27,7 @@ def test_fontmake_build_records_artifact_hash_and_never_uses_shell(tmp_path, mon
 
     assert result["success"] is True
     assert result["artifacts"][0]["sha256"]
-    assert observed["kwargs"] if "kwargs" in observed else True
-    assert observed["shell"] is not True
+    assert "shell" not in observed
     assert "-o" in observed["command"]
     assert result["stdout"] == "built"
 
