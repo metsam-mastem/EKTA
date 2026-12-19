@@ -86,3 +86,14 @@ This is a related runtime specification, not a prior RealityProbe implementation
 The repository already contains `docs/TRACEABILITY_MODEL.md`, `schemas/claim.schema.json`, `schemas/evidence.schema.json`, `schemas/traceability-link.schema.json` and `tools/validate_traceability.py`. These are canonical authorities for durable EKTA claims, evidence events and traceability links.
 
 An initial RealityProbe draft briefly introduced separate claim/evidence schemas. That draft was superseded on this feature branch: the old `realityprobe-evidence.schema.json` path is now a deprecated compatibility reference, and the active runtime observation contract is `realityprobe-observation.schema.json`. Runtime observations remain non-canonical until a governed promotion process maps them to EKTA's existing evidence contract and collision-checked identifier namespace.
+
+
+## 2026-12-19 — Consolidation branch 0.2.0
+
+A new branch, `feat/jaryan-realityprobe-v0.2.0`, was created from the current EKTA `main` to avoid wholesale merging of two diverged historical branches. RealityProbe-scoped specifications, the CLI, MCP adapter, ChatGPT skill source, tests and integration files were selectively transferred from:
+- `feat/jaryan-realityprobe-v0.1.0`;
+- `feat/jaryan-realityprobe-chatgpt-v0.1.1`.
+
+The consolidation explicitly preserves EKTA's canonical Claim/Evidence/Traceability schemas. RealityProbe E0–E3 Evidence Debt is documented as a provisional subsystem scale, not a canonical EKTA lifecycle status. The MCP adapter was hardened to reject symbolic links in any path component, with focused regression tests added.
+
+GitHub Actions validation was configured and triggered on the feature branch. At the time this history entry was written, the run was still in progress; no CI PASS is claimed.
