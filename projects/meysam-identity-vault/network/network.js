@@ -126,13 +126,32 @@ async function importBackup(file) {
 }
 async function importProfiles(file) {
   const parsed = JSON.parse(await file.text());
-  const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format) ? [parsed.profile] : parsed.format === "miv-directory" && Array.isArray(parsed.profiles) ? parsed.profiles : [];
+  const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format)
+    ? [parsed.profile]
+    : parsed.format === "miv-directory" && Array.isArray(parsed.profiles)
+      ? parsed.profiles
+      : [];
   if (!incoming.length) throw new Error("ساختار فایل MIV شناخته نشد.");
   let imported = 0;
   for (const item of incoming) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
     if (parsed.format === "miv-profile-bundle") {
-      if (!item || typeof item.id !== "string" || !item.id.startsWith("miv:")) continue;
-      await store.put("profiles", { ...item, isOwnProfile: true });
+      if (!/^miv:[a-z0-9][a-z0-9._:-]{2,127}$/i.test(String(item.id || ""))) {
+        throw new Error("شناسهٔ پایدار نمایه نامعتبر است.");
+      }
+      if (!/^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/.test(String(item.handle || "").toLowerCase())) {
+        throw new Error("شناسهٔ کاربری نمایه نامعتبر است.");
+      }
+      if (typeof item.displayName !== "string" || !item.displayName.trim()) {
+        throw new Error("نام نمایشی نمایه الزامی است.");
+      }
+      if (item.visibility === "public") {
+        await store.put("profiles", { ...buildPublicDirectoryRecord(item), isOwnProfile: true });
+      } else if (item.visibility === "private") {
+        await store.put("profiles", { ...item, isOwnProfile: true });
+      } else {
+        throw new Error("سطح دسترسی نمایه نامعتبر است.");
+      }
       ownId = item.id;
       imported += 1;
       continue;
@@ -143,7 +162,7 @@ async function importProfiles(file) {
     imported += 1;
   }
   await refresh();
-  status.textContent = imported + " نمایهٔ عمومی وارد شد.";
+  status.textContent = imported + " نمایه وارد شد.";
 }
 async function init() {
   try {
@@ -176,6 +195,6 @@ async function init() {
   }
 }
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  addEventListener("load", () => navigator.serviceWorker.register("../miv-sw.js", { scope: "./" }).catch(() => {}));
+  addEventListener("load", () => navigator.serviceWorker.register("../miv-sw.js", { scope: "../" }).catch(() => {}));
 }
 init();
