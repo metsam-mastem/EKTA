@@ -64,13 +64,15 @@ ekta-fontlab inventory ./fonts --output ./var/inventory.json --db ./var/fontlab.
 pytest -q
 ```
 
-Commands currently implemented:
-- `doctor`: environment and optional FontTools detection.
-- `init-db`: create or extend the local SQLite index.
-- `inventory`: local file inventory, SHA-256, optional metadata, JSON and SQLite.
-- `sources validate`: validate source manifest and license evidence fields.
+Commands implemented in the current full-stack branch:
+- `doctor`, `init-db`, `inventory`: environment, SQLite and local font indexing.
+- `sources validate`, `sources fetch`: registry checks and explicit checksum-gated GitHub source acquisition.
+- `build`, `qa`, `fontforge`: build, quality checks and optional conversion.
+- `shape`, `render`, `text-audit`: shaping, glyph rasterization and Unicode/bidi diagnostics.
+- `serve`: loopback-only read-only local API and static workbench.
+- `bundle`: portable Python wheelhouse archive with wheel checksums.
 
-The source catalog currently has candidate sources with no pinned revisions and UNREVIEWED licenses. This is intentional; validation warns instead of claiming approval.
+Current branch CI is pending; implementation must not be described as validated until the latest head's jobs complete. The text-audit script labels are heuristics, not a full Unicode Script property or UAX #9 implementation. The offline bundle contains Python wheels, not native FontForge binaries.
 
 ## Status vocabulary
 
