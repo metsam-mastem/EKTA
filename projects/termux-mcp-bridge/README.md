@@ -27,19 +27,26 @@ Then start the bridge. Browser approvals require the exact dashboard origin to b
 export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
 ```
 
-Then start the bridge:
+For local-only access, start the bridge:
 
 ```bash
 bash scripts/start.sh
 ```
 
-The startup script prints the local MCP endpoint, dashboard URL and bearer token location. Start the tunnel in a second Termux session:
+For remote browser/MCP access, start the tunnel first in one Termux session:
 
 ```bash
 bash scripts/tunnel-quick.sh
 ```
 
-Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`. The bearer token is stored locally in `~/.config/jaryan-termux-bridge/token`; do not paste it into public issues, commits or chat messages. Configure the MCP client to send it as an HTTP Bearer token. The dashboard is at the same HTTPS host root; enter the token in its access field.
+Copy the HTTPS hostname printed by cloudflared. In a second Termux session, configure that exact origin and start the bridge:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+bash scripts/start.sh
+```
+
+The tunnel may show an origin connection error until the bridge starts. MCP endpoint is the HTTPS hostname plus `/mcp`. The bearer token is stored locally in `~/.config/jaryan-termux-bridge/token`; do not paste it into public issues, commits or chat messages. Configure the MCP client to send it as an HTTP Bearer token. The dashboard is at the same HTTPS host root; enter the token in its access field. If you change the tunnel hostname, restart the bridge with the new exact origin.
 
 ## What it provides
 
