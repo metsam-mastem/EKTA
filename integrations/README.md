@@ -21,3 +21,13 @@ The submodule preserves GTC as an independent project and exposes its complete s
 - Evidence: [verification register](../docs/integrations/3DCAP_EVIDENCE_REGISTER.md)
 
 The source remains independently governed. The upstream repository had no declared license at the inspected revision; do not copy, vendor, modify for redistribution, or commercially reuse upstream material until its license and ownership are clarified. The EKTA integration is a source pointer and knowledge reference only.
+
+## Additional independent project references
+
+These projects remain separate repositories. Their integration records document boundaries and candidate interfaces; they do not vendor source code or imply runtime connectivity.
+
+- **SAEQE:** https://github.com/metsam-mastem/SAEQE — [integration record](../docs/integrations/SAEQE_INTEGRATION.md)
+- **Atomic-Z-Customi-Z:** https://github.com/metsam-mastem/Atomic-Z-Customi-Z — [integration record](../docs/integrations/ATOMIC_Z_CUSTOMI_Z_INTEGRATION.md)
+- **CORE-ON:** https://github.com/metsam-mastem/CORE-ON — [integration record](../docs/integrations/CORE_ON_INTEGRATION.md)
+
+See the [EKTA Universe project integration matrix](../docs/EKTA_UNIVERSE/PROJECT_INTEGRATION_MATRIX.md) for verified repositories and known project concepts. Root license files were not found at the inspected `LICENSE` paths for the three projects above; full license/dependency audits remain NOT RUN. No submodules were added.
