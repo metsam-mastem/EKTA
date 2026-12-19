@@ -23,6 +23,7 @@ Planes are logical responsibility boundaries. They do not mandate one process, c
 
 ## 2. Component interaction
 
+```mermaid
 flowchart TB
   USER[Human / External Client] --> UX[Experience Interfaces]
   UX --> APP[Application API and Session]
@@ -46,6 +47,8 @@ flowchart TB
   METER --> BILL[Billing / Plans / Entitlements]
   OPS[CI/CD / Deployment] --> APP
   OPS --> RUN
+```
+
 
 ## 3. Critical distinctions
 - API gateway protects application endpoints; model gateway governs model-provider calls, routing, credentials, quotas and model telemetry.
