@@ -57,15 +57,27 @@ def make_handler(token: str, audit_log: Path | None = None):
             return
 
         def _send(self, status: int, payload: dict):
+            try:
+                _write_audit(audit_log, {
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "method": getattr(self, "_audit_method", "GET"),
+                    "route": getattr(self, "_audit_route", "/unknown"),
+                    "status": status,
+                    "duration_ms": round((time.monotonic() - getattr(self, "_audit_started", time.monotonic())) * 1000, 2),
+                })
+            except OSError:
+                status = 503
+                payload = {"error": "audit log unavailable; request rejected"}
             body = _json_bytes(payload)
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            if status == 405:
+                self.send_header("Allow", "GET")
             self.end_headers()
             self.wfile.write(body)
-
         def _authorized(self) -> bool:
             supplied = self.headers.get("Authorization", "")
             if not supplied.startswith("Bearer "):
@@ -73,22 +85,12 @@ def make_handler(token: str, audit_log: Path | None = None):
             candidate = supplied[7:].encode("utf-8")
             return hmac.compare_digest(candidate, expected)
 
-        def _audit(self, route: str, status: int, started: float):
-            try:
-                _write_audit(audit_log, {
-                    "timestamp": datetime.now(timezone.utc).isoformat(),
-                    "method": "GET",
-                    "route": route,
-                    "status": status,
-                    "duration_ms": round((time.monotonic() - started) * 1000, 2),
-                })
-            except OSError:
-                # A failed audit write must fail the request closed.
-                raise
-
         def do_GET(self):
             started = time.monotonic()
             route = urlsplit(self.path).path
+            self._audit_started = started
+            self._audit_route = route
+            self._audit_method = "GET"
             status = 500
             try:
                 if len(self.path) > 2048:
@@ -142,34 +144,22 @@ def make_handler(token: str, audit_log: Path | None = None):
             except Exception:
                 status = 502
                 self._send(status, {"error": "upstream or bridge failure"})
-            finally:
-                try:
-                    self._audit(route, status, started)
-                except OSError:
-                    # Do not silently continue if configured audit evidence cannot be written.
-                    try:
-                        self._send(503, {"error": "audit log unavailable; request rejected"})
-                    except OSError:
-                        pass
-
         def _method_not_allowed(self):
-            self.send_header("Allow", "GET")
+            self._audit_started = time.monotonic()
+            self._audit_route = urlsplit(self.path).path
+            self._audit_method = self.command
             self._send(405, {"error": "method not allowed; bridge is read-only"})
 
         def do_POST(self):
-            self.send_response(405)
             self._method_not_allowed()
 
         def do_PUT(self):
-            self.send_response(405)
             self._method_not_allowed()
 
         def do_PATCH(self):
-            self.send_response(405)
             self._method_not_allowed()
 
         def do_DELETE(self):
-            self.send_response(405)
             self._method_not_allowed()
 
     return Handler
