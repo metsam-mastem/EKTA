@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-AIPR-0001  
 **Version:** 0.1.0  
-**Status:** IMPLEMENTATION PROPOSED; code added on feature branch; exact-head CI pending  
+**Status:** INITIAL RUNTIME SLICE IMPLEMENTED; focused contract CI passed on code revision 85bdd5902d46c7f4645d4dd904d35988d9654f32; later changes are documentation/source-register only  
 **Parent authority:** AI Systems Engineering Atlas (EKTA-AISEA-0001)
 
 ## Purpose
@@ -58,7 +58,7 @@ The gateway is not a worker scheduler. Agent lifecycle, workflow DAG planning, t
 ## API integration sequence
 
 1. Add gateway configuration to the existing EKTA Runtime settings.
-2. Expose a bounded POST /api/v1/ai/models/complete endpoint through the existing application API.
+2. Extend the existing loopback-only `POST /api/v1/ai/platform/chat` facade to approved remote providers only after credential, egress and policy gates are implemented.
 3. Add provider health and capability inventory as read-only endpoints.
 4. Add durable job state by extending the existing runtime ledger.
 5. Connect context assembly to UCM and Knowledge Intelligence.
@@ -76,4 +76,4 @@ python -m pytest tests/test_model_gateway.py -q
 python -m json.tool schemas/ai-platform-request.schema.json
 ```
 
-Exact-head GitHub Actions and full repository validation are still required. Fake-adapter tests do not verify a real provider, network path, model quality, latency, cost or production security.
+Focused GitHub Actions run #32 passed on the code revision identified above. The full EKTA validation run remains separate. Fake-adapter tests do not verify a real provider, network path, model quality, latency, cost or production security.
