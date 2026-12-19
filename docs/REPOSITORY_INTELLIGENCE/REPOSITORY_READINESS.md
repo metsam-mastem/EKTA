@@ -16,7 +16,7 @@
 | Architecture docs | System context, boundaries and major flows | EXISTS across architecture/docs |
 | Schemas and registries | Machine-readable contracts with owners | EXISTS across schemas/registry/taxonomy |
 | Tests and CI | Reproducible checks and visible evidence | EXISTS; subsystem workflows present |
-| Topics/tags | Relevant discovery keywords, no keyword stuffing | Not verified through repository settings |
+| Topics/tags | Relevant discovery keywords, no keyword stuffing; lowercase, hyphenated, maximum 20 topics | Current values not verified; settings write unavailable in this workflow |
 | Citation metadata | CITATION.cff when academic citation is a project requirement | Not required by this integration; assess separately |
 | Code of Conduct | Contribution community policy | Not audited in this pass |
 
@@ -39,7 +39,7 @@ EKTA already has extensive root navigation and a Mermaid lifecycle. This change 
 
 - Preserve stable, descriptive names and existing canonical paths.
 - Use Markdown for human-readable architecture and operating instructions.
-- Use Mermaid `.mmd` or fenced blocks for diagrams-as-code.
+- Use Mermaid `.mmd` or fenced blocks for diagrams-as-code. GitHub renders Mermaid in Markdown and also renders committed `.mmd` files directly; keep the source versioned.
 - Use JSON Schema for machine-validated JSON contracts.
 - Use YAML only where a registry/configuration contract already uses YAML.
 - Keep generated output in ignored `build/` or CI artifacts.
@@ -72,7 +72,7 @@ The repository settings surface should be reviewed separately for:
 - Security features and dependency alerts.
 - License detection and community health files.
 
-The current GitHub connector can inspect repository metadata but does not expose a repository-settings write operation in this workflow. No description, topic, visibility, protection or other repository setting is changed by this documentation patch.
+The current GitHub connector can inspect repository metadata but does not expose a repository-settings write operation in this workflow. No description, topic, visibility, protection or other repository setting is changed by this documentation patch. Candidate topics for an owner-reviewed update: `engineering-knowledge`, `engineering-atlas`, `systems-engineering`, `software-architecture`, `hardware-engineering`, `knowledge-graph`, `engineering-research`, `ai-engineering`. Confirm existing topics and avoid duplicates before applying them.
 
 ## 6. Acceptance checklist
 
