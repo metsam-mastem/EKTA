@@ -604,6 +604,88 @@
       "evidence_state": "source-linked",
       "last_reviewed": "2026-12-20",
       "notes": "Identity link seeded from public project sources; release, license and detailed capability verification pending."
+    },
+    {
+      "software_id": "ESIA-SW-000025",
+      "name": "OpenDesign",
+      "record_type": "application",
+      "discovery_status": "EMERGING",
+      "source_model": "open-source",
+      "domains": [
+        "ai-design",
+        "design-systems",
+        "prototyping",
+        "creative-production"
+      ],
+      "primary_url": "https://open-design.ai/",
+      "repository_url": "https://github.com/nexu-io/open-design",
+      "license": "Apache-2.0",
+      "deployment_modes": [
+        "local",
+        "desktop",
+        "browser"
+      ],
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux-from-source"
+      ],
+      "capabilities": [
+        "agent-assisted-design",
+        "design-systems",
+        "prototyping",
+        "slides",
+        "media-workflows",
+        "extensible-plugins"
+      ],
+      "evidence_state": "source-linked",
+      "evidence_urls": [
+        "https://github.com/nexu-io/open-design",
+        "https://github.com/nexu-io/open-design/blob/main/README.md"
+      ],
+      "last_reviewed": "2026-12-20",
+      "notes": "Emerging candidate discovered in the December 2026 research pass. Verify platform release artifacts and current feature maturity before deployment."
+    },
+    {
+      "software_id": "ESIA-SW-000026",
+      "name": "Nimbalyst",
+      "record_type": "application",
+      "discovery_status": "EMERGING",
+      "source_model": "open-source",
+      "domains": [
+        "ai-development",
+        "developer-workspace",
+        "agent-orchestration"
+      ],
+      "primary_url": "https://nimbalyst.com/",
+      "repository_url": "https://github.com/nimbalyst/nimbalyst",
+      "license": "MIT",
+      "deployment_modes": [
+        "local",
+        "desktop"
+      ],
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "iOS-companion",
+        "Android-companion"
+      ],
+      "capabilities": [
+        "parallel-coding-agent-sessions",
+        "visual-diff-review",
+        "git-worktrees",
+        "task-kanban",
+        "visual-markdown-and-diagram-editing",
+        "mcp-client-and-servers"
+      ],
+      "evidence_state": "source-linked",
+      "evidence_urls": [
+        "https://github.com/nimbalyst/nimbalyst",
+        "https://nimbalyst.com/open-source/"
+      ],
+      "last_reviewed": "2026-12-20",
+      "notes": "Emerging candidate discovered in the December 2026 research pass. Confirm platform-specific availability and current agent integrations before deployment."
     }
   ]
 }
