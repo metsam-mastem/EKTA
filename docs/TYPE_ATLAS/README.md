@@ -18,3 +18,7 @@ This atlas treats type as a complete engineered system: script design, glyph con
 
 ## Maturity
 The atlas index and Vazir Next engineering foundation are documented. Glyph drawing, source import, binary font generation and platform verification remain future implementation work.
+
+## Execution workbench
+
+The operational workbench is [EKTA FontLab](../../projects/fontlab/README.md). This atlas remains the canonical knowledge authority; FontLab provides source intake, local inventory, build orchestration, QA evidence and future engine adapters. Vazir Next is the first planned consumer project.

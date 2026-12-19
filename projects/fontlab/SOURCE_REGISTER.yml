@@ -1,0 +1,101 @@
+schema_version: 1
+project: EKTA-FONTLAB
+accessed_on: 2026-12-19
+policy:
+  pin_exact_commit_or_release: true
+  verify_license_at_pinned_revision: true
+  hash_downloaded_artifacts: true
+  automatic_execution_of_imported_code: false
+  automatic_font_installation: false
+  redistribute_only_after_license_review: true
+sources:
+  - id: FL-SRC-001
+    name: FontTools
+    url: https://github.com/fonttools/fonttools
+    role: font parsing, inspection and manipulation
+    license_status: verify-at-sync
+    priority: critical
+  - id: FL-SRC-002
+    name: FontForge
+    url: https://github.com/fontforge/fontforge
+    role: interactive font editor and outline tooling
+    license_status: verify-at-sync
+    priority: critical
+  - id: FL-SRC-003
+    name: HarfBuzz
+    url: https://github.com/harfbuzz/harfbuzz
+    role: Unicode text shaping and OpenType layout
+    license_status: verify-at-sync
+    priority: critical
+  - id: FL-SRC-004
+    name: FreeType
+    url: https://gitlab.freedesktop.org/freetype/freetype
+    role: font loading and glyph rasterization
+    license_status: verify-at-sync
+    priority: critical
+  - id: FL-SRC-005
+    name: fontmake
+    url: https://github.com/googlefonts/fontmake
+    role: UFO and Designspace compilation
+    license_status: verify-at-sync
+    priority: high
+  - id: FL-SRC-006
+    name: ufo2ft
+    url: https://github.com/googlefonts/ufo2ft
+    role: UFO compilation backend
+    license_status: verify-at-sync
+    priority: high
+  - id: FL-SRC-007
+    name: FontBakery
+    url: https://github.com/fonttools/fontbakery
+    role: font quality assurance
+    license_status: verify-at-sync
+    priority: high
+  - id: FL-SRC-008
+    name: ICU
+    url: https://github.com/unicode-org/icu
+    role: Unicode and internationalization services
+    license_status: verify-at-sync
+    priority: high
+  - id: FL-SRC-009
+    name: FriBidi
+    url: https://github.com/fribidi/fribidi
+    role: bidirectional text algorithm
+    license_status: verify-at-sync
+    priority: high
+  - id: FL-SRC-010
+    name: Pango
+    url: https://github.com/GNOME/pango
+    role: paragraph and text layout
+    license_status: verify-at-sync
+    priority: medium
+  - id: FL-SRC-011
+    name: Graphite
+    url: https://github.com/silnrsi/graphite
+    role: smart font shaping engine
+    license_status: verify-at-sync
+    priority: medium
+  - id: FL-SRC-012
+    name: Google Fonts
+    url: https://github.com/google/fonts
+    role: curated open font source corpus
+    license_status: per-font-review
+    priority: high
+  - id: FL-SRC-013
+    name: Noto Fonts
+    url: https://github.com/notofonts
+    role: multilingual font families and script coverage
+    license_status: per-family-review
+    priority: high
+  - id: FL-SRC-014
+    name: SIL International fonts
+    url: https://github.com/silnrsi
+    role: minority-language and complex-script fonts
+    license_status: per-font-review
+    priority: high
+  - id: FL-SRC-015
+    name: Unicode Character Database
+    url: https://www.unicode.org/Public/UCD/latest/
+    role: normative character data
+    license_status: verify-at-sync
+    priority: critical

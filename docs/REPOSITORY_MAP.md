@@ -292,3 +292,8 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/UCM/reference/sqlite-schema.sql` — reference SQLite DDL; not yet wired into runtime.
 - UCM reuses existing EKTA taxonomy, relation registry, graph, search and Knowledge Intelligence; no parallel master taxonomy or graph is introduced.
 - **Maturity:** documentation and reference-contract deposit on `feat/ucm-universal-canonical-memory-mainline`; executable ingestion/runtime and tests remain NOT IMPLEMENTED.
+
+## EKTA FontLab
+
+- `projects/fontlab/` — local-first font engineering workbench: architecture, source registry, data model, offline synchronization policy, research register, build/test plan, roadmap and initial Python CLI.
+- `docs/TYPE_ATLAS/` remains the canonical typography knowledge atlas; `docs/TYPE_ATLAS/VAZIR_NEXT/` remains the flagship typeface design project.
