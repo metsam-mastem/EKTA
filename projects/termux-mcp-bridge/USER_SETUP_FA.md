@@ -58,6 +58,15 @@ https://YOUR-TUNNEL-URL/mcp
 
 در MCP client سازگار، یک سرور Streamable HTTP با URL بالا بساز و احراز هویت Bearer Token را با مقدار فایل token تنظیم کن. اگر کلاینت امکان تنظیم Bearer Token یا هدر Authorization را ندارد، آن کلاینت با این نسخه سازگار نیست؛ توکن را داخل URL قرار نده.
 
+برای درخواست‌های دارای هدر `Origin`، مقدار دقیق مبدأ وب باید پیش از اجرای سرویس در `JARYAN_ALLOWED_ORIGINS` ثبت شود. برای نمونه:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+bash scripts/start.sh
+```
+
+درخواست‌های MCP غیرمرورگری که هدر Origin ندارند، مشمول این allowlist نیستند؛ احراز هویت Bearer همچنان اجباری است.
+
 **محدودیت ChatGPT:** طبق مستندات فعلی OpenAI، ساخت اتصال MCP سفارشی در ChatGPT برای workspaceهای Business و Enterprise/Edu از طریق وب ارائه می‌شود و اپ موبایل ChatGPT از اتصال مستقیم MCP سفارشی پشتیبانی نمی‌کند. بنابراین روی حساب Free و اپ اندروید، اتصال مستقیم این سرور را نباید مفروض گرفت. یک کلاینت MCP سازگار یا مسیر Codex محلی جایگزین است. وضعیت دسترسی حساب ممکن است تغییر کند.
 
 ## مرحله ۶ — آزمون
