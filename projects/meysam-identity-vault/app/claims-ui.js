@@ -1,4 +1,4 @@
-import { assessClaimEvidence, findClaimConflicts, transitionClaimStatus, validateMivClaim } from "../engine/identity/claims.js";
+import { assessClaimEvidence, findClaimConflicts, transitionClaimStatus, validateMivClaim, validateClaimsBackup } from "../engine/identity/claims.js";
 const DB_NAME = "miv-claims-v1", STORE = "records", $ = selector => document.querySelector(selector);
 const state = { claims: [], evidence: [] }, message = value => { $("#message").textContent = value; };
 function openDb() { return new Promise((resolve, reject) => { const request = indexedDB.open(DB_NAME, 1); request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE, { keyPath: "key" }); }; request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); }); }
@@ -38,5 +38,15 @@ $("#evidence-form").addEventListener("submit", async event => {
  state.evidence.push(evidence); claim.evidence_ids.push(evidence.id); await persist(); event.target.reset(); render(); message("شاهد متصل شد. بازبینی و تأیید نهایی همچنان به بازبین مورداعتماد نیاز دارد.");
 });
 $("#export").addEventListener("click", () => { const blob = new Blob([JSON.stringify({ schema: "miv-claims-export-v1", exported_at: new Date().toISOString(), claims: state.claims, evidence: state.evidence }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = "miv-claims-backup.json"; link.click(); URL.revokeObjectURL(url); });
-$("#import").addEventListener("change", async event => { const file = event.target.files?.[0]; if (!file) return; try { const data = JSON.parse(await file.text()); if (data.schema !== "miv-claims-export-v1" || !Array.isArray(data.claims) || !Array.isArray(data.evidence)) throw new Error("ساختار فایل پشتیبان معتبر نیست."); if (!data.claims.every(item => validateMivClaim(item).valid)) throw new Error("حداقل یک ادعا نامعتبر است."); state.claims = data.claims; state.evidence = data.evidence; await persist(); render(); message("پشتیبان وارد شد؛ مجموعهٔ قبلی با نسخهٔ واردشده جایگزین شد."); } catch (error) { message("خطا در ورود: " + error.message); } event.target.value = ""; });
+$("#import").addEventListener("change", async event => {
+ const file = event.target.files?.[0]; if (!file) return;
+ try {
+  if (file.size > 5 * 1024 * 1024) throw new Error("حجم فایل پشتیبان بیش از ۵ مگابایت است.");
+  const data = JSON.parse(await file.text()), validation = validateClaimsBackup(data);
+  if (!validation.valid) throw new Error(validation.errors.slice(0, 8).join("؛ "));
+  state.claims = data.claims; state.evidence = data.evidence; await persist(); render();
+  message("پشتیبان معتبر وارد شد؛ جایگزینی در یک تراکنش IndexedDB انجام شد.");
+ } catch (error) { message("خطا در ورود: " + error.message); }
+ event.target.value = "";
+});
 load().catch(error => message("ذخیره‌ساز محلی در دسترس نیست: " + error.message));
