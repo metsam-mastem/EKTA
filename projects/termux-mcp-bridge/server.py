@@ -6,6 +6,7 @@ import os
 import secrets
 import shutil
 import time
+from threading import Lock
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,11 @@ ALLOWED_ORIGINS.update(
     if origin.strip()
 )
 
+APPROVAL_TTL_SECONDS = 90
+APPROVALS: dict[str, dict[str, Any]] = {}
+APPROVAL_LOCK = Lock()
+MUTATING_OPERATIONS = {"write", "mkdir", "delete", "upload", "copy", "move"}
+
 mcp = FastMCP(APP_NAME, instructions="Scoped Termux file manager. Never request or expose secrets. No shell execution is available.")
 
 
@@ -113,6 +119,33 @@ def safe_path(raw: str) -> Path:
         except ValueError:
             continue
     raise PermissionError("Path is outside the approved Termux workspace roots.")
+
+
+def issue_approval(operation: str, target: str, ttl_seconds: int = APPROVAL_TTL_SECONDS) -> str:
+    """Issue a short-lived, single-use ticket for one exact mutation target."""
+    if operation not in MUTATING_OPERATIONS or not isinstance(target, str) or not target:
+        raise ValueError("Invalid approval operation or target.")
+    ticket = secrets.token_urlsafe(32)
+    expires_at = time.time() + max(1, min(int(ttl_seconds), APPROVAL_TTL_SECONDS))
+    with APPROVAL_LOCK:
+        APPROVALS[ticket] = {"operation": operation, "target": target, "expires_at": expires_at}
+    return ticket
+
+
+def consume_approval(ticket: str | None, operation: str, target: str) -> None:
+    """Consume a matching, unexpired, one-time approval ticket."""
+    if not isinstance(ticket, str) or not ticket:
+        raise PermissionError("Mutation blocked: obtain an explicit dashboard approval ticket.")
+    with APPROVAL_LOCK:
+        record = APPROVALS.get(ticket)
+        if record is None:
+            raise PermissionError("Mutation blocked: approval ticket is invalid or already used.")
+        if record["expires_at"] <= time.time():
+            APPROVALS.pop(ticket, None)
+            raise PermissionError("Mutation blocked: approval ticket expired.")
+        if not hmac.compare_digest(record["operation"], operation) or not hmac.compare_digest(record["target"], target):
+            raise PermissionError("Mutation blocked: approval ticket does not match this operation and path.")
+        APPROVALS.pop(ticket, None)
 
 
 def visible_children(folder: Path) -> list[Path]:
@@ -199,9 +232,10 @@ def read_text_file(path: str, max_chars: int = 30000) -> str:
 
 
 @mcp.tool()
-def write_text_file(path: str, content: str, overwrite: bool = False) -> str:
-    """Write UTF-8 text. Existing files require overwrite=true."""
+def write_text_file(path: str, content: str, overwrite: bool = False, approval_id: str | None = None) -> str:
+    """Write UTF-8 text with a short-lived dashboard-issued approval ticket."""
     file = safe_path(path)
+    consume_approval(approval_id, "write", str(file))
     encoded = content.encode("utf-8")
     if len(encoded) > MAX_TEXT_BYTES:
         raise ValueError("Text exceeds the 1 MB write limit.")
@@ -213,17 +247,19 @@ def write_text_file(path: str, content: str, overwrite: bool = False) -> str:
 
 
 @mcp.tool()
-def make_directory(path: str) -> str:
-    """Create a directory inside an approved root."""
+def make_directory(path: str, approval_id: str | None = None) -> str:
+    """Create a directory with a short-lived dashboard-issued approval ticket."""
     folder = safe_path(path)
+    consume_approval(approval_id, "mkdir", str(folder))
     folder.mkdir(parents=True, exist_ok=True)
     return f"Created: {folder}"
 
 
 @mcp.tool()
-def copy_path(source: str, destination: str) -> str:
-    """Copy a file or directory; destination must not already exist."""
+def copy_path(source: str, destination: str, approval_id: str | None = None) -> str:
+    """Copy a file or directory with a scoped dashboard-issued approval ticket."""
     src, dst = safe_path(source), safe_path(destination)
+    consume_approval(approval_id, "copy", f"{src}\\0{dst}")
     if not src.exists():
         raise ValueError("Source does not exist.")
     if dst.exists():
@@ -234,9 +270,10 @@ def copy_path(source: str, destination: str) -> str:
 
 
 @mcp.tool()
-def move_path(source: str, destination: str) -> str:
-    """Move a file or directory; destination must not already exist."""
+def move_path(source: str, destination: str, approval_id: str | None = None) -> str:
+    """Move a file or directory with a scoped dashboard-issued approval ticket."""
     src, dst = safe_path(source), safe_path(destination)
+    consume_approval(approval_id, "move", f"{src}\\0{dst}")
     if not src.exists():
         raise ValueError("Source does not exist.")
     if dst.exists():
@@ -247,11 +284,13 @@ def move_path(source: str, destination: str) -> str:
 
 
 @mcp.tool()
-def delete_path(path: str, confirm: bool = False) -> str:
-    """Irreversibly delete a file or directory; requires confirm=true."""
-    if confirm is not True:
-        raise PermissionError("Deletion blocked. Explicit confirmation is required.")
+def delete_path(path: str, confirm: bool = False, approval_id: str | None = None) -> str:
+    """Irreversibly delete a file or directory using a scoped approval ticket.
+
+    The legacy confirm boolean is retained for compatibility but is not authorization.
+    """
     target = safe_path(path)
+    consume_approval(approval_id, "delete", str(target))
     if target in ROOTS or target == HOME or not target.exists():
         raise ValueError("Refusing to delete an approved root or a missing path.")
     shutil.rmtree(target) if target.is_dir() else target.unlink()
@@ -286,15 +325,16 @@ const el=id=>document.getElementById(id);
 function auth(){return {"Authorization":"Bearer "+token}}
 async function api(url,opts={}){if(!token)throw Error("Connect with your token first");opts.headers={...(opts.headers||{}),...auth()};let r=await fetch(url,opts);let data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||("HTTP "+r.status));return data}
 function msg(s){el("message").textContent=s}
+async function approval(operation,payload){const target=payload.path||((payload.source||"")+" → "+(payload.destination||""));if(!confirm("Approve "+operation+" for "+target+"?"))throw Error("Approval cancelled");const d=await api("/api/approvals/issue",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({operation,...payload})});return d.approval_id}
 async function connect(){token=el("token").value.trim();try{await api("/api/status");el("state").textContent="Connected";await browse()}catch(e){token="";el("state").textContent="Connection failed";msg(e.message)}}
 async function browse(){try{let p=el("path").value||".";let d=await api("/api/list?path="+encodeURIComponent(p));el("listing").innerHTML="";el("path").value=d.path;d.items.forEach(x=>{let row=document.createElement("div");row.className="item";let name=document.createElement("span");name.className="name";name.textContent=(x.kind==="directory"?"📁 ":"📄 ")+x.name;let actions=document.createElement("div");actions.className="row";let open=document.createElement("button");open.textContent=x.kind==="directory"?"Open":"Read";open.onclick=()=>x.kind==="directory"?(el("path").value=x.path,browse()):read(x.path);let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>remove(x.path);actions.append(open,del);row.append(name,actions);el("listing").append(row)})}catch(e){msg(e.message)}}
 async function read(p){try{let d=await api("/api/read?path="+encodeURIComponent(p));currentFile=p;el("editorTitle").textContent=p;el("editor").value=d.content;msg("Loaded "+p)}catch(e){msg(e.message)}}
-async function save(){try{if(!currentFile)throw Error("Select a text file first");let d=await api("/api/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:currentFile,content:el("editor").value,overwrite:true})});msg(d.result)}catch(e){msg(e.message)}}
-async function newFolder(){let n=prompt("New folder name");if(!n)return;try{await api("/api/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:(el("path").value.replace(/\/$/,"")+"/"+n)})});browse()}catch(e){msg(e.message)}}
-async function remove(p){if(!confirm("Permanently delete "+p+"?"))return;try{await api("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p,confirm:true})});msg("Deleted "+p);browse()}catch(e){msg(e.message)}}
+async function save(){try{if(!currentFile)throw Error("Select a text file first");let approval_id=await approval("write",{path:currentFile});let d=await api("/api/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:currentFile,content:el("editor").value,overwrite:true,approval_id})});msg(d.result)}catch(e){msg(e.message)}}
+async function newFolder(){let n=prompt("New folder name");if(!n)return;try{let path=(el("path").value.replace(/\/$/,"")+"/"+n);let approval_id=await approval("mkdir",{path});await api("/api/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,approval_id})});browse()}catch(e){msg(e.message)}}
+async function remove(p){try{let approval_id=await approval("delete",{path:p});await api("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p,approval_id})});msg("Deleted "+p);browse()}catch(e){msg(e.message)}}
 async function search(){try{let d=await api("/api/search?path="+encodeURIComponent(el("path").value)+"&query="+encodeURIComponent(el("query").value));el("listing").innerHTML="";d.results.forEach(p=>{let b=document.createElement("button");b.textContent=p;b.style.display="block";b.style.margin="5px 0";b.onclick=()=>read(p);el("listing").append(b)})}catch(e){msg(e.message)}}
 async function downloadCurrent(){if(!currentFile)return msg("Select a file first");try{let r=await fetch("/api/download?path="+encodeURIComponent(currentFile),{headers:auth()});if(!r.ok)throw Error("Download failed");let blob=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=currentFile.split("/").pop();a.click();URL.revokeObjectURL(a.href)}catch(e){msg(e.message)}}
-async function uploadFile(){let f=el("upload").files[0];if(!f)return msg("Choose a file");let p=(el("path").value.replace(/\/$/,"")+"/"+f.name);try{let fd=new FormData();fd.append("file",f);fd.append("path",p);let r=await fetch("/api/upload",{method:"POST",headers:auth(),body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");msg(d.result);browse()}catch(e){msg(e.message)}}
+async function uploadFile(){let f=el("upload").files[0];if(!f)return msg("Choose a file");let p=(el("path").value.replace(/\/$/,"")+"/"+f.name);try{let approval_id=await approval("upload",{path:p});let fd=new FormData();fd.append("file",f);fd.append("path",p);fd.append("approval_id",approval_id);let r=await fetch("/api/upload",{method:"POST",headers:auth(),body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");msg(d.result);browse()}catch(e){msg(e.message)}}
 </script></body></html>"""
 
 
@@ -351,6 +391,27 @@ async def api_status(request: Request) -> Response:
     return JSONResponse({"status": "online", "name": APP_NAME, "roots": [str(p) for p in ROOTS]})
 
 
+async def api_issue_approval(request: Request) -> Response:
+    origin = request.headers.get("origin")
+    if not origin or not origin_is_allowed(origin):
+        return JSONResponse({"error": "Approval tickets can only be issued by the trusted dashboard origin."}, status_code=403)
+    try:
+        data = await request.json()
+        operation = data.get("operation")
+        if operation in {"write", "mkdir", "delete", "upload"}:
+            target = str(safe_path(data.get("path", "")))
+        elif operation in {"copy", "move"}:
+            source = safe_path(data.get("source", ""))
+            destination = safe_path(data.get("destination", ""))
+            target = f"{source}\\0{destination}"
+        else:
+            raise ValueError("Unsupported mutation operation.")
+        ticket = issue_approval(operation, target)
+        return JSONResponse({"approval_id": ticket, "expires_in_seconds": APPROVAL_TTL_SECONDS, "single_use": True})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
 async def api_list(request: Request) -> Response:
     try:
         folder = require_directory(safe_path(request.query_params.get("path", ".")))
@@ -375,6 +436,7 @@ async def api_write(request: Request) -> Response:
     try:
         data = await request.json()
         file = safe_path(data.get("path", ""))
+        consume_approval(data.get("approval_id"), "write", str(file))
         content = data.get("content", "")
         if not isinstance(content, str) or len(content.encode("utf-8")) > MAX_TEXT_BYTES:
             raise ValueError("Invalid or oversized text content.")
@@ -391,6 +453,7 @@ async def api_mkdir(request: Request) -> Response:
     try:
         data = await request.json()
         folder = safe_path(data.get("path", ""))
+        consume_approval(data.get("approval_id"), "mkdir", str(folder))
         folder.mkdir(parents=True, exist_ok=True)
         return JSONResponse({"result": f"Created: {folder}"})
     except Exception as exc:
@@ -400,9 +463,8 @@ async def api_mkdir(request: Request) -> Response:
 async def api_delete(request: Request) -> Response:
     try:
         data = await request.json()
-        if data.get("confirm") is not True:
-            raise PermissionError("Explicit confirmation required.")
         target = safe_path(data.get("path", ""))
+        consume_approval(data.get("approval_id"), "delete", str(target))
         if target in ROOTS or target == HOME or not target.exists():
             raise ValueError("Refusing to delete root or missing path.")
         shutil.rmtree(target) if target.is_dir() else target.unlink()
@@ -446,6 +508,7 @@ async def api_upload(request: Request) -> Response:
         if upload is None or not hasattr(upload, "read"):
             raise ValueError("File upload is missing.")
         target = safe_path(str(form.get("path", "")))
+        consume_approval(form.get("approval_id"), "upload", str(target))
         content = await upload.read(MAX_UPLOAD_BYTES + 1)
         if len(content) > MAX_UPLOAD_BYTES:
             raise ValueError("Upload exceeds 8 MB.")
@@ -472,14 +535,15 @@ async def api_download(request: Request) -> Response:
 app = mcp.streamable_http_app()
 app.routes.insert(0, Route("/", dashboard, methods=["GET"]))
 app.routes.insert(1, Route("/api/status", api_status, methods=["GET"]))
-app.routes.insert(2, Route("/api/list", api_list, methods=["GET"]))
-app.routes.insert(3, Route("/api/read", api_read, methods=["GET"]))
-app.routes.insert(4, Route("/api/write", api_write, methods=["POST"]))
-app.routes.insert(5, Route("/api/mkdir", api_mkdir, methods=["POST"]))
-app.routes.insert(6, Route("/api/delete", api_delete, methods=["POST"]))
-app.routes.insert(7, Route("/api/search", api_search, methods=["GET"]))
-app.routes.insert(8, Route("/api/upload", api_upload, methods=["POST"]))
-app.routes.insert(9, Route("/api/download", api_download, methods=["GET"]))
+app.routes.insert(2, Route("/api/approvals/issue", api_issue_approval, methods=["POST"]))
+app.routes.insert(3, Route("/api/list", api_list, methods=["GET"]))
+app.routes.insert(4, Route("/api/read", api_read, methods=["GET"]))
+app.routes.insert(5, Route("/api/write", api_write, methods=["POST"]))
+app.routes.insert(6, Route("/api/mkdir", api_mkdir, methods=["POST"]))
+app.routes.insert(7, Route("/api/delete", api_delete, methods=["POST"]))
+app.routes.insert(8, Route("/api/search", api_search, methods=["GET"]))
+app.routes.insert(9, Route("/api/upload", api_upload, methods=["POST"]))
+app.routes.insert(10, Route("/api/download", api_download, methods=["GET"]))
 app.add_middleware(BearerGate)
 app.add_middleware(OriginGuard)
 
