@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
+import mimetypes
 import re
 import sqlite3
 import time
@@ -21,6 +21,18 @@ MAX_BODY = 4096
 MAX_QUERY = 160
 MAX_LIMIT = 25
 ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+STATIC_FILES = {
+    "/app/index.html": "app/index.html",
+    "/app/app.js": "app/app.js",
+    "/app/style.css": "app/style.css",
+    "/app/manifest.webmanifest": "app/manifest.webmanifest",
+    "/app/claims.html": "app/claims.html",
+    "/app/claims-ui.js": "app/claims-ui.js",
+    "/app/claims-ui.css": "app/claims-ui.css",
+    "/owner-sw.js": "owner-sw.js",
+    "/engine/identity/claims.js": "engine/identity/claims.js",
+}
 ALLOWED_ORIGINS = {"http://127.0.0.1:8765", "http://localhost:8765"}
 
 
@@ -162,6 +174,32 @@ class Handler(BaseHTTPRequestHandler):
         queue.append(now)
         return True
 
+    def _static(self, path):
+        relative = STATIC_FILES.get(path)
+        if relative is None:
+            return self._json(404, {"error": "NOT_FOUND"})
+        target = PROJECT_ROOT / relative
+        if target.is_symlink() or not target.is_file():
+            return self._json(404, {"error": "NOT_FOUND"})
+        body = target.read_bytes()
+        content_type = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        if target.suffix == ".js":
+            content_type = "text/javascript"
+        if target.suffix == ".webmanifest":
+            content_type = "application/manifest+json"
+        self.send_response(200)
+        charset = "; charset=utf-8" if content_type.startswith(("text/", "application/manifest")) else ""
+        self.send_header("Content-Type", content_type + charset)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        if target.suffix == ".html":
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         if not self._host_allowed():
             return self._json(421, {"error": "MISDIRECTED_REQUEST"})
@@ -171,6 +209,10 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self._json(200, {"ok": True, "mode": "local-read-only",
                                     "auth": "not-configured", "writes": False})
+        if path == "/":
+            path = "/app/index.html"
+        if path in STATIC_FILES:
+            return self._static(path)
         return self._json(404, {"error": "NOT_FOUND"})
 
     def do_POST(self):
