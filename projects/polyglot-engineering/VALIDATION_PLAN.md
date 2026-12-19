@@ -47,3 +47,5 @@ The CI workflow now runs smoke probes for every toolchain available on the runne
 ## One-time acquisition execution
 
 The feature branch requests one GitHub Actions acquisition run for the curated official documentation profile and the 20 immutable source snapshots. The workflow commit-message markers make this a one-shot operation; ordinary future validation pushes do not repeat bulk acquisition. Limits: 100 MiB documentation, 2 GiB total source archives, 500 MiB per repository, sequential download, 30-day artifact retention.
+
+CI trigger sequencing note: this documentation-only follow-up is separate from the one-shot acquisition request recorded in the preceding commit. The acquisition predicates match only the explicit marker commit; this follow-up does not request another acquisition.
