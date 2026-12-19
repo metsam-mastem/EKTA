@@ -1,0 +1,12 @@
+{
+  "name": "meysam-identity-vault",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
