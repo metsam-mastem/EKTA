@@ -1,6 +1,16 @@
 name: SHEED-FORGE Contract Validation
 
 on:
+  push:
+    branches:
+      - "feat/**"
+    paths:
+      - "projects/sheed-forge/**"
+      - "schemas/sheed-forge-job.schema.json"
+      - "tools/validate_sheed_forge_manifest.py"
+      - "tools/build_sheed_forge.py"
+      - "tests/sheed_forge/**"
+      - ".github/workflows/sheed-forge-contract.yml"
   pull_request:
     paths:
       - "projects/sheed-forge/**"
