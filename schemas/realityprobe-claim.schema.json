@@ -47,8 +47,31 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "string",
-        "minLength": 1
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "check_id",
+          "assertion"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check_id": {
+            "enum": [
+              "filesystem.root_exists",
+              "git.repository_state"
+            ]
+          },
+          "assertion": {
+            "enum": [
+              "directory_exists",
+              "git_metadata_available"
+            ]
+          }
+        }
       }
     },
     "required_checks": {
