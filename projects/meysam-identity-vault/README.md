@@ -25,7 +25,7 @@ Serve `app/` from localhost:
 ```bash
 python -m http.server 8080 --directory projects/meysam-identity-vault/app
 ```
-Open http://localhost:8080. The sign-in controls are intentionally non-functional placeholders until a real backend, Google OAuth client, owner email allowlist and GitHub App are configured. Never enter real credentials into this prototype.
+Open http://localhost:8080. Run the dependency-free source checks from the project directory with `npm run check` (Node.js 20+). The sign-in controls are intentionally non-functional placeholders until a real backend, Google OAuth client, owner email allowlist and GitHub App are configured. Never enter real credentials into this prototype.
 
 ## Status vocabulary
 - IMPLEMENTED: checked-in source exists.
