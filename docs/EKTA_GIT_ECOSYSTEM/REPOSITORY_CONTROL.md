@@ -43,6 +43,7 @@ For Termux, install packages from its configured repositories (for example: pkg 
 
 ```bash
 python3 tools/git-ecosystem/repository_control.py list --owner metsam-mastem
+python3 tools/git-ecosystem/repository_control.py list --owner example-org --organization
 python3 tools/git-ecosystem/repository_control.py inspect metsam-mastem/EKTA
 ```
 
