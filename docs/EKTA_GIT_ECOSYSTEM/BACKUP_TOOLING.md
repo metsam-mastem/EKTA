@@ -13,8 +13,8 @@ Install Git, Git LFS, GitHub CLI (`gh`), jq and sha256sum. Authenticate with an 
 
 ```bash
 gh auth login
-./tools/git-ecosystem/backup_repositories.sh metsam-mastem /path/to/encrypted/backup
-./tools/git-ecosystem/verify_backup.sh /path/to/encrypted/backup
+bash tools/git-ecosystem/backup_repositories.sh metsam-mastem /path/to/encrypted/backup
+bash tools/git-ecosystem/verify_backup.sh /path/to/encrypted/backup
 ```
 
 Run a second copy to a physically separate encrypted drive. Keep the backup private; the inventory includes the private Dev-Factory- repository.
