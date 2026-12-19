@@ -13,8 +13,8 @@ Initial research register. Verify exact revision and claim before design use.
 | SRC-EPF-007 | [RP2040 Pico hardware template](https://github.com/AllenNeuralDynamics/harp.device.pico-template) | Open hardware design patterns | Reference only; inspect license |
 | SRC-EPF-008 | [Faulty Cat firmware](https://github.com/ElectronicCats/faultycat-firmware) | RP2040 firmware/bus tooling patterns | Do not import hazardous functions |
 | SRC-EPF-009 | [RP2040 design guide](https://github.com/calliah333/RP2040-designguide) | PCB placement/decoupling practices | Community reference, not vendor authority |
-| SRC-EPF-010 | [EKTA EID](../../../../encyclopedia/electronics/eid/README.md) | Component identity/evidence | Canonical EKTA subsystem |
-| SRC-EPF-011 | [EKTA UEIL device integration](../../../UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md) | Adapter and safety contracts | Canonical EKTA guidance |
+| SRC-EPF-010 | [EKTA EID](../../../encyclopedia/electronics/eid/README.md) | Component identity/evidence | Canonical EKTA subsystem |
+| SRC-EPF-011 | [EKTA UEIL device integration](../../UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md) | Adapter and safety contracts | Canonical EKTA guidance |
 
 ## Research notes
 RP2040 supports USB Full-Speed and flexible GPIO/PIO; it is not a USB 3.x SuperSpeed controller. USB-C connector, USB data speed and USB PD are distinct concerns. ADS1115 and 74HC4051 are not universal protection devices. Recycled components require identity, condition and rating evidence.
