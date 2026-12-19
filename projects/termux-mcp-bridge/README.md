@@ -16,9 +16,15 @@ In Termux:
 pkg update -y
 pkg install -y git python
 termux-setup-storage
-git clone --branch feat/termux-mcp-bridge-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
+git clone --branch feat/jaryan-orchestration-unification-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
 cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
+```
+
+Then start the bridge. Browser approvals require the exact dashboard origin to be configured before startup. For a tunnel, set `JARYAN_ALLOWED_ORIGINS` to its exact HTTPS origin:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
 ```
 
 Then start the bridge:
@@ -41,7 +47,7 @@ Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`.
 - Read and write UTF-8 text files.
 - Create directories.
 - Copy and move files/directories.
-- Delete only with an explicit confirmation argument.
+- All filesystem mutations require a short-lived, single-use approval ticket issued by the trusted dashboard after an explicit confirmation.
 - Responsive browser file panel with browse, search, preview, edit, create-folder, upload, download and delete actions.
 - MCP tools exposed at `/mcp`.
 
@@ -75,7 +81,8 @@ The browser panel is a separate responsive web interface. A GitHub repository or
 - The HTTP service binds to `127.0.0.1`; cloudflared creates the outbound tunnel.
 - All API and MCP requests require `Authorization: Bearer <token>`.
 - Dashboard token is held in page memory, not persisted in localStorage.
-- Destructive deletion requires `confirm=true`.
+- Every mutation (write, mkdir, copy, move, upload and delete) requires a 90-second, single-use approval ticket bound to the exact operation and path.
+- Tickets are issued only through the authenticated dashboard origin. The legacy `confirm=true` flag is not an authorization mechanism.
 - No shell-command tool is exposed.
 - Use only a trusted tunnel provider and review the code before installing.
 
