@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createWorkflowEngine } from '../engine/core/workflow-engine.js';
 import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
+import { classifyDevice, getExecutionBudget, canRunLocalModel, DEVICE_TIER } from '../engine/core/device-policy.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
@@ -12,7 +13,7 @@ const must=[
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
   'schemas/claim.schema.json',
-  'engine/README.md','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'engine/README.md','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -20,7 +21,7 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
+  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
@@ -46,6 +47,15 @@ if(run.result!==5 || run.progress!==100 || run.state!=='SUCCEEDED') throw new Er
 if(!events.some(event=>event.type==='step.completed') || !events.some(event=>event.type==='job.completed'))
   throw new Error('Workflow events were not emitted');
 if(events.at(-1).progress!==100) throw new Error('Final progress must be 100 percent');
+
+const phoneTier=classifyDevice({memoryGiB:4,logicalCores:8,platform:'android'});
+if(phoneTier!==DEVICE_TIER.MOBILE_BASELINE) throw new Error('Conservative mobile tier classification failed');
+const phoneBudget=getExecutionBudget({memoryGiB:4,logicalCores:8,platform:'android'});
+if(phoneBudget.allowLocalModel || canRunLocalModel({budget:phoneBudget,modelInstalled:true,userOptIn:true,estimatedPeakMemoryGiB:0.5}))
+  throw new Error('Baseline mobile device must not run a local LLM');
+const workstationBudget=getExecutionBudget({memoryGiB:32,logicalCores:16,platform:'linux'});
+if(!canRunLocalModel({budget:workstationBudget,modelInstalled:true,userOptIn:true,estimatedPeakMemoryGiB:1.5}))
+  throw new Error('Explicitly enabled model should be allowed on a suitable workstation');
 
 const unknown=chooseExecutionLane({type:'unregistered.task'});
 if(unknown.lane!==LANE.HUMAN || !unknown.requiresApproval)
