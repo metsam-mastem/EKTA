@@ -95,3 +95,14 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 - Live repository create/delete: NOT RUN.
 - Termux acceptance: NOT RUN.
 - Main branch unchanged; no merge performed.
+
+
+### Lifecycle controller hardening follow-up
+
+- Added separate personal-account and organization inventory/create routes.
+- Personal repository creation now checks the authenticated GitHub login before POST /user/repos.
+- Organization inventory uses the organization repositories endpoint.
+- Repository deletion now requires a detached OpenSSL SHA-256 signature over the backup-verification report, checked against a separately provisioned trusted public key.
+- Added tests for valid and invalid backup-attestation signatures.
+- The CI validation run observed on the initial PR head passed the validate job, but it predates the signature-gate hardening. The latest PR head has no completed check result at the time of this update; final test status remains NOT VERIFIED.
+- No live create/delete operation has been run.
