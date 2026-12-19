@@ -17,9 +17,9 @@
 <label>مهارت‌ها <small>با ویرگول جدا کن</small><input id="skills" maxlength="500" placeholder="Embedded, AI, Electronics"></label>
 <label>معرفی کوتاه<textarea id="summary" maxlength="600" rows="3" placeholder="روی چه مسئله‌هایی کار می‌کنی؟"></textarea></label>
 <label class="toggle"><input id="isPublic" type="checkbox"> نمایه‌ام در فهرست عمومی محلی قابل جست‌وجو باشد</label>
-<div class="actions"><button class="primary" type="submit">ذخیرهٔ محلی</button><button type="button" id="exportBtn">خروجی JSON</button><label class="file-btn">ورود نمایه JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
+<div class="actions"><button class="primary" type="submit">ذخیرهٔ محلی</button><button type="button" id="exportBtn">خروجی JSON</button><label class="file-btn">ورود نمایه JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label><button type="button" id="backupBtn">پشتیبان کامل محلی</button><label class="file-btn">بازیابی پشتیبان<input type="file" id="backupFile" accept="application/json,.json" hidden></label></div>
 </form>
-<p class="hint">شناسهٔ MIV به‌صورت خودکار و پایدار ساخته می‌شود. نمایهٔ خصوصی در جست‌وجوی عمومی نمایش داده نمی‌شود. این نسخه هنوز سرور یا همگام‌سازی چنددستگاهی ندارد.</p>
+<p class="hint">شناسهٔ MIV به‌صورت خودکار و پایدار ساخته می‌شود. نمایهٔ خصوصی در جست‌وجوی عمومی نمایش داده نمی‌شود. پشتیبان کامل شامل اطلاعات خصوصی نیز می‌شود و رمزگذاری‌شده نیست؛ آن را فقط در محل امن نگه‌دار. این نسخه هنوز سرور یا همگام‌سازی چنددستگاهی ندارد.</p>
 </section>
 <section class="panel"><div class="section-head"><div><small>02 / LOCAL DISCOVERY</small><h2>کشف افراد</h2></div><span id="resultCount">۰ نتیجه</span></div>
 <div class="searchbar"><input id="searchInput" type="search" placeholder="شناسه MIV، @نام‌کاربری، نام، مهارت یا پروژه..." aria-label="جست‌وجوی افراد"><button id="searchBtn" type="button">جست‌وجو</button></div>
