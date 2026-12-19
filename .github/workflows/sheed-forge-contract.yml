@@ -6,6 +6,7 @@ on:
       - "projects/sheed-forge/**"
       - "schemas/sheed-forge-job.schema.json"
       - "tools/validate_sheed_forge_manifest.py"
+      - "tools/build_sheed_forge.py"
       - "tests/sheed_forge/**"
       - ".github/workflows/sheed-forge-contract.yml"
   workflow_dispatch:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   manifest-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +27,9 @@ jobs:
         run: python -m pip install "jsonschema>=4.21,<5"
       - name: Validate sample manifest
         run: python tools/validate_sheed_forge_manifest.py --manifest projects/sheed-forge/manifests/sample-parametric-box.json
-      - name: Run contract tests
+      - name: Install CAD runtime dependencies
+        run: python -m pip install "build123d==0.14.0" "trimesh>=4,<5"
+      - name: Run contract and CAD build tests
         run: |
           python -m pip install pytest
           pytest -q tests/sheed_forge
