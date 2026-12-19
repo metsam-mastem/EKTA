@@ -99,7 +99,8 @@ async function saveProfile(event) {
 async function exportProfile() {
   if (!ownId) { status.textContent = "ابتدا نمایه را ذخیره کن."; return; }
   const profile = await store.get("profiles", ownId);
-  const payload = JSON.stringify({ format: "miv-profile-bundle", version: 1, profile }, null, 2);
+  const format = profile.visibility === "public" ? "miv-public-profile" : "miv-profile-bundle";
+  const payload = JSON.stringify({ format, version: 1, profile }, null, 2);
   const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url;
