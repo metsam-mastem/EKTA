@@ -73,3 +73,16 @@ This feature branch adds an EKTA engineering specification, historical provenanc
 ## Known retrieval limitation
 
 This historical consolidation reflects the prior conversation summaries available to this task. It is not a complete export of every message in every historical chat. Additional source artifacts can be appended with their exact provenance when recovered.
+
+
+## 2026-12-11 — JARYAN AI Web & Repository Automation Runtime
+
+A prior Library artifact, `JARYAN_AI_Web_Repository_Automation_Runtime_Spec_0.1.0.md`, defines an adjacent JARYAN runtime that inspects websites and repositories, records source URL, retrieval time, content hash, excerpt/capture reference, method and limitations, and keeps original evidence separate from model summaries. Its Git adapter is read-only by default; repository writes, commits, pushes, PR creation, merging, release and deployment require explicit approval.
+
+This is a related runtime specification, not a prior RealityProbe implementation. RealityProbe specializes the claim/check/observation/verdict loop and may later integrate as its verification subsystem. The broader browser/repository automation runtime remains a separate JARYAN workstream.
+
+## EKTA canonical traceability discovered during repository integration
+
+The repository already contains `docs/TRACEABILITY_MODEL.md`, `schemas/claim.schema.json`, `schemas/evidence.schema.json`, `schemas/traceability-link.schema.json` and `tools/validate_traceability.py`. These are canonical authorities for durable EKTA claims, evidence events and traceability links.
+
+An initial RealityProbe draft briefly introduced separate claim/evidence schemas. That draft was superseded on this feature branch: the old `realityprobe-evidence.schema.json` path is now a deprecated compatibility reference, and the active runtime observation contract is `realityprobe-observation.schema.json`. Runtime observations remain non-canonical until a governed promotion process maps them to EKTA's existing evidence contract and collision-checked identifier namespace.
