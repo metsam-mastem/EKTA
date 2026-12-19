@@ -145,3 +145,47 @@ def run_fontbakery(
             "error": f"fontbakery timed out after {timeout_seconds} seconds",
             "stdout": "", "stderr": "",
         }
+
+
+def run_fontforge(
+    source: Path,
+    output: Path,
+    timeout_seconds: int = 300,
+) -> dict[str, Any]:
+    """Convert a local font using FontForge's CLI without invoking a shell."""
+    source = source.expanduser().resolve()
+    output = output.expanduser().resolve()
+    if not source.is_file():
+        raise FileNotFoundError(f"FontForge source does not exist: {source}")
+    if source == output:
+        raise ValueError("FontForge output must not overwrite the source")
+    if timeout_seconds < 1:
+        raise ValueError("timeout_seconds must be positive")
+    executable = shutil.which("fontforge")
+    if not executable:
+        return {
+            "engine": "fontforge", "success": False, "return_code": None,
+            "error": "fontforge executable not found; install FontForge separately",
+            "stdout": "", "stderr": "",
+        }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    script = "Open($1); Generate($2); Close();"
+    command = [executable, "-lang=ff", "-c", script, str(source), str(output)]
+    try:
+        completed = subprocess.run(
+            command, capture_output=True, text=True, timeout=timeout_seconds, check=False
+        )
+        success = completed.returncode == 0 and output.is_file() and output.stat().st_size > 0
+        return {
+            "engine": "fontforge", "command": command,
+            "return_code": completed.returncode, "success": success,
+            "output": str(output), "stdout": completed.stdout,
+            "stderr": completed.stderr,
+            "error": None if success else "FontForge failed or produced no output",
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "engine": "fontforge", "success": False, "return_code": None,
+            "error": f"fontforge timed out after {timeout_seconds} seconds",
+            "stdout": "", "stderr": "",
+        }
