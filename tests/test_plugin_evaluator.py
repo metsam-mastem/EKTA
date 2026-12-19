@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
 
 from ekta_runtime.plugin_evaluator import PluginEvaluationError, evaluate_plugin_registry
+from ekta_runtime.cli import main as ekta_main
 
 
 class PluginEvaluatorTests(unittest.TestCase):
@@ -117,6 +119,33 @@ class PluginEvaluatorTests(unittest.TestCase):
             report = evaluate_plugin_registry(root)
             self.assertEqual(report["status"], "FAIL")
             self.assertIn("unsafe_schema_reference", {item["code"] for item in report["findings"]})
+
+
+    def test_cli_writes_pass_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest()])
+            output = root / "reports" / "plugin-evaluation.json"
+            with patch("sys.argv", ["ekta", "--root", str(root), "plugin-eval", "--output", str(output)]):
+                ekta_main()
+            report = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "PASS")
+            self.assertFalse(report["execution_enabled"])
+
+    def test_cli_returns_exit_code_two_for_failed_evaluation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest()], policy={
+                "execution_default": "allow",
+                "dynamic_code_loading": True,
+                "require_explicit_capability_grants": False,
+            })
+            output = root / "plugin-evaluation.json"
+            with patch("sys.argv", ["ekta", "--root", str(root), "plugin-eval", "--output", str(output)]):
+                with self.assertRaises(SystemExit) as raised:
+                    ekta_main()
+            self.assertEqual(raised.exception.code, 2)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["status"], "FAIL")
 
     def test_missing_registry_raises_typed_error(self):
         with tempfile.TemporaryDirectory() as directory:
