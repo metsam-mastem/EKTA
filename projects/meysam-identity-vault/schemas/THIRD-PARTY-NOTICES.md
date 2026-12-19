@@ -23,6 +23,6 @@ The schema is copied as a separate, versioned interoperability artifact. Keep it
 | Pocket ID | BSD-2-Clause | OIDC provider reference for self-hosted identity |
 | authentik | MIT | Larger self-hosted identity provider option |
 | Temporal TypeScript SDK | MIT | Durable server-side workflow reference; not a mobile dependency |
-| Ajv | MIT | JSON Schema validator if schemas grow beyond the zero-dependency checks |
+| Ajv | MIT | JSON Schema validator if schemas grow beyond the zero-dependency checks |\n| JSON Resume CLI | MIT; v3.11.0 inspected | Workstation/server-side resume export reference |\n| JSON Resume Class Theme | MIT; v0.7.0 inspected | Self-contained offline HTML theme reference |\n| pdf-lib | MIT; v1.17.1 inspected | Optional browser/Node PDF generation adapter |\n| PDF.js | Apache-2.0 | Optional PDF viewing and evidence inspection |
 
 Before importing any additional source code, pin a release/commit, verify the license file at that exact revision, preserve copyright notices, run dependency/security review, and add tests. Search result snippets alone are not sufficient for legal approval.
