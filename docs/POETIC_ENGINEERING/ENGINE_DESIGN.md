@@ -1,7 +1,7 @@
 # Engine Architecture — EKTA Cross-Domain Meaning Engine
 ## معماری موتور کشف، هم‌ترازی و انسجام
 
-**Engine ID:** EKTA-PE-ENGINE-0001  
+**Document ID:** EKTA-PE-ENGINE-0001  
 **Version:** 0.1.0 design  
 **Runtime status:** deterministic scoring prototype only; discovery and synthesis pipeline not yet implemented.
 
