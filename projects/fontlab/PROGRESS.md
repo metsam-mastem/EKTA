@@ -36,7 +36,7 @@ Latest checked branch head: `856c0831761ddaac5a99384ca5c530576656ce80`.
   - Engine integration smoke passed: Fontmake/FontBakery installation, original UFO fixture build, metadata inventory, FontForge command, HarfBuzz and FreeType checks, plus shaping/rasterization against the built fixture.
 - Earlier implementation-head runs 50440565415 and 50440565378 also passed.
 
-The follow-up documentation commits are now covered by the successful runs above; the prior queued/pending state is resolved. No failing jobs were reported in these two latest runs.
+The prior queued/pending state is resolved: both runs above completed successfully for the previously checked head. Three subsequent documentation-only commits (ending at `0c0844d92a720cccfb967b78c19dadd8dc60ed6b`) were then pushed; no workflow runs are currently associated with that final docs commit, so its CI status is NOT YET VERIFIED. No failing jobs were reported in the two completed runs.
 
 ## Operating boundary
 
