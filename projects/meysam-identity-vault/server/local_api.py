@@ -209,7 +209,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             return self._json(200, {"ok": True, "mode": "local-read-only",
                                     "auth": "not-configured", "writes": False})
-        if path == "/":
+        if path in {"/", "/app", "/app/"}:
             self.send_response(302)
             self.send_header("Location", "/app/index.html")
             self.send_header("Cache-Control", "no-store")
