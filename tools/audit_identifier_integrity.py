@@ -62,7 +62,10 @@ def _walk_structured(
     if isinstance(value, dict):
         for key, child in value.items():
             key_text = str(key).casefold()
-            if key_text in {"id", "manifest_id", "map_id", "model_id", "atlas_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+            if key_text == "atlas_id" and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+                # Catalogs may refer to an atlas declared by the canonical AoA registry.
+                registrations.add(child)
+            elif key_text in {"id", "manifest_id", "map_id", "model_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 if "EXAMPLE" in child:
                     registrations.add(child)
                 else:
@@ -164,6 +167,12 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
         _walk_structured(structured, local_declarations, local_references, local_registrations)
+        # The Atlas of Atlases registry is the canonical owner of atlas IDs.
+        if relative == "registry/atlases.json" and isinstance(structured, dict):
+            for atlas in structured.get("entries", []):
+                atlas_id = atlas.get("atlas_id") if isinstance(atlas, dict) else None
+                if isinstance(atlas_id, str) and ID_FULL_RE.fullmatch(atlas_id):
+                    local_declarations.add(atlas_id)
         # PMCS project records own their canonical identity in the root project_id field.
         # Other project_id fields remain references; only the governed registry path declares one.
         if suffix in {".yaml", ".yml"} and relative.startswith("upds/pmcs/projects/") and isinstance(structured, dict):
