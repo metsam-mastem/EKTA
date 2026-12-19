@@ -220,6 +220,8 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(404, {"error": "NOT_FOUND"})
 
     def do_POST(self):
+        if urlsplit(self.path).path != "/api/search":
+            return self._json(404, {"error": "NOT_FOUND"})
         if not self._host_allowed():
             return self._json(421, {"error": "MISDIRECTED_REQUEST"})
         if not self._rate_allowed():
