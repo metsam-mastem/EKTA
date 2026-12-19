@@ -86,3 +86,8 @@ This is a related runtime specification, not a prior RealityProbe implementation
 The repository already contains `docs/TRACEABILITY_MODEL.md`, `schemas/claim.schema.json`, `schemas/evidence.schema.json`, `schemas/traceability-link.schema.json` and `tools/validate_traceability.py`. These are canonical authorities for durable EKTA claims, evidence events and traceability links.
 
 An initial RealityProbe draft briefly introduced separate claim/evidence schemas. That draft was superseded on this feature branch: the old `realityprobe-evidence.schema.json` path is now a deprecated compatibility reference, and the active runtime observation contract is `realityprobe-observation.schema.json`. Runtime observations remain non-canonical until a governed promotion process maps them to EKTA's existing evidence contract and collision-checked identifier namespace.
+
+
+## Target execution environment — Termux compatibility context
+
+A prior user-provided device audit (2026-11-25) reported ARM64 Android/Termux with Python 3.13.13 and Git 2.54.0. The reference MVP intentionally uses the Python standard library and local Git commands to minimize installation and network requirements. This is a target compatibility profile only: no execution on the user's phone, no Termux installation and no device-level validation occurred during this repository change.
