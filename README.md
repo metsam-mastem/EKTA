@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [Applied Systems Engineering Atlas](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
 
 برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
 
@@ -663,6 +663,10 @@ Open the local interface at `/source-tools` or see [Local Source Tools](docs/SOU
 
 The [Human Performance, Physical Education, Sport and Nutrition Atlas](docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md) maps exercise science, movement, physical education, sport, nutrition, fasting, recovery, measurement and related humanities/social-science perspectives. It is an educational research atlas; health claims retain source-specific evidence, scope and safety limits.
 
+
+## Applied Systems Engineering Atlas
+
+The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) provides a cross-domain method for system definition, architecture selection, lifecycle engineering, system composition, verification, validation and evidence-based application design. It reuses EKTA taxonomy and specialist atlases; it does not duplicate their canonical technical records. Its initial documentation baseline is registered as EKTA-ATL-000009. Runtime implementation and validation remain staged.
 
 ## Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas
 
