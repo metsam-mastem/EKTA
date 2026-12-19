@@ -1,47 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "RealityProbe Evidence Record",
-  "type": "object",
-  "required": [
-    "evidence_id",
-    "claim_id",
-    "source",
-    "method",
-    "collected_at",
-    "sha256",
-    "tool",
-    "tool_version"
-  ],
-  "properties": {
-    "evidence_id": {
-      "type": "string"
-    },
-    "claim_id": {
-      "type": "string"
-    },
-    "source": {
-      "type": "string"
-    },
-    "method": {
-      "type": "string"
-    },
-    "collected_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "tool": {
-      "type": "string"
-    },
-    "tool_version": {
-      "type": "string"
-    },
-    "payload": {
-      "type": "object"
-    }
-  },
-  "additionalProperties": true
+  "$comment": "Deprecated draft filename retained for history. Runtime observations are defined by realityprobe-observation.schema.json; canonical EKTA evidence is defined by evidence.schema.json.",
+  "$ref": "realityprobe-observation.schema.json"
 }
