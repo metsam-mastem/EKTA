@@ -40,7 +40,7 @@ class LocalInferenceAdapter:
                 self.provider_id,
                 self.model_id,
                 list(request.messages),
-                max_tokens=request.max_output_tokens,
+                max_tokens=request.max_output_tokens,\n                temperature=request.temperature,
             )
         except InferenceError as exc:
             if exc.status_code == 503:
