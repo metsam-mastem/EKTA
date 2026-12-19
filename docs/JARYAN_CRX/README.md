@@ -53,8 +53,8 @@ A `resolved` plan means only that a candidate passed declared metadata checks. I
 
 | Phase | Scope | State |
 |---|---|---|
-| CRX-0 | Contracts, plan wrapper, validator, tests, CI | FOUNDATION IMPLEMENTED; CI pending |
-| CRX-1 | Canonical registry adapters and capability catalog projection | PROPOSED |
+| CRX-0 | Contracts, plan wrapper, validator, tests, CI | PASS — GitHub Actions run 50439068297 |
+| CRX-1 | Canonical plugin registry projection and registry-backed planning | IMPLEMENTED ON FEATURE BRANCH; CI verification pending |
 | CRX-2 | Health probes and constraint telemetry | PROPOSED |
 | CRX-3 | Job ledger, bounded retries, cancellation and checkpoints | PROPOSED |
 | CRX-4 | Isolated local worker adapters | PROPOSED |
@@ -68,3 +68,29 @@ CRX must not evade provider rate limits or access controls. It must honor `Retry
 
 ## Evidence status
 Source changes on this branch are not yet CI-validated. CI results must be attached to the exact commit before any status is promoted to PASS. Main branch remains unchanged.
+
+
+## CRX-1 registry projection
+
+The first registry adapter reads `orchestration/plugins.yml` through
+`load_plugin_registry()` using YAML safe loading. It projects plugin metadata
+into the candidate contract consumed by ECCS. It does not import plugin code,
+invoke commands, or modify the source registry.
+
+`build_plan_from_registry(request, registry_path)` replaces any candidates
+supplied by the caller with the canonical registry projection. This prevents
+request payloads from injecting trusted adapter metadata.
+
+Trust and offline support are not inferred:
+- `trusted` is true only when the registry explicitly declares
+  `trust_level: verified`.
+- `offline` is true only when the registry explicitly declares `offline: true`.
+- Only registry entries with `status: available` are eligible for the
+  availability check; other statuses remain non-eligible.
+- Duplicate plugin identifiers and malformed records fail closed.
+
+The current canonical registry does not yet explicitly declare verified trust
+or offline support for its available entries. Registry-backed plans therefore
+remain blocked until those declarations are reviewed and added through the
+normal EKTA governance process. This is intentional; the adapter does not
+promote metadata-only availability into execution authorization.
