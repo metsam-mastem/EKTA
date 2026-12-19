@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>EKTA · Atlas Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#101311;--panel:#191f1b;--panel2:#202923;--line:#303b33;--text:#edf3ed;--muted:#9ba99d;--accent:#c5d6a0;--good:#8bd5a5;--warn:#e4c47d;--red:#e38f85;font:15px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#26372b 0,transparent 45%),var(--bg);color:var(--text)}
+header{padding:28px max(20px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em}h1{font-size:clamp(25px,4vw,42px);margin:5px 0}p{color:var(--muted);margin:5px 0}
+main{max-width:1200px;margin:auto;padding:22px 18px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select,button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font:inherit}
+input{flex:1;min-width:220px}button{cursor:pointer}button:hover{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat,.card,.panel{background:linear-gradient(145deg,var(--panel),#151a17);border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:25px;display:block}.stat span,.muted{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{cursor:pointer;transition:.15s}.card:hover,.card.active{border-color:var(--accent);transform:translateY(-1px)}.card h3{margin:4px 0;font-size:17px}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:11px;color:var(--accent);margin:3px}
+.pill{font-size:11px;color:var(--good)}.pill.warn{color:var(--warn)}.panel h2{font-size:19px;margin:0 0 8px}.panel dl{display:grid;grid-template-columns:90px 1fr;gap:5px;font-size:13px}.panel dt{color:var(--muted)}.panel dd{margin:0;overflow-wrap:anywhere}
+.edges{display:grid;gap:7px}.edge{padding:9px;border:1px solid var(--line);border-radius:9px;font-size:12px}.edge b{color:var(--accent)}
+.empty{padding:30px;text-align:center;color:var(--muted)}footer{margin-top:24px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><div class="eyebrow">EKTA KNOWLEDGE SYSTEMS</div><h1>اطلسِ اطلس‌ها</h1><p>درگاه یکپارچه کشف، پیمایش و اتصال دانشنامه‌ها و اطلس‌های تخصصی</p></header>
+<main>
+<div class="stats"><div class="stat"><b id="atlasCount">—</b><span>اطلس ثبت‌شده</span></div><div class="stat"><b id="candidateCount">—</b><span>اطلس پیشنهادی</span></div><div class="stat"><b id="relationCount">—</b><span>رابطه ثبت‌شده</span></div><div class="stat"><b id="fieldCount">—</b><span>حوزه UKA متمایز</span></div></div>
+<div class="toolbar"><input id="search" placeholder="جست‌وجوی نام، شناسه، توضیح یا حوزه…"><select id="status"><option value="">همه وضعیت‌ها</option><option>DOCUMENTED</option><option>IMPLEMENTED</option><option>VALIDATED</option><option>PROPOSED</option><option>REQUESTED</option><option>BLOCKED</option></select><button id="export">خروجی JSON</button></div>
+<div class="layout"><section><div class="cards" id="cards"><div class="empty">در حال بارگذاری رجیستری…</div></div></section>
+<aside class="panel" id="detail"><h2>نمای اطلس</h2><p>برای مشاهده جزئیات، یک اطلس را انتخاب کن.</p></aside></div>
+<section class="panel" style="margin-top:14px"><h2>گراف روابط اطلس‌ها</h2><p>روابط ثبت‌شده در رجیستری؛ این نما روابط را فهرست می‌کند و هنوز موتور گراف تعاملی نیست.</p><div class="edges" id="edges"></div></section>
+<footer>EKTA · Atlas Explorer v0.2 · Local-first · داده‌ها از فایل‌های JSON مخزن خوانده می‌شوند. تغییرات این نسخه فقط به‌صورت پیش‌نویس JSON صادر می‌شوند.</footer>
+</main>
+<script>
+const state={atlases:[],relations:[],candidates:[],selected:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){
+ try{
+ const [a,r,c]=await Promise.all([fetch("../../registry/atlases.json"),fetch("../../registry/relations.json"),fetch("../../registry/candidate-atlases.json")]);
+ if(!a.ok||!r.ok||!c.ok)throw Error("فایل رجیستری در دسترس نیست");
+ state.atlases=(await a.json()).entries||[];state.relations=(await r.json()).relations||[];state.candidates=(await c.json()).candidates||[];
+ const fields=new Set(state.atlases.flatMap(x=>x.uka_fields||[]));
+ $("atlasCount").textContent=state.atlases.length;$("candidateCount").textContent=state.candidates.length;$("relationCount").textContent=state.relations.length;$("fieldCount").textContent=fields.size;
+ render();renderEdges();
+ }catch(e){$("cards").innerHTML='<div class="empty">بارگذاری ناموفق بود. مسیر فایل‌ها را بررسی کن یا از ریشه مخزن دستور python -m http.server 8000 را اجرا کن.<br>'+esc(e.message)+'</div>'}
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),s=$("status").value;
+ const list=state.atlases.filter(a=>(!s||a.status===s)&&(!q||[a.name,a.short_name,a.atlas_id,a.summary,...(a.uka_fields||[])].join(" ").toLowerCase().includes(q)));
+ $("cards").innerHTML=list.length?list.map(a=>'<article class="card '+(state.selected===a.atlas_id?'active':'')+'" data-id="'+esc(a.atlas_id)+'"><span class="pill '+(["PROPOSED","REQUESTED","BLOCKED"].includes(a.status)?"warn":"")+'">'+esc(a.status)+'</span><h3>'+esc(a.name)+'</h3><div class="muted">'+esc(a.atlas_id)+' · v'+esc(a.version)+'</div><p>'+esc(a.summary)+'</p><div>'+(a.uka_fields||[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+'</div></article>').join(""):'<div class="empty">موردی پیدا نشد.</div>';
+ document.querySelectorAll(".card").forEach(el=>el.addEventListener("click",()=>select(el.dataset.id)));
+}
+function select(id){
+ state.selected=id;const a=state.atlases.find(x=>x.atlas_id===id);if(!a)return;render();
+ const rel=state.relations.filter(x=>x.from===id||x.to===id);
+ $("detail").innerHTML='<h2>'+esc(a.name)+'</h2><p>'+esc(a.summary)+'</p><dl><dt>شناسه</dt><dd>'+esc(a.atlas_id)+'</dd><dt>وضعیت</dt><dd>'+esc(a.status)+'</dd><dt>نسخه</dt><dd>'+esc(a.version)+'</dd><dt>مخزن</dt><dd>'+esc(a.repository)+'</dd><dt>مسیر</dt><dd>'+esc(a.canonical_path)+'</dd><dt>ورودی</dt><dd>'+esc(a.entry_document)+'</dd><dt>حوزه‌ها</dt><dd>'+esc((a.uka_fields||[]).join(", "))+'</dd></dl><h3>بلوغ مستقل لایه‌ها</h3>'+Object.entries(a.maturity||{}).map(([k,v])=>'<div class="muted">'+esc(k)+': <b>'+esc(v)+'</b></div>').join("")+'<h3>شواهد</h3><ul>'+ (a.evidence||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h3>روابط ('+rel.length+')</h3>'+rel.map(x=>'<div class="edge">'+esc(x.type)+' · '+esc(x.from===id?x.to:x.from)+'</div>').join("");
+}
+function renderEdges(){
+ const names=Object.fromEntries(state.atlases.map(a=>[a.atlas_id,a.name]));
+ $("edges").innerHTML=state.relations.map(x=>'<div class="edge">'+esc(names[x.from]||x.from)+' <b>— '+esc(x.type)+' →</b> '+esc(names[x.to]||x.to)+' <span class="muted">('+esc(x.status)+')</span></div>').join("")||'<p class="muted">رابطه‌ای ثبت نشده است.</p>';
+}
+$("search").addEventListener("input",render);$("status").addEventListener("change",render);
+$("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({draft:true,generated_at:new Date().toISOString(),atlases:state.atlases,candidates:state.candidates,relations:state.relations},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ekta-atlas-registry-draft.json";a.click();URL.revokeObjectURL(url)});
+load();
+</script></body></html>

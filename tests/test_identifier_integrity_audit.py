@@ -80,6 +80,19 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             report = MODULE.scan_repository(root, ["charter.md"])
             self.assertIn("EKTA-EID-DOC-0001", report["declared_ids"])
 
+    def test_atlas_id_is_a_canonical_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            registry = root / "registry" / "atlases.json"
+            registry.parent.mkdir(parents=True)
+            registry.write_text(
+                '{"entries":[{"atlas_id":"EKTA-ATL-000001"}]}',
+                encoding="utf-8",
+            )
+            report = MODULE.scan_repository(root, ["registry/atlases.json"])
+            self.assertIn("EKTA-ATL-000001", report["declared_ids"])
+            self.assertNotIn("EKTA-ATL-000001", report["unresolved_references"])
+
     def test_manifest_id_is_a_declaration(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
