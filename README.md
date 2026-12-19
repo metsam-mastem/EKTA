@@ -525,6 +525,10 @@ EKTA Studio is the additive workbench architecture for navigating and developing
 **Status:** architecture foundation added on a feature branch. Full IDE, 2D/3D engines, AI autonomy and build adapters remain staged implementation work; see the roadmap and evidence requirements.
 
 
+## Typography & Type Engineering Atlas
+
+برای اطلس مهندسی تایپوگرافی و خانواده دوزبانه Vazir Next (فارسی/لاتین)، مشخصات طراحی، گلیف‌ها، ساخت، آزمون و نقشه راه به [Typography Atlas](docs/TYPE_ATLAS/README.md) و [Vazir Next](docs/TYPE_ATLAS/VAZIR_NEXT/README.md) مراجعه کنید. وضعیت فعلی این پروژه foundation مستنداتی است؛ فایل فونت تولیدشده یا گلیف‌های بازطراحی‌شده هنوز ادعا نمی‌شود.
+
 ## PAPERFORGE ATLAS — Paper, Printing, Color and Surface Engineering
 
 PAPERFORGE is EKTA's additive specialist domain for paper and pulp, printing processes, color science, inks, coatings, packaging, surface engineering, printed electronics, testing and production systems.
