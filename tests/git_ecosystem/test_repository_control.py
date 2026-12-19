@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -104,6 +105,37 @@ class BackupGateTests(unittest.TestCase):
             path.write_text(json.dumps(report), encoding="utf-8")
             with self.assertRaisesRegex(ControlError, "repository"):
                 validate_backup_report(path, "metsam-mastem/EKTA")
+
+
+    @unittest.skipUnless(shutil.which("openssl"), "OpenSSL is required for cryptographic integration test")
+    def test_real_openssl_signature_verification_and_tamper_detection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            private_key = root / "private.pem"
+            public_key = root / "public.pem"
+            report = root / "verification.json"
+            signature = root / "verification.sig"
+            report.write_text(
+                json.dumps({"repository": "metsam-mastem/EKTA", "backup_status": "verified"}),
+                encoding="utf-8",
+            )
+
+            commands = [
+                ["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048",
+                 "-out", str(private_key)],
+                ["openssl", "pkey", "-in", str(private_key), "-pubout", "-out", str(public_key)],
+                ["openssl", "dgst", "-sha256", "-sign", str(private_key),
+                 "-out", str(signature), str(report)],
+            ]
+            for command in commands:
+                completed = subprocess.run(command, capture_output=True, text=True, check=False)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+
+            verify_backup_signature(report, signature, public_key)
+
+            report.write_text('{"repository":"attacker/other"}', encoding="utf-8")
+            with self.assertRaisesRegex(ControlError, "signature"):
+                verify_backup_signature(report, signature, public_key)
 
 
 if __name__ == "__main__":
