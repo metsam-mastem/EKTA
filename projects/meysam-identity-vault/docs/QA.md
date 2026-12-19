@@ -1,0 +1,30 @@
+# QA and Defect Ledger
+
+## Evidence state
+This repository commit contains documentation and a UI scaffold. It does not claim that authentication, authorization, PWA installation, Android packaging or GitHub write operations have passed tests.
+
+## Required test matrix
+| Area | Acceptance test | State |
+|---|---|---|
+| RTL/LTR | Persian and English layout, punctuation, nav and mixed text | NOT RUN |
+| Responsive | 360px, 390px, tablet, desktop; no overflow | NOT RUN |
+| Keyboard | All actions reachable; focus visible; logical order | NOT RUN |
+| Reduced motion | OS preference disables non-essential movement | NOT RUN |
+| Offline | Public app shell opens after successful online install | NOT RUN |
+| Cache privacy | Private API/data never enters Cache Storage | NOT RUN |
+| OIDC | Reject invalid signature, issuer, audience, nonce and expired token | BLOCKED |
+| Authorization | Deny unlisted user and unauthorized resource/action | BLOCKED |
+| CSRF/XSS | State-changing requests protected; untrusted content encoded | BLOCKED |
+| GitHub | Only installed EKTA repo and granted operations are accessible | BLOCKED |
+| Agent | Destructive/publishing action requires approval | BLOCKED |
+| Android | Signed build, install, upgrade, secure storage and offline test | BLOCKED |
+
+## Known issues from prior V2 package
+- Previous V2 is a static portfolio prototype, not an authenticated app.
+- Contact and career metadata remain incomplete and intentionally unfilled.
+- Project art is conceptual, not proof of actual project deliverables.
+- PWA cache behavior needs device/browser testing; do not cache private endpoints.
+- The original V1 HTML is retained separately; the V2 redesign does not yet reproduce every V1 cinematic scene.
+
+## Defect workflow
+Report exact device/browser, steps, expected result, actual result, screenshot/console output and whether issue reproduces offline. Fix → regression test → record evidence. Do not mark PASS based only on static inspection.
