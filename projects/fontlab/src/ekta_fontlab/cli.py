@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from .engines import build_with_fontmake, run_fontbakery
+
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
 SCHEMA = """
@@ -204,6 +206,15 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--output", type=Path)
     scan.add_argument("--db", type=Path)
     scan.add_argument("--max-file-mb", type=int, default=128)
+    build = sub.add_parser("build", help="Build a UFO or Designspace source with fontmake")
+    build.add_argument("source", type=Path)
+    build.add_argument("--output-dir", type=Path, required=True)
+    build.add_argument("--format", choices=("ttf", "otf", "variable"), default="ttf")
+    build.add_argument("--timeout", type=int, default=600)
+    qa = sub.add_parser("qa", help="Run FontBakery checks on a local font")
+    qa.add_argument("font", type=Path)
+    qa.add_argument("--profile", choices=("universal", "googlefonts"), default="universal")
+    qa.add_argument("--timeout", type=int, default=300)
     sources = sub.add_parser("sources", help="Validate source and license registry")
     sources_sub = sources.add_subparsers(dest="sources_command", required=True)
     validate = sources_sub.add_parser("validate")
@@ -226,6 +237,22 @@ def main(argv: list[str] | None = None) -> int:
         initialize_database(args.database)
         print(f"Database initialized: {args.database}")
         return 0
+    if args.command == "build":
+        try:
+            result = build_with_fontmake(args.source, args.output_dir, args.format, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
+    if args.command == "qa":
+        try:
+            result = run_fontbakery(args.font, args.profile, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
     if args.command == "sources":
         try:
             result = validate_source_manifest(args.manifest)
