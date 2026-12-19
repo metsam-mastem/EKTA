@@ -1,0 +1,38 @@
+name: Repository Intelligence Validation
+
+on:
+  pull_request:
+    paths:
+      - "tools/repo_intelligence.py"
+      - "tests/test_repo_intelligence.py"
+      - "tests/test_repository_intelligence_docs.py"
+      - "docs/REPOSITORY_INTELLIGENCE.md"
+      - "docs/REPOSITORY_INTELLIGENCE/**"
+      - ".gitingestignore"
+      - ".github/workflows/repository-intelligence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/repo_intelligence.py"
+      - "tests/test_repo_intelligence.py"
+      - "tests/test_repository_intelligence_docs.py"
+      - "docs/REPOSITORY_INTELLIGENCE.md"
+      - "docs/REPOSITORY_INTELLIGENCE/**"
+      - ".gitingestignore"
+      - ".github/workflows/repository-intelligence.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  repository-intelligence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run repository intelligence tests
+        run: python -m unittest discover -s tests -p "test_repo_intelligence*.py" -v
+      - name: Validate repository intelligence documentation links
+        run: python -m unittest tests.test_repository_intelligence_docs -v
