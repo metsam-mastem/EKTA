@@ -5,10 +5,10 @@ on:
     paths:
       - "runtime/ekta_runtime/model_gateway.py"
       - "runtime/ekta_runtime/openai_compatible_adapter.py"
-      - "runtime/ekta_runtime/local_inference_adapter.py"
+      - "runtime/ekta_runtime/local_inference_adapter.py"\n      - "runtime/ekta_runtime/inference_api.py"\n      - "runtime/ekta_runtime/inference_api.py"
       - "tests/test_model_gateway.py"
       - "tests/test_openai_compatible_adapter.py"
-      - "tests/test_local_inference_adapter.py"
+      - "tests/test_local_inference_adapter.py"\n      - "tests/test_local_inference.py"
       - "schemas/ai-platform-request.schema.json"
       - "schemas/ai-provider-registry.schema.json"
       - "docs/AI_PLATFORM_RUNTIME/PROVIDER_REGISTRY.json"
@@ -46,4 +46,4 @@ jobs:
           python -m json.tool schemas/ai-provider-registry.schema.json > /dev/null
           python -m json.tool docs/AI_PLATFORM_RUNTIME/PROVIDER_REGISTRY.json > /dev/null
       - name: Run model gateway and adapter contract tests
-        run: python -m pytest tests/test_model_gateway.py tests/test_openai_compatible_adapter.py tests/test_local_inference_adapter.py -q
+        run: python -m pytest tests/test_model_gateway.py tests/test_openai_compatible_adapter.py tests/test_local_inference_adapter.py tests/test_local_inference.py -q
