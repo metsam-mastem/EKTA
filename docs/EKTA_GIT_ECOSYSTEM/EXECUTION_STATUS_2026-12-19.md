@@ -156,3 +156,13 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 ### Local bridge execution procedure
 
 Termux setup and local-only curl checks are documented in `REPOSITORY_CONTROL.md`. The bridge does not create a remote connection from ChatGPT to the phone: the phone's loopback interface is not reachable from a hosted ChatGPT session. A separately authenticated transport/MCP client is required for remote orchestration; this bridge intentionally remains read-only until its threat model and approval flow are independently reviewed.
+
+
+### Final PR state recheck
+
+- Latest feature-branch head: `bcae5c4b906e2b079aca3046542810365f07f948`.
+- PR #335: OPEN, DRAFT, not merged; GitHub's latest PR metadata reports `mergeable=true`.
+- Branch comparison remains 30 commits ahead / 3 commits behind `main`. No synchronization commit was added.
+- The three commits on `main` since the merge base affect paths outside the nine files currently changed by this PR in the observed comparison.
+- Despite the current mergeable flag, latest-head CI checks remain absent from the connector's workflow-run and combined-status lookups. Do not treat this as a test pass.
+- Owner review and explicit merge approval remain required.
