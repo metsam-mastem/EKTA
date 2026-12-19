@@ -1,6 +1,6 @@
 # EKTA FontLab
 
-**Status:** working local-first CLI and engine workbench; release gates remain evidence-based.  
+**Status:** full-stack local-first implementation in active validation; release gates remain evidence-based.  
 **Knowledge authority:** [Typography & Type Engineering Atlas](../../docs/TYPE_ATLAS/README.md)  
 **Flagship consumer:** [Vazir Next](../../docs/TYPE_ATLAS/VAZIR_NEXT/README.md)
 
