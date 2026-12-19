@@ -55,7 +55,7 @@ try {
   journal = createIndexedDbJournal();
   const recovered = await journal.recoverInterrupted();
   const previous = await journal.listJobs({ limit: 5 });
-  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} interrupted jobs marked`;
+  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} stale jobs marked`;
   if (previous.length) appendEvent(`HISTORY · ${previous.length} saved workflow records restored`);
 } catch (error) {
   $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;
