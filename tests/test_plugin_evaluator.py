@@ -98,6 +98,26 @@ class PluginEvaluatorTests(unittest.TestCase):
             self.assertEqual(report["status"], "FAIL")
             self.assertIn("availability_execution_mismatch", {item["code"] for item in report["findings"]})
 
+
+    def test_invalid_dependency_type_fails_without_crashing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest(dependencies=[["not", "an", "id"]])])
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("dependency_invalid", {item["code"] for item in report["findings"]})
+
+    def test_symlinked_schema_reference_cannot_escape_repository(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external_schema = Path(outside) / "external.json"
+            external_schema.write_text("{}", encoding="utf-8")
+            self._fixture(root, [self._manifest(input_schemas=["schemas/external.json"])])
+            (root / "schemas" / "external.json").symlink_to(external_schema)
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("unsafe_schema_reference", {item["code"] for item in report["findings"]})
+
     def test_missing_registry_raises_typed_error(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(PluginEvaluationError):
