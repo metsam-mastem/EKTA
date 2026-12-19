@@ -1,7 +1,7 @@
 # Operational Skill — Cross-Domain Meaning Analyst
 ## مهارت عملیاتی تحلیلگر میان‌حوزه‌ای
 
-**Skill ID:** EKTA-PE-SKILL-0001  
+**Document ID:** EKTA-PE-SKILL-0001  
 **Version:** 0.1.0  
 **Status:** DOCUMENTED / HUMAN-AI PROCEDURE
 
