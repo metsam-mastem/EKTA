@@ -150,5 +150,42 @@ class SafePathTests(unittest.TestCase):
             self.assertTrue(target.exists())
 
 
+    def test_dashboard_origin_can_issue_scoped_approval_ticket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = workspace / "notes.txt"
+            response = TestClient(module.app).post(
+                "/api/approvals/issue",
+                headers={"Authorization": "Bearer test-token", "Origin": "http://127.0.0.1:8765"},
+                json={"operation": "write", "path": str(target)},
+            )
+            self.assertEqual(response.status_code, 200)
+            payload = response.json()
+            self.assertTrue(payload["single_use"])
+            self.assertEqual(payload["expires_in_seconds"], 90)
+
+    def test_untrusted_origin_cannot_issue_approval_ticket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            response = TestClient(module.app).post(
+                "/api/approvals/issue",
+                headers={"Authorization": "Bearer test-token", "Origin": "https://attacker.example"},
+                json={"operation": "delete", "path": str(workspace / "notes.txt")},
+            )
+            self.assertEqual(response.status_code, 403)
+
+    def test_http_write_without_ticket_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = workspace / "notes.txt"
+            response = TestClient(module.app).post(
+                "/api/write",
+                headers={"Authorization": "Bearer test-token"},
+                json={"path": str(target), "content": "blocked"},
+            )
+            self.assertEqual(response.status_code, 400)
+            self.assertFalse(target.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
