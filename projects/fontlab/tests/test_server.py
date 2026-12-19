@@ -50,3 +50,26 @@ def test_server_rejects_path_escape(tmp_path):
 def test_server_refuses_non_loopback_bind(tmp_path):
     with pytest.raises(ValueError, match="loopback"):
         serve(tmp_path, "0.0.0.0", 8765)
+
+def test_server_rejects_symlink_inside_workspace(tmp_path):
+    outside = tmp_path.parent / (tmp_path.name + "-outside")
+    outside.mkdir()
+    (outside / "secret.ttf").write_bytes(b"not-a-real-font")
+    link = tmp_path / "linked"
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation is not permitted on this platform")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), create_handler(tmp_path))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/api/inventory?path=linked"
+        with pytest.raises(Exception):
+            urlopen(url)
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+        import shutil
+        shutil.rmtree(outside, ignore_errors=True)
