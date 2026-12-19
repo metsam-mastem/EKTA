@@ -5,7 +5,10 @@ or contact external services.
 """
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Mapping
+
+from .jaryan_crx_registry import load_plugin_registry
 
 from .capability_continuity import resolve_fallback
 
@@ -75,3 +78,18 @@ def build_recovery_plan(request: Mapping[str, Any]) -> dict[str, Any]:
 def plan_from_json(data: Mapping[str, Any]) -> dict[str, Any]:
     """Stable public alias for integrations."""
     return build_recovery_plan(data)
+
+
+def build_plan_from_registry(
+    request: Mapping[str, Any], registry_path: str | Path
+) -> dict[str, Any]:
+    """Build a plan using only candidates projected from the canonical registry.
+
+    Any caller-supplied candidates are replaced by the read-only registry
+    projection so request payloads cannot inject adapter metadata.
+    """
+    if not isinstance(request, Mapping):
+        raise CRXRequestError("request must be a mapping")
+    normalized_request = dict(request)
+    normalized_request["candidates"] = load_plugin_registry(registry_path)
+    return build_recovery_plan(normalized_request)
