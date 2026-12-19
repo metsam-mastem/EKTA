@@ -95,6 +95,19 @@ def test_source_manifest_rejects_duplicate_and_unproven_license(tmp_path: Path) 
     assert any("license_evidence" in e for e in result["errors"])
 
 
+def test_source_manifest_rejects_non_object_root_and_invalid_state_type(tmp_path: Path) -> None:
+    manifest = tmp_path / "sources.json"
+    manifest.write_text("[]", encoding="utf-8")
+    assert validate_source_manifest(manifest)["valid"] is False
+    manifest.write_text(json.dumps({"schema_version":1,"sources":[{
+        "id":"S1","name":"Demo","url":"https://example.org","role":"test",
+        "license_state":["VERIFIED_OPEN"]
+    }]}), encoding="utf-8")
+    result = validate_source_manifest(manifest)
+    assert result["valid"] is False
+    assert any("license_state" in error for error in result["errors"])
+
+
 def test_cli_doctor_emits_json(capsys) -> None:
     assert main(["doctor"]) == 0
     assert json.loads(capsys.readouterr().out)["offline_capable"] is True
