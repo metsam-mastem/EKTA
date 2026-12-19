@@ -13,37 +13,79 @@ class SafePathTests(unittest.TestCase):
         token_file = home / ".config/jaryan-termux-bridge/token"
         token_file.parent.mkdir(parents=True, exist_ok=True)
         token_file.write_text("test-token")
-        with patch.dict(os.environ, {"HOME": str(home), "JARYAN_TOKEN_FILE": str(token_file)}):
+        workspace = home / "JARYAN-Bridge-Workspace"
+        workspace.mkdir(parents=True, exist_ok=True)
+        with patch.dict(os.environ, {
+            "HOME": str(home),
+            "JARYAN_TOKEN_FILE": str(token_file),
+            "JARYAN_WORKSPACE_ROOT": str(workspace),
+        }):
             spec = importlib.util.spec_from_file_location("bridge_server_test", SERVER)
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
-            return module
+            return module, workspace, token_file
 
-    def test_home_path_allowed(self):
+    def test_workspace_path_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
-            module = self.load_module(home)
-            self.assertEqual(module.safe_path("notes.txt"), home / "notes.txt")
+            module, workspace, _ = self.load_module(home)
+            self.assertEqual(module.safe_path("notes.txt"), workspace / "notes.txt")
 
-    def test_outside_path_denied(self):
+    def test_home_outside_workspace_denied(self):
         with tempfile.TemporaryDirectory() as tmp:
-            home = Path(tmp) / "home"
-            home.mkdir()
-            module = self.load_module(home)
+            home = Path(tmp)
+            module, _, _ = self.load_module(home)
             with self.assertRaises(PermissionError):
-                module.safe_path("/etc/passwd")
+                module.safe_path(str(home / "ordinary.txt"))
+
+    def test_token_file_is_outside_approved_roots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            module, _, token_file = self.load_module(home)
+            self.assertFalse(any(token_file.is_relative_to(root) for root in module.ROOTS))
+            with self.assertRaises(PermissionError):
+                module.safe_path(str(token_file))
+
+    def test_sensitive_ssh_path_denied(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            module, workspace, _ = self.load_module(home)
+            ssh_key = workspace / ".ssh" / "id_ed25519"
+            with self.assertRaises(PermissionError):
+                module.safe_path(str(ssh_key))
+
+    def test_sensitive_env_file_denied(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            module, workspace, _ = self.load_module(home)
+            env_file = workspace / ".env.production"
+            with self.assertRaises(PermissionError):
+                module.safe_path(str(env_file))
 
     def test_symlink_escape_denied(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             home = root / "home"
+            workspace = home / "JARYAN-Bridge-Workspace"
             outside = root / "outside"
-            home.mkdir()
+            workspace.mkdir(parents=True)
             outside.mkdir()
-            (home / "escape").symlink_to(outside, target_is_directory=True)
-            module = self.load_module(home)
+            (workspace / "escape").symlink_to(outside, target_is_directory=True)
+            module, _, _ = self.load_module(home)
             with self.assertRaises(PermissionError):
-                module.safe_path(str(home / "escape" / "secret.txt"))
+                module.safe_path(str(workspace / "escape" / "secret.txt"))
+
+    def test_listing_hides_sensitive_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            module, workspace, _ = self.load_module(home)
+            (workspace / "visible.txt").write_text("ok")
+            (workspace / ".env").write_text("secret")
+            (workspace / ".ssh").mkdir()
+            names = [item.name for item in module.visible_children(workspace)]
+            self.assertIn("visible.txt", names)
+            self.assertNotIn(".env", names)
+            self.assertNotIn(".ssh", names)
 
 
 if __name__ == "__main__":
