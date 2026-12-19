@@ -63,6 +63,8 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ## Invention Factory
 
+For the ten-opportunity capability discovery portfolio, canonical owner crosswalk, bounded MVP backlog and staged acceptance plan, see [Capability Discovery & Engineering Opportunity Portfolio](docs/INVENTION_FACTORY/CAPABILITY_DISCOVERY/README.md). This package reuses existing EKTA owners and does not create parallel registries or runtimes.
+
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
 
 ## معرفی پروژه

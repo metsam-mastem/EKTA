@@ -84,7 +84,11 @@ The Invention Factory explorer and catalog API passed the merged PR #84 CI run. 
 
 The deterministic local triage utility ranks explicitly scored opportunity candidates and exposes evidence, license, time and cost penalties. It does not claim novelty or feasibility. See [Advanced Discovery](ADVANCED_DISCOVERY/README.md), the [intake schema](../../schemas/opportunity-intake.schema.json) and [example intake](../../data/inventions/opportunities.example.json).
 
-## PowerBox P30 — Portable Charging Station\n\nThe modular portable charging station product record, mechanical/electrical design, preliminary BOM, verification plan, source register and CAD/SVG assets are maintained in [PowerBox P30](products/powerbox-p30/README.md). Its status remains PROPOSED; no physical prototype or safety validation is claimed.\n\n## Navigation
+## PowerBox P30 — Portable Charging Station\n\nThe modular portable charging station product record, mechanical/electrical design, preliminary BOM, verification plan, source register and CAD/SVG assets are maintained in [PowerBox P30](products/powerbox-p30/README.md). Its status remains PROPOSED; no physical prototype or safety validation is claimed.\n\n## Capability Discovery & Engineering Opportunity Portfolio
+
+For the ten-opportunity portfolio, canonical owner crosswalk, bounded MVP backlog and staged acceptance plan, see [Capability Discovery](CAPABILITY_DISCOVERY/README.md). The package extends existing owners and does not introduce parallel registries or runtimes.
+
+## Navigation
 
 - [Architecture](ARCHITECTURE.md)
 - [Product portfolio](PRODUCT_PORTFOLIO.md)
