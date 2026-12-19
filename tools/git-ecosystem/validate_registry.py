@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
-ID_RE = re.compile(r"^ekta\\.[a-z0-9][a-z0-9.-]+$")
-KINDS = {"application","service","library","engine","framework","agent","firmware","hardware-design","dataset","knowledge-base","research","tool","platform","meta","project","unclassified"}
+ID_RE = re.compile(r"^ekta\.[a-z0-9][a-z0-9.-]+$")
+KINDS = {"application","service","library","engine","framework","agent","firmware","hardware-design","dataset","knowledge-base","research","tool","platform","meta","project","unclassified","knowledge-platform"}
 LIFECYCLES = {"proposed","active","maintenance","deprecated","archived","review"}
 MATURITIES = {"concept","design","experimental","implemented","verified","production","existing","unknown"}
 
