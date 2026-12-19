@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Polyglot language and core-library source snapshots. Consumed by EKTA's existing SOURCE/scripts/source_fetcher.py; exact upstream commits are pinned.",
+  "profiles": {
+    "polyglot": [
+      "rust-cargo",
+      "rustlings",
+      "tokio",
+      "pyo3",
+      "go-source",
+      "grpc-go",
+      "cobra",
+      "chi",
+      "renv",
+      "ggplot2",
+      "dplyr",
+      "pkgdown",
+      "cpython",
+      "pip",
+      "uv",
+      "fastapi",
+      "pydantic",
+      "php-src",
+      "composer",
+      "laravel"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "rust-cargo",
+      "repo": "rust-lang/cargo",
+      "commit": "7e5b6a5b0b876e793385a3a5a17dd554310a559f",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "rust",
+      "url": "https://github.com/rust-lang/cargo"
+    },
+    {
+      "id": "rustlings",
+      "repo": "rust-lang/rustlings",
+      "commit": "e636ebeffee74f77b0bb1d6efa6e3f530447fa51",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "rust",
+      "url": "https://github.com/rust-lang/rustlings"
+    },
+    {
+      "id": "tokio",
+      "repo": "tokio-rs/tokio",
+      "commit": "664b1d866772c69aa8358a0fe9059919c70bbf22",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "rust",
+      "url": "https://github.com/tokio-rs/tokio"
+    },
+    {
+      "id": "pyo3",
+      "repo": "PyO3/pyo3",
+      "commit": "36518aada10072d58f85b8161f1a0499349f20b6",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "rust",
+      "url": "https://github.com/PyO3/pyo3"
+    },
+    {
+      "id": "go-source",
+      "repo": "golang/go",
+      "commit": "203c30e5a71d9c7be4c271af79364a1120c6c541",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "go",
+      "url": "https://github.com/golang/go"
+    },
+    {
+      "id": "grpc-go",
+      "repo": "grpc/grpc-go",
+      "commit": "80aaccd1c86767b29ba11a7a2486a4c6a5fba51b",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "go",
+      "url": "https://github.com/grpc/grpc-go"
+    },
+    {
+      "id": "cobra",
+      "repo": "spf13/cobra",
+      "commit": "7e347144575b042e329f09a3d14110197f6d293a",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "go",
+      "url": "https://github.com/spf13/cobra"
+    },
+    {
+      "id": "chi",
+      "repo": "go-chi/chi",
+      "commit": "7a71d40988a63728d8a700c0667325ed29fd3933",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "go",
+      "url": "https://github.com/go-chi/chi"
+    },
+    {
+      "id": "renv",
+      "repo": "rstudio/renv",
+      "commit": "5c9303ac239d874963428825621e5f76dda43f36",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "r",
+      "url": "https://github.com/rstudio/renv"
+    },
+    {
+      "id": "ggplot2",
+      "repo": "tidyverse/ggplot2",
+      "commit": "58993d85fff07dcd5683647cf1575ab4b0ceb6f4",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "r",
+      "url": "https://github.com/tidyverse/ggplot2"
+    },
+    {
+      "id": "dplyr",
+      "repo": "tidyverse/dplyr",
+      "commit": "819c99f7284b3a413b391c60bea49ae7bfb8bafc",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "r",
+      "url": "https://github.com/tidyverse/dplyr"
+    },
+    {
+      "id": "pkgdown",
+      "repo": "r-lib/pkgdown",
+      "commit": "f69b62a7e74b58b42170284b6f3f56c674e7a3f8",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "r",
+      "url": "https://github.com/r-lib/pkgdown"
+    },
+    {
+      "id": "cpython",
+      "repo": "python/cpython",
+      "commit": "b22b4179408846902c9ceec81fc1f111f9ebea2b",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "python",
+      "url": "https://github.com/python/cpython"
+    },
+    {
+      "id": "pip",
+      "repo": "pypa/pip",
+      "commit": "4a58567566995695d5b3ca5c7699316cc92a30c0",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "python",
+      "url": "https://github.com/pypa/pip"
+    },
+    {
+      "id": "uv",
+      "repo": "astral-sh/uv",
+      "commit": "ddcca5d28fd71fe7c9a8848c5e1acbc192604e6b",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "python",
+      "url": "https://github.com/astral-sh/uv"
+    },
+    {
+      "id": "fastapi",
+      "repo": "fastapi/fastapi",
+      "commit": "48f3584d8bf2326e26b5ccd4fc26156a49e6937b",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "python",
+      "url": "https://github.com/fastapi/fastapi"
+    },
+    {
+      "id": "pydantic",
+      "repo": "pydantic/pydantic",
+      "commit": "779f9c03144d2732b0d7ec792b6a6507525ae098",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "python",
+      "url": "https://github.com/pydantic/pydantic"
+    },
+    {
+      "id": "php-src",
+      "repo": "php/php-src",
+      "commit": "6690b7ddfaae24a8a983ad5cf4b116a7c95bf0e3",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "php",
+      "url": "https://github.com/php/php-src"
+    },
+    {
+      "id": "composer",
+      "repo": "composer/composer",
+      "commit": "515bf49fe2e17ce45171f992f33bff7c4ab912f3",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "php",
+      "url": "https://github.com/composer/composer"
+    },
+    {
+      "id": "laravel",
+      "repo": "laravel/laravel",
+      "commit": "238e7861b16b8ee97a20488fc239e4c614e2793e",
+      "profiles": [
+        "polyglot"
+      ],
+      "tier": "P0",
+      "language": "php",
+      "url": "https://github.com/laravel/laravel"
+    }
+  ]
+}

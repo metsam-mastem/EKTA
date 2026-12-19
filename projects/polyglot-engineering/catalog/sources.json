@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "EKTA-POLYGLOT-SOURCE-CATALOG-0001",
+  "catalog_status": "CURATED_DISCOVERY_CATALOG",
+  "toolchains": [
+    {
+      "language": "Rust",
+      "compiler": "rustc",
+      "package_manager": "Cargo",
+      "manager": "rustup",
+      "download": "https://rustup.rs/",
+      "reference": "https://doc.rust-lang.org/reference/",
+      "manual": "https://doc.rust-lang.org/cargo/",
+      "lock": "Cargo.lock",
+      "offline": "cargo fetch; cargo vendor; cargo build --frozen"
+    },
+    {
+      "language": "Go",
+      "compiler": "go",
+      "package_manager": "Go Modules",
+      "manager": "official Go distribution",
+      "download": "https://go.dev/dl/",
+      "reference": "https://go.dev/ref/spec",
+      "manual": "https://go.dev/ref/mod",
+      "lock": "go.sum",
+      "offline": "go mod download; go mod vendor; GOPROXY=off"
+    },
+    {
+      "language": "R",
+      "compiler": "R CMD SHLIB / Rscript",
+      "package_manager": "R packages",
+      "manager": "CRAN",
+      "download": "https://cran.r-project.org/",
+      "reference": "https://cran.r-project.org/doc/manuals/r-release/R-lang.html",
+      "manual": "https://cran.r-project.org/doc/manuals/r-release/R-admin.html",
+      "lock": "renv.lock",
+      "offline": "renv::retrieve; populate cache; renv::restore"
+    },
+    {
+      "language": "Python",
+      "compiler": "CPython",
+      "package_manager": "pip / uv",
+      "manager": "python.org / uv",
+      "download": "https://www.python.org/downloads/",
+      "reference": "https://docs.python.org/3/reference/",
+      "manual": "https://pip.pypa.io/en/stable/cli/pip_download/",
+      "lock": "uv.lock or hash-pinned requirements",
+      "offline": "pip download wheelhouse; pip install --no-index --find-links"
+    },
+    {
+      "language": "PHP",
+      "compiler": "php",
+      "package_manager": "Composer",
+      "manager": "official PHP distributions",
+      "download": "https://www.php.net/downloads.php",
+      "reference": "https://www.php.net/manual/en/langref.php",
+      "manual": "https://getcomposer.org/doc/",
+      "lock": "composer.lock",
+      "offline": "populate Composer cache; install locked dependencies from cache"
+    }
+  ],
+  "resources": [
+    [
+      "rust-book",
+      "rust",
+      "language manual",
+      "The Rust Programming Language",
+      "https://doc.rust-lang.org/book/",
+      "https://github.com/rust-lang/book",
+      "CC-BY-SA-4.0 OR MIT"
+    ],
+    [
+      "rust-reference",
+      "rust",
+      "language reference",
+      "The Rust Reference",
+      "https://doc.rust-lang.org/reference/",
+      "https://github.com/rust-lang/reference",
+      "CC-BY-SA-4.0 OR MIT"
+    ],
+    [
+      "cargo",
+      "rust",
+      "package manager",
+      "Cargo Book",
+      "https://doc.rust-lang.org/cargo/",
+      "https://github.com/rust-lang/cargo",
+      "MIT OR Apache-2.0"
+    ],
+    [
+      "go-docs",
+      "go",
+      "language documentation",
+      "Go Documentation",
+      "https://go.dev/doc/",
+      "https://github.com/golang/go",
+      "BSD-3-Clause"
+    ],
+    [
+      "go-spec",
+      "go",
+      "language reference",
+      "Go Specification",
+      "https://go.dev/ref/spec",
+      "https://github.com/golang/go",
+      "BSD-3-Clause"
+    ],
+    [
+      "go-modules",
+      "go",
+      "package manager",
+      "Go Modules Reference",
+      "https://go.dev/ref/mod",
+      "https://github.com/golang/go",
+      "BSD-3-Clause"
+    ],
+    [
+      "python-docs",
+      "python",
+      "language documentation",
+      "Python Documentation",
+      "https://docs.python.org/3/",
+      "https://github.com/python/cpython",
+      "PSF-2.0"
+    ],
+    [
+      "python-reference",
+      "python",
+      "language reference",
+      "Python Language Reference",
+      "https://docs.python.org/3/reference/",
+      "https://github.com/python/cpython",
+      "PSF-2.0"
+    ],
+    [
+      "pip",
+      "python",
+      "package manager",
+      "pip download",
+      "https://pip.pypa.io/en/stable/cli/pip_download/",
+      "https://github.com/pypa/pip",
+      "MIT"
+    ],
+    [
+      "uv",
+      "python",
+      "package manager",
+      "uv Documentation",
+      "https://docs.astral.sh/uv/",
+      "https://github.com/astral-sh/uv",
+      "MIT OR Apache-2.0"
+    ],
+    [
+      "r-admin",
+      "r",
+      "toolchain administration",
+      "R Installation and Administration",
+      "https://cran.r-project.org/doc/manuals/r-release/R-admin.html",
+      "https://svn.r-project.org/R/",
+      "GPL-2.0-or-later"
+    ],
+    [
+      "r-language",
+      "r",
+      "language reference",
+      "R Language Definition",
+      "https://cran.r-project.org/doc/manuals/r-release/R-lang.html",
+      "https://svn.r-project.org/R/",
+      "GPL-2.0-or-later"
+    ],
+    [
+      "renv",
+      "r",
+      "package manager",
+      "renv Documentation",
+      "https://rstudio.github.io/renv/",
+      "https://github.com/rstudio/renv",
+      "MIT"
+    ],
+    [
+      "php-manual",
+      "php",
+      "language documentation",
+      "PHP Manual",
+      "https://www.php.net/manual/en/",
+      "https://github.com/php/doc-en",
+      "CC-BY-3.0"
+    ],
+    [
+      "php-reference",
+      "php",
+      "language reference",
+      "PHP Language Reference",
+      "https://www.php.net/manual/en/langref.php",
+      "https://github.com/php/doc-en",
+      "CC-BY-3.0"
+    ],
+    [
+      "composer",
+      "php",
+      "package manager",
+      "Composer Documentation",
+      "https://getcomposer.org/doc/",
+      "https://github.com/composer/composer",
+      "MIT"
+    ],
+    [
+      "grpc",
+      "cross-language",
+      "RPC framework",
+      "gRPC Documentation",
+      "https://grpc.io/docs/",
+      "https://github.com/grpc/grpc",
+      "Apache-2.0"
+    ],
+    [
+      "protobuf",
+      "cross-language",
+      "interface definition",
+      "Protocol Buffers Documentation",
+      "https://protobuf.dev/",
+      "https://github.com/protocolbuffers/protobuf",
+      "BSD-3-Clause"
+    ],
+    [
+      "pyo3",
+      "rust-python",
+      "language bridge",
+      "PyO3 Documentation",
+      "https://pyo3.rs/",
+      "https://github.com/PyO3/pyo3",
+      "MIT OR Apache-2.0"
+    ],
+    [
+      "tokio",
+      "rust",
+      "async runtime",
+      "Tokio Documentation",
+      "https://tokio.rs/",
+      "https://github.com/tokio-rs/tokio",
+      "MIT"
+    ],
+    [
+      "fastapi",
+      "python",
+      "web framework",
+      "FastAPI Documentation",
+      "https://fastapi.tiangolo.com/",
+      "https://github.com/fastapi/fastapi",
+      "MIT"
+    ],
+    [
+      "pydantic",
+      "python",
+      "validation library",
+      "Pydantic Documentation",
+      "https://pydantic.dev/",
+      "https://github.com/pydantic/pydantic",
+      "MIT"
+    ],
+    [
+      "pytorch",
+      "python",
+      "ML framework",
+      "PyTorch Documentation",
+      "https://pytorch.org/docs/stable/",
+      "https://github.com/pytorch/pytorch",
+      "BSD-3-Clause"
+    ],
+    [
+      "polars",
+      "rust-python",
+      "dataframe library",
+      "Polars Documentation",
+      "https://docs.pola.rs/",
+      "https://github.com/pola-rs/polars",
+      "MIT"
+    ],
+    [
+      "ggplot2",
+      "r",
+      "visualization library",
+      "ggplot2 Documentation",
+      "https://ggplot2.tidyverse.org/",
+      "https://github.com/tidyverse/ggplot2",
+      "MIT"
+    ],
+    [
+      "dplyr",
+      "r",
+      "data manipulation library",
+      "dplyr Documentation",
+      "https://dplyr.tidyverse.org/",
+      "https://github.com/tidyverse/dplyr",
+      "MIT"
+    ],
+    [
+      "laravel",
+      "php",
+      "web framework",
+      "Laravel Documentation",
+      "https://laravel.com/docs",
+      "https://github.com/laravel/laravel",
+      "MIT"
+    ],
+    [
+      "symfony",
+      "php",
+      "web framework",
+      "Symfony Documentation",
+      "https://symfony.com/doc/current/index.html",
+      "https://github.com/symfony/symfony",
+      "MIT"
+    ],
+    [
+      "phpunit",
+      "php",
+      "testing framework",
+      "PHPUnit Documentation",
+      "https://docs.phpunit.de/",
+      "https://github.com/sebastianbergmann/phpunit",
+      "BSD-3-Clause"
+    ]
+  ],
+  "artifacts": [
+    {
+      "id": "rust-book",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://doc.rust-lang.org/book/",
+      "license": "CC-BY-SA-4.0 OR MIT"
+    },
+    {
+      "id": "rust-reference",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://doc.rust-lang.org/reference/",
+      "license": "CC-BY-SA-4.0 OR MIT"
+    },
+    {
+      "id": "cargo",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://doc.rust-lang.org/cargo/",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "go-docs",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://go.dev/doc/",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "go-spec",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://go.dev/ref/spec",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "go-modules",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://go.dev/ref/mod",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "python-docs",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://docs.python.org/3/",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "python-reference",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://docs.python.org/3/reference/",
+      "license": "PSF-2.0"
+    },
+    {
+      "id": "pip",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_download/",
+      "license": "MIT"
+    },
+    {
+      "id": "uv",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://docs.astral.sh/uv/",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "r-admin",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://cran.r-project.org/doc/manuals/r-release/R-admin.html",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "r-language",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://cran.r-project.org/doc/manuals/r-release/R-lang.html",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "id": "renv",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://rstudio.github.io/renv/",
+      "license": "MIT"
+    },
+    {
+      "id": "php-manual",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://www.php.net/manual/en/",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "id": "php-reference",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://www.php.net/manual/en/langref.php",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "id": "composer",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://getcomposer.org/doc/",
+      "license": "MIT"
+    },
+    {
+      "id": "grpc",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://grpc.io/docs/",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "protobuf",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://protobuf.dev/",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "pyo3",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://pyo3.rs/",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "tokio",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://tokio.rs/",
+      "license": "MIT"
+    },
+    {
+      "id": "fastapi",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://fastapi.tiangolo.com/",
+      "license": "MIT"
+    },
+    {
+      "id": "pydantic",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://pydantic.dev/",
+      "license": "MIT"
+    },
+    {
+      "id": "pytorch",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://pytorch.org/docs/stable/",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "polars",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://docs.pola.rs/",
+      "license": "MIT"
+    },
+    {
+      "id": "ggplot2",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://ggplot2.tidyverse.org/",
+      "license": "MIT"
+    },
+    {
+      "id": "dplyr",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://dplyr.tidyverse.org/",
+      "license": "MIT"
+    },
+    {
+      "id": "laravel",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://laravel.com/docs",
+      "license": "MIT"
+    },
+    {
+      "id": "symfony",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://symfony.com/doc/current/index.html",
+      "license": "MIT"
+    },
+    {
+      "id": "phpunit",
+      "kind": "documentation",
+      "profile": "docs",
+      "url": "https://docs.phpunit.de/",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "allowed_hosts": [
+    "cran.r-project.org",
+    "doc.rust-lang.org",
+    "docs.astral.sh",
+    "docs.phpunit.de",
+    "docs.pola.rs",
+    "docs.python.org",
+    "dplyr.tidyverse.org",
+    "fastapi.tiangolo.com",
+    "getcomposer.org",
+    "ggplot2.tidyverse.org",
+    "go.dev",
+    "grpc.io",
+    "laravel.com",
+    "pip.pypa.io",
+    "protobuf.dev",
+    "pydantic.dev",
+    "pyo3.rs",
+    "pytorch.org",
+    "rstudio.github.io",
+    "symfony.com",
+    "tokio.rs",
+    "www.php.net"
+  ]
+}

@@ -1,0 +1,101 @@
+name: EKTA Polyglot Validation
+
+on:
+  push:
+    branches: ["feature/polyglot-engineering-v0.1.0"]
+    paths:
+      - "projects/polyglot-engineering/**"
+      - ".github/workflows/polyglot-engineering.yml"
+  workflow_dispatch:
+    inputs:
+      acquire_docs:
+        description: "Download curated official documentation snapshots"
+        required: false
+        type: boolean
+        default: false
+      acquire_sources:
+        description: "Download up to 20 pinned language source repositories"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-polyglot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout pinned repository revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Validate source catalogs without network
+        run: |
+          python projects/polyglot-engineering/tools/polyglot_acquire.py --catalog projects/polyglot-engineering/catalog/sources.json --output build/polyglot-docs --profile docs --dry-run
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          data = json.loads(Path("projects/polyglot-engineering/catalog/github-repositories.json").read_text())
+          repos = data["repositories"]
+          assert len(repos) == 20
+          assert len({x["repo"] for x in repos}) == len(repos)
+          assert all(re.fullmatch(r"[0-9a-f]{40,64}", x["commit"]) for x in repos)
+          assert {x["language"] for x in repos} == {"rust", "go", "r", "python", "php"}
+          print("PASS: 20 unique repository records; all revisions pinned.")
+          PY
+
+      - name: Run Polyglot unit tests
+        working-directory: projects/polyglot-engineering
+        run: python -m unittest discover -s tests -v
+
+      - name: Run existing source-fetcher tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: python -m unittest discover -s SOURCE/scripts/tests -p test_source_fetcher.py -v
+
+      - name: Run Python smoke probe
+        run: python projects/polyglot-engineering/tools/polyglot_probe.py smoke --language python
+
+      - name: Capture local toolchain inventory
+        if: always()
+        run: python projects/polyglot-engineering/tools/polyglot_probe.py doctor > build-polyglot-doctor.json
+
+      - name: Acquire official documentation snapshots
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.acquire_docs }}
+        run: python projects/polyglot-engineering/tools/polyglot_acquire.py --catalog projects/polyglot-engineering/catalog/sources.json --output build/polyglot-docs --profile docs --max-total-mb 100 --max-artifact-mb 15
+
+      - name: Acquire pinned GitHub source snapshots using EKTA source-fetcher
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.acquire_sources }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python SOURCE/scripts/source_fetcher.py \
+            --registry projects/polyglot-engineering/catalog/github-repositories.json \
+            --profile all --max-repos 20 --start-index 0 \
+            --max-total-mb 2048 --max-repo-mb 500 \
+            --output build/polyglot-sources
+
+      - name: Upload acquired resources and evidence
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.acquire_docs || inputs.acquire_sources) && always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-polyglot-acquisition-${{ github.run_id }}
+          path: |
+            build/polyglot-docs/
+            build/polyglot-sources/
+            build-polyglot-doctor.json
+          if-no-files-found: warn
+          retention-days: 30
