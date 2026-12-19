@@ -56,7 +56,7 @@ jobs:
           cache: pip
           cache-dependency-path: projects/fontlab/pyproject.toml
       - name: Install all optional FontLab engines
-        run: python -m pip install -e ".[dev,fonts,build,qa]"
+        run: python -m pip install -e ".[dev,fonts,build,qa,shaping,rendering]"
       - name: Verify Fontmake installation
         run: python -m fontmake --version
       - name: Verify FontBakery installation
@@ -71,3 +71,17 @@ jobs:
         run: |
           ekta-fontlab inventory ./var/fixture-build --output ./var/fixture-inventory.json
           python -c "import json; d=json.load(open('./var/fixture-inventory.json', encoding='utf-8')); assert d['count'] >= 1; assert any(r.get('family') == 'EKTA Fixture' for r in d['records']); print('UFO build and metadata verification passed')"
+      - name: Verify FontForge command
+        run: ekta-fontlab fontforge --help
+      - name: Verify HarfBuzz command
+        run: ekta-fontlab shape --help
+      - name: Verify FreeType command
+        run: ekta-fontlab render --help
+      - name: Verify local UI and offline bundle commands
+        run: |
+          ekta-fontlab serve --help
+          ekta-fontlab bundle --help
+          ekta-fontlab sources fetch --help
+      - name: Exercise HarfBuzz and FreeType on built fixture
+        run: |
+          python -c "from pathlib import Path; import subprocess; f=next(Path('./var/fixture-build').rglob('*.ttf')); subprocess.run(['ekta-fontlab','shape',str(f),'A','--direction','ltr','--script','Latn','--language','en'],check=True); subprocess.run(['ekta-fontlab','render',str(f),'A'],check=True)"
