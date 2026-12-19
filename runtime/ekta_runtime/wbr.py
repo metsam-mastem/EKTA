@@ -11,7 +11,6 @@ import os
 import re
 import tempfile
 import zipfile
-from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -32,6 +31,9 @@ def _safe_relative_path(raw_path: str) -> PurePosixPath:
         raise WBRValidationError("Artifact paths must be non-empty strings")
     if "\\" in raw_path or raw_path.startswith(("/", "~")) or ":" in raw_path:
         raise WBRValidationError("Artifact path must be a relative POSIX path")
+    raw_parts = raw_path.split("/")
+    if any(part in {"", ".", ".."} for part in raw_parts):
+        raise WBRValidationError("Artifact path traversal is not allowed")
     path = PurePosixPath(raw_path)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise WBRValidationError("Artifact path traversal is not allowed")
@@ -92,7 +94,7 @@ def validate_task(task: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_artifact_bundle(task: dict[str, Any], output_root: Path) -> dict[str, Any]:
-    """Build a deterministic ZIP bundle and return digest-backed evidence."""
+    """Build a bounded ZIP bundle and return digest-backed evidence."""
     validated = validate_task(task)
     output_root = Path(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
@@ -115,7 +117,6 @@ def build_artifact_bundle(task: dict[str, Any], output_root: Path) -> dict[str, 
         "task_id": validated["task_id"],
         "runtime_mode": validated["runtime_mode"],
         "operation": validated["operation"],
-        "created_at": datetime.now(timezone.utc).isoformat(),
         "files": manifest_files,
     }
 
