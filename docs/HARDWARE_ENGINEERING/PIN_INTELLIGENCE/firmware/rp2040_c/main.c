@@ -65,7 +65,7 @@ static void handle(const char *json) {
         reply(id,true,"{\"device\":\"EPF-01\",\"controller\":\"RP2040-RAW\",\"firmware\":\"0.2.0-alpha\",\"hardware_test\":\"NOT_RUN\"}",NULL);
     } else if (!strcmp(op,"PIN.LIST")) {
         reply(id,true,"{\"RP2040:GP2\":{\"mode\":\"output\",\"caps\":[\"GPIO\"]},\"RP2040:GP3\":{\"mode\":\"input\",\"caps\":[\"GPIO\"]},\"RP2040:GP26\":{\"mode\":\"analog\",\"caps\":[\"ADC\"]},\"RP2040:GP15\":{\"mode\":\"pwm\",\"caps\":[\"PWM\"]}}",NULL);
-    } else if (!strcmp(op,"PIN.READ")) {
+    } else if (!strcmp(op,"DEVICE.STATUS")) {\n        adc_select_input(0); char r[96]; snprintf(r,sizeof(r),"{\\\"gp2\\\":%d,\\\"gp3\\\":%d,\\\"adc0\\\":%u}",gpio_get(2),gpio_get(3),adc_read()); reply(id,true,r,NULL);\n    } else if (!strcmp(op,"PIN.READ")) {
         if (!strcmp(target,"RP2040:GP2")) { char r[40]; snprintf(r,sizeof(r),"{\"value\":%d}",gpio_get(2)); reply(id,true,r,NULL); }
         else if (!strcmp(target,"RP2040:GP3")) { char r[40]; snprintf(r,sizeof(r),"{\"value\":%d}",gpio_get(3)); reply(id,true,r,NULL); }
         else if (!strcmp(target,"RP2040:GP26")) { adc_select_input(0); char r[48]; snprintf(r,sizeof(r),"{\"value\":%u,\"bits\":12}",adc_read()); reply(id,true,r,NULL); }
