@@ -74,7 +74,13 @@ An observation records run-local ID, request ID, source locator, collection meth
 
 The verdict engine alone applies aggregation rules. A probe cannot issue the global verdict.
 
-## MCP adapter boundary\n\nThe optional local adapter is implemented in `tools/realityprobe/mcp_server.py`. It exposes only `assess_local_claim(claim_file, target_root)` over MCP stdio and delegates to the existing `load_claim` and `run` functions. It rejects symlink paths, requires an existing directory target, and limits claim manifests to 256 KiB. It does not expose arbitrary command execution, network access, file mutation, or canonical evidence promotion. The adapter is a local process boundary, not a sandbox; callers must not expose it through an untrusted transport bridge.\n\nThe ChatGPT skill plugin remains a separate conversational artifact. This adapter does not by itself connect the ChatGPT plugin to the user's local device.\n\n## Extension points
+## MCP adapter boundary
+
+The optional local adapter is implemented in `tools/realityprobe/mcp_server.py`. It exposes only `assess_local_claim(claim_file, target_root)` over MCP stdio and delegates to the existing `load_claim` and `run` functions. It rejects symlink paths, requires an existing directory target, and limits claim manifests to 256 KiB. It does not expose arbitrary command execution, network access, file mutation, or canonical evidence promotion. The adapter is a local process boundary, not a sandbox; callers must not expose it through an untrusted transport bridge.
+
+The ChatGPT skill plugin remains a separate conversational artifact. This adapter does not by itself connect the ChatGPT plugin to the user's local device.
+
+## Extension points
 
 Future adapters may cover source/dependency analysis, isolated builds and tests, API contracts, runtime behavior, CI/CD evidence, AI agent traces, data lineage, hardware instruments and research reproducibility. Each adapter requires a threat model, schema, permissions, deterministic fixtures and acceptance tests.
 
