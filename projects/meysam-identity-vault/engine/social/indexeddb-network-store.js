@@ -80,6 +80,28 @@ function createStoreApi(db) {
     });
     return output;
   }
+  async function putMany(recordsByStore) {
+    const entries = Object.entries(recordsByStore || {});
+    for (const [store, records] of entries) {
+      assertStore(store);
+      if (!Array.isArray(records)) throw new TypeError("Batch records must be arrays");
+      for (const record of records) {
+        if (!record || typeof record.id !== "string" || !record.id) throw new TypeError("Every record requires a stable id");
+      }
+    }
+    const names = entries.map(([store]) => store);
+    if (!names.length) return {};
+    const tx = db.transaction(names, "readwrite");
+    const done = transactionDone(tx);
+    const counts = {};
+    for (const [store, records] of entries) {
+      const objectStore = tx.objectStore(store);
+      for (const record of records) objectStore.put(structuredClone(record));
+      counts[store] = records.length;
+    }
+    await done;
+    return counts;
+  }
   async function remove(store, id) {
     assertStore(store);
     const tx = db.transaction(store, "readwrite");
@@ -89,5 +111,5 @@ function createStoreApi(db) {
     return true;
   }
   async function close() { db.close(); }
-  return Object.freeze({ put, get, list, remove, close });
+  return Object.freeze({ put, putMany, get, list, remove, close });
 }
