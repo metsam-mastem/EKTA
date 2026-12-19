@@ -1,5 +1,6 @@
 import { createWorkflowEngine } from "../core/workflow-engine.js";
 import { chooseExecutionLane } from "../core/task-router.js";
+import { createIndexedDbJournal } from "../adapters/indexeddb-journal.js";
 
 const $ = (id) => document.getElementById(id);
 const runButton = $("runBtn");
@@ -11,7 +12,6 @@ const progress = $("progress");
 const stateChip = $("stateChip");
 let latestResult = null;
 
-const engine = createWorkflowEngine({ onEvent: handleEvent });
 
 function appendEvent(message) {
   if (log.querySelector(".muted")) log.replaceChildren();
@@ -43,7 +43,7 @@ function handleEvent(event) {
   }
 }
 
-function normalizeText(value) {
+let journal = null;\ntry {\n  journal = createIndexedDbJournal();\n  const recovered = await journal.recoverInterrupted();\n  const previous = await journal.listJobs({ limit: 5 });\n  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} interrupted jobs marked`;\n  if (previous.length) appendEvent(`HISTORY · ${previous.length} saved workflow records restored`);\n} catch (error) {\n  $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;\n}\nconst engine = createWorkflowEngine({ onEvent: handleEvent, journal });\n\nfunction normalizeText(value) {
   return value.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
 }
 
