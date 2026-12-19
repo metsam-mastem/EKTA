@@ -13,7 +13,7 @@
 Use keyed housing, pin-1 marker and printed signal/voltage labels. Do not expose this connector as a generic unknown-board port.
 
 ## AVR module
-ATmega8A at 3.3 V with verified 8 MHz clock/fuse configuration. Add local 100 nF decoupling, RESET 10 kOhm pull-up, ISP header and UART header. Check exact datasheet/package and fuse state. Direct UART is allowed only when both sides use compatible 3.3 V logic.
+ATmega8A at 3.3 V using its nominal 1 MHz internal RC default for the first UART bring-up; this matches the current AVR source build setting F_CPU=1000000. Confirm the actual fuse/clock state before programming or changing F_CPU. Add local 100 nF decoupling, RESET 10 kOhm pull-up, ISP header and UART header. Check exact datasheet/package. Direct UART is allowed only when both sides use compatible 3.3 V logic.
 
 ## Fixture banks
 A: known 3.3 V digital input with series resistance and clamps.
