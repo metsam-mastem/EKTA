@@ -7,7 +7,7 @@ Project owner approval boundary: production release, external account connection
 
 **Estimated implementation progress: 39%**  
 **Production readiness: not achieved**  
-**Current delivery branch: `feat/miv-network-profile-and-relationships` (PR #324, draft)**
+**Current delivery branch: `feat/miv-network-profile-and-relationships-v2` (PR #324, draft)**
 
 The 39% is a weighted engineering-scope estimate, not a claim that the product is 37% production-ready. It includes implemented work in open branches; it does not count unmerged code as released. The percentage must be recalculated when acceptance criteria or scope change.
 
@@ -18,7 +18,7 @@ The 39% is a weighted engineering-scope estimate, not a claim that the product i
 | P0 — Product definition, architecture and safety boundaries | 10% | 90% | Architecture and security docs exist; production threat review remains |
 | P1 — Local execution engine and workflow foundation | 12% | 45% | Workflow runner and routing exist; durable journal was merged in PR #318; browser persistence tests remain pending |
 | P2 — Identity/profile model and local persistence | 12% | 45% | Public schema, IndexedDB store and versioned integrity-checked backup/restore are in PR #324; migrations/encryption incomplete |
-| P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection implemented in PR #323 |
+| P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection implemented in PR #324 |
 | P4 — Relationship and activity domain | 12% | 45% | Connection/follow/block/post rules implemented; no server authorization or UI workflow yet |
 | P5 — Product UI, accessibility and browser QA | 10% | 40% | Local profile/directory UI and offline PWA shell exist; full UX, a11y and real-browser tests pending |
 | P6 — Authenticated self-hosted API and search | 12% | 0% | Not implemented; SQLite + FTS5 is the planned first server |
