@@ -12,7 +12,7 @@ class AseaRecordValidationTests(unittest.TestCase):
     def test_schema_set_covers_core_record_types(self) -> None:
         self.assertEqual(
             set(SCHEMA_BY_TYPE),
-            {"SystemCase", "InterfaceContract", "VerificationRecord"},
+            {"SystemCase", "SystemElement", "Requirement", "InterfaceContract", "VerificationRecord"},
         )
         for filename in SCHEMA_BY_TYPE.values():
             self.assertTrue((SCHEMA_DIR / filename).is_file(), filename)
