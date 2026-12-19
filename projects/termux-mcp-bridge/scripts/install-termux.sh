@@ -26,5 +26,8 @@ chmod 600 "$CFG/token"
 echo
 echo "JARYAN Termux Bridge installed."
 echo "Token file: $CFG/token"
+echo "Workspace: $HOME/JARYAN-Bridge-Workspace"
+echo "Optional shared storage: set JARYAN_SHARED_ROOT to one explicit directory before start."
+echo "Remote browser origin: set JARYAN_ALLOWED_ORIGINS to the exact HTTPS origin before start."
 echo "Start with: bash "$ROOT/scripts/start.sh""
 echo "Do not share the token or commit it to Git."
