@@ -46,6 +46,17 @@ def main() -> None:
             print(rendered, end="")
         if args.strict and report["external_dependency_count"]:
             raise SystemExit(2)
+    elif args.command == "plugin-eval":
+        from .plugin_evaluator import evaluate_plugin_registry
+        report = evaluate_plugin_registry(args.root)
+        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered, end="")
+        if report["status"] != "PASS":
+            raise SystemExit(2)
 
 
 if __name__ == "__main__":
