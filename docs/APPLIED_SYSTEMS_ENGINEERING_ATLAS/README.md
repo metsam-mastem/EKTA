@@ -42,3 +42,7 @@ This release documents the atlas architecture, method, reference models, data co
 
 ## Governance
 All additions follow AGENTS.md, GOVERNANCE.md, the Atlas of Atlases integration contract and EKTA evidence rules. Existing canonical IDs and records are immutable absent an approved migration.
+
+## Executable record contracts
+
+Version 0.2 adds JSON Schema contracts for SystemCase, SystemElement, Requirement, InterfaceContract and VerificationRecord. Example records are stored in `examples/`. Run `python tools/asea/validate_records.py` to validate schemas, examples and cross-record references. The validator checks only structural contracts and declared references; it does not prove engineering correctness, device behavior, safety or operational validation.
