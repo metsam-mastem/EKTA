@@ -170,11 +170,11 @@ def build_artifact_bundle(task: dict[str, Any], output_root: Path) -> dict[str, 
 def create_wbr_router(output_root: Path, api_token: str | None):
     """Create an authenticated FastAPI router; no token means fail-closed."""
     from fastapi import APIRouter, Header, HTTPException
+    from fastapi.responses import FileResponse
 
     router = APIRouter(prefix="/api/v1/wbr", tags=["workbench-runner"])
 
-    @router.post("/jobs")
-    def submit_job(payload: dict, authorization: str | None = Header(default=None)):
+    def authorize(authorization: str | None) -> None:
         import hmac
 
         if not api_token or len(api_token) < 32:
@@ -182,11 +182,34 @@ def create_wbr_router(output_root: Path, api_token: str | None):
         expected = f"Bearer {api_token}"
         if not authorization or not hmac.compare_digest(authorization, expected):
             raise HTTPException(status_code=401, detail="Invalid bearer token")
+
+    @router.post("/jobs")
+    def submit_job(payload: dict, authorization: str | None = Header(default=None)):
+        authorize(authorization)
         try:
-            return build_artifact_bundle(payload, output_root)
+            result = build_artifact_bundle(payload, output_root)
+            result["artifact"]["download_path"] = f"/api/v1/wbr/artifacts/{result['task_id']}"
+            return result
         except WBRValidationError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except OSError as exc:
             raise HTTPException(status_code=500, detail="Artifact generation failed") from exc
+
+    @router.get("/artifacts/{task_id}")
+    def download_artifact(task_id: str, authorization: str | None = Header(default=None)):
+        authorize(authorization)
+        if not TASK_ID_RE.fullmatch(task_id):
+            raise HTTPException(status_code=404, detail="Artifact not found")
+        root = Path(output_root)
+        if root.is_symlink() or not root.is_dir():
+            raise HTTPException(status_code=503, detail="Artifact store is unavailable")
+        artifact = root.resolve() / f"{task_id}.zip"
+        if artifact.is_symlink() or not artifact.is_file():
+            raise HTTPException(status_code=404, detail="Artifact not found")
+        return FileResponse(
+            path=artifact,
+            media_type="application/zip",
+            filename=artifact.name,
+        )
 
     return router
