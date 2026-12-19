@@ -1,21 +1,21 @@
 # EKTA PIN INTELLIGENCE / EPF-01
 
 **Project ID:** EKTA-HW-PIN-001  
-**Status:** PROPOSED — repository baseline created; hardware build NOT RUN  
+**Status:** ENGINEERING DEFINITION — bare-chip design documented; KiCad EPF schematic/PCB and hardware build NOT RUN  
 **Parent:** EKTA Hardware & Embedded Systems Engineering
 
 ## Purpose
 A modular, evidence-led platform to discover, describe, safely test, monitor and reuse electrical pins, signals, interfaces and device capabilities. It is not a universal electrical autodetector. Unknown pins remain quarantined until documentary or measured evidence establishes a bounded test envelope.
 
 ## Target configuration
-- RP2040 main controller; AVR auxiliary controller.
-- Recycled-first, replaceable modules and test headers.
+- Bare RP2040 QFN-56 Core PCB; ATmega8A auxiliary Interface PCB.
+- Recycled-first fixture modules; known-good traceable core semiconductors and clock.
 - Protected low-voltage test fixture.
 - EPCP command protocol over USB CDC and restricted UART.
 - Local host service with shared Desktop/Web UI target.
 - Git-native profiles, test procedures and evidence.
 
-USB-C connector use does not imply USB 3.x capability. The first prototype uses the USB Full-Speed capability of a Pico-class RP2040 board. USB 3.x, USB-C Power Delivery and SuperSpeed analysis are separate modules requiring dedicated controllers/PHYs and suitable measurement equipment.
+USB-C connector use does not imply USB 3.x capability. The first prototype uses the USB Full-Speed capability of a bare RP2040 QFN-56 core. USB 3.x, USB-C Power Delivery and SuperSpeed analysis are separate modules requiring dedicated controllers/PHYs and suitable measurement equipment.
 
 ## EKTA integration
 - Component identity and evidence: [EID](../../../encyclopedia/electronics/eid/README.md)
@@ -28,6 +28,15 @@ EPF references existing EID/component records. It must not create a parallel com
 ## Core operations
 DISCOVER → IDENTIFY → PROFILE → VERIFY → CONFIGURE → MONITOR → REUSE.
 ACTUATE is separate and permission-gated. Discovery defaults to read-only. Active tests require a documented voltage/current envelope, fixture configuration and operator approval.
+
+## Bare-chip design
+- [Bare RP2040 QFN-56 core design](BARE_CHIP_DESIGN.md)
+- [Core BOM](CORE_BOM.csv)
+- [Core PCB layout specification](CORE_PCB_LAYOUT.md)
+- [Dual-controller interface board](INTERFACE_BOARD_DESIGN.md)
+- [Build and test gates](BUILD_AND_TEST_PLAN.md)
+- [Open-source research register](OPEN_SOURCE_RESEARCH.md)
+- [Bare-chip C SDK firmware](firmware/rp2040_c/README.md)
 
 ## Documents
 - [Architecture](ARCHITECTURE.md)
