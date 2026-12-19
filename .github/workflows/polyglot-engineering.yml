@@ -74,11 +74,11 @@ jobs:
         run: python projects/polyglot-engineering/tools/polyglot_probe.py doctor | tee build-polyglot-doctor.json
 
       - name: Acquire official documentation snapshots
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.acquire_docs }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.acquire_docs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-docs]')) }}
         run: python projects/polyglot-engineering/tools/polyglot_acquire.py --catalog projects/polyglot-engineering/catalog/sources.json --output build/polyglot-docs --profile docs --max-total-mb 100 --max-artifact-mb 15
 
       - name: Acquire pinned GitHub source snapshots using EKTA source-fetcher
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.acquire_sources }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.acquire_sources) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-sources]')) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
