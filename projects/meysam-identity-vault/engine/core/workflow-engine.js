@@ -1,6 +1,7 @@
 /**
  * Small deterministic workflow runner.
- * Progress is stage-based. This is an in-memory MVP; durable recovery is a later adapter.
+ * Progress is stage-based. This in-memory adapter is intentionally replaceable
+ * by a durable journal adapter; it never claims persistence across reloads.
  */
 
 export class WorkflowCancelledError extends Error {
@@ -28,17 +29,28 @@ export function createWorkflowEngine({ onEvent = () => {} } = {}) {
     return event;
   }
 
-  async function run({ id = crypto.randomUUID(), name, steps, input = {} }) {
+  async function run({ id = globalThis.crypto?.randomUUID?.(), name, steps, input = {} }) {
+    if (!id) throw new Error("A job id is required when crypto.randomUUID is unavailable.");
     if (!Array.isArray(steps) || steps.length === 0) {
       throw new TypeError("Workflow requires at least one step.");
+    }
+    for (const step of steps) {
+      if (!step || typeof step.id !== "string" || typeof step.run !== "function") {
+        throw new TypeError("Every workflow step requires a string id and a run function.");
+      }
     }
     if (active.has(id)) throw new Error(`Job already active: ${id}`);
 
     const controller = new AbortController();
     const job = {
-      id, name: name || "Untitled workflow", steps,
-      state: "RUNNING", progress: 0, stepIndex: -1,
-      startedAt: new Date().toISOString(), controller
+      id,
+      name: name || "Untitled workflow",
+      steps,
+      state: "RUNNING",
+      progress: 0,
+      stepIndex: -1,
+      startedAt: new Date().toISOString(),
+      controller
     };
     active.set(id, job);
     let value = input;
@@ -49,7 +61,7 @@ export function createWorkflowEngine({ onEvent = () => {} } = {}) {
         if (controller.signal.aborted) throw new WorkflowCancelledError();
         const step = steps[index];
         job.stepIndex = index;
-        emit(job, "step.started", { stepId: step.id, label: step.label });
+        emit(job, "step.started", { stepId: step.id, label: step.label || step.id });
 
         value = await step.run(value, {
           signal: controller.signal,
@@ -59,7 +71,7 @@ export function createWorkflowEngine({ onEvent = () => {} } = {}) {
 
         if (controller.signal.aborted) throw new WorkflowCancelledError();
         job.progress = Math.round(((index + 1) / steps.length) * 100);
-        emit(job, "step.completed", { stepId: step.id, label: step.label });
+        emit(job, "step.completed", { stepId: step.id, label: step.label || step.id });
       }
 
       job.state = "SUCCEEDED";
@@ -67,9 +79,10 @@ export function createWorkflowEngine({ onEvent = () => {} } = {}) {
       emit(job, "job.completed", { result: value });
       return { jobId: id, state: job.state, progress: 100, result: value };
     } catch (error) {
-      job.state = error instanceof WorkflowCancelledError ? "CANCELLED" : "FAILED";
-      job.error = error.message;
-      emit(job, "job.failed", { error: error.message });
+      const cancelled = error instanceof WorkflowCancelledError || controller.signal.aborted;
+      job.state = cancelled ? "CANCELLED" : "FAILED";
+      job.error = error instanceof Error ? error.message : String(error);
+      emit(job, cancelled ? "job.cancelled" : "job.failed", { error: job.error });
       throw error;
     } finally {
       active.delete(id);
@@ -85,7 +98,8 @@ export function createWorkflowEngine({ onEvent = () => {} } = {}) {
 
   function listActive() {
     return [...active.values()].map(({ controller, steps, ...job }) => ({
-      ...job, totalSteps: steps.length
+      ...job,
+      totalSteps: steps.length
     }));
   }
 
