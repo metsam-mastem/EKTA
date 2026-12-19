@@ -81,7 +81,8 @@ The acquisition engine does not extract, install, import or execute downloaded a
 | Documentation acquisition controls implemented | IMPLEMENTED | tools/polyglot_acquire.py |
 | Local unit tests | PASS | 9 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50551351409 |
 | Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50551351409 |
-| Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 |\n| GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
+| Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 | 
+| GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
 
 ## Non-goals for 0.1
 
