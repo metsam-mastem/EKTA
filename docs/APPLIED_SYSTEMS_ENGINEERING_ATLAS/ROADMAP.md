@@ -5,7 +5,7 @@
 |---|---|---|---|
 | A0 | Identity and repository integration | Atlas record, relations, scope, README, ADR | Registry/schema/link checks |
 | A1 | Engineering foundations | System model, lifecycle, architecture patterns, evaluation | Peer review and terminology consistency |
-| A2 | Structured records | JSON Schemas, templates, sample records, validators | Valid fixtures pass; invalid fixtures fail | <badge>IN PROGRESS</badge>
+| A2 | Structured records | JSON Schemas, templates, sample records, validators | Valid fixtures pass; invalid fixtures fail
 | A3 | Evidence-backed corpus | Reviewed sources, crosswalks, application cases | Claim-to-source traceability |
 | A4 | Local discovery | Searchable local index and graph export | Offline retrieval and stable IDs |
 | A5 | Engineering decision support | Trade-study templates and constraint-aware comparison | Reproducible calculations and sensitivity |
