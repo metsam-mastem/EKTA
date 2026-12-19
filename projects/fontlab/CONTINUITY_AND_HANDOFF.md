@@ -36,7 +36,7 @@ Do not create a second typography taxonomy or duplicate shared registries.
 4. Intake layer: safe file discovery, hashing, format and metadata inspection.
 5. Data layer: rebuildable SQLite projection; Git manifests remain canonical.
 6. Engine layer: replaceable adapters for FontTools, FontForge, fontmake/ufo2ft, HarfBuzz, FreeType, FontBakery, ICU, FriBidi and Pango.
-7. Experience layer: CLI first; local API/UI later; AI assistance must cite artifacts and evidence.
+7. Experience layer: CLI first; local API/UI; project workspace and persisted job/artifact/QA views are next; AI assistance must cite artifacts and evidence.
 8. Verification layer: unit, integration, script coverage, rendering, shaping, regression and reproducibility tests.
 
 ## Operational safety
@@ -72,7 +72,19 @@ Commands implemented in the current full-stack branch:
 - `serve`: loopback-only read-only local API and static workbench.
 - `bundle`: portable Python wheelhouse archive with wheel checksums.
 
-Latest head `01a4ade88e93106b7985cd42307d4a80b9aee072` passed the six-platform CLI matrix, engine-tool smoke test and docs/runtime workflow. See runs 50440565415 and 50440565378. The engine smoke test built a UFO fixture and exercised HarfBuzz/FreeType on the resulting font. The text-audit script labels are heuristics, not a full Unicode Script property or UAX #9 implementation. The offline bundle contains Python wheels, not native FontForge binaries.
+## Latest verified repository state
+
+Branch: `feature/fontlab-full-stack-2026-12-19-v2`  
+Checked head: `856c0831761ddaac5a99384ca5c530576656ce80`  
+PR: https://github.com/metsam-mastem/EKTA/pull/330 (open, draft, not merged).
+
+Successful CI:
+- EKTA validation: https://github.com/metsam-mastem/EKTA/actions/runs/50440980660
+- EKTA FontLab: https://github.com/metsam-mastem/EKTA/actions/runs/50440980597
+
+The FontLab run passed the six-platform CLI matrix (Ubuntu, Windows and macOS with Python 3.11 and 3.12) and the engine-tool smoke job. The latter built an original UFO fixture and exercised metadata inventory, Fontmake, FontBakery, FontForge command discovery, HarfBuzz and FreeType shaping/rasterization. Repository docs/runtime validation also passed.
+
+The text-audit script labels are heuristics, not a full Unicode Script property or UAX #9 implementation. The offline bundle contains Python wheels, not native FontForge binaries. Source acquisition is implemented and CI-tested, but live public-network retrieval and real digest recording have not yet been completed. The current smoke fixture does not establish Persian glyph coverage or comprehensive multilingual correctness.
 
 ## Status vocabulary
 
@@ -97,4 +109,4 @@ Never upgrade a status without evidence.
 
 ## Completion boundary
 
-The current branch establishes a CI-validated local-first foundation and chat-independent continuity, not the finished long-term FontLab product. Source pinning, license review, source acquisition, engine adapters, multiscript QA, UI/API, offline bundles and production font artifacts require implementation and evidence.
+The current branch establishes a CI-validated local-first foundation and chat-independent continuity, not the finished long-term FontLab product. Live source retrieval, license review, multiscript QA, richer project workspace, clean-machine offline validation and production font artifacts remain open gates.
