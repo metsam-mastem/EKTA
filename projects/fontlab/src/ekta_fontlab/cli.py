@@ -11,7 +11,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .acquisition import acquire_github_source\nfrom .engines import build_with_fontmake, run_fontbakery\nfrom .rendering import rasterize_text\nfrom .shaping import shape_text
+from .acquisition import acquire_github_source
+from .engines import build_with_fontmake, run_fontbakery
+from .rendering import rasterize_text
+from .shaping import shape_text
 
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
@@ -219,6 +222,22 @@ def build_parser() -> argparse.ArgumentParser:
     sources_sub = sources.add_subparsers(dest="sources_command", required=True)
     validate = sources_sub.add_parser("validate")
     validate.add_argument("manifest", nargs="?", type=Path, default=Path("sources.lock.json"))
+    fetch = sources_sub.add_parser("fetch", help="Download a pinned GitHub source archive with required SHA-256")
+    fetch.add_argument("repository")
+    fetch.add_argument("revision")
+    fetch.add_argument("--sha256", required=True)
+    fetch.add_argument("--destination", type=Path, required=True)
+    fetch.add_argument("--timeout", type=int, default=60)
+    shape = sub.add_parser("shape", help="Shape text with HarfBuzz")
+    shape.add_argument("font", type=Path)
+    shape.add_argument("text")
+    shape.add_argument("--direction", choices=("ltr", "rtl", "ttb", "btt"))
+    shape.add_argument("--script")
+    shape.add_argument("--language")
+    render = sub.add_parser("render", help="Rasterize text with FreeType")
+    render.add_argument("font", type=Path)
+    render.add_argument("text")
+    render.add_argument("--pixel-size", type=int, default=32)
     return parser
 
 
@@ -253,6 +272,30 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["success"] else 2
+    if args.command == "shape":
+        try:
+            result = shape_text(args.font, args.text, direction=args.direction, script=args.script, language=args.language)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "render":
+        try:
+            result = rasterize_text(args.font, args.text, pixel_size=args.pixel_size)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "sources" and args.sources_command == "fetch":
+        try:
+            result = acquire_github_source(args.repository, args.revision, args.sha256, args.destination, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
     if args.command == "sources":
         try:
             result = validate_source_manifest(args.manifest)
@@ -272,7 +315,8 @@ def main(argv: list[str] | None = None) -> int:
         rendered = json.dumps(payload, ensure_ascii=False, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(rendered + "\n", encoding="utf-8")
+            args.output.write_text(rendered + "
+", encoding="utf-8")
         else:
             print(rendered)
         if args.db:
