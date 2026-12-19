@@ -7,7 +7,7 @@ Project owner approval boundary: production release, external account connection
 
 **Estimated implementation progress: 39%**  
 **Production readiness: not achieved**  
-**Latest delivery tranche: PR #328 — evidence-backed claims adapter (draft; CI queued)**
+**Latest delivery tranche: PR #328 — evidence-backed claims adapter + local claims workspace (draft; exact-head CI pending)**
 
 The 39% is a weighted engineering-scope estimate, not a production-readiness score. The project includes merged foundations and implementation in open review branches; unmerged code is not released capability. Recalculate after acceptance criteria or scope change.
 
@@ -17,10 +17,10 @@ The 39% is a weighted engineering-scope estimate, not a production-readiness sco
 |---|---:|---:|---|
 | P0 — Product definition, architecture and safety boundaries | 10% | 90% | Architecture and security docs exist; production threat review remains |
 | P1 — Local execution engine and workflow foundation | 12% | 45% | Workflow runner and routing exist; durable journal merged in PR #318; browser persistence tests remain |
-| P2 — Identity/profile model and local persistence | 12% | 45% | Profile schema, IndexedDB store, backup/restore merged in PR #324; claims adapter in PR #328 is draft; migrations/encryption incomplete |
+| P2 — Identity/profile model and local persistence | 12% | 45% | Profile schema, IndexedDB store, backup/restore merged in PR #324; claim lifecycle and local IndexedDB claims workspace are in draft PR #328; migrations/encryption incomplete |
 | P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection merged in PR #324 |
 | P4 — Relationship and activity domain | 12% | 45% | Connection/follow/block/post rules merged in PR #324; no server authorization or full UI workflows |
-| P5 — Product UI, accessibility and browser QA | 10% | 40% | Local profile/directory UI and offline PWA shell merged; full UX, a11y and real-browser tests pending |
+| P5 — Product UI, accessibility and browser QA | 10% | 40% | Local profile/directory UI merged; claims workspace and offline module precache are in draft PR #328; a11y and real-browser tests pending |
 | P6 — Authenticated self-hosted API and search | 12% | 0% | Not implemented; SQLite + FTS5 remains planned |
 | P7 — Resume Studio and export | 8% | 20% | JSON Resume interchange research/schema; mapping and export incomplete |
 | P8 — Android companion and device validation | 6% | 0% | Not built; Redmi physical-device validation not run |
@@ -42,7 +42,7 @@ Weighted total: **38.6% ≈ 39%**. PR #328 is not counted as released capability
 | MIV-008 | Local profile creation and directory UI | P5 | Merged in PR #324 | CI; manual browser/a11y test pending |
 | MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Merged in PR #324 | Node test; browser storage test pending |
 | MIV-018 | Offline PWA shell for local network UI | P5 | Merged in PR #324 | Service-worker static checks; offline browser test pending |
-| MIV-019 | Evidence-backed claim lifecycle, conflict detection and audience projection | P2/P5 | Implemented in draft PR #328; CI queued | Deterministic tests wired into npm run check; exact-head CI pending |
+| MIV-019 | Evidence-backed claim lifecycle, conflict detection and audience projection | P2 | Implemented in draft PR #328; CI pending | Deterministic tests wired into npm run check; exact-head CI pending |\n| MIV-020 | Local claims workspace: IndexedDB, evidence linking, conflict view, JSON import/export and offline shell | P5/P2 | Implemented in draft PR #328; browser QA pending | Source syntax check, offline asset precache assertion and manual browser tests pending |
 | MIV-009 | Profile schema migrations and recovery compatibility | P2 | Not started | Migration fixtures and forward/backward compatibility tests |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
@@ -57,7 +57,7 @@ Weighted total: **38.6% ≈ 39%**. PR #328 is not counted as released capability
 - PR #318 — durable local journal and runtime capability adapters: merged.
 - PR #324 — local-first professional identity network, directory, relationships, backup/restore and offline UI: merged.
 - PR #325 — GitHub/Nature research atlas: open draft; currently reports mergeable=false against its older base and needs base refresh before it can be considered merge-ready.
-- PR #328 — evidence-backed claims adapter and focused research atlas: open draft; mergeable=true; exact-head CI was queued at last review.
+- PR #328 — evidence-backed claims adapter, local claims workspace and focused research atlas: open draft; exact-head CI pending; do not merge until checks and review pass.
 
 ## Definition of done
 
