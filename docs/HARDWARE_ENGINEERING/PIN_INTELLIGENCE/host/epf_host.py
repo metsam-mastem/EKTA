@@ -9,6 +9,8 @@ import uuid
 from typing import Any
 import serial
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from pydantic import BaseModel, Field
 
 PORT = os.environ.get("EPF_SERIAL_PORT", "")
@@ -88,3 +90,9 @@ def command(cmd: Command):
     if not result.get("ok"):
         raise HTTPException(502, {"device_error": result.get("error")})
     return result
+
+
+# Shared browser UI; desktop wrapper opens this same local interface.
+STATIC_DIR = Path(__file__).parent / "static"
+if STATIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="ui")
