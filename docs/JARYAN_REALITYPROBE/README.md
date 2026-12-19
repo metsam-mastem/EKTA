@@ -1,8 +1,8 @@
 # JARYAN RealityProbe
 
 **Document ID:** EKTA-JRP-0001  
-**Version:** 0.1.0  
-**Status:** IMPLEMENTATION IN PROGRESS; full repository test suite NOT RUN  
+**Version:** 0.2.0  
+**Status:** CONSOLIDATED IMPLEMENTATION; CI VALIDATION PENDING  
 **Owner:** JARYAN product stream; EKTA stores engineering specifications, contracts and reference implementation  
 **Created:** 2026-12-19
 
@@ -55,7 +55,7 @@ A check status is not a claim verdict; a verdict is not a project-wide release s
 
 ## Initial MVP boundary
 
-The 0.1.0 reference implementation accepts a run-scoped assessment request, performs bounded filesystem and Git observations, records observation digests, and emits a JSON verdict. It does not create canonical EKTA Claim or Evidence records. It does not execute arbitrary user-supplied commands, scan remote repositories, call an LLM, inspect hardware, or claim production readiness.
+The 0.1.0 local CLI performs bounded filesystem and Git observations. The 0.2.0 consolidation adds a local stdio MCP adapter and a ChatGPT skill source package. These are separate execution surfaces: the skill does not automatically access local files or invoke the MCP adapter. No canonical EKTA Claim or Evidence records are created. Arbitrary command execution, remote repository scanning, LLM-based verification and hardware inspection are outside the current MVP.
 
 ## Integration
 
