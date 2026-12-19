@@ -15,7 +15,7 @@ const must=[
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
   'schemas/claim.schema.json','schemas/social-profile.schema.json',
   'docs/PROFESSIONAL-NETWORK.md','docs/SOCIAL-SOURCES.md','docs/NETWORK-IMPLEMENTATION-STATUS.md','docs/PROJECT-STATUS.md',
-  'network/index.html','network/network.js','network/network.css',
+  'network/index.html','network/network.js','network/network.css','network/manifest.webmanifest','network/icon.svg','miv-sw.js','docs/BACKUP-RESTORE.md',
   'engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','docs/BACKUP-RESTORE.md',
   'engine/README.md','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
@@ -25,13 +25,13 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','network/network.js'
+  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','network/network.js','miv-sw.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
   if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);
 }
-for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/social-profile.schema.json'])
+for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/social-profile.schema.json','network/manifest.webmanifest'])
   JSON.parse(readFileSync(join(root,f),'utf8'));
 
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
