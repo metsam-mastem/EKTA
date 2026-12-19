@@ -37,7 +37,7 @@
 - License: MIT.
 - Decision: study template/rendering and export boundaries; do not adopt its full stack into the low-resource MIV PWA.
 
-## 3. Validation and contracts
+### JSON Resume CLI and offline themes — https://github.com/jsonresume/jsonresume.org\n- Current CLI package: `packages/cli`, version 3.11.0 at review, MIT.\n- Role: validate and export JSON Resume to HTML/PDF/Markdown/text; CLI is a Node.js workstation tool.\n- Decision: use for batch/server-side exports only after integration tests; do not make Puppeteer/Node a mobile dependency.\n\n### Class Theme — https://github.com/jsonresume/jsonresume-theme-class\n- Version 0.7.0 at review, MIT.\n- Role: self-contained HTML theme designed to work offline without third-party requests.\n- Decision: strongest candidate for an offline HTML export reference; inspect typography and print CSS, then adapt only with attribution/license compliance.\n\n## 3. Validation and contracts
 
 ### Ajv — https://github.com/ajv-validator/ajv
 - Role: JSON Schema Draft 2020-12 / Draft-07 validation, browser and Node support.
@@ -102,7 +102,7 @@
 | Collaborative edit | Not implemented | Yjs | Defer |
 | Resume interchange | JSON Resume schema vendored | JSON Resume | Adopt as export contract |
 | Runtime schema validation | Basic smoke checks | Ajv | Next candidate |
-| Resume templates | Current portfolio shell | Reactive Resume | Reuse patterns selectively |
+| Resume templates | Current portfolio shell | Reactive Resume / JSON Resume Class Theme | Reuse patterns selectively |\n| HTML/PDF export | Not complete | JSON Resume CLI / pdf-lib | HTML first; PDF adapter after font tests |\n| PDF evidence viewing | Not implemented | PDF.js | Add only if in-app viewer is needed |
 | Browser inference | Not connected | Transformers.js | Optional future adapter |
 | Workstation inference | Not connected | Ollama | Optional server adapter |
 | Identity provider | Design only | Pocket ID / authentik / Google OIDC | Choose per deployment |
