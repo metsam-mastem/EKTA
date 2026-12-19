@@ -39,7 +39,7 @@ A 0.1.0 candidate is acceptable only when:
 5. No test is marked PASS unless it was actually executed and its criterion evaluated.
 6. Evidence items contain source, method, timestamp and digest where applicable.
 7. Overall verdict follows the defined aggregation rules.
-8. Tests cover verified, failed, partial, not-run, blocked and inconclusive outcomes.
+8. Current CLI tests cover verified, failed, partial and unverified aggregation plus invalid manifest rejection; BLOCKED probe production and INCONCLUSIVE conflict resolution remain future acceptance work.
 9. No target files are modified by probe execution.
 10. Validation output and exact revision are recorded.
 
@@ -55,6 +55,8 @@ A 0.1.0 candidate is acceptable only when:
 
 ## Evidence debt
 
+The E0–E3 scale below is a provisional RealityProbe operational scale. It is not part of EKTA's canonical Claim/Evidence schemas and must not be presented as a repository-wide canonical status model without a separate governance decision.
+
 Evidence Debt records the gap between a claim's required proof and currently available evidence:
 
 | Level | Meaning |
@@ -65,3 +67,8 @@ Evidence Debt records the gap between a claim's required proof and currently ava
 | E3 | Required verification evidence absent, contradictory or invalid |
 
 Debt level is a prioritization signal, not a confidence percentage. The mapping from claim type to required evidence must be explicit.
+
+
+## 0.2.0 integration acceptance boundary
+
+The 0.2.0 consolidation includes a local stdio MCP adapter and a ChatGPT skill source package. The MCP adapter must reject symlinked claim/target paths, enforce the claim-file size limit, require an explicit existing target directory and delegate only to the bounded read-only CLI. The ChatGPT skill must not claim local-device or MCP access unless a real local MCP client connection is configured and exercised. Live ChatGPT session acceptance remains a separate test.
