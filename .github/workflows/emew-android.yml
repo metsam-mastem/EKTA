@@ -162,7 +162,7 @@ jobs:
   emulator:
     name: Instrumented tests on Android Emulator
     needs: preflight
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - name: Checkout
@@ -210,7 +210,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back none -no-snapshot -no-metrics
+          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back none -no-snapshot -no-metrics -verbose
           emulator-boot-timeout: 900
           disable-animations: true
           working-directory: projects/emew-android-workstation
