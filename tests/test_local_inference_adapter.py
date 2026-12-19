@@ -13,8 +13,8 @@ class FakeLocalGateway:
         self.error = error
         self.calls = []
 
-    def chat(self, provider_id, model, messages, *, max_tokens=None):
-        self.calls.append((provider_id, model, messages, max_tokens))
+    def chat(self, provider_id, model, messages, *, max_tokens=None, temperature=None):
+        self.calls.append((provider_id, model, messages, max_tokens, temperature))
         if self.error:
             raise self.error
         return self.result
