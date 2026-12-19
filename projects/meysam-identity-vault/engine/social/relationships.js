@@ -50,7 +50,7 @@ export function createBlock({ blockerId, blockedId, reason = "user_choice", crea
   requireId(blockerId, "blockerId");
   requireId(blockedId, "blockedId");
   if (blockerId === blockedId) throw new TypeError("You cannot block yourself");
-  return { id: pairKey(blockerId, blockedId), blockerId, blockedId, reason: String(reason).slice(0, 80), createdAt };
+  return { id: blockerId + "->" + blockedId, blockerId, blockedId, reason: String(reason).slice(0, 80), createdAt };
 }
 
 export function isBlockedBetween(a, b, blocks = []) {
