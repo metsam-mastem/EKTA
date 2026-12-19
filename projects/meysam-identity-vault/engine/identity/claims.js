@@ -24,6 +24,12 @@ export function validateMivClaim(claim) {
   if (!VISIBILITIES.has(claim.visibility)) errors.push("unsupported visibility");
   if (!Array.isArray(claim.provenance) || claim.provenance.some(item => typeof item !== "string" || !item.trim())) errors.push("provenance must be an array of non-empty strings");
   if (claim.evidence_ids !== undefined && (!Array.isArray(claim.evidence_ids) || claim.evidence_ids.some(id => typeof id !== "string" || !id.trim()))) errors.push("evidence_ids must be an array of non-empty IDs");
+  if (Array.isArray(claim.evidence_ids) && new Set(claim.evidence_ids).size !== claim.evidence_ids.length) errors.push("evidence_ids must be unique");
+  const conflictFields = ["subjectId", "predicate", "value"];
+  if (conflictFields.some(key => Object.hasOwn(claim, key)) &&
+      !conflictFields.every(key => typeof claim[key] === "string" && claim[key].trim())) {
+    errors.push("subjectId, predicate and value must be supplied together");
+  }
   return { valid: errors.length === 0, errors };
 }
 
@@ -100,4 +106,51 @@ export function projectClaimForAudience(claim, audience = "public") {
     evidenceCount: asArray(claim.evidence_ids).length,
     ...(audience === "owner" ? { provenance: [...asArray(claim.provenance)], evidence_ids: [...asArray(claim.evidence_ids)] } : {})
   };
+}
+
+export function validateClaimsBackup(backup, { maximumClaims = 5000, maximumEvidence = 10000 } = {}) {
+  const errors = [];
+  if (!backup || typeof backup !== "object" || Array.isArray(backup) || backup.schema !== "miv-claims-export-v1") {
+    return { valid: false, errors: ["unsupported backup schema"] };
+  }
+  if (!Array.isArray(backup.claims) || backup.claims.length > maximumClaims) errors.push("claims array is invalid or oversized");
+  if (!Array.isArray(backup.evidence) || backup.evidence.length > maximumEvidence) errors.push("evidence array is invalid or oversized");
+  if (errors.length) return { valid: false, errors };
+  const claimIds = new Set(), evidenceById = new Map();
+  for (const claim of backup.claims) {
+    const validation = validateMivClaim(claim);
+    if (!validation.valid) errors.push(...validation.errors.map(error => (claim?.id ?? "claim") + ": " + error));
+    if (claimIds.has(claim.id)) errors.push("duplicate claim id: " + claim.id);
+    claimIds.add(claim.id);
+  }
+  for (const evidence of backup.evidence) {
+    if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
+        typeof evidence.id !== "string" || !evidence.id.trim()) {
+      errors.push("evidence record has no valid id");
+      continue;
+    }
+    if (evidenceById.has(evidence.id)) errors.push("duplicate evidence id: " + evidence.id);
+    evidenceById.set(evidence.id, evidence);
+    if (!["artifact", "review"].includes(evidence.evidence_type)) errors.push(evidence.id + ": unsupported evidence type");
+    if (!["PASS", "FAIL"].includes(evidence.status)) errors.push(evidence.id + ": unsupported evidence status");
+    if (!Array.isArray(evidence.subject_ids) || !evidence.subject_ids.length || evidence.subject_ids.some(id => typeof id !== "string")) errors.push(evidence.id + ": subject_ids are invalid");
+    if (!SHA40.test(evidence.source_revision ?? "")) errors.push(evidence.id + ": source_revision must be a 40-character SHA");
+    if (typeof evidence.method !== "string" || !evidence.method.trim()) errors.push(evidence.id + ": method is required");
+    if (typeof evidence.environment !== "string" || !evidence.environment.trim()) errors.push(evidence.id + ": environment is required");
+    if (typeof evidence.observed_at !== "string" || Number.isNaN(Date.parse(evidence.observed_at))) errors.push(evidence.id + ": observed_at is invalid");
+    if (evidence.reviewer !== undefined && typeof evidence.reviewer !== "string") errors.push(evidence.id + ": reviewer must be a string");
+  }
+  for (const claim of backup.claims) {
+    for (const id of asArray(claim?.evidence_ids)) {
+      const evidence = evidenceById.get(id);
+      if (!evidence) errors.push((claim?.id ?? "claim") + ": missing evidence " + id);
+      else if (!asArray(evidence.subject_ids).includes(claim.id)) errors.push(id + ": evidence is not linked back to claim " + claim.id);
+    }
+  }
+  for (const evidence of evidenceById.values()) {
+    for (const subjectId of asArray(evidence.subject_ids)) {
+      if (!claimIds.has(subjectId)) errors.push(evidence.id + ": unknown claim reference " + subjectId);
+    }
+  }
+  return { valid: errors.length === 0, errors };
 }
