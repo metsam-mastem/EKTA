@@ -73,6 +73,10 @@ areas:
     paths: ["projects/"]
     role: "Scoped subsystem implementations and work products such as VEL, VES and ECPS."
     authority: "Subsystem-local authority; maintain project boundaries."
+  - id: "sheed-forge"
+    paths: ["projects/sheed-forge/", "schemas/sheed-forge-job.schema.json", "tools/validate_sheed_forge_manifest.py", "tests/sheed_forge/"]
+    role: "Manifest-driven multi-engine geometry build, validation, QA and artifact-delivery workbench."
+    authority: "Project-local job and engine contracts; reuses UWIA, AI Systems Engineering Atlas, Plugin Orchestration and EKTA evidence/governance."
   - id: "runtime"
     paths: ["runtime/"]
     role: "Local-first Python services, repository facade, search, API and browser workbench."
