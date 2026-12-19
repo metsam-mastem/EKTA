@@ -29,6 +29,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
 
+## EMEW — Android Engineering Workstation
+
+برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
+
 ## Offline, Online and Hybrid Runtime Modes
 
 برای معماری مستقل اجرای آفلاین، آنلاین و ترکیبی، ظرفیت سخت‌افزار، راه‌اندازی، همگام‌سازی، امنیت و آزمون‌های پذیرش به [EKTA Runtime Modes](docs/RUNTIME_MODES/README.md) مراجعه کنید. این بسته وضعیت قابلیت‌های موجود را از طرح‌های پیشنهادی و آزمون‌های اجرا‌نشده تفکیک می‌کند.
