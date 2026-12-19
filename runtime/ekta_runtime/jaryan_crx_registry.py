@@ -6,6 +6,9 @@ offline capability are opt-in declarations and are not inferred.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from pathlib import Path
+
+import yaml
 from typing import Any
 
 
@@ -83,3 +86,12 @@ def project_plugin_registry(registry: Mapping[str, Any]) -> list[dict[str, Any]]
         })
 
     return sorted(projected, key=lambda item: item["adapter_id"])
+
+def load_plugin_registry(path: str | Path) -> list[dict[str, Any]]:
+    """Load and project a YAML registry file without executing plugin code."""
+    try:
+        with Path(path).open("r", encoding="utf-8") as stream:
+            registry = yaml.safe_load(stream)
+    except (OSError, yaml.YAMLError) as exc:
+        raise RegistryCatalogError(f"cannot load plugin registry: {exc}") from exc
+    return project_plugin_registry(registry)
