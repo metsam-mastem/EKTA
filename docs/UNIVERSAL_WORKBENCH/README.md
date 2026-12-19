@@ -36,6 +36,9 @@ It is an integration architecture, not a second application runtime. It reuses E
 | Hardware and device integration | HES / UDDF / EID | Reuse specialist adapters and device contracts |
 | Application packaging | UAPGE / Android Forge | Reuse target packaging adapters |
 | Universal knowledge | UKA / CAEA and specialist atlases | Supply cross-domain context and profiles |
+| Canonical memory | UCM + Knowledge Intelligence | Project-scoped context retrieval and provenance |
+| Creative production | Media & Motion Foundry + JARYAN Creative Studio | Modality-specific production profiles and engine handoff |
+| Model/provider routing | AI Platform Runtime / Model Gateway | AI assistance behind shared locality and policy rules |
 
 ## Navigation
 
@@ -45,11 +48,12 @@ It is an integration architecture, not a second application runtime. It reuses E
 - [Domain profile catalog](DOMAIN_PROFILES.md)
 - [Security and execution model](SECURITY_AND_EXECUTION.md)
 - [Implementation roadmap and acceptance](ROADMAP_AND_ACCEPTANCE.md)
+- [Memory, development and creative production integration](MEMORY_AND_CREATIVE_INTEGRATION.md)
 - [ADR-0001: composition and ownership boundaries](ADR-0001-COMPOSITION-BOUNDARIES.md)
 
 ## Maturity and limitations
 
-This package establishes contracts and integration direction only. It does not claim a running universal shell, executable plugin sandbox, cross-device synchronization, cloud control plane, hardware driver, CAD/CAE engine, or production-ready multi-user service. Each capability must be implemented and verified in its owning subsystem and platform.
+This package establishes contracts and integration direction only. It does not claim a running universal shell, executable plugin sandbox, cross-device synchronization, cloud control plane, hardware driver, CAD/CAE engine, or production-ready multi-user service. Existing bounded runtimes (including the Media & Motion Foundry local project/intake/validation/rough-cut MVP and UCM v0.1 reference runtime) must be distinguished from proposed integrations. Each capability must be implemented and verified in its owning subsystem and platform.
 
 ## Governing invariants
 
