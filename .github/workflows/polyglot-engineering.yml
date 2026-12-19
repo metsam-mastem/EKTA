@@ -78,7 +78,7 @@ jobs:
         run: python projects/polyglot-engineering/tools/polyglot_acquire.py --catalog projects/polyglot-engineering/catalog/sources.json --output build/polyglot-docs --profile docs --max-total-mb 100 --max-artifact-mb 15
 
       - name: Acquire pinned GitHub source snapshots using EKTA source-fetcher
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.acquire_sources) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-sources]')) }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.acquire_sources) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-sources]'))) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -87,6 +87,47 @@ jobs:
             --profile all --max-repos 20 --start-index 0 \
             --max-total-mb 2048 --max-repo-mb 500 \
             --output build/polyglot-sources
+
+      - name: Verify documentation acquisition report
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.acquire_docs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-docs]'))) }}
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path("build/polyglot-docs/acquisition-manifest.json")
+          if not p.exists():
+              print("FAIL: documentation acquisition manifest missing")
+              sys.exit(1)
+          report = json.loads(p.read_text())
+          results = report["results"]
+          downloaded = sum(x["status"] in ("DOWNLOADED", "ALREADY_PRESENT") for x in results)
+          failed = [x for x in results if x["status"] == "FAILED"]
+          print(f"Documentation: {downloaded}/{len(results)} acquired; {len(failed)} failed.")
+          if failed or downloaded != len(results):
+              print(json.dumps(failed, indent=2))
+              sys.exit(1)
+          PY
+
+      - name: Verify source acquisition manifest
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.acquire_sources) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[acquire-polyglot-sources]'))) }}
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path("build/polyglot-sources/manifest.json")
+          if not p.exists():
+              print("FAIL: source acquisition manifest missing")
+              sys.exit(1)
+          report = json.loads(p.read_text())
+          results = report["results"]
+          downloaded = sum(x["status"] == "DOWNLOADED" for x in results)
+          failed = [x for x in results if x["status"] == "FAILED"]
+          skipped = sum(x["status"].startswith("SKIPPED") for x in results)
+          print(f"Source repositories: {downloaded} downloaded; {skipped} skipped; {len(failed)} failed.")
+          if failed or downloaded == 0:
+              print(json.dumps(failed, indent=2))
+              sys.exit(1)
+          PY
 
       - name: Upload acquisition artifacts and CI evidence
         if: always()
