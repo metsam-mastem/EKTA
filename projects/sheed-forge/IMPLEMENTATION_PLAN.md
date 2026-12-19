@@ -8,16 +8,18 @@
 - [x] Define versioned job manifest schema.
 - [x] Add sample manifest.
 - [x] Document QA, security and optional AI orchestration.
-- [ ] Execute schema tests in CI and record exact run evidence.
+- [x] Execute schema tests in CI and record exact run evidence (workflow run 50440331956; success).
 
 ## Increment 1 — Parametric CAD vertical slice
-- Implement one build123d parametric enclosure/bracket operation.
-- Export STEP and STL.
-- Re-import or inspect exported files.
-- Validate dimensions and solid validity.
-- Add a small deterministic test fixture.
+- [x] Implement one build123d parametric box operation (initial supported model).
+- [x] Export STEP and STL.
+- [x] Inspect STL mesh topology and watertightness.
+- [x] Validate dimensions, volume and solid count.
+- [x] Add deterministic build tests; CI execution pending for the new engine job.
+- [ ] Add STEP re-import round-trip validation.
+- [ ] Record artifact hashes and exact engine/kernel versions in build report.
 
-Acceptance: identical manifest + pinned environment produces geometrically equivalent outputs within documented tolerances. Binary byte identity is not assumed unless the toolchain guarantees it.
+Acceptance: identical manifest + pinned environment produces geometrically equivalent outputs within documented tolerances. Binary byte identity is not assumed unless the toolchain guarantees it. The initial CI runtime pins build123d 0.14.0; trimesh currently uses a bounded major-version range and must be fully pinned before production release.
 
 ## Increment 2 — Mesh QA and 2.5D relief
 - Add mesh inspection and report.
