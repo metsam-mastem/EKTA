@@ -82,6 +82,12 @@ def test_api_requires_bearer_token_and_returns_bundle(tmp_path):
     )
     assert accepted.status_code == 200
     assert accepted.json()["status"] == "PASS"
+    download_path = accepted.json()["artifact"]["download_path"]
+    denied_download = client.get(download_path)
+    assert denied_download.status_code == 401
+    downloaded = client.get(download_path, headers={"Authorization": "Bearer " + "x" * 40})
+    assert downloaded.status_code == 200
+    assert downloaded.content.startswith(b"PK")
 
 
 def test_api_fails_closed_without_configured_token(tmp_path):
