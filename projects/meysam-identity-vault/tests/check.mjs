@@ -26,17 +26,20 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
+  'engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js',
+  'engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','network/network.js','miv-sw.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
   if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);
 }
-for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json'])
+for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/social-profile.schema.json','network/manifest.webmanifest'])
   JSON.parse(readFileSync(join(root,f),'utf8'));
 
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
 if(!sw.includes("u.pathname.includes('/api/')")) throw new Error('Owner service worker must bypass API paths');
+const networkSw=readFileSync(join(root,'miv-sw.js'),'utf8');
+if(!networkSw.includes('STATIC_PATHS') || !networkSw.includes('/api/')) throw new Error('Network service worker must cache only static assets and bypass API paths');
 const html=readFileSync(join(root,'app/index.html'),'utf8');
 if(!html.includes('manifest.webmanifest')) throw new Error('Owner app manifest is not linked');
 
