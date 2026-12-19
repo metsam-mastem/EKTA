@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tools.realityprobe.cli import aggregate, hash_file_bounded, load_claim, probe_filesystem
@@ -67,6 +68,20 @@ class RealityProbeTests(unittest.TestCase):
             self.assertEqual(status, "SKIPPED_TOTAL_BUDGET")
             self.assertEqual(hashed, 0)
             self.assertIsNone(digest)
+
+    def test_filesystem_probe_respects_aggregate_hash_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.bin").write_bytes(b"12345678")
+            (root / "b.bin").write_bytes(b"abcdefgh")
+            with patch("tools.realityprobe.cli.MAX_TOTAL_HASH_BYTES", 8):
+                check, observations = probe_filesystem(root, "claim-budget")
+            payload = observations[0]["payload"]
+            self.assertEqual(payload["total_hashed_bytes"], 8)
+            self.assertEqual(payload["max_total_hash_bytes"], 8)
+            entries = {item["path"]: item for item in payload["entries"]}
+            self.assertEqual(entries["a.bin"]["digest_status"], "HASHED")
+            self.assertEqual(entries["b.bin"]["digest_status"], "SKIPPED_TOTAL_BUDGET")
 
     def test_filesystem_probe_collects_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
