@@ -1,0 +1,61 @@
+# EKTA PIN INTELLIGENCE / EPF-01
+
+**Project ID:** EKTA-HW-PIN-001  
+**Status:** PROPOSED — repository baseline created; hardware build NOT RUN  
+**Parent:** EKTA Hardware & Embedded Systems Engineering
+
+## Purpose
+A modular, evidence-led platform to discover, describe, safely test, monitor and reuse electrical pins, signals, interfaces and device capabilities. It is not a universal electrical autodetector. Unknown pins remain quarantined until documentary or measured evidence establishes a bounded test envelope.
+
+## Target configuration
+- RP2040 main controller; AVR auxiliary controller.
+- Recycled-first, replaceable modules and test headers.
+- Protected low-voltage test fixture.
+- EPCP command protocol over USB CDC and restricted UART.
+- Local host service with shared Desktop/Web UI target.
+- Git-native profiles, test procedures and evidence.
+
+USB-C connector use does not imply USB 3.x capability. The first prototype uses the USB Full-Speed capability of a Pico-class RP2040 board. USB 3.x, USB-C Power Delivery and SuperSpeed analysis are separate modules requiring dedicated controllers/PHYs and suitable measurement equipment.
+
+## EKTA integration
+- Component identity and evidence: [EID](../../../../encyclopedia/electronics/eid/README.md)
+- Hardware lifecycle: [HES](../README.md)
+- Device adapter safety: [UEIL](../../../UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md)
+- Bus/interface metadata: [bus interface schema](../../../../schemas/bus-interface.schema.json)
+
+EPF references existing EID/component records. It must not create a parallel component identity taxonomy.
+
+## Core operations
+DISCOVER → IDENTIFY → PROFILE → VERIFY → CONFIGURE → MONITOR → REUSE.
+ACTUATE is separate and permission-gated. Discovery defaults to read-only. Active tests require a documented voltage/current envelope, fixture configuration and operator approval.
+
+## Documents
+- [Architecture](ARCHITECTURE.md)
+- [Electrical safety](SAFETY.md)
+- [BOM](BOM.md)
+- [Wiring](WIRING.md)
+- [EPCP](EPCP.md)
+- [Pin profile schema](PIN_PROFILE.schema.json)
+- [Roadmap](ROADMAP.md)
+- [Sources](SOURCE_REGISTER.md)
+- [RP2040 firmware](firmware/rp2040/main.py)
+- [AVR firmware](firmware/avr/epf_avr.c)
+- [Host service](host/README.md)
+
+## Honest maturity
+| Item | Status |
+|---|---|
+| Architecture and contracts | IMPLEMENTED (documentation) |
+| BOM and wiring | PROPOSED |
+| RP2040/AVR/host starter code | IMPLEMENTED (source only) |
+| Firmware compile | NOT RUN |
+| PCB schematic/layout/Gerbers | NOT CREATED |
+| Physical assembly and measurements | NOT RUN |
+| Electrical safety validation | NOT RUN |
+| USB-C PD / USB 3.x | PROPOSED |
+
+## First acceptance target
+A known Pico-class RP2040 and verified ATmega8A fixture communicate over 3.3 V UART. A known fixture supports one digital input, one digital output, one ADC input and one PWM output. Host software lists/reads/configures allowlisted pins and records evidence. No unknown external board is connected during this first test.
+
+## Non-goals
+No arbitrary pin scanning, mains/high-voltage/high-current connection, USB 3.x PHY implementation on RP2040 GPIO, unrestricted debug access to unknown targets, or unattended firmware flashing/power switching.
