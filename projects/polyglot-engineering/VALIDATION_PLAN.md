@@ -43,3 +43,7 @@ For each target, record toolchain versions, package lockfiles, cached/vendor art
 ## CI evidence capture update
 
 The CI workflow now runs smoke probes for every toolchain available on the runner. Missing toolchains are reported as NOT_RUN; a detected runtime must pass and no runtime may report FAIL. The toolchain inventory is printed to the run log and retained as an Actions artifact. Documentation and source archive acquisition remain opt-in workflow inputs.
+
+## One-time acquisition execution
+
+The feature branch requests one GitHub Actions acquisition run for the curated official documentation profile and the 20 immutable source snapshots. The workflow commit-message markers make this a one-shot operation; ordinary future validation pushes do not repeat bulk acquisition. Limits: 100 MiB documentation, 2 GiB total source archives, 500 MiB per repository, sequential download, 30-day artifact retention.
