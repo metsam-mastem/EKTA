@@ -1,68 +1,60 @@
-# FontLab Build and Test Plan
+# FontLab Build and Test
 
-**Document ID:** EKTA-FL-QA-0001  
-**Status:** PROPOSED — CLI smoke tests implemented
+## Requirements
 
-## 1. Environment
+- Python 3.11+
+- Core: Python standard library only
+- Optional metadata: FontTools
+- Development: pytest
 
-- Python 3.11 or later.
-- Core CLI uses Python standard library.
-- Optional FontTools extra for OpenType / TrueType metadata inspection.
-- Optional development extra: pytest.
-
-## 2. Install
+## Install and smoke tests
 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[dev,fonts]"
+python -m pip install -e ".[dev,fonts]"
 ekta-fontlab doctor
-pytest
+ekta-fontlab sources validate sources.lock.json
+ekta-fontlab --help
+pytest -q
 ```
 
-On Windows use `.venv\\Scripts\\Activate.ps1`.
+## Local intake
 
-## 3. Engine installation policy
+```bash
+ekta-fontlab inventory /path/to/font-or-directory --output ./var/inventory.json --db ./var/fontlab.sqlite3 --max-file-mb 128
+```
 
-Install FontForge, HarfBuzz, FreeType, fontmake, ufo2ft and FontBakery using platform-appropriate packages or pinned upstream releases. Record exact version and source. Do not claim the engine is available merely because its documentation is present.
+The size limit applies to optional metadata parsing; files are still hashed and inventoried. Recursive scans skip symbolic links. The current CLI does not install fonts, download sources or execute imported code.
 
-## 4. Test layers
+## Source governance
 
-| Layer | Test | Acceptance |
-|---|---|---|
-| CLI | doctor, help, invalid paths | deterministic exit codes |
-| Intake | recursive font discovery | supported extensions only |
-| Integrity | SHA-256 | matches independent sha256sum / certutil |
-| Metadata | family/style/cmap | parsed only when optional FontTools exists |
-| Database | initialize and upsert | repeat run does not duplicate paths |
-| Unicode | representative scripts | exact expected codepoint coverage |
-| Shaping | HarfBuzz fixtures | expected glyph sequence / clusters |
-| Rendering | FreeType reference images | reviewed visual diffs |
-| OpenType | GSUB/GPOS features | feature-specific tests |
-| Variable | axes and named instances | expected axis bounds and instances |
-| QA | FontBakery | report and exceptions retained |
-| Offline | network disabled | local commands still function |
-| Rights | license provenance | no unreviewed artifact is redistributed |
+```bash
+ekta-fontlab sources validate sources.lock.json
+```
 
-## 5. Required script coverage
+The source registry is an intake catalog, not a fully locked dependency file. Current entries intentionally have no pinned revision and remain UNREVIEWED for license status. Validation reports these as warnings. A source may be called verified-open only when license evidence is recorded.
 
-At minimum, test Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Bengali, Thai, Han, Hiragana, Katakana, Hangul and a complex-script sample. Add language-specific test strings rather than assuming one sample covers an entire script.
+## Test layers
 
-## 6. Persian / Arabic shaping cases
+| Layer | Acceptance |
+|---|---|
+| CLI | stable commands and exit codes |
+| Intake | supported extensions, single file and directory |
+| Integrity | SHA-256 matches independent implementation |
+| Metadata | graceful optional dependency and malformed-file handling |
+| Database | additive migration and idempotent upsert |
+| Source governance | duplicate, URL, state and evidence validation |
+| Unicode | script-specific cmap fixtures |
+| Shaping | HarfBuzz expected glyph sequence and clusters |
+| Rendering | FreeType golden images and reviewed diffs |
+| Offline | local commands work without network |
+| Rights | no redistribution without reviewed license evidence |
 
-Keep dedicated fixtures for:
-- joining forms and non-joining letters;
-- ZWNJ / ZWJ;
-- combining marks and mark positioning;
-- ligatures and contextual alternates;
-- mixed RTL/LTR text and punctuation;
-- Persian, Arabic, Urdu and Kurdish-specific character usage;
-- numeral systems and bidi isolates.
+## Required script test plan
 
-## 7. Evidence record
+Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Bengali, Thai, Han, Hiragana, Katakana, Hangul and representative complex scripts. Persian/Arabic fixtures must include joining, ZWNJ/ZWJ, combining marks, contextual substitutions, RTL/LTR mixtures, punctuation and numeral systems.
 
-Every test report records: artifact SHA-256, source revision, command, operating system, Python version, engine versions, timestamp, result, logs and known limitations.
+## Evidence policy
 
-## 8. Current evidence
-
-The initial CLI and schema are added in this branch. Automated execution of the test suite and platform-specific integration tests must be recorded separately; do not infer a PASS from code creation.
+Record exact commit, OS, Python and engine versions, command, fixture hashes, timestamp, test result and logs. A test definition is NOT a passing test. Do not mark an integration VALIDATED until it has run with evidence.

@@ -1,30 +1,49 @@
 # FontLab Progress Ledger
 
 **Last updated:** 2026-12-19  
-**Branch:** feature/ekta-fontlab-foundation-2026-12-19  
-**Draft PR:** https://github.com/metsam-mastem/EKTA/pull/316
+**Work branch:** feature/fontlab-continuity-and-validation-2026-12-19  
+**Foundation PR:** https://github.com/metsam-mastem/EKTA/pull/316 (merged)  
+**Continuation PR:** https://github.com/metsam-mastem/EKTA/pull/317 (open; draft)  
+**Latest implementation commit:** bed351b0e793a853439d49e436c04722c241b968
 
 | Work item | State | Evidence / next action |
 |---|---|---|
-| Inspect existing Typography Atlas and Vazir Next | PASS | Existing docs read; FontLab reuses their ownership boundaries |
-| Establish additive feature branch | PASS | Branch created from main |
 | Architecture and data model | IMPLEMENTED | ARCHITECTURE.md, DATA_MODEL.md |
-| Upstream source register | IMPLEMENTED | SOURCE_REGISTER.yml; licenses remain verify-at-sync |
+| Existing Typography Atlas and Vazir Next integration | IMPLEMENTED | Canonical ownership boundaries and links |
+| Upstream source catalog | IMPLEMENTED | SOURCE_REGISTER.yml |
+| Machine-readable source registry | IMPLEMENTED | sources.lock.json; 15 candidate upstreams |
+| Source registry validator | IMPLEMENTED | CLI validates root, required fields, unique IDs, HTTPS, license state and evidence |
+| Immutable upstream pins | NOT COMPLETE | Candidate entries are intentionally unpinned |
+| License approval | NOT COMPLETE | All source entries remain UNREVIEWED |
 | Offline synchronization policy | IMPLEMENTED | OFFLINE_SYNC.md |
-| Nature research entry | RESEARCHED | Scientific Reports 2024 paper registered |
-| Minimal local inventory CLI | IMPLEMENTED | Python package, SHA-256, optional FontTools metadata |
-| SQLite intake projection | IMPLEMENTED | Initial artifact table and upsert |
-| Unit tests | ADDED / NOT RUN | Run by FontLab GitHub Actions workflow |
-| UI / local API | PLANNED | Phase 4 |
-| HarfBuzz / FreeType / FontForge adapters | PLANNED | Phase 2 |
-| Full multilingual shaping and rendering QA | NOT RUN | Requires engine adapters and test corpus |
-| Offline portable bundle | PLANNED | Phase 5 |
-| Vazir Next production font binaries | NOT IMPLEMENTED | Requires glyph design, license audit and QA |
+| Nature research references | RESEARCHED | 2024 font-pairing and 2019 reading study |
+| Local inventory and SHA-256 | IMPLEMENTED | Single-file/directory inventory |
+| Bounded metadata inspection | IMPLEMENTED | Optional FontTools, size cap and parser error handling |
+| SQLite index | IMPLEMENTED | Additive metadata fields and upsert |
+| Chat-independent handoff/archive | IMPLEMENTED | Continuity, archive and autonomy contract |
+| Test definitions | IMPLEMENTED | Expanded test_inventory.py and TEST_MATRIX.md |
+| Automated test execution | NOT VALIDATED | No workflow run or combined status returned for latest commit |
+| Source acquisition | PLANNED | Explicit pinned fetch, checksum, safe extraction |
+| FontForge/fontmake/HarfBuzz/FreeType adapters | PLANNED | Implement with reproducible fixtures |
+| Multiscript shaping/rendering QA | NOT RUN | Requires engine adapters and reviewed fixtures |
+| Local API / GUI | PLANNED | Offline-first |
+| Portable offline bundle | PLANNED | Clean-machine test |
+| Vazir Next production font | NOT IMPLEMENTED | Font source, build, QA and license review required |
 
-## Important limitations
+## Verification
 
-- No upstream repository was cloned or mirrored in this change.
-- No third-party font binary was downloaded or redistributed.
-- No license has been approved by inference.
-- The CLI and tests have not been executed in this authoring session.
-- GitHub Actions must provide the first automated test evidence; platform-specific engine tests remain separate.
+The CLI now exposes `doctor`, `init-db`, `inventory` and `sources validate`. The source validator checks manifest structure and licensing evidence consistency; missing pins and unreviewed licenses are warnings, not approvals. The CI workflow is configured for Ubuntu, Windows and macOS with Python 3.11 and 3.12.
+
+GitHub Actions lookup for latest commit `bed351b0e793a853439d49e436c04722c241b968` returned no workflow runs and no combined status checks. Automated tests are **NOT VALIDATED**. Do not mark CI PASS without an actual run and logs.
+
+No upstream repository or font corpus was downloaded. No source was pinned and no license was approved by inference.
+
+## Next actions
+
+1. Diagnose Actions availability/permissions and obtain a real CI run.
+2. Fix any test failures and record exact logs.
+3. Review upstream releases, pin immutable revisions and record license evidence.
+4. Implement safe, explicit source acquisition with archive path validation and SHA-256.
+5. Build and validate one engine adapter at a time.
+6. Deliver a local UI only after CLI/data contracts stabilize.
+7. Integrate and release Vazir Next only after glyph, build, QA and rights evidence exists.

@@ -11,9 +11,17 @@ on:
       - ".github/workflows/fontlab.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   cli-tests:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: projects/fontlab
@@ -21,12 +29,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: projects/fontlab/pyproject.toml
-      - name: Install package and tests
-        run: python -m pip install -e ".[dev]"
-      - name: Run tests
+      - name: Install package, FontTools and tests
+        run: python -m pip install -e ".[dev,fonts]"
+      - name: Validate source registry
+        run: ekta-fontlab sources validate sources.lock.json
+      - name: Run unit tests
         run: python -m pytest -q
       - name: CLI smoke test
         run: ekta-fontlab doctor
+      - name: Verify command help
+        run: ekta-fontlab --help

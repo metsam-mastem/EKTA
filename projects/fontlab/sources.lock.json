@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "EKTA-FONTLAB",
+  "policy": {
+    "network_is_never_required_for_validation": true,
+    "automatic_execution": false,
+    "automatic_font_installation": false,
+    "redistribution_requires_verified_license": true
+  },
+  "sources": [
+    {"id":"FL-SRC-001","name":"FontTools","url":"https://github.com/fonttools/fonttools","role":"font parsing and metadata inspection","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-002","name":"FontForge","url":"https://github.com/fontforge/fontforge","role":"font editing and conversion","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-003","name":"HarfBuzz","url":"https://github.com/harfbuzz/harfbuzz","role":"OpenType shaping","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-004","name":"FreeType","url":"https://gitlab.freedesktop.org/freetype/freetype","role":"font loading and rasterization","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-005","name":"fontmake","url":"https://github.com/googlefonts/fontmake","role":"UFO and Designspace compilation","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-006","name":"ufo2ft","url":"https://github.com/googlefonts/ufo2ft","role":"UFO compilation backend","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-007","name":"FontBakery","url":"https://github.com/fonttools/fontbakery","role":"font QA","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-008","name":"ICU","url":"https://github.com/unicode-org/icu","role":"Unicode and internationalization","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-009","name":"FriBidi","url":"https://github.com/fribidi/fribidi","role":"bidirectional text algorithm","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-010","name":"Pango","url":"https://github.com/GNOME/pango","role":"paragraph layout","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-011","name":"Graphite","url":"https://github.com/silnrsi/graphite","role":"smart font shaping","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-012","name":"Google Fonts","url":"https://github.com/google/fonts","role":"curated font corpus; per-font licensing required","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-013","name":"Noto Fonts","url":"https://github.com/notofonts","role":"multilingual font families; per-family licensing required","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-014","name":"SIL International","url":"https://github.com/silnrsi","role":"minority-language and complex-script fonts","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null},
+    {"id":"FL-SRC-015","name":"Unicode Character Database","url":"https://www.unicode.org/Public/UCD/latest/","role":"normative character data","pinned_revision":null,"license_state":"UNREVIEWED","license_evidence":null}
+  ]
+}
