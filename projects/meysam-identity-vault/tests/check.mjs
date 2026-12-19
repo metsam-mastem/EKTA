@@ -14,7 +14,7 @@ const must=[
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
   'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/THIRD-PARTY-NOTICES.md',
-  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -22,7 +22,7 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
+  'engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
