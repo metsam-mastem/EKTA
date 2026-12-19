@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from starlette.testclient import TestClient
+
 SERVER = Path(__file__).parents[1] / "server.py"
 
 
