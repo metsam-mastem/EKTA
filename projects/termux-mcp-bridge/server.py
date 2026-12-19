@@ -331,11 +331,12 @@ async function api(url,opts={}){if(!token)throw Error("Connect with your token f
 function msg(s){el("message").textContent=s}
 async function approval(operation,payload){const target=payload.path||((payload.source||"")+" → "+(payload.destination||""));if(!confirm("Approve "+operation+" for "+target+"?"))throw Error("Approval cancelled");const d=await api("/api/approvals/issue",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({operation,...payload})});return d.approval_id}
 async function connect(){token=el("token").value.trim();try{await api("/api/status");el("state").textContent="Connected";await browse()}catch(e){token="";el("state").textContent="Connection failed";msg(e.message)}}
-async function browse(){try{let p=el("path").value||".";let d=await api("/api/list?path="+encodeURIComponent(p));el("listing").innerHTML="";el("path").value=d.path;d.items.forEach(x=>{let row=document.createElement("div");row.className="item";let name=document.createElement("span");name.className="name";name.textContent=(x.kind==="directory"?"📁 ":"📄 ")+x.name;let actions=document.createElement("div");actions.className="row";let open=document.createElement("button");open.textContent=x.kind==="directory"?"Open":"Read";open.onclick=()=>x.kind==="directory"?(el("path").value=x.path,browse()):read(x.path);let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>remove(x.path);actions.append(open,del);row.append(name,actions);el("listing").append(row)})}catch(e){msg(e.message)}}
+async function browse(){try{let p=el("path").value||".";let d=await api("/api/list?path="+encodeURIComponent(p));el("listing").innerHTML="";el("path").value=d.path;d.items.forEach(x=>{let row=document.createElement("div");row.className="item";let name=document.createElement("span");name.className="name";name.textContent=(x.kind==="directory"?"📁 ":"📄 ")+x.name;let actions=document.createElement("div");actions.className="row";let open=document.createElement("button");open.textContent=x.kind==="directory"?"Open":"Read";open.onclick=()=>x.kind==="directory"?(el("path").value=x.path,browse()):read(x.path);let cp=document.createElement("button");cp.textContent="Copy";cp.onclick=()=>transfer("copy",x.path);let mv=document.createElement("button");mv.textContent="Move";mv.onclick=()=>transfer("move",x.path);let del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>remove(x.path);actions.append(open,cp,mv,del);row.append(name,actions);el("listing").append(row)})}catch(e){msg(e.message)}}
 async function read(p){try{let d=await api("/api/read?path="+encodeURIComponent(p));currentFile=p;el("editorTitle").textContent=p;el("editor").value=d.content;msg("Loaded "+p)}catch(e){msg(e.message)}}
 async function save(){try{if(!currentFile)throw Error("Select a text file first");let approval_id=await approval("write",{path:currentFile});let d=await api("/api/write",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:currentFile,content:el("editor").value,overwrite:true,approval_id})});msg(d.result)}catch(e){msg(e.message)}}
 async function newFolder(){let n=prompt("New folder name");if(!n)return;try{let path=(el("path").value.replace(/\/$/,"")+"/"+n);let approval_id=await approval("mkdir",{path});await api("/api/mkdir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path,approval_id})});browse()}catch(e){msg(e.message)}}
 async function remove(p){try{let approval_id=await approval("delete",{path:p});await api("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:p,approval_id})});msg("Deleted "+p);browse()}catch(e){msg(e.message)}}
+async function transfer(operation,source){let destination=prompt("Destination path inside the approved workspace",source+".copy");if(!destination)return;try{let approval_id=await approval(operation,{source,destination});let d=await api("/api/"+operation,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source,destination,approval_id})});msg(d.result);browse()}catch(e){msg(e.message)}}
 async function search(){try{let d=await api("/api/search?path="+encodeURIComponent(el("path").value)+"&query="+encodeURIComponent(el("query").value));el("listing").innerHTML="";d.results.forEach(p=>{let b=document.createElement("button");b.textContent=p;b.style.display="block";b.style.margin="5px 0";b.onclick=()=>read(p);el("listing").append(b)})}catch(e){msg(e.message)}}
 async function downloadCurrent(){if(!currentFile)return msg("Select a file first");try{let r=await fetch("/api/download?path="+encodeURIComponent(currentFile),{headers:auth()});if(!r.ok)throw Error("Download failed");let blob=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=currentFile.split("/").pop();a.click();URL.revokeObjectURL(a.href)}catch(e){msg(e.message)}}
 async function uploadFile(){let f=el("upload").files[0];if(!f)return msg("Choose a file");let p=(el("path").value.replace(/\/$/,"")+"/"+f.name);try{let approval_id=await approval("upload",{path:p});let fd=new FormData();fd.append("file",f);fd.append("path",p);fd.append("approval_id",approval_id);let r=await fetch("/api/upload",{method:"POST",headers:auth(),body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||"Upload failed");msg(d.result);browse()}catch(e){msg(e.message)}}
@@ -477,6 +478,40 @@ async def api_delete(request: Request) -> Response:
         return JSONResponse({"error": str(exc)}, status_code=400)
 
 
+async def api_copy(request: Request) -> Response:
+    try:
+        data = await request.json()
+        source = safe_path(data.get("source", ""))
+        destination = safe_path(data.get("destination", ""))
+        consume_approval(data.get("approval_id"), "copy", f"{source}\\0{destination}")
+        if not source.exists():
+            raise ValueError("Source does not exist.")
+        if destination.exists():
+            raise FileExistsError("Destination already exists.")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, destination) if source.is_dir() else shutil.copy2(source, destination)
+        return JSONResponse({"result": f"Copied {source} -> {destination}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+async def api_move(request: Request) -> Response:
+    try:
+        data = await request.json()
+        source = safe_path(data.get("source", ""))
+        destination = safe_path(data.get("destination", ""))
+        consume_approval(data.get("approval_id"), "move", f"{source}\\0{destination}")
+        if not source.exists():
+            raise ValueError("Source does not exist.")
+        if destination.exists():
+            raise FileExistsError("Destination already exists.")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(source), str(destination))
+        return JSONResponse({"result": f"Moved {source} -> {destination}"})
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
 async def api_search(request: Request) -> Response:
     try:
         root = require_directory(safe_path(request.query_params.get("path", ".")))
@@ -545,9 +580,11 @@ app.routes.insert(4, Route("/api/read", api_read, methods=["GET"]))
 app.routes.insert(5, Route("/api/write", api_write, methods=["POST"]))
 app.routes.insert(6, Route("/api/mkdir", api_mkdir, methods=["POST"]))
 app.routes.insert(7, Route("/api/delete", api_delete, methods=["POST"]))
-app.routes.insert(8, Route("/api/search", api_search, methods=["GET"]))
-app.routes.insert(9, Route("/api/upload", api_upload, methods=["POST"]))
-app.routes.insert(10, Route("/api/download", api_download, methods=["GET"]))
+app.routes.insert(8, Route("/api/copy", api_copy, methods=["POST"]))
+app.routes.insert(9, Route("/api/move", api_move, methods=["POST"]))
+app.routes.insert(10, Route("/api/search", api_search, methods=["GET"]))
+app.routes.insert(11, Route("/api/upload", api_upload, methods=["POST"]))
+app.routes.insert(12, Route("/api/download", api_download, methods=["GET"]))
 app.add_middleware(BearerGate)
 app.add_middleware(OriginGuard)
 
