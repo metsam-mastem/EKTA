@@ -49,3 +49,14 @@
 ## نقطه شروع
 
 ابتدا `REPOSITORY_INVENTORY.yml` را به‌عنوان فهرست اولیه در نظر بگیرید؛ این فایل ممیزی محتوا یا تأیید سلامت مخازن نیست. اجرای بعدی باید اطلاعات زنده هر مخزن، شاخه‌ها، تگ‌ها، PRها، Issues، Releases، Actions، LFS، Submodules و مجوزها را تکمیل کند.
+
+
+## Latest audit and operational tooling
+
+- [Repository portfolio audit (2026-12-19)](REPOSITORY_AUDIT_2026-12-19.md)
+- [Backup tooling instructions](BACKUP_TOOLING.md)
+- Backup runner: `tools/git-ecosystem/backup_repositories.sh`
+- Verification runner: `tools/git-ecosystem/verify_backup.sh`
+- CI workflow: `.github/workflows/ekta-git-ecosystem.yml`
+
+The audit is read-only. Backup scripts must be run on an owner-controlled machine with encrypted storage; their successful execution and restore evidence are prerequisites for any future archive operation.
