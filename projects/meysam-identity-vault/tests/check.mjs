@@ -10,7 +10,7 @@ import { searchProfiles, buildPublicDirectoryRecord } from '../engine/social/dir
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
 'README.md','docs/DEVICE-BASELINE.md','docs/OPEN-SOURCE-ATLAS.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md','docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
-'owner-sw.js','app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest','app/claims.html','app/claims-ui.js','app/claims-ui.css','engine/identity/claims.js','server/local_api.py','server/test_local_api.py','server/README.md','docs/LOCAL-API-AND-CREDENTIAL-ATLAS.md',
+'owner-sw.js','app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest','app/claims.html','app/claims-ui.js','app/claims-ui.css','engine/identity/claims.js','server/local_api.py','server/index_public.py','server/test_local_api.py','server/README.md','docs/LOCAL-API-AND-CREDENTIAL-ATLAS.md',
 'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js','schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/social-profile.schema.json','network/manifest.webmanifest','schemas/THIRD-PARTY-NOTICES.md','docs/PROFESSIONAL-NETWORK.md','docs/SOCIAL-SOURCES.md','docs/NETWORK-IMPLEMENTATION-STATUS.md','docs/PROJECT-STATUS.md','docs/BACKUP-RESTORE.md',
 'network/index.html','network/network.js','network/network.css','network/manifest.webmanifest','network/icon.svg','miv-sw.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -22,6 +22,8 @@ const sw=readFileSync(join(root,'owner-sw.js'),'utf8');
 if(!sw.includes('url.pathname.includes("/api/")')||!sw.includes("CORE.some(path => url.pathname.endsWith(path.replace")) throw new Error('Owner service worker must bypass API paths and cache only allowlisted static assets');
 for(const asset of ['./app/claims.html','./app/claims-ui.js','./app/claims-ui.css','./engine/identity/claims.js']) if(!sw.includes(asset)) throw new Error('Root owner service worker must precache '+asset);
 const apiSource=readFileSync(join(root,'server/local_api.py'),'utf8');
+const indexSource=readFileSync(join(root,'server/index_public.py'),'utf8');
+if(!indexSource.includes('MAX_INPUT_BYTES')||!indexSource.includes('visibility')) throw new Error('Public index importer must bound input and filter by visibility');
 for(const asset of ['/app/index.html','/app/app.js','/app/style.css','/app/manifest.webmanifest','/app/claims.html','/app/claims-ui.js','/app/claims-ui.css','/owner-sw.js','/engine/identity/claims.js']) if(!apiSource.includes(asset)) throw new Error('Local server static allowlist is missing '+asset);
 const networkSw=readFileSync(join(root,'miv-sw.js'),'utf8');
 if(!networkSw.includes('STATIC_PATHS')||!networkSw.includes('/api/')) throw new Error('Network service worker must cache only static assets and bypass API paths');
