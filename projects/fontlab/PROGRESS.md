@@ -3,16 +3,16 @@
 **Last updated:** 2026-12-19  
 **Work branch:** feature/fontlab-full-stack-2026-12-19-v2  
 **Foundation:** PR #316 and PR #317 merged  
-**Current work:** Full-stack local-first pipeline; latest branch CI failed; fixes in progress
+**Current work:** Full-stack local-first pipeline; head CI matrix and engine integration passed
 
 | Work item | State | Evidence / next action |
 |---|---|---|
 | Architecture, data model and handoff | IMPLEMENTED | Versioned docs and structured session archive |
 | Local inventory, SHA-256 and SQLite | IMPLEMENTED | CLI, bounded metadata inspection, idempotent upsert |
-| Source governance | IMPLEMENTED — validation pending | 17-source JSON/YAML catalog; strict 40-char commit and HTTPS license evidence validation |
+| Source governance | VALIDATED — CI | 17-source JSON/YAML catalog; strict 40-char commit and HTTPS license evidence validation |
 | Immutable upstream pins | PARTIAL | 11/17 pinned; FontForge restricted; 6 remain unpinned |
 | Upstream license evidence | PARTIAL | 10 open engine/binding entries with exact evidence; FontForge restricted; corpus licensing remains per-font/family review |
-| Fontmake build | IMPLEMENTED — CI pending | UFO/Designspace, TTF/OTF/variable modes, output SHA-256 and original UFO fixture |
+| Fontmake build | VALIDATED — CI | UFO/Designspace, TTF/OTF/variable modes, output SHA-256 and original UFO fixture |
 | FontBakery QA | IMPLEMENTED — CI pending | Universal and Google Fonts profile adapter |
 | FontForge conversion | IMPLEMENTED — CI pending | Safe argument-array CLI adapter; native executable remains external |
 | HarfBuzz shaping | IMPLEMENTED — CI pending | uharfbuzz adapter with direction/script/language and glyph cluster output |
@@ -26,9 +26,15 @@
 
 ## CI evidence
 
-Latest completed head validation run: https://github.com/metsam-mastem/EKTA/actions/runs/50438522487
+Latest head commit: `01a4ade88e93106b7985cd42307d4a80b9aee072`.
 
-The run failed for two confirmed reasons: (1) `cli.py` has an unterminated string literal in the inventory `--output` writer; (2) `freetype-py==2.5.1` conflicts with FontBakery 1.1.0, which requires `freetype-py<2.4.0`. The fixes are being applied in this branch. No tests beyond the failed early steps can be considered passed.
+- Six-platform CLI matrix (Ubuntu, Windows, macOS; Python 3.11 and 3.12): SUCCESS.
+- Engine integration smoke test: SUCCESS, including installation of Fontmake/FontBakery, building an original UFO fixture, inventory metadata verification, and HarfBuzz/FreeType execution against the built font.
+- Repository docs/runtime validation: SUCCESS.
+
+Runs: https://github.com/metsam-mastem/EKTA/actions/runs/50440565415 and https://github.com/metsam-mastem/EKTA/actions/runs/50440565378
+
+The earlier CLI syntax and FreeType dependency issues were corrected and the latest head passed all listed jobs.
 
 ## Operating boundary
 
@@ -36,9 +42,9 @@ No third-party font corpus was downloaded or redistributed. Source acquisition i
 
 ## Next actions
 
-1. Fix the confirmed CLI syntax error and FontBakery/FreeType dependency conflict, then rerun the full CI matrix.
+1. Add rights-cleared multilingual fixtures and extend shaping/rendering regression coverage.
 2. Add real multilingual font fixtures with explicit redistribution rights; the current tiny UFO fixture is only a build smoke fixture and does not provide Persian glyph coverage.
 3. Validate source fetch against a pinned upstream archive and record its actual digest.
 4. Add full script-run segmentation and UAX #9 behavior through maintained shaping/layout engines rather than claiming the heuristic audit is a full bidi engine.
 5. Establish the exact Vazir Next source project and rights chain before production build.
-6. Only then prepare a reviewed release candidate; keep this PR draft until gates pass.
+6. Run live pinned-source acquisition with recorded digest, then prepare a reviewed release candidate.
