@@ -90,7 +90,7 @@ Recommended sequence:
 7. Record omissions and false relationships in a review note.
 8. Add only validated Mermaid or architecture statements to canonical EKTA docs.
 
-Use focused subdirectory diagrams for large domains where the service supports repository path URLs. Do not infer that a single whole-repository diagram fully represents 2,000+ tracked paths.
+GitDiagram currently diagrams the whole repository; its guide notes that a folder/package URL does not produce a package-only diagram. For a large EKTA monorepository, treat the hosted result as a top-level map. For one domain or package, use the local EKTA generator with a focused profile/path, a language-specific dependency tool, or a code agent working against that bounded checkout. Do not infer that a single whole-repository diagram fully represents 2,000+ tracked paths.
 
 ## 8. Interpretation and failure modes
 
