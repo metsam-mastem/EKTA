@@ -66,6 +66,15 @@ BLOCKED_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".jks", ".keystore"}
 MAX_TEXT_BYTES = 1_000_000
 MAX_UPLOAD_BYTES = 8_000_000
 MAX_RESULTS = 300
+ALLOWED_ORIGINS = {
+    "http://127.0.0.1:8765",
+    "http://localhost:8765",
+}
+ALLOWED_ORIGINS.update(
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("JARYAN_ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+)
 
 mcp = FastMCP(APP_NAME, instructions="Scoped Termux file manager. Never request or expose secrets. No shell execution is available.")
 
@@ -289,6 +298,32 @@ async function uploadFile(){let f=el("upload").files[0];if(!f)return msg("Choose
 </script></body></html>"""
 
 
+def origin_is_allowed(origin: str | None) -> bool:
+    if origin is None:
+        return True
+    return origin.rstrip("/") in ALLOWED_ORIGINS
+
+
+class OriginGuard:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        headers = {k.lower(): v for k, v in scope.get("headers", [])}
+        raw_origin = headers.get(b"origin")
+        if raw_origin is not None:
+            try:
+                origin = raw_origin.decode("ascii")
+            except UnicodeDecodeError:
+                origin = ""
+            if not origin_is_allowed(origin):
+                response = JSONResponse({"error": "Origin not allowed"}, status_code=403)
+                return await response(scope, receive, send)
+        return await self.app(scope, receive, send)
+
+
 class BearerGate:
     def __init__(self, app):
         self.app = app
@@ -446,6 +481,7 @@ app.routes.insert(7, Route("/api/search", api_search, methods=["GET"]))
 app.routes.insert(8, Route("/api/upload", api_upload, methods=["POST"]))
 app.routes.insert(9, Route("/api/download", api_download, methods=["GET"]))
 app.add_middleware(BearerGate)
+app.add_middleware(OriginGuard)
 
 if __name__ == "__main__":
     uvicorn_run(app, host=HOST, port=PORT, log_level="warning")
