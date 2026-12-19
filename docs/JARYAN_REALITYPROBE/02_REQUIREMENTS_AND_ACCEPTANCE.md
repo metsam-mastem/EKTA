@@ -32,7 +32,7 @@
 ## Acceptance criteria
 
 A 0.1.0 candidate is acceptable only when:
-1. A valid claim manifest can be parsed.
+1. A valid claim manifest can be parsed, with every acceptance criterion mapped to a supported check/assertion pair.
 2. Invalid or missing required fields are rejected.
 3. Filesystem probe stays within the configured target root.
 4. Git probe records available repository metadata or explicitly reports NOT_RUN.
