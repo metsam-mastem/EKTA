@@ -307,3 +307,11 @@ The initial coordinator does not execute models, adapters, external processes or
 - tools/validate_sheed_forge_manifest.py and tests/sheed_forge/ — manifest validation tooling and contract tests.
 - .github/workflows/sheed-forge-contract.yml — read-only CI contract validation; does not execute CAD builds or publish artifacts.
 - docs/INFERENCE_SHELL/ — external platform reference and H2H orchestration pattern derived from Hth.pdf and checked against official sources.
+
+
+## Universal Workbench Integration Architecture (UWIA)
+
+- `docs/UNIVERSAL_WORKBENCH/` owns cross-domain workspace composition, workspace/profile/toolbox contracts, adapter integration, execution boundaries and acceptance gates.
+- `docs/UNIVERSAL_WORKBENCH/MEMORY_AND_CREATIVE_INTEGRATION.md` maps UWIA to the existing UCM, Knowledge Intelligence, Model Gateway, EKTA Studio, Media & Motion Foundry and JARYAN Creative Studio owners.
+- UWIA reuses existing UCM memory/provenance, Plugin Orchestration, Agent Ecosystem, Workspace services, Media Foundry asset intake and specialist engines. It does not create a parallel memory store, plugin registry, worker scheduler or media engine.
+- `tests/test_uwia_memory_creative_integration.py` checks integration navigation and canonical owner paths.
