@@ -42,7 +42,7 @@ Use the existing EKTA local generator as the default. Add the upstream package o
 - Upstream: [https://github.com/ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram)
 - License: MIT (observed in upstream `LICENSE`)
 - Stack described upstream: Next.js, React, TypeScript, Tailwind CSS and Mermaid.
-- Infrastructure described upstream: Bun runtime, Vercel deployment, Cloudflare R2 artifact storage, Upstash Redis quota/coordination, and OpenAI or OpenRouter provider configuration.
+- Infrastructure described in the current upstream README/architecture: Bun runtime, Cloudflare Workers via OpenNext, Cloudflare R2 artifact storage, a SQLite-backed Cloudflare Durable Object for quota/coordination, a Redis-compatible HTTP endpoint, and OpenAI, OpenRouter or Meta provider configuration. Cloudflare Containers support MP4 rendering for the optional video feature.
 - Optional explainer-video features introduce additional providers and media tooling; they are not required for architecture diagrams.
 
 ### Local source acquisition (reference only)
@@ -58,7 +58,7 @@ Complete environment configuration only in a local, private environment. Follow 
 
 ### Infrastructure and cost implications
 
-Self-hosting is not a lightweight, offline-only package. The documented implementation depends on external storage, coordination/rate-limit infrastructure and an AI provider. A local clone alone is not a working deployment. Evaluate service dependencies, costs, data flow, secret management and failure recovery before adoption.
+Self-hosting is not a lightweight, offline-only package. The documented implementation depends on Cloudflare storage, Workers/Durable Objects, a Redis-compatible coordination endpoint and an AI provider. Optional video generation adds media-rendering infrastructure and additional model/voice providers. A local clone alone is not a working deployment. Evaluate service dependencies, costs, data flow, secret management and failure recovery before adoption.
 
 ### EKTA integration decision
 
