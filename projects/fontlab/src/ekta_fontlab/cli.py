@@ -146,6 +146,10 @@ def validate_source_manifest(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     errors: list[str] = []
     warnings: list[str] = []
+    if not isinstance(data, dict):
+        return {"valid": False, "source_count": 0, "pinned_count": 0,
+                "verified_open_count": 0, "errors": ["manifest root must be an object"],
+                "warnings": []}
     if data.get("schema_version") != 1:
         errors.append("schema_version must equal 1")
     sources = data.get("sources")
@@ -173,7 +177,7 @@ def validate_source_manifest(path: Path) -> dict[str, Any]:
         if not parsed or parsed.scheme != "https" or not parsed.netloc:
             errors.append(f"{prefix}.url must be an absolute HTTPS URL")
         state = source.get("license_state")
-        if state not in LICENSE_STATES:
+        if not isinstance(state, str) or state not in LICENSE_STATES:
             errors.append(f"{prefix}.license_state is invalid")
         if not source.get("pinned_revision"):
             warnings.append(f"{sid or prefix}: no immutable revision pinned")
@@ -225,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "sources":
         try:
             result = validate_source_manifest(args.manifest)
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             print(json.dumps({"valid":False,"errors":[str(exc)]}, indent=2), file=sys.stderr)
             return 2
         print(json.dumps(result, indent=2))
