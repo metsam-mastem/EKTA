@@ -76,9 +76,19 @@ PR #316, titled “EKTA FontLab: local-first font engineering foundation”, was
 
 The initial implementation did not include full source acquisition, font authoring, shaping, rendering, engine adapters, GUI, automated license approval or production Vazir Next font binaries. Initial tests were added but not confirmed as passing at the time of the first PR.
 
-## Follow-up request
+## Follow-up request and actions
 
-The user then explicitly asked to continue and to transfer all knowledge, documents, content and conversation material from this chat into EKTA in parallel, and to complete all work so the project would no longer depend on this chat.
+The user asked to continue, archive all accessible knowledge and content from this chat in EKTA, and make the project independent of the chat.
+
+The follow-up work:
+- created a new branch from current `main`;
+- added continuity, archive, autonomy, completion and test documents;
+- hardened the CLI for single-file scans, clearer path errors, metadata parser failures and guaranteed font closure;
+- added SQLite fields for metadata state, parser errors and variable axes, with additive migration;
+- expanded tests and configured CI to install FontTools;
+- opened PR #317: https://github.com/metsam-mastem/EKTA/pull/317.
+
+The PR remains draft. GitHub Actions lookup returned no workflow runs for the latest commit and no combined status checks. The code is therefore not marked validated.
 
 ## Repository handoff requirement
 
