@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) · [SHEED-FORGE](projects/sheed-forge/README.md) · [inference shell Reference](docs/INFERENCE_SHELL/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Poetic Engineering](docs/POETIC_ENGINEERING/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) · [SHEED-FORGE](projects/sheed-forge/README.md) · [inference shell Reference](docs/INFERENCE_SHELL/README.md)
 
 برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
 
@@ -60,6 +60,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 ## Universal Workbench Integration Architecture (UWIA)
 
 برای ترکیب محیط‌های کاری، جعبه‌ابزارها و پروفایل‌های چندحوزه‌ای، [معماری UWIA](docs/UNIVERSAL_WORKBENCH/README.md) را ببینید. این معماری EKTA Studio، Plugin Orchestration و موتورهای تخصصی را به‌صورت افزایشی ترکیب می‌کند و رجیستری موازی ایجاد نمی‌کند.
+
+## EKTA Poetic Engineering — Cross-Domain Meaning Engine
+
+برای منشور، روش، پژوهش پیشینه، پدیدآورنده و منشأ، مدل داده، موتور ارزیابی، آزمایش خیام و نقشه توسعه اتصال مستند میان مهندسی و ادبیات، به [EKTA Poetic Engineering](docs/POETIC_ENGINEERING/README.md) مراجعه کنید. این زیرسامانه از اطلس گنجور، اطلس زبان‌ها، Semantic Integration و رجیستری‌های کانونیکال EKTA استفاده می‌کند و پایگاه دانش موازی ایجاد نمی‌کند. موتور فعلی صرفاً نمونه اولیه امتیازدهی قطعی است؛ کشف معنایی و runtime تولیدی هنوز پیاده‌سازی نشده‌اند.
 
 ## Universal Intelligence Evolution — PROMETHEUS
 

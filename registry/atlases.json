@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -240,6 +240,37 @@
         "docs/ANDROID_FORGE/README.md"
       ],
       "notes": "Gradle build execution and packaging adapters are explicitly staged."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000009",
+      "name": "EKTA Poetic Engineering & Cross-Domain Meaning Engine",
+      "short_name": "Poetic Engineering",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "A provenance-first, creator-aware, function-first bridge for discovering and evaluating mappings between engineering knowledge and literary/artistic works.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/POETIC_ENGINEERING",
+      "entry_document": "docs/POETIC_ENGINEERING/README.md",
+      "uka_fields": [
+        "UKA-02",
+        "UKA-06",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/POETIC_ENGINEERING/README.md",
+        "docs/POETIC_ENGINEERING/CHARTER.md",
+        "docs/POETIC_ENGINEERING/PRIOR_ART_AND_POSITIONING.md",
+        "tools/poetic_engineering/score_mapping.py"
+      ],
+      "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
     }
   ]
 }
