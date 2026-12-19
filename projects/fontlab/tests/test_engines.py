@@ -83,3 +83,33 @@ def test_fontbakery_invokes_selected_profile(tmp_path, monkeypatch):
     assert result["success"] is True
     assert observed["command"][1] == "check-universal"
     assert result["stdout"] == "passed"
+
+
+def test_fontforge_conversion_uses_argument_array_and_no_shell(tmp_path, monkeypatch):
+    from ekta_fontlab.engines import run_fontforge
+    source=tmp_path/"source.ttf"; source.write_bytes(b"font")
+    output=tmp_path/"out.otf"
+    monkeypatch.setattr("ekta_fontlab.engines.shutil.which",lambda _: "/usr/bin/fontforge")
+    observed={}
+    def fake_run(command, **kwargs):
+        observed["command"]=command
+        observed.update(kwargs)
+        output.write_bytes(b"converted")
+        return subprocess.CompletedProcess(command,0,"ok","")
+    monkeypatch.setattr("ekta_fontlab.engines.subprocess.run",fake_run)
+    result=run_fontforge(source,output)
+    assert result["success"] is True
+    assert "shell" not in observed
+    assert str(source) in observed["command"]
+    assert str(output) in observed["command"]
+
+
+def test_fontforge_refuses_overwrite_and_reports_missing_tool(tmp_path, monkeypatch):
+    from ekta_fontlab.engines import run_fontforge
+    source=tmp_path/"source.ttf"; source.write_bytes(b"font")
+    with pytest.raises(ValueError,match="overwrite"):
+        run_fontforge(source,source)
+    monkeypatch.setattr("ekta_fontlab.engines.shutil.which",lambda _: None)
+    result=run_fontforge(source,tmp_path/"out.otf")
+    assert result["success"] is False
+    assert "not found" in result["error"]
