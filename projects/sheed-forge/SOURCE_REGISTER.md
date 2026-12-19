@@ -2,7 +2,9 @@
 
 | Source | Type | Use | Authority / caveat |
 |---|---|---|---|
-| [build123d docs](https://build123d.readthedocs.io/) | Official documentation | Parametric CAD engine candidate | Version-specific behavior must be checked |
+| [build123d docs](https://build123d.readthedocs.io/) | Official documentation | Parametric CAD engine; STEP/STL export | Version-specific behavior must be checked |
+| [build123d import/export guide](https://build123d.readthedocs.io/en/stable/how_to/import_export.html) | Official documentation | STEP exact-geometry and STL mesh export semantics | STL does not retain units; units must be recorded externally |
+| [build123d export API](https://build123d.readthedocs.io/en/stable/reference/import_export.html) | Official API reference | Export function signatures and tolerances | Validate against pinned runtime version |
 | [OpenSCAD documentation](https://openscad.org/documentation.html) | Official documentation | CSG engine candidate | CLI and format support must be verified per version |
 | [trimesh documentation](https://trimesh.org/) | Official documentation | Mesh analysis and export | Not a B-Rep CAD kernel |
 | [Blender manual](https://docs.blender.org/manual/en/latest/) | Official documentation | Mesh processing and headless rendering | Resource needs vary by operation |
