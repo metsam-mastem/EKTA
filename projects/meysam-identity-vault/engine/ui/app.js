@@ -27,7 +27,7 @@ function handleEvent(event) {
   progress.setAttribute("aria-valuenow", String(event.progress));
   $("stepCount").textContent = Math.max(0, event.stepIndex + 1) + " / " + event.totalSteps;
   stateChip.textContent = event.state;
-  if (event.type === "step.started") {
+  if (event.type === "job.started") {\n    $("jobId").textContent = event.jobId.slice(0, 12);\n    appendEvent("JOB    ·  " + event.jobId);\n  } else if (event.type === "step.started") {
     $("stageLabel").textContent = event.label;
     appendEvent("START  ·  " + event.label);
   } else if (event.type === "step.completed") {
