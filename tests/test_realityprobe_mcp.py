@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, RefResolver
+
 from tools.realityprobe.mcp_server import assess_claim_file
 
 
@@ -33,6 +35,27 @@ class RealityProbeMCPAdapterTests(unittest.TestCase):
             self.assertEqual(report["verdict"], "VERIFIED")
             self.assertTrue(report["evaluation_id"].startswith("RUN-"))
             self.assertEqual(report["scope"]["target_root"], str(target.resolve()))
+
+    def test_mcp_report_conforms_to_report_schema(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        schemas = repository_root / "schemas"
+        report_schema = json.loads((schemas / "realityprobe-report.schema.json").read_text(encoding="utf-8"))
+        observation_schema = json.loads((schemas / "realityprobe-observation.schema.json").read_text(encoding="utf-8"))
+        resolver = RefResolver.from_schema(
+            report_schema,
+            store={
+                "realityprobe-observation.schema.json": observation_schema,
+                observation_schema["$id"]: observation_schema,
+            },
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            target = base / "target"
+            target.mkdir()
+            (target / "sample.txt").write_text("schema contract", encoding="utf-8")
+            claim_path = self._claim_file(base)
+            report = assess_claim_file(str(claim_path), str(target))
+            Draft202012Validator(report_schema, resolver=resolver).validate(report)
 
     def test_rejects_symlinked_claim_file(self):
         with tempfile.TemporaryDirectory() as tmp:
