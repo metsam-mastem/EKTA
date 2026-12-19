@@ -27,8 +27,8 @@
 
 ## Firmware/software
 - [ ] Pico SDK version pinned
-- [ ] RP2040 C firmware compiles and UF2 artifact produced
-- [ ] AVR firmware compiles with matching F_CPU and fuse plan
+- [x] RP2040 C firmware compiles and UF2 artifact produced in GitHub Actions (run 50438752554; source commit 131e2413af13f36e758d316975c7ff6967372ca9)
+- [x] AVR firmware compiles with configured F_CPU=1000000UL in GitHub Actions (run 50438752554); physical fuse/clock verification remains open
 - [ ] EPCP parser rejects malformed/oversized frames
 - [ ] Host API tests and simulated serial tests pass
 - [ ] USB CDC and AVR UART integration tests pass
