@@ -5,7 +5,7 @@
 |---|---|---|---|
 | A0 | Identity and repository integration | Atlas record, relations, scope, README, ADR | Registry/schema/link checks |
 | A1 | Engineering foundations | System model, lifecycle, architecture patterns, evaluation | Peer review and terminology consistency |
-| A2 | Structured records | JSON Schemas, templates, sample records, validators | Valid fixtures pass; invalid fixtures fail |
+| A2 | Structured records | JSON Schemas, templates, sample records, validators | Valid fixtures pass; invalid fixtures fail | <badge>IN PROGRESS</badge>
 | A3 | Evidence-backed corpus | Reviewed sources, crosswalks, application cases | Claim-to-source traceability |
 | A4 | Local discovery | Searchable local index and graph export | Offline retrieval and stable IDs |
 | A5 | Engineering decision support | Trade-study templates and constraint-aware comparison | Reproducible calculations and sensitivity |
@@ -36,3 +36,11 @@ Track content, data/schema, software/runtime, research/evidence, validation and 
 
 ## Current status
 The initial documentation package is being added as a feature-branch baseline. Schema execution, link checking, source verification, sample-record validation, runtime implementation and end-to-end demonstrator are pending until exact commands and evidence are recorded.
+
+## Incremental implementation status (2026-12-19)
+
+- Five JSON Schema record contracts authored: SystemCase, SystemElement, Requirement, InterfaceContract and VerificationRecord.
+- Five example records authored for a local-first edge sensing node.
+- A validator checks schema validity, example records and cross-record references.
+- A focused GitHub Actions workflow and unit tests are added. Their execution result remains pending until GitHub reports the run.
+- This is a schema-and-validation vertical slice, not a runtime composition engine or a tested physical system.
