@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -240,6 +240,42 @@
         "docs/ANDROID_FORGE/README.md"
       ],
       "notes": "Gradle build execution and packaging adapters are explicitly staged."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000009",
+      "name": "Applied Systems Engineering Atlas",
+      "short_name": "ASEA",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Applied system definition, boundary and context modeling, architecture selection, lifecycle, system composition, verification, validation, evidence and cross-domain application patterns.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS",
+      "entry_document": "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-01",
+        "UKA-07",
+        "UKA-17"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/SCOPE.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/SYSTEM_MODEL.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ARCHITECTURE_PATTERNS.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/LIFECYCLE.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/EVALUATION.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/DATA_MODEL.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/RESEARCH_REGISTER.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ADR-ASEA-0001.md"
+      ],
+      "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified."
     }
   ]
 }

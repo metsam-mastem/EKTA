@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/asea/interface-contract.schema.json",
+  "title": "ASEA Interface Contract",
+  "type": "object",
+  "required": ["id", "record_type", "name", "version", "provider", "consumer", "exchange", "semantics", "failure_behavior", "acceptance"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ASEA-IFC-[0-9]{6}$"},
+    "record_type": {"const": "InterfaceContract"},
+    "name": {"type": "string", "minLength": 3},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "provider": {"type": "string", "pattern": "^ASEA-ELE-[0-9]{6}$"},
+    "consumer": {"type": "string", "pattern": "^ASEA-ELE-[0-9]{6}$"},
+    "exchange": {"enum": ["matter", "energy", "force", "signal", "data", "control", "service"]},
+    "semantics": {"type": "object", "required": ["description", "units_or_encoding"], "properties": {"description": {"type": "string"}, "units_or_encoding": {"type": "string"}, "protocol": {"type": "string"}, "rate": {"type": "string"}}, "additionalProperties": false},
+    "failure_behavior": {"type": "object", "required": ["timeout", "error", "recovery"], "properties": {"timeout": {"type": "string"}, "error": {"type": "string"}, "recovery": {"type": "string"}}, "additionalProperties": false},
+    "security": {"type": "array", "items": {"type": "string"}},
+    "acceptance": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
