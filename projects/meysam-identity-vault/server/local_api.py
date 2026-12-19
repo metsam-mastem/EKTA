@@ -54,7 +54,13 @@ def initialize_public_index(path: str | Path, documents: list[dict] | None = Non
                 USING fts5(id UNINDEXED, title, body, tokenize='unicode61');
         """)
         for item in documents or []:
-            if not isinstance(item, dict) or item.get("visibility") != "PUBLIC":
+            if not isinstance(item, dict):
+                continue
+            if item.get("visibility") != "PUBLIC":
+                private_id = item.get("id")
+                if isinstance(private_id, str) and private_id:
+                    db.execute("DELETE FROM public_documents_fts WHERE id=?", (private_id,))
+                    db.execute("DELETE FROM public_documents WHERE id=?", (private_id,))
                 continue
             values = (item.get("id"), item.get("title"), item.get("body"),
                       "PUBLIC", item.get("source_ref", ""), item.get("updated_at", ""))
@@ -173,11 +179,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self._rate_allowed():
             return self._json(429, {"error": "RATE_LIMITED"})
         origin = self.headers.get("Origin")
-        if origin:
-            parsed_origin = urlsplit(origin)
-            if (parsed_origin.scheme != "http" or parsed_origin.hostname not in ALLOWED_HOSTS
-                    or parsed_origin.port != self.server.server_port):
-                return self._json(403, {"error": "ORIGIN_REJECTED"})
+        allowed_origins = {
+            f"http://127.0.0.1:{self.server.server_port}",
+            f"http://localhost:{self.server.server_port}",
+        }
+        if origin and origin not in allowed_origins:
+            return self._json(403, {"error": "ORIGIN_REJECTED"})
         if self.headers.get_content_type() != "application/json":
             return self._json(415, {"error": "JSON_REQUIRED"})
         try:
