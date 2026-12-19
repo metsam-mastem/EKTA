@@ -39,3 +39,7 @@ For each target, record toolchain versions, package lockfiles, cached/vendor art
 - Source archives are GitHub Actions artifacts, not permanent Git history.
 - Package-manager dependency bundles require project-specific lockfiles and target platform selection.
 - A download or archive hash does not establish license permission to redistribute.
+
+## CI evidence capture update
+
+The CI workflow now runs smoke probes for every toolchain available on the runner. Missing toolchains are reported as NOT_RUN; a detected runtime must pass and no runtime may report FAIL. The toolchain inventory is printed to the run log and retained as an Actions artifact. Documentation and source archive acquisition remain opt-in workflow inputs.
