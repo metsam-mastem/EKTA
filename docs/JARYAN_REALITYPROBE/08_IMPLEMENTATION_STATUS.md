@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-JRP-STATUS-0002  
 **Version:** 0.2.0  
-**Status:** IMPLEMENTATION CONSOLIDATED; CI RESULT PENDING  
+**Status:** IMPLEMENTATION CONSOLIDATED; EXACT-COMMIT CI PASS; REVIEW FINDINGS OPEN  
 **Updated:** 2026-12-19
 
 ## Consolidation scope
@@ -40,7 +40,7 @@ Included:
 | JSON Schema contracts | PASS (initial CI revision) | Focused workflow step 10 succeeded on the initial consolidated revision |
 | ChatGPT skill source | IMPORTED / REVIEW PENDING | Static skill and manifest files transferred; live session acceptance NOT RUN |
 | Optional dependency | CONFIGURED / POLICY FIX COMMITTED | Added `realityprobe-mcp` to `pyproject.toml` and `config/offline/dependency-policy.json` after CI exposed a policy mismatch |
-| Focused CI steps | PASS (initial CI revision) | MCP import, schema checks, CLI tests and MCP tests all succeeded in workflow run `50444926725` |
+| Focused CI steps | PASS | Exact latest-commit workflow run `50445173366`; steps 9–12 succeeded |
 | Termux device validation | NOT RUN | No command executed on user's Android device |
 | Security review | NOT RUN | Threat model is documentation, not independent review |
 | Canonical evidence promotion | NOT IMPLEMENTED | Explicitly outside MVP; canonical EKTA schemas remain authoritative |
@@ -48,12 +48,18 @@ Included:
 
 ## CI findings and corrective action
 
-Workflow run `50444926725` completed the focused RealityProbe steps successfully: MCP adapter import, four schema meta-validation checks, CLI unit tests and MCP contract tests. The full repository unittest step then ran 679 tests and failed one existing offline-readiness assertion because the new optional `realityprobe-mcp` dependency group had not yet been added to `config/offline/dependency-policy.json`. The policy inventory was corrected in commit `fc5b7a9207b12a2b1ced6707df8692bbf02e1bb5`. Two additional MCP symlink-parent regression tests were added afterward. A separate workflow run `50445029045` was observed pending for an earlier revision, before the dependency-policy correction. No post-correction CI result was retrieved for the latest branch revision; therefore the full repository suite remains NOT VERIFIED.
+Workflow run `50444926725` completed the focused RealityProbe steps successfully: MCP adapter import, four schema meta-validation checks, CLI unit tests and MCP contract tests. The full repository unittest step then ran 679 tests and failed one existing offline-readiness assertion because the new optional `realityprobe-mcp` dependency group had not yet been added to `config/offline/dependency-policy.json`. The policy inventory was corrected in commit `fc5b7a9207b12a2b1ced6707df8692bbf02e1bb5`. Two additional MCP symlink-parent regression tests were added afterward. A separate workflow run `50445029045` was observed pending for an earlier revision, before the dependency-policy correction. A new push-triggered workflow run for exact branch head `81a6169aafe1b5dc4b0bc617480357c7e6c29887` completed successfully as run `50445173366` (run number 6701). Its sole job `docs-and-runtime` completed with conclusion `success`. RealityProbe steps 9–12 all succeeded; repository unit/runtime tests (step 41) and pytest integration/adapter tests (step 42) also succeeded. The earlier failure is therefore corrected and retested on the exact latest commit. The cancelled run `50445077033` for `fc5b7a9` is historical and does not supersede this successful run.
+
+## Static review findings
+
+A post-CI source review identified one contract gap that is not covered by the current CI assertions: `mcp_server.assess_claim_file()` adds a top-level `adapter` object to the CLI report, while `schemas/realityprobe-report.schema.json` currently sets `additionalProperties: false` and does not declare `adapter`. Consequently, an MCP-produced report may fail the report schema even though the current workflow validates schema syntax rather than validating a produced MCP report against that schema. This is OPEN / NOT YET CORRECTED. Add an explicit adapter schema property and a report-instance contract test before treating report-schema conformance as PASS.
+
+The path guard rejects symlink components before resolving both explicit paths, and the MCP regression tests cover symlinked claim files, claim parents, and target parents. A residual time-of-check/time-of-use race remains possible if an attacker can mutate path components concurrently; the current implementation is a bounded local helper, not a hardened filesystem sandbox. This limitation must remain explicit until descriptor-relative operations or equivalent race-resistant handling are implemented and tested.
 
 ## Release gates
 
 Do not mark RealityProbe production-ready until:
-1. exact-commit CI passes;
+1. exact-commit CI passes (PASS on `81a6169`; preserve for every subsequent change);
 2. CLI, MCP and schema tests pass on a clean checkout;
 3. path confinement, symlink, large-file and Git repository edge cases are covered;
 4. MCP transport is confirmed local stdio only in the intended host;
