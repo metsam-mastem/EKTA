@@ -19,7 +19,13 @@ The service binds only to `127.0.0.1:8765`. Open `http://127.0.0.1:8765/` to loa
 - `POST /api/search`: JSON `{"query":"embedded firmware","limit":10}`; returns only records indexed with `visibility=PUBLIC`.
 - All other routes, including write routes, are unavailable.
 
-The index can be provisioned by importing `initialize_public_index` from `server/local_api.py` and passing explicitly public document records. Reclassifying a record as private removes it from both the table and FTS index.
+The index can be provisioned from a JSON array (or `{"documents":[...]}`) containing explicitly public document records:
+
+```bash
+python server/index_public.py --db .miv/data/public-index.sqlite3 --input public-documents.json
+```
+
+The importer enforces a 10 MiB input limit. Only records marked `visibility: "PUBLIC"` are indexed; reclassifying a record as private removes it from both the table and FTS index.
 
 ## Security boundary
 
