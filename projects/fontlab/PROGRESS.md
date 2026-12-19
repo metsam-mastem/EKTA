@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-19  
 **Work branch:** feature/fontlab-full-stack-2026-12-19-v2  
 **Foundation:** PR #316 and PR #317 merged  
-**Current work:** Full-stack local-first pipeline; latest branch CI pending
+**Current work:** Full-stack local-first pipeline; latest branch CI failed; fixes in progress
 
 | Work item | State | Evidence / next action |
 |---|---|---|
@@ -26,10 +26,9 @@
 
 ## CI evidence
 
-Latest branch head at the time of this update has GitHub Actions run:
-https://github.com/metsam-mastem/EKTA/actions/runs/50438311250
+Latest completed head validation run: https://github.com/metsam-mastem/EKTA/actions/runs/50438522487
 
-The run is queued. No results are claimed yet. Earlier completed runs for intermediate commits were cancelled when later commits superseded them. Wait for the latest head run and fix failures before changing implementation status to VALIDATED.
+The run failed for two confirmed reasons: (1) `cli.py` has an unterminated string literal in the inventory `--output` writer; (2) `freetype-py==2.5.1` conflicts with FontBakery 1.1.0, which requires `freetype-py<2.4.0`. The fixes are being applied in this branch. No tests beyond the failed early steps can be considered passed.
 
 ## Operating boundary
 
@@ -37,7 +36,7 @@ No third-party font corpus was downloaded or redistributed. Source acquisition i
 
 ## Next actions
 
-1. Wait for the latest head CI matrix and engine-tool integration job; fix all failures.
+1. Fix the confirmed CLI syntax error and FontBakery/FreeType dependency conflict, then rerun the full CI matrix.
 2. Add real multilingual font fixtures with explicit redistribution rights; the current tiny UFO fixture is only a build smoke fixture and does not provide Persian glyph coverage.
 3. Validate source fetch against a pinned upstream archive and record its actual digest.
 4. Add full script-run segmentation and UAX #9 behavior through maintained shaping/layout engines rather than claiming the heuristic audit is a full bidi engine.
