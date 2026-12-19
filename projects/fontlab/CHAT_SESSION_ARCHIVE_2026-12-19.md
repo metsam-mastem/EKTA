@@ -23,7 +23,7 @@ The user requested complete design and development of:
 - execution engines and adapters;
 - database and local interface;
 - implementation plan and tests;
-- transfer of all accessible knowledge and discussion into EKTA;
+- transfer of all accessible knowledge and discussion from the chat into EKTA;
 - completion sufficient to continue the project without depending on this chat.
 
 ## Technical decisions preserved
@@ -78,18 +78,21 @@ The initial implementation did not include full source acquisition, font authori
 
 ## Follow-up request and actions
 
-The user asked to continue, archive all accessible knowledge and content from this chat in EKTA, and make the project independent of the chat.
+The user asked to archive all accessible knowledge and content from this chat in EKTA and make the project independent of chat history.
 
 The follow-up work:
-- created a new branch from current `main`;
+- created a branch from current `main`;
 - added continuity, archive, autonomy, completion and test documents;
 - hardened the CLI for single-file scans, clearer path errors, metadata parser failures and guaranteed font closure;
 - added SQLite fields for metadata state, parser errors and variable axes, with additive migration;
-- expanded tests and configured CI to install FontTools;
-- opened PR #317: https://github.com/metsam-mastem/EKTA/pull/317.
+- created `sources.lock.json` with 15 candidate upstreams and implemented `sources validate`;
+- added duplicate-ID, HTTPS URL, license-state and license-evidence validation;
+- added file-size guard for optional metadata parsing and tests for malformed manifests;
+- configured a CI matrix for Ubuntu, Windows and macOS with Python 3.11 and 3.12;
+- updated PR #317: https://github.com/metsam-mastem/EKTA/pull/317.
 
-The PR remains draft. GitHub Actions lookup returned no workflow runs for the latest commit and no combined status checks. The code is therefore not marked validated.
+PR #317 remains draft. GitHub Actions lookup for latest commit `bed351b0e793a853439d49e436c04722c241b968` returned no workflow runs and no combined status checks. The code is therefore not marked validated.
 
-## Repository handoff requirement
+## Current product boundary
 
-Future work must update the progress ledger and distinguish implemented from validated. A feature is complete only when code, tests, documentation, operational instructions and evidence are present. Unavailable transcript content must not be fabricated.
+The branch implements local inventory, hashing, optional metadata, SQLite persistence, source manifest validation and continuity documents. Source entries remain unpinned and unreviewed. No upstream repository or font corpus was downloaded. Engine adapters, full multiscript QA, GUI/API, portable offline bundle and production Vazir Next artifacts remain unimplemented.
