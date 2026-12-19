@@ -17,7 +17,7 @@ fonts = ["fonttools>=4.60"]
 build = ["fontmake==3.12.2"]
 qa = ["fontbakery==1.1.0"]
 shaping = ["uharfbuzz==0.57.0"]
-rendering = ["freetype-py==2.5.1"]
+rendering = ["freetype-py==2.3.0"]
 dev = ["pytest>=8"]
 
 [project.scripts]
