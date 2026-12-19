@@ -19,7 +19,10 @@ The bridge grants a remote MCP client controlled access to files readable or wri
 - Exact Origin allowlist for browser-originated requests; remote origins must be configured explicitly with `JARYAN_ALLOWED_ORIGINS`.
 - No arbitrary command execution.
 - Text read and upload size limits.
-- Explicit confirmation for deletion.
+- All mutations require a 90-second, single-use approval ticket bound to the exact operation and canonical path(s).
+- Approval tickets are issued only by an authenticated request carrying an exact allowlisted browser Origin; MCP clients cannot mint tickets directly.
+- The ticket is consumed atomically under a process lock and cannot be replayed or reused for another operation/path.
+- The legacy deletion `confirm` boolean is not authorization.
 - No token, file content or private path in logs.
 - Do not share the tunnel URL and token together in public channels.
 
@@ -29,7 +32,7 @@ Expose only the directories needed for the task. Avoid granting access to applic
 
 ## Residual risks
 
-A compromised MCP client or leaked token can read and modify files inside the allowlist. Termux runs with the Android permissions granted to it; this bridge is not a sandbox against compromise of the Termux process itself. Cloudflare Quick Tunnel URLs are temporary and public-facing, so authentication must remain enabled.
+A compromised MCP client or leaked token can read files inside the allowlist. It cannot directly authorize mutations without a valid dashboard-issued ticket; a user-approved ticket is short-lived and scoped. Compromise of the dashboard origin, browser session, Termux process or local host remains within the threat model. Termux runs with the Android permissions granted to it; this bridge is not a sandbox against compromise of the Termux process itself. Cloudflare Quick Tunnel URLs are temporary and public-facing, so authentication must remain enabled.
 
 ## Revocation
 
