@@ -32,6 +32,7 @@ EKTA remains the canonical knowledge repository. RealityProbe's product identity
 - [Security and trust model](06_SECURITY_MODEL.md)
 - [Historical decision and provenance record](07_HISTORY_AND_PROVENANCE.md)
 - [Implementation and validation status](08_IMPLEMENTATION_STATUS.md)
+- [EKTA traceability integration contract](09_EKTA_TRACEABILITY_INTEGRATION.md)
 - [Source register](SOURCE_REGISTER.md)
 - [Reference MVP](../../tools/realityprobe/README.md)
 
