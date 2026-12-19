@@ -16,8 +16,8 @@ Timestamp: 2026-12-19 (live GitHub read)
 
 | PR | Latest head / result | State | Next gate |
 |---|---|---|---|
-| EKTA #322 | `5d02f34d55652ea49c196cc619698db6956f4991`; smoke PASS, docs/runtime IN_PROGRESS | Draft | Wait for all checks; review; owner decides ready/merge |
-| EKTA #321 | `1e8dc334e439191ec7a271f36b4fb9975aab9ab5`; docs/runtime PASS, provisioning/static validation IN_PROGRESS | Open, ready | Wait for exact-head validation; review |
+| EKTA #322 | `068c754c46a402ff35ef41ba74de031abccac277`; smoke PASS, docs/runtime IN_PROGRESS | Draft | Wait for all checks; review; owner decides ready/merge |
+| EKTA #321 | `1e8dc334e439191ec7a271f36b4fb9975aab9ab5`; docs/runtime PASS, provisioning/static validation FAIL (9 OSV advisories, including 1 CRITICAL) | Open, ready | Resolve 9 OSV findings; regenerate lock/verification metadata; rerun exact-head security gate |
 | EKTA #318 | all 5 observed checks PASS | Draft | Review content; owner decides ready/merge |
 | EKTA #317 | all 4 observed checks PASS | Draft | Review content; owner decides ready/merge |
 | Project-Harvester- #19 | 2 checks PASS | Open | Dependency compatibility review |
@@ -73,3 +73,10 @@ The selected target is one central Organization. The connected account's organiz
 - CI validation workflow committed: yes
 - Main branch protection: NOT ENABLED
 - Organization: NOT CREATED
+
+
+## Follow-up finding — EMEW PR #321
+
+The provisioning job later completed and failed at the OSV zero-finding gate. It reported nine unique advisories: one Critical (Bouncy Castle), three High (Guava, jose4j, Bouncy Castle, JDOM — four high/critical-class entries including a second Bouncy Castle advisory), and five Moderate-class findings. The exact nine advisory IDs and versions are recorded in a review comment on [PR #321](https://github.com/metsam-mastem/EKTA/pull/321). A CI artifact containing lockfiles, reports and SBOM evidence was uploaded as artifact 17285717023.
+
+A review comment was posted requesting dependency-path tracing, compatible upgrades, regenerated lock/verification metadata and a fresh exact-head scan. The PR must not merge while the zero-finding gate fails. This is a real security blocker, not a tooling-only failure.
