@@ -36,12 +36,24 @@ def create_handler(root: Path) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/api/inventory":
                 query = parse_qs(parsed.query)
                 relative = query.get("path", ["."])[0]
-                candidate = (workspace / relative).resolve()
+                raw = Path(relative)
+                if raw.is_absolute() or any(part == ".." for part in raw.parts):
+                    self._json(400, {"ok": False, "error": "absolute paths and parent traversal are refused"})
+                    return
+                candidate = workspace
+                for part in raw.parts:
+                    if part in {"", "."}:
+                        continue
+                    candidate = candidate / part
+                    if candidate.is_symlink():
+                        self._json(404, {"ok": False, "error": "symlink traversal is refused"})
+                        return
+                candidate = candidate.resolve()
                 if candidate != workspace and workspace not in candidate.parents:
                     self._json(400, {"ok": False, "error": "path escapes configured workspace"})
                     return
-                if candidate.is_symlink() or not candidate.exists():
-                    self._json(404, {"ok": False, "error": "path not found or symlink refused"})
+                if not candidate.exists():
+                    self._json(404, {"ok": False, "error": "path not found"})
                     return
                 try:
                     records = inventory(candidate)
