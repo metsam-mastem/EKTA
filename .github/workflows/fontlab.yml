@@ -65,3 +65,9 @@ jobs:
         run: ekta-fontlab build --help
       - name: Verify FontLab QA command
         run: ekta-fontlab qa --help
+      - name: Build original UFO integration fixture
+        run: ekta-fontlab build tests/fixtures/minimal.ufo --output-dir ./var/fixture-build --format ttf
+      - name: Inventory built font and verify family metadata
+        run: |
+          ekta-fontlab inventory ./var/fixture-build --output ./var/fixture-inventory.json
+          python -c "import json; d=json.load(open('./var/fixture-inventory.json', encoding='utf-8')); assert d['count'] >= 1; assert any(r.get('family') == 'EKTA Fixture' for r in d['records']); print('UFO build and metadata verification passed')"
