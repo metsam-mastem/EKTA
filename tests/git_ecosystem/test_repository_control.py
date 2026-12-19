@@ -3,11 +3,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.git_ecosystem.repository_control import (
-    ControlError,
-    parse_full_name,
-    validate_backup_report,
-)
+import importlib.util
+
+ROOT = Path(__file__).resolve().parents[2]
+MODULE_PATH = ROOT / "tools" / "git-ecosystem" / "repository_control.py"
+SPEC = importlib.util.spec_from_file_location("repository_control", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(MODULE)
+ControlError = MODULE.ControlError
+parse_full_name = MODULE.parse_full_name
+validate_backup_report = MODULE.validate_backup_report
 
 
 class RepositoryNameTests(unittest.TestCase):
