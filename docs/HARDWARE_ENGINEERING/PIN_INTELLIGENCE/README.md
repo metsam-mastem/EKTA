@@ -31,11 +31,17 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 
 ## Documents
 - [Architecture](ARCHITECTURE.md)
+- [PCB design strategy](PCB_DESIGN.md)
+- [Interface intelligence and USB roadmap](INTERFACE_INTELLIGENCE.md)
+- [Pin DNA model](PIN_DNA.md)
+- [Value and use cases](VALUE_AND_USE_CASES.md)
 - [Electrical safety](SAFETY.md)
 - [BOM](BOM.md)
 - [Wiring](WIRING.md)
 - [EPCP](EPCP.md)
 - [Pin profile schema](PIN_PROFILE.schema.json)
+- [Illustrative pin profile](examples/pin-profile.example.json)
+- [Contract tests](tests/README.md)
 - [Roadmap](ROADMAP.md)
 - [Sources](SOURCE_REGISTER.md)
 - [RP2040 firmware](firmware/rp2040/main.py)
@@ -48,6 +54,8 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 | Architecture and contracts | IMPLEMENTED (documentation) |
 | BOM and wiring | PROPOSED |
 | RP2040/AVR/host starter code | IMPLEMENTED (source only) |
+| Browser UI and optional desktop shell | IMPLEMENTED (prototype source) |
+| CI workflow and contract smoke tests | ADDED; execution status pending |
 | Firmware compile | NOT RUN |
 | PCB schematic/layout/Gerbers | NOT CREATED |
 | Physical assembly and measurements | NOT RUN |
