@@ -243,3 +243,8 @@ The proposed HAWK-300 workshop project is indexed under [HES Workshop Equipment]
 ## Physical Intelligence — Visual Discovery & Reverse Engineering
 
 The cross-domain physical-product discovery workflow is indexed at [EKTA Physical Intelligence](../PHYSICAL_INTELLIGENCE/README.md). It orchestrates visual observations, marking/OCR alternatives, parallel search lanes, candidate evidence and abstention while reusing EID for canonical electronics identity and HES for engineering validation. The first local-first query-planning prototype is dependency-free; OCR, image search, image embeddings, PCB reconstruction and network adapters remain staged and are not claimed as implemented.
+
+
+## Comprehensive Hardware, Electronics & Workflow Atlas
+
+The consolidated topic and workflow index is available in [Hardware, Electronics & Circuit Engineering Atlas](HARDWARE_ELECTRONICS_WORKFLOW_ATLAS.md). It catalogs hardware system classes, engineering foundations, component families, circuit families, PCB engineering, embedded systems, interfaces, power systems, mechanical/thermal integration, laboratory equipment, simulation, manufacturing, verification, software toolchains, standards topics and 26 hardware lifecycle workflows. This is a documentation and navigation index; specialist ownership remains with HES, EDPA, EID, Semiconductor Atlas, PESA, BAIE, UEIL and the Robotics Manufacturing Factory. No exhaustive research, software installation, physical build or hardware validation is implied.
