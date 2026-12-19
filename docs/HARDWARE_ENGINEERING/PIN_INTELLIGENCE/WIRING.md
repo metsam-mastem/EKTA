@@ -1,5 +1,7 @@
 # EPF-01A Wiring and Pin Map
 
+**Controller update:** the final target is bare RP2040 QFN-56 on EPF-Core A, not a Pico module. The GPIO names remain the same; the board-specific physical pin numbering is defined in [BARE_CHIP_DESIGN.md](BARE_CHIP_DESIGN.md). The earlier Pico-header wording below applies only to a temporary dev-board bring-up fixture.
+
 **Status:** PROPOSED — verify exact board revision before wiring. Known low-voltage fixture only.
 
 ## RP2040 / Pico-class fixture
