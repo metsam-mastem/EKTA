@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 VALIDATOR = ROOT / "tools" / "validate_sheed_forge_manifest.py"
 MANIFEST = ROOT / "projects" / "sheed-forge" / "manifests" / "sample-parametric-box.json"
 
