@@ -15,7 +15,7 @@ Meysam Identity Vault evolves the Meysam Heydari portfolio from a static present
 
 ## Project map
 - `app/`: lightweight static owner-console prototype (no real authentication configured).
-- `docs/`: philosophy, architecture, data model, security, roadmap, QA, decisions and research sources.
+- `docs/`: philosophy, architecture, data model, security, device baseline, roadmap, QA, decisions and research sources.
 - `schemas/`: JSON Schema contracts.
 - `web-v2/`: portfolio integration notes; production website source remains separately packaged until reviewed.
 - `legacy/`: reserved for preserved original source snapshots; never overwrite without provenance.
@@ -34,4 +34,4 @@ Open http://localhost:8080. Run the dependency-free source checks from the proje
 - BLOCKED: external configuration or user action is required.
 - PROPOSED: design only.
 
-See [Roadmap](docs/ROADMAP.md) and [QA ledger](docs/QA.md).
+See [Device Baseline](docs/DEVICE-BASELINE.md), [Roadmap](docs/ROADMAP.md) and [QA ledger](docs/QA.md).
