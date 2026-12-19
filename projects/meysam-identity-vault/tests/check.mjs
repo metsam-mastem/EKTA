@@ -6,6 +6,7 @@ import { createWorkflowEngine } from '../engine/core/workflow-engine.js';
 import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
 import { classifyDevice, getExecutionBudget, canRunLocalModel, DEVICE_TIER } from '../engine/core/device-policy.js';
 import { detectRuntimeCapabilities } from '../engine/adapters/runtime-capabilities.js';
+import { searchProfiles, buildPublicDirectoryRecord } from '../engine/social/directory.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
@@ -13,8 +14,11 @@ const must=[
   'docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
-  'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/THIRD-PARTY-NOTICES.md',
-  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/social-profile.schema.json','network/manifest.webmanifest','schemas/THIRD-PARTY-NOTICES.md','schemas/social-profile.schema.json',
+  'docs/PROFESSIONAL-NETWORK.md','docs/SOCIAL-SOURCES.md','docs/NETWORK-IMPLEMENTATION-STATUS.md','docs/PROJECT-STATUS.md','docs/BACKUP-RESTORE.md',
+  'network/index.html','network/network.js','network/network.css','network/manifest.webmanifest','network/icon.svg','miv-sw.js',
+  'engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs',
+  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','network/network.js','miv-sw.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -103,5 +107,20 @@ try { await pending; throw new Error('Cancelled workflow unexpectedly succeeded'
 catch(error) { if(error.message==='Cancelled workflow unexpectedly succeeded') throw error; }
 if(!cancelEvents.some(event=>event.type==='job.cancelled'))
   throw new Error('Cancellation event was not emitted');
+
+
+const directory = [
+  { id: 'miv:person-001', handle: 'meysam.dev', displayName: 'Meysam', headline: 'Systems Engineer', skills: ['Embedded', 'AI'], visibility: 'public' },
+  { id: 'miv:person-002', handle: 'private.user', displayName: 'Private User', visibility: 'private' }
+];
+if (searchProfiles(directory, 'miv:person-001')[0]?.handle !== 'meysam.dev') throw new Error('Exact MIV ID search failed');
+if (searchProfiles(directory, '@meysam')[0]?.id !== 'miv:person-001') throw new Error('Handle search failed');
+if (searchProfiles(directory, 'private.user').length !== 0) throw new Error('Private profile leaked into public directory');
+const publicProjection = buildPublicDirectoryRecord({ ...directory[0], email: 'secret@example.invalid', phone: '+000000000' });
+if ('email' in publicProjection || 'phone' in publicProjection) throw new Error('Private contact data leaked into public projection');
+for (const testFile of ['engine/social/directory.test.mjs','engine/social/relationships.test.mjs','engine/social/backup.test.mjs']) {
+  const socialTest = spawnSync(process.execPath, [join(root, testFile)], { encoding: 'utf8' });
+  if (socialTest.status !== 0) throw new Error(testFile + ' failed: ' + socialTest.stderr);
+}
 
 console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution, journal persistence, device policy and progress events');
