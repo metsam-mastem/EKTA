@@ -3,6 +3,7 @@
 **Document ID:** EKTA-RI-GI-0001  
 **Canonical service:** [https://gitingest.com/](https://gitingest.com/)  
 **Documentation/API reference:** [https://gitingest.com/docs](https://gitingest.com/docs)  
+**AI-agent integration guide:** [https://gitingest.com/llms.txt](https://gitingest.com/llms.txt)  
 **Open-source implementation:** [coderamp-labs/gitingest](https://github.com/coderamp-labs/gitingest)  
 **License observed in upstream repository:** MIT  
 **Status:** RESEARCHED — integration guidance; live service execution NOT RUN.
@@ -34,6 +35,18 @@ gitingest https://github.com/metsam-mastem/EKTA/tree/main/docs/REPOSITORY_INTELL
 ```
 
 Private repositories require a GitHub token. Prefer a short-lived, least-privilege token supplied through a protected environment variable or approved secret manager. Never place a real token in shell history, source files, process logs or generated digests.
+
+### CLI controls for automation
+
+The current agent guide documents:
+- `-i / --include-pattern`: include matching files;
+- `-e / --exclude-pattern`: exclude matching files;
+- `-s / --max-size`: per-file size ceiling in bytes;
+- `-b / --branch`: choose a branch;
+- `-t / --token`: private-repository token;
+- `-o / --output`: output path or `-` for stdout.
+
+The web UI is intended for human interaction. For repeatable agent, CI or batch workflows, use the CLI or Python package rather than browser automation.
 
 ### Python API
 
@@ -141,6 +154,7 @@ Do not treat the local generator's output as an exact replica of GitIngest's for
 
 - [GitIngest official site](https://gitingest.com/)
 - [GitIngest API documentation](https://gitingest.com/docs)
+- [GitIngest AI-agent integration guide](https://gitingest.com/llms.txt)
 - [Upstream README](https://github.com/coderamp-labs/gitingest)
 - [Upstream ingestion entrypoint](https://github.com/coderamp-labs/gitingest/blob/main/src/gitingest/entrypoint.py)
 - [Upstream MIT license](https://github.com/coderamp-labs/gitingest/blob/main/LICENSE)
