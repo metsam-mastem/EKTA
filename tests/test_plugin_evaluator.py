@@ -1,0 +1,108 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runtime"))
+
+from ekta_runtime.plugin_evaluator import PluginEvaluationError, evaluate_plugin_registry
+
+
+class PluginEvaluatorTests(unittest.TestCase):
+    def _fixture(self, root: Path, plugins, policy=None):
+        (root / "orchestration").mkdir(parents=True)
+        (root / "schemas").mkdir()
+        schema = json.loads((ROOT / "schemas" / "plugin-manifest.schema.json").read_text(encoding="utf-8"))
+        (root / "schemas" / "plugin-manifest.schema.json").write_text(json.dumps(schema), encoding="utf-8")
+        (root / "orchestration" / "plugins.yml").write_text(yaml.safe_dump({
+            "policy": policy or {
+                "execution_default": "deny",
+                "dynamic_code_loading": False,
+                "require_explicit_capability_grants": True,
+            },
+            "plugins": plugins,
+        }), encoding="utf-8")
+
+    def _manifest(self, plugin_id="test.reader", **overrides):
+        manifest = {
+            "plugin_id": plugin_id,
+            "version": "0.1.0",
+            "name": "Test Reader",
+            "kind": "service",
+            "status": "available",
+            "license": "Internal test fixture",
+            "capabilities": ["INSPECT"],
+            "permissions": [],
+            "dependencies": [],
+            "execution_mode": "metadata_only",
+        }
+        manifest.update(overrides)
+        return manifest
+
+    def test_repository_registry_passes_static_checks_and_never_executes(self):
+        report = evaluate_plugin_registry(ROOT)
+        self.assertEqual(report["status"], "PASS")
+        self.assertFalse(report["execution_enabled"])
+        self.assertEqual(report["mode"], "static_non_executing")
+        self.assertEqual(report["checks"]["runtime_execution"], "NOT RUN")
+        self.assertEqual(report["checks"]["external_evidence_verification"], "NOT RUN")
+
+    def test_missing_dependency_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest(dependencies=["missing.plugin"])])
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("dependency_missing", {item["code"] for item in report["findings"]})
+
+    def test_dependency_cycle_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [
+                self._manifest("test.alpha", dependencies=["test.beta"]),
+                self._manifest("test.beta", dependencies=["test.alpha"]),
+            ])
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("dependency_cycle", {item["code"] for item in report["findings"]})
+
+    def test_unsafe_policy_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest()], policy={
+                "execution_default": "allow",
+                "dynamic_code_loading": True,
+                "require_explicit_capability_grants": False,
+            })
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("unsafe_registry_policy", {item["code"] for item in report["findings"]})
+
+    def test_schema_reference_path_traversal_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest(input_schemas=["../outside.json"])])
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("unsafe_schema_reference", {item["code"] for item in report["findings"]})
+
+    def test_available_manual_handoff_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._fixture(root, [self._manifest(execution_mode="manual_handoff")])
+            report = evaluate_plugin_registry(root)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertIn("availability_execution_mismatch", {item["code"] for item in report["findings"]})
+
+    def test_missing_registry_raises_typed_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(PluginEvaluationError):
+                evaluate_plugin_registry(Path(directory))
+
+
+if __name__ == "__main__":
+    unittest.main()
