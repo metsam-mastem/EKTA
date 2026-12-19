@@ -7,9 +7,12 @@ on:
       - "docs/EKTA_GIT_ECOSYSTEM/**"
       - ".github/workflows/ekta-git-ecosystem.yml"
   push:
-    branches: [main]
+    branches:
+      - main
+      - "feat/git-ecosystem-repository-control-v0.1"
     paths:
       - "tools/git-ecosystem/**"
+      - "tests/git_ecosystem/**"
       - "docs/EKTA_GIT_ECOSYSTEM/**"
       - ".github/workflows/ekta-git-ecosystem.yml"
 permissions:
