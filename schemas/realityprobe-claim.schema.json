@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/realityprobe-claim.schema.json",
-  "title": "RealityProbe Claim Manifest",
+  "title": "RealityProbe Assessment Request",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -87,6 +87,12 @@
     "created_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "claim_ref": {
+      "type": "string",
+      "description": "Optional reference to an existing canonical EKTA claim ID; no new canonical ID is allocated by this request."
     }
-  }
+  },
+  "description": "Run-scoped request envelope. This is not a canonical EKTA claim record; canonical claims use schemas/claim.schema.json and docs/TRACEABILITY_MODEL.md.",
+  "$comment": "claim_id is local to this assessment request. Use claim_ref to reference an existing canonical EKTA claim where available. Do not mint EKTA-CLM IDs without the repository namespace allocation gate."
 }
