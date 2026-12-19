@@ -137,6 +137,13 @@ areas:
     paths: ["docs/UCM/", "schemas/ucm/", "docs/UCM/reference/"]
     role: "Universal memory envelope, source-preserving canonicalization, provenance/versioning contracts and interchange; planned runtime adapters integrate with existing EKTA services."
     authority: "UCM memory representation and transformation contracts; subordinate to existing EKTA taxonomy, graph, search, evidence, Knowledge Intelligence and governance owners. Documentation/schema foundation only; runtime NOT IMPLEMENTED."
+
+  - id: "poetic-engineering"
+    paths: ["docs/POETIC_ENGINEERING/", "tools/poetic_engineering/", "tests/poetic_engineering/", "examples/poetic_engineering/"]
+    role: "Creator-aware, evidence-first cross-domain mappings between engineering knowledge and literary/artistic works; owns method, mapping records, evaluator and experiments."
+    authority: "Specialist bridge only; reuses canonical EKTA concepts, source/evidence identities, taxonomy, Ganjoor integration, language systems and semantic integration. Does not own a duplicate corpus, global ontology or graph store."
+    status: "DOCUMENTED; deterministic evaluator prototype added; semantic discovery and production runtime NOT IMPLEMENTED."
+
 integration_rules:
   - "No existing path is moved or renamed by this map."
   - "Stable IDs and taxonomy values are immutable; changes require a reviewed migration."
@@ -191,9 +198,3 @@ graph_coverage:
 #   paths: ["docs/ANDROID_FORGE/", "schemas/android-forge-project.schema.json"]
 #   role: "Local-first multi-engine Android application factory specification, engine adapter contract, project manifest and V0.1 execution plan."
 #   authority: "Documentation/schema foundation only; executable implementation is not yet present."
-
-  - id: "poetic-engineering"
-    paths: ["docs/POETIC_ENGINEERING/", "tools/poetic_engineering/", "tests/poetic_engineering/", "examples/poetic_engineering/"]
-    role: "Creator-aware, evidence-first cross-domain mappings between engineering knowledge and literary/artistic works; owns method, mapping records, evaluator and experiments."
-    authority: "Specialist bridge only; reuses canonical EKTA concepts, source/evidence identities, taxonomy, Ganjoor integration, language systems and semantic integration. Does not own a duplicate corpus, global ontology or graph store."
-    status: "DOCUMENTED; deterministic evaluator prototype added; semantic discovery and production runtime NOT IMPLEMENTED."
