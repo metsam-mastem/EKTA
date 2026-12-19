@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-OWNER_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37})$")
+OWNER_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 
 
@@ -35,6 +35,8 @@ def validate_backup_report(path: Path, repository: str) -> dict[str, Any]:
         report = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ControlError(f"Cannot read backup verification report: {exc}") from exc
+    if not isinstance(report, dict):
+        raise ControlError("Backup verification report must be a JSON object.")
     required = {
         "repository": repository,
         "backup_status": "verified",
@@ -78,10 +80,11 @@ def run_gh(args: list[str], *, capture: bool = True) -> str:
     return result.stdout.strip() if capture else ""
 
 
-def list_repositories(owner: str) -> Any:
+def list_repositories(owner: str, organization: bool = False) -> Any:
     if not OWNER_RE.fullmatch(owner):
         raise ControlError("Invalid owner login.")
-    raw = run_gh(["--paginate", "--slurp", f"/users/{owner}/repos?per_page=100&type=all"])
+    endpoint = f"/orgs/{owner}/repos?per_page=100&type=all" if organization else f"/users/{owner}/repos?per_page=100&type=all"
+    raw = run_gh(["--paginate", "--slurp", endpoint])
     try:
         pages = json.loads(raw)
     except json.JSONDecodeError as exc:
@@ -146,6 +149,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     listing = sub.add_parser("list", help="List repositories for an owner")
     listing.add_argument("--owner", default="metsam-mastem")
+    listing.add_argument("--organization", action="store_true", help="List repositories owned by an organization")
 
     inspect = sub.add_parser("inspect", help="Read repository metadata")
     inspect.add_argument("repository")
@@ -173,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "list":
-            print(json.dumps(list_repositories(args.owner), indent=2))
+            print(json.dumps(list_repositories(args.owner, args.organization), indent=2))
         elif args.command == "inspect":
             print(json.dumps(inspect_repository(args.repository), indent=2))
         elif args.command == "create":
