@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jaryan-realityprobe",
+  "version": "0.1.1",
+  "description": "An evidence-first verification skill that separates claims, checks, evidence, verdicts and evidence debt using EKTA-compatible semantics.",
+  "author": {"name": "JARYAN"},
+  "license": "MIT",
+  "keywords": ["verification", "evidence", "falsification", "audit", "engineering", "debugging"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "JARYAN RealityProbe",
+        "shortDescription": "Probe claims against evidence; expose what is not proven.",
+        "longDescription": "Converts technical and operational claims into scoped propositions, maps them to acceptance criteria, evaluates available evidence, preserves contradictions, assigns claim verdicts and canonical Evidence Debt, and recommends the smallest decisive probe. Read-only by design.",
+        "developerName": "JARYAN",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "defaultPrompt": [
+          "RealityProbe this project report. Separate claim verdicts from check statuses and map every completion claim to evidence.",
+          "Assess this release claim using explicit acceptance criteria. Identify missing or contradictory evidence and the smallest decisive probe.",
+          "Audit this plan for evidence debt, unsupported assumptions and scope gaps. Do not claim tests ran unless execution evidence is present."
+        ]
+      }
+    }
+  }
+}

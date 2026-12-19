@@ -22,3 +22,5 @@ ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL ca
 - [CPL — Creative Product Lab](creative-product-lab/README.md): service-first development of low-capital products combining craft, papier-mâché, electronics, embedded software and smart automation. Documentation baseline only; prototypes, customer validation and commercial evidence remain NOT RUN.
 
 - [JARYAN Workstation](jaryan-workstation/README.md): Local-first engineering workstation delivered through shared contracts across Web, Android, Linux Runtime and a parallel OS track. MVP foundation includes a loopback-only workspace API and Web console; Android packaging, process/container/MCP adapters and OS deployment remain planned or blocked.
+
+- [JARYAN RealityProbe](../docs/JARYAN_REALITYPROBE/README.md): Evidence-first verification contracts and local read-only CLI, with a private ChatGPT skill interface. v0.1.0 local reference source is present on the feature branch; ChatGPT plugin v0.1.1 updated privately; live plugin acceptance and full repository test suite remain NOT RUN.

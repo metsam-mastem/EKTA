@@ -32,8 +32,10 @@ EKTA remains the canonical knowledge repository. RealityProbe's product identity
 - [Security and trust model](06_SECURITY_MODEL.md)
 - [Historical decision and provenance record](07_HISTORY_AND_PROVENANCE.md)
 - [Implementation and validation status](08_IMPLEMENTATION_STATUS.md)
+- [ChatGPT Skill Integration](09_CHATGPT_PLUGIN_INTEGRATION.md)
 - [Source register](SOURCE_REGISTER.md)
 - [Reference MVP](../../tools/realityprobe/README.md)
+- [ChatGPT plugin source](../../integrations/chatgpt/realityprobe/README.md)
 
 ## Core workflow
 
