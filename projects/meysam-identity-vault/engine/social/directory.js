@@ -1,4 +1,4 @@
-const HANDLE_RE = /^[a-z0-9](?:[a-z0-9._-]{1,28}[a-z0-9])?$/;
+const HANDLE_RE = /^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/;
 const ID_RE = /^miv:[a-z0-9][a-z0-9._:-]{2,127}$/i;
 
 export function normalizeSearchText(value = "") {
