@@ -37,7 +37,12 @@ $("#evidence-form").addEventListener("submit", async event => {
  const evidence = { id: "MIV-EVD-" + crypto.randomUUID(), evidence_type: $("#evidence-type").value, status: $("#evidence-status").value, subject_ids: [claim.id], source_revision: $("#evidence-revision").value.toLowerCase(), method: $("#evidence-method").value.trim(), environment: $("#evidence-environment").value.trim(), observed_at: new Date().toISOString(), ...($("#evidence-reviewer").value.trim() ? { reviewer: $("#evidence-reviewer").value.trim() } : {}) };
  state.evidence.push(evidence); claim.evidence_ids.push(evidence.id); await persist(); event.target.reset(); render(); message("شاهد متصل شد. بازبینی و تأیید نهایی همچنان به بازبین مورداعتماد نیاز دارد.");
 });
-$("#export").addEventListener("click", () => { const blob = new Blob([JSON.stringify({ schema: "miv-claims-export-v1", exported_at: new Date().toISOString(), claims: state.claims, evidence: state.evidence }, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = "miv-claims-backup.json"; link.click(); URL.revokeObjectURL(url); });
+$("#export").addEventListener("click", () => {
+ const payload = JSON.stringify({ schema: "miv-claims-export-v1", exported_at: new Date().toISOString(), claims: state.claims, evidence: state.evidence }, null, 2);
+ const blob = new Blob([payload], { type: "application/json" });
+ if (blob.size > 5 * 1024 * 1024) return message("حجم پشتیبان از سقف ۵ مگابایت بیشتر است؛ داده‌ها را در چند بخش صادر کن.");
+ const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = "miv-claims-backup.json"; link.click(); URL.revokeObjectURL(url);
+});
 $("#import").addEventListener("change", async event => {
  const file = event.target.files?.[0]; if (!file) return;
  try {
