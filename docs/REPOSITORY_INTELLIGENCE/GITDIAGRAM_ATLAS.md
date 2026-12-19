@@ -74,7 +74,7 @@ GitDiagram's guide states that the repository tree, README and selected source e
 
 ## 6. Source implementation architecture
 
-The public upstream repository documents a Next.js/React/TypeScript application, Mermaid rendering, GitHub ingestion, bounded source context, AI provider abstraction, graph compilation and artifact persistence. Its current production architecture and deployment details are version-sensitive; consult upstream `docs/architecture.md`, `README.md` and deployment documentation before reproducing it.
+The current upstream architecture documents a Next.js/React/TypeScript application with Mermaid rendering, bounded GitHub ingestion, an AI-provider abstraction, graph validation/compilation and persisted artifacts. The current upstream architecture describes Cloudflare Workers via OpenNext, Cloudflare R2, a SQLite-backed Durable Object for quota/coordination, a Redis-compatible HTTP endpoint and AI providers including OpenAI, OpenRouter and Meta. Optional video rendering uses Cloudflare Containers. Treat these deployment details as revision-sensitive and consult upstream `docs/architecture.md`, `README.md` and setup documentation before reproducing them.
 
 EKTA should not self-host the complete GitDiagram service as a prerequisite. Its external-service role is replaceable. The existing local Mermaid and static-import outputs remain available when network access or external processing is undesirable.
 
@@ -110,6 +110,8 @@ Use focused subdirectory diagrams for large domains where the service supports r
 - [GitDiagram codebase visualization guide](https://gitdiagram.com/visualize-codebase)
 - [README architecture diagram guide](https://gitdiagram.com/guides/readme-architecture-diagram)
 - [Private repository guide](https://gitdiagram.com/guides/private-repository-diagram)
+- [Privacy policy](https://gitdiagram.com/privacy)
+- [Support and MCP access](https://gitdiagram.com/support)
 - [GitDiagram upstream README](https://github.com/ahmedkhaleel2004/gitdiagram)
 - [Upstream architecture](https://github.com/ahmedkhaleel2004/gitdiagram/blob/main/docs/architecture.md)
 - [Upstream MIT license](https://github.com/ahmedkhaleel2004/gitdiagram/blob/main/LICENSE)
