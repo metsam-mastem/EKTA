@@ -84,6 +84,8 @@ Success requires a named buyer, repeated pain, baseline metric, explicit pilot s
 - [Competitive intelligence and market-entry assessment](COMPETITIVE_INTELLIGENCE.md)
 - [Customer discovery kit](CUSTOMER_DISCOVERY_KIT.md)
 - [Prospect register](PROSPECT_REGISTER.csv)
+- [Three-market public prospect research set](PUBLIC_PROSPECT_RESEARCH_THREE_MARKETS_2026-12-19.md)
+- [France public prospect research](PUBLIC_PROSPECT_RESEARCH_FRANCE_2026-12-19.md)
 - [Business model and offer catalogue](BUSINESS_MODEL.md)
 - [WorkshopFlow specification](WORKSHOPFLOW_PRODUCT_SPEC.md)
 - [Market validation protocol](MARKET_VALIDATION_PLAN.md)
