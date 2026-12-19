@@ -668,3 +668,7 @@ The [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/R
 ## Human–AI Collaboration Engineering
 
 The human–AI specialization of the existing [Collaboration Engineering method](encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md) covers the collaboration model, operating protocol, formation history, memory/context governance, learning, gap analysis and evaluation: [Human–AI Collaboration Engineering](docs/HUMAN_AI_COLLABORATION/README.md). It reuses EKTA-DAEES, existing templates, agent/tool registries, DARBAST, Project Continuity and EKTA-CSE; it does not create a parallel runtime or registry.
+
+## EKTA FontLab — Local-first Font Engineering Workbench
+
+The additive FontLab implementation and operating contract are in [projects/fontlab](projects/fontlab/README.md). It reuses the canonical [Typography & Type Engineering Atlas](docs/TYPE_ATLAS/README.md) and [Vazir Next](docs/TYPE_ATLAS/VAZIR_NEXT/README.md); the initial local CLI supports environment diagnosis, font-file inventory, SHA-256 provenance and a rebuildable SQLite index. Engine adapters, UI and full shaping/rendering QA remain staged work.
