@@ -5,7 +5,7 @@ Project owner approval boundary: production release, external account connection
 
 ## Executive status
 
-**Estimated implementation progress: 37%**  
+**Estimated implementation progress: 39%**  
 **Production readiness: not achieved**  
 **Current delivery branch: `feat/miv-network-profile-and-relationships` (PR #323, draft)**
 
@@ -42,7 +42,7 @@ Weighted total: **38.6% ≈ 39%**.
 | MIV-008 | Local profile creation and directory UI | P5 | Implemented in PR #323 | CI pending; manual browser/a11y test pending |
 | MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Implemented in PR #323 | Node test; browser storage test pending |
 | MIV-018 | Offline PWA shell for local network UI | P5 | Implemented in PR #323 | Service-worker static checks; offline browser test pending |
-| MIV-009 | Profile migration, backup and restore | P2 | Not started | Round-trip tests and checksum verification |
+| MIV-009 | Profile schema migrations and recovery compatibility | P2 | Not started | Migration fixtures and forward/backward compatibility tests |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
 | MIV-012 | Activity feed, comments and notifications UI | P4/P5 | Not started | Browser workflow tests |
