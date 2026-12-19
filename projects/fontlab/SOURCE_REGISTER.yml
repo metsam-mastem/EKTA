@@ -19,13 +19,17 @@ sources:
     name: FontForge
     url: https://github.com/fontforge/fontforge
     role: interactive font editor and outline tooling
-    license_status: verify-at-sync
+    pinned_revision: c41bdb922285f35defd1e1385adfd13bde1ab32a
+    license_status: RESTRICTED
+    license_evidence: https://github.com/fontforge/fontforge/blob/20251009/LICENSE
     priority: critical
   - id: FL-SRC-003
     name: HarfBuzz
     url: https://github.com/harfbuzz/harfbuzz
     role: Unicode text shaping and OpenType layout
-    license_status: verify-at-sync
+    pinned_revision: ed51d202cfd0c29372d3ee056eb0dc715688a410
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/harfbuzz/harfbuzz/blob/15.2.0/COPYING
     priority: critical
   - id: FL-SRC-004
     name: FreeType
@@ -106,3 +110,20 @@ sources:
     license_status: verify-at-sync
     priority: critical
 
+
+  - id: FL-SRC-016
+    name: uharfbuzz
+    url: https://github.com/harfbuzz/uharfbuzz
+    role: Python binding for HarfBuzz shaping
+    pinned_revision: 9d3a16202b83c25cc6f815520794bae29e374f5c
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/harfbuzz/uharfbuzz/blob/v0.57.0/LICENSE
+    priority: high
+  - id: FL-SRC-017
+    name: freetype-py
+    url: https://github.com/rougier/freetype-py
+    role: Python binding for FreeType rasterization
+    pinned_revision: eb659238dd9e5b696ba83019fc4a5da07ba35f72
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/rougier/freetype-py/blob/v2.5.1/LICENSE.txt
+    priority: high
