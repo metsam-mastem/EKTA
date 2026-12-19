@@ -25,8 +25,8 @@ The current branch adds:
 | Feature branch created | PASS | `feat/jaryan-realityprobe-v0.1.0` |
 | Specification files authored | IMPLEMENTED | Files committed to feature branch; see commit record in handoff |
 | Reference MVP source authored | IMPLEMENTED | `tools/realityprobe/` |
-| Python syntax check | PASS | Exact authored CLI source was compiled in an isolated Python 3 runtime after retrieval; SHA `819235e1babde2251c2631df776073e504b4072e` |
-| Focused logic smoke checks | PASS | 6/6 checks: aggregation, manifest validation, filesystem evidence and non-Git partial verdict; executed against the retrieved source logic |
+| Python syntax check | PASS | Authored CLI source was compiled in an isolated Python 3 runtime; latest evidence-record change also recompiled and exercised |
+| Focused logic smoke checks | PASS | 6/6 focused checks plus a follow-up check for criterion mapping, run-specific evidence IDs and non-Git partial verdict; executed against the authored source logic |
 | Repository unittest suite | NOT RUN | `python -m unittest discover -s tools/realityprobe/tests -v` has not been run against a checkout of this branch |
 | CI workflow executed | NOT RUN | No CI result retrieved |
 | Security review | NOT RUN | Threat model documented; independent review pending |
