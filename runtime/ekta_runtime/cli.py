@@ -19,6 +19,8 @@ def main() -> None:
     offline = sub.add_parser("offline-audit", help="audit repository dependencies and offline-readiness boundaries")
     offline.add_argument("--output", type=Path, default=None)
     offline.add_argument("--strict", action="store_true", help="return exit code 2 when external build/runtime dependencies are declared")
+    plugin_eval = sub.add_parser("plugin-eval", help="evaluate plugin registry metadata without executing plugins")
+    plugin_eval.add_argument("--output", type=Path, default=None, help="write the JSON report to this path")
     args = parser.parse_args()
 
     if args.command == "overview":
