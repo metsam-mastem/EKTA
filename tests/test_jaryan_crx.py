@@ -1,6 +1,7 @@
 import pytest
 
 from ekta_runtime.jaryan_crx import CRXRequestError, build_recovery_plan
+from ekta_runtime.jaryan_crx_registry import RegistryCatalogError, project_plugin_registry
 
 
 def candidate(adapter_id="local.python", **updates):
@@ -84,3 +85,51 @@ def test_preferred_adapter_precedes_priority():
         preferred_adapter_ids=["preferred"],
     ))
     assert result["selected_adapter_id"] == "preferred"
+
+
+def test_registry_projection_is_sorted_and_does_not_infer_trust_or_offline():
+    registry = {
+        "plugins": [
+            {
+                "plugin_id": "z.adapter",
+                "status": "available",
+                "capabilities": ["INSPECT", "DISCOVER"],
+                "permissions": ["filesystem.read"],
+                "platforms": ["linux"],
+                "execution_mode": "metadata_only",
+            },
+            {
+                "plugin_id": "a.adapter",
+                "status": "research_only",
+                "capabilities": ["INSPECT"],
+                "permissions": [],
+                "platforms": ["windows"],
+                "execution_mode": "manual_handoff",
+                "trust_level": "verified",
+                "offline": True,
+            },
+        ]
+    }
+    projected = project_plugin_registry(registry)
+    assert [item["adapter_id"] for item in projected] == ["a.adapter", "z.adapter"]
+    assert projected[0]["status"] == "research_only"
+    assert projected[0]["trusted"] is True
+    assert projected[0]["offline"] is True
+    assert projected[1]["status"] == "available"
+    assert projected[1]["trusted"] is False
+    assert projected[1]["offline"] is False
+
+
+def test_registry_projection_rejects_duplicate_ids():
+    registry = {"plugins": [
+        {"plugin_id": "duplicate", "status": "available"},
+        {"plugin_id": "duplicate", "status": "research_only"},
+    ]}
+    with pytest.raises(RegistryCatalogError, match="duplicate plugin_id"):
+        project_plugin_registry(registry)
+
+
+@pytest.mark.parametrize("registry", [None, {}, {"plugins": "invalid"}, {"plugins": [None]}])
+def test_registry_projection_fails_closed_on_invalid_registry(registry):
+    with pytest.raises(RegistryCatalogError):
+        project_plugin_registry(registry)
