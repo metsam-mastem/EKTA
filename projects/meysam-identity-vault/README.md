@@ -17,7 +17,8 @@ Meysam Identity Vault evolves the Meysam Heydari portfolio from a static present
 - `app/`: lightweight static owner-console prototype (no real authentication configured).
 - `docs/`: philosophy, architecture, data model, security, device baseline, roadmap, QA, decisions and research sources.
 - `schemas/`: JSON Schema contracts.
-- `web-v2/`: portfolio integration notes; production website source remains separately packaged until reviewed.
+- `web-v2/`: public portfolio experience.
+- `network/`: local-first professional profile editor and imported-directory search (no server sync or account authentication yet).
 - `legacy/`: reserved for preserved original source snapshots; never overwrite without provenance.
 
 ## Run the prototype
