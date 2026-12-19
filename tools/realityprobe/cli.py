@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
 """JARYAN RealityProbe 0.1.0 — bounded, read-only claim assessment."""
 from __future__ import annotations
-
-import argparse
-import hashlib
-import json
-import os
-import subprocess
-import sys
+import argparse, hashlib, json, os, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -15,7 +9,10 @@ from typing import Any
 VERSION = "0.1.0"
 MAX_ENTRIES = 5000
 MAX_HASH_BYTES = 32 * 1024 * 1024
-ALLOWED_CHECKS = {"filesystem.root_exists", "git.repository_state"}
+ALLOWED_ASSERTIONS = {
+    "filesystem.root_exists": {"directory_exists"},
+    "git.repository_state": {"git_metadata_available"},
+}
 
 
 def utc_now() -> str:
@@ -32,32 +29,40 @@ def load_claim(path: Path) -> dict[str, Any]:
         raise ValueError("scope must be an object and required_checks must be an array")
     if not isinstance(data["acceptance_criteria"], list) or not data["acceptance_criteria"]:
         raise ValueError("acceptance_criteria must be a non-empty array")
-    if not all(isinstance(item, str) and item.strip() for item in data["acceptance_criteria"]):
-        raise ValueError("each acceptance criterion must be a non-empty string")
-    if not all(isinstance(item, str) for item in data["required_checks"]):
+    if not all(isinstance(x, str) for x in data["required_checks"]):
         raise ValueError("required_checks entries must be strings")
-    unknown = set(data["required_checks"]) - ALLOWED_CHECKS
-    if unknown:
-        raise ValueError(f"unsupported checks: {', '.join(sorted(unknown))}")
     if not isinstance(data["claim_id"], str) or not data["claim_id"].strip():
         raise ValueError("claim_id must be a non-empty string")
     if not isinstance(data["statement"], str) or not data["statement"].strip():
         raise ValueError("statement must be a non-empty string")
+    ids = set()
+    covered = set()
+    for item in data["acceptance_criteria"]:
+        if not isinstance(item, dict) or not {"criterion_id", "check_id", "assertion"} <= item.keys():
+            raise ValueError("each criterion requires criterion_id, check_id and assertion")
+        cid, check, assertion = item["criterion_id"], item["check_id"], item["assertion"]
+        if not all(isinstance(v, str) and v.strip() for v in (cid, check, assertion)):
+            raise ValueError("criterion fields must be non-empty strings")
+        if cid in ids:
+            raise ValueError("criterion_id values must be unique")
+        ids.add(cid)
+        if check not in data["required_checks"]:
+            raise ValueError("every criterion must map to a required check")
+        if assertion not in ALLOWED_ASSERTIONS.get(check, set()):
+            raise ValueError(f"unsupported assertion for {check}: {assertion}")
+        covered.add(check)
+    if covered != set(data["required_checks"]):
+        raise ValueError("every required check must cover at least one acceptance criterion")
     return data
 
 
 def evidence_record(claim_id: str, source: str, method: str, payload: Any) -> dict[str, Any]:
-    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return {
-        "evidence_id": f"EV-{hashlib.sha256((claim_id + source + method).encode()).hexdigest()[:12]}",
-        "claim_id": claim_id,
-        "source": source,
-        "method": method,
-        "collected_at": utc_now(),
-        "sha256": hashlib.sha256(canonical).hexdigest(),
-        "tool": "JARYAN RealityProbe",
-        "tool_version": VERSION,
-        "payload": payload,
+        "evidence_id": "EV-" + hashlib.sha256((claim_id + source + method).encode()).hexdigest()[:12],
+        "claim_id": claim_id, "source": source, "method": method, "collected_at": utc_now(),
+        "sha256": hashlib.sha256(raw).hexdigest(), "tool": "JARYAN RealityProbe",
+        "tool_version": VERSION, "payload": payload,
     }
 
 
@@ -69,15 +74,11 @@ def within_root(root: Path, candidate: Path) -> bool:
         return False
 
 
-def probe_filesystem(root: Path, claim_id: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def probe_filesystem(root: Path, claim_id: str):
     if not root.exists() or not root.is_dir():
-        return {
-            "check_id": "filesystem.root_exists",
-            "status": "FAIL",
-            "summary": "Target root does not exist or is not a directory.",
-        }, []
-    entries = []
-    truncated = False
+        return {"check_id": "filesystem.root_exists", "status": "FAIL",
+                "summary": "Target root does not exist or is not a directory.", "criterion_refs": []}, []
+    entries, truncated = [], False
     for current, dirs, files in os.walk(root, followlinks=False):
         current_path = Path(current)
         dirs[:] = [d for d in dirs if not (current_path / d).is_symlink()]
@@ -89,15 +90,12 @@ def probe_filesystem(root: Path, claim_id: str) -> tuple[dict[str, Any], list[di
             if not within_root(root, path):
                 continue
             try:
-                stat = path.lstat()
-                entry = {
-                    "path": path.relative_to(root).as_posix(),
-                    "kind": "symlink" if path.is_symlink() else ("directory" if path.is_dir() else "file"),
-                    "size": stat.st_size,
-                    "mtime_ns": stat.st_mtime_ns,
-                }
+                st = path.lstat()
+                entry = {"path": path.relative_to(root).as_posix(),
+                         "kind": "symlink" if path.is_symlink() else ("directory" if path.is_dir() else "file"),
+                         "size": st.st_size, "mtime_ns": st.st_mtime_ns}
                 if path.is_file() and not path.is_symlink():
-                    if stat.st_size > MAX_HASH_BYTES:
+                    if st.st_size > MAX_HASH_BYTES:
                         entry["digest_status"] = "SKIPPED_SIZE_LIMIT"
                     else:
                         h = hashlib.sha256()
@@ -107,57 +105,38 @@ def probe_filesystem(root: Path, claim_id: str) -> tuple[dict[str, Any], list[di
                         entry["sha256"] = h.hexdigest()
                 entries.append(entry)
             except (PermissionError, OSError) as exc:
-                entries.append({
-                    "path": path.relative_to(root).as_posix(),
-                    "observation_error": type(exc).__name__,
-                })
+                entries.append({"path": path.relative_to(root).as_posix(),
+                                "observation_error": type(exc).__name__})
         if truncated:
             break
-    payload = {
-        "root": str(root.resolve()),
-        "entry_count": len(entries),
-        "truncated": truncated,
-        "max_entries": MAX_ENTRIES,
-        "max_hash_bytes": MAX_HASH_BYTES,
-        "entries": entries,
-    }
+    payload = {"root": str(root.resolve()), "entry_count": len(entries), "truncated": truncated,
+               "max_entries": MAX_ENTRIES, "max_hash_bytes": MAX_HASH_BYTES, "entries": entries}
     ev = evidence_record(claim_id, str(root), "filesystem.metadata_and_digest", payload)
-    return {
-        "check_id": "filesystem.root_exists",
-        "status": "PASS",
-        "summary": "Target root exists; bounded metadata inventory collected.",
-        "evidence_refs": [ev["evidence_id"]],
-        "limitations": ["Inventory is capped; oversized files are not hashed."] if truncated else [],
-    }, [ev]
+    return {"check_id": "filesystem.root_exists", "status": "PASS",
+            "summary": "Target root exists; bounded metadata inventory collected.",
+            "evidence_refs": [ev["evidence_id"]], "criterion_refs": ["directory_exists"],
+            "limitations": ["Inventory capped; oversized files not hashed."] if truncated else []}, [ev]
 
 
-def probe_git(root: Path, claim_id: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    git_env = {"PATH": os.environ.get("PATH", ""), "GIT_CONFIG_NOSYSTEM": "1", "GIT_OPTIONAL_LOCKS": "0"}
+def probe_git(root: Path, claim_id: str):
+    env = {"PATH": os.environ.get("PATH", ""), "GIT_CONFIG_NOSYSTEM": "1", "GIT_OPTIONAL_LOCKS": "0"}
     try:
-        def git_read(*args: str) -> str:
-            return subprocess.run(
-                ["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
-                capture_output=True, text=True, timeout=5, check=True, env=git_env,
-            ).stdout.strip()
-
-        top = git_read("rev-parse", "--show-toplevel")
-        head = git_read("rev-parse", "HEAD")
-        branch = git_read("branch", "--show-current")
-        dirty = bool(git_read("status", "--porcelain"))
+        def read_git(*args):
+            return subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(root), *args],
+                                  capture_output=True, text=True, timeout=5, check=True, env=env).stdout.strip()
+        top = read_git("rev-parse", "--show-toplevel")
+        head = read_git("rev-parse", "HEAD")
+        branch = read_git("branch", "--show-current")
+        dirty = bool(read_git("status", "--porcelain"))
     except (FileNotFoundError, subprocess.SubprocessError):
-        return {
-            "check_id": "git.repository_state",
-            "status": "NOT_RUN",
-            "summary": "Git metadata unavailable or target is not a readable Git repository.",
-        }, []
+        return {"check_id": "git.repository_state", "status": "NOT_RUN",
+                "summary": "Git metadata unavailable or target is not a readable Git repository.",
+                "criterion_refs": []}, []
     payload = {"repository_root": top, "head": head, "branch": branch, "dirty": dirty}
     ev = evidence_record(claim_id, top, "git.read_only_metadata", payload)
-    return {
-        "check_id": "git.repository_state",
-        "status": "PASS",
-        "summary": "Local Git metadata collected.",
-        "evidence_refs": [ev["evidence_id"]],
-    }, [ev]
+    return {"check_id": "git.repository_state", "status": "PASS",
+            "summary": "Local Git metadata collected.", "evidence_refs": [ev["evidence_id"]],
+            "criterion_refs": ["git_metadata_available"]}, [ev]
 
 
 def aggregate(checks: list[dict[str, Any]]) -> str:
@@ -182,30 +161,22 @@ def run(claim: dict[str, Any], root: Path) -> dict[str, Any]:
     for check_id in claim["required_checks"]:
         if check_id == "filesystem.root_exists":
             result, records = probe_filesystem(root, claim["claim_id"])
-        elif check_id == "git.repository_state":
-            result, records = probe_git(root, claim["claim_id"])
         else:
-            result, records = {
-                "check_id": check_id, "status": "NOT_RUN", "summary": "No registered probe."
-            }, []
+            result, records = probe_git(root, claim["claim_id"])
+        result["criterion_refs"] = [
+            c["criterion_id"] for c in claim["acceptance_criteria"]
+            if c["check_id"] == check_id and result["status"] == "PASS"
+        ]
         checks.append(result)
         evidence.extend(records)
-    evaluated_at = utc_now()
-    return {
-        "probe_version": VERSION,
-        "evaluation_id": "RUN-" + hashlib.sha256((claim["claim_id"] + evaluated_at).encode()).hexdigest()[:12],
-        "evaluated_at": evaluated_at,
-        "claim": claim,
-        "scope": {"target_root": str(root.resolve())},
-        "checks": checks,
-        "evidence": evidence,
-        "verdict": aggregate(checks),
-        "limitations": [
-            "Read-only local reference MVP; not a production security boundary.",
-            "A PASS applies only to the named check and supplied scope.",
-            "Evidence digests establish content identity, not authenticity or correctness.",
-        ],
-    }
+    now = utc_now()
+    return {"probe_version": VERSION,
+            "evaluation_id": "RUN-" + hashlib.sha256((claim["claim_id"] + now).encode()).hexdigest()[:12],
+            "evaluated_at": now, "claim": claim, "scope": {"target_root": str(root.resolve())},
+            "checks": checks, "evidence": evidence, "verdict": aggregate(checks),
+            "limitations": ["Read-only reference MVP; not a production security boundary.",
+                            "PASS applies only to explicitly mapped assertions and supplied scope.",
+                            "Evidence digests establish content identity, not authenticity or correctness."]}
 
 
 def main() -> int:
