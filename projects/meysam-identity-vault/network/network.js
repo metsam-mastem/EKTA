@@ -99,14 +99,18 @@ async function saveProfile(event) {
 async function exportProfile() {
   if (!ownId) { status.textContent = "ابتدا نمایه را ذخیره کن."; return; }
   const profile = await store.get("profiles", ownId);
-  const format = profile.visibility === "public" ? "miv-public-profile" : "miv-profile-bundle";
-  const payload = JSON.stringify({ format, version: 1, profile }, null, 2);
+  if (!profile) throw new Error("نمایهٔ ذخیره‌شده پیدا نشد.");
+  const isPublic = profile.visibility === "public";
+  const exportedProfile = isPublic ? buildPublicDirectoryRecord(profile) : profile;
+  const format = isPublic ? "miv-public-profile" : "miv-profile-bundle";
+  const payload = JSON.stringify({ format, version: 1, profile: exportedProfile }, null, 2);
   const url = URL.createObjectURL(new Blob([payload], { type: "application/json" }));
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = "miv-profile-" + profile.handle + ".json";
   anchor.click();
   URL.revokeObjectURL(url);
+  status.textContent = isPublic ? "نسخهٔ عمومیِ پالایش‌شده صادر شد." : "نسخهٔ خصوصی صادر شد؛ فایل را در محل امن نگه‌دار.";
 }
 async function exportBackup() {
   const backup = await exportNetworkBackup(store);
@@ -126,24 +130,32 @@ async function importBackup(file) {
 }
 async function importProfiles(file) {
   const parsed = JSON.parse(await file.text());
-  const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format) ? [parsed.profile] : parsed.format === "miv-directory" && Array.isArray(parsed.profiles) ? parsed.profiles : [];
+  const incoming = ["miv-profile-bundle", "miv-public-profile"].includes(parsed.format)
+    ? [parsed.profile]
+    : parsed.format === "miv-directory" && Array.isArray(parsed.profiles)
+      ? parsed.profiles
+      : [];
   if (!incoming.length) throw new Error("ساختار فایل MIV شناخته نشد.");
   let imported = 0;
   for (const item of incoming) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
     if (parsed.format === "miv-profile-bundle") {
-      if (!item || typeof item.id !== "string" || !item.id.startsWith("miv:")) continue;
-      await store.put("profiles", { ...item, isOwnProfile: true });
+      if (!/^miv:[a-z0-9][a-z0-9._:-]{2,127}$/i.test(String(item.id || ""))) throw new Error("شناسهٔ پایدار نمایه نامعتبر است.");
+      if (!/^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/.test(String(item.handle || "").toLowerCase())) throw new Error("شناسهٔ کاربری نمایه نامعتبر است.");
+      if (typeof item.displayName !== "string" || !item.displayName.trim()) throw new Error("نام نمایشی نمایه الزامی است.");
+      if (item.visibility === "public") await store.put("profiles", { ...buildPublicDirectoryRecord(item), isOwnProfile: true });
+      else if (item.visibility === "private") await store.put("profiles", { ...item, isOwnProfile: true });
+      else throw new Error("سطح دسترسی نمایه نامعتبر است.");
       ownId = item.id;
       imported += 1;
       continue;
     }
     if (item.visibility !== "public") continue;
-    const publicRecord = buildPublicDirectoryRecord(item);
-    await store.put("profiles", publicRecord);
+    await store.put("profiles", buildPublicDirectoryRecord(item));
     imported += 1;
   }
   await refresh();
-  status.textContent = imported + " نمایهٔ عمومی وارد شد.";
+  status.textContent = imported + " نمایه وارد شد.";
 }
 async function init() {
   try {
@@ -176,6 +188,6 @@ async function init() {
   }
 }
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  addEventListener("load", () => navigator.serviceWorker.register("../miv-sw.js", { scope: "./" }).catch(() => {}));
+  addEventListener("load", () => navigator.serviceWorker.register("../miv-sw.js", { scope: "../" }).catch(() => {}));
 }
 init();
