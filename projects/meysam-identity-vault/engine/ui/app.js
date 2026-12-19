@@ -61,7 +61,8 @@ try {
   $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;
 }
 const engine = createWorkflowEngine({ onEvent: handleEvent, journal });
-\nfunction normalizeText(value) {
+
+function normalizeText(value) {
   return value.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
 }
 
