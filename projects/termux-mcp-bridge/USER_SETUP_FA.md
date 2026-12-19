@@ -13,7 +13,7 @@ termux-setup-storage
 ## مرحله ۲ — دریافت کد از EKTA
 
 ```bash
-git clone --branch feat/termux-mcp-bridge-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
+git clone --branch feat/jaryan-orchestration-unification-v0.1.0 --single-branch https://github.com/metsam-mastem/EKTA.git
 cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
 ```
@@ -46,7 +46,13 @@ bash scripts/start.sh
 bash scripts/tunnel-quick.sh
 ```
 
-آدرس HTTPS خروجی را کپی کن. نشانی MCP برابر است با:
+آدرس HTTPS خروجی را کپی کن. پیش از شروع سرویس، در نشست اصلی Termux مقدار دقیق مبدأ داشبورد را تنظیم کن:
+
+```bash
+export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+```
+
+سپس سرویس را با `bash scripts/start.sh` اجرا کن. نشانی MCP برابر است با:
 
 ```text
 https://YOUR-TUNNEL-URL/mcp
@@ -77,7 +83,9 @@ bash scripts/start.sh
 - `search_files`
 - `read_text_file`
 
-سپس با یک فایل آزمایشی، ایجاد و ویرایش را بررسی کن. حذف فقط با تأیید صریح انجام می‌شود.
+برای هر عملیات تغییردهنده، داشبورد یک تأیید صریح نمایش می‌دهد و یک Ticket یک‌بارمصرف با اعتبار ۹۰ ثانیه صادر می‌کند. Ticket به نوع عملیات و مسیر دقیق متصل است. ابزارهای MCP نمی‌توانند خودشان Ticket صادر کنند؛ برای عملیات تغییردهنده از داشبورد تأیید بگیر و سپس Ticket را به فراخوانی MCP بده. پارامتر قدیمی `confirm=true` مجوز حذف محسوب نمی‌شود.
+
+آزمون را ابتدا با یک فایل بی‌اهمیت در Workspace انجام بده.
 
 ## توقف
 
