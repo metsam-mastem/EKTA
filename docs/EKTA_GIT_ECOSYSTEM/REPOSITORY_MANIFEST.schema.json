@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_MANIFEST.schema.json",
+  "title": "EKTA Repository Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "kind", "lifecycle", "maturity", "ownership", "interfaces", "dependencies"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "id": { "type": "string", "pattern": "^ekta\\.[a-z0-9][a-z0-9.-]+$" },
+    "name": { "type": "string", "minLength": 2 },
+    "description": { "type": "string" },
+    "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "kind": { "enum": ["application", "service", "library", "engine", "framework", "agent", "firmware", "hardware-design", "dataset", "knowledge-base", "research", "tool", "platform", "meta"] },
+    "domain": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "lifecycle": { "enum": ["proposed", "active", "maintenance", "deprecated", "archived"] },
+    "maturity": { "enum": ["concept", "design", "experimental", "implemented", "verified", "production"] },
+    "version": { "type": "string" },
+    "license": { "type": ["string", "null"] },
+    "ownership": {
+      "type": "object",
+      "required": ["team_or_owner"],
+      "properties": {
+        "team_or_owner": { "type": "string" },
+        "maintainers": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "interfaces": { "type": "array", "items": { "enum": ["http", "openapi", "grpc", "asyncapi", "cli", "sdk", "file-format", "hardware-interface", "none"] }, "uniqueItems": true },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "constraint"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["runtime", "development", "build", "optional", "data", "hardware"] },
+          "constraint": { "type": "string" },
+          "optional": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "offline_capable": { "type": "boolean" },
+        "deployment_modes": { "type": "array", "items": { "enum": ["local", "self-hosted", "github-actions", "cloud", "hybrid"] } }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "tests_required": { "type": "boolean" },
+        "security_scan": { "type": "boolean" },
+        "coverage_target_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "documentation": { "type": "string", "format": "uri-reference" },
+        "issues": { "type": "string", "format": "uri" },
+        "releases": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
