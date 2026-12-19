@@ -2,7 +2,7 @@
 
 **ID:** EKTA-PRJ-SF-0001  
 **Version:** 0.1.0  
-**Status:** IMPLEMENTATION SCAFFOLD / VALIDATION NOT RUN  
+**Status:** PARAMETRIC BOX VERTICAL SLICE IMPLEMENTED / CI VALIDATION PENDING  
 **Owner domain:** Mechanical, computational and manufacturing engineering  
 **Integration:** UWIA, AI Systems Engineering Atlas, Plugin Orchestration, Execution Lab
 
@@ -12,12 +12,14 @@ SHEED-FORGE is a manifest-driven, multi-engine workbench for generating, inspect
 ## Scope of this initial increment
 - Canonical job manifest and JSON Schema.
 - Deterministic validation of job inputs.
+- Initial build123d parametric-box engine with STEP/STL export and JSON QA report.
+- Automated geometry, dimensional, solid-count and mesh-watertightness checks.
 - Architecture and engine-adapter contracts.
 - Cloud/local runner separation.
 - QA, provenance, security and delivery requirements.
 - Optional inference shell integration design.
 
-The initial repository contribution is a documented and machine-checkable foundation. It does **not** claim a production CAD runtime, a completed mesh repair engine, image-to-3D inference, a mobile dashboard, or successful CAD exports.
+The first executable vertical slice supports only `build123d` + `brep` + `parametric_box`, with `step` and `stl` outputs. It is not a general-purpose CAD runtime. Mesh repair, image-to-3D inference, multi-engine routing, preview rendering and mobile UI remain out of scope until separate increments pass their own tests. CI evidence is pending for this revision.
 
 ## Navigation
 - [Architecture](ARCHITECTURE.md)
@@ -28,6 +30,20 @@ The initial repository contribution is a documented and machine-checkable founda
 - [Implementation plan and acceptance](IMPLEMENTATION_PLAN.md)
 - [Source register](SOURCE_REGISTER.md)
 - [Sample manifest](manifests/sample-parametric-box.json)
+- [CAD build runner](../../tools/build_sheed_forge.py)
+- [CAD build tests](../../tests/sheed_forge/test_parametric_build.py)
+
+## Local execution
+
+Install Python 3.11+, `build123d==0.14.0`, `trimesh` and `jsonschema`, then run:
+
+```bash
+python tools/build_sheed_forge.py \\
+  --manifest projects/sheed-forge/manifests/sample-parametric-box.json \\
+  --output-dir build/artifacts
+```
+
+The job writes `model.step`, `model.stl` and `report.json` under `build/artifacts/<job_id>/`. The report records dimensions in millimetres, volume, solid count, mesh watertightness, triangle count, engine version and output filenames.
 - [JSON Schema](../../schemas/sheed-forge-job.schema.json)
 
 ## Operating principle
