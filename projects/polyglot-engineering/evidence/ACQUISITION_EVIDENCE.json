@@ -7,7 +7,7 @@
     "head_sha": "f92a6291e78ace31c64a07942fe2dca70669502b",
     "conclusion": "success",
     "polyglot_unit_tests": {
-      "passed": 15,
+      "passed": 14,
       "failed": 0
     },
     "existing_source_fetcher_tests": {

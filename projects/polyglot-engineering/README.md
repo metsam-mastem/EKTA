@@ -86,9 +86,9 @@ The acquisition engine does not extract, install, import or execute downloaded a
 | Five-language probe implemented | IMPLEMENTED | tools/polyglot_probe.py |
 | Documentation and source catalogs implemented | IMPLEMENTED | catalog/sources.json and catalog/github-repositories.json |
 | Documentation acquisition controls implemented | IMPLEMENTED | tools/polyglot_acquire.py |
-| Local unit tests | PASS | 15 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50552113815 |
-| Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50552113815 |
-| Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 | 
+| Local unit tests | PASS | 14 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50552622192 |
+| Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50552622192 |
+| Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50552113815 | 
 | GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |
 | Offline Vault import | PASS | 29 documentation + 17 source archives imported; vault backup created and independently checked |
 | Repository-wide EKTA validation | PASS | Identifier audit and full repository validation; Actions Run #50552622207 |
