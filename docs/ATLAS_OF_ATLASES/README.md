@@ -3,7 +3,6 @@
 
 **Version:** 0.1.0  
 **Status:** IMPLEMENTATION FOUNDATION  
-**Branch:** `feat/atlas-of-atlases-v1`  
 **Parent:** Universal Knowledge Atlas (UKA)
 
 ## Purpose
