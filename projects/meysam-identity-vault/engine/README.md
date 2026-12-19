@@ -16,6 +16,7 @@ ELPE is the resource-adaptive, local-first processing core for Meysam Identity V
 ## Current implementation
 
 - core/task-router.js: capability-based routing between deterministic, local-model, remote-model and human-review lanes.
+- core/device-policy.js: conservative resource tiers and opt-in model gating; unknown hardware is treated as constrained.
 - core/workflow-engine.js: sequential workflow runner with validation, progress events, cancellation and structured results.
 - ui/: offline-capable demonstration console using the deterministic core.
 - tests/check.mjs: syntax, structure, routing, workflow and cancellation smoke checks.
@@ -26,7 +27,7 @@ This is still an in-memory MVP, not a production durable queue. Browser reload r
 
 ```
 engine/
-  core/          pure task policy, capability policy and orchestration
+  core/          pure task policy, device budgets, capability policy and orchestration
   contracts/     versioned task, event and artifact schemas
   adapters/      IndexedDB, filesystem, local model and remote model adapters
   workers/       bounded background execution
