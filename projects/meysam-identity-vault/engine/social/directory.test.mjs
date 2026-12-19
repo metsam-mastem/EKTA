@@ -18,7 +18,7 @@ assert.equal(searchProfiles(profiles, "@sara.design@community.example")[0].id, "
 assert.equal(searchProfiles(profiles, "embedded").length, 2);
 assert.equal(searchProfiles(profiles, "embedded")[0].id, "miv:person-004");
 assert.equal(searchProfiles(profiles, "private.user").length, 0);
-assert.equal(searchProfiles(profiles, "private.user", { viewerRole: "owner" }).length, 0);
+assert.equal(searchProfiles([{ ...profiles[2], isOwnProfile: true }], "private.user", { viewerRole: "owner" }).length, 0);
 assert.equal(searchProfiles(profiles, "ali.embedded")[0].id, "miv:person-004");
 assert.equal(searchProfiles(profiles, "").length, 0);
 assert.equal(searchProfiles(profiles, "engineer", { limit: 1 }).length, 1);
@@ -30,6 +30,9 @@ const publicRecord = buildPublicDirectoryRecord({
 });
 assert.equal("email" in publicRecord, false);
 assert.equal("phone" in publicRecord, false);
+const searchProjection = searchProfiles([{ ...profiles[0], email: "private@example.invalid", phone: "+000000000" }], "meysam")[0];
+assert.equal("email" in searchProjection, false);
+assert.equal("phone" in searchProjection, false);
 assert.equal(publicRecord.location, undefined);
 assert.equal(publicRecord.projects[0].url, undefined);
 
