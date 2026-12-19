@@ -128,3 +128,11 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 - Automated CI validation for this correction: PENDING.
 - Real backup run, LFS completeness validation, isolated owner-device restore, and Termux acceptance: NOT RUN.
 - Repository deletion remains BLOCKED; no live repository lifecycle mutation was performed.
+
+
+### CI observation after verifier hardening
+
+- Latest authored feature-branch commit in this continuation: `5a345e588e0dfbcd27203438dd74e1d4ad76e057`.
+- The GitHub Actions run lookup returned no run associated with this commit for the targeted push event, and the commit combined-status endpoint returned no status checks.
+- Therefore the new verifier and workflow-trigger adjustment are **NOT VERIFIED** by CI at this observation point. The earlier PASS on run `50439739861` applies only to its recorded commit and does not cover this correction.
+- No local Termux execution or real backup/restore test was performed.
