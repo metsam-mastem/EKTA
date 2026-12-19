@@ -16,7 +16,8 @@
 | RI-SRC-008 | [GitDiagram Privacy Policy](https://gitdiagram.com/privacy) | Privacy / data handling | Provider privacy statement | Private/public processing, AI-provider data flow and retention review | Last updated 2026-12-11 |
 | RI-SRC-009 | [GitHub README documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | Platform documentation | GitHub documentation terms | README quality and community signals | Search result |
 | RI-SRC-010 | [GitHub Mermaid documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) | Platform documentation | GitHub documentation terms | Native Mermaid rendering | Referenced by GitDiagram guide; re-check current docs before major changes |
-| RI-SRC-011 | [GitHub repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) | Platform documentation | GitHub documentation terms | Search/discovery metadata | Not yet independently inspected in this workstream |
+| RI-SRC-011 | [GitHub repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) | Platform documentation | GitHub documentation terms | Search/discovery metadata | Inspected 2026-12-19; lowercase, hyphenated, maximum 20 topics |
+| RI-SRC-012 | [GitHub Mermaid file rendering](https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files) | Platform documentation | GitHub documentation terms | Native rendering of committed `.mmd` files | Inspected 2026-12-19 |
 
 ## Source code kits
 
