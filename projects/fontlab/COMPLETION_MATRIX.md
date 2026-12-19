@@ -6,8 +6,8 @@
 |---|---|---|
 | Product scope, architecture and handoff | IMPLEMENTED | Versioned docs and structured session archive |
 | Source catalog and validator | IMPLEMENTED — CI pending | 17 entries, unique IDs, HTTPS, license state, full commit SHA and HTTPS evidence validation |
-| Immutable upstream pinning | PARTIAL | 7/17 entries pinned; 10 remain unpinned |
-| License evidence | PARTIAL | 6 open engine/binding entries evidenced; FontForge restricted; font corpora need per-font/family review |
+| Immutable upstream pinning | PARTIAL | 11/17 entries pinned; 6 remain unpinned |
+| License evidence | PARTIAL | 10 open engine/binding entries evidenced; FontForge restricted; font corpora need per-font/family review |
 | Local inventory, hashing and metadata | IMPLEMENTED | Single-file/directory intake, bounded FontTools metadata, SHA-256 |
 | SQLite index | IMPLEMENTED | Additive schema and idempotent upsert |
 | Source acquisition | IMPLEMENTED — CI pending | Explicit pinned GitHub archive fetch, mandatory checksum, bounded download/unpack and traversal/link protections |
