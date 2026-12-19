@@ -43,7 +43,7 @@ def test_builds_zip_with_manifest_and_digest(tmp_path):
     assert len(manifest["files"]) == 2
 
 
-@pytest.mark.parametrize("bad_path", ["../escape.txt", "/absolute.txt", "a\\b.txt", "C:/drive.txt"])
+@pytest.mark.parametrize("bad_path", ["../escape.txt", "/absolute.txt", "a\\b.txt", "C:/drive.txt", ".", "a//b.txt", "a/"])
 def test_rejects_unsafe_artifact_paths(tmp_path, bad_path):
     task = sample_task(files={bad_path: "no"})
     with pytest.raises(WBRValidationError):
