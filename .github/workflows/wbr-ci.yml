@@ -1,0 +1,38 @@
+name: WBR Foundation Checks
+
+on:
+  push:
+    branches:
+      - feat/ekta-wbr-three-runtime-foundation
+    paths:
+      - "runtime/ekta_runtime/wbr.py"
+      - "tests/test_wbr.py"
+      - "schemas/wbr-task.schema.json"
+      - "docs/WBR/**"
+      - ".github/workflows/wbr-ci.yml"
+      - "runtime/ekta_runtime/api.py"
+  pull_request:
+    paths:
+      - "runtime/ekta_runtime/wbr.py"
+      - "tests/test_wbr.py"
+      - "schemas/wbr-task.schema.json"
+      - "docs/WBR/**"
+      - ".github/workflows/wbr-ci.yml"
+      - "runtime/ekta_runtime/api.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wbr-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e ".[dev,wbr-mcp]"
+      - run: python -m pytest -q tests/test_wbr.py tests/test_wbr_mcp.py
+      - run: python -m json.tool schemas/wbr-task.schema.json > /dev/null
