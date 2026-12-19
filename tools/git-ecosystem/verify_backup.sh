@@ -25,6 +25,15 @@ if [[ "$EXPECTED_COUNT" -ne "$INDEX_COUNT" ]]; then
   FAIL=1
 fi
 
+# Counts alone are insufficient: reject an index containing the wrong repositories
+# even when its number of rows happens to match the inventory.
+EXPECTED_NAMES="$(jq -r '.[].full_name' "$ROOT/repositories.json" | LC_ALL=C sort)"
+INDEX_NAMES="$(cut -f1 "$ROOT/BACKUP-INDEX.tsv" | LC_ALL=C sort)"
+if [[ "$EXPECTED_NAMES" != "$INDEX_NAMES" ]]; then
+  echo "FAIL: repository names in backup index do not match the discovered inventory"
+  FAIL=1
+fi
+
 if find "$ROOT" -name BACKUP-ERROR.txt -type f -print -quit | grep -q .; then
   echo "FAIL: one or more repository mirror operations failed"
   FAIL=1
