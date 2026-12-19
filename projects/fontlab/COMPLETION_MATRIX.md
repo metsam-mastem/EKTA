@@ -4,41 +4,36 @@
 
 | Capability | Current maturity | Evidence / remaining work |
 |---|---|---|
-| Product scope, architecture and handoff | IMPLEMENTED | Versioned documents and session archive |
-| Repository placement and navigation | IMPLEMENTED | Main README and atlas links |
-| Source catalog | IMPLEMENTED | YAML human-readable catalog and JSON machine-readable registry |
-| Source registry validation | IMPLEMENTED | CLI validates schema essentials, duplicate IDs, HTTPS, license state and evidence |
-| Immutable upstream pinning | PARTIAL | fontmake, ufo2ft and FontBakery pinned to exact commits; 12 candidates remain unpinned |
-| Upstream engine license evidence | PARTIAL | Three exact upstream license files recorded; 12 catalog entries remain UNREVIEWED |
-| Local file inventory | IMPLEMENTED | Single file/directory, extension filter, symlink avoidance |
-| SHA-256 provenance | IMPLEMENTED | Streaming hash and automated test defined |
-| Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
-| SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
-| Source acquisition/sync | PLANNED | Explicit pinned fetch, archive safety and checksum verification |
-| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout, output hashes and original minimal UFO fixture |
-| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs; CI installation smoke test |
-| FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
-
-| HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
-| FreeType rasterization | PLANNED | Golden render tests |
-| FontBakery QA | PLANNED | Reproducible reports and policy |
-| Unicode/bidi integration | PLANNED | ICU/FriBidi test matrix |
-| Local API / graphical UI | PLANNED | Offline workflow and accessibility tests |
-| Basic AI assistance | PLANNED | Evidence-grounded, optional, permission-limited |
-| Portable offline bundle | PLANNED | Clean-machine installation and smoke tests |
-| Vazir Next production artifacts | NOT IMPLEMENTED | Glyph source, build, QA, rights review and release evidence |
+| Product scope, architecture and handoff | IMPLEMENTED | Versioned docs and structured session archive |
+| Source catalog and validator | IMPLEMENTED — CI pending | 17 entries, unique IDs, HTTPS, license state, full commit SHA and HTTPS evidence validation |
+| Immutable upstream pinning | PARTIAL | 7/17 entries pinned; 10 remain unpinned |
+| License evidence | PARTIAL | 6 open engine/binding entries evidenced; FontForge restricted; font corpora need per-font/family review |
+| Local inventory, hashing and metadata | IMPLEMENTED | Single-file/directory intake, bounded FontTools metadata, SHA-256 |
+| SQLite index | IMPLEMENTED | Additive schema and idempotent upsert |
+| Source acquisition | IMPLEMENTED — CI pending | Explicit pinned GitHub archive fetch, mandatory checksum, bounded download/unpack and traversal/link protections |
+| Fontmake build | IMPLEMENTED — CI pending | UFO/Designspace compile, TTF/OTF/variable output, provenance and fixture |
+| FontBakery QA | IMPLEMENTED — CI pending | Universal and Google Fonts profiles |
+| FontForge conversion | IMPLEMENTED — CI pending | CLI adapter; native executable external |
+| HarfBuzz shaping | IMPLEMENTED — CI pending | Script/direction/language parameters and glyph cluster output |
+| FreeType rasterization | IMPLEMENTED — CI pending | Glyph bitmap metadata and digest |
+| Unicode diagnostics | IMPLEMENTED — CI pending | Codepoint, combining class, bidi classes, format controls; script hints heuristic only |
+| Local API/UI | IMPLEMENTED — CI pending | Loopback-only read-only API and static UI; workspace path/symlink guard |
+| Offline wheel bundle | IMPLEMENTED — CI pending | Wheelhouse ZIP, checksums and OS-specific installer scripts; native system tools excluded |
+| AI-assisted font analysis | PLANNED | Evidence-grounded, optional and permission-limited |
+| Multiscript production QA | PARTIAL / NOT VALIDATED | Need licensed fixtures, script coverage, shaping/rendering regressions and expert review |
+| Vazir Next production artifacts | NOT IMPLEMENTED | Source identification, rights review, glyph design/build/QA/release |
 
 ## Release gates
 
-- **G0 Documentation:** complete.
-- **G1 Core CLI:** code implemented; automated execution evidence pending.
-- **G2 Source governance:** validator implemented; upstream pinning and license review pending.
-- **G3 Engine adapters:** partial implementation; Fontmake and FontBakery adapters await CI and real-font integration evidence.
-- **G4 Multiscript QA:** not complete.
-- **G5 Local UI/API:** not complete.
-- **G6 Portable offline bundle:** not complete.
-- **G7 Production release:** not complete.
+- **G0 Documentation:** IMPLEMENTED.
+- **G1 Core CLI and data layer:** IMPLEMENTED; current branch CI pending.
+- **G2 Source governance and acquisition:** IMPLEMENTED; current branch CI and live digest verification pending.
+- **G3 Build/QA engine adapters:** IMPLEMENTED; current branch CI pending.
+- **G4 Multiscript shaping/rendering:** adapters implemented; comprehensive script validation NOT COMPLETE.
+- **G5 Local UI/API:** IMPLEMENTED; current branch CI pending.
+- **G6 Portable offline bundle:** IMPLEMENTED for Python wheels; clean-machine and native dependency validation pending.
+- **G7 Production release:** NOT COMPLETE.
 
 ## Exit condition
 
-FontLab can be called operationally independent only when installation, local inventory, source validation, reproducible tests and recovery instructions work from repository files alone. The broader product is not complete until all required gates have evidence. Do not equate this foundation with a finished multilingual font editor.
+FontLab can be called operationally independent only when installation, local inventory, source validation, reproducible tests, source retrieval and recovery instructions work from repository files alone. The broader product is not complete until multilingual QA, rights review and production font artifacts have evidence. Do not equate this implementation milestone with a finished multilingual font editor.
