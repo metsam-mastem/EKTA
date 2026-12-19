@@ -305,3 +305,5 @@ The initial coordinator does not execute models, adapters, external processes or
 - `schemas/realityprobe-*.schema.json` — claim, evidence and evaluation-report contracts.
 - `tools/realityprobe/` — Python standard-library reference MVP and unit tests.
 - The subsystem is additive. It reuses EKTA evidence/provenance and verification conventions; it does not introduce a parallel taxonomy or replace VES.
+
+- `docs/JARYAN_REALITYPROBE/09_EKTA_TRACEABILITY_INTEGRATION.md` — governed promotion contract to existing EKTA Claim/Evidence/Traceability records.
