@@ -13,6 +13,8 @@ SCHEMA_DIR = ROOT / "schemas" / "asea"
 EXAMPLE_DIR = ROOT / "docs" / "APPLIED_SYSTEMS_ENGINEERING_ATLAS" / "examples"
 SCHEMA_BY_TYPE = {
     "SystemCase": "system-case.schema.json",
+    "SystemElement": "system-element.schema.json",
+    "Requirement": "requirement.schema.json",
     "InterfaceContract": "interface-contract.schema.json",
     "VerificationRecord": "verification-record.schema.json",
 }
@@ -44,6 +46,33 @@ def validate() -> list[str]:
         for issue in sorted(validator.iter_errors(record), key=lambda item: list(item.path)):
             location = ".".join(str(part) for part in issue.path) or "record"
             errors.append(f"{path.relative_to(ROOT)}: schema error at {location}: {issue.message}")
+
+    records_by_type: dict[str, dict[str, dict]] = {}
+    for path in sorted(EXAMPLE_DIR.glob("*.json")):
+        try:
+            item = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(item, dict):
+            records_by_type.setdefault(str(item.get("record_type")), {})[str(item.get("id"))] = item
+
+    elements = records_by_type.get("SystemElement", {})
+    interfaces = records_by_type.get("InterfaceContract", {})
+    requirements = records_by_type.get("Requirement", {})
+    for system in records_by_type.get("SystemCase", {}).values():
+        for element_id in system.get("elements", []):
+            if element_id not in elements:
+                errors.append(f"{system.get('id')}: unresolved system element {element_id}")
+        for interface_id in system.get("interfaces", []):
+            if interface_id not in interfaces:
+                errors.append(f"{system.get('id')}: unresolved interface {interface_id}")
+    for interface in interfaces.values():
+        for field in ("provider", "consumer"):
+            if interface.get(field) not in elements:
+                errors.append(f"{interface.get('id')}: unresolved {field} element {interface.get(field)}")
+    for test in records_by_type.get("VerificationRecord", {}).values():
+        if test.get("requirement_id") not in requirements:
+            errors.append(f"{test.get('id')}: unresolved requirement {test.get('requirement_id')}")
 
     return errors
 
