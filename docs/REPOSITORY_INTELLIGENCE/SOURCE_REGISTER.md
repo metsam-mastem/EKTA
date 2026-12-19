@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|
 | RI-SRC-001 | [GitIngest](https://gitingest.com/) | Hosted web service | Service terms and privacy policy apply | Hosted codebase digest | Official website and docs searched |
 | RI-SRC-002 | [GitIngest API docs](https://gitingest.com/docs) | API documentation | Provider documentation | Endpoint discovery and OpenAPI schema | Search result; live schema not fetched by GitHub connector |
+| RI-SRC-013 | [GitIngest AI-agent integration guide](https://gitingest.com/llms.txt) | Agent integration guide | Provider documentation | CLI/Python automation, filtering, output and security guidance | Inspected 2026-12-19 |
 | RI-SRC-003 | [coderamp-labs/gitingest](https://github.com/coderamp-labs/gitingest) | Source repository | MIT observed | CLI, Python package and self-hosting reference | GitHub repository metadata read |
 | RI-SRC-004 | [GitDiagram](https://gitdiagram.com/) | Hosted web service | Service terms apply | Interactive architecture diagram | Official site and guides searched |
 | RI-SRC-005 | [GitDiagram visualization guide](https://gitdiagram.com/visualize-codebase) | Product guide | Provider documentation | Diagram generation, sampling and limitations | Search result updated 2026-11-09 |
