@@ -13,11 +13,14 @@
 | RI-SRC-005 | [GitDiagram visualization guide](https://gitdiagram.com/visualize-codebase) | Product guide | Provider documentation | Diagram generation, sampling and limitations | Search result updated 2026-11-09 |
 | RI-SRC-006 | [GitDiagram README guide](https://gitdiagram.com/guides/readme-architecture-diagram) | Product guide | Provider documentation | Mermaid export and README integration | Search result updated 2026-11-09 |
 | RI-SRC-007 | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | Source repository | MIT observed | Self-host architecture, MCP and implementation reference | GitHub README and architecture search results |
-| RI-SRC-008 | [GitHub README documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | Platform documentation | GitHub documentation terms | README quality and community signals | Search result |
-| RI-SRC-009 | [GitHub Mermaid documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) | Platform documentation | GitHub documentation terms | Native Mermaid rendering | Referenced by GitDiagram guide; re-check current docs before major changes |
-| RI-SRC-010 | [GitHub repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) | Platform documentation | GitHub documentation terms | Search/discovery metadata | Not yet independently inspected in this workstream |
+| RI-SRC-008 | [GitDiagram Privacy Policy](https://gitdiagram.com/privacy) | Privacy / data handling | Provider privacy statement | Private/public processing, AI-provider data flow and retention review | Last updated 2026-12-11 |
+| RI-SRC-009 | [GitHub README documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) | Platform documentation | GitHub documentation terms | README quality and community signals | Search result |
+| RI-SRC-010 | [GitHub Mermaid documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) | Platform documentation | GitHub documentation terms | Native Mermaid rendering | Referenced by GitDiagram guide; re-check current docs before major changes |
+| RI-SRC-011 | [GitHub repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics) | Platform documentation | GitHub documentation terms | Search/discovery metadata | Not yet independently inspected in this workstream |
 
 ## Source code kits
+
+See [Source Kits and Integration Options](SOURCE_KITS.md) for upstream repositories, installation modes, self-hosting dependencies and the decision not to vendor either complete application into EKTA.
 
 | Kit ID | Repository | Intended use | Integration mode | Current decision |
 |---|---|---|---|---|
