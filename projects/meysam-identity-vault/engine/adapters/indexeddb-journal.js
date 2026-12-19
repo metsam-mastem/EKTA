@@ -116,12 +116,18 @@ export function createIndexedDbJournal({ indexedDB = globalThis.indexedDB, datab
       const tx = db.transaction(["jobs"], "readonly");
       return requestResult(tx.objectStore("jobs").get(id));
     },
-    async recoverInterrupted() {
+    async recoverInterrupted({ staleAfterMs = 24 * 60 * 60 * 1000 } = {}) {
       const rows = await this.listJobs({ limit: 500 });
-      const interrupted = rows.filter((job) => job.state === "RUNNING");
+      const cutoff = Date.now() - Math.max(60_000, staleAfterMs);
+      const interrupted = rows.filter((job) =>
+        job.state === "RUNNING" &&
+        Number.isFinite(Date.parse(job.updatedAt)) &&
+        Date.parse(job.updatedAt) < cutoff
+      );
       for (const job of interrupted) await this.updateJob(job.id, {
         state: "INTERRUPTED",
-        interruptedAt: new Date().toISOString()
+        interruptedAt: new Date().toISOString(),
+        recoveryReason: "No persisted progress update within the stale-job threshold."
       });
       return interrupted.length;
     },
