@@ -14,7 +14,7 @@
 | SHA-256 provenance | IMPLEMENTED | Streaming hash and automated test defined |
 | Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
 | SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
-| Source acquisition/sync | PLANNED | Pinned downloads, archive safety and checksum verification |
+| Source acquisition/sync | PLANNED | Pinned downloads, archive safety and checksum verification |\n| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout and output hashes |\n| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs |
 | FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
 | fontmake/ufo2ft adapter | PLANNED | Reproducible build fixture |
 | HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
@@ -31,7 +31,7 @@
 - **G0 Documentation:** complete.
 - **G1 Core CLI:** code implemented; automated execution evidence pending.
 - **G2 Source governance:** validator implemented; upstream pinning and license review pending.
-- **G3 Engine adapters:** not complete.
+- **G3 Engine adapters:** partial implementation; Fontmake and FontBakery adapters await CI and real-font integration evidence.
 - **G4 Multiscript QA:** not complete.
 - **G5 Local UI/API:** not complete.
 - **G6 Portable offline bundle:** not complete.
