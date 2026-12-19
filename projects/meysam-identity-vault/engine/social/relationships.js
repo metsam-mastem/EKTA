@@ -7,6 +7,7 @@ function pairKey(a, b) { return [a, b].sort().join("::"); }
 
 /** Pure relationship rules. Persistence and authorization belong to the caller/server. */
 export function createConnectionRequest({ id, from, to, createdAt = new Date().toISOString() }) {
+  if (typeof id !== "string" || !id.trim()) throw new TypeError("connection id is required");
   requireId(from, "from");
   requireId(to, "to");
   if (from === to) throw new TypeError("You cannot connect to yourself");
@@ -42,7 +43,7 @@ export function createFollow({ followerId, followedId, createdAt = new Date().to
   requireId(followerId, "followerId");
   requireId(followedId, "followedId");
   if (followerId === followedId) throw new TypeError("You cannot follow yourself");
-  return { id: pairKey(followerId, followedId), followerId, followedId, createdAt };
+  return { id: followerId + "->" + followedId, followerId, followedId, createdAt };
 }
 
 export function createBlock({ blockerId, blockedId, reason = "user_choice", createdAt = new Date().toISOString() }) {
@@ -66,6 +67,7 @@ export function canDiscoverProfile({ viewerId, profile, blocks = [] }) {
 }
 
 export function createProfessionalPost({ id, authorId, body, visibility = "public", kind = "update", createdAt = new Date().toISOString() }) {
+  if (typeof id !== "string" || !id.trim()) throw new TypeError("post id is required");
   requireId(authorId, "authorId");
   const content = String(body ?? "").trim();
   if (!content || content.length > 5000) throw new TypeError("Post body must contain 1–5000 characters");
