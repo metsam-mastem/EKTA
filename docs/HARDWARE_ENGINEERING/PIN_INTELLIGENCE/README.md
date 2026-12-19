@@ -18,10 +18,10 @@ A modular, evidence-led platform to discover, describe, safely test, monitor and
 USB-C connector use does not imply USB 3.x capability. The first prototype uses the USB Full-Speed capability of a Pico-class RP2040 board. USB 3.x, USB-C Power Delivery and SuperSpeed analysis are separate modules requiring dedicated controllers/PHYs and suitable measurement equipment.
 
 ## EKTA integration
-- Component identity and evidence: [EID](../../../../encyclopedia/electronics/eid/README.md)
+- Component identity and evidence: [EID](../../../encyclopedia/electronics/eid/README.md)
 - Hardware lifecycle: [HES](../README.md)
-- Device adapter safety: [UEIL](../../../UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md)
-- Bus/interface metadata: [bus interface schema](../../../../schemas/bus-interface.schema.json)
+- Device adapter safety: [UEIL](../../UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md)
+- Bus/interface metadata: [bus interface schema](../../../schemas/bus-interface.schema.json)
 
 EPF references existing EID/component records. It must not create a parallel component identity taxonomy.
 
