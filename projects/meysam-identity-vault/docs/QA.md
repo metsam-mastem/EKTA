@@ -21,7 +21,7 @@ This repository commit contains documentation and a UI scaffold. It does not cla
 
 ## Current branch review — 2026-12-19\n- [x] Correct malformed literal newline sequences in ELPE UI event handler; remove duplicate job-start branch.\n- [x] Remove artificial demo delays from the deterministic pipeline so displayed progress corresponds to actual stages.\n- [x] Validate workflow step shape and distinguish cancellation from failure.\n- [x] Add regression coverage for unknown-task human review and workflow cancellation.\n- [x] Add conservative low-resource device baseline and require it in the source checker.
 - [x] Add a pure device-tier/resource-budget policy with explicit opt-in gating for local models.
-- [x] Add native IndexedDB job/event/artifact journal and mark running jobs interrupted after reload.
+- [x] Add native IndexedDB job/event/artifact journal and mark stale running jobs interrupted after a 24-hour no-progress threshold.
 - [x] Avoid persisting raw task input/output in the workflow journal by default.
 - [x] Add JSON Resume 1.11.0 interoperability schema with source provenance and license notice.
 - [x] Add an open-source implementation atlas with reuse/defer decisions.\n- [ ] Execute the updated Node checker and full browser/device matrix. Latest GitHub Actions lookup for the newest branch commit returned no workflow runs; validation is NOT RUN.\n\n## Known issues from prior V2 package
