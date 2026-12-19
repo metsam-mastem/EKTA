@@ -19,6 +19,7 @@ class RepositoryIntelligenceDocumentationTests(unittest.TestCase):
             "WORKFLOWS.md",
             "REVERSE_ENGINEERING.md",
             "SOURCE_REGISTER.md",
+            "SOURCE_KITS.md",
             "tool-profile.yml",
             "README_DIAGRAM.mmd",
         ]
