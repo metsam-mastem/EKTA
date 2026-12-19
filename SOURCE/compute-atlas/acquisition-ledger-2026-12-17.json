@@ -24,39 +24,9 @@
       "source_bytes": 23506063
     },
     {
-      "manifest": "artifacts/remainder/ekta-source-batch-25-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 315458479
-    },
-    {
-      "manifest": "artifacts/remainder/ekta-source-batch-35-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 113780313
-    },
-    {
-      "manifest": "artifacts/remainder/ekta-source-batch-30-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 322124437
-    },
-    {
-      "manifest": "artifacts/remainder/ekta-source-batch-40-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 436677588
-    },
-    {
-      "manifest": "artifacts/remainder/ekta-source-batch-45-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 46368807
-    },
-    {
-      "manifest": "artifacts/remainder/ekta-source-batch-20-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 257187051
-    },
-    {
-      "manifest": "artifacts/initial/ekta-source-batch-10-50033242623/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 502780197
+      "manifest": "artifacts/initial/ekta-source-batch-5-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 4,
+      "source_bytes": 118491250
     },
     {
       "manifest": "artifacts/initial/ekta-source-batch-15-50033242623/SOURCE_ACQUISITION/manifest.json",
@@ -69,9 +39,39 @@
       "source_bytes": 168670689
     },
     {
-      "manifest": "artifacts/initial/ekta-source-batch-5-50033242623/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 4,
-      "source_bytes": 118491250
+      "manifest": "artifacts/initial/ekta-source-batch-10-50033242623/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 502780197
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-40-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 436677588
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-25-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 315458479
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-45-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 46368807
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-20-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 257187051
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-35-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 113780313
+    },
+    {
+      "manifest": "artifacts/remainder/ekta-source-batch-30-50035128982/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 5,
+      "source_bytes": 322124437
     }
   ],
   "repositories": [
