@@ -33,6 +33,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: python -m pip install -e ".[dev]"
-      - run: python -m pytest -q tests/test_wbr.py
+      - run: python -m pip install -e ".[dev,wbr-mcp]"
+      - run: python -m pytest -q tests/test_wbr.py tests/test_wbr_mcp.py
       - run: python -m json.tool schemas/wbr-task.schema.json > /dev/null
