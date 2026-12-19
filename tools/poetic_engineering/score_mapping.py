@@ -55,11 +55,14 @@ def evaluate_mapping(record: dict[str, Any]) -> dict[str, Any]:
 
     for name, weight in WEIGHTS.items():
         item = dimensions.get(name)
-        if item is None or item.get("status") == "NOT_ASSESSED":
+        if item is None:
             missing.append(name)
             continue
         if not isinstance(item, dict):
             raise ValueError(f"Dimension '{name}' must be an object.")
+        if item.get("status") == "NOT_ASSESSED":
+            missing.append(name)
+            continue
         left = _tokens(item.get("source_features", []))
         right = _tokens(item.get("target_features", []))
         overlap = jaccard(left, right)
