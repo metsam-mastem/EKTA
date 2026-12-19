@@ -57,8 +57,12 @@ export async function restoreNetworkBackup(store, backup, { cryptoImpl = globalT
     for (const item of items) {
       if (!item || typeof item.id !== "string" || !item.id || ids.has(item.id)) throw new TypeError("Missing or duplicate record id in " + name);
       ids.add(item.id);
-      if (name === "profiles" && item.handle) {
-        const handle = String(item.handle).toLowerCase();
+      if (name === "profiles") {
+        if (!/^miv:[a-z0-9][a-z0-9._:-]{2,127}$/i.test(item.id)) throw new TypeError("Invalid MIV profile id in backup");
+        if (typeof item.handle !== "string" || !/^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/.test(item.handle)) throw new TypeError("Invalid or non-normalized profile handle in backup");
+        if (typeof item.displayName !== "string" || !item.displayName.trim()) throw new TypeError("Profile display name is required in backup");
+        if (!["public", "private"].includes(item.visibility)) throw new TypeError("Invalid profile visibility in backup");
+        const handle = item.handle;
         if (handles.has(handle)) throw new TypeError("Duplicate profile handle in backup: " + handle);
         handles.add(handle);
       }
