@@ -15,8 +15,8 @@
 | Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
 | SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
 | Source acquisition/sync | PLANNED | Explicit pinned fetch, archive safety and checksum verification |
-| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout and output hashes |
-| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs |
+| Fontmake build adapter | IMPLEMENTED — validation pending | UFO/Designspace compiler invocation, timeout, output hashes and original minimal UFO fixture |
+| FontBakery QA adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profiles, timeout and captured logs; CI installation smoke test |
 | FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
 
 | HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
