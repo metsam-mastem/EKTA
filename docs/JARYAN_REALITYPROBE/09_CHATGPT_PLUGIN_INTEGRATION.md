@@ -19,7 +19,7 @@ The ChatGPT skill is a conversational verification interface for JARYAN RealityP
 
 The local CLI at `tools/realityprobe/` performs bounded, read-only filesystem metadata and Git observations and emits run-scoped JSON evidence. The ChatGPT skill does not automatically invoke that CLI, inspect local files, execute tests or fetch arbitrary source references. These are separate execution surfaces.
 
-A future MCP adapter may connect them, but it must preserve:
+A local MCP adapter now exists at `tools/realityprobe/mcp_server.py` and exposes the bounded `assess_local_claim(claim_file, target_root)` tool over stdio. It delegates to the existing in-process CLI functions and preserves the local execution boundary. It is not automatically connected to the ChatGPT skill plugin; a local MCP-capable host and explicit client configuration are still required.\n\nThe adapter must preserve:
 - explicit target scope and revision;
 - run-scoped evidence IDs and provenance;
 - READ_ONLY default;
