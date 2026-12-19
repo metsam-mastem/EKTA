@@ -4,6 +4,7 @@
 
 | Project | Identity | Scope | Status |
 |---|---|---|---|
+| [MIV — Meysam Identity Vault](meysam-identity-vault/README.md) | Living Resume & Verified Portfolio | Public profile, owner console, evidence vault, Google OIDC design, GitHub App integration and agentic governance | Foundation + UI prototype; authentication and native Android NOT IMPLEMENTED |
 | [VES](ves/README.md) | Visual Engineering Studio | Universal visual engineering workbench | Initial development slice |
 | [ICI](instagram-content-intelligence/README.md) | Instagram Content Intelligence | Local-first Instagram URL intake, guarded media acquisition, local MCP and multimodal handoff | v0.2 merged; live provider validation NOT RUN |
 | [ESPC](social-platform-connectors/README.md) | EKTA Social Platform Connectors | Telegram and Instagram official API connectors, encrypted credential vault, approval ledger and Instagram Business Login OAuth core | v0.3.0 foundation; callback server and live provider validation NOT RUN |
