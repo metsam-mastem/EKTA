@@ -1,6 +1,7 @@
 # Capability Discovery & Engineering Opportunity Portfolio
 
 **Program ID:** EKTA-IF-CD-001  
+**Project ID:** EKTA-IF-CD-001  
 **Version:** 0.1.0  
 **Status:** PROPOSED — portfolio and architecture baseline  
 **Parent:** EKTA Invention Factory  
