@@ -117,7 +117,7 @@ jobs:
       - name: Run OSV zero-finding report gate
         id: osv_gate
         continue-on-error: true
-        run: python tools/check_osv_report.py --report build/reports/osv-vulnerabilities.json --summary build/reports/osv-gate-summary.json
+        run: python tools/check_osv_report.py --report build/reports/osv-vulnerabilities.json --sbom build/reports/emew.spdx.json --summary build/reports/osv-gate-summary.json
 
       - name: Generate SPDX SBOM
         id: sbom
