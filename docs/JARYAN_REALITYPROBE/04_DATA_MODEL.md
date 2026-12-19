@@ -22,9 +22,11 @@ Minimum fields:
 - `subject`: system, artifact or capability being assessed.
 - `statement`: falsifiable proposition.
 - `scope`: repository/path, revision and environment.
-- `acceptance_criteria`: one or more measurable conditions.
+- `acceptance_criteria`: objects containing `criterion_id`, `check_id` and a supported `assertion`.
 - `required_checks`: allowlisted probe/check identifiers.
 - `created_at`: timestamp or source record locator.
+
+Every acceptance criterion must map to a required check. The 0.1.0 implementation accepts only `directory_exists` for `filesystem.root_exists` and `git_metadata_available` for `git.repository_state`. This prevents a generic PASS from being promoted to VERIFIED without an explicit, supported criterion mapping.
 
 A claim must be atomic enough to evaluate. Compound claims should be decomposed into independently testable subclaims.
 
