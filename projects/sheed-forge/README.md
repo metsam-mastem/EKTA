@@ -32,6 +32,7 @@ The first executable vertical slice supports only `build123d` + `brep` + `parame
 - [Sample manifest](manifests/sample-parametric-box.json)
 - [CAD build runner](../../tools/build_sheed_forge.py)
 - [CAD build tests](../../tests/sheed_forge/test_parametric_build.py)
+- [JSON Schema](../../schemas/sheed-forge-job.schema.json)
 
 ## Local execution
 
@@ -44,7 +45,6 @@ python tools/build_sheed_forge.py \\
 ```
 
 The job writes `model.step`, `model.stl` and `report.json` under `build/artifacts/<job_id>/`. The report records dimensions in millimetres, volume, solid count, mesh watertightness, triangle count, engine version and output filenames.
-- [JSON Schema](../../schemas/sheed-forge-job.schema.json)
 
 ## Operating principle
 The repository is the canonical source for specifications, manifests, scripts and tests. Runners are replaceable execution targets. Artifacts are immutable outputs associated with a unique job and source revision.
