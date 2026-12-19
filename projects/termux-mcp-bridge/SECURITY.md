@@ -10,8 +10,13 @@ The bridge grants a remote MCP client controlled access to files readable or wri
 - TLS supplied by the outbound tunnel.
 - High-entropy bearer token, stored outside the repository with mode 0600.
 - Constant-time token comparison.
+- Dedicated default root: `$HOME/JARYAN-Bridge-Workspace`; the full Termux HOME is never exposed.
+- Additional shared storage is disabled unless one explicit `JARYAN_SHARED_ROOT` is configured.
+- Sensitive path components and credential-like filenames are denied and omitted from listings/search.
+- The bearer token file must remain outside all approved roots.
 - Strict path canonicalization and allowlist enforcement.
 - Symlink escape prevention.
+- Exact Origin allowlist for browser-originated requests; remote origins must be configured explicitly with `JARYAN_ALLOWED_ORIGINS`.
 - No arbitrary command execution.
 - Text read and upload size limits.
 - Explicit confirmation for deletion.
