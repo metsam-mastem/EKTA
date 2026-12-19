@@ -86,14 +86,42 @@ def evaluate_plugin_registry(root: Path) -> dict[str, Any]:
                 plugin_id=plugin_id,
             ))
 
-        for schema_ref in manifest.get("input_schemas", []) + manifest.get("output_schemas", []):
-            if not isinstance(schema_ref, str) or not schema_ref or Path(schema_ref).is_absolute() or ".." in Path(schema_ref).parts:
+        schema_refs: list[Any] = []
+        for field in ("input_schemas", "output_schemas"):
+            refs = manifest.get(field, [])
+            if isinstance(refs, list):
+                schema_refs.extend(refs)
+            elif refs is not None:
+                findings.append(_finding(
+                    "invalid_schema_reference_list",
+                    f"{field} must be a list of repository-relative paths.",
+                    plugin_id=plugin_id,
+                ))
+        for schema_ref in schema_refs:
+            if (
+                not isinstance(schema_ref, str)
+                or not schema_ref
+                or Path(schema_ref).is_absolute()
+                or "\\" in schema_ref
+                or ".." in Path(schema_ref).parts
+            ):
                 findings.append(_finding(
                     "unsafe_schema_reference",
                     f"Schema reference {schema_ref!r} must be a repository-relative path without traversal.",
                     plugin_id=plugin_id,
                 ))
-            elif not (root / schema_ref).is_file():
+                continue
+            resolved_ref = (root / schema_ref).resolve()
+            try:
+                resolved_ref.relative_to(root.resolve())
+            except ValueError:
+                findings.append(_finding(
+                    "unsafe_schema_reference",
+                    f"Schema reference {schema_ref!r} resolves outside the repository root.",
+                    plugin_id=plugin_id,
+                ))
+                continue
+            if not resolved_ref.is_file():
                 findings.append(_finding(
                     "schema_reference_missing",
                     f"Referenced schema {schema_ref!r} does not exist.",
@@ -107,7 +135,13 @@ def evaluate_plugin_registry(root: Path) -> dict[str, Any]:
             continue
         graph[plugin_id] = []
         for dependency in dependencies:
-            if dependency not in by_id:
+            if not isinstance(dependency, str) or not dependency:
+                findings.append(_finding(
+                    "dependency_invalid",
+                    f"Dependency reference {dependency!r} must be a non-empty plugin ID.",
+                    plugin_id=plugin_id,
+                ))
+            elif dependency not in by_id:
                 findings.append(_finding(
                     "dependency_missing",
                     f"Dependency {dependency!r} is not registered.",
