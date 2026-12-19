@@ -48,7 +48,8 @@ Copy the HTTPS URL printed by cloudflared. MCP endpoint is that URL plus `/mcp`.
 - Create directories.
 - Copy and move files/directories.
 - All filesystem mutations require a short-lived, single-use approval ticket issued by the trusted dashboard after an explicit confirmation.
-- Responsive browser file panel with browse, search, preview, edit, create-folder, upload, download and delete actions.
+- Responsive browser file panel with browse, search, preview, edit, create-folder, copy, move, upload, download and delete actions.
+- Manual MCP approval console that issues a one-time `approval_id` bound to one operation and exact path(s), valid for 90 seconds.
 - MCP tools exposed at `/mcp`.
 
 ## Filesystem scope
