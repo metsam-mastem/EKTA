@@ -75,3 +75,8 @@ The Offline Vault adapter now has a real-vault round-trip test using the reposit
 - Vault backup SHA-256: `170b4a9aecf83ec2606e638ea10bb34c70449faca20a0f6aa6d28afb4cc136a6`.
 - Source archive license review remains REQUIRED; imported records are LOCAL_ONLY.
 - Device-specific offline build acceptance remains NOT RUN.
+
+## Repository-wide validation
+
+- EKTA repository workflow: https://github.com/metsam-mastem/EKTA/actions/runs/50552622207 — PASS.
+- The tracked identifier audit initially found the catalog ID only under a reference-style catalog_id key. The catalog now declares the canonical id field; the repository-wide identifier audit passes on the validated revision.

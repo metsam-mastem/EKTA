@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "project": "EKTA Polyglot Engineering 0.1.0",
+  "validation": {
+    "run_id": 50552622192,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552622192",
+    "head_sha": "f92a6291e78ace31c64a07942fe2dca70669502b",
+    "conclusion": "success",
+    "polyglot_unit_tests": {
+      "passed": 15,
+      "failed": 0
+    },
+    "existing_source_fetcher_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "smoke": {
+      "rust": {
+        "status": "PASS",
+        "version": "1.100.1"
+      },
+      "go": {
+        "status": "PASS",
+        "version": "1.26.12"
+      },
+      "r": {
+        "status": "PASS",
+        "version": "4.6.2"
+      },
+      "python": {
+        "status": "PASS",
+        "version": "3.12.16"
+      },
+      "php": {
+        "status": "PASS",
+        "version": "8.5.4"
+      }
+    }
+  },
+  "repository_validation": {
+    "run_id": 50552622207,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552622207",
+    "conclusion": "success",
+    "identifier_integrity_audit": "PASS"
+  },
+  "acquisition": {
+    "run_id": 50552113815,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552113815",
+    "artifact_id": 17335571592,
+    "artifact_name": "ekta-polyglot-acquisition-50552113815",
+    "artifact_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552113815/artifacts/17335571592",
+    "github_artifact_sha256": "ab4c90f83ac206994fd723b38bfd66d64897bfed367edc6b9271aab04ae2c772",
+    "artifact_size_bytes": 190305422,
+    "documentation": {
+      "selected": 29,
+      "downloaded": 29,
+      "failed": 0,
+      "downloaded_bytes": 3216926,
+      "sha256_verified": 29
+    },
+    "repositories": {
+      "selected": 20,
+      "downloaded": 17,
+      "failed": 0,
+      "skipped_by_size": 3,
+      "downloaded_bytes": 95011685,
+      "sha256_verified": 17,
+      "skipped_ids": [
+        "php-src",
+        "cpython",
+        "ggplot2"
+      ],
+      "license_review": "REQUIRED"
+    }
+  },
+  "offline_vault": {
+    "status": "PASS",
+    "imported_documentation": 29,
+    "imported_source_archives": 17,
+    "imported_total": 46,
+    "backup_size_bytes": 98365440,
+    "backup_sha256": "170b4a9aecf83ec2606e638ea10bb34c70449faca20a0f6aa6d28afb4cc136a6",
+    "backup_manifest_entries": 93,
+    "backup_manifest_entries_sha256_and_size_verified": 93,
+    "restore_test": "NOT RUN",
+    "license_state": "LOCAL_ONLY / REVIEW_REQUIRED"
+  },
+  "source_license_inventory": "projects/polyglot-engineering/SOURCE_LICENSE_INVENTORY.md",
+  "status": {
+    "merge": "NOT_PERFORMED",
+    "publication": "NOT_PERFORMED",
+    "offline_device_acceptance": "NOT_RUN",
+    "redistribution_approval": "NOT_GRANTED"
+  },
+  "notes": [
+    "The final acquisition workflow imported 29 documentation snapshots and 17 pinned source archives into EKTA Offline Vault.",
+    "All 46 acquired payloads were verified against SHA-256 before import; all 93 files in the portable vault backup were independently checked against the embedded backup manifest.",
+    "Three repositories were skipped by the configured size ceiling; no archive was extracted or executed.",
+    "All imported source records remain LOCAL_ONLY / REVIEW_REQUIRED pending exact-revision license and third-party notice review.",
+    "Offline builds on Android/Termux, Linux ARM64, Windows and macOS have not yet been accepted."
+  ]
+}

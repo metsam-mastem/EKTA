@@ -69,7 +69,7 @@ python tools/offline_vault.py verify --vault .local/polyglot-vault
 python tools/offline_vault.py backup --vault .local/polyglot-vault --output build/polyglot-vault.tar
 ~~~
 
-The vault import adapter verifies every manifest SHA-256 and size before import. The acquisition workflow initializes a fresh CI vault, imports both profiles, verifies the vault and uploads a portable vault backup. Restore with `python tools/offline_vault.py restore --backup EKTA_Polyglot_Offline_Vault_0.1.0.tar --target .local/polyglot-vault`, then run `python tools/offline_vault.py verify --vault .local/polyglot-vault`. Source archives remain opaque bytes; license records remain LOCAL_ONLY / REVIEW_REQUIRED.
+The [source license inventory](SOURCE_LICENSE_INVENTORY.md) records upstream SPDX declarations and outstanding review. The vault import adapter verifies every manifest SHA-256 and size before import. The acquisition workflow initializes a fresh CI vault, imports both profiles, verifies the vault and uploads a portable vault backup. Restore with `python tools/offline_vault.py restore --backup EKTA_Polyglot_Offline_Vault_0.1.0.tar --target .local/polyglot-vault`, then run `python tools/offline_vault.py verify --vault .local/polyglot-vault`. Source archives remain opaque bytes; license records remain LOCAL_ONLY / REVIEW_REQUIRED.
 
 ## Acquisition constraints
 
@@ -90,7 +90,9 @@ The acquisition engine does not extract, install, import or execute downloaded a
 | Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50552113815 |
 | Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 | 
 | GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |
-| Offline Vault import | PASS | 29 documentation + 17 source archives imported; vault backup created and independently checked |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
+| Offline Vault import | PASS | 29 documentation + 17 source archives imported; vault backup created and independently checked |
+| Repository-wide EKTA validation | PASS | Identifier audit and full repository validation; Actions Run #50552622207 |
+| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
 
 ## Non-goals for 0.1
 
