@@ -10,17 +10,17 @@ import { searchProfiles, buildPublicDirectoryRecord } from '../engine/social/dir
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
 'README.md','docs/DEVICE-BASELINE.md','docs/OPEN-SOURCE-ATLAS.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md','docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
-'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest','app/claims.html','app/claims-ui.js','app/claims-ui.css',
+'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest','app/claims.html','app/claims-ui.js','app/claims-ui.css','engine/identity/claims.js',
 'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js','schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/social-profile.schema.json','network/manifest.webmanifest','schemas/THIRD-PARTY-NOTICES.md','docs/PROFESSIONAL-NETWORK.md','docs/SOCIAL-SOURCES.md','docs/NETWORK-IMPLEMENTATION-STATUS.md','docs/PROJECT-STATUS.md','docs/BACKUP-RESTORE.md',
 'network/index.html','network/network.js','network/network.css','network/manifest.webmanifest','network/icon.svg','miv-sw.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'];
 const missing=must.filter(p=>!existsSync(join(root,p)));
 if(missing.length) throw new Error('Missing required project files: '+missing.join(', '));
-const jsFiles=['app/app.js','app/sw.js','app/claims-ui.js','web-v2/app.js','web-v2/sw.js','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'];
+const jsFiles=['app/app.js','app/sw.js','app/claims-ui.js','engine/identity/claims.js','web-v2/app.js','web-v2/sw.js','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'];
 for(const f of jsFiles){const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);}
 for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json']) JSON.parse(readFileSync(join(root,f),'utf8'));
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
-if(!sw.includes("u.pathname.includes('/api/')")) throw new Error('Owner service worker must bypass API paths');
-for(const asset of ['claims.html','claims-ui.js','claims-ui.css']) if(!sw.includes(asset)) throw new Error('Owner service worker must precache '+asset);
+if(!sw.includes("u.pathname.includes('/api/')")||!sw.includes("p!=='./'")) throw new Error('Owner service worker must bypass APIs and restrict caching to explicit assets');
+for(const asset of ['claims.html','claims-ui.js','claims-ui.css','../engine/identity/claims.js']) if(!sw.includes(asset)) throw new Error('Owner service worker must precache '+asset);
 const networkSw=readFileSync(join(root,'miv-sw.js'),'utf8');
 if(!networkSw.includes('STATIC_PATHS')||!networkSw.includes('/api/')) throw new Error('Network service worker must cache only static assets and bypass API paths');
 const networkApp=readFileSync(join(root,'network/network.js'),'utf8');
