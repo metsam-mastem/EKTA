@@ -8,4 +8,5 @@
 - Added open-source hardware/firmware research register and assembly/test gates.
 - Added Pico SDK C firmware starter for bare RP2040 and CI compilation job.
 - Preserved MicroPython firmware as temporary development-board bring-up only.
+- Added mechanical assembly plan and Revision A release checklist.
 - KiCad EPF schematic/PCB, ERC/DRC, Gerbers, physical assembly and hardware tests remain NOT RELEASED / NOT RUN.
