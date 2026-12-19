@@ -30,7 +30,9 @@ const source = memoryStore({
   profiles: [{ id: "miv:person-001", handle: "meysam.dev", displayName: "Meysam", visibility: "private" }],
   posts: [{ id: "post-1", authorId: "miv:person-001", body: "Offline note", visibility: "private" }]
 });
-const backup = await exportNetworkBackup(source, { cryptoImpl: webcrypto, createdAt: "2026-12-19T00:00:00.000Z" });
+const backup = await exportNetworkBackup(source, { cryptoImpl: webcrypto, createdAt: "2026-12-19T00:00:00.000Z", maximumPerStore: 1 });
+assert.equal(backup.records.profiles.length, 1);
+await assert.rejects(() => exportNetworkBackup(memoryStore({ profiles: [{ id: "miv:one" }, { id: "miv:two" }] }), { cryptoImpl: webcrypto, maximumPerStore: 1 }), /limit exceeded/);
 assert.equal(backup.records.profiles.length, 1);
 assert.equal(backup.records.posts.length, 1);
 const target = memoryStore();
