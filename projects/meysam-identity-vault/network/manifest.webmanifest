@@ -1,0 +1,14 @@
+{
+  "id": "./index.html",
+  "name": "MIV Network",
+  "short_name": "MIV Network",
+  "description": "Local-first professional identity and directory",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101d2b",
+  "theme_color": "#101d2b",
+  "icons": []
+}
