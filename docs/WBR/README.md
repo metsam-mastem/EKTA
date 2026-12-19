@@ -1,6 +1,6 @@
 # EKTA Workbench Runner (WBR)
 
-**Product ID:** EKTA-WBR-0001  
+**Document ID:** EKTA-WBR-0001  
 **Version:** 0.1.0 foundation  
 **Status:** IMPLEMENTED (bounded artifact-generation vertical slice); broader execution platform PROPOSED  
 **Canonical repository:** `metsam-mastem/EKTA`
