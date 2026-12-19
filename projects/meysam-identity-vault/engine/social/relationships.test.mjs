@@ -26,6 +26,9 @@ assert.throws(() => createFollow({ followerId: a, followedId: a }), /yourself/);
 
 const block = createBlock({ blockerId: a, blockedId: b });
 assert.equal(isBlockedBetween(a, b, [block]), true);
+const reverseBlock = createBlock({ blockerId: b, blockedId: a });
+assert.notEqual(block.id, reverseBlock.id);
+assert.equal(isBlockedBetween(a, b, [block, reverseBlock]), true);
 assert.equal(canDiscoverProfile({ viewerId: a, profile: { id: b, visibility: "public" }, blocks: [block] }), false);
 assert.equal(canDiscoverProfile({ viewerId: a, profile: { id: b, visibility: "private" } }), false);
 
