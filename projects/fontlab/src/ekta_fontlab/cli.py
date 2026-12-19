@@ -15,6 +15,7 @@ from .acquisition import acquire_github_source
 from .engines import build_with_fontmake, run_fontbakery
 from .rendering import rasterize_text
 from .shaping import shape_text
+from .server import serve
 
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
@@ -238,6 +239,10 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("font", type=Path)
     render.add_argument("text")
     render.add_argument("--pixel-size", type=int, default=32)
+    web = sub.add_parser("serve", help="Start loopback-only local workbench")
+    web.add_argument("root", type=Path)
+    web.add_argument("--host", default="127.0.0.1")
+    web.add_argument("--port", type=int, default=8765)
     return parser
 
 
@@ -272,6 +277,13 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["success"] else 2
+    if args.command == "serve":
+        try:
+            serve(args.root, args.host, args.port)
+        except (OSError, ValueError) as exc:
+            print(f"server error: {exc}", file=sys.stderr)
+            return 2
+        return 0
     if args.command == "shape":
         try:
             result = shape_text(args.font, args.text, direction=args.direction, script=args.script, language=args.language)
