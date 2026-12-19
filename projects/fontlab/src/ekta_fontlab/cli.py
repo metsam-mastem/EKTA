@@ -12,7 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from .acquisition import acquire_github_source
-from .engines import build_with_fontmake, run_fontbakery
+from .engines import build_with_fontmake, run_fontbakery, run_fontforge
 from .rendering import rasterize_text
 from .shaping import shape_text
 from .server import serve
@@ -219,6 +219,10 @@ def build_parser() -> argparse.ArgumentParser:
     qa.add_argument("font", type=Path)
     qa.add_argument("--profile", choices=("universal", "googlefonts"), default="universal")
     qa.add_argument("--timeout", type=int, default=300)
+    forge = sub.add_parser("fontforge", help="Convert a font using FontForge")
+    forge.add_argument("source", type=Path)
+    forge.add_argument("output", type=Path)
+    forge.add_argument("--timeout", type=int, default=300)
     sources = sub.add_parser("sources", help="Validate source and license registry")
     sources_sub = sources.add_subparsers(dest="sources_command", required=True)
     validate = sources_sub.add_parser("validate")
@@ -264,6 +268,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build":
         try:
             result = build_with_fontmake(args.source, args.output_dir, args.format, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
+    if args.command == "fontforge":
+        try:
+            result = run_fontforge(args.source, args.output, args.timeout)
         except (OSError, ValueError) as exc:
             print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
             return 2
