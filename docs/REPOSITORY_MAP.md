@@ -36,7 +36,7 @@ EKTA/
 │   └── web/               # Persian RTL browser workbench, including /eid
 ├── scripts/               # local launch scripts
 ├── templates/             # canonical record and work-item forms
-├── tools/                 # validators and graph builder
+├── tools/                 # validators and graph builder\n│   └── realityprobe/      # read-only JARYAN RealityProbe reference MVP
 ├── tests/                 # runtime, workspace API and repository tests
 └── .github/workflows/     # continuous integration gates
 ```
@@ -297,3 +297,11 @@ The initial coordinator does not execute models, adapters, external processes or
 
 - `projects/fontlab/` — local-first font engineering workbench: architecture, source registry, data model, offline synchronization policy, research register, build/test plan, roadmap and initial Python CLI.
 - `docs/TYPE_ATLAS/` remains the canonical typography knowledge atlas; `docs/TYPE_ATLAS/VAZIR_NEXT/` remains the flagship typeface design project.
+
+
+## JARYAN RealityProbe
+
+- `docs/JARYAN_REALITYPROBE/` — claim verification requirements, architecture, data model, verdict protocol, security model, historical provenance, implementation status and source register.
+- `schemas/realityprobe-*.schema.json` — claim, evidence and evaluation-report contracts.
+- `tools/realityprobe/` — Python standard-library reference MVP and unit tests.
+- The subsystem is additive. It reuses EKTA evidence/provenance and verification conventions; it does not introduce a parallel taxonomy or replace VES.
