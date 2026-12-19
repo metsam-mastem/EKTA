@@ -1,6 +1,6 @@
 # Research and Source Register
 
-**Register ID:** EKTA-PE-REF-0001  
+**Document ID:** EKTA-PE-REF-0001  
 **Review date:** 2026-12-19  
 **Status:** Initial bibliography; verify full text and exact edition before scholarly publication.
 
