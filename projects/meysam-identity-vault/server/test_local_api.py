@@ -58,6 +58,8 @@ class LocalApiTests(unittest.TestCase):
             self.assertTrue(response.geturl().endswith("/app/index.html"))
             self.assertIn("./claims.html", html)
             self.assertIn("Content-Security-Policy", response.headers)
+        with urlopen(self.base + "/app/", timeout=3) as response:
+            self.assertTrue(response.geturl().endswith("/app/index.html"))
         with urlopen(self.base + "/owner-sw.js", timeout=3) as response:
             worker = response.read().decode("utf-8")
             self.assertIn("/api/", worker)
