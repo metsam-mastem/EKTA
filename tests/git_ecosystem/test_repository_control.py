@@ -2,6 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+import subprocess
 
 import importlib.util
 
@@ -14,6 +16,7 @@ SPEC.loader.exec_module(MODULE)
 ControlError = MODULE.ControlError
 parse_full_name = MODULE.parse_full_name
 validate_backup_report = MODULE.validate_backup_report
+verify_backup_signature = MODULE.verify_backup_signature
 
 
 class RepositoryNameTests(unittest.TestCase):
@@ -60,6 +63,31 @@ class BackupGateTests(unittest.TestCase):
             path.write_text(json.dumps(report), encoding="utf-8")
             with self.assertRaisesRegex(ControlError, "restore_test"):
                 validate_backup_report(path, "metsam-mastem/EKTA")
+
+    def test_requires_a_valid_signature_from_the_trusted_key(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / "verification.json"
+            signature = root / "verification.json.sig"
+            public_key = root / "trusted-public.pem"
+            for item in (report, signature, public_key):
+                item.write_text("test", encoding="utf-8")
+            completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="Verified OK", stderr="")
+            with patch("repository_control.subprocess.run", return_value=completed):
+                verify_backup_signature(report, signature, public_key)
+
+    def test_rejects_an_invalid_backup_signature(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / "verification.json"
+            signature = root / "verification.json.sig"
+            public_key = root / "trusted-public.pem"
+            for item in (report, signature, public_key):
+                item.write_text("test", encoding="utf-8")
+            completed = subprocess.CompletedProcess(args=[], returncode=1, stdout="Verification failure", stderr="")
+            with patch("repository_control.subprocess.run", return_value=completed):
+                with self.assertRaisesRegex(ControlError, "signature"):
+                    verify_backup_signature(report, signature, public_key)
 
     def test_rejects_report_for_another_repository(self):
         report = {
