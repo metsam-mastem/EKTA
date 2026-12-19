@@ -14,6 +14,7 @@ assert.equal(validatePublicProfile(profiles[0]).valid, true);
 assert.equal(validatePublicProfile(profiles[2]).valid, false);
 assert.equal(searchProfiles(profiles, "miv:person-001")[0].handle, "meysam.dev");
 assert.equal(searchProfiles(profiles, "@sara")[0].id, "miv:person-002");
+assert.equal(searchProfiles(profiles, "@sara.design@community.example")[0].id, "miv:person-002");
 assert.equal(searchProfiles(profiles, "embedded").length, 2);
 assert.equal(searchProfiles(profiles, "embedded")[0].id, "miv:person-004");
 assert.equal(searchProfiles(profiles, "private.user").length, 0);
