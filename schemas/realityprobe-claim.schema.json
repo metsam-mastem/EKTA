@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/realityprobe-claim.schema.json",
+  "title": "RealityProbe Assessment Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "subject",
+    "statement",
+    "scope",
+    "acceptance_criteria",
+    "required_checks"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "check_id",
+          "assertion"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check_id": {
+            "enum": [
+              "filesystem.root_exists",
+              "git.repository_state"
+            ]
+          },
+          "assertion": {
+            "enum": [
+              "directory_exists",
+              "git_metadata_available"
+            ]
+          }
+        }
+      }
+    },
+    "required_checks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "filesystem.root_exists",
+          "git.repository_state"
+        ]
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claim_ref": {
+      "type": "string",
+      "description": "Optional reference to an existing canonical EKTA claim ID; no new canonical ID is allocated by this request."
+    }
+  },
+  "description": "Run-scoped request envelope. This is not a canonical EKTA claim record; canonical claims use schemas/claim.schema.json and docs/TRACEABILITY_MODEL.md.",
+  "$comment": "claim_id is local to this assessment request. Use claim_ref to reference an existing canonical EKTA claim where available. Do not mint EKTA-CLM IDs without the repository namespace allocation gate."
+}
