@@ -2,14 +2,48 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createWorkflowEngine } from '../engine/core/workflow-engine.js';
+import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
+
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
-const must=['README.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md','docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md','app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest','web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js','schemas/claim.schema.json'];
+const must=[
+  'README.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
+  'docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
+  'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
+  'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
+  'schemas/claim.schema.json',
+  'engine/README.md','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
+];
 const missing=must.filter(p=>!existsSync(join(root,p)));
 if(missing.length) throw new Error('Missing required project files: '+missing.join(', '));
-for(const f of ['app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js']){const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});if(r.status!==0)throw new Error('Syntax error in '+f+': '+r.stderr)}
-for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json'])JSON.parse(readFileSync(join(root,f),'utf8'));
+
+const jsFiles=[
+  'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
+  'engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js'
+];
+for(const f of jsFiles){
+  const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
+  if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);
+}
+for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json'])
+  JSON.parse(readFileSync(join(root,f),'utf8'));
+
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
-if(!sw.includes("u.pathname.includes('/api/')"))throw new Error('Owner service worker must bypass API paths');
+if(!sw.includes("u.pathname.includes('/api/')")) throw new Error('Owner service worker must bypass API paths');
 const html=readFileSync(join(root,'app/index.html'),'utf8');
-if(!html.includes('manifest.webmanifest'))throw new Error('Owner app manifest is not linked');
-console.log('MIV checks PASS: required files, JavaScript syntax, JSON, manifest link, API cache exclusion');
+if(!html.includes('manifest.webmanifest')) throw new Error('Owner app manifest is not linked');
+
+const privateRoute=chooseExecutionLane({type:'external.research',sensitive:true},{localModel:true,remoteModel:true});
+if(privateRoute.lane!==LANE.LOCAL_MODEL) throw new Error('Sensitive task was not routed away from remote inference');
+const events=[];
+const engine=createWorkflowEngine({onEvent:event=>events.push(event)});
+const run=await engine.run({id:'ci-smoke',name:'CI smoke',input:2,steps:[
+  {id:'double',label:'Double',run:async value=>value*2},
+  {id:'add',label:'Add one',run:async value=>value+1}
+]});
+if(run.result!==5 || run.progress!==100 || run.state!=='SUCCEEDED') throw new Error('Workflow result/state mismatch');
+if(!events.some(event=>event.type==='step.completed') || !events.some(event=>event.type==='job.completed'))
+  throw new Error('Workflow events were not emitted');
+
+console.log('MIV checks PASS: files, JS syntax, JSON, service-worker API exclusion, deterministic routing, workflow execution and progress events');
