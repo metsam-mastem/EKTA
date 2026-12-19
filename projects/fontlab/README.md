@@ -12,11 +12,11 @@ FontLab coordinates font source discovery, provenance, licensing, local inventor
 - `ekta-fontlab doctor`
 - `ekta-fontlab init-db PATH`
 - `ekta-fontlab inventory PATH [--output JSON] [--db SQLITE] [--max-file-mb N]`
-- `ekta-fontlab sources validate [MANIFEST]`
+- `ekta-fontlab sources validate [MANIFEST]`\n- `ekta-fontlab build SOURCE --output-dir DIR [--format ttf|otf|variable]`\n- `ekta-fontlab qa FONT [--profile universal|googlefonts]`
 
-The inventory is local-only, hashes files using streaming SHA-256, accepts a single file or recursive directory, skips symlinks in recursive scans, limits optional metadata parsing for oversized files, and stores inspection status and variable axes in SQLite. FontTools is optional. No remote download, Git clone, font installation, binary rewriting or automatic license approval occurs.
+The inventory is local-only, hashes files using streaming SHA-256, accepts a single file or recursive directory, skips symlinks in recursive scans, limits optional metadata parsing for oversized files, and stores inspection status and variable axes in SQLite. FontTools is optional. No remote download, Git clone, font installation, binary rewriting or automatic license approval occurs.\n\nOptional engine adapters are now implemented: `.[build]` installs Fontmake for UFO/Designspace compilation; `.[qa]` installs FontBakery. Adapters use argument arrays (no shell), enforce timeouts, capture logs and record SHA-256 for generated artifacts. Missing optional tools fail with an explicit diagnostic; no tool is installed automatically. Example: `python -m pip install -e ".[dev,fonts,build,qa]"`, then `ekta-fontlab build ./sources/Example.ufo --output-dir ./var/build --format ttf` and `ekta-fontlab qa ./var/build/master_ttf/Example.ttf`.
 
-The source validator checks a machine-readable JSON registry, duplicate IDs, HTTPS URLs and license-state/evidence consistency. Missing immutable revisions and unverified licenses are warnings, not approvals.
+The source validator checks a machine-readable JSON registry, duplicate IDs, HTTPS URLs and license-state/evidence consistency. Three build/QA engine repositories are pinned to immutable commits with exact upstream license-file evidence. The remaining 12 catalog entries are unpinned and unreviewed. Missing immutable revisions and unverified licenses are warnings, not approvals.
 
 ## Quick start
 

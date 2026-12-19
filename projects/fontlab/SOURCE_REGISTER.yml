@@ -37,19 +37,25 @@ sources:
     name: fontmake
     url: https://github.com/googlefonts/fontmake
     role: UFO and Designspace compilation
-    license_status: verify-at-sync
+    pinned_revision: 92f6ea76ef4dde359d578738a99bbab5bdec3ef7
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/googlefonts/fontmake/blob/v3.12.2/LICENSE
     priority: high
   - id: FL-SRC-006
     name: ufo2ft
     url: https://github.com/googlefonts/ufo2ft
     role: UFO compilation backend
-    license_status: verify-at-sync
+    pinned_revision: 541fd0e8a1739f48f334ad95af1d74b6aaaffb56
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/googlefonts/ufo2ft/blob/v3.11.0/LICENSE
     priority: high
   - id: FL-SRC-007
     name: FontBakery
     url: https://github.com/fonttools/fontbakery
     role: font quality assurance
-    license_status: verify-at-sync
+    pinned_revision: 8c5fadc2ed815111e74196d9fa6d669fa545b09c
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fonttools/fontbakery/blob/v1.1.0/LICENSE.txt
     priority: high
   - id: FL-SRC-008
     name: ICU
@@ -99,3 +105,4 @@ sources:
     role: normative character data
     license_status: verify-at-sync
     priority: critical
+

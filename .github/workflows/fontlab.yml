@@ -42,3 +42,32 @@ jobs:
         run: ekta-fontlab doctor
       - name: Verify command help
         run: ekta-fontlab --help
+
+  engine-tool-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/fontlab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: projects/fontlab/pyproject.toml
+      - name: Install all optional FontLab engines
+        run: python -m pip install -e ".[dev,fonts,build,qa]"
+      - name: Verify Fontmake installation
+        run: python -m fontmake --version
+      - name: Verify FontBakery installation
+        run: fontbakery --help
+      - name: Verify FontLab build command
+        run: ekta-fontlab build --help
+      - name: Verify FontLab QA command
+        run: ekta-fontlab qa --help
+      - name: Build original UFO integration fixture
+        run: ekta-fontlab build tests/fixtures/minimal.ufo --output-dir ./var/fixture-build --format ttf
+      - name: Inventory built font and verify family metadata
+        run: |
+          ekta-fontlab inventory ./var/fixture-build --output ./var/fixture-inventory.json
+          python -c "import json; d=json.load(open('./var/fixture-inventory.json', encoding='utf-8')); assert d['count'] >= 1; assert any(r.get('family') == 'EKTA Fixture' for r in d['records']); print('UFO build and metadata verification passed')"
