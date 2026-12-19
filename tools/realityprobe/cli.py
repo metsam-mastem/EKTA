@@ -56,15 +56,15 @@ def load_claim(path: Path) -> dict[str, Any]:
     return data
 
 
-def evidence_record(claim_id: str, source: str, method: str, payload: Any) -> dict[str, Any]:
+def observation_record(claim_id: str, source: str, method: str, payload: Any) -> dict[str, Any]:
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     collected_at = utc_now()
     digest = hashlib.sha256(raw).hexdigest()
-    evidence_id = "EV-" + hashlib.sha256(
+    observation_id = "EV-" + hashlib.sha256(
         (claim_id + source + method + digest + collected_at).encode()
     ).hexdigest()[:16]
     return {
-        "evidence_id": evidence_id,
+        "observation_id": observation_id,
         "claim_id": claim_id, "source": source, "method": method, "collected_at": collected_at,
         "sha256": digest, "tool": "JARYAN RealityProbe",
         "tool_version": VERSION, "payload": payload,
@@ -115,10 +115,10 @@ def probe_filesystem(root: Path, claim_id: str):
             break
     payload = {"root": str(root.resolve()), "entry_count": len(entries), "truncated": truncated,
                "max_entries": MAX_ENTRIES, "max_hash_bytes": MAX_HASH_BYTES, "entries": entries}
-    ev = evidence_record(claim_id, str(root), "filesystem.metadata_and_digest", payload)
+    ev = observation_record(claim_id, str(root), "filesystem.metadata_and_digest", payload)
     return {"check_id": "filesystem.root_exists", "status": "PASS",
             "summary": "Target root exists; bounded metadata inventory collected.",
-            "evidence_refs": [ev["evidence_id"]], "criterion_refs": ["directory_exists"],
+            "observation_refs": [ev["observation_id"]], "criterion_refs": ["directory_exists"],
             "limitations": ["Inventory capped; oversized files not hashed."] if truncated else []}, [ev]
 
 
@@ -137,9 +137,9 @@ def probe_git(root: Path, claim_id: str):
                 "summary": "Git metadata unavailable or target is not a readable Git repository.",
                 "criterion_refs": []}, []
     payload = {"repository_root": top, "head": head, "branch": branch, "dirty": dirty}
-    ev = evidence_record(claim_id, top, "git.read_only_metadata", payload)
+    ev = observation_record(claim_id, top, "git.read_only_metadata", payload)
     return {"check_id": "git.repository_state", "status": "PASS",
-            "summary": "Local Git metadata collected.", "evidence_refs": [ev["evidence_id"]],
+            "summary": "Local Git metadata collected.", "observation_refs": [ev["observation_id"]],
             "criterion_refs": ["git_metadata_available"]}, [ev]
 
 
@@ -177,7 +177,7 @@ def run(claim: dict[str, Any], root: Path) -> dict[str, Any]:
     return {"probe_version": VERSION,
             "evaluation_id": "RUN-" + hashlib.sha256((claim["claim_id"] + now).encode()).hexdigest()[:12],
             "evaluated_at": now, "claim": claim, "scope": {"target_root": str(root.resolve())},
-            "checks": checks, "evidence": evidence, "verdict": aggregate(checks),
+            "checks": checks, "observations": evidence, "verdict": aggregate(checks),
             "limitations": ["Read-only reference MVP; not a production security boundary.",
                             "PASS applies only to explicitly mapped assertions and supplied scope.",
                             "Evidence digests establish content identity, not authenticity or correctness."]}
