@@ -1,7 +1,7 @@
 # Experiment 001 — Khayyam-attributed Ring, Object History and Provenance
 ## آزمایش نخست: حلقه، تاریخچه شیء و منشأ
 
-**Experiment ID:** EKTA-PE-EXP-001  
+**Document ID:** EKTA-PE-EXP-001  
 **Status:** DESIGN / NOT YET VALIDATED  
 **Input:** user-supplied couplet; attribution unverified.
 
