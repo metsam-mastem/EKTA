@@ -19,7 +19,8 @@ const jsFiles=['owner-sw.js','app/app.js','app/sw.js','app/claims-ui.js','engine
 for(const f of jsFiles){const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);}
 for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json']) JSON.parse(readFileSync(join(root,f),'utf8'));
 const sw=readFileSync(join(root,'owner-sw.js'),'utf8');
-if(!sw.includes('url.pathname.includes("/api/")')||!sw.includes("CORE.some(path => url.pathname.endsWith(path.replace"))||!sw.includes('const appRoot = new URL("./app/"')) throw new Error('Owner service worker must bypass APIs, cache allowlisted assets and serve the offline app start URL');
+const ownerSwRequirements=['url.pathname.includes("/api/")','CORE.some(path => url.pathname.endsWith(path.replace','const appRoot = new URL("./app/")'];
+if(ownerSwRequirements.some(fragment=>!sw.includes(fragment))) throw new Error('Owner service worker must bypass APIs, cache allowlisted assets and serve the offline app start URL');
 for(const asset of ['./app/claims.html','./app/claims-ui.js','./app/claims-ui.css','./engine/identity/claims.js']) if(!sw.includes(asset)) throw new Error('Root owner service worker must precache '+asset);
 const apiSource=readFileSync(join(root,'server/local_api.py'),'utf8');
 const indexSource=readFileSync(join(root,'server/index_public.py'),'utf8');
