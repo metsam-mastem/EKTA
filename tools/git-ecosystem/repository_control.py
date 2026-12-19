@@ -80,12 +80,12 @@ def inspect_repository(full_name: str) -> Any:
     return json.loads(run_gh([f"/repos/{owner}/{name}"]))
 
 
-def create_repository(owner: str, name: str, description: str, visibility: str, apply: bool) -> None:
+def create_repository(owner: str, name: str, description: str, visibility: str, apply: bool, organization: bool) -> None:
     if not OWNER_RE.fullmatch(owner) or not REPO_RE.fullmatch(name):
         raise ControlError("Invalid owner or repository name.")
     if visibility not in {"private", "public", "internal"}:
         raise ControlError("Visibility must be private, public, or internal.")
-    endpoint = f"/orgs/{owner}/repos" if owner != "" else "/user/repos"
+    endpoint = f"/orgs/{owner}/repos" if organization else "/user/repos"
     fields = ["--method", "POST", endpoint, "-f", f"name={name}", "-f", f"description={description}"]
     fields += ["-F", f"private={'true' if visibility == 'private' else 'false'}"]
     if visibility == "internal":
@@ -129,6 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     create.add_argument("--name", required=True)
     create.add_argument("--description", default="")
     create.add_argument("--visibility", choices=("private", "public", "internal"), default="private")
+    create.add_argument("--organization", action="store_true", help="Create under the named organization instead of the authenticated user")
     create.add_argument("--apply", action="store_true", help="Perform the API mutation; otherwise dry-run")
 
     delete = sub.add_parser("delete", help="Delete a repository (strongly gated)")
@@ -148,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "inspect":
             print(json.dumps(inspect_repository(args.repository), indent=2))
         elif args.command == "create":
-            create_repository(args.owner, args.name, args.description, args.visibility, args.apply)
+            create_repository(args.owner, args.name, args.description, args.visibility, args.apply, args.organization)
         elif args.command == "delete":
             delete_repository(args.repository, args.confirm_repository, args.backup_verification,
                               args.enable_destructive, args.apply)
