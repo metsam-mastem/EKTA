@@ -81,6 +81,48 @@
       "evidence": [
         "README.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA reuses EKTA canonical taxonomy, identifiers, provenance and governance.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/DATA_MODEL.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "EKTA-ATL-000003",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA uses CESA for canonical computational, mathematical and spatial engineering knowledge.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "EKTA-ATL-000005",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA composes hardware and embedded systems while HES retains detailed hardware-domain ownership.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "EKTA-ATL-000007",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA provides system-case and engineering decision methods that can be consumed by EKTA Studio.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md"
+      ]
     }
   ]
 }
