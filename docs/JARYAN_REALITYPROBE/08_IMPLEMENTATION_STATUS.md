@@ -34,17 +34,21 @@ Included:
 |---|---|---|
 | Base branch selection | PASS | New branch created from current `main` |
 | CLI source | IMPLEMENTED | `tools/realityprobe/cli.py` |
-| CLI unit tests | IMPLEMENTED / CI PENDING | `tools/realityprobe/tests/test_cli.py` |
+| CLI unit tests | PASS (initial CI revision) | Focused workflow step 11 succeeded; subsequent symlink hardening requires rerun |
 | MCP stdio adapter | IMPLEMENTED | `tools/realityprobe/mcp_server.py` |
-| MCP contract tests | IMPLEMENTED / CI PENDING | `tests/test_realityprobe_mcp.py` |
-| JSON Schema contracts | IMPLEMENTED / CI PENDING | Four RealityProbe schema paths; schema check added to CI |
+| MCP contract tests | PASS (initial CI revision) | Focused workflow step 12 succeeded before the two symlink-parent regression tests were added |
+| JSON Schema contracts | PASS (initial CI revision) | Focused workflow step 10 succeeded on the initial consolidated revision |
 | ChatGPT skill source | IMPORTED / REVIEW PENDING | Static skill and manifest files transferred; live session acceptance NOT RUN |
-| Optional dependency | CONFIGURED | `realityprobe-mcp` extra in `pyproject.toml` |
-| Focused CI steps | CONFIGURED / RUN PENDING | `.github/workflows/validate.yml` |
+| Optional dependency | CONFIGURED / POLICY FIX COMMITTED | Added `realityprobe-mcp` to `pyproject.toml` and `config/offline/dependency-policy.json` after CI exposed a policy mismatch |
+| Focused CI steps | PASS (initial CI revision) | MCP import, schema checks, CLI tests and MCP tests all succeeded in workflow run `50444926725` |
 | Termux device validation | NOT RUN | No command executed on user's Android device |
 | Security review | NOT RUN | Threat model is documentation, not independent review |
 | Canonical evidence promotion | NOT IMPLEMENTED | Explicitly outside MVP; canonical EKTA schemas remain authoritative |
 | PR / merge / release | NOT AUTHORIZED / NOT DONE | Owner approval required |
+
+## CI findings and corrective action
+
+Workflow run `50444926725` completed the focused RealityProbe steps successfully: MCP adapter import, four schema meta-validation checks, CLI unit tests and MCP contract tests. The full repository unittest step then ran 679 tests and failed one existing offline-readiness assertion because the new optional `realityprobe-mcp` dependency group had not yet been added to `config/offline/dependency-policy.json`. The policy inventory was corrected in commit `fc5b7a9207b12a2b1ced6707df8692bbf02e1bb5`. Two additional MCP symlink-parent regression tests were added afterward. A clean rerun covering the policy correction and latest tests is pending; therefore the full repository suite is NOT PASS.
 
 ## Release gates
 
