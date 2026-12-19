@@ -5,6 +5,15 @@
 **Status:** DOCUMENTATION BASELINE + EXISTING LOCAL TOOLING  
 **Scope:** GitHub repository discoverability, deterministic codebase ingestion, architecture visualization, static analysis and evidence-led reverse engineering.
 
+## Direct service entry points
+
+- [Open EKTA in GitIngest](https://gitingest.com/metsam-mastem/EKTA)
+- [Open EKTA in GitDiagram](https://gitdiagram.com/metsam-mastem/EKTA)
+- [GitDiagram Markdown endpoint](https://gitdiagram.com/metsam-mastem/EKTA.md)
+- [GitDiagram MCP endpoint](https://gitdiagram.com/mcp)
+
+These are direct service URLs, not evidence that a digest or diagram has already been generated.
+
 ## Purpose
 
 This subsystem makes EKTA easier to inspect with repository-analysis services and AI coding tools while keeping EKTA's canonical source, taxonomy, schemas and governance authoritative.
