@@ -1,7 +1,7 @@
 # EKTA PIN INTELLIGENCE / EPF-01
 
 **Project ID:** EKTA-HW-PIN-001  
-**Status:** ENGINEERING DEFINITION — bare-chip design documented; KiCad EPF schematic/PCB and hardware build NOT RUN  
+**Status:** SOFTWARE FOUNDATION CI-PASS; HARDWARE DESIGN NOT RELEASED  
 **Parent:** EKTA Hardware & Embedded Systems Engineering
 
 ## Purpose
@@ -41,6 +41,7 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 - [Revision A release checklist](REV_A_RELEASE_CHECKLIST.md)
 - [Open-source research register](OPEN_SOURCE_RESEARCH.md)
 - [Bare-chip C SDK firmware](firmware/rp2040_c/README.md)
+- [CI evidence and remaining gates](CI_STATUS.md)
 
 ## Documents
 - [Architecture](ARCHITECTURE.md)
@@ -64,19 +65,22 @@ ACTUATE is separate and permission-gated. Discovery defaults to read-only. Activ
 ## Honest maturity
 | Item | Status |
 |---|---|
-| Architecture and contracts | IMPLEMENTED (documentation) |
-| BOM and wiring | PROPOSED |
-| RP2040/AVR/host starter code | IMPLEMENTED (source only) |
-| Browser UI and optional desktop shell | IMPLEMENTED (prototype source) |
-| CI workflow and contract smoke tests | ADDED; execution status pending |
-| Firmware compile | NOT RUN |
-| PCB schematic/layout/Gerbers | NOT CREATED |
+| Architecture, data contracts and safety policy | DOCUMENTED |
+| RP2040 C SDK firmware | COMPILED IN CI; UF2 produced |
+| ATmega8A auxiliary firmware | COMPILED IN CI |
+| Host Python and contract smoke tests | PASSED IN CI |
+| Browser UI and optional desktop shell | PROTOTYPE SOURCE PRESENT |
+| BOM and wiring | PRELIMINARY; exact MPN/ratings review open |
+| KiCad schematic and PCB | NOT CREATED |
+| ERC/DRC and fabrication outputs | NOT RUN / NOT GENERATED |
 | Physical assembly and measurements | NOT RUN |
 | Electrical safety validation | NOT RUN |
-| USB-C PD / USB 3.x | PROPOSED |
+| USB-C PD / USB 3.x | OUT OF REV-A SCOPE |
+
+See [CI_STATUS.md](CI_STATUS.md) for run IDs and exact evidence. CI success is software/build evidence only, not hardware certification or permission to fabricate.
 
 ## First acceptance target
-A known Pico-class RP2040 and verified ATmega8A fixture communicate over 3.3 V UART. A known fixture supports one digital input, one digital output, one ADC input and one PWM output. Host software lists/reads/configures allowlisted pins and records evidence. No unknown external board is connected during this first test.
+A known RP2040 core and verified ATmega8A fixture communicate over 3.3 V UART. A known fixture supports one digital input, one digital output, one ADC input and one PWM output. Host software lists and reads allowlisted pins, controls bounded outputs and records evidence. No unknown external board is connected during this first test.
 
 ## Non-goals
 No arbitrary pin scanning, mains/high-voltage/high-current connection, USB 3.x PHY implementation on RP2040 GPIO, unrestricted debug access to unknown targets, or unattended firmware flashing/power switching.
