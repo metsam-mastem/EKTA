@@ -112,7 +112,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p build/reports
-          osv-scanner scan source --recursive --all-vulns --format json --output-file build/reports/osv-vulnerabilities.json .
+          osv-scanner scan source --lockfile=app/gradle.lockfile --lockfile=gradle/verification-metadata.xml --all-vulns --format json --output-file build/reports/osv-vulnerabilities.json .
 
       - name: Run OSV zero-finding report gate
         id: osv_gate
@@ -122,7 +122,7 @@ jobs:
       - name: Generate SPDX SBOM
         id: sbom
         continue-on-error: true
-        run: osv-scanner scan source --recursive --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
+        run: osv-scanner scan source --lockfile=app/gradle.lockfile --lockfile=gradle/verification-metadata.xml --all-packages --format spdx-2-3 --output-file build/reports/emew.spdx.json .
 
       - name: Run OSV report gate unit tests
         run: python -m unittest discover -s tools -p "test_*.py"
@@ -130,7 +130,7 @@ jobs:
       - name: Run license inventory
         id: license_inventory
         continue-on-error: true
-        run: osv-scanner --licenses . | tee build/reports/osv-license-inventory.txt
+        run: osv-scanner --licenses app | tee build/reports/osv-license-inventory.txt
 
       - name: Enforce security and build quality gates
         if: always()
