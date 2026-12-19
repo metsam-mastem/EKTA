@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REG = ROOT / "registry"
 STATUS = {"REQUESTED", "PROPOSED", "DOCUMENTED", "RESEARCHED", "IMPLEMENTED", "VALIDATED", "BLOCKED", "DEPRECATED", "UNKNOWN"}
 RELATIONS = {"DEPENDS_ON", "USES_TAXONOMY", "MAPS_TO_FIELD", "OVERLAPS_WITH", "COMPLEMENTS", "CONTRIBUTES_TO", "INTEGRATES_WITH", "SUPERSEDES", "REFERENCES"}
-VERSION_RE = re.compile(r"^[0-9]+\\.[0-9]+\\.[0-9]+$")
+VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 ATLAS_ID_RE = re.compile(r"^EKTA-ATL-[0-9]{6}$")
 FIELD_ID_RE = re.compile(r"^UKA-[0-9]{2}$")
 errors: list[str] = []
@@ -52,7 +52,7 @@ def main() -> int:
     if atlas_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
         errors.append("atlas.schema.json: expected JSON Schema draft 2020-12 declaration")
     version_pattern = atlas_schema.get("properties", {}).get("version", {}).get("pattern")
-    if version_pattern != r"^[0-9]+\\.[0-9]+\\.[0-9]+$":
+    if version_pattern != r"^[0-9]+\.[0-9]+\.[0-9]+$":
         errors.append("atlas.schema.json: version pattern must be a valid semantic-version pattern")
     try:
         re.compile(version_pattern or "")
