@@ -116,6 +116,15 @@ export function createIndexedDbJournal({ indexedDB = globalThis.indexedDB, datab
       const tx = db.transaction(["jobs"], "readonly");
       return requestResult(tx.objectStore("jobs").get(id));
     },
+    async recoverInterrupted() {
+      const rows = await this.listJobs({ limit: 500 });
+      const interrupted = rows.filter((job) => job.state === "RUNNING");
+      for (const job of interrupted) await this.updateJob(job.id, {
+        state: "INTERRUPTED",
+        interruptedAt: new Date().toISOString()
+      });
+      return interrupted.length;
+    },
     async listJobs({ limit = 50 } = {}) {
       const db = await open();
       const tx = db.transaction(["jobs"], "readonly");
