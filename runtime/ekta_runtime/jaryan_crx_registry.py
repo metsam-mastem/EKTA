@@ -5,10 +5,13 @@ offline capability are opt-in declarations and are not inferred.
 """
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping
 from pathlib import Path
 
 import yaml
+import jsonschema
+from jsonschema import Draft202012Validator, ValidationError
 from typing import Any
 
 
@@ -95,3 +98,56 @@ def load_plugin_registry(path: str | Path) -> list[dict[str, Any]]:
     except (OSError, yaml.YAMLError) as exc:
         raise RegistryCatalogError(f"cannot load plugin registry: {exc}") from exc
     return project_plugin_registry(registry)
+
+
+def load_execution_capability_catalog(
+    path: str | Path, schema_path: str | Path | None = None
+) -> dict[str, Any]:
+    """Load and validate EKTA's execution capability catalog as descriptive data.
+
+    Catalog entries describe repository interfaces and verification state; they
+    are never converted into executable plugin candidates or authorization.
+    """
+    catalog_path = Path(path)
+    selected_schema = (
+        Path(schema_path)
+        if schema_path is not None
+        else catalog_path.parent.parent / "schemas" / "execution-capability-catalog.schema.json"
+    )
+    try:
+        with catalog_path.open("r", encoding="utf-8") as stream:
+            catalog = json.load(stream)
+        with selected_schema.open("r", encoding="utf-8") as stream:
+            schema = json.load(stream)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RegistryCatalogError(f"cannot load execution capability catalog: {exc}") from exc
+
+    try:
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(catalog)
+    except (ValidationError, jsonschema.SchemaError) as exc:
+        raise RegistryCatalogError(
+            f"execution capability catalog validation failed: {exc.message}"
+        ) from exc
+
+    identifiers = [entry["id"] for entry in catalog["entries"]]
+    if len(identifiers) != len(set(identifiers)):
+        raise RegistryCatalogError("duplicate execution capability id")
+    return catalog
+
+
+def find_execution_capabilities(
+    catalog: Mapping[str, Any], capability_id: str | None = None
+) -> list[dict[str, Any]]:
+    """Return descriptive capability records, optionally filtered by exact ID."""
+    if not isinstance(catalog, Mapping) or not isinstance(catalog.get("entries"), list):
+        raise RegistryCatalogError("validated execution capability catalog is required")
+    entries = catalog["entries"]
+    if capability_id is None:
+        return [dict(entry) for entry in entries]
+    if not isinstance(capability_id, str) or not capability_id.strip():
+        raise RegistryCatalogError("capability_id must be a non-empty string")
+    return [
+        dict(entry) for entry in entries
+        if entry.get("id") == capability_id.strip()
+    ]
