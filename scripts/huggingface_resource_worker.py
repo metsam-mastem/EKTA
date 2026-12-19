@@ -28,7 +28,7 @@ def load_catalog(path: Path = DEFAULT_CATALOG) -> dict[str, Any]:
         if tool_id in seen:
             raise ValueError(f"Duplicate tool id: {tool_id}")
         seen.add(tool_id)
-        if not isinstance(repo, str) or not re.fullmatch(r"https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\.git", repo):
+        if not isinstance(repo, str) or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", repo):
             raise ValueError(f"Non-allowlisted repository URL for {tool_id}: {repo!r}")
     return data
 
