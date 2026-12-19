@@ -17,16 +17,16 @@ The 37% is a weighted engineering-scope estimate, not a claim that the product i
 |---|---:|---:|---|
 | P0 — Product definition, architecture and safety boundaries | 10% | 90% | Architecture and security docs exist; production threat review remains |
 | P1 — Local execution engine and workflow foundation | 12% | 45% | Workflow runner and routing exist; durable journal is in PR #318, not production-integrated |
-| P2 — Identity/profile model and local persistence | 12% | 35% | Public profile schema and IndexedDB store are in PR #323; migrations/encryption/backup incomplete |
+| P2 — Identity/profile model and local persistence | 12% | 45% | Public schema, IndexedDB store and versioned integrity-checked backup/restore are in PR #323; migrations/encryption incomplete |
 | P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection implemented in PR #323 |
 | P4 — Relationship and activity domain | 12% | 45% | Connection/follow/block/post rules implemented; no server authorization or UI workflow yet |
-| P5 — Product UI, accessibility and browser QA | 10% | 25% | Local profile/directory UI scaffold exists; full UX, a11y and real-browser tests pending |
+| P5 — Product UI, accessibility and browser QA | 10% | 40% | Local profile/directory UI and offline PWA shell exist; full UX, a11y and real-browser tests pending |
 | P6 — Authenticated self-hosted API and search | 12% | 0% | Not implemented; SQLite + FTS5 is the planned first server |
 | P7 — Resume Studio and export | 8% | 20% | JSON Resume interchange research/schema; mapping and export not complete |
 | P8 — Android companion and device validation | 6% | 0% | Not built; Redmi physical-device validation not run |
 | P9 — Agent runtime, external integrations and optional federation | 6% | 0% | Design/research only; no live provider integration |
 
-Weighted total: **36.9% ≈ 37%**.
+Weighted total: **38.6% ≈ 39%**.
 
 ## Delivery tracker
 
@@ -40,6 +40,8 @@ Weighted total: **36.9% ≈ 37%**.
 | MIV-006 | Local directory search by MIV ID and handle | P3 | Implemented in PR #323 | Unit tests and privacy assertions |
 | MIV-007 | Connection/follow/block/post domain rules | P4 | Implemented in PR #323 | Unit tests |
 | MIV-008 | Local profile creation and directory UI | P5 | Implemented in PR #323 | CI pending; manual browser/a11y test pending |
+| MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Implemented in PR #323 | Node test; browser storage test pending |
+| MIV-018 | Offline PWA shell for local network UI | P5 | Implemented in PR #323 | Service-worker static checks; offline browser test pending |
 | MIV-009 | Profile migration, backup and restore | P2 | Not started | Round-trip tests and checksum verification |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
@@ -66,8 +68,8 @@ A phase is complete only when:
 
 ## Next critical path
 
-1. Close the directory/profile UI QA gaps and confirm CI.
-2. Add profile backup/export/import with versioned migrations and integrity checks.
+1. Confirm exact-head CI and run browser/PWA/IndexedDB QA.
+2. Add schema migrations and recovery tests for backup/restore.
 3. Add a minimal authenticated SQLite + FTS5 service; keep local mode fully functional without it.
 4. Implement server-side handle uniqueness, authorization, rate limits, block/report moderation.
 5. Add feed and connection workflows to the UI.
