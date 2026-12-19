@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { createWorkflowEngine } from '../engine/core/workflow-engine.js';
 import { chooseExecutionLane, LANE } from '../engine/core/task-router.js';
 import { classifyDevice, getExecutionBudget, canRunLocalModel, DEVICE_TIER } from '../engine/core/device-policy.js';
+import { detectRuntimeCapabilities } from '../engine/adapters/runtime-capabilities.js';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
@@ -13,7 +14,7 @@ const must=[
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
   'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/THIRD-PARTY-NOTICES.md',
-  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/indexeddb-journal.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
+  'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/adapters/indexeddb-journal.js','engine/adapters/runtime-capabilities.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
 const missing=must.filter(p=>!existsSync(join(root,p)));
@@ -47,6 +48,13 @@ if(run.result!==5 || run.progress!==100 || run.state!=='SUCCEEDED') throw new Er
 if(!events.some(event=>event.type==='step.completed') || !events.some(event=>event.type==='job.completed'))
   throw new Error('Workflow events were not emitted');
 if(events.at(-1).progress!==100) throw new Error('Final progress must be 100 percent');
+
+const runtimeHints=await detectRuntimeCapabilities({
+  navigatorRef:{deviceMemory:4,hardwareConcurrency:8,userAgent:'Android',onLine:false},
+  storageRef:{estimate:async()=>({quota:1000,usage:250})}
+});
+if(runtimeHints.platform!=='android' || runtimeHints.online!==false || runtimeHints.storage.usageBytes!==250)
+  throw new Error('Runtime capability detection failed');
 
 const phoneTier=classifyDevice({memoryGiB:4,logicalCores:8,platform:'android'});
 if(phoneTier!==DEVICE_TIER.MOBILE_BASELINE) throw new Error('Conservative mobile tier classification failed');
