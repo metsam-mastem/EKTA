@@ -30,6 +30,8 @@ const publicRecord = buildPublicDirectoryRecord({
 });
 assert.equal("email" in publicRecord, false);
 assert.equal("phone" in publicRecord, false);
+const unsafeUrlRecord = buildPublicDirectoryRecord({ ...profiles[0], projects: [{ title: "unsafe", url: "javascript:alert(1)", visibility: "public" }] });
+assert.equal(unsafeUrlRecord.projects[0].url, undefined);
 const searchProjection = searchProfiles([{ ...profiles[0], email: "private@example.invalid", phone: "+000000000" }], "meysam")[0];
 assert.equal("email" in searchProjection, false);
 assert.equal("phone" in searchProjection, false);
