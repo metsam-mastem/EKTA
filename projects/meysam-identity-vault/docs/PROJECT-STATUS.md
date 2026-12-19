@@ -7,7 +7,7 @@ Project owner approval boundary: production release, external account connection
 
 **Estimated implementation progress: 39%**  
 **Production readiness: not achieved**  
-**Latest delivery tranche: PR #328 — evidence-backed claims adapter + local claims workspace (draft; exact-head CI pending)**
+**Latest delivery tranche: PR #328 — claims workspace + local read-only FTS5 API (draft; CI re-run pending)**
 
 The 39% is a weighted engineering-scope estimate, not a production-readiness score. The project includes merged foundations and implementation in open review branches; unmerged code is not released capability. Recalculate after acceptance criteria or scope change.
 
@@ -21,7 +21,7 @@ The 39% is a weighted engineering-scope estimate, not a production-readiness sco
 | P3 — Local professional directory and search | 12% | 65% | ID/handle/name/skill/project search and privacy projection merged in PR #324 |
 | P4 — Relationship and activity domain | 12% | 45% | Connection/follow/block/post rules merged in PR #324; no server authorization or full UI workflows |
 | P5 — Product UI, accessibility and browser QA | 10% | 40% | Local profile/directory UI merged; claims workspace and offline module precache are in draft PR #328; a11y and real-browser tests pending |
-| P6 — Authenticated self-hosted API and search | 12% | 0% | Not implemented; SQLite + FTS5 remains planned |
+| P6 — Authenticated self-hosted API and search | 12% | 0% | A loopback-only read-only PUBLIC search slice exists in draft PR #328; authenticated owner API, private data routes, sync and production deployment remain unimplemented |
 | P7 — Resume Studio and export | 8% | 20% | JSON Resume interchange research/schema; mapping and export incomplete |
 | P8 — Android companion and device validation | 6% | 0% | Not built; Redmi physical-device validation not run |
 | P9 — Agent runtime, external integrations and optional federation | 6% | 0% | Design/research only; no live provider integration |
@@ -57,7 +57,7 @@ Weighted total: **38.6% ≈ 39%**. PR #328 is not counted as released capability
 - PR #318 — durable local journal and runtime capability adapters: merged.
 - PR #324 — local-first professional identity network, directory, relationships, backup/restore and offline UI: merged.
 - PR #325 — GitHub/Nature research atlas: open draft; currently reports mergeable=false against its older base and needs base refresh before it can be considered merge-ready.
-- PR #328 — evidence-backed claims adapter, local claims workspace and focused research atlas: open draft; exact-head CI pending; do not merge until checks and review pass.
+- PR #328 — evidence-backed claims adapter, local claims workspace, loopback-only read-only FTS5 API and credential research atlas: open draft; exact-head CI re-run pending; do not merge until checks and review pass.
 
 ## Definition of done
 
