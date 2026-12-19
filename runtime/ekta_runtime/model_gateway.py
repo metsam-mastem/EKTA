@@ -33,6 +33,7 @@ class ModelRequest:
     locality: str = "local_only"
     provider_hint: str | None = None
     max_output_tokens: int = 1024
+    temperature: float | None = None
 
     def __post_init__(self) -> None:
         if not self.request_id.strip():
@@ -43,6 +44,12 @@ class ModelRequest:
             raise ValueError("unsupported locality policy")
         if self.max_output_tokens < 1 or self.max_output_tokens > 131072:
             raise ValueError("max_output_tokens must be between 1 and 131072")
+        if self.temperature is not None and (
+            isinstance(self.temperature, bool)
+            or not isinstance(self.temperature, (int, float))
+            or not 0 <= self.temperature <= 2
+        ):
+            raise ValueError("temperature must be between 0 and 2")
 
 
 @dataclass(frozen=True)
