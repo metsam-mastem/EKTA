@@ -35,4 +35,4 @@ Open http://localhost:8080. Run the dependency-free source checks from the proje
 - BLOCKED: external configuration or user action is required.
 - PROPOSED: design only.
 
-See [Device Baseline](docs/DEVICE-BASELINE.md), [Open-source Atlas](docs/OPEN-SOURCE-ATLAS.md), [Roadmap](docs/ROADMAP.md) and [QA ledger](docs/QA.md).
+See [Professional Network](docs/PROFESSIONAL-NETWORK.md), [Backup and Restore](docs/BACKUP-RESTORE.md), [Project Status](docs/PROJECT-STATUS.md), [Device Baseline](docs/DEVICE-BASELINE.md), [Open-source Atlas](docs/OPEN-SOURCE-ATLAS.md), [Roadmap](docs/ROADMAP.md) and [QA ledger](docs/QA.md).
