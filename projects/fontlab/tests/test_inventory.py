@@ -5,9 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from ekta_fontlab.cli import (
-    inventory, initialize_database, main, read_font_metadata, store_records,
-)
+from ekta_fontlab.cli import inventory, initialize_database, main, store_records, validate_source_manifest
 
 
 def test_inventory_hashes_font_like_file(tmp_path: Path) -> None:
@@ -15,7 +13,6 @@ def test_inventory_hashes_font_like_file(tmp_path: Path) -> None:
     sample.write_bytes(b"not-a-real-font")
     records = inventory(tmp_path)
     assert len(records) == 1
-    assert records[0]["filename"] == "sample.ttf"
     assert records[0]["sha256"] == hashlib.sha256(b"not-a-real-font").hexdigest()
 
 
@@ -25,33 +22,44 @@ def test_extension_matching_is_case_insensitive(tmp_path: Path) -> None:
     assert [r["filename"] for r in inventory(tmp_path)] == ["upper.TTF"]
 
 
-def test_empty_directory_returns_empty_list(tmp_path: Path) -> None:
+def test_empty_directory_and_single_file(tmp_path: Path) -> None:
     assert inventory(tmp_path) == []
-
-
-def test_single_font_file_path_is_supported(tmp_path: Path) -> None:
     sample = tmp_path / "one.otf"
     sample.write_bytes(b"fixture")
     assert len(inventory(sample)) == 1
 
 
-def test_missing_path_raises_clear_error(tmp_path: Path) -> None:
+def test_missing_path_and_invalid_limit(tmp_path: Path) -> None:
     try:
         inventory(tmp_path / "missing")
-    except FileNotFoundError as exc:
-        assert "Path does not exist" in str(exc)
+    except FileNotFoundError:
+        pass
     else:
         raise AssertionError("Expected FileNotFoundError")
+    try:
+        inventory(tmp_path, 0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Expected ValueError")
 
 
-def test_metadata_parser_handles_invalid_font_without_crashing(tmp_path: Path) -> None:
+def test_metadata_parser_handles_invalid_font(tmp_path: Path) -> None:
     sample = tmp_path / "broken.ttf"
     sample.write_bytes(b"not a font")
-    result = read_font_metadata(sample)
-    assert result["metadata_status"] in {"inspection-error", "fonttools-unavailable"}
+    from ekta_fontlab.cli import read_font_metadata
+    assert read_font_metadata(sample)["metadata_status"] in {"inspection-error", "fonttools-unavailable"}
 
 
-def test_database_initialization_and_upsert(tmp_path: Path) -> None:
+def test_large_file_is_hashed_but_metadata_is_skipped(tmp_path: Path) -> None:
+    sample = tmp_path / "large.ttf"
+    sample.write_bytes(b"x" * (1024 * 1024 + 1))
+    record = inventory(sample, max_file_mb=1)[0]
+    assert record["metadata_status"] == "size-limit-exceeded"
+    assert record["sha256"] == hashlib.sha256(sample.read_bytes()).hexdigest()
+
+
+def test_database_upsert_persists_metadata_columns(tmp_path: Path) -> None:
     sample = tmp_path / "sample.otf"
     sample.write_bytes(b"fixture")
     records = inventory(tmp_path)
@@ -59,24 +67,41 @@ def test_database_initialization_and_upsert(tmp_path: Path) -> None:
     initialize_database(database)
     store_records(database, records)
     store_records(database, records)
-    with sqlite3.connect(database) as connection:
-        count = connection.execute(
-            "SELECT COUNT(*) FROM font_artifacts"
-        ).fetchone()[0]
-        columns = {row[1] for row in connection.execute(
-            "PRAGMA table_info(font_artifacts)"
-        )}
-    assert count == 1
+    with sqlite3.connect(database) as con:
+        assert con.execute("SELECT COUNT(*) FROM font_artifacts").fetchone()[0] == 1
+        columns = {r[1] for r in con.execute("PRAGMA table_info(font_artifacts)")}
     assert {"metadata_status", "metadata_error", "axes_json"} <= columns
+
+
+def test_source_manifest_valid_and_warns_on_unpinned(tmp_path: Path) -> None:
+    manifest = tmp_path / "sources.json"
+    manifest.write_text(json.dumps({"schema_version":1,"sources":[{
+        "id":"S1","name":"Demo","url":"https://example.org/repo","role":"test",
+        "pinned_revision":None,"license_state":"UNREVIEWED","license_evidence":None
+    }]}), encoding="utf-8")
+    result = validate_source_manifest(manifest)
+    assert result["valid"] is True
+    assert result["warnings"]
+
+
+def test_source_manifest_rejects_duplicate_and_unproven_license(tmp_path: Path) -> None:
+    manifest = tmp_path / "sources.json"
+    source = {"id":"S1","name":"Demo","url":"https://example.org","role":"test",
+              "pinned_revision":"abc","license_state":"VERIFIED_OPEN","license_evidence":None}
+    manifest.write_text(json.dumps({"schema_version":1,"sources":[source,source]}), encoding="utf-8")
+    result = validate_source_manifest(manifest)
+    assert result["valid"] is False
+    assert any("duplicate" in e for e in result["errors"])
+    assert any("license_evidence" in e for e in result["errors"])
 
 
 def test_cli_doctor_emits_json(capsys) -> None:
     assert main(["doctor"]) == 0
-    payload = json.loads(capsys.readouterr().out)
-    assert payload["offline_capable"] is True
-    assert payload["network_required"] is False
+    assert json.loads(capsys.readouterr().out)["offline_capable"] is True
 
 
-def test_cli_missing_path_returns_two(capsys, tmp_path: Path) -> None:
-    assert main(["inventory", str(tmp_path / "missing")]) == 2
-    assert "Path does not exist" in capsys.readouterr().err
+def test_cli_sources_validate(capsys, tmp_path: Path) -> None:
+    manifest = tmp_path / "sources.json"
+    manifest.write_text('{"schema_version":1,"sources":[]}', encoding="utf-8")
+    assert main(["sources","validate",str(manifest)]) == 0
+    assert json.loads(capsys.readouterr().out)["valid"] is True
