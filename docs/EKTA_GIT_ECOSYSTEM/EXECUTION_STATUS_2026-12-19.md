@@ -106,3 +106,14 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 - Added tests for valid and invalid backup-attestation signatures.
 - The CI validation run observed on the initial PR head passed the validate job, but it predates the signature-gate hardening. The latest PR head has no completed check result at the time of this update; final test status remains NOT VERIFIED.
 - No live create/delete operation has been run.
+
+
+### Verification result correction — 2026-12-19
+
+- GitHub Actions workflow `EKTA Git Ecosystem Tooling` run [50439739861](https://github.com/metsam-mastem/EKTA/actions/runs/50439739861) completed with conclusion **success** on commit `a1048a0c0e05af605a0def6dcd11c1e00b8c74ea`.
+- Verified steps: shell syntax; repository lifecycle controller unit tests; JSON Schema parsing; YAML parsing.
+- The successful run includes the repository lifecycle code, signed backup-attestation verification and tests as of commit `47b6d9fdc807aab77550095bd142a55b78760609`. The subsequent `a1048a0` change was documentation-only.
+- Unit tests: PASS in GitHub Actions.
+- Live repository create/delete: NOT RUN.
+- Termux acceptance: NOT RUN.
+- PR #335 remains open as draft; no merge or publication performed.
