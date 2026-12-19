@@ -69,7 +69,7 @@ python tools/offline_vault.py verify --vault .local/polyglot-vault
 python tools/offline_vault.py backup --vault .local/polyglot-vault --output build/polyglot-vault.tar
 ~~~
 
-The vault import adapter verifies every manifest SHA-256 and size before import. The acquisition workflow can initialize a fresh CI vault, import both profiles, verify the vault and upload a vault backup. Source archives remain opaque bytes; license records remain LOCAL_ONLY / REVIEW_REQUIRED.
+The vault import adapter verifies every manifest SHA-256 and size before import. The acquisition workflow initializes a fresh CI vault, imports both profiles, verifies the vault and uploads a portable vault backup. Restore with `python tools/offline_vault.py restore --backup EKTA_Polyglot_Offline_Vault_0.1.0.tar --target .local/polyglot-vault`, then run `python tools/offline_vault.py verify --vault .local/polyglot-vault`. Source archives remain opaque bytes; license records remain LOCAL_ONLY / REVIEW_REQUIRED.
 
 ## Acquisition constraints
 
@@ -86,10 +86,11 @@ The acquisition engine does not extract, install, import or execute downloaded a
 | Five-language probe implemented | IMPLEMENTED | tools/polyglot_probe.py |
 | Documentation and source catalogs implemented | IMPLEMENTED | catalog/sources.json and catalog/github-repositories.json |
 | Documentation acquisition controls implemented | IMPLEMENTED | tools/polyglot_acquire.py |
-| Local unit tests | PASS | 15 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50551805788 |
-| Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50551805788 |
+| Local unit tests | PASS | 15 Polyglot tests and 8 existing source-fetcher tests; Actions Run #50552113815 |
+| Five-language smoke probes | PASS | Rust 1.100.1, Go 1.26.12, R 4.6.2, Python 3.12.16, PHP 8.5.4; Actions Run #50552113815 |
 | Documentation acquisition | PASS | 29/29 snapshots; 3,216,926 bytes; 29/29 SHA-256 verified; Actions Run #50550897096 | 
-| GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
+| GitHub source snapshots | PARTIAL | 17/20 downloaded; 3 skipped by repository-size limit; 0 failed; 17/17 SHA-256 verified |
+| Offline Vault import | PASS | 29 documentation + 17 source archives imported; vault backup created and independently checked |\n| Offline completeness | NOT RUN | Requires per-platform dependency closure and network-disabled acceptance |
 
 ## Non-goals for 0.1
 

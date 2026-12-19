@@ -65,3 +65,13 @@ CI trigger sequencing note: this documentation-only follow-up is separate from t
 The Polyglot Vault Import Adapter adds regression coverage for path traversal rejection, documentation hash verification, source-archive hash verification, and preservation of the REVIEW_REQUIRED license state. The adapter requires an already initialized, verified Offline Vault and never extracts source archives.
 
 The Offline Vault adapter now has a real-vault round-trip test using the repository's existing vault API. The acquisition workflow's optional full path creates and verifies a vault backup after importing documentation and source archives.
+
+## Final acquisition and vault backup evidence
+
+- Full acquisition and vault workflow: https://github.com/metsam-mastem/EKTA/actions/runs/50552113815 — PASS.
+- 29/29 documentation snapshots and 17/20 source snapshots acquired; three repositories skipped by the configured size ceiling; no source acquisition failures.
+- Offline Vault imported 46 records (29 documentation + 17 source archives), verified the vault, and created a portable backup.
+- Independent backup audit verified all 93 file entries against the backup manifest's exact sizes and SHA-256 values.
+- Vault backup SHA-256: `170b4a9aecf83ec2606e638ea10bb34c70449faca20a0f6aa6d28afb4cc136a6`.
+- Source archive license review remains REQUIRED; imported records are LOCAL_ONLY.
+- Device-specific offline build acceptance remains NOT RUN.

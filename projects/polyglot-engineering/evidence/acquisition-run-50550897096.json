@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "project": "EKTA Polyglot Engineering",
   "validation": {
-    "run_id": 50551351409,
-    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50551351409",
-    "head_sha": "fef80f0df6e97d1adc8d18669a2f6235d61f4b58",
+    "run_id": 50552113815,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552113815",
+    "head_sha": "2dee89ce63fa3eadc19f087a45b1eb0eb6fabe20",
     "conclusion": "success",
     "polyglot_unit_tests": {
-      "passed": 9,
+      "passed": 15,
       "failed": 0
     },
     "existing_source_fetcher_tests": {
@@ -38,13 +38,13 @@
     }
   },
   "acquisition": {
-    "run_id": 50550897096,
-    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50550897096",
-    "artifact_id": 17335296505,
-    "artifact_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50550897096/artifacts/17335296505",
-    "github_artifact_sha256": "73e71e3f764eb6f59abf9683d900d5b5d09d5d745166f905549c8b9d4435766f",
-    "repaired_bundle_sha256": "e92bfdd5786f8d56c42c66a7f27e2be9afca13f3ffe87eeb529cf48c78cb39d5",
-    "repaired_bundle_size_bytes": 95116141,
+    "run_id": 50552113815,
+    "url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552113815",
+    "artifact_id": 17335571592,
+    "artifact_name": "ekta-polyglot-acquisition-50552113815",
+    "artifact_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50552113815/artifacts/17335571592",
+    "github_artifact_sha256": "ab4c90f83ac206994fd723b38bfd66d64897bfed367edc6b9271aab04ae2c772",
+    "artifact_size_bytes": 190305422,
     "documentation": {
       "selected": 29,
       "downloaded": 29,
@@ -67,16 +67,29 @@
       "license_review": "REQUIRED"
     }
   },
+  "offline_vault": {
+    "status": "PASS",
+    "imported_documentation": 29,
+    "imported_source_archives": 17,
+    "imported_total": 46,
+    "backup_size_bytes": 98365440,
+    "backup_sha256": "170b4a9aecf83ec2606e638ea10bb34c70449faca20a0f6aa6d28afb4cc136a6",
+    "backup_manifest_entries": 93,
+    "backup_manifest_entries_sha256_and_size_verified": 93,
+    "restore_test": "NOT RUN",
+    "license_state": "LOCAL_ONLY / REVIEW_REQUIRED"
+  },
   "status": {
     "merge": "NOT_PERFORMED",
     "publication": "NOT_PERFORMED",
-    "offline_acceptance": "NOT_RUN",
+    "offline_device_acceptance": "NOT_RUN",
     "redistribution_approval": "NOT_GRANTED"
   },
   "notes": [
-    "The first documentation manifest contained an invalid literal backslash-n suffix; the writer and regression test were corrected after acquisition.",
-    "The repaired ZIP changes only the manifest serialization and adds a repair receipt; downloaded documentation and source payloads were not modified.",
-    "GitHub Actions artifacts expire after the configured 30-day retention period.",
-    "The verified bundle is delivered separately in this conversation; large archives are not committed into normal Git history."
+    "The acquisition manifest writer was corrected to emit valid JSON and covered by a regression test.",
+    "Source archives remain opaque; no extraction or execution occurred.",
+    "Three oversized repositories were skipped rather than bypassing configured size controls.",
+    "GitHub Actions artifact retention is 30 days; a portable vault tar is provided separately in the conversation.",
+    "The vault backup was independently checked against all 93 entries in its embedded backup manifest."
   ]
 }

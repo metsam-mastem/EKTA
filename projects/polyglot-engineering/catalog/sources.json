@@ -1,6 +1,5 @@
 {
   "schema_version": "1.0.0",
-  "catalog_id": "EKTA-POLYGLOT-SOURCE-CATALOG-0001",
   "catalog_status": "CURATED_DISCOVERY_CATALOG",
   "toolchains": [
     {
@@ -551,5 +550,6 @@
     "symfony.com",
     "tokio.rs",
     "www.php.net"
-  ]
+  ],
+  "id": "EKTA-POLYGLOT-SOURCE-CATALOG-0001"
 }
