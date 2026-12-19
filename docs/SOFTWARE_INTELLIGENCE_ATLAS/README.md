@@ -63,7 +63,7 @@ A proposed concept must include a problem statement, target users, capability ma
 
 ## Initial catalog
 
-The first catalog is a curated seed, not an exhaustive census of all software. It deliberately mixes newer or fast-moving projects with mature reference tools. Each record links to an upstream project; release, license, platform support and current maintenance must be rechecked before a deployment decision.
+The first catalog is a 26-record curated seed, not an exhaustive census of all software. It deliberately mixes newer or fast-moving projects with mature reference tools. Each record links to an upstream project; release, license, platform support and current maintenance must be rechecked before a deployment decision.
 
 See [Software catalog](../../data/software-catalog.json), [Architecture](ARCHITECTURE.md), [Discovery protocol](DISCOVERY_PROTOCOL.md) and [Commercialization assessment](COMMERCIALIZATION.md).
 
