@@ -114,7 +114,7 @@ def main():
     args = parser.parse_args()
     errors = validate_registry(args.path) if args.command == "registry" else validate_manifest(args.path)
     if errors:
-        print("\\n".join(f"ERROR: {error}" for error in errors))
+        print("\n".join(f"ERROR: {error}" for error in errors))
         return 1
     print(f"OK: {args.command} validation passed ({args.path})")
     return 0
