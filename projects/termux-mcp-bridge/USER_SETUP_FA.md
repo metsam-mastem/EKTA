@@ -18,13 +18,10 @@ cd EKTA/projects/termux-mcp-bridge
 bash scripts/install-termux.sh
 ```
 
-## مرحله ۳ — روشن‌کردن موتور محلی
+## مرحله ۳ — آماده‌سازی Workspace و توکن
 
-```bash
-bash scripts/start.sh
-```
+اسکریپت نصب پوشه کاری و توکن را می‌سازد. توکن در مسیر زیر قرار دارد:
 
-این ترمینال را باز نگه دار. توکن در مسیر زیر ساخته می‌شود:
 
 ```text
 ~/.config/jaryan-termux-bridge/token
@@ -40,19 +37,24 @@ bash scripts/start.sh
 
 ## مرحله ۴ — ایجاد تونل اینترنتی
 
-در یک نشست دوم Termux:
+در یک نشست Termux اجرا کن:
 
 ```bash
 bash scripts/tunnel-quick.sh
 ```
 
-آدرس HTTPS خروجی را کپی کن. پیش از شروع سرویس، در نشست اصلی Termux مقدار دقیق مبدأ داشبورد را تنظیم کن:
+آدرس HTTPS خروجی را یادداشت کن. تونل تا زمان روشن‌شدن سرویس ممکن است خطای اتصال به مبدأ نشان دهد؛ نشست را نبند.
+
+## مرحله ۵ — روشن‌کردن سرویس و ثبت Origin
+
+در نشست دوم Termux، مبدأ دقیق تونل را تنظیم و سرویس را اجرا کن:
 
 ```bash
 export JARYAN_ALLOWED_ORIGINS="https://YOUR-TUNNEL-HOST"
+bash scripts/start.sh
 ```
 
-سپس سرویس را با `bash scripts/start.sh` اجرا کن. نشانی MCP برابر است با:
+نشانی MCP برابر است با:
 
 ```text
 https://YOUR-TUNNEL-URL/mcp
@@ -60,7 +62,7 @@ https://YOUR-TUNNEL-URL/mcp
 
 داشبورد در ریشه همان دامنه باز می‌شود. توکن محلی را در کادر ورود داشبورد وارد کن.
 
-## مرحله ۵ — اتصال MCP
+## مرحله ۶ — اتصال MCP
 
 در MCP client سازگار، یک سرور Streamable HTTP با URL بالا بساز و احراز هویت Bearer Token را با مقدار فایل token تنظیم کن. اگر کلاینت امکان تنظیم Bearer Token یا هدر Authorization را ندارد، آن کلاینت با این نسخه سازگار نیست؛ توکن را داخل URL قرار نده.
 
@@ -75,7 +77,7 @@ bash scripts/start.sh
 
 **محدودیت ChatGPT:** طبق مستندات فعلی OpenAI، ساخت اتصال MCP سفارشی در ChatGPT برای workspaceهای Business و Enterprise/Edu از طریق وب ارائه می‌شود و اپ موبایل ChatGPT از اتصال مستقیم MCP سفارشی پشتیبانی نمی‌کند. بنابراین روی حساب Free و اپ اندروید، اتصال مستقیم این سرور را نباید مفروض گرفت. یک کلاینت MCP سازگار یا مسیر Codex محلی جایگزین است. وضعیت دسترسی حساب ممکن است تغییر کند.
 
-## مرحله ۶ — آزمون
+## مرحله ۷ — آزمون
 
 ابتدا فقط ابزارهای خواندن را آزمایش کن:
 - `bridge_status`
