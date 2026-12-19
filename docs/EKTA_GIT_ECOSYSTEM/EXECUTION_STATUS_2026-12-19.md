@@ -80,3 +80,18 @@ The selected target is one central Organization. The connected account's organiz
 The provisioning job later completed and failed at the OSV zero-finding gate. It reported nine unique advisories: one Critical, four High and four Moderate findings. Bouncy Castle appears in both the Critical and High advisories. The exact nine advisory IDs and versions are recorded in a review comment on [PR #321](https://github.com/metsam-mastem/EKTA/pull/321). A CI artifact containing lockfiles, reports and SBOM evidence was uploaded as artifact 17285717023.
 
 A review comment was posted requesting dependency-path tracing, compatible upgrades, regenerated lock/verification metadata and a fresh exact-head scan. The PR must not merge while the zero-finding gate fails. This is a real security blocker, not a tooling-only failure.
+
+
+## Follow-up implementation — repository lifecycle controller
+
+- Feature branch: `feat/git-ecosystem-repository-control-v0.1`.
+- Added `tools/git-ecosystem/repository_control.py` for repository listing, metadata inspection, personal/org repository creation, and strongly gated deletion.
+- Added deterministic tests for repository-name validation and deletion backup evidence.
+- Added `docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_CONTROL.md` with ChatGPT connector capability boundaries, local/Termux setup, permissions and operational gates.
+- Updated the Git Ecosystem validation workflow to run the new unit tests.
+- All mutating commands are dry-run by default and require `--apply`.
+- Delete additionally requires a matching backup report, restore-test result, SHA-256, LFS, metadata and owner-approval fields, an explicit destructive flag and exact typed repository name.
+- Unit tests: NOT RUN in this connector-only execution environment; CI execution is pending PR creation.
+- Live repository create/delete: NOT RUN.
+- Termux acceptance: NOT RUN.
+- Main branch unchanged; no merge performed.
