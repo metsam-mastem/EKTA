@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.realityprobe.cli import aggregate, load_claim, probe_filesystem
+from tools.realityprobe.cli import aggregate, hash_file_bounded, load_claim, probe_filesystem
 
 
 class RealityProbeTests(unittest.TestCase):
@@ -40,6 +40,33 @@ class RealityProbeTests(unittest.TestCase):
             }), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_claim(p)
+
+    def test_hash_file_bounded_hashes_exact_fit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.bin"
+            path.write_bytes(b"12345678")
+            digest, hashed, status = hash_file_bounded(path, 8)
+            self.assertEqual(status, "HASHED")
+            self.assertEqual(hashed, 8)
+            self.assertIsNotNone(digest)
+
+    def test_hash_file_bounded_stops_at_budget(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.bin"
+            path.write_bytes(b"123456789")
+            digest, hashed, status = hash_file_bounded(path, 8)
+            self.assertEqual(status, "SKIPPED_TOTAL_BUDGET")
+            self.assertEqual(hashed, 8)
+            self.assertIsNone(digest)
+
+    def test_hash_file_bounded_zero_budget_skips_nonempty_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.bin"
+            path.write_bytes(b"x")
+            digest, hashed, status = hash_file_bounded(path, 0)
+            self.assertEqual(status, "SKIPPED_TOTAL_BUDGET")
+            self.assertEqual(hashed, 0)
+            self.assertIsNone(digest)
 
     def test_filesystem_probe_collects_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
