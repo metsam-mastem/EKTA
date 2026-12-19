@@ -50,6 +50,22 @@ def validate_backup_report(path: Path, repository: str) -> dict[str, Any]:
     return report
 
 
+def verify_backup_signature(report_path: Path, signature_path: Path, public_key_path: Path) -> None:
+    for candidate in (report_path, signature_path, public_key_path):
+        if not candidate.is_file():
+            raise ControlError(f"Required backup attestation file is missing: {candidate}")
+    try:
+        result = subprocess.run(
+            ["openssl", "dgst", "-sha256", "-verify", str(public_key_path),
+             "-signature", str(signature_path), str(report_path)],
+            check=False, text=True, capture_output=True,
+        )
+    except FileNotFoundError as exc:
+        raise ControlError("OpenSSL is required to verify the backup report signature.") from exc
+    if result.returncode != 0 or "Verified OK" not in result.stdout:
+        raise ControlError("Backup verification signature is invalid or untrusted.")
+
+
 def run_gh(args: list[str], *, capture: bool = True) -> str:
     command = ["gh", "api", *args]
     try:
@@ -87,6 +103,12 @@ def create_repository(owner: str, name: str, description: str, visibility: str, 
         raise ControlError("Invalid owner or repository name.")
     if visibility not in {"private", "public", "internal"}:
         raise ControlError("Visibility must be private, public, or internal.")
+    if visibility == "internal" and not organization:
+        raise ControlError("Internal visibility is available only for organization repositories.")
+    if not organization:
+        authenticated = json.loads(run_gh(["/user"]))
+        if authenticated.get("login", "").casefold() != owner.casefold():
+            raise ControlError("For personal creation, --owner must match the authenticated GitHub user.")
     endpoint = f"/orgs/{owner}/repos" if organization else "/user/repos"
     fields = ["--method", "POST", endpoint, "-f", f"name={name}", "-f", f"description={description}"]
     fields += ["-F", f"private={'true' if visibility == 'private' else 'false'}"]
@@ -102,6 +124,7 @@ def create_repository(owner: str, name: str, description: str, visibility: str, 
 
 
 def delete_repository(full_name: str, confirmation: str, report_path: Path,
+                      signature_path: Path, public_key_path: Path,
                       enable_destructive: bool, apply: bool) -> None:
     owner, name = parse_full_name(full_name)
     if not enable_destructive:
@@ -109,6 +132,7 @@ def delete_repository(full_name: str, confirmation: str, report_path: Path,
     if confirmation != full_name:
         raise ControlError("--confirm-repository must exactly match owner/name.")
     validate_backup_report(report_path, full_name)
+    verify_backup_signature(report_path, signature_path, public_key_path)
     if not apply:
         print(f"DRY RUN: would delete {full_name}; backup report gate satisfied.")
         return
@@ -138,6 +162,8 @@ def build_parser() -> argparse.ArgumentParser:
     delete.add_argument("repository")
     delete.add_argument("--confirm-repository", required=True)
     delete.add_argument("--backup-verification", type=Path, required=True)
+    delete.add_argument("--backup-signature", type=Path, required=True)
+    delete.add_argument("--trusted-public-key", type=Path, required=True)
     delete.add_argument("--enable-destructive", action="store_true")
     delete.add_argument("--apply", action="store_true", help="Perform deletion; otherwise dry-run")
     return parser
@@ -154,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             create_repository(args.owner, args.name, args.description, args.visibility, args.apply, args.organization)
         elif args.command == "delete":
             delete_repository(args.repository, args.confirm_repository, args.backup_verification,
+                              args.backup_signature, args.trusted_public_key,
                               args.enable_destructive, args.apply)
         return 0
     except (ControlError, json.JSONDecodeError) as exc:
