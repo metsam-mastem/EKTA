@@ -116,12 +116,16 @@ export function validateClaimsBackup(backup, { maximumClaims = 5000, maximumEvid
   if (!Array.isArray(backup.claims) || backup.claims.length > maximumClaims) errors.push("claims array is invalid or oversized");
   if (!Array.isArray(backup.evidence) || backup.evidence.length > maximumEvidence) errors.push("evidence array is invalid or oversized");
   if (errors.length) return { valid: false, errors };
-  const claimIds = new Set(), evidenceById = new Map();
+  const claimIds = new Set(), claimsById = new Map(), evidenceById = new Map();
   for (const claim of backup.claims) {
     const validation = validateMivClaim(claim);
     if (!validation.valid) errors.push(...validation.errors.map(error => (claim?.id ?? "claim") + ": " + error));
-    if (claimIds.has(claim.id)) errors.push("duplicate claim id: " + claim.id);
-    claimIds.add(claim.id);
+    const claimId = typeof claim?.id === "string" ? claim.id : "";
+    if (claimId && claimIds.has(claimId)) errors.push("duplicate claim id: " + claimId);
+    if (claimId) {
+      claimIds.add(claimId);
+      claimsById.set(claimId, claim);
+    }
   }
   for (const evidence of backup.evidence) {
     if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
@@ -133,7 +137,9 @@ export function validateClaimsBackup(backup, { maximumClaims = 5000, maximumEvid
     evidenceById.set(evidence.id, evidence);
     if (!["artifact", "review"].includes(evidence.evidence_type)) errors.push(evidence.id + ": unsupported evidence type");
     if (!["PASS", "FAIL"].includes(evidence.status)) errors.push(evidence.id + ": unsupported evidence status");
-    if (!Array.isArray(evidence.subject_ids) || !evidence.subject_ids.length || evidence.subject_ids.some(id => typeof id !== "string")) errors.push(evidence.id + ": subject_ids are invalid");
+    if (!Array.isArray(evidence.subject_ids) || !evidence.subject_ids.length ||
+        evidence.subject_ids.some(id => typeof id !== "string" || !id.trim()) ||
+        new Set(evidence.subject_ids).size !== evidence.subject_ids.length) errors.push(evidence.id + ": subject_ids are invalid or duplicated");
     if (!SHA40.test(evidence.source_revision ?? "")) errors.push(evidence.id + ": source_revision must be a 40-character SHA");
     if (typeof evidence.method !== "string" || !evidence.method.trim()) errors.push(evidence.id + ": method is required");
     if (typeof evidence.environment !== "string" || !evidence.environment.trim()) errors.push(evidence.id + ": environment is required");
@@ -149,7 +155,9 @@ export function validateClaimsBackup(backup, { maximumClaims = 5000, maximumEvid
   }
   for (const evidence of evidenceById.values()) {
     for (const subjectId of asArray(evidence.subject_ids)) {
-      if (!claimIds.has(subjectId)) errors.push(evidence.id + ": unknown claim reference " + subjectId);
+      const claim = claimsById.get(subjectId);
+      if (!claim) errors.push(evidence.id + ": unknown claim reference " + subjectId);
+      else if (!asArray(claim.evidence_ids).includes(evidence.id)) errors.push(evidence.id + ": evidence is not referenced by claim " + subjectId);
     }
   }
   return { valid: errors.length === 0, errors };
