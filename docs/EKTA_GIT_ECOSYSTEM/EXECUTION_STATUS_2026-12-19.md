@@ -77,6 +77,6 @@ The selected target is one central Organization. The connected account's organiz
 
 ## Follow-up finding — EMEW PR #321
 
-The provisioning job later completed and failed at the OSV zero-finding gate. It reported nine unique advisories: one Critical (Bouncy Castle), three High (Guava, jose4j, Bouncy Castle, JDOM — four high/critical-class entries including a second Bouncy Castle advisory), and five Moderate-class findings. The exact nine advisory IDs and versions are recorded in a review comment on [PR #321](https://github.com/metsam-mastem/EKTA/pull/321). A CI artifact containing lockfiles, reports and SBOM evidence was uploaded as artifact 17285717023.
+The provisioning job later completed and failed at the OSV zero-finding gate. It reported nine unique advisories: one Critical, four High and four Moderate findings. Bouncy Castle appears in both the Critical and High advisories. The exact nine advisory IDs and versions are recorded in a review comment on [PR #321](https://github.com/metsam-mastem/EKTA/pull/321). A CI artifact containing lockfiles, reports and SBOM evidence was uploaded as artifact 17285717023.
 
 A review comment was posted requesting dependency-path tracing, compatible upgrades, regenerated lock/verification metadata and a fresh exact-head scan. The PR must not merge while the zero-finding gate fails. This is a real security blocker, not a tooling-only failure.
