@@ -65,12 +65,14 @@ def run_gh(args: list[str], *, capture: bool = True) -> str:
 def list_repositories(owner: str) -> Any:
     if not OWNER_RE.fullmatch(owner):
         raise ControlError("Invalid owner login.")
-    raw = run_gh(["--paginate", f"/users/{owner}/repos?per_page=100&type=all"])
+    raw = run_gh(["--paginate", "--slurp", f"/users/{owner}/repos?per_page=100&type=all"])
     try:
         pages = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise ControlError("GitHub CLI returned invalid JSON.") from exc
     if isinstance(pages, list):
+        if all(isinstance(page, list) for page in pages):
+            return [item for page in pages for item in page]
         return pages
     raise ControlError("Unexpected repository-list response. Check gh pagination output.")
 
