@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+import sys
 import unittest
+from pathlib import Path
 
-from tools.asea.validate_records import SCHEMA_BY_TYPE, SCHEMA_DIR, validate
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from asea.validate_records import SCHEMA_BY_TYPE, SCHEMA_DIR, validate
 
 
 class AseaRecordValidationTests(unittest.TestCase):
