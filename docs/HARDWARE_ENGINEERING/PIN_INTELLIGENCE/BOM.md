@@ -4,7 +4,7 @@
 
 | Item | Qty | Function | Reuse note |
 |---|---:|---|---|
-| Pico-class RP2040 board | 1 | Main controller/USB | Prefer existing; confirm exact revision |
+| Bare RP2040 QFN-56 core PCB | 1 | Main controller/USB | Custom PCB; machine assembly recommended |
 | ATmega8A DIP-28 or verified AVR board | 1 | Auxiliary controller | Confirm package, condition and clock |
 | DIP socket / headers | 1 set | Replaceable connections | Inspect contacts |
 | Breadboard or perfboard | 1 | Fixture | Breadboard for bring-up; perfboard later |
@@ -31,3 +31,7 @@ Do not order custom PCB, USB 3.x controller, PD controller, FPGA or expensive in
 Track items as OWNED, RECOVERED, NEED, UNVERIFIED or REJECTED. Recovered parts still require identity, condition and rating evidence via EKTA EID.
 
 A manufacturing BOM must add manufacturer part number or verified donor identity, footprint, ratings, reference designator, source, lifecycle status and approved substitute.
+
+
+## Bare-chip core BOM
+See [CORE_BOM.csv](CORE_BOM.csv) for the preliminary U1/U2/U3, USB-C, crystal, passives, protection, connectors and test-point schedule. It is not a purchase-ready AVL; exact MPNs and ratings must be frozen before procurement.
