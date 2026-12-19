@@ -4,6 +4,10 @@
 **Scope:** EKTA Runtime, JBR, Studio, Plugin Orchestration, Android Forge and local/remote execution nodes  
 **Baseline reviewed:** repository documentation on `main`; no runtime behavior is inferred beyond documented implementation.
 
+## Workbench Runner integration
+
+The Workbench Runner (WBR) is the bounded model-to-artifact execution service that consumes these profiles. See [WBR runtime profiles](../WBR/RUNTIME_PROFILES.md) and [WBR architecture](../WBR/ARCHITECTURE.md). WBR uses the shared task contract and does not create separate offline, hybrid or online codebases.
+
 ## Purpose
 
 This package defines three independently operable modes over one canonical EKTA knowledge model:
