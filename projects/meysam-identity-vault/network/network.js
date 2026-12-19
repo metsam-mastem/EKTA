@@ -144,7 +144,7 @@ async function importProfiles(file) {
       if (!/^[a-z0-9][a-z0-9._-]{1,28}[a-z0-9]$/.test(String(item.handle || "").toLowerCase())) throw new Error("شناسهٔ کاربری نمایه نامعتبر است.");
       if (typeof item.displayName !== "string" || !item.displayName.trim()) throw new Error("نام نمایشی نمایه الزامی است.");
       if (item.visibility === "public") await store.put("profiles", { ...buildPublicDirectoryRecord(item), isOwnProfile: true });
-      else if (item.visibility === "private") await store.put("profiles", { ...item, isOwnProfile: true });
+      else if (item.visibility === "private") await store.put("profiles", { ...item, handle: item.handle.toLowerCase(), isOwnProfile: true });
       else throw new Error("سطح دسترسی نمایه نامعتبر است.");
       ownId = item.id;
       imported += 1;
