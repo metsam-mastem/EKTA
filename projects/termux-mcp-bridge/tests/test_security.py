@@ -87,6 +87,21 @@ class SafePathTests(unittest.TestCase):
             self.assertNotIn(".env", names)
             self.assertNotIn(".ssh", names)
 
+    def test_origin_allowlist_accepts_local_origin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, _, _ = self.load_module(Path(tmp))
+            self.assertTrue(module.origin_is_allowed("http://127.0.0.1:8765"))
+
+    def test_origin_allowlist_rejects_untrusted_origin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, _, _ = self.load_module(Path(tmp))
+            self.assertFalse(module.origin_is_allowed("https://attacker.example"))
+
+    def test_non_browser_mcp_client_without_origin_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, _, _ = self.load_module(Path(tmp))
+            self.assertTrue(module.origin_is_allowed(None))
+
 
 if __name__ == "__main__":
     unittest.main()
