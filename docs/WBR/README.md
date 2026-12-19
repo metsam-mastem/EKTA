@@ -11,7 +11,7 @@ WBR converts a validated, model-authored task contract into a bounded execution 
 
 ## Current implementation boundary
 
-The first vertical slice supports exactly one operation: `package_text_files`. It accepts a bounded map of relative UTF-8 text paths to contents, writes a ZIP artifact, embeds a manifest, computes SHA-256 digests and returns an evidence envelope. The FastAPI router is mounted at `/api/v1/wbr/jobs` and requires a bearer token configured through `WBR_API_TOKEN` (minimum 32 characters).
+The first vertical slice supports exactly one operation: `package_text_files`. A local stdio MCP adapter exposes `wbr_generate_artifact` and `wbr_inspect_artifact` to a local model host; the authenticated HTTPS API remains available for remote clients. It accepts a bounded map of relative UTF-8 text paths to contents, writes a ZIP artifact, embeds a manifest, computes SHA-256 digests and returns an evidence envelope. The FastAPI router is mounted at `/api/v1/wbr/jobs` and requires a bearer token configured through `WBR_API_TOKEN` (minimum 32 characters).
 
 It does **not** execute shell commands, compile arbitrary projects, install packages, run untrusted code, call model APIs, synchronize repositories, or publish artifacts. Those capabilities remain planned and must be introduced behind separately reviewed adapters and sandbox policies.
 
@@ -27,7 +27,7 @@ All variants share the task schema, artifact format, evidence envelope and capab
 
 1. Install EKTA dependencies: `python -m pip install -e ".[dev]"`.
 2. Set a random secret of at least 32 characters in `WBR_API_TOKEN`.
-3. Start the existing API: `uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.
+3. For a local MCP client, install `python -m pip install -e ".[wbr-mcp]"` and launch `ekta-wbr-mcp` (stdio; no network listener). For REST clients, set `WBR_API_TOKEN` and start the existing API: `uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.
 4. Submit a JSON task to `POST /api/v1/wbr/jobs` with `Authorization: Bearer $WBR_API_TOKEN`.
 5. Retrieve the ZIP from `.ekta/wbr/artifacts/` on the execution host.
 
@@ -35,7 +35,7 @@ The API should remain loopback-bound until a reverse proxy, TLS, rate limits, cr
 
 ## Repository map
 
-- `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.
+- `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.\n- `runtime/ekta_runtime/wbr_mcp.py`: local stdio MCP tools for artifact generation and inspection.
 - `schemas/wbr-task.schema.json`: machine-readable task contract.
 - `tests/test_wbr.py`: validation, path safety, digest and API tests.
 - `docs/WBR/ARCHITECTURE.md`: component and data-flow design.
