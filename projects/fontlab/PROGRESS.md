@@ -10,8 +10,8 @@
 | Architecture, data model and handoff | IMPLEMENTED | Versioned docs and structured session archive |
 | Local inventory, SHA-256 and SQLite | IMPLEMENTED | CLI, bounded metadata inspection, idempotent upsert |
 | Source governance | IMPLEMENTED — validation pending | 17-source JSON/YAML catalog; strict 40-char commit and HTTPS license evidence validation |
-| Immutable upstream pins | PARTIAL | 7/17 pinned; FontForge restricted; 10 remain unpinned |
-| Upstream license evidence | PARTIAL | 6 open engine/binding entries with exact evidence; FontForge restricted; corpus licensing remains per-font/family review |
+| Immutable upstream pins | PARTIAL | 11/17 pinned; FontForge restricted; 6 remain unpinned |
+| Upstream license evidence | PARTIAL | 10 open engine/binding entries with exact evidence; FontForge restricted; corpus licensing remains per-font/family review |
 | Fontmake build | IMPLEMENTED — CI pending | UFO/Designspace, TTF/OTF/variable modes, output SHA-256 and original UFO fixture |
 | FontBakery QA | IMPLEMENTED — CI pending | Universal and Google Fonts profile adapter |
 | FontForge conversion | IMPLEMENTED — CI pending | Safe argument-array CLI adapter; native executable remains external |
