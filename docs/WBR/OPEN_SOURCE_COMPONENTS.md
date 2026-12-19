@@ -28,6 +28,34 @@
 6. Use local Ollama/llama.cpp for offline inference; use an OpenAI-compatible adapter for cloud providers in hybrid/online profiles.
 7. Use Forgejo or GitHub Actions for CI; keep the local runner available for disconnected operation.
 
+## Free hosted infrastructure (not offline dependencies)
+
+These services can supplement WBR, but none replaces a local execution worker:
+
+| Service | Free capability observed | Suitable WBR role | Limitation |
+|---|---|---|---|
+| Hugging Face Spaces | Static Spaces are free; eligible personal free accounts can host up to two Gradio ZeroGPU Spaces | Public demo UI, documentation viewer, limited GPU demo | Not a general-purpose always-on build worker; compute Space eligibility and hardware rules differ |
+| GitHub Actions | Standard hosted runners are free for public repositories; GitHub Free private accounts include $12/month of compute usage | CI validation, lint, test and release packaging | Private compute/storage limits and billing apply; not a persistent runner |
+| Cloudflare Workers | Free tier: 100,000 requests/day, 10 ms CPU/request, 128 MB memory | Thin API gateway, webhook intake, task routing and status proxy | Not suitable for compiling projects, running containers or long-lived jobs |
+| Oracle Cloud Always Free | Up to 2 Ampere A1 OCPUs and 12 GB RAM equivalent, plus eligible block storage in the home region | Optional low-cost online control plane or small worker | Capacity is not guaranteed; idle instances may be reclaimed; architecture is ARM |
+
+### Recommended allocation
+
+- **Offline:** local computer/phone + local model + local WBR; no hosted service required.
+- **Hybrid:** local WBR worker and artifact store; use public GitHub Actions for repository CI and Cloudflare Workers only for lightweight ingress if needed.
+- **Online:** attempt Oracle Always Free only as a non-guaranteed experiment; otherwise use the least expensive VPS after network and performance tests.
+- **Demo:** Hugging Face Static Space for documentation/UI, not as the production executor.
+
+A free tier is a quota, not a service-level guarantee. Verify current eligibility, region capacity, account requirements, inactivity reclamation, outbound networking and acceptable-use terms before depending on it.
+
+## Hosted service source register
+
+- Hugging Face Spaces: https://huggingface.co/docs/hub/spaces-overview
+- GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- GitHub Free plan: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+- Cloudflare Workers limits: https://developers.cloudflare.com/workers/platform/limits/
+- Oracle Always Free: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+
 ## Source register
 
 - LoopForge: https://github.com/Tencent/LoopForge
