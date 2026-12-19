@@ -2,6 +2,7 @@
 """Local stdio MCP adapter for the bounded, read-only RealityProbe CLI."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,18 @@ from tools.realityprobe.cli import load_claim, run
 ADAPTER_VERSION = "0.1.0"
 MAX_CLAIM_BYTES = 256 * 1024
 
+def _reject_symlink_components(path: Path, label: str) -> Path:
+    """Return an absolute lexical path, rejecting symlinks in every component."""
+    absolute = Path(os.path.abspath(path.expanduser()))
+    for component in (absolute, *absolute.parents):
+        try:
+            if component.is_symlink():
+                raise ValueError(f"{label} path contains a symbolic-link component")
+        except OSError:
+            raise ValueError(f"{label} path cannot be inspected safely") from None
+    return absolute
+
+
 mcp = FastMCP("JARYAN RealityProbe")
 
 
@@ -21,9 +34,7 @@ def assess_claim_file(claim_file: str, target_root: str) -> dict[str, Any]:
     This function performs no network access, arbitrary command execution,
     writes to the target, or canonical EKTA evidence promotion.
     """
-    claim_path = Path(claim_file).expanduser()
-    if claim_path.is_symlink():
-        raise ValueError("claim_file must not be a symbolic link")
+    claim_path = _reject_symlink_components(Path(claim_file), "claim_file")
     try:
         claim_path = claim_path.resolve(strict=True)
     except (FileNotFoundError, OSError):
@@ -33,9 +44,7 @@ def assess_claim_file(claim_file: str, target_root: str) -> dict[str, Any]:
     if claim_path.stat().st_size > MAX_CLAIM_BYTES:
         raise ValueError("claim_file exceeds the 256 KiB size limit")
 
-    root_path = Path(target_root).expanduser()
-    if root_path.is_symlink():
-        raise ValueError("target_root must not be a symbolic link")
+    root_path = _reject_symlink_components(Path(target_root), "target_root")
     try:
         root_path = root_path.resolve(strict=True)
     except (FileNotFoundError, OSError):
