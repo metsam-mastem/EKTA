@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate manifest schema JSON
+        run: python -m json.tool docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_MANIFEST.schema.json >/dev/null
       - name: Validate repository registry
         run: python tools/git-ecosystem/validate_registry.py registry docs/EKTA_GIT_ECOSYSTEM/REGISTRY.yml
       - name: Run validator tests
