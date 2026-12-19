@@ -18,7 +18,7 @@ Canonical Knowledge / Typed Graph
 Capability Resolution (EEE / YEE)
           |
           v
-Decision Lab + Preflight Assessment
+decision-lab/ (Decision Lab) + Preflight Assessment
           |
           v
 Human-approved Execution / Experiment
@@ -40,8 +40,8 @@ This is a logical composition of existing owners. It is not a claim that one end
 | Knowledge Discovery Intelligence | Discovery, Knowledge Intelligence, Invention Factory | Existing source/claim/evidence and graph conventions | Reproducible cross-domain case workflow |
 | RE-NODE | HES, EID, Orchestration Atlas | Hardware identity, safety, resource inventory and measurement evidence | Unified per-device capability assessment profile |
 | Failure-to-Asset | UPDS, UCM, Invention Factory experiments | Existing lifecycle, memory and evidence references | Retest-gated lesson promotion and cross-project trace |
-| Engineering Preflight | Decision Lab, EEE, Execution Environment | Existing ADR, tool inventory, compatibility and CI evidence | Read-only target feasibility report and criterion states |
-| Polyglot Optimizer | Software Engineering Atlas, Decision Lab | Language/runtime knowledge and explicit ADR | Repeatable weighted comparison with sensitivity analysis |
+| Engineering Preflight | decision-lab/ (Decision Lab), EEE, Execution Environment | Existing ADR, tool inventory, compatibility and CI evidence | Read-only target feasibility report and criterion states |
+| Polyglot Optimizer | Software Engineering Atlas, decision-lab/ (Decision Lab) | Language/runtime knowledge and explicit ADR | Repeatable weighted comparison with sensitivity analysis |
 | Verifiable Engineering Memory | UCM, UPDS, Git and evidence registries | Canonical memory and provenance; derived projections rebuildable | Unified revision-to-run-to-evidence trace |
 | Capability Marketplace | Commercialization, AI Business Ecosystem, EEE | Service catalogue, business evidence and capability references | Capability-backed service package and delivery costing |
 | Autonomous Engineering Lab | Invention Factory, Execution Lab, VES/MUA, HES | Experiment protocol, simulation, safety and measurement evidence | Reproducibility manifest and human approval boundary |
@@ -54,7 +54,7 @@ This is a logical composition of existing owners. It is not a claim that one end
 | Concepts, methods, standards and taxonomy | EKTA taxonomy and Encyclopedia | Search index, graph projections |
 | Sources and claims | Invention Factory source/claim registries and evidence contracts | Citation views, claim maps |
 | Skills and capabilities | EEE / existing capability records | YEE genome projection |
-| Project, decision and document lifecycle | UPDS / PMCS and Decision Lab | Dashboards and reports |
+| Project, decision and document lifecycle | UPDS / PMCS and decision-lab/ (Decision Lab) | Dashboards and reports |
 | Memory and continuity | UCM + governed project records | Summaries, embeddings and caches |
 | Experiments and measurements | Invention Factory / Execution Lab / HES records | Plots and analysis projections |
 | Hardware resources | HES and existing resource inventory | Scheduler views and compatibility reports |
