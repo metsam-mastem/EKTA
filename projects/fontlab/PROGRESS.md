@@ -18,8 +18,8 @@
 | Fontmake adapter | IMPLEMENTED — validation pending | Safe subprocess, timeout, output hashing; optional extra |
 | FontBakery adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profile runner; optional extra |
 | Adapter unit tests | IMPLEMENTED — CI pending | tests/test_engines.py |
-| Immutable upstream pins | NOT COMPLETE | Candidate registry remains unpinned |
-| License approval | NOT COMPLETE | All source entries remain UNREVIEWED |
+| Immutable upstream pins | PARTIAL | 3/15 engines pinned to immutable commits; 12 candidates remain unpinned |
+| Upstream engine license evidence | PARTIAL | Exact upstream license files reviewed for fontmake (Apache-2.0), ufo2ft (MIT) and FontBakery (Apache-2.0); 12 entries remain UNREVIEWED |
 | Safe source acquisition | PLANNED | Pinned fetch, checksum, safe archive extraction |
 | FontForge adapter | PLANNED | Version probe, import/export fixture |
 | HarfBuzz shaping | PLANNED | Script-specific glyph and cluster tests |
@@ -35,7 +35,7 @@ The merged FontLab workflow run https://github.com/metsam-mastem/EKTA/actions/ru
 
 The new engine adapter code has been committed to this feature branch but has not yet been run by CI. Do not mark the adapter tests or build/QA integrations PASS until the new branch's workflow completes.
 
-No upstream repository or font corpus was downloaded. No source was pinned and no license was approved by inference.
+No upstream repository or font corpus was downloaded. Three engine revisions are pinned and their exact upstream license files are recorded; this does not approve any font corpus or third-party font for redistribution.
 
 ## Next actions
 
