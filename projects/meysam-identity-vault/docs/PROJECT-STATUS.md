@@ -35,13 +35,13 @@ Weighted total: **38.6% ≈ 39%**.
 | MIV-001 | Dependency-light project shell and baseline architecture | P0 | Implemented, partially validated | Repo docs and checks |
 | MIV-002 | Deterministic workflow runner and task routing | P1 | Implemented | MIV CI smoke checks |
 | MIV-003 | Durable workflow journal and runtime hints | P1 | Merged in PR #318 | CI pass exists for recorded head; browser persistence still pending |
-| MIV-004 | Public profile schema and safe projection | P2 | Implemented in PR #323 | Unit and schema checks |
-| MIV-005 | Local IndexedDB network repository | P2 | Implemented in PR #323 | Static checks; real browser test pending |
-| MIV-006 | Local directory search by MIV ID and handle | P3 | Implemented in PR #323 | Unit tests and privacy assertions |
-| MIV-007 | Connection/follow/block/post domain rules | P4 | Implemented in PR #323 | Unit tests |
-| MIV-008 | Local profile creation and directory UI | P5 | Implemented in PR #323 | CI pending; manual browser/a11y test pending |
-| MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Implemented in PR #323 | Node test; browser storage test pending |
-| MIV-018 | Offline PWA shell for local network UI | P5 | Implemented in PR #323 | Service-worker static checks; offline browser test pending |
+| MIV-004 | Public profile schema and safe projection | P2 | Implemented in PR #324 | Unit and schema checks |
+| MIV-005 | Local IndexedDB network repository | P2 | Implemented in PR #324 | Static checks; real browser test pending |
+| MIV-006 | Local directory search by MIV ID and handle | P3 | Implemented in PR #324 | Unit tests and privacy assertions |
+| MIV-007 | Connection/follow/block/post domain rules | P4 | Implemented in PR #324 | Unit tests |
+| MIV-008 | Local profile creation and directory UI | P5 | Implemented in PR #324 | CI pending; manual browser/a11y test pending |
+| MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Implemented in PR #324 | Node test; browser storage test pending |
+| MIV-018 | Offline PWA shell for local network UI | P5 | Implemented in PR #324 | Service-worker static checks; offline browser test pending |
 | MIV-009 | Profile schema migrations and recovery compatibility | P2 | Not started | Migration fixtures and forward/backward compatibility tests |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
