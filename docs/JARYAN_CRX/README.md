@@ -94,3 +94,24 @@ or offline support for its available entries. Registry-backed plans therefore
 remain blocked until those declarations are reviewed and added through the
 normal EKTA governance process. This is intentional; the adapter does not
 promote metadata-only availability into execution authorization.
+
+
+## CRX-1.2 execution capability catalog discovery
+
+CRX now reads `execution-lab/execution-capabilities.json` as a separate,
+descriptive source through `load_execution_capability_catalog()`. The loader
+uses JSON parsing and validates the document against the canonical
+`schemas/execution-capability-catalog.schema.json` using JSON Schema Draft
+2020-12. `find_execution_capabilities()` provides exact-ID lookup.
+
+This catalog is deliberately not merged into the plugin candidate list:
+- Plugin registry entries describe integration candidates and their declared
+  constraints.
+- Execution capability entries describe repository interfaces, side effects,
+  approval requirements and verification evidence.
+- `IMPLEMENTED` does not mean `VERIFIED`; the catalog's verification status
+  remains authoritative and is preserved as-is.
+- A capability catalog record does not grant permission to invoke its target.
+
+The adapter remains read-only. No plugin code, CLI command, subprocess, HTTP
+request or hardware operation is invoked during discovery.
