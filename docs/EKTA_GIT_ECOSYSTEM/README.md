@@ -26,7 +26,7 @@
 - [CI/CD و کنترل کیفیت](CI_CD.md)
 - [مشخصات داشبورد](DASHBOARD_SPEC.md)
 - [راهنمای عملیات](OPERATIONS_RUNBOOK.md)
-- [کنترل چرخه عمر Repository](REPOSITORY_CONTROL.md) — CLI محلی برای فهرست، بازرسی، ایجاد و حذف مشروط مخزن
+- [کنترل چرخه عمر Repository](REPOSITORY_CONTROL.md) — CLI محلی و Bridge فقط‌خواندنی برای فهرست و بازرسی مخازن؛ ایجاد و حذف مشروط از CLI
 - [ثبت پیوستگی این جلسه](CHAT_SESSION_ARCHIVE_2026-12-19.md)
 
 ## واقعیت فعلی
