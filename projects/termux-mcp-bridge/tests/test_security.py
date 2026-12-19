@@ -103,5 +103,52 @@ class SafePathTests(unittest.TestCase):
             self.assertTrue(module.origin_is_allowed(None))
 
 
+    def test_approval_ticket_is_bound_to_operation_and_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = str(workspace / "notes.txt")
+            ticket = module.issue_approval("write", target)
+            with self.assertRaises(PermissionError):
+                module.consume_approval(ticket, "delete", target)
+            with self.assertRaises(PermissionError):
+                module.consume_approval(ticket, "write", str(workspace / "other.txt"))
+            module.consume_approval(ticket, "write", target)
+
+    def test_approval_ticket_is_single_use(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = str(workspace / "notes.txt")
+            ticket = module.issue_approval("write", target)
+            module.consume_approval(ticket, "write", target)
+            with self.assertRaises(PermissionError):
+                module.consume_approval(ticket, "write", target)
+
+    def test_expired_approval_ticket_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = str(workspace / "notes.txt")
+            ticket = module.issue_approval("write", target, ttl_seconds=1)
+            with patch.object(module.time, "time", return_value=module.time.time() + 2):
+                with self.assertRaises(PermissionError):
+                    module.consume_approval(ticket, "write", target)
+
+    def test_mutation_tool_rejects_missing_approval_ticket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = str(workspace / "notes.txt")
+            with self.assertRaises(PermissionError):
+                module.write_text_file(target, "should not be written")
+            self.assertFalse(Path(target).exists())
+
+    def test_delete_tool_rejects_forged_confirm_boolean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            target = workspace / "existing.txt"
+            target.write_text("keep")
+            with self.assertRaises(PermissionError):
+                module.delete_path(str(target), confirm=True)
+            self.assertTrue(target.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
