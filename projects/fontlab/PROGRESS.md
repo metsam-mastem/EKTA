@@ -1,47 +1,45 @@
 # FontLab Progress Ledger
 
 **Last updated:** 2026-12-19  
-**Work branch:** feature/fontlab-engine-pipeline-2026-12-19  
-**Foundation PR:** https://github.com/metsam-mastem/EKTA/pull/316 (merged)  
-**Continuity PR:** https://github.com/metsam-mastem/EKTA/pull/317 (merged)  
-**Current work:** Fontmake build and FontBakery QA adapter vertical slice  
-**Branch base:** 17ab90f304ec168dcf540bdcd84a262e294c6773
+**Work branch:** feature/fontlab-full-stack-2026-12-19-v2  
+**Foundation:** PR #316 and PR #317 merged  
+**Current work:** Full-stack local-first pipeline; latest branch CI pending
 
 | Work item | State | Evidence / next action |
 |---|---|---|
 | Architecture, data model and handoff | IMPLEMENTED | Versioned docs and structured session archive |
-| Local inventory and SHA-256 | IMPLEMENTED | Single-file/directory intake, symlink avoidance |
-| Bounded metadata inspection | IMPLEMENTED | Optional FontTools, size cap and parser errors |
-| SQLite index | IMPLEMENTED | Additive metadata fields and upsert |
-| Source registry validator | IMPLEMENTED | Schema, IDs, HTTPS, license state/evidence |
-| Cross-platform core CI | VALIDATED | 6/6 Ubuntu/Windows/macOS × Python 3.11/3.12 jobs passed on merge commit 2ab4839 |
-| Fontmake adapter | IMPLEMENTED — validation pending | Safe subprocess, timeout, output hashing; optional extra; original minimal UFO fixture added |
-| FontBakery adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profile runner; optional extra |
-| Adapter unit tests | IMPLEMENTED — CI pending | tests/test_engines.py |
-| Immutable upstream pins | PARTIAL | 3/15 engines pinned to immutable commits; 12 candidates remain unpinned |
-| Upstream engine license evidence | PARTIAL | Exact upstream license files reviewed for fontmake (Apache-2.0), ufo2ft (MIT) and FontBakery (Apache-2.0); 12 entries remain UNREVIEWED |
-| Safe source acquisition | PLANNED | Pinned fetch, checksum, safe archive extraction |
-| FontForge adapter | PLANNED | Version probe, import/export fixture |
-| HarfBuzz shaping | PLANNED | Script-specific glyph and cluster tests |
-| FreeType rasterization | PLANNED | Golden render tests |
-| Unicode / bidi integration | PLANNED | ICU/FriBidi test matrix |
-| Local API / GUI | PLANNED | Offline-first workbench |
-| Portable offline bundle | PLANNED | Clean-machine test |
-| Vazir Next production artifacts | NOT IMPLEMENTED | Source, build, QA, rights review and release evidence |
+| Local inventory, SHA-256 and SQLite | IMPLEMENTED | CLI, bounded metadata inspection, idempotent upsert |
+| Source governance | IMPLEMENTED — validation pending | 17-source JSON/YAML catalog; strict 40-char commit and HTTPS license evidence validation |
+| Immutable upstream pins | PARTIAL | 7/17 pinned; FontForge restricted; 10 remain unpinned |
+| Upstream license evidence | PARTIAL | 6 open engine/binding entries with exact evidence; FontForge restricted; corpus licensing remains per-font/family review |
+| Fontmake build | IMPLEMENTED — CI pending | UFO/Designspace, TTF/OTF/variable modes, output SHA-256 and original UFO fixture |
+| FontBakery QA | IMPLEMENTED — CI pending | Universal and Google Fonts profile adapter |
+| FontForge conversion | IMPLEMENTED — CI pending | Safe argument-array CLI adapter; native executable remains external |
+| HarfBuzz shaping | IMPLEMENTED — CI pending | uharfbuzz adapter with direction/script/language and glyph cluster output |
+| FreeType rasterization | IMPLEMENTED — CI pending | freetype-py adapter with per-glyph bitmap metadata and SHA-256 |
+| Unicode / bidi diagnostics | IMPLEMENTED — CI pending | Codepoint/category/bidi/join-control audit; script hints are explicitly heuristic |
+| Safe source acquisition | IMPLEMENTED — CI pending | Explicit GitHub commit archive fetch, mandatory SHA-256, size/member caps and traversal/link refusal |
+| Local API / GUI | IMPLEMENTED — CI pending | Read-only loopback HTTP API, workspace boundary checks, offline static workbench |
+| Portable offline bundle | IMPLEMENTED — CI pending | Python wheelhouse ZIP, per-wheel hashes, shell and PowerShell installers; native FontForge excluded |
+| Test coverage | IMPLEMENTED — CI pending | Core, adapter, archive safety, local server, text audit and bundle tests |
+| Vazir Next production artifacts | NOT IMPLEMENTED | Requires identified source, per-font rights review, complete glyph coverage, QA and release evidence |
 
-## Verification
+## CI evidence
 
-The merged FontLab workflow run https://github.com/metsam-mastem/EKTA/actions/runs/50430129624 completed successfully: all six OS/Python matrix jobs passed. This validates the pre-adapter core at commit 2ab4839 only.
+Latest branch head at the time of this update has GitHub Actions run:
+https://github.com/metsam-mastem/EKTA/actions/runs/50438311250
 
-The new engine adapter code has been committed to this feature branch but has not yet been run by CI. Do not mark the adapter tests or build/QA integrations PASS until the new branch's workflow completes.
+The run is queued. No results are claimed yet. Earlier completed runs for intermediate commits were cancelled when later commits superseded them. Wait for the latest head run and fix failures before changing implementation status to VALIDATED.
 
-No upstream repository or font corpus was downloaded. Three engine revisions are pinned and their exact upstream license files are recorded; this does not approve any font corpus or third-party font for redistribution.
+## Operating boundary
+
+No third-party font corpus was downloaded or redistributed. Source acquisition is implemented but has not been run against the public network in this work session. The source manifest records candidate engines and license evidence; it does not certify every font file. The offline wheel bundle contains Python wheels only and cannot promise a fully native, cross-platform FontForge package.
 
 ## Next actions
 
-1. Run the new branch CI and fix any failures.
-2. Add a minimal, redistributable UFO fixture with explicit license evidence for a real end-to-end build.
-3. Add source acquisition with immutable revisions, archive traversal protection and SHA-256 verification.
-4. Implement shaping and rasterization adapters with reviewed multilingual fixtures.
-5. Add local API/UI after the CLI contracts stabilize.
-6. Build Vazir Next only from an identified, rights-reviewed source project.
+1. Wait for the latest head CI matrix and engine-tool integration job; fix all failures.
+2. Add real multilingual font fixtures with explicit redistribution rights; the current tiny UFO fixture is only a build smoke fixture and does not provide Persian glyph coverage.
+3. Validate source fetch against a pinned upstream archive and record its actual digest.
+4. Add full script-run segmentation and UAX #9 behavior through maintained shaping/layout engines rather than claiming the heuristic audit is a full bidi engine.
+5. Establish the exact Vazir Next source project and rights chain before production build.
+6. Only then prepare a reviewed release candidate; keep this PR draft until gates pass.
