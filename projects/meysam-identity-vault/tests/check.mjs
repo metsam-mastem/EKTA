@@ -16,7 +16,7 @@ const must=[
   'schemas/claim.schema.json','schemas/social-profile.schema.json',
   'docs/PROFESSIONAL-NETWORK.md','docs/SOCIAL-SOURCES.md','docs/NETWORK-IMPLEMENTATION-STATUS.md','docs/PROJECT-STATUS.md',
   'network/index.html','network/network.js','network/network.css',
-  'engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js',
+  'engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','docs/BACKUP-RESTORE.md',
   'engine/README.md','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
@@ -25,7 +25,7 @@ if(missing.length) throw new Error('Missing required project files: '+missing.jo
 
 const jsFiles=[
   'app/app.js','app/sw.js','web-v2/app.js','web-v2/sw.js',
-  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','network/network.js'
+  'engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js','engine/ui/app.js','engine/social/directory.js','engine/social/directory.test.mjs','engine/social/relationships.js','engine/social/relationships.test.mjs','engine/social/indexeddb-network-store.js','engine/social/backup.js','engine/social/backup.test.mjs','network/network.js'
 ];
 for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
@@ -93,7 +93,7 @@ if (searchProfiles(directory, '@meysam')[0]?.id !== 'miv:person-001') throw new 
 if (searchProfiles(directory, 'private.user').length !== 0) throw new Error('Private profile leaked into public directory');
 const publicProjection = buildPublicDirectoryRecord({ ...directory[0], email: 'secret@example.invalid', phone: '+000000000' });
 if ('email' in publicProjection || 'phone' in publicProjection) throw new Error('Private contact data leaked into public projection');
-for (const testFile of ['engine/social/directory.test.mjs','engine/social/relationships.test.mjs']) {
+for (const testFile of ['engine/social/directory.test.mjs','engine/social/relationships.test.mjs','engine/social/backup.test.mjs']) {
   const socialTest = spawnSync(process.execPath, [join(root, testFile)], { encoding: 'utf8' });
   if (socialTest.status !== 0) throw new Error(testFile + ' failed: ' + socialTest.stderr);
 }
