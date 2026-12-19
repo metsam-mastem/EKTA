@@ -11,7 +11,7 @@ HOST COMPUTER: Desktop / Browser / CLI
              |
        USB CDC (RP2040 USB FS)
              |
-       RP2040 MAIN MCU
+       RP2040 QFN-56 MAIN MCU
        command broker / pin allowlist / GPIO / ADC / PWM
              |
        UART 3.3 V
@@ -42,7 +42,7 @@ A pin is scoped as device / board / connector / pin. Its record separates physic
 ## Hardware modules
 | Module | Responsibility | First revision |
 |---|---|---|
-| H01 | RP2040 + AVR controllers | Existing dev boards |
+| H01 | RP2040 + AVR controllers | Bare RP2040 custom Core PCB |
 | H02 | Replaceable labeled pin bank | Breadboard/perfboard |
 | H03 | Input protection | Known 3.3 V fixture only |
 | H04 | Signal acquisition | Internal ADC first |
