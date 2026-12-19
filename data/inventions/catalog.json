@@ -1,19 +1,589 @@
 {
-  "catalog_version": "0.1.0",
+  "catalog_version": "0.2.0",
   "parent": "EKTA",
   "status": "PROPOSED",
   "records": [
-    {"id":"IF-PLT-001","title":"Invention Factory Platform","kind":"platform","status":"PROPOSED","summary":"Evidence-governed platform for discovery, engineering design, experimentation and product validation.","hypothesis":"Shared source, portfolio, experiment and validation services can accelerate multiple engineering products without duplicating EKTA's canonical knowledge.","first_deliverable":"Repository-native portfolio, schema and lifecycle contracts.","evidence_state":"UNVERIFIED_LEADS","source_urls":[],"related_ekta_paths":["docs/INVENTION_FACTORY/"],"related_ids":[],"risks":["Scope expansion","License ambiguity","Premature runtime duplication"],"license_state":"UNKNOWN","created_on":"2026-12-11"},
-    {"id":"IF-PHY-001","title":"PHYSICS-CORE","kind":"product","status":"PROPOSED","summary":"Hybrid analog and digital signal-processing module for bounded edge-classification workloads.","hypothesis":"A measured analog front end and event-oriented processing path may reduce energy per inference for selected signals.","first_deliverable":"Conventional microphone or vibration acquisition and classifier baseline.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://github.com/EPIC-Lab-UT/ANCHOR","https://github.com/fzi-forschungszentrum-informatik/yana"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md","docs/COMPUTATIONAL_ENGINEERING_ATLAS/"],"related_ids":[],"risks":["Specialized hardware availability","Toolchain complexity","No comparative benchmark yet"],"license_state":"REUSE_REVIEW_REQUIRED","created_on":"2026-12-11"},
-    {"id":"IF-FLW-001","title":"FIELDWEAVE","kind":"product","status":"PROPOSED","summary":"Local-first distributed sensing and mobile inspection architecture.","hypothesis":"Combining fixed sensor nodes, edge inference and a mobile inspection unit can improve coverage and diagnostic context.","first_deliverable":"Fixed sensor node, camera and local operator dashboard.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://sprout-mitll.github.io/sprout/","https://github.com/wisp"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md","data/hes/"],"related_ids":["IF-ZBT-001","IF-VIN-001"],"risks":["Integration complexity","Communications reliability","Physical inspection safety"],"license_state":"REUSE_REVIEW_REQUIRED","created_on":"2026-12-11"},
-    {"id":"IF-ZBT-001","title":"ZERO-BATTERY","kind":"product","status":"PROPOSED","summary":"Energy-harvesting sensor family with intermittent execution and optional RF backscatter research.","hypothesis":"Selected low-duty-cycle sensing tasks can operate from harvested energy under bounded environmental conditions.","first_deliverable":"Solar-powered sensor with energy storage and brownout-aware firmware.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://github.com/wisp","https://github.com/TUDSSL/BFree"],"related_ekta_paths":["docs/INVENTION_FACTORY/EXPERIMENTS_AND_VALIDATION.md","data/hes/"],"related_ids":[],"risks":["Energy variability","RF constraints","Data loss during brownout"],"license_state":"REUSE_REVIEW_REQUIRED","created_on":"2026-12-11"},
-    {"id":"IF-VIN-001","title":"VINE Inspection Robotics","kind":"research_track","status":"DISCOVERED","summary":"Soft growing robot mechanisms for constrained-space inspection.","hypothesis":"Tip-growth mechanisms may access geometries inaccessible to selected rigid platforms.","first_deliverable":"Safe transparent-path kinematic demonstrator.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://sprout-mitll.github.io/sprout/"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"],"related_ids":["IF-FLW-001"],"risks":["Pressure and material failure","Entrapment","Recovery and tethering"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"},
-    {"id":"IF-MOD-001","title":"MODUVERSE","kind":"research_track","status":"DISCOVERED","summary":"Reconfigurable physical modules with identity, interfaces and local coordination.","hypothesis":"A small set of standardized mechanical and electrical interfaces can support multiple reconfigurable structures.","first_deliverable":"Two-module connector and identity demonstrator.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://www.nature.com/subjects/modular-robotics"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"],"related_ids":["IF-SAA-001","IF-SWM-001"],"risks":["Connector wear","Power/data interoperability","Mechanical tolerance"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"},
-    {"id":"IF-SWM-001","title":"SWARM Active Matter","kind":"research_track","status":"DISCOVERED","summary":"Collective behavior experiments using simple, low-cost mobile agents.","hypothesis":"Local rules and communication can produce repeatable collective patterns in a bounded arena.","first_deliverable":"Three-to-five-agent synchronization experiment.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://doi.org/10.1063/5.0303152"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"],"related_ids":["IF-MOD-001"],"risks":["Non-repeatable behavior","Collision and battery safety","Scale-up assumptions"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"},
-    {"id":"IF-HWC-001","title":"Hardware Compiler Workbench","kind":"product","status":"PROPOSED","summary":"Typed intermediate representations and human-reviewed transformations for cross-domain hardware engineering.","hypothesis":"A schema-first representation can preserve requirements and constraints across mechanical, electrical and software design tools.","first_deliverable":"Sensor-device requirements-to-block-diagram and candidate-BOM prototype.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://github.com/Mapped-Assembly/OpenForma"],"related_ekta_paths":["docs/INVENTION_FACTORY/ARCHITECTURE.md","docs/ENGINEERING_DOCUMENTATION_SYSTEM.md"],"related_ids":["IF-PLT-001"],"risks":["IR coverage","Incorrect generated assumptions","Tool adapter compatibility"],"license_state":"REUSE_REVIEW_REQUIRED","created_on":"2026-12-11"},
-    {"id":"IF-SAA-001","title":"Self-Assembly Workbench","kind":"research_track","status":"DISCOVERED","summary":"Constrained tabletop assembly and verification station for modular parts.","hypothesis":"Vision-guided alignment and verification can automate a limited assembly task.","first_deliverable":"Fixed camera, passive modules and guarded fixture.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://github.com/jackvial/assembler0"],"related_ekta_paths":["docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"],"related_ids":["IF-MOD-001"],"risks":["Pinch hazards","Alignment tolerance","Tooling dependence"],"license_state":"REUSE_REVIEW_REQUIRED","created_on":"2026-12-11"},
-    {"id":"IF-PHO-001","title":"Photonic Computing Scout","kind":"research_track","status":"DISCOVERED","summary":"Research track for optical computing architectures and workload-specific evaluation.","hypothesis":"Some optical workloads may benefit from specialized photonic operations when memory and conversion costs are included.","first_deliverable":"Source-backed architecture and energy-accounting comparison.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://www.nature.com/subjects/optical-computing"],"related_ekta_paths":["docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"],"related_ids":[],"risks":["Memory bottleneck","Optical-electrical conversion","Specialized fabrication"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"},
-    {"id":"IF-ACO-001","title":"Acoustic Manipulation Scout","kind":"research_track","status":"DISCOVERED","summary":"Research track for acoustic levitation and contactless manipulation in controlled environments.","hypothesis":"Acoustic fields can manipulate selected small objects within bounded frequency, geometry and power conditions.","first_deliverable":"Literature-backed tabletop feasibility study and safe test specification.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://www.nature.com/subjects/acoustics"],"related_ekta_paths":["docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"],"related_ids":[],"risks":["Acoustic exposure","Limited payload","Standing-wave geometry"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"},
-    {"id":"IF-AIM-001","title":"Artificial Muscle Scout","kind":"research_track","status":"DISCOVERED","summary":"Research track comparing electroactive and other soft actuator materials.","hypothesis":"Selected active materials may provide useful compliant actuation for small robotics.","first_deliverable":"Material comparison with voltage, strain, force, lifetime and safety data.","evidence_state":"UNVERIFIED_LEADS","source_urls":["https://www.nature.com/subjects/soft-robotics"],"related_ekta_paths":["docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"],"related_ids":[],"risks":["High voltage in some material classes","Fatigue","Environmental sensitivity"],"license_state":"REFERENCE_ONLY","created_on":"2026-12-11"}
+    {
+      "id": "IF-PLT-001",
+      "title": "Invention Factory Platform",
+      "kind": "platform",
+      "status": "PROPOSED",
+      "summary": "Evidence-governed platform for discovery, engineering design, experimentation and product validation.",
+      "hypothesis": "Shared source, portfolio, experiment and validation services can accelerate multiple engineering products without duplicating EKTA's canonical knowledge.",
+      "first_deliverable": "Repository-native portfolio, schema and lifecycle contracts.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Scope expansion",
+        "License ambiguity",
+        "Premature runtime duplication"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-PHY-001",
+      "title": "PHYSICS-CORE",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Hybrid analog and digital signal-processing module for bounded edge-classification workloads.",
+      "hypothesis": "A measured analog front end and event-oriented processing path may reduce energy per inference for selected signals.",
+      "first_deliverable": "Conventional microphone or vibration acquisition and classifier baseline.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://github.com/EPIC-Lab-UT/ANCHOR",
+        "https://github.com/fzi-forschungszentrum-informatik/yana"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md",
+        "docs/COMPUTATIONAL_ENGINEERING_ATLAS/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Specialized hardware availability",
+        "Toolchain complexity",
+        "No comparative benchmark yet"
+      ],
+      "license_state": "REUSE_REVIEW_REQUIRED",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-FLW-001",
+      "title": "FIELDWEAVE",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Local-first distributed sensing and mobile inspection architecture.",
+      "hypothesis": "Combining fixed sensor nodes, edge inference and a mobile inspection unit can improve coverage and diagnostic context.",
+      "first_deliverable": "Fixed sensor node, camera and local operator dashboard.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://sprout-mitll.github.io/sprout/",
+        "https://github.com/wisp"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md",
+        "data/hes/"
+      ],
+      "related_ids": [
+        "IF-ZBT-001",
+        "IF-VIN-001"
+      ],
+      "risks": [
+        "Integration complexity",
+        "Communications reliability",
+        "Physical inspection safety"
+      ],
+      "license_state": "REUSE_REVIEW_REQUIRED",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-ZBT-001",
+      "title": "ZERO-BATTERY",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Energy-harvesting sensor family with intermittent execution and optional RF backscatter research.",
+      "hypothesis": "Selected low-duty-cycle sensing tasks can operate from harvested energy under bounded environmental conditions.",
+      "first_deliverable": "Solar-powered sensor with energy storage and brownout-aware firmware.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://github.com/wisp",
+        "https://github.com/TUDSSL/BFree"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/EXPERIMENTS_AND_VALIDATION.md",
+        "data/hes/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Energy variability",
+        "RF constraints",
+        "Data loss during brownout"
+      ],
+      "license_state": "REUSE_REVIEW_REQUIRED",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-VIN-001",
+      "title": "VINE Inspection Robotics",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Soft growing robot mechanisms for constrained-space inspection.",
+      "hypothesis": "Tip-growth mechanisms may access geometries inaccessible to selected rigid platforms.",
+      "first_deliverable": "Safe transparent-path kinematic demonstrator.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://sprout-mitll.github.io/sprout/"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"
+      ],
+      "related_ids": [
+        "IF-FLW-001"
+      ],
+      "risks": [
+        "Pressure and material failure",
+        "Entrapment",
+        "Recovery and tethering"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-MOD-001",
+      "title": "MODUVERSE",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Reconfigurable physical modules with identity, interfaces and local coordination.",
+      "hypothesis": "A small set of standardized mechanical and electrical interfaces can support multiple reconfigurable structures.",
+      "first_deliverable": "Two-module connector and identity demonstrator.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://www.nature.com/subjects/modular-robotics"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"
+      ],
+      "related_ids": [
+        "IF-SAA-001",
+        "IF-SWM-001"
+      ],
+      "risks": [
+        "Connector wear",
+        "Power/data interoperability",
+        "Mechanical tolerance"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-SWM-001",
+      "title": "SWARM Active Matter",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Collective behavior experiments using simple, low-cost mobile agents.",
+      "hypothesis": "Local rules and communication can produce repeatable collective patterns in a bounded arena.",
+      "first_deliverable": "Three-to-five-agent synchronization experiment.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://doi.org/10.1063/5.0303152"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"
+      ],
+      "related_ids": [
+        "IF-MOD-001"
+      ],
+      "risks": [
+        "Non-repeatable behavior",
+        "Collision and battery safety",
+        "Scale-up assumptions"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-HWC-001",
+      "title": "Hardware Compiler Workbench",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Typed intermediate representations and human-reviewed transformations for cross-domain hardware engineering.",
+      "hypothesis": "A schema-first representation can preserve requirements and constraints across mechanical, electrical and software design tools.",
+      "first_deliverable": "Sensor-device requirements-to-block-diagram and candidate-BOM prototype.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://github.com/Mapped-Assembly/OpenForma"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/ARCHITECTURE.md",
+        "docs/ENGINEERING_DOCUMENTATION_SYSTEM.md"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "IR coverage",
+        "Incorrect generated assumptions",
+        "Tool adapter compatibility"
+      ],
+      "license_state": "REUSE_REVIEW_REQUIRED",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-SAA-001",
+      "title": "Self-Assembly Workbench",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Constrained tabletop assembly and verification station for modular parts.",
+      "hypothesis": "Vision-guided alignment and verification can automate a limited assembly task.",
+      "first_deliverable": "Fixed camera, passive modules and guarded fixture.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://github.com/jackvial/assembler0"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md"
+      ],
+      "related_ids": [
+        "IF-MOD-001"
+      ],
+      "risks": [
+        "Pinch hazards",
+        "Alignment tolerance",
+        "Tooling dependence"
+      ],
+      "license_state": "REUSE_REVIEW_REQUIRED",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-PHO-001",
+      "title": "Photonic Computing Scout",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Research track for optical computing architectures and workload-specific evaluation.",
+      "hypothesis": "Some optical workloads may benefit from specialized photonic operations when memory and conversion costs are included.",
+      "first_deliverable": "Source-backed architecture and energy-accounting comparison.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://www.nature.com/subjects/optical-computing"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Memory bottleneck",
+        "Optical-electrical conversion",
+        "Specialized fabrication"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-ACO-001",
+      "title": "Acoustic Manipulation Scout",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Research track for acoustic levitation and contactless manipulation in controlled environments.",
+      "hypothesis": "Acoustic fields can manipulate selected small objects within bounded frequency, geometry and power conditions.",
+      "first_deliverable": "Literature-backed tabletop feasibility study and safe test specification.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://www.nature.com/subjects/acoustics"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Acoustic exposure",
+        "Limited payload",
+        "Standing-wave geometry"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-AIM-001",
+      "title": "Artificial Muscle Scout",
+      "kind": "research_track",
+      "status": "DISCOVERED",
+      "summary": "Research track comparing electroactive and other soft actuator materials.",
+      "hypothesis": "Selected active materials may provide useful compliant actuation for small robotics.",
+      "first_deliverable": "Material comparison with voltage, strain, force, lifetime and safety data.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [
+        "https://www.nature.com/subjects/soft-robotics"
+      ],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md"
+      ],
+      "related_ids": [],
+      "risks": [
+        "High voltage in some material classes",
+        "Fatigue",
+        "Environmental sensitivity"
+      ],
+      "license_state": "REFERENCE_ONLY",
+      "created_on": "2026-12-11"
+    },
+    {
+      "id": "IF-CAP-001",
+      "title": "Capability Compiler",
+      "kind": "platform",
+      "status": "PROPOSED",
+      "summary": "Read-only planner that maps an engineering problem to traceable EKTA knowledge, skills, tools, prerequisites and verification criteria.",
+      "hypothesis": "A deterministic resolver over existing canonical capability assets can produce a useful, reviewable execution plan without a new registry.",
+      "first_deliverable": "Problem-to-capability plan for one bounded engineering task.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/",
+        "docs/EKTA_EXECUTION_ENVIRONMENT/",
+        "docs/EKTA_STUDIO/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Capability registry duplication",
+        "Unresolved identifiers",
+        "False compatibility assumptions"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-KDI-001",
+      "title": "Knowledge Discovery Intelligence",
+      "kind": "research_track",
+      "status": "PROPOSED",
+      "summary": "Evidence-linked workflow for discovering technologies, typed relationships, contradictions and experiment gaps for one engineering problem.",
+      "hypothesis": "Composing Discovery, Knowledge Intelligence and Invention Factory evidence can improve repeatability of cross-domain technology scouting.",
+      "first_deliverable": "One source-backed engineering opportunity map.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/KNOWLEDGE_INTELLIGENCE/",
+        "docs/INVENTION_FACTORY/",
+        "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Source quality variation",
+        "False or unsupported graph edges",
+        "Novelty overclaim"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-RND-001",
+      "title": "RE-NODE Hardware Reuse",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Capability-based assessment of surplus electronic devices and boards for safe second-life roles such as sensing, gateway, storage or edge compute.",
+      "hypothesis": "A measured hardware profile can identify useful reuse roles more accurately than original device category alone.",
+      "first_deliverable": "One revisioned hardware capability profile for a known device.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/HARDWARE_ENGINEERING/",
+        "encyclopedia/electronics/eid/",
+        "docs/ORCHESTRATION_ATLAS/"
+      ],
+      "related_ids": [
+        "IF-FLW-001"
+      ],
+      "risks": [
+        "Unsafe power testing",
+        "Firmware lock-in",
+        "Thermal and energy constraints"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-F2A-001",
+      "title": "Failure-to-Asset",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Evidence-linked failure and lesson records that retain context, hypotheses, tests, confirmed causes, corrective actions and retest outcomes.",
+      "hypothesis": "Revision-bound failure records can reduce repeated diagnostic effort without creating a parallel incident or memory store.",
+      "first_deliverable": "One schema-aligned failure/lesson record with retest gate.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/INTEGRATION/",
+        "docs/UCM/",
+        "docs/INVENTION_FACTORY/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Unverified root-cause claims",
+        "Cross-project data leakage",
+        "Duplicate lifecycle records"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-PFL-001",
+      "title": "Engineering Preflight",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Read-only feasibility assessment for a declared target environment, toolchain, dependencies, permissions, resources and acceptance criteria.",
+      "hypothesis": "Pre-execution checks can expose incompatibility and missing evidence before implementation cost is incurred.",
+      "first_deliverable": "Deterministic preflight report for one target environment.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/DECISION_LAB/",
+        "docs/EKTA_EXECUTION_ENVIRONMENT/",
+        "docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Stale environment metadata",
+        "False precision in estimates",
+        "Unintended execution side effects"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-POL-001",
+      "title": "Polyglot Engineering Optimizer",
+      "kind": "research_track",
+      "status": "PROPOSED",
+      "summary": "Subsystem-level language and runtime selection method using hard constraints, performance evidence, interoperability and lifecycle cost.",
+      "hypothesis": "Explicit multi-criteria decisions can avoid unjustified project-wide language choices and costly rewrites.",
+      "first_deliverable": "One language-selection ADR with sensitivity analysis.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/SOFTWARE_ENGINEERING_ATLAS/",
+        "docs/DECISION_LAB/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Subjective weights",
+        "Benchmark mismatch",
+        "Overengineering through language fragmentation"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-VME-001",
+      "title": "Verifiable Engineering Memory",
+      "kind": "research_track",
+      "status": "PROPOSED",
+      "summary": "Revision-bound engineering memory crosswalk that separates observation, inference, test, verification and superseded knowledge.",
+      "hypothesis": "Linking decisions and execution evidence to exact revisions can improve traceability and prevent stale summaries from becoming authority.",
+      "first_deliverable": "One decision-to-run-to-evidence crosswalk using UCM and UPDS.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/UCM/",
+        "docs/INTEGRATION/",
+        "docs/HUMAN_AI_COLLABORATION/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Parallel memory model",
+        "Privacy scope leakage",
+        "Stale derived projections"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-MKT-001",
+      "title": "Capability Marketplace",
+      "kind": "product",
+      "status": "PROPOSED",
+      "summary": "Packaging of a narrow engineering service as a defined customer outcome backed by reusable EKTA capabilities and measurable delivery effort.",
+      "hypothesis": "A capability-backed offer can make engineering workflows repeatable and commercially testable before a marketplace platform is built.",
+      "first_deliverable": "One service offer, pricing hypothesis and customer-discovery plan.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/COMMERCIALIZATION/",
+        "docs/AI_BUSINESS_ECOSYSTEM/",
+        "docs/EKTA_EXECUTION_ENVIRONMENT/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "No verified customer demand",
+        "Pricing error",
+        "Marketplace platform scope expansion"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-AEL-001",
+      "title": "Autonomous Engineering Lab",
+      "kind": "research_track",
+      "status": "PROPOSED",
+      "summary": "Human-authorized experiment planning and evidence analysis using existing experiment, simulation and tool-adapter contracts.",
+      "hypothesis": "Bounded automation can improve reproducibility and experiment selection while preserving human control of physical experiments.",
+      "first_deliverable": "Software-only experiment manifest and analysis package.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/INVENTION_FACTORY/",
+        "docs/EXECUTION_LAB/",
+        "docs/COMPUTATIONAL_ENGINEERING_ATLAS/",
+        "docs/EKTA_STUDIO/"
+      ],
+      "related_ids": [
+        "IF-PLT-001"
+      ],
+      "risks": [
+        "Unsafe actuation",
+        "Non-reproducible environments",
+        "Overstated scientific conclusions"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    },
+    {
+      "id": "IF-DTC-001",
+      "title": "Digital Twin of Capability",
+      "kind": "research_track",
+      "status": "PROPOSED",
+      "summary": "Revision-bound typed model of a software or hardware capability, including interfaces, dependencies, resources, constraints, failure modes and evidence.",
+      "hypothesis": "A bounded capability model can support compatibility and impact analysis without claiming universal simulation.",
+      "first_deliverable": "One typed capability model for a selected service or device.",
+      "evidence_state": "UNVERIFIED_LEADS",
+      "source_urls": [],
+      "related_ekta_paths": [
+        "docs/COMPUTATIONAL_ENGINEERING_ATLAS/",
+        "docs/MATHEMATICAL_UNIVERSE/",
+        "docs/EKTA_EXECUTION_ENVIRONMENT/",
+        "docs/HARDWARE_ENGINEERING/"
+      ],
+      "related_ids": [],
+      "risks": [
+        "Duplicate asset graph",
+        "Model fidelity overclaim",
+        "Missing physical calibration"
+      ],
+      "license_state": "UNKNOWN",
+      "created_on": "2026-12-19",
+      "updated_on": "2026-12-19",
+      "notes": "Candidate opportunity from the 2026-12-19 Capability Discovery package. No external source review, implementation, experiment or market validation is claimed."
+    }
   ]
 }
