@@ -1,7 +1,7 @@
 # Prior Art, Comparable Work and Originality Assessment
 ## پژوهش پیشینه و جایگاه نوآوری
 
-**Review ID:** EKTA-PE-PRIOR-ART-0001  
+**Document ID:** EKTA-PE-PRIOR-ART-0001  
 **Review date:** 2026-12-19  
 **Status:** Initial scoped literature and repository review; not a systematic review.
 
