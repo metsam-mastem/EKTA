@@ -65,7 +65,7 @@ class OpenAICompatibleAdapter:
         payload = {
             "model": self.model_id,
             "messages": list(request.messages),
-            "max_tokens": request.max_output_tokens,
+            "max_tokens": request.max_output_tokens,\n        }\n        if request.temperature is not None:\n            payload["temperature"] = request.temperature\n        #
         }
         headers = {"Content-Type": "application/json"}
         if self.api_key:
