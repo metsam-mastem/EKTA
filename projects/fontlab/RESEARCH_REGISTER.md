@@ -22,6 +22,13 @@ Official article: https://www.nature.com/articles/s41598-024-81601-w
 
 The paper studies font-use cases across 19 media, extracts morphological dimensions using non-negative matrix factorization, compares font usage patterns and builds networks of authentic font pairings. It is relevant as a research direction, not as a ready-made production algorithm. The dataset, feature extraction, domain coverage, sampling bias and generalizability must be reviewed before reproducing its conclusions.
 
+## Nature Portfolio reading research
+
+Michele Scaltritti et al., “Investigating Effects of Typographic Variables on Webpage Reading Through Eye Movements,” *Scientific Reports* 9, Article 12711 (3 September 2019).  
+Official article: https://www.nature.com/articles/s41598-019-49051-x
+
+The study analyzes visual-typographic factors in real webpages and eye-movement measures across reader groups. It motivates testing font size, line spacing, layout and other variables together in realistic reading conditions. It does not establish a universal best font; the paper reports context-dependent effects and cautions against reducing readability to one variable.
+
 ## Research policy
 
 - Prefer primary papers, standards and official project documentation.
