@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RealityProbe Evaluation Report",
+  "type": "object",
+  "required": [
+    "probe_version",
+    "evaluation_id",
+    "evaluated_at",
+    "claim",
+    "scope",
+    "checks",
+    "evidence",
+    "verdict",
+    "limitations"
+  ],
+  "properties": {
+    "probe_version": {
+      "type": "string"
+    },
+    "evaluation_id": {
+      "type": "string"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claim": {
+      "type": "object"
+    },
+    "scope": {
+      "type": "object"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "status",
+          "summary"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "realityprobe-evidence.schema.json"
+      }
+    },
+    "verdict": {
+      "enum": [
+        "VERIFIED",
+        "CONTRADICTED",
+        "PARTIAL",
+        "UNVERIFIED",
+        "INCONCLUSIVE",
+        "BLOCKED"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
