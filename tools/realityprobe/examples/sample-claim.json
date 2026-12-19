@@ -2,16 +2,10 @@
   "claim_id": "JRP-EXAMPLE-001",
   "subject": "EKTA repository working copy",
   "statement": "The supplied target root exists and exposes readable local Git metadata.",
-  "scope": {
-    "revision": "captured-at-run-time",
-    "environment": "local-python"
-  },
+  "scope": {"revision": "captured-at-run-time", "environment": "local-python"},
   "acceptance_criteria": [
-    "Target root exists and is a directory.",
-    "Git metadata is collected when the target is a Git repository."
+    {"criterion_id": "AC-001", "check_id": "filesystem.root_exists", "assertion": "directory_exists"},
+    {"criterion_id": "AC-002", "check_id": "git.repository_state", "assertion": "git_metadata_available"}
   ],
-  "required_checks": [
-    "filesystem.root_exists",
-    "git.repository_state"
-  ]
+  "required_checks": ["filesystem.root_exists", "git.repository_state"]
 }
