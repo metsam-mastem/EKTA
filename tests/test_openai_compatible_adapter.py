@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from ekta_runtime.model_gateway import ModelGateway, ModelRequest, ModelResponse, ProviderUnavailable
+from ekta_runtime.model_gateway import ModelGateway, ModelRequest, ModelResponse, ProviderUnavailable, NoEligibleProvider
 from ekta_runtime.openai_compatible_adapter import OpenAICompatibleAdapter
 
 
@@ -87,7 +87,7 @@ def test_remote_adapter_is_not_eligible_for_local_only():
         base_url="https://example.invalid/v1", locality="remote",
         transport=transport,
     )
-    with pytest.raises(Exception):
+    with pytest.raises(NoEligibleProvider):
         ModelGateway([remote], remote_access_enabled=True).complete(req())
     assert transport.calls == []
 
