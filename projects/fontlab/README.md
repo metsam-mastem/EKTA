@@ -1,7 +1,7 @@
 # EKTA FontLab
 
-**Status:** IMPLEMENTED — documentation and minimal local CLI foundation  
-**Profile:** Hybrid acquisition / offline-first operation / all scripts / basic automation  
+**Status:** IMPLEMENTED — local CLI foundation, hardened intake, continuity archive and operating contracts  
+**Profile:** Hybrid acquisition / offline-first operation / all scripts / basic AI assistance  
 **Parent knowledge authority:** [Typography & Type Engineering Atlas](../../docs/TYPE_ATLAS/README.md)  
 **Flagship consumer project:** [Vazir Next](../../docs/TYPE_ATLAS/VAZIR_NEXT/README.md)
 
@@ -17,14 +17,14 @@ FontLab is EKTA's local-first font engineering workbench. It coordinates source 
 - Integrate specialist engines through replaceable adapters.
 - Preserve canonical knowledge in Git; treat SQLite indexes and generated reports as rebuildable projections.
 
-## Current implementation boundary
+## Current implementation
 
-The initial Python CLI provides:
+The CLI provides:
 - `ekta-fontlab doctor`
 - `ekta-fontlab inventory PATH [--output FILE] [--db SQLITE]`
 - `ekta-fontlab init-db SQLITE`
 
-FontTools metadata extraction is optional. If FontTools is unavailable, the inventory still records file identity, size, extension and SHA-256. No remote download, Git clone, font installation, binary rewriting, or automatic license approval is performed by this CLI.
+The intake hashes local files, handles a single file or recursive directory, records optional FontTools metadata and persists metadata status, errors and variable axes to SQLite. FontTools is optional. No remote download, Git clone, font installation, binary rewriting, or automatic license approval is performed by the CLI.
 
 ## Quick start
 
@@ -35,21 +35,25 @@ python -m venv .venv
 # Linux/macOS
 . .venv/bin/activate
 # Windows PowerShell
-# .venv\Scripts\Activate.ps1
+# .venv\\Scripts\\Activate.ps1
 
-pip install -e ".[dev]"
+pip install -e ".[dev,fonts]"
 ekta-fontlab doctor
 ekta-fontlab init-db ./var/fontlab.sqlite3
 ekta-fontlab inventory ./resources/typography/fonts --output ./var/inventory.json --db ./var/fontlab.sqlite3
+pytest -q
 ```
 
-Install FontTools metadata support:
+## Operating and continuity documents
 
-```bash
-pip install -e ".[fonts]"
-```
+- [Continuity and handoff](CONTINUITY_AND_HANDOFF.md) — how to continue without chat history.
+- [Chat session archive](CHAT_SESSION_ARCHIVE_2026-12-19.md) — preserved user intent, decisions, research and repository history; structured archive, not verbatim transcript.
+- [Autonomy and operating contract](AUTONOMY_AND_OPERATING_CONTRACT.md) — permissions, agent boundaries and restart protocol.
+- [Completion matrix](COMPLETION_MATRIX.md) — capability maturity and evidence required.
+- [Test matrix](TEST_MATRIX.md) — test coverage and acceptance.
+- [Progress ledger](PROGRESS.md) — current state and blockers.
 
-## Navigation
+## Engineering references
 
 - [Architecture](ARCHITECTURE.md)
 - [Data model](DATA_MODEL.md)
@@ -61,4 +65,4 @@ pip install -e ".[fonts]"
 
 ## Status vocabulary
 
-Use `PROPOSED`, `RESEARCHED`, `IMPLEMENTED`, `VALIDATED`, `NOT_RUN`, and `BLOCKED`. A planned adapter is not an implemented adapter; an inventory record is not a license grant; a successful parser run is not proof of correct shaping or rendering.
+Use `PROPOSED`, `RESEARCHED`, `IMPLEMENTED`, `VALIDATED`, `NOT_RUN`, `BLOCKED`, and `DEFERRED`. A planned adapter is not an implemented adapter; an inventory record is not a license grant; a successful parser run is not proof of correct shaping or rendering.
