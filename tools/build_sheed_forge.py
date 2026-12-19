@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from importlib.metadata import version
@@ -50,10 +51,12 @@ def positive_dimension(parameters: dict, key: str, scale: float) -> float:
     return result
 
 
-def build_job(manifest: dict, output_root: Path) -> dict:
+def build_job(manifest: dict, output_root: Path, manifest_path: Path) -> dict:
     geometry = manifest["geometry"]
     if geometry["engine"] != "build123d" or geometry["representation"] != "brep":
         raise BuildError("this vertical slice supports only build123d with brep representation")
+    if geometry["origin"] != "bottom_center":
+        raise BuildError(f"unsupported origin: {geometry['origin']}")
     if geometry["model"] != "parametric_box":
         raise BuildError(f"unsupported model: {geometry['model']}")
     outputs = set(manifest["outputs"])
@@ -128,7 +131,8 @@ def build_job(manifest: dict, output_root: Path) -> dict:
         },
         "mesh": mesh_report,
         "outputs": files,
-        "provenance": manifest.get("provenance", {}),
+        "provenance": {**manifest.get("provenance", {}),
+                       "manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest()},
     }
     (job_dir / "report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -143,7 +147,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         manifest = load_and_validate_manifest(args.manifest)
-        report = build_job(manifest, args.output_dir)
+        report = build_job(manifest, args.output_dir, args.manifest)
     except Exception as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
