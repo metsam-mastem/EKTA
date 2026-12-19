@@ -108,3 +108,17 @@ Termux is a separate local execution environment. ChatGPT cannot directly execut
 - Termux/device acceptance: NOT RUN.
 - Existing main-branch backup scripts and CI remain separate and unchanged.
 - No repository, branch, issue, PR or release was deleted, archived, merged or published by this implementation.
+
+## 10. Backup verification semantics — fail-closed
+
+The verifier requires a non-empty repository inventory, a matching backup index, a mirror, a Git bundle, a checksum manifest, successful checksum verification, Git object checks, isolated bundle restoration, LFS pointer/object presence checks, and valid JSON for every metadata export currently produced by the backup runner.
+
+Exit codes:
+- `0`: reserved for a future complete verification implementation; the current exporter does not issue this result.
+- `1`: verification failure.
+- `2`: missing prerequisites or invalid invocation.
+- `3`: Git/bundle/LFS/current-export checks passed, but the result is PARTIAL because full GitHub metadata coverage and owner approval are not established.
+
+The current exporter does not cover every GitHub data surface, including Discussions, Wiki contents, Packages, Actions artifacts, environments, webhooks, and complete permission/configuration state. Therefore the verifier deliberately reports PARTIAL and does not produce a deletion-eligible attestation. Do not manually change `metadata_export_complete` to true to bypass this limitation.
+
+This verifier is an integrity gate, not a complete backup certification. A deletion attestation remains prohibited until the missing export surfaces are handled or explicitly classified with a defensible, owner-approved retention policy, and a separate restore exercise is recorded.
