@@ -7,7 +7,6 @@ import hmac
 import importlib.util
 import json
 import os
-import secrets
 import sys
 import time
 from datetime import datetime, timezone
@@ -78,6 +77,7 @@ def make_handler(token: str, audit_log: Path | None = None):
                 self.send_header("Allow", "GET")
             self.end_headers()
             self.wfile.write(body)
+
         def _authorized(self) -> bool:
             supplied = self.headers.get("Authorization", "")
             if not supplied.startswith("Bearer "):
@@ -144,6 +144,7 @@ def make_handler(token: str, audit_log: Path | None = None):
             except Exception:
                 status = 502
                 self._send(status, {"error": "upstream or bridge failure"})
+
         def _method_not_allowed(self):
             self._audit_started = time.monotonic()
             self._audit_route = urlsplit(self.path).path
@@ -177,7 +178,6 @@ def serve(port: int, token: str, audit_log: Path) -> None:
     except KeyboardInterrupt:
         print("\nStopping EKTA bridge.")
     finally:
-        server.shutdown()
         server.server_close()
 
 
