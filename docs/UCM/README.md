@@ -1,7 +1,7 @@
 # EKTA Universal Canonical Memory (UCM)
 
 **Document ID:** EKTA-UCM-README-0001  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Status:** SPECIFICATION + FIRST RUNTIME SLICE; verification pending  
 **Date:** 2026-12-20
 
@@ -13,6 +13,7 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 
 ## Navigation
 
+- [Integrated memory and context atlas](MEMORY_CONTEXT_ATLAS.md)
 - [Runtime v0.1](RUNTIME_V0.1.md)
 - [Specification](SPECIFICATION.md)
 - [Architecture](ARCHITECTURE.md)
