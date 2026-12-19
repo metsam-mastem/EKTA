@@ -19,3 +19,8 @@ Run `python tools/validate_continuity.py` from the repository root. CI executes 
 
 - [Human–AI Collaboration Engineering](../HUMAN_AI_COLLABORATION/README.md) — collaboration model, operating protocol, reconstructed formation history, memory/context governance, learning guide, gap analysis and evaluation.
 - This specialization supplements existing continuity and DAEES contracts. The repository remains canonical project memory; account personalization memory and chat history are not complete project archives.
+
+
+## EKTA Git Ecosystem continuity
+
+See [EKTA Git Ecosystem](../EKTA_GIT_ECOSYSTEM/README.md) and the [2026-12-19 session decision archive](../EKTA_GIT_ECOSYSTEM/CHAT_SESSION_ARCHIVE_2026-12-19.md) for the approved configuration, repository inventory, architecture, backup gates and migration plan.
