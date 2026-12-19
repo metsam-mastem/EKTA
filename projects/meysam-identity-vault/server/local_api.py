@@ -210,7 +210,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": True, "mode": "local-read-only",
                                     "auth": "not-configured", "writes": False})
         if path == "/":
-            path = "/app/index.html"
+            self.send_response(302)
+            self.send_header("Location", "/app/index.html")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
         if path in STATIC_FILES:
             return self._static(path)
         return self._json(404, {"error": "NOT_FOUND"})
