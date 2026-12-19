@@ -79,6 +79,12 @@ class LocalApiTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             search_public_documents(self.db, "   ")
 
+    def test_reclassified_private_document_is_removed(self):
+        initialize_public_index(self.db, [
+            {"id": "public-1", "title": "EKTA Embedded Systems", "body": "AVR firmware and hardware testing", "visibility": "PRIVATE"}
+        ])
+        self.assertEqual(search_public_documents(self.db, "AVR"), [])
+
     def test_remote_bind_is_rejected(self):
         with self.assertRaises(ValueError):
             LocalMivServer(("0.0.0.0", 0), Handler, self.db)
