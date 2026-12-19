@@ -676,3 +676,8 @@ The human–AI specialization of the existing [Collaboration Engineering method]
 ## EKTA FontLab — Local-first Font Engineering Workbench
 
 The additive FontLab implementation and operating contract are in [projects/fontlab](projects/fontlab/README.md). It reuses the canonical [Typography & Type Engineering Atlas](docs/TYPE_ATLAS/README.md) and [Vazir Next](docs/TYPE_ATLAS/VAZIR_NEXT/README.md); the initial local CLI supports environment diagnosis, font-file inventory, SHA-256 provenance and a rebuildable SQLite index. Engine adapters, UI and full shaping/rendering QA remain staged work.
+
+
+## EKTA Git Ecosystem
+
+The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
