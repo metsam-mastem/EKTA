@@ -4,8 +4,10 @@
 
 ## 1. Board strategy
 Use two replaceable assemblies for the first custom revision:
-1. Controller carrier: sockets/headers for the selected RP2040 dev board and AVR module, USB access, reset/program access and labeled debug headers.
-2. Protected fixture board: input/output test terminals, series components, measurement points and later replaceable protection/routing modules.
+1. EPF-Core A: bare RP2040 QFN-56, flash, crystal, 3.3 V power, USB-C USB2, BOOTSEL, RUN, SWD and GPIO connectors.
+2. EPF-Interface A: ATmega8A, protected low-voltage test fixture, input conditioning, output-enable, measurement points and later replaceable routing modules.
+
+See BARE_CHIP_DESIGN.md and INTERFACE_BOARD_DESIGN.md for the engineering definitions. The detailed KiCad schematic/layout remain NOT RELEASED.
 
 The first proof-of-concept should use a breadboard/perfboard. Do not design a custom PCB around an unverified donor board footprint.
 
