@@ -4,4 +4,8 @@
 <key>.notdef</key><string>.notdef.glif</string>
 <key>space</key><string>space.glif</string>
 <key>A</key><string>A.glif</string>
+<key>beh</key><string>beh.glif</string>
+<key>beh.init</key><string>beh.init.glif</string>
+<key>beh.medi</key><string>beh.medi.glif</string>
+<key>beh.fina</key><string>beh.fina.glif</string>
 </dict></plist>
