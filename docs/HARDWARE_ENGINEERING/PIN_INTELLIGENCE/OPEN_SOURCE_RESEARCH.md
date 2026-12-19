@@ -5,6 +5,8 @@
 - Janelia KiCad RP2040 Minimal: https://github.com/janelia-kicad/RP2040_minimal — KiCad 7 schematic/PCB/BOM reference; README metadata declares BSD-3-Clause. Treat as a baseline for review, not an EPF design.
 - Shabaz RP2040 Custom Minimal: https://github.com/shabaz123/rp2040_custom_minimal — revised KiCad design variants including USB-C, 0603 option and ESD/layout improvements. Check current licence and revision before importing source files.
 
+- **CIRCUITSTATE Mitayi-Pico-D1:** https://github.com/CIRCUITSTATE/Mitayi-Pico-D1 — bare RP2040 KiCad 9 project with USB-C, 16 MiB flash, MIC5219 3.3 V regulator, SWD and GPIO breakout. Repository declares MIT; retain its LICENSE if any source files are copied. This is the closest editable USB-C bare-chip reference found for EPF-Core, but it is not an EPF design and must be reviewed before adaptation.
+
 ## Firmware and USB
 - Raspberry Pi Pico SDK: https://github.com/raspberrypi/pico-sdk — C/C++ SDK for GPIO, ADC, PWM, UART, PIO and USB.
 - TinyUSB: https://github.com/hathach/tinyusb — USB device/host stack; CDC device examples and RP2040 integration.
