@@ -9,6 +9,8 @@ from typing import Any
 VERSION = "0.1.0"
 MAX_ENTRIES = 5000
 MAX_HASH_BYTES = 32 * 1024 * 1024
+MAX_TOTAL_HASH_BYTES = 128 * 1024 * 1024
+HASH_CHUNK_BYTES = 1024 * 1024
 ALLOWED_ASSERTIONS = {
     "filesystem.root_exists": {"directory_exists"},
     "git.repository_state": {"git_metadata_available"},
@@ -78,14 +80,35 @@ def within_root(root: Path, candidate: Path) -> bool:
         return False
 
 
+def hash_file_bounded(path: Path, byte_budget: int) -> tuple[str | None, int, str]:
+    """Hash a file without hashing more than byte_budget bytes."""
+    if byte_budget < 0:
+        raise ValueError("byte_budget must be non-negative")
+    digest = hashlib.sha256()
+    hashed = 0
+    with path.open("rb") as stream:
+        while hashed < byte_budget:
+            chunk = stream.read(min(HASH_CHUNK_BYTES, byte_budget - hashed))
+            if not chunk:
+                return digest.hexdigest(), hashed, "HASHED"
+            digest.update(chunk)
+            hashed += len(chunk)
+        # One un-hashed sentinel byte distinguishes an exact fit from truncation.
+        if stream.read(1):
+            return None, hashed, "SKIPPED_TOTAL_BUDGET"
+    return digest.hexdigest(), hashed, "HASHED"
+
+
 def probe_filesystem(root: Path, claim_id: str):
     if not root.exists() or not root.is_dir():
         return {"check_id": "filesystem.root_exists", "status": "FAIL",
                 "summary": "Target root does not exist or is not a directory.", "criterion_refs": []}, []
     entries, truncated = [], False
+    total_hashed_bytes = 0
     for current, dirs, files in os.walk(root, followlinks=False):
         current_path = Path(current)
-        dirs[:] = [d for d in dirs if not (current_path / d).is_symlink()]
+        dirs[:] = sorted(d for d in dirs if not (current_path / d).is_symlink())
+        files.sort()
         for name in sorted(dirs + files):
             if len(entries) >= MAX_ENTRIES:
                 truncated = True
@@ -99,14 +122,17 @@ def probe_filesystem(root: Path, claim_id: str):
                          "kind": "symlink" if path.is_symlink() else ("directory" if path.is_dir() else "file"),
                          "size": st.st_size, "mtime_ns": st.st_mtime_ns}
                 if path.is_file() and not path.is_symlink():
+                    remaining_budget = MAX_TOTAL_HASH_BYTES - total_hashed_bytes
                     if st.st_size > MAX_HASH_BYTES:
                         entry["digest_status"] = "SKIPPED_SIZE_LIMIT"
+                    elif remaining_budget <= 0:
+                        entry["digest_status"] = "SKIPPED_TOTAL_BUDGET"
                     else:
-                        h = hashlib.sha256()
-                        with path.open("rb") as stream:
-                            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                                h.update(chunk)
-                        entry["sha256"] = h.hexdigest()
+                        digest, hashed_bytes, digest_status = hash_file_bounded(path, remaining_budget)
+                        total_hashed_bytes += hashed_bytes
+                        entry["digest_status"] = digest_status
+                        if digest is not None:
+                            entry["sha256"] = digest
                 entries.append(entry)
             except (PermissionError, OSError) as exc:
                 entries.append({"path": path.relative_to(root).as_posix(),
@@ -114,12 +140,16 @@ def probe_filesystem(root: Path, claim_id: str):
         if truncated:
             break
     payload = {"root": str(root.resolve()), "entry_count": len(entries), "truncated": truncated,
-               "max_entries": MAX_ENTRIES, "max_hash_bytes": MAX_HASH_BYTES, "entries": entries}
+               "max_entries": MAX_ENTRIES, "max_hash_bytes": MAX_HASH_BYTES,
+               "max_total_hash_bytes": MAX_TOTAL_HASH_BYTES,
+               "total_hashed_bytes": total_hashed_bytes, "entries": entries}
     ev = observation_record(claim_id, str(root), "filesystem.metadata_and_digest", payload)
     return {"check_id": "filesystem.root_exists", "status": "PASS",
             "summary": "Target root exists; bounded metadata inventory collected.",
             "observation_refs": [ev["observation_id"]], "criterion_refs": ["directory_exists"],
-            "limitations": ["Inventory capped; oversized files not hashed."] if truncated else []}, [ev]
+            "limitations": ["Inventory capped; oversized files not hashed.",
+                            "Aggregate hashing budget may skip remaining files."]
+            if truncated or total_hashed_bytes >= MAX_TOTAL_HASH_BYTES else []}, [ev]
 
 
 def probe_git(root: Path, claim_id: str):
