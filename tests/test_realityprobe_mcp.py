@@ -1,0 +1,65 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.realityprobe.mcp_server import assess_claim_file
+
+
+class RealityProbeMCPAdapterTests(unittest.TestCase):
+    def _claim_file(self, root: Path) -> Path:
+        claim = {
+            "claim_id": "MCP-TEST-001",
+            "subject": "temporary test directory",
+            "statement": "The explicitly scoped directory exists.",
+            "scope": {"environment": "unit-test"},
+            "acceptance_criteria": [
+                {"criterion_id": "AC-001", "check_id": "filesystem.root_exists",
+                 "assertion": "directory_exists"}
+            ],
+            "required_checks": ["filesystem.root_exists"]
+        }
+        path = root / "claim.json"
+        path.write_text(json.dumps(claim), encoding="utf-8")
+        return path
+
+    def test_assessment_returns_run_scoped_report_for_explicit_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            target = base / "target"
+            target.mkdir()
+            claim_path = self._claim_file(base)
+            report = assess_claim_file(str(claim_path), str(target))
+            self.assertEqual(report["verdict"], "VERIFIED")
+            self.assertTrue(report["evaluation_id"].startswith("RUN-"))
+            self.assertEqual(report["scope"]["target_root"], str(target.resolve()))
+
+    def test_rejects_symlinked_claim_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            actual = self._claim_file(base)
+            alias = base / "claim-link.json"
+            alias.symlink_to(actual)
+            with self.assertRaises(ValueError):
+                assess_claim_file(str(alias), str(base))
+
+    def test_rejects_non_directory_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            claim_path = self._claim_file(base)
+            target_file = base / "not-a-directory.txt"
+            target_file.write_text("x", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                assess_claim_file(str(claim_path), str(target_file))
+
+    def test_rejects_claim_file_over_size_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            claim_path = base / "large.json"
+            claim_path.write_text(" " * (256 * 1024 + 1), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                assess_claim_file(str(claim_path), str(base))
+
+
+if __name__ == "__main__":
+    unittest.main()
