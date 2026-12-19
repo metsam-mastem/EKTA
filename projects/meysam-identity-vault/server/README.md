@@ -11,11 +11,11 @@ cd projects/meysam-identity-vault
 python server/local_api.py --init-empty
 ```
 
-The service binds only to `127.0.0.1:8765`. It refuses non-loopback binds, accepts only the local Host/Origin, exposes a read-only public-document search endpoint, and opens the SQLite database in read-only mode for requests.
+The service binds only to `127.0.0.1:8765`. Open `http://127.0.0.1:8765/` to load the owner PWA and claims workspace from the same origin. It refuses non-loopback binds, serves only an explicit static-file allowlist, accepts only the local Host/Origin, exposes a read-only public-document search endpoint, and opens the SQLite database in read-only mode for requests.
 
 ## API
 
-- `GET /api/health`: local runtime status.
+- `GET /` redirects to `/app/index.html`; only allowlisted owner PWA assets are served.\n- `GET /api/health`: local runtime status.
 - `POST /api/search`: JSON `{"query":"embedded firmware","limit":10}`; returns only records indexed with `visibility=PUBLIC`.
 - All other routes, including write routes, are unavailable.
 
