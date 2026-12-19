@@ -10,7 +10,6 @@ const bar = $("bar");
 const progress = $("progress");
 const stateChip = $("stateChip");
 let latestResult = null;
-let activeJobId = null;
 
 const engine = createWorkflowEngine({ onEvent: handleEvent });
 
@@ -27,28 +26,29 @@ function handleEvent(event) {
   progress.setAttribute("aria-valuenow", String(event.progress));
   $("stepCount").textContent = Math.max(0, event.stepIndex + 1) + " / " + event.totalSteps;
   stateChip.textContent = event.state;
-  if (event.type === "job.started") {\n    $("jobId").textContent = event.jobId.slice(0, 12);\n    appendEvent("JOB    ·  " + event.jobId);\n  } else if (event.type === "step.started") {
+  if (event.type === "job.started") {
+    $("jobId").textContent = event.jobId.slice(0, 12);
+    appendEvent("JOB    ·  " + event.jobId);
+  } else if (event.type === "step.started") {
     $("stageLabel").textContent = event.label;
     appendEvent("START  ·  " + event.label);
   } else if (event.type === "step.completed") {
     appendEvent("DONE   ·  " + event.label);
-  } else if (event.type === "job.started") {
-    appendEvent("JOB    ·  " + event.jobId);
   } else if (event.type === "job.completed") {
     appendEvent("FINISH ·  workflow completed");
+  } else if (event.type === "job.cancelled") {
+    appendEvent("CANCEL ·  workflow cancelled");
   } else if (event.type === "job.failed") {
     appendEvent("ERROR  ·  " + event.error);
   }
 }
 
-const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function normalizeText(text) {
-  return text.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
+function normalizeText(value) {
+  return value.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
 }
 
-function analyzeText(text) {
-  const normalized = normalizeText(text);
+function analyzeText(value) {
+  const normalized = normalizeText(value);
   const words = normalized.match(/[\p{L}\p{N}_-]+/gu) || [];
   const lines = normalized.split("\n").filter(Boolean);
   const emails = normalized.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || [];
@@ -65,8 +65,8 @@ function analyzeText(text) {
   };
 }
 
-function buildProfileDraft(text, analysis) {
-  const lines = normalizeText(text).split("\n").filter(Boolean);
+function buildProfileDraft(value, analysis) {
+  const lines = normalizeText(value).split("\n").filter(Boolean);
   return {
     schemaVersion: "miv.profile-draft.v1",
     generatedAt: new Date().toISOString(),
@@ -85,20 +85,29 @@ runButton.addEventListener("click", async () => {
     $("stageLabel").textContent = "Enter text before running.";
     return;
   }
+
   runButton.disabled = true;
   latestResult = null;
   copyButton.disabled = true;
   $("result").textContent = '{ "status": "running" }';
+
   const route = chooseExecutionLane({ type: "text.stats", sensitive: true });
   const steps = [
-    { id: "normalize", label: "Normalize source text", run: async (value) => { await pause(180); return normalizeText(value); } },
-    { id: "analyze", label: "Calculate deterministic metrics", run: async (value) => { await pause(220); return { text: value, metrics: analyzeText(value) }; } },
-    { id: "draft", label: "Create a structured profile draft", run: async (value) => { await pause(180); return { ...value, profileDraft: buildProfileDraft(value.text, value.metrics) }; } },
-    { id: "report", label: "Assemble provenance report", run: async (value) => { await pause(160); return { engine: "ELPE", version: "0.1.0", executionLane: route.lane, routingReason: route.reason, privacy: "local-only", ...value }; } }
+    { id: "normalize", label: "Normalize source text", run: (value) => normalizeText(value) },
+    { id: "analyze", label: "Calculate deterministic metrics", run: (value) => ({ text: value, metrics: analyzeText(value) }) },
+    { id: "draft", label: "Create a structured profile draft", run: (value) => ({ ...value, profileDraft: buildProfileDraft(value.text, value.metrics) }) },
+    { id: "report", label: "Assemble provenance report", run: (value) => ({
+      engine: "ELPE",
+      version: "0.1.1",
+      executionLane: route.lane,
+      routingReason: route.reason,
+      privacy: "local-only",
+      ...value
+    }) }
   ];
+
   try {
     const result = await engine.run({ name: "Local profile intake", steps, input: source });
-    activeJobId = result.jobId;
     latestResult = result.result;
     $("result").textContent = JSON.stringify(latestResult, null, 2);
     copyButton.disabled = false;
@@ -115,15 +124,14 @@ clearButton.addEventListener("click", () => {
   $("sourceText").value = "";
   $("sourceText").focus();
 });
+
 copyButton.addEventListener("click", async () => {
   if (!latestResult) return;
   try {
     await navigator.clipboard.writeText(JSON.stringify(latestResult, null, 2));
     copyButton.textContent = "Copied";
-    setTimeout(() => { copyButton.textContent = "Copy JSON"; }, 1200);
   } catch {
     copyButton.textContent = "Clipboard unavailable";
   }
 });
-
 $("jobId").textContent = "Created on run";
