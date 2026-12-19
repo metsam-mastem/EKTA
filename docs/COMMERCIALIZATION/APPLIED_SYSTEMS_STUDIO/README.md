@@ -87,6 +87,7 @@ Success requires a named buyer, repeated pain, baseline metric, explicit pilot s
 - [Three-market public prospect research set](PUBLIC_PROSPECT_RESEARCH_THREE_MARKETS_2026-12-19.md)
 - [France public prospect research](PUBLIC_PROSPECT_RESEARCH_FRANCE_2026-12-19.md)
 - [France pilot offer and discovery script](PILOT_OFFER_FRANCE_2026-12-19.md)
+- [France personalized outreach drafts — three local prospects](OUTREACH_DRAFTS_FRANCE_2026-12-19.md)
 - [Business model and offer catalogue](BUSINESS_MODEL.md)
 - [WorkshopFlow specification](WORKSHOPFLOW_PRODUCT_SPEC.md)
 - [Market validation protocol](MARKET_VALIDATION_PLAN.md)
