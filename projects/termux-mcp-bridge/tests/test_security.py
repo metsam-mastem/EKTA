@@ -187,5 +187,37 @@ class SafePathTests(unittest.TestCase):
             self.assertFalse(target.exists())
 
 
+    def test_http_write_consumes_dashboard_ticket_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module, workspace, _ = self.load_module(Path(tmp))
+            client = TestClient(module.app)
+            headers = {
+                "Authorization": "Bearer test-token",
+                "Origin": "http://127.0.0.1:8765",
+            }
+            target = workspace / "approved.txt"
+            issued = client.post(
+                "/api/approvals/issue",
+                headers=headers,
+                json={"operation": "write", "path": str(target)},
+            )
+            self.assertEqual(issued.status_code, 200)
+            ticket = issued.json()["approval_id"]
+            written = client.post(
+                "/api/write",
+                headers=headers,
+                json={"path": str(target), "content": "approved", "approval_id": ticket},
+            )
+            self.assertEqual(written.status_code, 200)
+            self.assertEqual(target.read_text(), "approved")
+            replay = client.post(
+                "/api/write",
+                headers=headers,
+                json={"path": str(target), "content": "replayed", "approval_id": ticket, "overwrite": True},
+            )
+            self.assertEqual(replay.status_code, 400)
+            self.assertEqual(target.read_text(), "approved")
+
+
 if __name__ == "__main__":
     unittest.main()
