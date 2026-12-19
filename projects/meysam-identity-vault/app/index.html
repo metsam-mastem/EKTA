@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d2b"><title>Identity Vault · Meysam</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a class="brand" href="#home"><span class="mark">م</span><span><b>IDENTITY VAULT</b><small>MEYSAM HEYDARI / OWNER CONSOLE</small></span></a><div class="actions"><button id="lang" type="button">EN</button><button id="theme" type="button">☼</button></div></header>
+<main id="home">
+<section class="welcome"><div class="eyebrow">PERSONAL IDENTITY SYSTEM / 01</div><h1>هویت حرفه‌ای،<br><em>زنده و قابل اثبات.</em></h1><p>مرکز مدیریت رزومه، پروژه‌ها، شواهد، انتشار و گردش‌کارهای هوشمند.</p><div class="notice"><b>Prototype mode</b><span>احراز هویت و اتصال GitHub هنوز پیکربندی نشده‌اند. این محیط فعلاً نمایشی و محلی است.</span></div></section>
+<section class="grid">
+<article><span>01 / PROFILE</span><h2>پروفایل و روایت</h2><p>مدیریت اطلاعات حرفه‌ای و نسخه‌های عمومی.</p><button data-action="profile">بازکردن بخش</button></article>
+<article><span>02 / EVIDENCE</span><h2>خزانهٔ شواهد</h2><p>اتصال هر ادعا به فایل، مخزن، آزمون یا سند.</p><button data-action="evidence">بازکردن بخش</button></article>
+<article><span>03 / PROJECTS</span><h2>پروژه‌ها و کیس‌استادی</h2><p>وضعیت، نقش، معماری، دستاورد و شواهد.</p><button data-action="projects">بازکردن بخش</button></article>
+<article><span>04 / AGENT</span><h2>عامل نگهداری</h2><p>پیشنهاد اصلاح، بررسی شواهد و ساخت Pull Request.</p><button data-action="agent">مشاهدهٔ گردش‌کار</button></article>
+<article><span>05 / ACCESS</span><h2>مجوزهای دسترسی</h2><p>عمومی، مهمان تأییدشده، مالک و عامل.</p><button data-action="access">مدیریت دسترسی</button></article>
+<article><span>06 / GITHUB</span><h2>اتصال EKTA</h2><p>وضعیت اتصال، شاخه‌ها، Commit، PR و بررسی تغییرات.</p><button data-action="github">مشاهدهٔ اتصال</button></article>
+</section>
+<section class="auth"><div><span class="eyebrow">OWNER AUTHENTICATION</span><h2>ورود امن مالک</h2><p>ورود نهایی از طریق Google OIDC و تأیید سمت سرور انجام خواهد شد. ورود گوگل به‌تنهایی دسترسی GitHub ایجاد نمی‌کند.</p></div><div class="auth-actions"><button class="google" id="google" type="button">Continue with Google</button><button class="github" id="github" type="button">Connect GitHub App</button><small id="status" role="status" aria-live="polite">Demo only — no authentication configured.</small></div></section>
+<section class="editor"><div><span class="eyebrow">LOCAL DRAFT / NOT PUBLISHED</span><h2>یادداشت مالک</h2><p>این ویرایشگر فقط یک پیش‌نویس محلی نمایشی است؛ انتشار یا همگام‌سازی انجام نمی‌دهد.</p></div><textarea id="draft" rows="5" placeholder="یادداشت یا تغییر پیشنهادی خود را وارد کن..."></textarea><div class="editor-actions"><button id="save">ذخیرهٔ پیش‌نویس محلی</button><button id="clear">پاک‌کردن پیش‌نویس</button><span id="saved" role="status"></span></div></section>
+</main><footer><span>MEYSAM IDENTITY VAULT / FOUNDATION</span><span>OFFLINE-READY UI · AUTH NOT CONFIGURED</span></footer>
+<script src="./app.js" defer></script>
+</body></html>
