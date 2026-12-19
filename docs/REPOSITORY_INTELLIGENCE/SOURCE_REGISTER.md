@@ -1,6 +1,6 @@
 # Repository Intelligence — Source Register
 
-**Register ID:** EKTA-RI-SOURCES-0001  
+**Document ID:** EKTA-RI-SOURCES-0001  
 **Review date:** 2026-12-19  
 **Policy:** summaries and references are stored here; third-party documentation and source code are not mirrored wholesale.
 
