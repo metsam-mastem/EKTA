@@ -73,7 +73,7 @@ class BackupGateTests(unittest.TestCase):
             for item in (report, signature, public_key):
                 item.write_text("test", encoding="utf-8")
             completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="Verified OK", stderr="")
-            with patch("repository_control.subprocess.run", return_value=completed):
+            with patch.object(MODULE.subprocess, "run", return_value=completed):
                 verify_backup_signature(report, signature, public_key)
 
     def test_rejects_an_invalid_backup_signature(self):
@@ -85,7 +85,7 @@ class BackupGateTests(unittest.TestCase):
             for item in (report, signature, public_key):
                 item.write_text("test", encoding="utf-8")
             completed = subprocess.CompletedProcess(args=[], returncode=1, stdout="Verification failure", stderr="")
-            with patch("repository_control.subprocess.run", return_value=completed):
+            with patch.object(MODULE.subprocess, "run", return_value=completed):
                 with self.assertRaisesRegex(ControlError, "signature"):
                     verify_backup_signature(report, signature, public_key)
 
