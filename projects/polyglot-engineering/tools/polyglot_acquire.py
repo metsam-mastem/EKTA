@@ -149,7 +149,7 @@ def acquire(catalog: dict[str, Any], output: Path, profile: str, max_total: int,
                    "No archive is extracted, installed, imported or executed.", "No files are committed to Git by this tool."]
     }
     output.mkdir(parents=True, exist_ok=True)
-    (output / "acquisition-manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (output / "acquisition-manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 
 

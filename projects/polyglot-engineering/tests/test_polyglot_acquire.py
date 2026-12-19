@@ -1,5 +1,5 @@
 from __future__ import annotations
-import hashlib, tempfile, unittest
+import hashlib, json, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 from tools import polyglot_acquire as acquire
@@ -56,6 +56,17 @@ class AcquisitionTests(unittest.TestCase):
             with patch.object(acquire.urllib.request, "build_opener", return_value=FakeOpener(FakeResponse(b"12345"))):
                 with self.assertRaises(acquire.AcquisitionError):
                     acquire.download(item, Path(temp), {"doc.rust-lang.org"}, 4, 5)
+
+    def test_acquire_writes_parseable_manifest(self):
+        catalog = acquire.load_catalog(ROOT / "catalog" / "sources.json")
+        catalog["artifacts"] = catalog["artifacts"][:1]
+        fake = {"id": "rust-book", "status": "DOWNLOADED", "sha256": "a" * 64, "size_bytes": 10}
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(acquire, "download", return_value=fake):
+                acquire.acquire(catalog, Path(temp), "docs", 1024, 1024, 5)
+            parsed = json.loads((Path(temp) / "acquisition-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(parsed["results"]), 1)
+            self.assertEqual(parsed["results"][0]["status"], "DOWNLOADED")
 
 class ProbeTests(unittest.TestCase):
     def test_doctor_reports_exact_five_languages(self):
