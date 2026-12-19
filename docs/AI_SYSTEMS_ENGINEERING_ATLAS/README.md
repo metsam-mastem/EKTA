@@ -33,6 +33,7 @@ No parallel canonical taxonomy, agent registry, RAG store, tool registry or ID n
 14. [Source register](SOURCE_REGISTER.csv)
 15. [Machine-readable component catalog](system-catalog.json)
 16. [Catalog schema](../../schemas/ai-system-component.schema.json)
+17. [Mobile AI app ecosystem audit](14_MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
 
 ## Reference model
 ```mermaid
