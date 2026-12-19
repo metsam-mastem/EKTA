@@ -12,9 +12,11 @@
 #include <stdint.h>
 
 #define BAUD 9600UL
-#define UBRR_VALUE ((F_CPU / (16UL * BAUD)) - 1UL)
+/* Double-speed UART gives a practical divisor at the default 1 MHz clock. */
+#define UBRR_VALUE ((F_CPU / (8UL * BAUD)) - 1UL)
 
 static void uart_init(void) {
+    UCSRA = (1 << U2X);
     UBRRH = (uint8_t)(UBRR_VALUE >> 8);
     UBRRL = (uint8_t)(UBRR_VALUE & 0xFF);
     UCSRB = (1 << RXEN) | (1 << TXEN);
