@@ -307,3 +307,13 @@ The initial coordinator does not execute models, adapters, external processes or
 - tools/validate_sheed_forge_manifest.py and tests/sheed_forge/ — manifest validation tooling and contract tests.
 - .github/workflows/sheed-forge-contract.yml — read-only CI contract validation; does not execute CAD builds or publish artifacts.
 - docs/INFERENCE_SHELL/ — external platform reference and H2H orchestration pattern derived from Hth.pdf and checked against official sources.
+
+
+## JARYAN RealityProbe
+
+- `docs/JARYAN_REALITYPROBE/` — requirements, architecture, verification protocol, security model, history, implementation status and EKTA traceability integration.
+- `tools/realityprobe/` — bounded read-only CLI and local stdio MCP adapter.
+- `schemas/realityprobe-*.schema.json` — run-scoped assessment request, observation and report contracts; canonical EKTA evidence schemas remain authoritative.
+- `integrations/chatgpt/realityprobe/` — ChatGPT skill source, plugin manifest, examples and acceptance checklist.
+- `tests/test_realityprobe_mcp.py` and `tools/realityprobe/tests/` — adapter and CLI tests; CI validation configured on the RealityProbe consolidation branch.
+- The ChatGPT skill is not automatically connected to the local MCP process. Device validation, live user-session acceptance and independent security review remain NOT RUN.
