@@ -1,0 +1,48 @@
+# EKTA Workbench Runner (WBR)
+
+**Product ID:** EKTA-WBR-0001  
+**Version:** 0.1.0 foundation  
+**Status:** IMPLEMENTED (bounded artifact-generation vertical slice); broader execution platform PROPOSED  
+**Canonical repository:** `metsam-mastem/EKTA`
+
+## Purpose
+
+WBR converts a validated, model-authored task contract into a bounded execution request and returns a versioned artifact with digest-backed evidence. It is an execution subsystem integrated with EKTA Universal Workbench, Plugin Orchestration, Execution Lab, Runtime Modes, UAPGE and Android Forge. It is not a second plugin registry, policy authority, workflow engine or knowledge store.
+
+## Current implementation boundary
+
+The first vertical slice supports exactly one operation: `package_text_files`. It accepts a bounded map of relative UTF-8 text paths to contents, writes a ZIP artifact, embeds a manifest, computes SHA-256 digests and returns an evidence envelope. The FastAPI router is mounted at `/api/v1/wbr/jobs` and requires a bearer token configured through `WBR_API_TOKEN` (minimum 32 characters).
+
+It does **not** execute shell commands, compile arbitrary projects, install packages, run untrusted code, call model APIs, synchronize repositories, or publish artifacts. Those capabilities remain planned and must be introduced behind separately reviewed adapters and sandbox policies.
+
+## Three runtime variants
+
+- **Offline:** local model endpoint or deterministic task producer, local filesystem, local model weights, local package/image/model caches; no external network during execution.
+- **Hybrid:** local execution and artifact storage with explicitly selected remote model inference or remote workers. Data egress is allowlisted and approval-bound.
+- **Online:** remote model provider and remote execution workers through authenticated APIs. Private source transfer is explicit, scoped and auditable.
+
+All variants share the task schema, artifact format, evidence envelope and capability vocabulary. They differ only through deployment profiles and replaceable model/executor adapters.
+
+## Quick start (current vertical slice)
+
+1. Install EKTA dependencies: `python -m pip install -e ".[dev]"`.
+2. Set a random secret of at least 32 characters in `WBR_API_TOKEN`.
+3. Start the existing API: `uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000`.
+4. Submit a JSON task to `POST /api/v1/wbr/jobs` with `Authorization: Bearer $WBR_API_TOKEN`.
+5. Retrieve the ZIP from `.ekta/wbr/artifacts/` on the execution host.
+
+The API should remain loopback-bound until a reverse proxy, TLS, rate limits, credential rotation and remote-access policy are configured.
+
+## Repository map
+
+- `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.
+- `schemas/wbr-task.schema.json`: machine-readable task contract.
+- `tests/test_wbr.py`: validation, path safety, digest and API tests.
+- `docs/WBR/ARCHITECTURE.md`: component and data-flow design.
+- `docs/WBR/RUNTIME_PROFILES.md`: offline, hybrid and online requirements.
+- `docs/WBR/OPEN_SOURCE_COMPONENTS.md`: free/open-source implementation options.
+- `docs/WBR/SECURITY_AND_ACCEPTANCE.md`: threat boundaries and release gates.
+
+## Status vocabulary
+
+A generated ZIP can receive `PASS` only for the implemented packaging operation. This does not imply that source code compiled, tests passed, or the requested product is functionally correct. Each later worker must report its own command, environment, exit status, artifacts and evidence.
