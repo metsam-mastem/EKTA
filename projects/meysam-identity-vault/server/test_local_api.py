@@ -50,6 +50,22 @@ class LocalApiTests(unittest.TestCase):
         self.assertEqual(body["mode"], "local-read-only")
         self.assertFalse(body["writes"])
 
+    def test_owner_pwa_is_served_from_same_origin(self):
+        with urlopen(self.base + "/", timeout=3) as response:
+            html = response.read().decode("utf-8")
+            self.assertTrue(response.geturl().endswith("/app/index.html"))
+            self.assertIn("./claims.html", html)
+            self.assertIn("Content-Security-Policy", response.headers)
+        with urlopen(self.base + "/owner-sw.js", timeout=3) as response:
+            worker = response.read().decode("utf-8")
+            self.assertIn("/api/", worker)
+            self.assertIn("./engine/identity/claims.js", worker)
+
+    def test_unlisted_source_files_are_not_served(self):
+        status, body = self.request("/server/local_api.py")
+        self.assertEqual(status, 404)
+        self.assertEqual(body["error"], "NOT_FOUND")
+
     def test_search_returns_public_only(self):
         status, body = self.request("/api/search", {"query": "AVR firmware"})
         self.assertEqual(status, 200)
