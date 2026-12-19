@@ -133,3 +133,25 @@ def test_registry_projection_rejects_duplicate_ids():
 def test_registry_projection_fails_closed_on_invalid_registry(registry):
     with pytest.raises(RegistryCatalogError):
         project_plugin_registry(registry)
+
+
+def test_canonical_plugin_registry_loads_without_granting_implicit_trust():
+    from pathlib import Path
+    from ekta_runtime.jaryan_crx_registry import load_plugin_registry
+
+    registry_path = Path(__file__).parents[1] / "orchestration" / "plugins.yml"
+    projected = load_plugin_registry(registry_path)
+    assert projected
+    knowledge_core = next(
+        item for item in projected if item["adapter_id"] == "ekta.knowledge.core"
+    )
+    assert knowledge_core["status"] == "available"
+    assert knowledge_core["trusted"] is False
+    assert knowledge_core["offline"] is False
+
+
+def test_registry_loader_rejects_missing_file(tmp_path):
+    from ekta_runtime.jaryan_crx_registry import load_plugin_registry
+
+    with pytest.raises(RegistryCatalogError, match="cannot load plugin registry"):
+        load_plugin_registry(tmp_path / "missing.yml")
