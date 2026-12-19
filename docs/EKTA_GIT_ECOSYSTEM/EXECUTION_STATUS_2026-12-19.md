@@ -117,3 +117,14 @@ A review comment was posted requesting dependency-path tracing, compatible upgra
 - Live repository create/delete: NOT RUN.
 - Termux acceptance: NOT RUN.
 - PR #335 remains open as draft; no merge or publication performed.
+
+
+### Follow-up audit — backup verifier fail-closed correction
+
+- Re-inspected `verify_backup.sh` and found that it could print PASS when no checksum manifests were discovered; the previous restore test also did not prove LFS object completeness or complete GitHub metadata export.
+- Replaced the verifier with strict inventory/index matching, mandatory mirror/bundle/checksum presence, checksum and Git integrity checks, isolated bundle restore, LFS pointer-to-object presence checks, and validation of the metadata JSON files currently exported.
+- The verifier now returns `FAIL` on missing/corrupt evidence and `PARTIAL` (exit 3) when current Git/bundle/LFS/export checks pass but full GitHub metadata coverage is still incomplete.
+- The current export scope does not include every GitHub data surface (including Discussions, Wiki contents, Packages, Actions artifacts, environments, webhooks, and complete permission/configuration state). The verifier intentionally cannot issue a deletion-eligible PASS.
+- Automated CI validation for this correction: PENDING.
+- Real backup run, LFS completeness validation, isolated owner-device restore, and Termux acceptance: NOT RUN.
+- Repository deletion remains BLOCKED; no live repository lifecycle mutation was performed.
