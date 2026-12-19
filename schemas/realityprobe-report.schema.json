@@ -54,7 +54,7 @@
           "summary": {
             "type": "string"
           },
-          "evidence_refs": {
+          "observation_refs": {
             "type": "array",
             "items": {
               "type": "string"
