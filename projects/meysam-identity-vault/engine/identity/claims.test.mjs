@@ -38,4 +38,6 @@ assert.equal(validateClaimsBackup({ ...backup, evidence: [{ ...review, subject_i
 assert.equal(validateClaimsBackup({ ...backup, evidence: [review, review] }).valid, false);
 assert.equal(validateClaimsBackup({ ...backup, claims: [{ ...claim, evidence_ids: ["missing"] }] }).valid, false);
 assert.equal(validateClaimsBackup({ ...backup, claims: [{ ...claim, subjectId: "owner" }] }).valid, false);
+assert.equal(validateClaimsBackup({ ...backup, claims: [null] }).valid, false);
+assert.equal(validateClaimsBackup({ ...backup, evidence: [] }).valid, false);
 console.log("MIV claim/evidence adapter PASS: schema boundary, evidence references, trusted review gate, lifecycle, conflict detection, audience projection and backup integrity");
