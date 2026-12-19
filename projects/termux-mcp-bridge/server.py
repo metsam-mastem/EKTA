@@ -126,8 +126,12 @@ def issue_approval(operation: str, target: str, ttl_seconds: int = APPROVAL_TTL_
     if operation not in MUTATING_OPERATIONS or not isinstance(target, str) or not target:
         raise ValueError("Invalid approval operation or target.")
     ticket = secrets.token_urlsafe(32)
-    expires_at = time.time() + max(1, min(int(ttl_seconds), APPROVAL_TTL_SECONDS))
+    now = time.time()
+    expires_at = now + max(1, min(int(ttl_seconds), APPROVAL_TTL_SECONDS))
     with APPROVAL_LOCK:
+        for existing, record in list(APPROVALS.items()):
+            if record["expires_at"] <= now:
+                APPROVALS.pop(existing, None)
         APPROVALS[ticket] = {"operation": operation, "target": target, "expires_at": expires_at}
     return ticket
 
