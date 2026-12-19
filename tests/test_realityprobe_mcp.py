@@ -43,6 +43,28 @@ class RealityProbeMCPAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 assess_claim_file(str(alias), str(base))
 
+    def test_rejects_symlinked_parent_of_claim_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            real = base / "real"
+            real.mkdir()
+            actual = self._claim_file(real)
+            alias = base / "alias"
+            alias.symlink_to(real, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                assess_claim_file(str(alias / actual.name), str(real))
+
+    def test_rejects_symlinked_parent_of_target_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            claim_path = self._claim_file(base)
+            real = base / "real-target"
+            real.mkdir()
+            alias = base / "target-alias"
+            alias.symlink_to(real, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                assess_claim_file(str(claim_path), str(alias))
+
     def test_rejects_non_directory_target(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
