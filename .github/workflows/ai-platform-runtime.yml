@@ -4,14 +4,20 @@ on:
   push:
     paths:
       - "runtime/ekta_runtime/model_gateway.py"
+      - "runtime/ekta_runtime/openai_compatible_adapter.py"
       - "tests/test_model_gateway.py"
+      - "tests/test_openai_compatible_adapter.py"
       - "schemas/ai-platform-request.schema.json"
+      - "schemas/ai-provider-registry.schema.json"
       - ".github/workflows/ai-platform-runtime.yml"
   pull_request:
     paths:
       - "runtime/ekta_runtime/model_gateway.py"
+      - "runtime/ekta_runtime/openai_compatible_adapter.py"
       - "tests/test_model_gateway.py"
+      - "tests/test_openai_compatible_adapter.py"
       - "schemas/ai-platform-request.schema.json"
+      - "schemas/ai-provider-registry.schema.json"
       - ".github/workflows/ai-platform-runtime.yml"
 
 permissions:
@@ -28,7 +34,9 @@ jobs:
           cache: pip
       - name: Install runtime and test dependencies
         run: python -m pip install -e ".[dev]"
-      - name: Validate request schema JSON
-        run: python -m json.tool schemas/ai-platform-request.schema.json > /dev/null
-      - name: Run model gateway contract tests
-        run: python -m pytest tests/test_model_gateway.py -q
+      - name: Validate AI platform JSON schemas
+        run: |
+          python -m json.tool schemas/ai-platform-request.schema.json > /dev/null
+          python -m json.tool schemas/ai-provider-registry.schema.json > /dev/null
+      - name: Run model gateway and adapter contract tests
+        run: python -m pytest tests/test_model_gateway.py tests/test_openai_compatible_adapter.py -q
