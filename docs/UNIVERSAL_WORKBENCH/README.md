@@ -39,6 +39,7 @@ It is an integration architecture, not a second application runtime. It reuses E
 
 ## Navigation
 
+- [EKTA Workbench Runner (WBR)](../WBR/README.md) — bounded model-to-artifact execution service and three runtime profiles.
 - [System architecture](ARCHITECTURE.md)
 - [Workspace model and lifecycle](WORKSPACE_MODEL.md)
 - [Toolbox and adapter contract](TOOLBOX_AND_ADAPTER_CONTRACT.md)
