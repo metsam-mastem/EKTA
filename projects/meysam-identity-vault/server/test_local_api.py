@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -100,6 +102,19 @@ class LocalApiTests(unittest.TestCase):
             {"id": "public-1", "title": "EKTA Embedded Systems", "body": "AVR firmware and hardware testing", "visibility": "PRIVATE"}
         ])
         self.assertEqual(search_public_documents(self.db, "AVR"), [])
+
+    def test_public_index_cli_imports_only_public_records(self):
+        source = Path(self.temp.name) / "documents.json"
+        source.write_text(json.dumps({"documents": [
+            {"id": "public-2", "title": "Public Portfolio", "body": "Python and SQLite", "visibility": "PUBLIC"},
+            {"id": "private-2", "title": "Private Record", "body": "secret material", "visibility": "PRIVATE"},
+        ]}), encoding="utf-8")
+        script = Path(__file__).with_name("index_public.py")
+        result = subprocess.run([sys.executable, str(script), "--db", str(self.db), "--input", str(source)],
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([item["id"] for item in search_public_documents(self.db, "Python")], ["public-2"])
+        self.assertEqual(search_public_documents(self.db, "secret"), [])
 
     def test_remote_bind_is_rejected(self):
         with self.assertRaises(ValueError):
