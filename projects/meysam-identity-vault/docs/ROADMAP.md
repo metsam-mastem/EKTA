@@ -11,7 +11,9 @@
 - [x] Create owner-console UI scaffold.
 - [x] Initial claim JSON Schema.
 - [x] Add dependency-free source smoke-check script.
+- [x] Define conservative low-resource device tiers and Redmi Note 13 5G reference baseline.
 - [ ] Add broader domain schemas and validators.
+- [ ] Execute the updated smoke checker in CI and add browser/device automation.
 - [ ] Add browser automation and accessibility tests.
 
 ## Stage 2 — Content engine
