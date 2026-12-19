@@ -1,0 +1,22 @@
+{
+  "id": "ASEA-IFC-000001",
+  "record_type": "InterfaceContract",
+  "name": "Sensor controller to local data service",
+  "version": "0.1.0",
+  "provider": "ASEA-ELE-000001",
+  "consumer": "ASEA-ELE-000002",
+  "exchange": "data",
+  "semantics": {
+    "description": "Timestamped sensor sample with explicit channel identity and quality state.",
+    "units_or_encoding": "JSON object; engineering units defined by sensor channel metadata.",
+    "protocol": "Local process boundary; transport not yet selected.",
+    "rate": "Bounded by approved sampling requirement; currently TBD."
+  },
+  "failure_behavior": {
+    "timeout": "Record timeout as a communication fault; threshold TBD.",
+    "error": "Reject malformed or out-of-range samples and preserve diagnostic metadata.",
+    "recovery": "Resume ingestion after interface health is restored; duplicate handling policy required."
+  },
+  "security": ["No network exposure in this local interface.", "Validate input shape and size."],
+  "acceptance": ["Valid sample is accepted with timestamp and channel identity.", "Invalid payload is rejected with a diagnosable error."]
+}
