@@ -8,11 +8,11 @@ import { classifyDevice, getExecutionBudget, canRunLocalModel, DEVICE_TIER } fro
 
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const must=[
-  'README.md','docs/DEVICE-BASELINE.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
+  'README.md','docs/DEVICE-BASELINE.md','docs/OPEN-SOURCE-ATLAS.md','docs/PHILOSOPHY.md','docs/ARCHITECTURE.md','docs/SECURITY.md',
   'docs/DATA-MODEL.md','docs/ROADMAP.md','docs/QA.md',
   'app/index.html','app/app.js','app/style.css','app/sw.js','app/manifest.webmanifest',
   'web-v2/index.html','web-v2/app.js','web-v2/style.css','web-v2/sw.js',
-  'schemas/claim.schema.json',
+  'schemas/claim.schema.json','schemas/json-resume.schema.json','schemas/THIRD-PARTY-NOTICES.md',
   'engine/README.md','engine/adapters/indexeddb-journal.js','engine/adapters/indexeddb-journal.js','engine/core/device-policy.js','engine/core/task-router.js','engine/core/workflow-engine.js',
   'engine/ui/index.html','engine/ui/app.js','engine/ui/style.css'
 ];
@@ -27,7 +27,7 @@ for(const f of jsFiles){
   const r=spawnSync(process.execPath,['--check',join(root,f)],{encoding:'utf8'});
   if(r.status!==0) throw new Error('Syntax error in '+f+': '+r.stderr);
 }
-for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json'])
+for(const f of ['app/manifest.webmanifest','web-v2/manifest.webmanifest','schemas/claim.schema.json','schemas/json-resume.schema.json'])
   JSON.parse(readFileSync(join(root,f),'utf8'));
 
 const sw=readFileSync(join(root,'app/sw.js'),'utf8');
