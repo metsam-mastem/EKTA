@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { assessClaimEvidence, findClaimConflicts, projectClaimForAudience, transitionClaimStatus, validateMivClaim } from "../engine/identity/claims.js";
+import { assessClaimEvidence, findClaimConflicts, projectClaimForAudience, transitionClaimStatus, validateMivClaim, validateClaimsBackup } from "../engine/identity/claims.js";
 
 const claim = {
   id: "MIV-CLM-0001", text: "Completed embedded systems project", status: "EVIDENCE_ATTACHED",
@@ -31,4 +31,11 @@ assert.equal(projectClaimForAudience({ ...claim, visibility: "OWNER" }, "public"
 assert.equal(projectClaimForAudience({ ...claim, visibility: "OWNER" }, "owner").provenance.length, 1);
 assert.equal(projectClaimForAudience(claim, "public").provenance, undefined);
 assert.equal(projectClaimForAudience({ ...claim, visibility: "SHARED" }, "shared").id, claim.id);
-console.log("MIV claim/evidence adapter PASS: schema boundary, evidence references, trusted review gate, lifecycle, conflict detection and audience projection");
+
+const backup = { schema: "miv-claims-export-v1", claims: [claim], evidence: [review] };
+assert.equal(validateClaimsBackup(backup).valid, true);
+assert.equal(validateClaimsBackup({ ...backup, evidence: [{ ...review, subject_ids: ["MIV-CLM-9999"] }] }).valid, false);
+assert.equal(validateClaimsBackup({ ...backup, evidence: [review, review] }).valid, false);
+assert.equal(validateClaimsBackup({ ...backup, claims: [{ ...claim, evidence_ids: ["missing"] }] }).valid, false);
+assert.equal(validateClaimsBackup({ ...backup, claims: [{ ...claim, subjectId: "owner" }] }).valid, false);
+console.log("MIV claim/evidence adapter PASS: schema boundary, evidence references, trusted review gate, lifecycle, conflict detection, audience projection and backup integrity");
