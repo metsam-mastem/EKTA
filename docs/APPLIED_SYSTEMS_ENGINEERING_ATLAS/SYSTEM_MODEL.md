@@ -21,6 +21,22 @@ Represent a system case as S = (P, B, C, E, R, A, I, O, M, L, V).
 
 A simplified operational view is Environment → Inputs → Transformations → Outputs → Environment. Control and feedback paths modify transformations and operating state. Not every system has a controller, and not every interaction is a feedback loop.
 
+
+## 1A. Minimal I-P-O-C-E-F operational view
+
+For quick diagnosis, a compact six-field view may be used alongside the full system model:
+
+| Field | Meaning |
+|---|---|
+| I — Input | Inputs, data and resources entering the system |
+| P — Process | Transformations and operations |
+| O — Output | Observable results or delivered services |
+| C — Control | Decision, regulation and control mechanisms, when present |
+| E — Environment | Operating conditions and external context |
+| F — Feedback | Observations returned to influence subsequent behavior, when present |
+
+This compact view is a screening aid. It does not imply that every system has a controller or feedback loop, and it does not replace explicit boundaries, interfaces, states, lifecycle or evidence.
+
 ## System views
 - Structural: elements, decomposition, ownership, interfaces and dependencies.
 - Behavioral: functions, activities, events, states, transitions and timing.
