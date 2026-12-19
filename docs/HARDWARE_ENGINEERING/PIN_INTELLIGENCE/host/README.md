@@ -1,11 +1,39 @@
-# EPF Host Service Prototype
+# EPF Host Service and User Interfaces
 
-Install dependencies with pip install -r requirements.txt. Set EPF_SERIAL_PORT to the RP2040 USB CDC serial port and optionally EPF_SERIAL_BAUD (default 115200). Start from this directory:
+## Install
 
 ~~~bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+~~~
+
+Set the serial port for the RP2040 USB CDC interface:
+
+~~~bash
+export EPF_SERIAL_PORT=/dev/ttyACM0
+export EPF_SERIAL_BAUD=115200
 uvicorn epf_host:app --host 127.0.0.1 --port 8765
 ~~~
 
-Open http://127.0.0.1:8765/docs.
+Windows example: set EPF_SERIAL_PORT=COM5 before launching.
 
-The service binds to loopback only. Do not expose it on a LAN without authentication, authorization, CSRF/CORS policy and threat review. It opens serial per request; production requires a managed device session and reconnect state machine. No persistent database or browser UI exists in this initial slice. USB CDC baud may be virtual/host-dependent; verify on the selected board and firmware. Hardware tests NOT RUN.
+Open the browser workbench at http://127.0.0.1:8765/ and the API docs at http://127.0.0.1:8765/docs.
+
+## Desktop mode
+
+The desktop shell reuses the same local web application. Start the host service first. Optionally install pywebview, then run:
+
+~~~bash
+python desktop.py
+~~~
+
+If pywebview is not installed, the launcher opens the same local UI in the default browser. A packaged desktop installer is not part of this prototype.
+
+## Limitations
+
+- The service opens the serial port for each request; production should use a managed device session and reconnect state machine.
+- RP2040 USB CDC baud is virtual/host-dependent; confirm behavior on the selected board and firmware.
+- No persistent database, user authentication or multi-device arbitration is implemented.
+- The service binds to loopback only. Do not expose it on a LAN without authentication, authorization, CSRF/CORS policy and threat review.
+- No physical hardware test or end-to-end integration test has been performed.
