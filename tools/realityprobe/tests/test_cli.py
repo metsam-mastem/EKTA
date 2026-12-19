@@ -23,9 +23,20 @@ class RealityProbeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "claim.json"
             p.write_text(json.dumps({
-                "claim_id": "x", "subject": "s", "statement": "p",
-                "scope": {}, "acceptance_criteria": ["c"],
+                "claim_id": "x", "subject": "s", "statement": "p", "scope": {},
+                "acceptance_criteria": [{"criterion_id": "AC-1", "check_id": "shell.execute", "assertion": "run"}],
                 "required_checks": ["shell.execute"]
+            }), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_claim(p)
+
+    def test_manifest_rejects_unmapped_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "claim.json"
+            p.write_text(json.dumps({
+                "claim_id": "x", "subject": "s", "statement": "p", "scope": {},
+                "acceptance_criteria": [{"criterion_id": "AC-1", "check_id": "filesystem.root_exists", "assertion": "directory_exists"}],
+                "required_checks": ["git.repository_state"]
             }), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_claim(p)
