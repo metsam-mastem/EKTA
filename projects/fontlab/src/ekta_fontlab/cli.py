@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from .acquisition import acquire_github_source
+from .bundle import create_offline_bundle
 from .engines import build_with_fontmake, run_fontbakery, run_fontforge
 from .rendering import rasterize_text
 from .shaping import shape_text
@@ -247,6 +248,10 @@ def build_parser() -> argparse.ArgumentParser:
     web.add_argument("root", type=Path)
     web.add_argument("--host", default="127.0.0.1")
     web.add_argument("--port", type=int, default=8765)
+    bundle = sub.add_parser("bundle", help="Build a portable offline wheel bundle")
+    bundle.add_argument("--project-dir", type=Path, default=Path.cwd())
+    bundle.add_argument("--output", type=Path, required=True)
+    bundle.add_argument("--timeout", type=int, default=1800)
     return parser
 
 
@@ -289,6 +294,14 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["success"] else 2
+    if args.command == "bundle":
+        try:
+            result = create_offline_bundle(args.project_dir, args.output, args.timeout)
+        except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
     if args.command == "serve":
         try:
             serve(args.root, args.host, args.port)
