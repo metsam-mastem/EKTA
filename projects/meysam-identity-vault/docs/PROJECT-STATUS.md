@@ -42,7 +42,9 @@ Weighted total: **38.6% ≈ 39%**. PR #328 is not counted as released capability
 | MIV-008 | Local profile creation and directory UI | P5 | Merged in PR #324 | CI; manual browser/a11y test pending |
 | MIV-017 | Versioned backup/restore with SHA-256 integrity and atomic multi-store restore | P2 | Merged in PR #324 | Node test; browser storage test pending |
 | MIV-018 | Offline PWA shell for local network UI | P5 | Merged in PR #324 | Service-worker static checks; offline browser test pending |
-| MIV-019 | Evidence-backed claim lifecycle, conflict detection and audience projection | P2 | Implemented in draft PR #328; CI pending | Deterministic tests wired into npm run check; exact-head CI pending |\n| MIV-020 | Local claims workspace: IndexedDB, evidence linking, conflict view, JSON import/export and offline shell | P5/P2 | Implemented in draft PR #328; browser QA pending | Source syntax check, offline asset precache assertion and manual browser tests pending |
+| MIV-019 | Evidence-backed claim lifecycle, conflict detection and audience projection | P2 | Implemented in draft PR #328; CI pending | Deterministic tests wired into npm run check; exact-head CI pending |
+| MIV-020 | Local claims workspace: IndexedDB, evidence linking, conflict view, JSON import/export and offline shell | P5/P2 | Implemented in draft PR #328; browser QA pending | Source syntax check, offline asset precache assertion and manual browser tests pending |
+| MIV-021 | Loopback-only SQLite FTS5 read-only API for PUBLIC portfolio search | P6 | Implemented in draft PR #328; Python security tests wired into CI | Loopback binding, Origin/Host checks, read-only DB, public-only index, bounded search and negative tests |
 | MIV-009 | Profile schema migrations and recovery compatibility | P2 | Not started | Migration fixtures and forward/backward compatibility tests |
 | MIV-010 | Authenticated API + SQLite FTS5 | P6 | Not started | Server integration and auth tests |
 | MIV-011 | Server-side authorization, rate limits and moderation | P6/P4 | Not started | Security tests and threat review |
