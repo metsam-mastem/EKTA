@@ -15,7 +15,7 @@
 | SQLite index | IMPLEMENTED | Additive metadata fields and upsert |
 | Source registry validator | IMPLEMENTED | Schema, IDs, HTTPS, license state/evidence |
 | Cross-platform core CI | VALIDATED | 6/6 Ubuntu/Windows/macOS × Python 3.11/3.12 jobs passed on merge commit 2ab4839 |
-| Fontmake adapter | IMPLEMENTED — validation pending | Safe subprocess, timeout, output hashing; optional extra |
+| Fontmake adapter | IMPLEMENTED — validation pending | Safe subprocess, timeout, output hashing; optional extra; original minimal UFO fixture added |
 | FontBakery adapter | IMPLEMENTED — validation pending | Universal / Google Fonts profile runner; optional extra |
 | Adapter unit tests | IMPLEMENTED — CI pending | tests/test_engines.py |
 | Immutable upstream pins | PARTIAL | 3/15 engines pinned to immutable commits; 12 candidates remain unpinned |
