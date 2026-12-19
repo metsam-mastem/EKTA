@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ipaddress
+import uuid
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -11,7 +12,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .agent_factory import AgentFactoryError
 from .agent_inference import AgentInferenceService
-from .inference import InferenceError, LocalInferenceGateway\nfrom .local_inference_adapter import LocalInferenceAdapter\nfrom .model_gateway import ModelGateway, ModelGatewayError, ModelRequest
+from .inference import InferenceError, LocalInferenceGateway
+from .local_inference_adapter import LocalInferenceAdapter
+from .model_gateway import ModelGateway, ModelGatewayError, ModelRequest
 
 
 class ChatMessage(BaseModel):
@@ -114,7 +117,11 @@ def create_inference_router(
             gateway=get_gateway(request),
         )
         model_gateway = ModelGateway([local_adapter], remote_access_enabled=False)
+        messages = tuple(item.model_dump() for item in payload.messages)
         try:
+            get_gateway(request)._validate_chat(
+                payload.model, list(messages), payload.temperature, payload.max_tokens
+            )
             result = model_gateway.complete(ModelRequest(
                 request_id=uuid.uuid4().hex,
                 messages=messages,
@@ -134,6 +141,8 @@ def create_inference_router(
                 "locality": "local_only",
                 "routing": "model_gateway",
             }
+        except InferenceError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
         except ModelGatewayError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
 
