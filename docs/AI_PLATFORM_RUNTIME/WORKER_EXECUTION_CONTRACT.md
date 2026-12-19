@@ -1,65 +1,50 @@
-# Worker Execution Contract
+# AI Worker Integration Boundary
 
 **Document ID:** EKTA-AIPR-WORKER-0001  
-**Version:** 0.1.0  
-**Status:** PROPOSED
+**Version:** 0.1.1  
+**Status:** INTEGRATION PROFILE; no worker runtime or scheduler implemented
 
-## Responsibility boundary
+## Canonical ownership
 
-A worker is an isolated execution endpoint for a typed task. It is not synonymous with an agent, model, tool, workflow or scheduler.
+This document does not establish a second Worker Contract. It defines how AI inference and agent tasks bind to EKTA's existing execution authorities.
 
-- Model: generates or transforms inference output.
-- Agent: applies a bounded control loop using model, state and authorized tools.
-- Tool: one declared capability operation.
-- Workflow: dependency graph and task coordination.
-- Worker: execution process/runtime that accepts and performs a task.
-- Scheduler: chooses when and where a task runs.
-- Broker: enforces grants, isolation and execution policy.
+- General job lifecycle, worker isolation and result evidence: [HES Hardware Worker Contract](../HARDWARE_ENGINEERING/WORKER_CONTRACT.md), reused as the current cross-domain execution baseline where applicable.
+- Processing-engine identity, dependency and maturity: [Processing Engine Architecture](../PROCESSING_ENGINE_ARCHITECTURE.md) and its existing schema/catalog.
+- Tool registry, capability grants, deterministic workflow planning and approval boundary: [Plugin Orchestration](../PLUGIN_ORCHESTRATION/README.md).
+- Runtime deployment and local/remote provider boundaries: [Runtime Modes Architecture](../RUNTIME_MODES/ARCHITECTURE.md).
+- Agent profiles and task definitions: existing Agent Ecosystem and `schemas/agent-task.schema.json`.
 
-EKTA's Plugin Orchestration remains the authority for tool manifests, capability grants and workflow planning. This contract defines the worker boundary only.
+## AI-specific worker profiles
 
-## Required worker manifest
+| Worker profile | Input | Output | Initial permission profile |
+|---|---|---|---|
+| Inference Worker | Normalized model request | Model response and usage | Provider invocation only |
+| Embedding Worker | Text/document chunks | Vector payload and model provenance | Local compute or explicitly approved provider egress |
+| Retrieval Worker | Query and scoped corpus | Ranked evidence with source references | Read-only |
+| Evaluation Worker | Dataset, model output and rubric | Scores, failures and trace | Read-only dataset access |
+| Document Worker | File reference and extraction profile | Structured extraction candidates | Read-only source access |
+| Multimodal Worker | Typed media reference and task profile | Typed media result and provenance | Explicit media access and resource budget |
+| Agent Task Worker | Approved agent task and scoped tool grants | Task result and evidence envelope | Tool grants remain external and least-privilege |
 
-| Field | Requirement |
-|---|---|
-| worker_id / version | Stable identifier and semantic version |
-| runtime / platform | Runtime family, OS and architecture |
-| accepted_task_types | Explicit allowlist |
-| input_schema / output_schema | Versioned schema references |
-| capabilities | Declared, never self-granted |
-| permissions | Filesystem, network, process and device scopes |
-| isolation | In-process trusted, subprocess sandbox, container, remote worker or manual handoff |
-| resource_budget | CPU, memory, GPU, disk, tokens and wall-clock |
-| lifecycle | queued, starting, running, cancelling, succeeded, failed, cancelled, timed_out |
-| idempotency | Key and duplicate-submission behavior |
-| cancellation | Cooperative signal and hard timeout policy |
-| evidence | Input digest, worker revision, logs, output digest and validation result |
-| health | Ready, degraded, unavailable |
+## Job and result envelope
 
-## Execution sequence
+Reuse `schemas/agent-task.schema.json` for agent task intent and existing plugin workflow schemas for DAG planning. A dispatched job must additionally bind immutable input digests, provider/worker version, exact target, permission grant reference, timeout/resource budget, workspace allowlist, idempotency key, cancellation policy, acceptance criteria and evidence obligations. The result must preserve the existing PASS / FAIL / NOT RUN / BLOCKED / CANCELLED semantics.
 
-SUBMIT → VALIDATE → AUTHORIZE → SCHEDULE → START → EXECUTE → COLLECT → VERIFY → RECORD
+## Required execution sequence
 
-A failure at validation or authorization must prevent execution. Retries are allowed only when the task is idempotent or has an explicit compensation strategy. Shared mutable resources require locks or serialized execution.
+`SUBMIT → VALIDATE → AUTHORIZE → SCHEDULE → ISOLATE → EXECUTE → COLLECT → VERIFY → RECORD`
 
-## Security requirements
+The current Plugin Orchestration implementation stops at planning and preview. It does not execute external code. No AI Worker Factory, distributed queue, subprocess sandbox, container runner, remote worker or autonomous tool executor is claimed by this package.
 
-- Deny by default; grant least privilege per task and resource.
-- Never pass raw secrets through model context or task logs.
-- Treat task payloads, model-generated arguments, files and worker outputs as untrusted.
-- Enforce filesystem allowlists, path containment, network egress policy and resource limits outside the worker.
-- Require explicit human approval for publishing, deployment, merge, deletion, payment, credential mutation and device actuation.
-- Record approval scope, actor, target, expiry and policy revision.
-- No dynamic code loading from registry metadata.
+## Security invariants
 
-## Initial deployment profiles
+- Model output never grants its own permissions.
+- Deny by default; tool permissions are issued by the existing policy authority.
+- Provider locality and data-egress policy are checked before model invocation.
+- Worker execution requires external authorization, isolated workspace, resource limits, cancellation and evidence capture.
+- Publishing, deployment, merge, deletion, payment, credential mutation and device actuation remain approval-gated.
+- Untrusted task payloads, model outputs and tool results are validated before use.
 
-1. local_inline: deterministic, bounded, trusted internal function; no external process.
-2. local_subprocess: isolated local process with explicit path and environment allowlists.
-3. container: immutable image digest, restricted mounts, non-root user and bounded network.
-4. remote_worker: authenticated mutually trusted endpoint with signed task envelope and replay protection.
-5. manual_handoff: instructions and artifacts for a human-operated external application.
+## Acceptance gate
 
-## Acceptance criteria
-
-A worker integration is not AVAILABLE until schema validation, authorization-denial tests, timeout/cancellation tests, duplicate/idempotency tests, isolation tests, provenance capture and exact-revision CI are complete. Documentation or manifest registration alone is not executable capability.
+A worker profile remains PROPOSED until an implementation is registered in the existing processing/plugin catalogs and passes schema, authorization-denial, isolation, timeout, cancellation, idempotency, provenance and exact-revision CI tests. Documentation and registry entries alone are not executable capability.
