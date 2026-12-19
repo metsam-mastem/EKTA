@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">EMEW</string><string name="home">Home</string><string name="terminal">Terminal</string><string name="workspaces">Workspaces</string><string name="intelligence">Runtime</string><string name="library">Library</string>
+<string name="dashboard_title">Engineering workspace</string><string name="dashboard_subtitle">Local-first tools. Explicit capabilities. Traceable work.</string><string name="quick_actions">Quick actions</string><string name="new_terminal">Command console</string><string name="open_workspace">Workspaces and files</string><string name="runtime_center">Runtime inspector</string><string name="open_library">Documentation library</string><string name="system_status">System status</string><string name="runtime_status">Runtime engine</string><string name="runtime_local">Local device runtime</string><string name="storage_status">Storage</string><string name="app_private">App-private</string><string name="recent_activity">Recent activity</string>
+<string name="local_core_notice">Local workspace storage, a read-only command allowlist and SAF folder browsing are active. PTY, Git, MCP and RAG adapters remain separate implementation gates.</string>
+<string name="terminal_title">Device command console</string><string name="terminal_notice">This is a constrained, read-only command runner, not a full PTY terminal. Mutating commands and shell operators are blocked.</string><string name="command_input">Command</string><string name="command_running">Running…</string><string name="run_command">Run command</string><string name="command_output">Command output</string><string name="command_output_empty">No command has been executed in this session.</string><string name="allowed_commands">Allowed commands</string>
+<string name="workspace_title">Workspaces and files</string><string name="workspace_notice">Workspaces are stored inside the app-private directory. External folders are accessed only through Android\'s Storage Access Framework.</string><string name="private_workspaces">Private workspaces</string><string name="workspace_name">Workspace name</string><string name="create_workspace">Create workspace</string><string name="workspace_created">Workspace created.</string><string name="workspace_create_failed">Workspace could not be created.</string><string name="workspace_empty">No private workspaces yet.</string><string name="external_folder_access">External folder access</string><string name="saf_notice">Choose a folder and grant access explicitly. EMEW does not request broad storage access.</string><string name="choose_folder">Choose folder</string><string name="selected_folder">Selected folder</string><string name="folder_access_saved">Folder permission saved.</string><string name="folder_access_failed">Folder permission could not be saved.</string><string name="folder_contents">Folder contents</string>
+<string name="runtime_title">Runtime inspector</string><string name="runtime_notice">Read-only information reported by Android and the app process.</string><string name="android_version">Android version</string><string name="api_level">API level</string><string name="supported_abis">Supported ABIs</string><string name="cpu_cores">Available CPU cores</string><string name="heap_limit">App heap limit</string><string name="total_memory">Device memory</string><string name="available_memory">Available memory</string><string name="integration_status">Integration status</string><string name="integration_pending">Git / MCP / RAG adapters pending</string>
+<string name="library_title">Documentation library</string><string name="library_notice">The offline documentation catalog is not populated yet.</string><string name="offline_catalog">Offline catalog</string><string name="catalog_pending">NOT POPULATED</string>
+<string name="status_proposed">PROPOSED</string><string name="status_not_connected">NOT CONNECTED</string>
+    <string name="runtime_endpoint">EKTA Runtime endpoint</string>
+    <string name="connect_runtime">Connect and sync</string>
+    <string name="runtime_connected">Connected</string>
+    <string name="runtime_unavailable">Connection unavailable</string>
+    <string name="runtime_graph_nodes">Knowledge nodes</string>
+    <string name="runtime_graph_edges">Knowledge edges</string>
+    <string name="runtime_resolved_edges">Resolved edges</string>
+    <string name="runtime_repo_activity">Connected repository activity</string>
+    <string name="runtime_branch">Branch</string>
+    <string name="runtime_head">Commit</string>
+    <string name="runtime_tracked_files">Tracked files</string>
+    <string name="runtime_changes">Working tree changes</string>
+    <string name="runtime_commits_3d">Commits in last 3 days</string>
+    <string name="runtime_commits_30d">Commits in last 30 days</string>
+    <string name="runtime_not_connected">Start and connect the local EKTA Runtime to view live repository and knowledge data.</string>
+    <string name="docs_count">Browsable documents</string>
+    <string name="docs_loading">Loading document index…</string>
+    <string name="docs_empty">No documents returned by Runtime.</string>
+    <string name="docs_back">Back to index</string>
+    <string name="docs_open">Open document</string>
+    <string name="open_termux_pty">Open interactive Termux terminal (PTY)</string>
+    <string name="termux_not_installed">Termux is not installed. This optional terminal backend requires Termux.</string>
+    <string name="termux_permission_required">Termux command permission is required. Grant “Run commands in Termux environment” to EMEW in Android App Info.</string>
+    <string name="termux_launch_failed">Could not launch the Termux terminal.</string>
+    <string name="termux_setup_notice">In Termux, set allow-external-apps=true in ~/.termux/termux.properties and restart Termux. EMEW opens only an interactive Bash session; it does not inject arbitrary commands.</string>
+    <string name="tab_documents">Docs</string>
+    <string name="tab_plugins">Plugins</string>
+    <string name="tab_agents">Agents</string>
+    <string name="tab_capabilities">Capabilities</string>
+    <string name="catalog_entries">catalog entries</string>
+    <string name="tab_search">Search</string>
+    <string name="knowledge_search">Search EKTA knowledge</string>
+    <string name="search_action">Search</string>
+    <string name="search_results">results</string>
+    <string name="search_empty">Enter a search query.</string>
+</resources>
