@@ -239,12 +239,12 @@ def read_text_file(path: str, max_chars: int = 30000) -> str:
 def write_text_file(path: str, content: str, overwrite: bool = False, approval_id: str | None = None) -> str:
     """Write UTF-8 text with a short-lived dashboard-issued approval ticket."""
     file = safe_path(path)
-    consume_approval(approval_id, "write", str(file))
     encoded = content.encode("utf-8")
     if len(encoded) > MAX_TEXT_BYTES:
         raise ValueError("Text exceeds the 1 MB write limit.")
     if file.exists() and not overwrite:
         raise FileExistsError("Destination exists; set overwrite=true after approval.")
+    consume_approval(approval_id, "write", str(file))
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_bytes(encoded)
     return f"Written: {file}"
@@ -263,11 +263,11 @@ def make_directory(path: str, approval_id: str | None = None) -> str:
 def copy_path(source: str, destination: str, approval_id: str | None = None) -> str:
     """Copy a file or directory with a scoped dashboard-issued approval ticket."""
     src, dst = safe_path(source), safe_path(destination)
-    consume_approval(approval_id, "copy", f"{src}\\0{dst}")
     if not src.exists():
         raise ValueError("Source does not exist.")
     if dst.exists():
         raise FileExistsError("Destination already exists.")
+    consume_approval(approval_id, "copy", f"{src}\\0{dst}")
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(src, dst) if src.is_dir() else shutil.copy2(src, dst)
     return f"Copied {src} -> {dst}"
@@ -277,11 +277,11 @@ def copy_path(source: str, destination: str, approval_id: str | None = None) -> 
 def move_path(source: str, destination: str, approval_id: str | None = None) -> str:
     """Move a file or directory with a scoped dashboard-issued approval ticket."""
     src, dst = safe_path(source), safe_path(destination)
-    consume_approval(approval_id, "move", f"{src}\\0{dst}")
     if not src.exists():
         raise ValueError("Source does not exist.")
     if dst.exists():
         raise FileExistsError("Destination already exists.")
+    consume_approval(approval_id, "move", f"{src}\\0{dst}")
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(src), str(dst))
     return f"Moved {src} -> {dst}"
@@ -294,9 +294,9 @@ def delete_path(path: str, confirm: bool = False, approval_id: str | None = None
     The legacy confirm boolean is retained for compatibility but is not authorization.
     """
     target = safe_path(path)
-    consume_approval(approval_id, "delete", str(target))
     if target in ROOTS or target == HOME or not target.exists():
         raise ValueError("Refusing to delete an approved root or a missing path.")
+    consume_approval(approval_id, "delete", str(target))
     shutil.rmtree(target) if target.is_dir() else target.unlink()
     return f"Deleted: {target}"
 
@@ -444,12 +444,12 @@ async def api_write(request: Request) -> Response:
     try:
         data = await request.json()
         file = safe_path(data.get("path", ""))
-        consume_approval(data.get("approval_id"), "write", str(file))
         content = data.get("content", "")
         if not isinstance(content, str) or len(content.encode("utf-8")) > MAX_TEXT_BYTES:
             raise ValueError("Invalid or oversized text content.")
         if file.exists() and data.get("overwrite") is not True:
             raise FileExistsError("File exists; overwrite confirmation required.")
+        consume_approval(data.get("approval_id"), "write", str(file))
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(content, encoding="utf-8")
         return JSONResponse({"result": f"Written: {file}"})
@@ -472,9 +472,9 @@ async def api_delete(request: Request) -> Response:
     try:
         data = await request.json()
         target = safe_path(data.get("path", ""))
-        consume_approval(data.get("approval_id"), "delete", str(target))
         if target in ROOTS or target == HOME or not target.exists():
             raise ValueError("Refusing to delete root or missing path.")
+        consume_approval(data.get("approval_id"), "delete", str(target))
         shutil.rmtree(target) if target.is_dir() else target.unlink()
         return JSONResponse({"result": f"Deleted: {target}"})
     except Exception as exc:
@@ -486,11 +486,11 @@ async def api_copy(request: Request) -> Response:
         data = await request.json()
         source = safe_path(data.get("source", ""))
         destination = safe_path(data.get("destination", ""))
-        consume_approval(data.get("approval_id"), "copy", f"{source}\\0{destination}")
         if not source.exists():
             raise ValueError("Source does not exist.")
         if destination.exists():
             raise FileExistsError("Destination already exists.")
+        consume_approval(data.get("approval_id"), "copy", f"{source}\\0{destination}")
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(source, destination) if source.is_dir() else shutil.copy2(source, destination)
         return JSONResponse({"result": f"Copied {source} -> {destination}"})
@@ -503,11 +503,11 @@ async def api_move(request: Request) -> Response:
         data = await request.json()
         source = safe_path(data.get("source", ""))
         destination = safe_path(data.get("destination", ""))
-        consume_approval(data.get("approval_id"), "move", f"{source}\\0{destination}")
         if not source.exists():
             raise ValueError("Source does not exist.")
         if destination.exists():
             raise FileExistsError("Destination already exists.")
+        consume_approval(data.get("approval_id"), "move", f"{source}\\0{destination}")
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(source), str(destination))
         return JSONResponse({"result": f"Moved {source} -> {destination}"})
@@ -550,12 +550,12 @@ async def api_upload(request: Request) -> Response:
         if upload is None or not hasattr(upload, "read"):
             raise ValueError("File upload is missing.")
         target = safe_path(str(form.get("path", "")))
-        consume_approval(form.get("approval_id"), "upload", str(target))
         content = await upload.read(MAX_UPLOAD_BYTES + 1)
         if len(content) > MAX_UPLOAD_BYTES:
             raise ValueError("Upload exceeds 8 MB.")
         if target.exists():
             raise FileExistsError("Destination already exists.")
+        consume_approval(form.get("approval_id"), "upload", str(target))
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         return JSONResponse({"result": f"Uploaded: {target}"})
