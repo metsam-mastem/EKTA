@@ -7,14 +7,17 @@
 
 Use stable EKTA IDs for authored canonical records. External font family names, PostScript names, filenames and upstream repository IDs are attributes, not primary identities.
 
-Suggested IDs:
-- `EKTA-FAM-000001` — font family
-- `EKTA-FACE-000001` — face / style
-- `EKTA-ART-000001` — binary or source artifact
-- `EKTA-SRC-000001` — source repository or publication
-- `EKTA-LIC-000001` — license assessment
-- `EKTA-BLD-000001` — build
-- `EKTA-TST-000001` — test run
+Use these identifier namespaces for future records; allocate a concrete ID only when the corresponding canonical record is created in the governed registry:
+
+- `EKTA-FAM-{sequence}` — font family
+- `EKTA-FACE-{sequence}` — face / style
+- `EKTA-ART-{sequence}` — binary or source artifact
+- `EKTA-SRC-{sequence}` — source repository or publication
+- `EKTA-LIC-{sequence}` — license assessment
+- `EKTA-BLD-{sequence}` — build
+- `EKTA-TST-{sequence}` — test run
+
+These are namespace patterns, not allocated identifiers or references to existing records.
 
 ## 2. Core entities
 
