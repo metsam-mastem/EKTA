@@ -81,6 +81,9 @@ Success requires a named buyer, repeated pain, baseline metric, explicit pilot s
 
 ## Document map
 
+- [Competitive intelligence and market-entry assessment](COMPETITIVE_INTELLIGENCE.md)
+- [Customer discovery kit](CUSTOMER_DISCOVERY_KIT.md)
+- [Prospect register](PROSPECT_REGISTER.csv)
 - [Business model and offer catalogue](BUSINESS_MODEL.md)
 - [WorkshopFlow specification](WORKSHOPFLOW_PRODUCT_SPEC.md)
 - [Market validation protocol](MARKET_VALIDATION_PLAN.md)
