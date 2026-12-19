@@ -69,3 +69,4 @@ Do not label the subsystem VALIDATED or production-ready until:
 - CI workflow: `.github/workflows/validate.yml`
 - ChatGPT plugin integration remains a separate artifact; local MCP stdio does not automatically connect to the ChatGPT mobile app.
 - Exact branch-head test and CI execution are pending; security review remains NOT RUN.
+- At the latest comparison, this branch was 55 commits ahead and 3 commits behind `main`. The newer `main` commits also modify `README.md` and `docs/REPOSITORY_MAP.md`, which are modified on this feature branch. No automatic merge or rebase was performed; reconcile these overlapping files before proposing integration.
