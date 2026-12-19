@@ -62,3 +62,8 @@
 The audit is read-only. Backup scripts must be run on an owner-controlled machine with encrypted storage; their successful execution and restore evidence are prerequisites for any future archive operation.
 
 - [Execution status update (2026-12-19)](EXECUTION_STATUS_2026-12-19.md)
+
+
+## Repository intelligence and external visualization
+
+EKTA's local repository analysis tool and its external-service operating contracts are documented in the [Repository Intelligence Atlas](../REPOSITORY_INTELLIGENCE/README.md). It covers GitIngest, GitDiagram, repository presentation requirements, safe ingestion, source-kit provenance and evidence-led reverse engineering. This is an additive consumer-integration layer; it does not replace the Git Ecosystem repository Manifest or Registry.
