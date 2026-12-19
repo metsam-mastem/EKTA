@@ -12,9 +12,14 @@
 - [x] Initial claim JSON Schema.
 - [x] Add dependency-free source smoke-check script.
 - [x] Define conservative low-resource device tiers and Redmi Note 13 5G reference baseline.
+- [x] Add open-source implementation atlas and source/license review policy.
+- [x] Vendor JSON Resume schema 1.11.0 as an interoperability contract with MIT provenance.
+- [x] Add native IndexedDB workflow journal and interrupted-job marking.
 - [ ] Add broader domain schemas and validators.
+- [ ] Add runtime validation with a pinned JSON Schema validator and migration tests.
 - [ ] Execute the updated smoke checker in CI and add browser/device automation.
 - [ ] Add browser automation and accessibility tests.
+- [ ] Test IndexedDB persistence, quota failure, blocked upgrades and process-kill recovery in real browsers.
 
 ## Stage 2 — Content engine
 - [ ] Canonical profile and project records.
