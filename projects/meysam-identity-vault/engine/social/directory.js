@@ -89,6 +89,16 @@ export function searchProfiles(profiles, query, options = {}) {
     .map(({ profile, score }) => ({ ...profile, matchScore: score }));
 }
 
+function safePublicUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function buildPublicDirectoryRecord(profile) {
   const check = validatePublicProfile(profile);
   if (!check.valid) throw new TypeError(check.reason);
@@ -101,7 +111,7 @@ export function buildPublicDirectoryRecord(profile) {
     location: profile.location?.visibility === "public" ? { label: String(profile.location.label || "").slice(0, 100) } : undefined,
     organization: String(profile.organization || "").slice(0, 120),
     skills: Array.isArray(profile.skills) ? [...new Set(profile.skills.map(x => String(x).trim()).filter(Boolean))].slice(0, 30) : [],
-    projects: Array.isArray(profile.projects) ? profile.projects.slice(0, 20).map(item => typeof item === "string" ? { title: item.slice(0, 120) } : ({ title: String(item.title || "").slice(0, 120), url: item.visibility === "public" ? item.url : undefined })) : [],
+    projects: Array.isArray(profile.projects) ? profile.projects.slice(0, 20).map(item => typeof item === "string" ? { title: item.slice(0, 120) } : ({ title: String(item.title || "").slice(0, 120), url: item.visibility === "public" ? safePublicUrl(item.url) : undefined })) : [],
     visibility: "public",
     updatedAt: profile.updatedAt || null
   });
