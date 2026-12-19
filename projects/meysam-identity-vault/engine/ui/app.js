@@ -1,5 +1,8 @@
 import { createWorkflowEngine } from "../core/workflow-engine.js";
 import { chooseExecutionLane } from "../core/task-router.js";
+import { createIndexedDbJournal } from "../adapters/indexeddb-journal.js";
+import { detectRuntimeCapabilities } from "../adapters/runtime-capabilities.js";
+import { getExecutionBudget } from "../core/device-policy.js";
 
 const $ = (id) => document.getElementById(id);
 const runButton = $("runBtn");
@@ -11,7 +14,6 @@ const progress = $("progress");
 const stateChip = $("stateChip");
 let latestResult = null;
 
-const engine = createWorkflowEngine({ onEvent: handleEvent });
 
 function appendEvent(message) {
   if (log.querySelector(".muted")) log.replaceChildren();
@@ -43,7 +45,23 @@ function handleEvent(event) {
   }
 }
 
-function normalizeText(value) {
+const runtime = await detectRuntimeCapabilities();
+const budget = getExecutionBudget(runtime);
+const memoryLabel = Number.isFinite(runtime.memoryGiB) ? `${runtime.memoryGiB} GiB browser hint` : "memory unknown";
+$("deviceStatus").textContent = `DEVICE · ${budget.tier.toUpperCase()} · ${memoryLabel} · batch ${budget.maxBatchItems} · local LLM ${budget.allowLocalModel ? "eligible after opt-in" : "disabled"}`;
+
+let journal = null;
+try {
+  journal = createIndexedDbJournal();
+  const recovered = await journal.recoverInterrupted();
+  const previous = await journal.listJobs({ limit: 5 });
+  $("journalStatus").textContent = `LOCAL JOURNAL · READY · ${previous.length} recent jobs · ${recovered} interrupted jobs marked`;
+  if (previous.length) appendEvent(`HISTORY · ${previous.length} saved workflow records restored`);
+} catch (error) {
+  $("journalStatus").textContent = `LOCAL JOURNAL · UNAVAILABLE · ${error.message}`;
+}
+const engine = createWorkflowEngine({ onEvent: handleEvent, journal });
+\nfunction normalizeText(value) {
   return value.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").trim();
 }
 
