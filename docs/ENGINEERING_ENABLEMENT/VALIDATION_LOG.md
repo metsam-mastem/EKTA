@@ -69,3 +69,10 @@ This evidence does not establish semantic completeness, repository-wide dependen
 - No test skips were added by this implementation. Existing suite skip count is unchanged.
 
 This is verification of the bounded static-analysis scope only. It does not establish dynamic dependency completeness, production security or release readiness.
+
+
+## Typed Traceability Coverage — v0.3.0 tranche
+
+- Test-first RED: workflow run `50600724486` failed at test discovery with the expected missing-module error before the implementation existed (688 tests discovered, one import error, five existing skips).
+- Implemented scope: manifest-declared claim/source collections, schema validation, duplicate detection, bidirectional source/claim links, mature-claim evidence requirement, explicit NOT_REGISTERED evidence/link collections, legacy index references, revision-bound JSON/Markdown report and CI artifact.
+- Exact-head validation remains pending; no PASS claim is made until the full workflow completes.

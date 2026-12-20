@@ -77,6 +77,8 @@ jobs:
         run: python tools/validate_semantic_integrity.py
       - name: Validate claim, evidence and traceability schemas
         run: python tools/validate_traceability.py
+      - name: Generate typed traceability coverage report
+        run: python tools/audit_traceability_coverage.py --revision "$(git rev-parse HEAD)" --format json --output build/traceability-coverage.json
       - name: Validate EID schemas, taxonomies and case records
         run: python tools/validate_eid.py
       - name: Validate VEL models
@@ -143,6 +145,7 @@ jobs:
             build/repository-analytics.json
             build/capability-genome.json
             build/engineering-impact.json
+            build/traceability-coverage.json
             build/offline-readiness.json
           if-no-files-found: error
           retention-days: 14
