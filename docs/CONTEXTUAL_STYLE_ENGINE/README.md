@@ -102,6 +102,16 @@ Semantic status colors cannot be repurposed as decorative brand accents. All gen
 6. QA report generator for contrast, responsive breakpoints, RTL and token drift.
 7. Human approval and rollback history.
 
+## Static preview gallery (implemented)
+
+A dependency-free HTML gallery now renders all eight registered style presets side by side while keeping the persona's core accent and identity signature visible. It is a review surface, not a production UI adapter.
+
+```bash
+python tools/render_style_gallery.py --output build/style-gallery/index.html
+```
+
+The design-vault validation workflow compiles this renderer and generates the gallery on relevant changes. The next adapter phase should consume the same semantic tokens to render a real web shell, dashboard and AI workspace, then add browser-level RTL, keyboard and responsive tests.
+
 ## Acceptance criteria
 
 - Same persona kernel yields recognizable identity across all eight style families.
