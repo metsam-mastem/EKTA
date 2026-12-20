@@ -23,6 +23,7 @@ Profile names below are functional groupings. Canonical classification must cont
 | UWIA-PROF-MANUFACTURING | Fabrication and production | Process plan, machine setup, quality and traceability | CAM, slicers, CNC interfaces, metrology and maintenance |
 | UWIA-PROF-AUTOMATION | Industrial and workflow automation | Flow editor, device map, monitoring and simulation | Node-RED, PLC/SCADA adapters, MQTT and protocol analyzers |
 | UWIA-PROF-CREATIVE | Arts, media and content production | Brief, assets, timeline, review and export | Vector/raster tools, audio/video editors, 3D and publishing adapters |
+| UWIA-PROF-WIRE-ART | Wire art and schematic fabrication | CAEA design brief, geometry/path plan, material profiles, fabrication record and inspection | SVG/DXF tools, FreeCAD/Blender, hand-forming tools, measurement and evidence capture |
 | UWIA-PROF-BUSINESS | Product, operations and commerce | Opportunity, customer evidence, unit economics and delivery | CRM, spreadsheets, analytics, inventory and proposal tools |
 | UWIA-PROF-FIELD | Field service and maintenance | Asset registry, work order, checklist and measurement | Mobile capture, diagnostics, device interfaces and reporting |
 | UWIA-PROF-LEARNING | Education and skills | Curriculum, lab, exercises and assessment | Documentation, simulators, notebooks and quiz/assessment tools |
@@ -46,6 +47,7 @@ Examples of valid multi-profile compositions:
 - Creative product: Research → Creative → CAD/Fabrication → Commerce.
 - Scientific instrument: Science → Hardware → Firmware → Data → Verification.
 - AI-assisted engineering: Research → AI → Software → Verification → Evidence.
+- Wire-art product: Research → Creative → Wire Art → CAD/Fabrication → Quality → Commercialization.
 
 A cross-domain workflow retains the ownership and validation rules of every participating profile. A single overall PASS cannot conceal a failed critical domain gate.
 
