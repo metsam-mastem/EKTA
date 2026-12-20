@@ -3,8 +3,9 @@
 import argparse, concurrent.futures, hashlib, json, pathlib, subprocess, sys, zipfile
 from datetime import datetime, timezone
 
-def run(name,script,manifest,out):
+def run(name,script,manifest,out,max_mb):
     cmd=[sys.executable,script,"--manifest",manifest,"--output",out]
+    if name=="design": cmd.extend(["--max-mb",str(max_mb)])
     p=subprocess.run(cmd,capture_output=True,text=True)
     try: result=json.loads(p.stdout)
     except Exception: result={"stdout":p.stdout[-4000:]}
@@ -14,15 +15,16 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",default="build/resource-launch")
     ap.add_argument("--dry-run",action="store_true")
+    ap.add_argument("--max-mb",type=int,default=100)
     a=ap.parse_args()
     root=pathlib.Path(a.root); root.mkdir(parents=True,exist_ok=True)
     jobs=[
-      ("office","tools/office_resources.py","resources/office/manifest.json",str(root/"office")),
-      ("design","tools/design_resources.py","resources/design/manifest.json",str(root/"design"))
+      ("office","tools/office_resources.py","resources/office/manifest.json",str(root/"office"),a.max_mb),
+      ("design","tools/design_resources.py","resources/design/manifest.json",str(root/"design"),a.max_mb)
     ]
     if a.dry_run:
       jobs=[(n,s,m,o) for n,s,m,o in jobs]
-      cmds=[[sys.executable,s,"--manifest",m,"--output",o,"--dry-run"] for _,s,m,o in jobs]
+      cmds=[[sys.executable,s,"--manifest",m,"--output",o,"--dry-run"] + (["--max-mb",str(a.max_mb)] if name=="design" else []) for name,s,m,o,_ in jobs]
       for (name,*_),cmd in zip(jobs,cmds):
         p=subprocess.run(cmd,capture_output=True,text=True)
         print(f"--- {name} (exit {p.returncode}) ---\n{p.stdout}\n{p.stderr}")
