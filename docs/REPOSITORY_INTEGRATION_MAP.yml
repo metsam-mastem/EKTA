@@ -125,6 +125,10 @@ areas:
     paths: ["docs/UAPGE/", "schemas/uapge-pack.schema.json", "schemas/uapge-project.schema.json", "decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md", "tests/test_uapge_schemas.py"]
     role: "Cross-platform application intake, pack contracts, target routing, packaging and distribution architecture."
     authority: "Subsystem specification and cross-platform contracts; Android-specific build operations remain with JARYAN Android Forge. Reuses EKTA taxonomy, runtime conventions, evidence, provenance, tests and CI."
+  - id: "internet-resource-acquisition"
+    paths: ["integrations/internet-resource-acquisition/", "schemas/internet-resource-acquisition-manifest.schema.json", "tools/internet_resource_acquisition.py", "tests/test_internet_resource_acquisition.py"]
+    role: "Manifest-driven bounded HTTPS acquisition, resume, rate limiting, integrity checks and local resource staging."
+    authority: "Direct HTTPS acquisition contract and implementation; Git repository and provider-specific source acquisition remain owned by their specialized integrations. Downloaded content is untrusted and is never executed."
   - id: "media-motion-foundry"
     paths: ["docs/MEDIA_MOTION_FOUNDRY/", "tools/media_foundry.py", "schemas/media-foundry-project.schema.json", "schemas/media-foundry-adapter.schema.json"]
     role: "Local-first media project, provenance/intake, deterministic render MVP and future image/audio/video/animation/AI engine adapter orchestration."
