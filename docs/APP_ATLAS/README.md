@@ -1,5 +1,7 @@
 # EKTA Application Atlas (EAA)
 
+[راهنمای فارسی](README.fa.md)
+
 **Status:** source intake and candidate-ledger construction in progress  
 **Ingestion date:** 2026-12-20  
 **Canonical home:** `docs/APP_ATLAS/`  
