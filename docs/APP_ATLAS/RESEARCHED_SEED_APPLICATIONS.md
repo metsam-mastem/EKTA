@@ -38,6 +38,41 @@ The official repository describes UserLAnd as a way to run Linux distributions o
 - Common runtime assets: https://github.com/CypherpunkArmory/UserLAnd-Assets-Support
 - Releases: https://github.com/CypherpunkArmory/UserLAnd/releases
 
+
+## 3. Acode
+
+**Identity:** Acode
+**Status:** researched seed; exact installed package variant still pending.
+**Official website:** https://acode.app/
+**App source:** https://github.com/Acode-Foundation/Acode
+**Website source:** https://github.com/Acode-Foundation/acode.app
+
+The official project describes an open-source Android/iOS code editor. Its repository documents a shared editor with native Android/iOS service bridges, while the official Android guide describes a proot-based Alpine Linux terminal, Git, SSH, FTP/SFTP, plugin support and developer APIs. The source repository declares MIT; review third-party components and generated assets separately.
+
+**EKTA relevance:** strong mobile coding workbench candidate. Evaluate the terminal runtime, plugin API, native bridge, language-server integrations and local project storage. The screenshot's exact free/pro package variant remains unresolved; do not assume the package ID from a store listing is the one installed.
+
+**Source links**
+- App source: https://github.com/Acode-Foundation/Acode
+- Official docs: https://acode.app/android-ide
+- F-Droid listing: https://f-droid.org/en/packages/com.foxdebug.acode/
+
+## 4. OpenCode
+
+**Identity:** OpenCode; core coding agent and official mobile companion are separate components.
+**Status:** researched seed; screenshot listing/package ID still pending.
+**Core agent:** https://github.com/anomalyco/opencode
+**Official mobile app:** https://github.com/anomalyco/opencode-mobile
+**Legacy Android repository:** https://github.com/anomalyco/opencode-android
+
+The core repository is an open-source coding agent. The current official mobile repository contains Android and iOS apps, a notification relay and shared packages. The previous Android repository explicitly states that development moved to the current mobile repository.
+
+**EKTA relevance:** possible remote agent-control interface. It must not be conflated with running the OpenCode CLI locally on Android through Termux or Acode. Evaluate server pairing, authentication, remote reachability and security before integration.
+
+**Source links**
+- Core agent: https://github.com/anomalyco/opencode
+- Current mobile source: https://github.com/anomalyco/opencode-mobile
+- Migration notice: https://github.com/anomalyco/opencode-android
+
 ## Research boundary
 
-These two apps were selected because they appear in the captured app inventory and are directly relevant to EKTA's local/offline developer environment. No claim is made that every capability is offline, that all repositories have compatible licenses, or that the app was installed and tested. Claim-level evidence is stored in `catalog/evidence.jsonl`; identity records are stored in `catalog/applications.jsonl`.
+These four apps are a first technical seed set selected for relevance to EKTA's local/mobile developer environment. No claim is made that every capability is offline, that all repositories have compatible licenses, or that any app was installed and tested. Claim-level evidence is stored in `catalog/evidence.jsonl`; identity records are stored in `catalog/applications.jsonl`; repository roles are stored in `catalog/repository-resources.jsonl`.
