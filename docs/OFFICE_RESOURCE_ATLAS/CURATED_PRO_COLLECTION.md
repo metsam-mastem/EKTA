@@ -1,108 +1,75 @@
-# EKTA Office — Curated Pro Collection
+# EKTA Office — Curated Style Pack (v2)
 
-**Collection policy:** curated quality over bulk. This document defines the preferred source families and acceptance gates for the Office Resource Vault. It does not claim that linked assets have been downloaded, tested, or licensed for redistribution.
+**Status:** revised selection policy and 27-item curation target. The manifest contains discovery candidates, not verified direct binary downloads.
 
-## Collection mix
+## Hard limits
 
-- **70% Premium & Pro:** polished, modern, adaptable, multipurpose assets.
-- **20% Specialized:** advanced engineering, finance, analytics, project, research and operational templates.
-- **10% Essential:** a small set of clean, ordinary office templates for everyday use.
+- Exactly **3 assets per visual style**.
+- Maximum **10 assets per functional topic**.
+- No duplicate content or near-identical variants.
+- No broken, suspicious, obsolete, uneditable or unlicensed files.
+- A catalog URL is not a direct download URL. No item is marked downloadable until its exact file URL, license, integrity and compatibility are verified.
 
-Percentages are target proportions of the curated library by asset count, not measured current inventory.
+## Nine styles × three assets
 
-## Design direction
+| Style | Three distinct assets |
+|---|---|
+| Swiss / International Typographic | Executive report (DOCX); executive KPI dashboard (XLSX); executive briefing deck (PPTX) |
+| Editorial / Publishing | Long-form proposal (DOCX); research paper (ODT); case-study portfolio (PPTX) |
+| Corporate Minimal | Business plan (DOCX); operating budget (XLSX); meeting/status deck (PPTX) |
+| Modern Technology | Product brief (DOCX); sprint/milestone tracker (XLSX); product roadmap (PPTX) |
+| Data / Analytical | Management report (DOCX); KPI performance workbook (XLSX); data findings deck (PPTX) |
+| Engineering / Technical | Requirements & verification matrix (XLSX); technical specification (ODT); design review deck (PPTX) |
+| Academic / Scientific | Scientific manuscript (ODT); experiment dataset (ODS); lecture/seminar deck (PPTX) |
+| Creative / Visual Portfolio | Creative treatment (DOCX); production/asset tracker (XLSX); portfolio deck (PPTX) |
+| Everyday / Essential Minimal | One-page letter (DOCX); household budget (XLSX); general-purpose presentation (PPTX) |
 
-Minimal, modern, restrained, high-contrast, grid-based, typography-led, generous whitespace, clear hierarchy, consistent spacing, restrained color, excellent tables/charts, and strong print/screen behavior. Avoid decorative clutter, excessive gradients, novelty fonts, dense dashboards, and templates that look attractive but are hard to edit.
+## Topic caps
 
-## Priority source shortlist
+| Functional topic | Maximum selected assets |
+|---|---:|
+| Business & administration | 6 |
+| Project & product | 6 |
+| Engineering | 3 |
+| Research & education | 6 |
+| Creative & portfolio | 3 |
+| Everyday essentials | 3 |
+| **Total** | **27** |
 
-| Source | Best use | Collection rule |
-|---|---|---|
-| Microsoft Word templates | polished reports, proposals, letters, CVs, meeting packs | Download selected assets individually; retain Microsoft terms |
-| Microsoft Excel templates | planning, schedules, finance, inventory, KPI, trackers | Inspect formulas, macros, compatibility and license per asset |
-| Microsoft PowerPoint templates | pitch decks, business proposals, training, project updates | Prefer clean master layouts and editable charts |
-| Canva Docs | visual documents, proposals, one-pagers, reports | Treat as online template source; respect account/export and asset licensing |
-| Canva Presentations | minimalist pitch decks, strategy, portfolio and training | Select only editable, restrained designs; check Pro element licensing |
-| Vertex42 | functional Excel/Sheets/ODS models and calculators | Excellent functional reference; private-use restrictions apply to some assets; never mirror without permission |
-| LibreOffice Templates/Extensions | open-format templates and extensions | Verify each item's license, format, maintenance and compatibility |
-| ONLYOFFICE templates/extensions | office-suite compatibility and workflow examples | Verify repository/project license and each asset's rights |
+Every topic is below the hard limit of 10. The count is intentionally small; breadth comes from the nine styles and the three distinct file types/use cases within each style.
 
-## Discovery links
+## Approved discovery portals
 
-- Microsoft Word templates: https://word.cloud.microsoft/create/en/templates/
-- Microsoft business templates: https://word.cloud.microsoft/create/en/business-templates/
-- Microsoft Excel templates: https://excel.cloud.microsoft/create/en/templates/
-- Microsoft PowerPoint templates: https://powerpoint.cloud.microsoft/create/en/templates/
-- Microsoft Create: https://create.microsoft.com/
-- Canva Docs: https://www.canva.com/docs/templates/
-- Canva documents: https://www.canva.com/documents/templates/
-- Canva presentations: https://www.canva.com/presentations/templates/
-- Vertex42 Excel templates: https://www.vertex42.com/ExcelTemplates/
-- Vertex42 project management: https://www.vertex42.com/ExcelTemplates/excel-project-management.html
-- LibreOffice extensions/templates: https://extensions.libreoffice.org/
-- ONLYOFFICE Desktop Editors: https://www.onlyoffice.com/download-desktop
-- ONLYOFFICE releases: https://github.com/ONLYOFFICE/DesktopEditors/releases
+- [Microsoft Word templates](https://word.cloud.microsoft/create/en/templates/)
+- [Microsoft business templates](https://word.cloud.microsoft/create/en/business-templates/)
+- [Microsoft Excel templates](https://excel.cloud.microsoft/create/en/templates/)
+- [Microsoft PowerPoint templates](https://powerpoint.cloud.microsoft/create/en/templates/)
+- [Microsoft Create](https://create.microsoft.com/)
+- [LibreOffice templates and extensions](https://extensions.libreoffice.org/)
+- [LibreOffice template manager documentation](https://help.libreoffice.org/latest/en-US/text/shared/guide/template_manager.html)
 
-## Asset portfolio to curate
+Microsoft documents that templates can be downloaded from its template library or from within Office; LibreOffice supports built-in and online templates. These are discovery mechanisms, not proof that every individual asset is free to redistribute.
 
-### Universal professional kit
-- Document: report, proposal, project brief, executive summary, memo, meeting agenda/minutes, SOP, specification, CV, letterhead.
-- Spreadsheet: project tracker, Gantt, budget, cashflow, inventory, procurement, KPI dashboard, risk register, timesheet, comparison matrix.
-- Presentation: master theme, executive deck, pitch deck, technical review, roadmap, training deck, portfolio/case study.
-- Visual systems: icon set, chart palette, diagram components, typography pairings, color tokens, page grid and cover system.
+## Exclusion decisions
 
-### Specialist kits
-- Engineering: requirements traceability, test plan, verification matrix, BOM, design review, FMEA, maintenance log, lab report, calibration record.
-- Product/software: PRD, RFC, ADR, backlog, sprint plan, release notes, incident report, architecture diagram, API inventory.
-- Finance/operations: financial model, variance report, purchase order, invoice, expense report, cashflow forecast, asset register.
-- Research/education: literature review, experiment log, data dictionary, poster, lesson plan, assessment rubric.
-- Creative/media: production brief, shot list, storyboard, call sheet, asset tracker, content calendar, brand guide.
+- **Apache OpenOffice:** removed from the preferred software shortlist to avoid maintaining a redundant office-suite option in this compact pack. This is a curation decision, not a claim that the software is broken.
+- **Vertex42:** excluded from the mirror/download shortlist because some assets have private-use or redistribution limits. May be referenced for ideas only after checking each asset's terms.
+- **Canva Pro content:** excluded from the mirrored asset pool. Canva's content license prohibits distributing Pro content as a standalone item; individual exported designs require the appropriate license.
+- **Unverified third-party template bundles:** excluded until exact files, licenses, and checksums are reviewed.
+- **Duplicate catalog links:** consolidated into the approved portals above. Different use cases may share a discovery portal; they are not counted as already downloaded files.
 
-### Essential everyday set (limited)
-- Plain letter, simple invoice, basic budget, calendar, checklist, meeting notes, one-page presentation and clean CV.
+## Download admission gate
 
-## Acceptance gates (score each 0–5)
+For every selected file, record: exact direct URL, source page, author, license URL and permissions, retrieval date, original filename, MIME type, file size, SHA-256, format, supported applications, integrity scan, editability test, and reviewer status.
 
-1. Visual quality and restraint.
-2. Ease of editing and learning.
-3. Reusability across domains.
-4. Functional correctness (formulas, fields, charts, styles, masters).
-5. Cross-suite compatibility.
-6. Accessibility and typography.
-7. Print and screen quality.
-8. License clarity and provenance.
-9. File hygiene and security.
-10. Maintenance/version freshness.
+Reject if the file is corrupt, password-locked without reason, macro-enabled without need, contains suspicious active content, uses missing fonts/assets that break layout, has formulas that fail, or cannot be legally stored/distributed as intended.
 
-**Admission threshold:** 38/50, with no score below 3 in functional correctness, licensing, or file safety. A beautiful but legally unusable or broken template is rejected.
+## Current download status
 
-## License and storage policy
+**0 verified direct binary URLs / 27 discovery candidates.** The manifest deliberately leaves `direct_url` empty until the exact file and license are checked. Therefore no claim is made that 27 files have been downloaded, tested, compressed, or uploaded. The existing downloader will skip catalog-only candidates safely.
 
-- Separate **discovery link**, **download permission**, **modification permission**, **commercial use**, and **redistribution permission**.
-- Never assume that free-to-download means free to redistribute.
-- Vertex42 explicitly restricts redistribution/resale for some templates; share the official page instead of copying the file.
-- Canva exports may contain separately licensed Pro assets; retain the source and license context.
-- Microsoft and other vendor assets must follow their applicable terms.
-- Git stores manifests, metadata, original EKTA-created templates, scripts and small permitted fixtures. Large binaries go to Releases/object storage only when redistribution is permitted.
-- Store source URL, author, license URL/text, retrieval date, version, original filename, MIME type, bytes, SHA-256, compatibility test and reviewer decision.
+## Sources and policy references
 
-## Compatibility and QA
-
-Test selected DOCX/XLSX/PPTX files in Microsoft Office and at least one open suite (LibreOffice or ONLYOFFICE). Test ODT/ODS/ODP in LibreOffice and cross-open representative files in the other suite. Validate:
-- Persian/RTL and mixed Persian-English layout.
-- Fonts, tables, page breaks, headers/footers and print/PDF export.
-- Spreadsheet formulas, named ranges, validation, charts, pivots and macros.
-- Slide masters, theme fonts/colors, chart editability, aspect ratio and embedded media.
-- Accessibility: headings, contrast, reading order, alt text and keyboard usability.
-
-## Recommended first release
-
-A compact, high-value starter pack of approximately 40–60 assets:
-- 12 universal Word/document assets.
-- 12 Excel workbooks.
-- 10 PowerPoint decks/themes.
-- 8 specialist engineering/product assets.
-- 4 visual-system kits.
-- 4 everyday essentials.
-
-This is a curation target, not a claim that those assets are already downloaded. Each item must pass the acceptance gates before being admitted.
+- [Microsoft template download instructions](https://support.microsoft.com/en-us/office/foundations-experiences/download-free-pre-built-templates)
+- [LibreOffice template manager](https://help.libreoffice.org/latest/en-US/text/shared/guide/template_manager.html)
+- [Canva Content License Agreement](https://www.canva.com/policies/content-license-agreement/)
