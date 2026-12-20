@@ -29,3 +29,13 @@ def test_unbound_capability_is_blocked_not_fake_success(tmp_path: Path):
     fabric = CapabilityFabric(root)
     result = fabric.run("test.engine", {"x": 1})
     assert result["status"] == "blocked"
+
+def test_temp_storage_and_context_listing(tmp_path: Path):
+    root = tmp_path / "repo"
+    (root / "registry").mkdir(parents=True)
+    (root / "registry" / "capabilities.json").write_text('{"records":[]}', encoding="utf-8")
+    fabric = CapabilityFabric(root)
+    fabric.save_context("sample.engine", {"intent": "build"})
+    temp = fabric.write_temp("scratch.txt", "ephemeral")
+    assert (root / temp["path"]).read_text(encoding="utf-8") == "ephemeral"
+    assert fabric.list_contexts("sample.engine")[0]["payload"]["intent"] == "build"
