@@ -77,8 +77,3 @@ python -m json.tool schemas/ai-platform-request.schema.json
 ```
 
 Focused GitHub Actions run #32 passed on the code revision identified above. The full EKTA validation run remains separate. Fake-adapter tests do not verify a real provider, network path, model quality, latency, cost or production security.
-
-
-## User-facing capability composition
-
-[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/INTEGRATION_CROSSWALK.md) consumes this gateway through a bounded adapter. User experience, task planning, consent, capability resolution and preview remain outside the model gateway; locality policy and provider execution remain authoritative here.
