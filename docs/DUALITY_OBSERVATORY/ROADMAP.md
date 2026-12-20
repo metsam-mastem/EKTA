@@ -19,6 +19,7 @@
 - [x] Add a first-pass concept crosswalk to existing canonical IDs; unresolved branches are explicitly marked and no new IDs are minted.
 - [ ] Resolve remaining science, logic, AI and ethics nodes as canonical records are researched.
 - [ ] Add claim/evidence records with provenance and confidence.
+- [x] Define reproducible geometry/information experiment protocol and JSON schema/template.
 - [ ] Add user-created experiment notes as exportable files; no silent repository writes.
 - [ ] Add bilingual Persian/English message presentation and reviewed translations.
 
