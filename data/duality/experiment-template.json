@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/duality-experiment.schema.json",
+  "experiment_id": "EKTA-DUAL-EXP-000001",
+  "protocol_version": "0.1.0",
+  "status": "PROPOSED",
+  "source_revision": "0000000000000000000000000000000000000000",
+  "input_artifact": {
+    "uri": "data/duality/duality.json",
+    "sha256": "REPLACE_WITH_COMPUTED_SHA256"
+  },
+  "generator": {
+    "name": "deterministic-grid-pattern",
+    "version": "0.1.0"
+  },
+  "parameters": {
+    "width": 32,
+    "height": 32,
+    "symmetry_axis": "vertical",
+    "noise_fraction": 0,
+    "seed": 1
+  },
+  "metrics": [
+    {
+      "name": "symbol_entropy",
+      "unit": "bits_per_symbol",
+      "method": "shannon-discrete"
+    },
+    {
+      "name": "symmetry_ratio",
+      "unit": "fraction",
+      "method": "invariant-cell-ratio"
+    }
+  ],
+  "observations": [],
+  "interpretation": {
+    "label": "descriptive",
+    "claim": "",
+    "alternatives": []
+  },
+  "environment": "Record OS, runtime and implementation version",
+  "observed_at": "2026-12-20T00:00:00Z",
+  "limitations": []
+}
