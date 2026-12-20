@@ -1,0 +1,40 @@
+name: GPCA Catalog Validation
+
+on:
+  pull_request:
+    paths:
+      - "catalogs/platform-ecosystem/**"
+      - "schemas/platform-*.schema.json"
+      - "schemas/community-profile.schema.json"
+      - "schemas/opportunity-profile.schema.json"
+      - "tools/validate_platform_atlas.py"
+      - "tests/test_platform_atlas.py"
+      - "docs/GLOBAL_PLATFORM_COMMUNITY_ATLAS/**"
+      - ".github/workflows/platform-atlas.yml"
+  push:
+    branches: [main]
+    paths:
+      - "catalogs/platform-ecosystem/**"
+      - "schemas/platform-*.schema.json"
+      - "schemas/community-profile.schema.json"
+      - "schemas/opportunity-profile.schema.json"
+      - "tools/validate_platform_atlas.py"
+      - "tests/test_platform_atlas.py"
+      - "docs/GLOBAL_PLATFORM_COMMUNITY_ATLAS/**"
+      - ".github/workflows/platform-atlas.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate catalogs
+        run: python tools/validate_platform_atlas.py
+      - name: Run focused tests
+        run: python -m unittest discover -s tests -p "test_platform_atlas.py" -v
