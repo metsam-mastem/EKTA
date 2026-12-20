@@ -1,0 +1,39 @@
+{
+  "event_id": "50696419830-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T03:14:20+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50696419830-1",
+    "workflow_run_id": "50696419830",
+    "ref": "refs/heads/docs/computer-science-engineering-atlas-audit-2026-12-21",
+    "commit_sha": "fcb54caa4c0962aa6dbc34a35ebb242be230ef09",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(cs-atlas): add computing knowledge and capability audit baseline",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50696419830"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
