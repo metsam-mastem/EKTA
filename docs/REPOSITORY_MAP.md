@@ -130,6 +130,11 @@ See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent ta
 These locations describe implemented files on this branch, not necessarily complete runtime products or approved canonical knowledge.
 
 
+## Computer Science & Software Engineering Atlas
+
+- `docs/COMPUTER_SCIENCE_ENGINEERING_ATLAS/` — CS2023 knowledge mapping, ecosystem implementation audit checklist, capability extraction catalog, source register and repository remediation plan.
+- The atlas reuses canonical taxonomy, encyclopedia, ESIA, SOURCE, execution capability catalog, runtime and existing CI; it does not introduce parallel registries or runtimes.
+
 ## Unified architecture and integration contract
 
 The repository-wide architecture and subsystem integration rules are defined in [UNIFIED_ARCHITECTURE.md](UNIFIED_ARCHITECTURE.md). The machine-readable path/ownership map is [REPOSITORY_INTEGRATION_MAP.yml](REPOSITORY_INTEGRATION_MAP.yml), and actual search/graph limits are documented in [REPOSITORY_COVERAGE.md](REPOSITORY_COVERAGE.md). The `execution-lab/` directory now contains an additive navigation index only; existing workflows, projects, tools and tests remain in their original locations. See the repository-root [AGENTS.md](../AGENTS.md) for non-destructive contributor/agent rules.
