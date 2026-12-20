@@ -31,9 +31,9 @@ jobs:
 
       - name: Verify Dropbox credentials are configured
         env:
-          DROPBOX_APP_KEY: \${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: \${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: \${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: |
           if [[ -z "$DROPBOX_APP_KEY" || -z "$DROPBOX_APP_SECRET" || -z "$DROPBOX_REFRESH_TOKEN" ]]; then
             echo "::error::Dropbox migration is blocked. Configure DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_REFRESH_TOKEN repository secrets."
@@ -56,8 +56,8 @@ jobs:
           pattern: ekta-source-batch-*
           path: preservation/initial
           run-id: 50033242623
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
 
       - name: Download remaining acquisition artifacts
         uses: actions/download-artifact@v4
@@ -65,8 +65,17 @@ jobs:
           pattern: ekta-source-batch-*
           path: preservation/remainder
           run-id: 50035128982
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+
+      - name: Download acquisition integrity ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: ekta-source-integrity-ledger-50599498912
+          path: preservation/ledger
+          run-id: 50599498912
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
 
       - name: Download corrected Ardour artifact
         uses: actions/download-artifact@v4
@@ -74,8 +83,8 @@ jobs:
           name: ekta-ardour-source-50034882788
           path: preservation/ardour
           run-id: 50034882788
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
 
       - name: Verify all inner source archives
         run: |
@@ -93,28 +102,28 @@ jobs:
 
       - name: Build migration bundle
         run: |
-          tar -cf - preservation preservation-manifest.json | zstd -3 -T0 -o ekta-source-preservation-\${{ github.run_id }}.tar.zst
-          sha256sum ekta-source-preservation-\${{ github.run_id }}.tar.zst > ekta-source-preservation-\${{ github.run_id }}.tar.zst.sha256
+          tar -cf - preservation preservation-manifest.json | zstd -3 -T0 -o ekta-source-preservation-${{ github.run_id }}.tar.zst
+          sha256sum ekta-source-preservation-${{ github.run_id }}.tar.zst > ekta-source-preservation-${{ github.run_id }}.tar.zst.sha256
 
       - name: Upload bundle with resumable Dropbox session and verify remote content hash
         env:
-          DROPBOX_APP_KEY: \${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: \${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: \${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: |
           python SOURCE/scripts/dropbox_uploader.py \
-            --file ekta-source-preservation-\${{ github.run_id }}.tar.zst \
-            --dropbox-path /EKTA/source-acquisitions/preserved-50/ekta-source-preservation-\${{ github.run_id }}.tar.zst \
+            --file ekta-source-preservation-${{ github.run_id }}.tar.zst \
+            --dropbox-path /EKTA/source-acquisitions/preserved-50/ekta-source-preservation-${{ github.run_id }}.tar.zst \
             --receipt dropbox-preservation-receipt.json
 
       - name: Preserve migration evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ekta-source-preservation-evidence-\${{ github.run_id }}
+          name: ekta-source-preservation-evidence-${{ github.run_id }}
           path: |
             preservation-manifest.json
-            ekta-source-preservation-\${{ github.run_id }}.tar.zst.sha256
+            ekta-source-preservation-${{ github.run_id }}.tar.zst.sha256
             dropbox-preservation-receipt.json
           if-no-files-found: warn
           retention-days: 30
