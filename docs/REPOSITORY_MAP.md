@@ -316,3 +316,12 @@ The initial coordinator does not execute models, adapters, external processes or
 - `schemas/software-record.schema.json` — software record contract.
 - `tools/validate_software_atlas.py`, `tests/test_software_atlas.py` — standard-library structural validation and focused tests.
 - `.github/workflows/software-atlas.yml` — focused catalog validation workflow.
+
+
+## Internet Resource Acquisition & Optimization Engine (IRAOE)
+
+- `integrations/internet-resource-acquisition/` — purpose, CLI operations, policy boundaries and resource manifest.
+- `schemas/internet-resource-acquisition-manifest.schema.json` — versioned resource acquisition contract.
+- `tools/internet_resource_acquisition.py` — cross-platform bounded HTTPS acquisition, resume, rate limiting and SHA-256 verification.
+- `tests/test_internet_resource_acquisition.py` and `.github/workflows/internet-resource-acquisition.yml` — focused validation and CI.
+- Git repository and Hugging Face source acquisition remain separate adapter responsibilities; no duplicate Git clone engine is introduced.
