@@ -136,11 +136,15 @@ def download_one(item: dict[str, Any], output_root: Path, timeout: int = 30, rat
         metadata.unlink(missing_ok=True)
         saved = {}
     offset = partial.stat().st_size if partial.exists() else 0
+    if offset and not (saved.get("etag") or saved.get("last_modified")):
+        partial.unlink(missing_ok=True)
+        metadata.unlink(missing_ok=True)
+        offset = 0
+        saved = {}
     headers = {"User-Agent": "EKTA-IRAOE/0.1.0", "Accept-Encoding": "identity"}
     if offset:
         headers["Range"] = f"bytes={offset}-"
-        if saved.get("etag"):
-            headers["If-Range"] = saved["etag"]
+        headers["If-Range"] = saved.get("etag") or saved["last_modified"]
     hosts = {str(host).lower() for host in item["allowed_hosts"]}
     opener = urllib.request.build_opener(_AllowlistedRedirect(hosts))
     request = urllib.request.Request(item["url"], headers=headers)
@@ -151,10 +155,18 @@ def download_one(item: dict[str, Any], output_root: Path, timeout: int = 30, rat
             if final.scheme != "https" or not final.hostname or final.hostname.lower() not in hosts:
                 raise ValueError("final response URL is outside HTTPS host allowlist")
             append = offset > 0 and response.status == 206
+            if response.status == 206 and not append:
+                raise ValueError("server returned partial content without a valid resume request")
+            if append:
+                content_range = response.headers.get("Content-Range", "")
+                match = re.fullmatch(r"bytes (\\d+)-(\\d+)/(\\d+|\\*)", content_range)
+                if not match or int(match.group(1)) != offset:
+                    raise ValueError("server returned an invalid Content-Range for resume")
             if not append:
                 offset = 0
             etag = response.headers.get("ETag")
-            metadata.write_text(json.dumps({"url": item["url"], "etag": etag}), encoding="utf-8")
+            last_modified = response.headers.get("Last-Modified")
+            metadata.write_text(json.dumps({"url": item["url"], "etag": etag, "last_modified": last_modified}), encoding="utf-8")
             mode = "ab" if append else "wb"
             received = offset
             with partial.open(mode) as stream:
