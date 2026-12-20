@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/community-profile.schema.json",
+  "title":"EKTA GPCA Community Profile",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["community_id","name","domain","canonical_url","participation_model","evidence_status","source_ids","limitations"],
+  "properties":{
+    "community_id":{"type":"string","pattern":"^GPCA-COM-[0-9]{4}$"},
+    "name":{"type":"string","minLength":2},
+    "host_platform":{"type":"string"},
+    "domain":{"type":"string","minLength":2},
+    "canonical_url":{"type":"string","format":"uri"},
+    "participation_model":{"type":"string","minLength":2},
+    "membership_size":{"type":["integer","null"],"minimum":0},
+    "evidence_status":{"enum":["DISCOVERED","PRIMARY_SOURCE_REVIEWED","REPRODUCED","INDEPENDENTLY_VALIDATED","BLOCKED","DEPRECATED"]},
+    "source_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "limitations":{"type":"array","items":{"type":"string"}}
+  }
+}
