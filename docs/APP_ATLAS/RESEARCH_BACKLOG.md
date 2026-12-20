@@ -22,7 +22,7 @@
 
 ## Phase 2 — Identity resolution
 For each observation:
-- [ ] Verify official app name and publisher.
+- [ ] Verify official app name and publisher (four seed records started: Termux, UserLAnd, Acode, OpenCode).
 - [ ] Capture Android package ID and official store URL.
 - [ ] Confirm icon and label match.
 - [ ] Resolve aliases, clones, variants and duplicate candidates.
@@ -40,7 +40,7 @@ For each identity:
 - [ ] Maintenance signals, releases, issue tracker and known limitations.
 
 ## Phase 4 — Source-code and ecosystem mapping
-- [ ] Find official source repositories first.
+- [x] Find and record initial official repositories for Termux, UserLAnd, Acode and OpenCode.\n- [ ] Find official source repositories for the remaining app identities.
 - [ ] Identify repository role: app, backend, SDK, plugin, docs, sample or community integration.
 - [ ] Verify license and reuse conditions.
 - [ ] Capture README, docs, release, changelog, issues and build instructions.
@@ -57,7 +57,7 @@ For each identity:
 - [ ] Propose adopt/adapt/integrate/replace/reference/avoid decision.
 
 ## Phase 6 — Quality assurance and publication
-- [ ] Validate JSONL against JSON Schema.
+- [x] Add JSONL/schema and cross-reference validator script.\n- [ ] Run validator in a clean checkout and fix all reported issues.
 - [ ] Validate all URLs and repository ownership.
 - [ ] Run duplicate and alias consistency checks.
 - [ ] Check every factual claim has evidence.
