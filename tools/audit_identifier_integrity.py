@@ -167,6 +167,11 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
         _walk_structured(structured, local_declarations, local_references, local_registrations)
+        # The Asset Intelligence Registry owns its canonical registry ID.
+        if relative == "registry/asset-intelligence/registry.json" and isinstance(structured, dict):
+            registry_id = structured.get("registry_id")
+            if isinstance(registry_id, str) and ID_FULL_RE.fullmatch(registry_id):
+                local_declarations.add(registry_id)
         # The Atlas of Atlases registry is the canonical owner of atlas IDs.
         if relative == "registry/atlases.json" and isinstance(structured, dict):
             for atlas in structured.get("entries", []):
