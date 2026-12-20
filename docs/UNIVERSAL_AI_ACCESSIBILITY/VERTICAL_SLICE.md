@@ -1,6 +1,6 @@
 # UCAP Vertical Slice — AI Animation Studio for Everyone
 
-**Slice ID:** EKTA-UCAP-VS-001  
+**ID:** EKTA-UCAP-VS-001  
 **Status:** PROPOSED — acceptance contract  
 **Target:** Browser/PWA first; local-first, cloud-optional
 
