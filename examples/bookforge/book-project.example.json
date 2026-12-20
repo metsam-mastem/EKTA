@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "BFG-PRJ-ENGINEERING-ATLAS-001",
+  "title": "Engineering Systems Atlas",
+  "subtitle": "A sample multilingual digital publication",
+  "authors": ["EKTA Editorial Team"],
+  "language": "fa",
+  "additional_languages": ["en"],
+  "description": "Illustrative BOOKFORGE project manifest. It is a contract fixture, not a real publication or release.",
+  "isbn": null,
+  "publisher": "EKTA",
+  "edition": "0.1.0-draft",
+  "lifecycle_state": "specified",
+  "revision": 1,
+  "source_root": "manuscript",
+  "publication_profiles": ["reflowable-epub", "fixed-layout-pdf", "web-publication"],
+  "output_targets": ["pdf", "epub", "webpub", "source-bundle"],
+  "source_refs": [],
+  "asset_refs": [],
+  "build_policy": {
+    "network_access": "disabled",
+    "overwrite_policy": "never",
+    "external_publication": "approval-required",
+    "reproducibility": "best-effort"
+  },
+  "created_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-20T00:00:00Z"
+}
