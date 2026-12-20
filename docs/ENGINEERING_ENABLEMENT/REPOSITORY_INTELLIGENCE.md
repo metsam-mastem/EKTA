@@ -52,3 +52,17 @@ The inventory uses `git rev-parse` and `git ls-tree` against a committed tree. I
 
 ## Deferred capabilities
 Dependency graph extraction, semantic cross-reference resolution, license inventory, content provenance, ownership resolution, diff impact and historical trend analysis remain separate future capabilities with their own schemas, benchmarks and acceptance gates.
+
+
+## Revision-bound change impact
+
+The separate YEKSOO impact analyzer consumes the canonical Capability Genome and tracked Python import declarations at both exact revisions. It maps changed files to canonical capability declarations and referenced artifacts, then propagates impact through declared capability dependencies and static Python importers.
+
+Run:
+
+```bash
+python tools/engineering_impact.py --base <BASE_SHA> --head HEAD --format markdown
+python tools/engineering_impact.py --base <BASE_SHA> --head HEAD --format json --output build/engineering-impact.json
+```
+
+This analyzer complements rather than replaces this repository-preparation utility. It does not execute source code or claim runtime dependency completeness. See [Impact Analysis](IMPACT_ANALYSIS.md).

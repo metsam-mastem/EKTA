@@ -9,7 +9,7 @@ Charter, architecture, capability model, integration crosswalk, governance, mach
 **Implemented slice:** committed-tree inventory, path/category classification, current search/graph coverage snapshot, path-only sensitive-name candidates, deterministic JSON/Markdown output and report schema.
 **Measured snapshot:** 491 tracked paths; 292 generic-search indexed; 35 separate concept-index paths; 164 outside generic search; 35 concept-graph source paths; 456 outside current graph. Snapshot is from the PR branch revision recorded in VALIDATION_LOG.md.
 **Remaining:** ownership/canonical-path map; dependency/reference extraction; unresolved-reference reports; diff-aware impact; historical baseline comparison; measured precision/coverage.
-Exit: deterministic reports on clean clone, measured precision/coverage, no canonical source writes.
+Exit: deterministic reports on clean clone, measured precision/coverage, no canonical source writes. **Implemented next slice:** exact-revision Git diff, transitive static Python import propagation and canonical Capability Genome dependency/documentation propagation; see IMPACT_ANALYSIS.md. Dynamic imports, non-Python module graphs and semantic dependency inference remain deferred.
 
 ## Phase 2 — Evidence-aware ingestion
 Source registry adapter; Markdown/HTML/PDF/DOCX/CSV/code extraction; provenance/rights metadata; taxonomy matching; duplicate/conflict detection; candidate staging, reviewer workflow and canonical promotion contract.
