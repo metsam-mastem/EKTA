@@ -1,6 +1,6 @@
 # راهنمای جامع کاوش مخزن EKTA
 
-**شناسه مجموعه:** EKTA-DOC-REPOSITORY-EXPLORATION-0001  
+**Document ID:** EKTA-DOC-REPOSITORY-EXPLORATION-0001 · **شناسه مجموعه:** EKTA-DOC-REPOSITORY-EXPLORATION-0001  
 **نسخه راهنما:** 1.0.0  
 **تاریخ تدوین:** 2026-12-21  
 **وضعیت:** RESEARCHED — راهنمای ناوبری و روش کاوش؛ نه ممیزی کامل همه فایل‌ها  
