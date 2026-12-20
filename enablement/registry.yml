@@ -35,17 +35,17 @@ components:
     limitations: [Project adapter SDK and compatibility test harness are not implemented]
   - id: YEE-CAP-004
     name: Claim Evidence and Traceability
-    capability: Separate claim, evidence and lifecycle link contracts with validation and staged repository-wide rollout.
+    capability: Typed claim/source referential integrity, reciprocal provenance checks, evidence coverage and traceability-link collection coverage.
     status: PARTIAL
     owner: EKTA
-    canonical_paths: [docs/TRACEABILITY_MODEL.md, schemas/claim.schema.json, schemas/evidence.schema.json, schemas/traceability-link.schema.json]
+    canonical_paths: [config/traceability-collections.yml, docs/ENGINEERING_ENABLEMENT/TRACEABILITY_COVERAGE.md, docs/TRACEABILITY_MODEL.md, schemas/claim.schema.json, schemas/evidence.schema.json, schemas/source-record.schema.json, schemas/traceability-link.schema.json, schemas/traceability-collections.schema.json, schemas/traceability-coverage-report.schema.json, tools/audit_traceability_coverage.py, tests/test_traceability_coverage.py]
     authority: EKTA
-    summary: Schemas and a traceability model exist; complete referential integrity and end-to-end trace coverage across all project artifacts remain incomplete.
+    summary: A manifest-driven, revision-bound audit validates registered claim and source collections, checks bidirectional source/claim links, and reports typed evidence/link registries as NOT_REGISTERED without promoting legacy indexes.
     evidence:
       - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
         path: docs/TRACEABILITY_MODEL.md
         claim: The traceability model describes initial schema validation and later repository-wide integrity rollout as incomplete.
-    limitations: [Proposed identifier namespaces must not be allocated without collision checks and governance]
+    limitations: [Only manifest-declared record collections are audited, Typed evidence and traceability-link collections remain NOT_REGISTERED, No automatic claim promotion or truth inference]
   - id: YEE-CAP-005
     name: Repository Search and Graph Coverage
     capability: Existing lexical search and concept graph projections with explicit source coverage limitations.
