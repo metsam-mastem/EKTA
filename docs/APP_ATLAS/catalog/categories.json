@@ -153,5 +153,10 @@
     "id": "EAA-CAT-LOCAL-EXECUTION",
     "label": "Local execution environments",
     "description": "Tools that run shells, runtimes, commands or workloads locally on a device."
+  },
+  {
+    "id": "EAA-CAT-APP-DISTRIBUTION",
+    "label": "Android app distribution and package repositories",
+    "description": "App catalogs, repository metadata, package installation and update distribution."
   }
 ]
