@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/registry/asset-intelligence/schemas/change-event.schema.json",
+  "title":"EKTA Repository Change Event",
+  "type":"object",
+  "required":["event_id","event_type","occurred_at","repository","actor","source","capture_method","traceability"],
+  "properties":{
+    "event_id":{"type":"string","minLength":1},
+    "event_type":{"enum":["push","pull_request","issue","release","workflow_run","agent_manifest","manual_audit","other"]},
+    "action":{"type":["string","null"]},
+    "occurred_at":{"type":"string","format":"date-time"},
+    "repository":{"type":"string"},
+    "actor":{"type":"object","required":["login","actor_type"],"properties":{"login":{"type":"string"},"actor_type":{"enum":["human_account","bot","github_app","ai_agent","unknown"]},"model_or_agent":{"type":["string","null"]},"toolchain":{"type":"array","items":{"type":"string"}}},"additionalProperties":false},
+    "source":{"type":"object","required":["provider","event_id"],"properties":{"provider":{"type":"string"},"event_id":{"type":"string"},"workflow_run_id":{"type":["string","null"]},"ref":{"type":["string","null"]},"commit_sha":{"type":["string","null"]},"pull_request_number":{"type":["integer","null"]},"issue_number":{"type":["integer","null"]}},"additionalProperties":false},
+    "capture_method":{"enum":["github_actions","git_commit","agent_manifest","manual","api"]},
+    "change_summary":{"type":"string"},
+    "changed_paths":{"type":"array","items":{"type":"string"}},
+    "asset_ids":{"type":"array","items":{"type":"string"}},
+    "manifest_ref":{"type":["string","null"]},
+    "traceability":{"type":"object","required":["evidence_status","limitations"],"properties":{"evidence_status":{"enum":["VERIFIED_FROM_EVENT","DECLARED_BY_AGENT","PARTIALLY_VERIFIED","UNVERIFIED"]},"tests":{"type":"array","items":{"type":"string"}},"evidence_refs":{"type":"array","items":{"type":"string"}},"limitations":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}
+  },
+  "additionalProperties":false
+}
