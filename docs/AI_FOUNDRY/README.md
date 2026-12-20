@@ -101,6 +101,11 @@ Every transition must leave a machine-readable record. Failed or incomplete stat
 6. No model weights, private datasets, secrets or unreviewed binaries are committed to public Git.
 7. A clean-machine install is tested with networking disabled before any profile is labelled OFFLINE-READY.
 
+## Acquisition portfolio
+
+- [Acquisition operations atlas](ACQUISITION_OPERATIONS_ATLAS.md)
+- [Machine-readable acquisition portfolio](ACQUISITION_PORTFOLIO.json)
+
 ## Related documents
 
 - [Model catalog](MODEL_CATALOG.json)
