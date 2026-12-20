@@ -1,6 +1,6 @@
 # AI and Automation Agent Registration Protocol
 
-**Protocol ID:** `EKTA-PROT-AGENT-0001`  
+**Protocol ID:** EKTA-PROT-AGENT-0001  
 **Applies to:** ChatGPT, coding agents, autonomous agents, CI workers, scripts, external contributors, and human-assisted automation.
 
 ## 1. Mandatory operating rule
