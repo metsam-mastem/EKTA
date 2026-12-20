@@ -1,6 +1,6 @@
 import unittest
 
-from poetic_engineering.score_mapping import evaluate_mapping, jaccard
+from tools.poetic_engineering.score_mapping import evaluate_mapping, jaccard
 
 
 def complete_record():
