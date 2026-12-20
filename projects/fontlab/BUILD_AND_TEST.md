@@ -12,11 +12,11 @@
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e ".[dev,fonts]"
+python -m pip install -e ".[dev,fonts,build,qa]"
 ekta-fontlab doctor
 ekta-fontlab sources validate sources.lock.json
 ekta-fontlab --help
-pytest -q
+ekta-fontlab build ./sources/Example.ufo --output-dir ./var/build --format ttf\nekta-fontlab qa ./var/build/master_ttf/Example.ttf\npytest -q
 ```
 
 ## Local intake
@@ -25,7 +25,7 @@ pytest -q
 ekta-fontlab inventory /path/to/font-or-directory --output ./var/inventory.json --db ./var/fontlab.sqlite3 --max-file-mb 128
 ```
 
-The size limit applies to optional metadata parsing; files are still hashed and inventoried. Recursive scans skip symbolic links. The current CLI does not install fonts, download sources or execute imported code.
+The size limit applies to optional metadata parsing; files are still hashed and inventoried. Recursive scans skip symbolic links. The current CLI does not install fonts, download sources or execute imported code. Build and QA adapters are optional and invoke Fontmake / FontBakery without a shell, with explicit timeouts and captured output. Replace the example paths with a reviewed local UFO or Designspace project. A successful process exit is not a substitute for checking artifact contents and the QA report.
 
 ## Source governance
 

@@ -4,39 +4,52 @@
 
 | Capability | Current maturity | Evidence / remaining work |
 |---|---|---|
-| Product scope, architecture and handoff | IMPLEMENTED | Versioned documents and session archive |
-| Repository placement and navigation | IMPLEMENTED | Main README and atlas links |
-| Source catalog | IMPLEMENTED | YAML human-readable catalog and JSON machine-readable registry |
-| Source registry validation | IMPLEMENTED | CLI validates schema essentials, duplicate IDs, HTTPS, license state and evidence |
-| Immutable upstream pinning | NOT COMPLETE | Registry entries remain unpinned; pin reviewed versions |
-| License approval | NOT COMPLETE | All source entries remain UNREVIEWED; collect evidence |
-| Local file inventory | IMPLEMENTED | Single file/directory, extension filter, symlink avoidance |
-| SHA-256 provenance | IMPLEMENTED | Streaming hash and automated test defined |
-| Bounded metadata inspection | IMPLEMENTED | Optional FontTools, file-size cap, malformed-file handling |
-| SQLite index | IMPLEMENTED | Additive columns and idempotent upsert |
-| Source acquisition/sync | PLANNED | Pinned downloads, archive safety and checksum verification |
-| FontForge adapter | PLANNED | Version probe, import/export fixture and isolated execution |
-| fontmake/ufo2ft adapter | PLANNED | Reproducible build fixture |
-| HarfBuzz shaping | PLANNED | Script-specific expected glyph/cluster tests |
-| FreeType rasterization | PLANNED | Golden render tests |
-| FontBakery QA | PLANNED | Reproducible reports and policy |
-| Unicode/bidi integration | PLANNED | ICU/FriBidi test matrix |
-| Local API / graphical UI | PLANNED | Offline workflow and accessibility tests |
-| Basic AI assistance | PLANNED | Evidence-grounded, optional, permission-limited |
-| Portable offline bundle | PLANNED | Clean-machine installation and smoke tests |
-| Vazir Next production artifacts | NOT IMPLEMENTED | Glyph source, build, QA, rights review and release evidence |
+| Product scope, architecture and handoff | IMPLEMENTED | Versioned docs and continuity archive |
+| Source catalog and validator | VALIDATED — CI | 17 entries, unique IDs, HTTPS, license state, full commit SHA and HTTPS evidence validation |
+| Immutable upstream pinning | PARTIAL | 11/17 entries pinned; 6 remain unpinned |
+| License evidence | PARTIAL | 10 open engine/binding entries evidenced; FontForge restricted; font corpora need per-font/family review |
+| Local inventory, hashing and metadata | VALIDATED — CI | Single-file/directory intake, bounded FontTools metadata, SHA-256 |
+| SQLite index | VALIDATED — CI | Additive schema and idempotent upsert |
+| Source acquisition | VALIDATED — CI; LIVE FETCH NOT RUN | Explicit pinned GitHub archive fetch, mandatory checksum, bounded download/unpack and traversal/link protections; no public-network fetch evidence yet |
+| Fontmake build | VALIDATED — CI | UFO/Designspace compile, TTF/OTF/variable output, provenance and fixture |
+| FontBakery QA | VALIDATED — CI | Universal and Google Fonts profiles |
+| FontForge conversion | VALIDATED — CI | CLI adapter; native executable external |
+| HarfBuzz shaping | VALIDATED — CI | Script/direction/language parameters and glyph cluster output |
+| FreeType rasterization | VALIDATED — CI | Glyph bitmap metadata and digest |
+| Unicode diagnostics | VALIDATED — CI | Codepoint, combining class, bidi classes, format controls; script hints heuristic only |
+| Local API/UI | VALIDATED — CI | Loopback-only read-only API and static UI; workspace path/symlink guard |
+| Offline wheel bundle | VALIDATED — CI | Wheelhouse ZIP, checksums and OS-specific installer scripts; native system tools excluded |
+| AI-assisted font analysis | PLANNED | Evidence-grounded, optional and permission-limited |
+| Multiscript shaping/rendering QA | PARTIAL / NOT VALIDATED | Need licensed fixtures, script coverage, shaping/rendering regressions and expert review |
+| Vazir Next production artifacts | NOT IMPLEMENTED | Source identification, rights review, glyph design/build/QA/release |
+
+## Latest CI evidence
+
+Checked branch head: `856c0831761ddaac5a99384ca5c530576656ce80`.
+
+- G1 core CLI/data layer: **VALIDATED — CI**.
+- G2 source governance: **VALIDATED — CI** for registry validation and safe acquisition code; live upstream retrieval/digest verification remains **NOT RUN**.
+- G3 build/QA engine adapters: **VALIDATED — CI** by engine-tool smoke and CLI matrix.
+- G4 shaping/rendering adapters: **VALIDATED — CI** for the smoke fixture only; comprehensive multiscript validation **NOT COMPLETE**.
+- G5 local UI/API: **VALIDATED — CI** for the current read-only interface; full project workspace remains future work.
+- G6 portable offline bundle: **VALIDATED — CI** for Python wheel bundle generation; clean-machine and native dependency validation pending.
+- G7 production release: **NOT COMPLETE**.
+
+Successful runs:
+- https://github.com/metsam-mastem/EKTA/actions/runs/50440980660
+- https://github.com/metsam-mastem/EKTA/actions/runs/50440980597
 
 ## Release gates
 
-- **G0 Documentation:** complete.
-- **G1 Core CLI:** code implemented; automated execution evidence pending.
-- **G2 Source governance:** validator implemented; upstream pinning and license review pending.
-- **G3 Engine adapters:** not complete.
-- **G4 Multiscript QA:** not complete.
-- **G5 Local UI/API:** not complete.
-- **G6 Portable offline bundle:** not complete.
-- **G7 Production release:** not complete.
+- **G0 Documentation:** IMPLEMENTED and CI-validated.
+- **G1 Core CLI and data layer:** VALIDATED — current branch CI.
+- **G2 Source governance and acquisition:** registry and safety implementation CI-validated; live digest verification pending.
+- **G3 Build/QA engine adapters:** VALIDATED — current branch CI.
+- **G4 Multiscript shaping/rendering:** adapters smoke-tested; comprehensive script validation NOT COMPLETE.
+- **G5 Local UI/API:** current read-only API/UI CI-validated; project workspace functionality NOT COMPLETE.
+- **G6 Portable offline bundle:** wheel bundle CI-validated; clean-machine/native dependency validation pending.
+- **G7 Production release:** NOT COMPLETE.
 
 ## Exit condition
 
-FontLab can be called operationally independent only when installation, local inventory, source validation, reproducible tests and recovery instructions work from repository files alone. The broader product is not complete until all required gates have evidence. Do not equate this foundation with a finished multilingual font editor.
+FontLab can be called operationally independent only when installation, local inventory, source validation, reproducible tests, source retrieval and recovery instructions work from repository files alone. The broader product is not complete until multilingual QA, rights review and production font artifacts have evidence. Do not equate this implementation milestone with a finished multilingual font editor.

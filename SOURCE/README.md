@@ -87,3 +87,8 @@ See [Artifact Pipeline Architecture](architecture/ARTIFACT_PIPELINE.md) for the 
 ## Compute Engine Atlas and Controlled Acquisition
 
 See [Compute Engine Atlas](compute-atlas/README.md), [Base Engine Selection](compute-atlas/ENGINE_SELECTION.md), [Capability Gap Matrix](compute-atlas/CAPABILITY_GAP_MATRIX.md), [Acquisition Policy](compute-atlas/ACQUISITION_POLICY.md), [Repository Acquisition Set](compute-atlas/repository-set.json) and [Model Candidates](compute-atlas/model-candidates.json). The downloader and manual GitHub Actions workflow acquire bounded public source archives into temporary artifacts; raw archives are not committed into EKTA history.
+
+
+## RAKE — Resource Acquisition & Knowledge Engine
+
+The manifest-driven RAKE CLI provides governed HTTP(S) acquisition, resumable transfer, SHA-256 content-addressed deduplication, verification and explicit safe archive extraction. It reuses the existing GitHub snapshot worker (`SOURCE/scripts/source_fetcher.py`) and AI Foundry model acquisition gate; it does not replace those adapters. See [`SOURCE/RAKE/README.md`](RAKE/README.md), [`SOURCE/scripts/resource_engine.py`](scripts/resource_engine.py) and [`SOURCE/schemas/resource-manifest.schema.json`](schemas/resource-manifest.schema.json). Large binary payloads remain outside ordinary Git history.

@@ -30,3 +30,10 @@ The source registers identify legal licensing, tenant-scoped knowledge isolation
 ## Status vocabulary
 
 Use repository governance statuses. Keep source claims at `RESEARCHED` until independently verified. Mark implementation and validation separately.
+
+
+## Applied Systems Studio — service-led commercialization
+
+The additive [Applied Systems Studio workstream](APPLIED_SYSTEMS_STUDIO/README.md) defines a low-capital service-to-product path across French-speaking, Persian-speaking and international markets. It covers four customer segments, service offers, the WorkshopFlow product hypothesis, customer discovery, delivery operations, a six-month execution plan and France/EU compliance checkpoints.
+
+**Maturity:** PROPOSED / NOT VALIDATED. No interviews, paid pilots, revenue, legal review or product implementation are claimed. This workstream does not replace the AI Business Ecosystem architecture or the repository's existing commercial-readiness gates.

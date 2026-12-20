@@ -22,11 +22,11 @@
 | Source Registry | Upstream repository identity, revision and license state | DOCUMENTED |
 | Intake / Inventory | Local file discovery, hashing, format and metadata | IMPLEMENTED — minimal CLI |
 | Canonical Metadata | Family, face, script, axes, features and artifacts | DOCUMENTED |
-| Build Orchestrator | fontmake/ufo2ft and reproducible commands | DOCUMENTED |
+| Build Orchestrator | fontmake/ufo2ft and reproducible commands | IMPLEMENTED — optional Fontmake adapter; integration validation pending |
 | Shaping Adapter | HarfBuzz and script test vectors | PLANNED |
 | Rendering Adapter | FreeType and reference render captures | PLANNED |
 | Editor Adapter | FontForge and UFO workflow | PLANNED |
-| QA Adapter | FontBakery and EKTA-specific tests | PLANNED |
+| QA Adapter | FontBakery and EKTA-specific tests | IMPLEMENTED — optional FontBakery CLI adapter; integration validation pending |
 | Local API / UI | Local browser workbench and API | PLANNED |
 | SQLite Index | Fast local query projection | IMPLEMENTED — initial schema |
 

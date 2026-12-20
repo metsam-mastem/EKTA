@@ -13,19 +13,25 @@ sources:
     name: FontTools
     url: https://github.com/fonttools/fonttools
     role: font parsing, inspection and manipulation
-    license_status: verify-at-sync
+    pinned_revision: ff8c937ebb9184b7b6223dcc7ebd006de14927f3
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fonttools/fonttools/blob/4.69.1/LICENSE
     priority: critical
   - id: FL-SRC-002
     name: FontForge
     url: https://github.com/fontforge/fontforge
     role: interactive font editor and outline tooling
-    license_status: verify-at-sync
+    pinned_revision: c41bdb922285f35defd1e1385adfd13bde1ab32a
+    license_status: RESTRICTED
+    license_evidence: https://github.com/fontforge/fontforge/blob/20251009/LICENSE
     priority: critical
   - id: FL-SRC-003
     name: HarfBuzz
     url: https://github.com/harfbuzz/harfbuzz
     role: Unicode text shaping and OpenType layout
-    license_status: verify-at-sync
+    pinned_revision: ed51d202cfd0c29372d3ee056eb0dc715688a410
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/harfbuzz/harfbuzz/blob/15.2.0/COPYING
     priority: critical
   - id: FL-SRC-004
     name: FreeType
@@ -37,31 +43,41 @@ sources:
     name: fontmake
     url: https://github.com/googlefonts/fontmake
     role: UFO and Designspace compilation
-    license_status: verify-at-sync
+    pinned_revision: 92f6ea76ef4dde359d578738a99bbab5bdec3ef7
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/googlefonts/fontmake/blob/v3.12.2/LICENSE
     priority: high
   - id: FL-SRC-006
     name: ufo2ft
     url: https://github.com/googlefonts/ufo2ft
     role: UFO compilation backend
-    license_status: verify-at-sync
+    pinned_revision: 541fd0e8a1739f48f334ad95af1d74b6aaaffb56
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/googlefonts/ufo2ft/blob/v3.11.0/LICENSE
     priority: high
   - id: FL-SRC-007
     name: FontBakery
     url: https://github.com/fonttools/fontbakery
     role: font quality assurance
-    license_status: verify-at-sync
+    pinned_revision: 8c5fadc2ed815111e74196d9fa6d669fa545b09c
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fonttools/fontbakery/blob/v1.1.0/LICENSE.txt
     priority: high
   - id: FL-SRC-008
     name: ICU
     url: https://github.com/unicode-org/icu
     role: Unicode and internationalization services
-    license_status: verify-at-sync
+    pinned_revision: ddc6b66926bfac6036144ca9902992a0d6d50af9
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/unicode-org/icu/blob/release-79.1/LICENSE
     priority: high
   - id: FL-SRC-009
     name: FriBidi
     url: https://github.com/fribidi/fribidi
     role: bidirectional text algorithm
-    license_status: verify-at-sync
+    pinned_revision: 15393e4937aa95bcf865d92143735746aeb654fa
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/fribidi/fribidi/blob/v1.0.18/COPYING
     priority: high
   - id: FL-SRC-010
     name: Pango
@@ -73,7 +89,9 @@ sources:
     name: Graphite
     url: https://github.com/silnrsi/graphite
     role: smart font shaping engine
-    license_status: verify-at-sync
+    pinned_revision: ca8d821e60a15b6c24e404c9086992c975d8e1cf
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/silnrsi/graphite/blob/1.3.15/COPYING
     priority: medium
   - id: FL-SRC-012
     name: Google Fonts
@@ -99,3 +117,21 @@ sources:
     role: normative character data
     license_status: verify-at-sync
     priority: critical
+
+
+  - id: FL-SRC-016
+    name: uharfbuzz
+    url: https://github.com/harfbuzz/uharfbuzz
+    role: Python binding for HarfBuzz shaping
+    pinned_revision: 9d3a16202b83c25cc6f815520794bae29e374f5c
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/harfbuzz/uharfbuzz/blob/v0.57.0/LICENSE
+    priority: high
+  - id: FL-SRC-017
+    name: freetype-py
+    url: https://github.com/rougier/freetype-py
+    role: Python binding for FreeType rasterization
+    pinned_revision: eb659238dd9e5b696ba83019fc4a5da07ba35f72
+    license_status: VERIFIED_OPEN
+    license_evidence: https://github.com/rougier/freetype-py/blob/v2.5.1/LICENSE.txt
+    priority: high
