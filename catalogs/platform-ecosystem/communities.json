@@ -1,0 +1,16 @@
+{
+  "catalog_id": "EKTA-GPCA-COMMUNITIES",
+  "version": "0.1.0",
+  "status": "SEED_CATALOG",
+  "as_of": "2026-12-20",
+  "records": [
+    {"community_id":"GPCA-COM-0001","name":"Hacker News","host_platform":"Y Combinator community site","domain":"technology-startups","canonical_url":"https://news.ycombinator.com/","participation_model":"discussion-and-submissions","evidence_status":"DISCOVERED","source_ids":[],"limitations":["Community norms and API/terms require separate review."]},
+    {"community_id":"GPCA-COM-0002","name":"DEV Community","host_platform":"DEV","domain":"developer-knowledge","canonical_url":"https://dev.to/","participation_model":"articles-and-discussion","evidence_status":"DISCOVERED","source_ids":[],"limitations":["Platform policies and API terms require review."]},
+    {"community_id":"GPCA-COM-0003","name":"Lobsters","host_platform":"Lobsters","domain":"software-engineering","canonical_url":"https://lobste.rs/","participation_model":"curated-submissions-and-discussion","evidence_status":"DISCOVERED","source_ids":[],"limitations":["Invitation and moderation model should be checked before operational planning."]},
+    {"community_id":"GPCA-COM-0004","name":"Indie Hackers","host_platform":"Indie Hackers","domain":"independent-business","canonical_url":"https://www.indiehackers.com/","participation_model":"founder-discussion-and-case-studies","evidence_status":"DISCOVERED","source_ids":["GPCA-SRC-020"],"limitations":["Reported revenue and founder claims require independent validation."]},
+    {"community_id":"GPCA-COM-0005","name":"OWASP Projects Community","host_platform":"OWASP","domain":"application-security","canonical_url":"https://owasp.org/projects/","participation_model":"open-project-contribution","evidence_status":"DISCOVERED","source_ids":["GPCA-SRC-012"],"limitations":["Project maturity and maintenance differ by project."]},
+    {"community_id":"GPCA-COM-0006","name":"Hackaday.io Projects","host_platform":"Hackaday.io","domain":"hardware-hacking","canonical_url":"https://hackaday.io/","participation_model":"project-publication-and-collaboration","evidence_status":"DISCOVERED","source_ids":["GPCA-SRC-006"],"limitations":["Project licenses and reproducibility must be checked individually."]},
+    {"community_id":"GPCA-COM-0007","name":"Hackster Community","host_platform":"Hackster.io","domain":"electronics-iot","canonical_url":"https://www.hackster.io/","participation_model":"tutorials-projects-and-challenges","evidence_status":"DISCOVERED","source_ids":["GPCA-SRC-018"],"limitations":["Project completeness and hardware availability vary."]},
+    {"community_id":"GPCA-COM-0008","name":"Codeberg Community","host_platform":"Codeberg","domain":"free-software","canonical_url":"https://codeberg.org/","participation_model":"forge-hosted-collaboration","evidence_status":"DISCOVERED","source_ids":["GPCA-SRC-016"],"limitations":["Community membership and repository activity need record-level evidence."]}
+  ]
+}
