@@ -35,7 +35,7 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ## Internet Resource Acquisition & Optimization Engine (IRAOE)
 
-برای دریافت کنترل‌شده منابع HTTPS، دانلود قابل‌بازیابی، محدودسازی حجم و نرخ انتقال، بررسی Hash و گزارش مصرف به [IRAOE](integrations/internet-resource-acquisition/README.md) مراجعه کنید. دریافت مخازن Git و منابع Hugging Face به Adapterهای تخصصی موجود واگذار می‌شود؛ وضعیت ادغام آن‌ها باید مستقل بررسی شود.
+برای دریافت کنترل‌شده منابع HTTPS، دانلود قابل‌بازیابی، محدودسازی حجم و نرخ انتقال، بررسی Hash و گزارش مصرف به [IRAOE](integrations/internet-resource-acquisition/README.md) مراجعه کنید. اتصال به Adapterهای تخصصی Git و Hugging Face در مرحله یکپارچه‌سازی بعدی انجام می‌شود؛ موتور فعلی دریافت مستقیم HTTPS را پوشش می‌دهد.
 
 ## Offline, Online and Hybrid Runtime Modes
 
