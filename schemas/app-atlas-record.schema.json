@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/app-atlas-record.schema.json",
+  "title": "EKTA Application Atlas Record",
+  "type": "object",
+  "required": [
+    "id",
+    "observed_label",
+    "status",
+    "evidence_ids",
+    "categories"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EAA-APP-[0-9]{6}$"
+    },
+    "observed_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "developer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "package_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OCR_CANDIDATE",
+        "OBSERVED_LABEL",
+        "ICON_ONLY",
+        "AMBIGUOUS",
+        "IDENTITY_MATCHED",
+        "RESEARCHED",
+        "VERIFIED"
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "license_or_pricing": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "offline_capability": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "api_integrations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "official_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "github_repositories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "huggingface_resources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duplicate_candidate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ekta_integration": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
