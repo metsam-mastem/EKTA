@@ -87,6 +87,20 @@ components:
             self.assertIn("artifact:docs/research.md", nodes)
             self.assertIn("enablement_capability:YEE-CAP-001", nodes)
 
+    def test_registry_change_impacts_declared_dependent_capabilities(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            base, head = self.make_repository(root)
+            plugin_file = root / "orchestration/plugins.yml"
+            plugin_file.write_text(plugin_file.read_text(encoding="utf-8") + "# reviewed change\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "change plugin registry"], cwd=root, check=True)
+            head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            report = analyze_impact(root, base, head)
+            nodes = {item["id"]: item for item in report["impacted_nodes"]}
+            self.assertIn("plugin:PLUGIN-001", nodes)
+            self.assertIn("agent:AGENT-001", nodes)
+
     def test_unmapped_changed_paths_remain_visible(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

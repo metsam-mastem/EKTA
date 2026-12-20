@@ -17,7 +17,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 | YEKSOO Enablement | Capability crosswalk, repository analysis, ingestion control, execution governance, quality gates and delivery coordination | New cross-cutting layer |
 
 ## Capability domains
-1. Repository Intelligence — structural inventory, ownership, dependency/reference coverage, drift and change-impact reports.
+1. Repository Intelligence — structural inventory, explicit dependency/reference coverage, drift and revision-bound change-impact reports.
 2. Knowledge Ingestion — source capture, extraction, normalization, classification, provenance, rights screening, conflict detection and human review.
 3. Semantic and Graph Integration — consistent retrieval over existing indexes and graph projections; no duplicate ontology.
 4. Execution Orchestration — versioned workflow contracts, policy checks, approval gates, durable execution records, audit and compensation.
@@ -36,7 +36,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 ## Start here
 [Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Repository intelligence](REPOSITORY_INTELLIGENCE.md) · [Capability genome](CAPABILITY_GENOME.md) · [Capability genome validation](CAPABILITY_GENOME_VALIDATION.md) · [Validation log](VALIDATION_LOG.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
 
-## Machine-readable entry points
+## Revision-bound impact analysis: [Impact Analysis](IMPACT_ANALYSIS.md), `tools/engineering_impact.py`, `schemas/engineering-impact-report.schema.json`; run `python tools/engineering_impact.py --base <BASE_SHA> --head HEAD --format markdown`.\n\nMachine-readable entry points
 Registry: `enablement/registry.yml`; registry schema: `schemas/engineering-enablement-registry.schema.json`; inventory report schema: `schemas/repository-inventory.schema.json`; capability genome: `tools/capability_genome.py`; genome schema: `schemas/capability-genome.schema.json`; registry validator: `tools/validate_enablement.py`; inventory: `tools/engineering_enablement_inventory.py`; tests: `tests/test_enablement_registry.py` and `tests/test_repository_inventory.py`.
 
 From repository root:

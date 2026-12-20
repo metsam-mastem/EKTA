@@ -100,13 +100,13 @@ components:
     limitations: [Path and extension heuristics only, No content parsing, semantic dependency graph or historical trend analysis]
   - id: YEE-CAP-009
     name: Repository Dependency and Impact Intelligence
-    capability: Typed dependency extraction, reference graph and revision diff impact analysis.
-    status: PROPOSED
+    capability: Revision-bound change impact across canonical capability edges and tracked Python imports.
+    status: PARTIAL
     owner: YEKSOO_REPOSITORY_INTELLIGENCE
-    canonical_paths: [docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md]
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/IMPACT_ANALYSIS.md, docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md, tools/engineering_impact.py, schemas/engineering-impact-report.schema.json, tests/test_engineering_impact.py]
     authority: YEKSOO
-    summary: Future extension beyond the initial path and metadata inventory.
-    limitations: [Not implemented]
+    summary: A read-only impact report resolves Git diffs, canonical capability/documentation links and transitive tracked Python imports at exact base/head revisions.
+    limitations: [Static Python imports under runtime and tools only, No dynamic imports or runtime wiring, Capability dependencies limited to explicit Capability Genome edges, Analysis completeness remains PARTIAL]
   - id: YEE-CAP-010
     name: Evidence-aware Knowledge Ingestion
     capability: Source capture, extraction, rights/provenance, classification and reviewed candidate staging.
