@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependency
-        run: python -m pip install --disable-pip-version-check "pytest>=9,<10"
+        run: python -m pip install --disable-pip-version-check "pytest>=9,<10" "jsonschema>=4.22,<5"
       - name: Run focused tests
         run: python -m pytest -q tests/test_internet_resource_acquisition.py
       - name: Validate manifest and print metadata-only plan
