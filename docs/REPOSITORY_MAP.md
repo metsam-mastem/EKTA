@@ -332,6 +332,7 @@ The initial coordinator does not execute models, adapters, external processes or
 - `apps/duality-observatory/index.html` — offline-capable static web UI with locally rendered QR canvases, knowledge tree and comparison view.
 - `assets/duality-observatory/duality-map.svg` — authored conceptual vector diagram.
 - `data/duality/duality.json` — canonical messages, QR matrices, tree nodes, comparison dimensions and safeguards.
+- `data/duality/taxonomy-crosswalk.json` — curated links to existing EKTA taxonomy IDs; no parallel concept registry.
 - `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
 
 The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
