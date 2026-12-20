@@ -1,6 +1,6 @@
 # EKTA Change Ledger Protocol
 
-**Protocol ID:** `EKTA-PROT-LEDGER-0001`
+**Protocol ID:** EKTA-PROT-LEDGER-0001
 
 ## 1. Objective
 
