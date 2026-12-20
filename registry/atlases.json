@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -240,6 +240,36 @@
         "docs/ANDROID_FORGE/README.md"
       ],
       "notes": "Gradle build execution and packaging adapters are explicitly staged."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000009",
+      "name": "EKTA Software Intelligence Atlas",
+      "short_name": "ESIA",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Source-backed discovery, classification, comparison, composition and commercial assessment of software products and open-source projects, including governed design of proposed software concepts.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SOFTWARE_INTELLIGENCE_ATLAS",
+      "entry_document": "docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md",
+        "data/software-catalog.json",
+        "schemas/software-record.schema.json",
+        "tools/validate_software_atlas.py",
+        "tests/test_software_atlas.py"
+      ],
+      "notes": "Initial catalog contains 26 curated identity records. Structural validation is provided; upstream license, release, feature and runtime verification remain item-level follow-up work. Discovery UI and scheduled monitoring are not implemented."
     }
   ]
 }
