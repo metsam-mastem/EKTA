@@ -46,7 +46,7 @@ def validate_body(body: Any) -> list[str]:
             errors.append(f"identity: missing '{key}'")
     if "id" in identity and (not isinstance(identity["id"], str) or not BODY_ID.fullmatch(identity["id"])):
         errors.append("identity.id: invalid stable identifier")
-    if "kind" in identity and identity["kind"] not in BODY_KINDS:
+    if "kind" in identity and (not isinstance(identity["kind"], str) or identity["kind"] not in BODY_KINDS):
         errors.append("identity.kind: unsupported body kind")
 
     if not isinstance(body["mission"], str) or not body["mission"].strip():
@@ -88,7 +88,7 @@ def validate_body(body: Any) -> list[str]:
             errors.append(f"{prefix}.id: duplicate organ identifier '{organ_id}'")
         else:
             organ_ids.add(organ_id)
-        if organ.get("status") not in ORGAN_STATUSES:
+        if not isinstance(organ.get("status"), str) or organ.get("status") not in ORGAN_STATUSES:
             errors.append(f"{prefix}.status: unsupported status")
 
     connections = body["connections"]
@@ -111,16 +111,16 @@ def validate_body(body: Any) -> list[str]:
             connection_ids.add(cid)
         for endpoint in ("from", "to"):
             value = connection.get(endpoint)
-            if value not in organ_ids:
+            if not isinstance(value, str) or value not in organ_ids:
                 errors.append(f"{prefix}.{endpoint}: unknown organ '{value}'")
-        if "compatibility" in connection and connection["compatibility"] not in COMPATIBILITY:
+        if "compatibility" in connection and (not isinstance(connection["compatibility"], str) or connection["compatibility"] not in COMPATIBILITY):
             errors.append(f"{prefix}.compatibility: unsupported compatibility state")
 
     lifecycle = body["lifecycle"]
     if not isinstance(lifecycle, dict):
         errors.append("lifecycle: expected an object")
         lifecycle = {}
-    if lifecycle.get("stage") not in LIFECYCLE_STAGES:
+    if not isinstance(lifecycle.get("stage"), str) or lifecycle.get("stage") not in LIFECYCLE_STAGES:
         errors.append("lifecycle.stage: unsupported lifecycle stage")
     if not isinstance(lifecycle.get("change_policy"), str) or not lifecycle["change_policy"].strip():
         errors.append("lifecycle.change_policy: expected a non-empty string")
