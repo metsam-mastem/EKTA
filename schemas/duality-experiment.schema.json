@@ -4,7 +4,6 @@
   "title": "EKTA Duality Observatory Experiment",
   "type": "object",
   "required": [
-    "experiment_id",
     "protocol_version",
     "status",
     "source_revision",
@@ -19,10 +18,6 @@
     "limitations"
   ],
   "properties": {
-    "experiment_id": {
-      "type": "string",
-      "pattern": "^EKTA-DUAL-EXP-\\d{6}$"
-    },
     "protocol_version": {
       "type": "string",
       "minLength": 1
@@ -149,5 +144,6 @@
       }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Experiment records should receive a registered EKTA identifier when promoted from this template; the template itself intentionally has no identifier."
 }
