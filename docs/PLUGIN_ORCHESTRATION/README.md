@@ -82,7 +82,7 @@ No arbitrary dynamic imports from manifest values. No plugin code executes merel
 
 ## 9. Current implementation boundary
 
-Implemented in this slice: declarative plugin registry format; registry validation and safe loading; workflow DAG validation and deterministic parallel-wave planning; capability and plugin status checks; read-only runtime API for registry and plan preview.
+Implemented in this slice: declarative plugin registry format; registry validation and safe loading; workflow DAG validation and deterministic parallel-wave planning; capability and plugin status checks; read-only runtime API for registry and plan preview; deterministic static plugin registry evaluation (schema, policy, dependency and schema-path checks). The evaluator does not execute plugins or verify external evidence.
 
 Not implemented / not enabled: arbitrary third-party plugin installation or code loading; persistent distributed queue or event bus; container sandbox and remote workers; real Altium/Proteus/Arduino/Raspberry Pi adapter execution; device flashing, GPIO actuation, energizing or physical measurement; signature verification and full software bill of materials.
 
@@ -107,6 +107,21 @@ Future endpoints for jobs, approvals, events and evidence require separate secur
 ## 12. Relationship to existing orchestration
 
 Do not replace orchestration/WORKSTREAMS.yml, existing PR governance, or the current EKTA Studio adapter contract. This plugin control plane references and extends those systems through explicit versioned contracts.
+
+## 14. JARYAN Plugin Autopilot expansion
+
+The selected capability families are now mapped into the existing control plane without creating a parallel registry:
+
+- [JARYAN Autopilot architecture](JARYAN_AUTOPILOT_ARCHITECTURE.md)
+- [Capability catalog](JARYAN_CAPABILITY_CATALOG.yml)
+- [Integration matrix](INTEGRATION_MATRIX.md)
+- [Adapter contract](ADAPTER_CONTRACT.md)
+- [Execution roadmap](EXECUTION_ROADMAP.md)
+- [Plugin Registry Evaluator](PLUGIN_EVALUATOR.md)
+
+The catalog records installed skills and capability families as `skill_guidance` / `manual_handoff` until a real adapter is implemented and validated. It does not claim that a skill name is an executable API. Execution remains deny-by-default and requires the canonical manifest/workflow schemas, adapter health, exact version pinning, and an external policy grant.
+
+The initial Termux Bridge hardening work is tracked in the separate implementation branch. The bridge is a restricted filesystem adapter, not an unrestricted phone shell.
 
 ## 13. Machine-readable workflow contract
 
