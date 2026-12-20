@@ -350,3 +350,9 @@ The right strategy is to make the system useful at small scale first, while ensu
 - [Integration and dependency register](../audits/EKTA_INTEGRATION_AND_DEPENDENCY_REGISTER_2026-12-20.md)
 - [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits)
 - [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+
+
+## Companion documents
+
+- [Source directory and unknown-skill learning queue](SOURCE_DIRECTORY_AND_LEARNING.md)
+- [Brain, graph, memory and database crosswalk](MEMORY_GRAPH_AND_BRAIN.md)
