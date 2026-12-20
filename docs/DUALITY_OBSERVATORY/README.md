@@ -92,7 +92,7 @@ python tools/duality_experiment.py --width 32 --height 32 --seed 1 --noise 0.15 
 The runner reports binary-symbol Shannon entropy, vertical-reflection pair agreement and observed changed-cell fraction. Repeated runs with identical dimensions, seeds and noise produce identical measurements; timestamps differ. Run its tests with:
 
 ```bash
-python -m unittest tests.test_duality_experiment
+python -m unittest discover -s tests -p 'test_duality_experiment.py'
 ```
 
 The generated artifact digest identifies the deterministic baseline grid. Preserve the output JSON alongside the exact source revision and environment when archiving a run. Metrics describe the generated grid only and are not proxies for moral, semantic or scientific value.
