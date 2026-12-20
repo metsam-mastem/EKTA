@@ -3,12 +3,15 @@
 import json
 import re
 from pathlib import Path
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/duality/duality.json"
 APP = ROOT / "apps/duality-observatory/index.html"
 CROSSWALK = ROOT / "data/duality/taxonomy-crosswalk.json"
 CONCEPTS = ROOT / "encyclopedia/concepts"
+EXPERIMENT_SCHEMA = ROOT / "schemas/duality-experiment.schema.json"
+EXPERIMENT_TEMPLATE = ROOT / "data/duality/experiment-template.json"
 
 def validate():
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -60,6 +63,13 @@ def validate():
         for concept_id in binding.get("concept_ids", []):
             assert concept_id in concept_files, f'unknown canonical concept ID {concept_id}'
     assert data["safeguards"]
+    experiment_schema = json.loads(EXPERIMENT_SCHEMA.read_text(encoding="utf-8"))
+    experiment_template = json.loads(EXPERIMENT_TEMPLATE.read_text(encoding="utf-8"))
+    errors = sorted(Draft202012Validator(experiment_schema).iter_errors(experiment_template),
+                    key=lambda error: list(error.path))
+    assert not errors, "invalid experiment template: " + "; ".join(
+        f'{"/".join(map(str, error.path))}: {error.message}' for error in errors
+    )
     return f'OK: {len(ids)} QR records, {len(tree)} tree nodes, {len(data["comparison"])} comparison dimensions'
 
 if __name__ == "__main__":
