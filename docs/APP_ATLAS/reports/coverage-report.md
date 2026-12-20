@@ -10,6 +10,7 @@
 |---|---:|---|
 | Original screenshot assets | 4 | Full-resolution JPEGs extracted from the user ZIP |
 | Candidate observations | 832 | Visible-label candidates; not unique verified applications |
+| Candidate labels CSV | 832 rows | Human-readable export sorted by inferred alphabetical sequence |
 | Candidate icon slots | 924 | Coordinate-projection candidates; require visual confirmation |
 | Reconciliation difference | 92 | Candidate slots minus label observations; not a certified missing-app count |
 | Screenshot 1 observations | 172 | Supplied file order 1; inferred alphabetical position 4 |
