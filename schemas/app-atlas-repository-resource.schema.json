@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/app-atlas-repository-resource.schema.json",
+  "title": "EKTA Application Atlas Repository Resource",
+  "type": "object",
+  "required": [
+    "resource_id",
+    "application_id",
+    "name",
+    "url",
+    "host",
+    "resource_type",
+    "role",
+    "ownership",
+    "evidence_ids",
+    "last_reviewed"
+  ],
+  "properties": {
+    "resource_id": {
+      "type": "string",
+      "pattern": "^EAA-REPO-[0-9]{6}$"
+    },
+    "application_id": {
+      "type": "string",
+      "pattern": "^EAA-APP-[0-9]{6}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "host": {
+      "type": "string"
+    },
+    "resource_type": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "ownership": {
+      "type": "string"
+    },
+    "license_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "additionalProperties": false
+}
