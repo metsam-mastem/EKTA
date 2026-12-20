@@ -23,6 +23,10 @@ jobs:
       - name: Validate manifest policy
         run: python tools/validate_design_manifest.py
       - name: Validate downloader syntax
-        run: python -m py_compile tools/design_resources.py
+        run: python -m py_compile tools/design_resources.py tools/contextual_style_resolver.py tools/validate_design_manifest.py tools/resource_launch.py
+      - name: Run contextual style resolver tests
+        run: python -m unittest discover -s tests -p "test_contextual_style*.py"
+      - name: Generate example style profile
+        run: python tools/contextual_style_resolver.py --output build/style-profile.json
       - name: Preview eligible downloads
         run: python tools/design_resources.py --dry-run
