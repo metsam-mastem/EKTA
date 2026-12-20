@@ -1370,3 +1370,18 @@ The additive FontLab implementation and operating contract are in [projects/font
 ## EKTA Git Ecosystem
 
 The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
+
+## SOMA — System Body Engineering
+
+**از قطعات پراکنده به پیکره‌های منسجم و محصولات قابل تحویل.** [SOMA](docs/SOMA/README.md) روش و پلتفرم پیشنهادی مهندسی پیکره سیستم است: هویت، مرز، قانون اساسی، اندام‌ها، قراردادها، سازگاری، شواهد، تکامل و تولید محصول. این لایه به‌صورت افزایشی از اطلس‌ها و رجیستری‌های موجود EKTA استفاده می‌کند و آن‌ها را تکثیر نمی‌کند.
+
+- [اطلس مادر SOMA](docs/SOMA/README.md)
+- [مهندسی پیکره سیستم](docs/SOMA/SYSTEM_BODY_ENGINEERING.md)
+- [روش توسعه پیکره‌محور](docs/SOMA/DEVELOPMENT_METHOD.md)
+- [روایت مهندسی واقعی: تصفیه‌خانه فاضلاب](docs/SOMA/REAL_WORLD_SYSTEM_BODY_NARRATIVE.md)
+- [OMNILANG و کارخانه محصول](docs/SOMA/OMNILANG_PRODUCT_FACTORY.md)
+- [دفتر کشفیات و ارزیابی انتقادی](docs/SOMA/DISCOVERY_REGISTER.md)
+- [Schema ژنوم پیکره](schemas/system-body.schema.json) · [اعتبارسنج اولیه](tools/system_body_validate.py) · [نمونه](examples/system-bodies/knowledge-file-system/body.json)
+- [آرشیو مکالمه ۲۰۲۶-۱۲-۲۰](docs/CONVERSATION_ARCHIVE/2026-12-20-OMNILANG-SOMA.md)
+
+**وضعیت:** اطلس و قرارداد اولیه ثبت شده‌اند؛ اعتبارسنج ساختاری و تست‌های مرجع اضافه شده‌اند. این موارد به‌تنهایی اثبات‌کننده سازگاری معنایی، اجرای چندزبانه، آمادگی تولید یا تجاری‌بودن نیستند.
