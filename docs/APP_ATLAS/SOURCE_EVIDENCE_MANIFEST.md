@@ -20,3 +20,16 @@ Generated during EKTA APP ATLAS intake on 2026-12-20. SHA-256 values were comput
 - `docs/APP_ATLAS/assets/source/screen_4.jpg`
 
 The four screenshots total approximately 15.4 MiB; the ZIP is approximately 16 MiB. Prefer Git LFS or a GitHub Release asset for the archive if repository policy permits, and keep only hashes and provenance metadata in ordinary Git if that is the established storage policy.
+
+## Reconciliation note — 2026-12-20
+
+The original SHA-256 values were independently recomputed from the active extracted files and match the values above. Exact byte sizes are:
+- ZIP: 15,827,230 bytes.
+- screen_1.jpg: 3,159,793 bytes.
+- screen_2.jpg: 4,226,070 bytes.
+- screen_3.jpg: 4,215,078 bytes.
+- screen_4.jpg: 4,230,667 bytes.
+
+A segmented OCR/visual review identified an important sequence detail: although the supplied filenames are numbered 1–4, the alphabetical reading progression is likely 4 → 3 → 2 → 1 (A–C → C–L → L–R → R–Z/numeric). Keep both order fields. The original source filenames and checksums remain unchanged.
+
+**Binary upload status remains pending.** No GitHub path is to be described as containing these source bytes until a raw download is fetched and its SHA-256 matches this manifest.
