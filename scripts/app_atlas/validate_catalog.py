@@ -47,6 +47,7 @@ def main():
     apps=read_jsonl(a.atlas/"catalog/applications.jsonl")
     evidence=read_jsonl(a.atlas/"catalog/evidence.jsonl")
     resources=read_jsonl(a.atlas/"catalog/repository-resources.jsonl")
+    slots=read_jsonl(a.atlas/"catalog/icon-slots.jsonl")
     categories=read_json(a.atlas/"catalog/categories.json")
     errors=[]
     datasets=[
@@ -54,6 +55,7 @@ def main():
         (apps,a.schemas/"app-atlas-record.schema.json","applications"),
         (evidence,a.schemas/"app-atlas-evidence.schema.json","evidence"),
         (resources,a.schemas/"app-atlas-repository-resource.schema.json","resources"),
+        (slots,a.schemas/"app-atlas-icon-slot.schema.json","icon_slots"),
     ]
     for rows,path,label in datasets:
         errors += validate_rows(rows,read_json(path),label)
@@ -61,6 +63,7 @@ def main():
     errors += unique(apps,"id","applications")
     errors += unique(evidence,"evidence_id","evidence")
     errors += unique(resources,"resource_id","resources")
+    errors += unique(slots,"slot_id","icon_slots")
     app_ids={x["id"] for x in apps}
     obs_ids={x["observation_id"] for x in obs}
     evidence_ids={x["evidence_id"] for x in evidence}
@@ -72,6 +75,10 @@ def main():
             if eid not in evidence_ids: errors.append(f"{app['id']}: missing evidence {eid}")
         for cid in app.get("categories",[]):
             if cid not in category_ids: errors.append(f"{app['id']}: unknown category {cid}")
+    for slot in slots:
+        linked=slot.get("matched_observation_id")
+        if linked and linked not in obs_ids:
+            errors.append(f"{slot['slot_id']}: missing observation {linked}")
     for ev in evidence:
         if ev["application_id"] not in app_ids: errors.append(f"{ev['evidence_id']}: missing application {ev['application_id']}")
     for res in resources:
@@ -82,7 +89,7 @@ def main():
         print("\n".join(errors),file=sys.stderr)
         print(f"FAILED: {len(errors)} validation error(s)")
         return 1
-    print(f"PASS: {len(obs)} observations, {len(apps)} application identities, {len(evidence)} evidence records, {len(resources)} repository resources, {len(categories)} categories.")
+    print(f"PASS: {len(obs)} observations, {len(slots)} icon slots, {len(apps)} application identities, {len(evidence)} evidence records, {len(resources)} repository resources, {len(categories)} categories.")
     return 0
 if __name__=="__main__":
     raise SystemExit(main())
