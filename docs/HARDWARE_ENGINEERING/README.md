@@ -212,6 +212,11 @@ The EDPA bus/interconnect workstream provides the system-bus model and detailed 
 The AI Computational Storage workstream is maintained in [AI Computational Storage (AICS)](AI_COMPUTATIONAL_STORAGE/README.md). It defines a modular CSP-first architecture, system requirements, BOM profiles, implementation WBS, source register and verification plan. Its status is PROPOSED/RESEARCHED; no hardware implementation or benchmark is claimed.
 
 
+## EPF-01 — Pin Intelligence Development Unit
+
+The additive [EKTA PIN INTELLIGENCE / EPF-01](PIN_INTELLIGENCE/README.md) workstream defines a dual-controller RP2040 + AVR low-voltage test fixture, evidence-aware pin profiles, EPCP command contract, recycled-first BOM, wiring proposal, firmware starters and local host service. Its source code is prototype-only; firmware compilation, physical assembly, electrical safety validation and hardware tests remain NOT RUN. USB 3.x and USB-C Power Delivery are separate future modules and are not capabilities of the RP2040 GPIO/USB Full-Speed prototype.
+
+
 ## HES Specialist Operations — Architect, Worker and Skills
 
 The specialist role and execution boundaries are defined in:
