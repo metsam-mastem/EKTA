@@ -93,6 +93,26 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             self.assertIn("EKTA-ATL-000001", report["declared_ids"])
             self.assertNotIn("EKTA-ATL-000001", report["unresolved_references"])
 
+    def test_protocol_id_in_backtick_metadata_is_a_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "protocol.md").write_text(
+                "**Protocol ID:** `EKTA-PROT-AGENT-0001`  \n", encoding="utf-8"
+            )
+            report = MODULE.scan_repository(root, ["protocol.md"])
+            self.assertIn("EKTA-PROT-AGENT-0001", report["declared_ids"])
+            self.assertNotIn("EKTA-PROT-AGENT-0001", report["unresolved_references"])
+
+    def test_registry_id_is_a_canonical_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "registry" / "asset-intelligence" / "registry.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"registry_id":"EKTA-REG-EAIR-0001"}', encoding="utf-8")
+            report = MODULE.scan_repository(root, ["registry/asset-intelligence/registry.json"])
+            self.assertIn("EKTA-REG-EAIR-0001", report["declared_ids"])
+            self.assertNotIn("EKTA-REG-EAIR-0001", report["unresolved_references"])
+
     def test_manifest_id_is_a_declaration(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

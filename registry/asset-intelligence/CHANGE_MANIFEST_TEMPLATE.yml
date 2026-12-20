@@ -1,0 +1,32 @@
+manifest_version: "1.0.0"
+task_id: "TASK-YYYYMMDD-001"
+created_at: "YYYY-MM-DDTHH:MM:SSZ"
+actor:
+  actor_type: "ai_model"
+  display_name: "Agent display name"
+  model: "model identifier or UNKNOWN"
+  provider: "provider or UNKNOWN"
+  agent_version: null
+  toolchain: []
+  session_or_run_id: null
+intent: "Describe the requested task and expected outcome."
+change_scope:
+  - "repository-relative/path"
+operations:
+  - operation: "modify"
+    path: "repository-relative/path"
+    summary: "Describe the actual change."
+    asset_ids: []
+decisions: []
+alternatives_rejected: []
+verification:
+  status: "NOT_RUN"
+  commands: []
+  results: []
+  evidence_refs: []
+security_and_privacy: []
+limitations:
+  - "List unverified claims and capture limitations."
+follow_up: []
+commit_sha: null
+pull_request: null
