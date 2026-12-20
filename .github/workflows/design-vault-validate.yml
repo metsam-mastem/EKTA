@@ -1,0 +1,28 @@
+name: Validate EKTA design resource vault
+on:
+  push:
+    paths:
+      - "resources/design/**"
+      - "tools/design_resources.py"
+      - "tools/validate_design_manifest.py"
+      - ".github/workflows/design-vault-validate.yml"
+  pull_request:
+    paths:
+      - "resources/design/**"
+      - "tools/design_resources.py"
+      - "tools/validate_design_manifest.py"
+      - ".github/workflows/design-vault-validate.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest policy
+        run: python tools/validate_design_manifest.py
+      - name: Validate downloader syntax
+        run: python -m py_compile tools/design_resources.py
+      - name: Preview eligible downloads
+        run: python tools/design_resources.py --dry-run
