@@ -73,6 +73,8 @@ The current GitHub connector can write UTF-8 text files and Git objects, but the
 
 ## 6. Verification after upload
 
+Run `python -m pip install pillow` and `python scripts/app_atlas/verify_source_assets.py --source-dir docs/APP_ATLAS/assets/source`. The verifier checks the ZIP and four JPEG SHA-256 values, byte sizes, dimensions, archive CRC and member-to-extracted-image order.
+
 For every asset:
 - compare file size;
 - compare SHA-256;
