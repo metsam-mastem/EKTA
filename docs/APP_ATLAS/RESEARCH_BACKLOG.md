@@ -22,7 +22,7 @@
 
 ## Phase 2 — Identity resolution
 For each observation:
-- [ ] Verify official app name and publisher (four seed records started: Termux, UserLAnd, Acode, OpenCode).
+- [ ] Verify official app name and publisher (seven seed records started: Termux, UserLAnd, Acode, OpenCode, F-Droid, Spck Editor, Pydroid 3).
 - [ ] Capture Android package ID and official store URL.
 - [ ] Confirm icon and label match.
 - [ ] Resolve aliases, clones, variants and duplicate candidates.
