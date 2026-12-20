@@ -74,6 +74,13 @@ def main():
     a=ap.parse_args()
     m=json.loads(pathlib.Path(a.manifest).read_text(encoding="utf-8"))
     topics={t["id"]:t["max_assets"] for t in m["topics"]}
+    style_ids={x["id"] for x in m["styles"]}
+    style_counts={k:0 for k in style_ids}
+    for x in m["assets"]:
+        if x.get("style") not in style_ids: raise SystemExit(f"Unknown style id on {x.get('id')}: {x.get('style')}")
+        if x.get("download_status") != "excluded": style_counts[x["style"]]+=1
+    bad_styles={k:v for k,v in style_counts.items() if v != m["download_limits"]["assets_per_style"]}
+    if bad_styles: raise SystemExit(f"Expected exactly {m['download_limits']['assets_per_style']} assets per style: {bad_styles}")
     counts={}
     for x in m["assets"]:
         if x.get("download_status")=="excluded": continue
