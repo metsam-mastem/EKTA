@@ -190,6 +190,16 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             self.assertEqual(report["duplicate_declarations"], {})
             self.assertEqual(report["unresolved_references"], {})
 
+    def test_asset_intelligence_registry_id_is_a_canonical_declaration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "registry" / "asset-intelligence" / "registry.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"registry_id":"EKTA-REG-EAIR-0001"}', encoding="utf-8")
+            report = MODULE.scan_repository(root, ["registry/asset-intelligence/registry.json"])
+            self.assertIn("EKTA-REG-EAIR-0001", report["declared_ids"])
+            self.assertNotIn("EKTA-REG-EAIR-0001", report["unresolved_references"])
+
 
 if __name__ == "__main__":
     unittest.main()
