@@ -21,7 +21,7 @@ jobs:
         run: python -m py_compile tools/design_resources.py tools/office_resources.py tools/resource_launch.py
       - name: Run Office and Design layers concurrently
         run: |
-          python tools/resource_launch.py --root build/resource-launch
+          python tools/resource_launch.py --root build/resource-launch --max-mb "${{ inputs.max_archive_mb }}"
       - name: Upload measured bundle and reports
         uses: actions/upload-artifact@v4
         with:
