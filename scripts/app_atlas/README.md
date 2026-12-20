@@ -12,3 +12,16 @@ python scripts/app_atlas/validate_catalog.py
 ```
 
 The validator checks JSON Schema conformance, unique IDs and cross-references between observations, applications, evidence and repository resources. It does not replace visual review, source verification or link checking.
+
+## Detect icon slot candidates
+
+Requires Pillow and NumPy:
+
+```bash
+python -m pip install pillow numpy
+python scripts/app_atlas/detect_icon_slots.py \
+  --source-dir docs/APP_ATLAS/assets/source \
+  --output-dir docs/APP_ATLAS
+```
+
+The detector writes a candidate slot JSONL, a row-count report and image crops. It is a heuristic visual indexing aid, not OCR or app identity resolution. Review every generated crop before matching it to an application.
