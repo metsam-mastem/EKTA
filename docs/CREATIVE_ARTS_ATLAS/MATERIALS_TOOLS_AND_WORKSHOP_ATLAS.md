@@ -93,3 +93,10 @@ Identity; function; operating principle; capability; work envelope; accuracy; re
 
 ### Workshop process record
 Inputs; outputs; equipment; sequence; parameters; inspection; process capability; operator; risk controls; waste; cost/time; deviations; acceptance; maintenance.
+
+
+## Recovered Transformer Copper Wire — Cross-Domain Practice
+
+Copper winding wire recovered from transformers may be considered as a reclaimed material for wire-form sculpture, geometric construction, kinetic/light-responsive objects and educational displays. Material identity, insulation type, surface condition and provenance must be recorded before use. Decorative use does not imply electrical suitability.
+
+For electrical characterization, magnetics, transformer disassembly and reuse restrictions, defer to the HES [Transformer Copper Winding Recovery and Reuse](../HARDWARE_ENGINEERING/TRANSFORMER_MATERIAL_RECOVERY.md) guide. CAEA owns the artistic context and practice record; HES owns electrical engineering and safety boundaries. The initial guide is PROPOSED and physical validation is NOT RUN.

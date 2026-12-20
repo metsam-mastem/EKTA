@@ -18,6 +18,24 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(plugins["arduino.cli.adapter"]["status"], "research_only")
         self.assertGreaterEqual(len(plugins), 6)
 
+    def test_jaryan_capability_families_are_registered_without_execution_grants(self):
+        import yaml
+
+        plugins = PluginRegistry(ROOT).load()
+        catalog = yaml.safe_load(
+            (ROOT / "docs" / "PLUGIN_ORCHESTRATION" / "JARYAN_CAPABILITY_CATALOG.yml").read_text(encoding="utf-8")
+        )
+        families = catalog["capability_families"]
+        self.assertEqual(len(families), 10)
+        for family in families:
+            plugin_id = family["id"]
+            self.assertIn(plugin_id, plugins)
+            manifest = plugins[plugin_id]
+            self.assertEqual(manifest["status"], "research_only")
+            self.assertEqual(manifest["execution_mode"], "manual_handoff")
+            self.assertEqual(manifest["permissions"], [])
+            self.assertEqual(set(manifest["capabilities"]), set(family["capabilities"]))
+
     def test_planner_creates_deterministic_parallel_waves(self):
         planner = WorkflowPlanner({
             "reader": {"status": "available", "capabilities": ["INSPECT"]},
