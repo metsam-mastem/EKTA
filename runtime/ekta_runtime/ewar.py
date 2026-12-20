@@ -154,7 +154,7 @@ def list_capabilities() -> dict[str, Any]:
 
 def invoke_operation(operation_id: str, arguments: dict[str, Any] | None = None) -> dict[str, Any]:
     """Invoke one explicitly allowlisted, read-only inspection operation."""
-    args = arguments or {}
+    args = {} if arguments is None else arguments
     if not isinstance(args, dict) or args:
         raise EWAInvocationError("This operation accepts no arguments")
     if operation_id == "runtime.python.doctor":
