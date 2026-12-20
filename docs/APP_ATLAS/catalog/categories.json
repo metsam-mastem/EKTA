@@ -148,5 +148,10 @@
     "id": "EAA-CAT-UNRESOLVED",
     "label": "Unresolved or uncategorized observations",
     "description": "Unresolved or uncategorized observations; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-LOCAL-EXECUTION",
+    "label": "Local execution environments",
+    "description": "Tools that run shells, runtimes, commands or workloads locally on a device."
   }
 ]
