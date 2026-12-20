@@ -194,3 +194,7 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Materials, Tools and Workshop Atlas](MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md) — material families, equipment, workshop zoning, capability and traceability.
 - [Creative Systems Patterns](CREATIVE_SYSTEMS_PATTERNS.md) — rule-based, generative, feedback, agent-based, networked, participatory, data-driven and responsive systems.
 - [Arts Learning and Curriculum Architecture](ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md) — learning dimensions, curriculum layers, assessment and accessibility.
+
+## Antenna Art & Electromagnetic Sculpture
+
+- [Antenna Art & Electromagnetic Sculpture](ANTENNA_ART_AND_ELECTROMAGNETIC_SCULPTURE.md) — antenna geometry as artistic form, RF requirements, reclaimed materials, interactive signal visualization, prototype classes, verification and safety boundaries.
