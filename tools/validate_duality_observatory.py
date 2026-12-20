@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/duality/duality.json"
 APP = ROOT / "apps/duality-observatory/index.html"
+CROSSWALK = ROOT / "data/duality/taxonomy-crosswalk.json"
+CONCEPTS = ROOT / "encyclopedia/concepts"
 
 def validate():
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -40,6 +42,23 @@ def validate():
         if node["parent"] is not None:
             assert node["parent"] in known, f'unknown parent for {node["id"]}'
     assert len(data["comparison"]) >= 3
+    for node in tree:
+        for child_id in node.get("children", []):
+            assert child_id in known, f'unknown child {child_id} under {node["id"]}'
+            child = next(item for item in tree if item["id"] == child_id)
+            assert child.get("parent") == node["id"], f'parent/child mismatch for {child_id}'
+    crosswalk = json.loads(CROSSWALK.read_text(encoding="utf-8"))
+    crosswalk_nodes = {item["tree_node_id"] for item in crosswalk["branches"]}
+    assert crosswalk_nodes <= known, "crosswalk references unknown tree nodes"
+    concept_files = {path.stem.split("-", 3)[0] + "-" + path.stem.split("-", 3)[1] + "-" + path.stem.split("-", 3)[2]
+                     for path in CONCEPTS.glob("EKTA-CON-*.md")}
+    bindings = crosswalk.get("concept_bindings", [])
+    binding_nodes = [item["tree_node_id"] for item in bindings]
+    assert len(binding_nodes) == len(set(binding_nodes)), "duplicate concept binding node"
+    for binding in bindings:
+        assert binding["tree_node_id"] in known, f'unknown bound tree node {binding["tree_node_id"]}'
+        for concept_id in binding.get("concept_ids", []):
+            assert concept_id in concept_files, f'unknown canonical concept ID {concept_id}'
     assert data["safeguards"]
     return f'OK: {len(ids)} QR records, {len(tree)} tree nodes, {len(data["comparison"])} comparison dimensions'
 
