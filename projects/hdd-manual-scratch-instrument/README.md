@@ -46,6 +46,7 @@ Convert the manual back-and-forth movement of an HDD actuator arm into DJ-style 
 - [Bill of materials and assembly](BUILD.md)
 - [Firmware and host audio mapping](FIRMWARE.md)
 - [Verification plan and evidence log](TEST_PLAN.md)
+- [Pinout and wiring reference](PINOUTS.md)
 - [Research references](REFERENCES.md)
 
 ## Acceptance criteria
