@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate EKTA APP ATLAS JSONL records, schemas and cross-references."""
+"""Validate EKTA APP ATLAS JSONL records, schemas, categories and cross-references."""
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
@@ -47,12 +47,15 @@ def main():
     apps=read_jsonl(a.atlas/"catalog/applications.jsonl")
     evidence=read_jsonl(a.atlas/"catalog/evidence.jsonl")
     resources=read_jsonl(a.atlas/"catalog/repository-resources.jsonl")
+    categories=read_json(a.atlas/"catalog/categories.json")
     errors=[]
-    for rows,path,label in [
+    datasets=[
         (obs,a.schemas/"app-atlas-observation.schema.json","observations"),
         (apps,a.schemas/"app-atlas-record.schema.json","applications"),
         (evidence,a.schemas/"app-atlas-evidence.schema.json","evidence"),
-    ]:
+        (resources,a.schemas/"app-atlas-repository-resource.schema.json","resources"),
+    ]
+    for rows,path,label in datasets:
         errors += validate_rows(rows,read_json(path),label)
     errors += unique(obs,"observation_id","observations")
     errors += unique(apps,"id","applications")
@@ -61,11 +64,14 @@ def main():
     app_ids={x["id"] for x in apps}
     obs_ids={x["observation_id"] for x in obs}
     evidence_ids={x["evidence_id"] for x in evidence}
+    category_ids={x["id"] for x in categories}
     for app in apps:
         for oid in app.get("observation_ids",[]):
             if oid not in obs_ids: errors.append(f"{app['id']}: missing observation {oid}")
         for eid in app.get("evidence_ids",[]):
             if eid not in evidence_ids: errors.append(f"{app['id']}: missing evidence {eid}")
+        for cid in app.get("categories",[]):
+            if cid not in category_ids: errors.append(f"{app['id']}: unknown category {cid}")
     for ev in evidence:
         if ev["application_id"] not in app_ids: errors.append(f"{ev['evidence_id']}: missing application {ev['application_id']}")
     for res in resources:
@@ -76,7 +82,7 @@ def main():
         print("\n".join(errors),file=sys.stderr)
         print(f"FAILED: {len(errors)} validation error(s)")
         return 1
-    print(f"PASS: {len(obs)} observations, {len(apps)} application identities, {len(evidence)} evidence records, {len(resources)} repository resources.")
+    print(f"PASS: {len(obs)} observations, {len(apps)} application identities, {len(evidence)} evidence records, {len(resources)} repository resources, {len(categories)} categories.")
     return 0
 if __name__=="__main__":
     raise SystemExit(main())
