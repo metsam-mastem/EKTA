@@ -1,0 +1,46 @@
+name: Internet Resource Acquisition Engine
+
+on:
+  pull_request:
+    paths:
+      - "tools/internet_resource_acquisition.py"
+      - "tests/test_internet_resource_acquisition.py"
+      - "integrations/internet-resource-acquisition/**"
+      - "schemas/internet-resource-acquisition-manifest.schema.json"
+      - ".github/workflows/internet-resource-acquisition.yml"
+  workflow_dispatch:
+    inputs:
+      download:
+        description: "Acquire the explicitly allowlisted resources in the committed manifest"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check "pytest>=9,<10"
+      - name: Run focused tests
+        run: python -m pytest -q tests/test_internet_resource_acquisition.py
+      - name: Validate manifest and print metadata-only plan
+        run: python tools/internet_resource_acquisition.py --plan
+      - name: Optional bounded acquisition
+        if: github.event_name == 'workflow_dispatch' && inputs.download
+        run: python tools/internet_resource_acquisition.py --download --output-dir build/internet-resource-acquisition
+      - name: Upload acquisition report
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.download
+        uses: actions/upload-artifact@v4
+        with:
+          name: iraoe-acquisition-report
+          path: build/internet-resource-acquisition/acquisition-report.json
+          if-no-files-found: ignore
+          retention-days: 7
