@@ -1,0 +1,231 @@
+{
+  "registry_id": "EKTA-DELIVERY-REGISTRY",
+  "schema_version": "1.0.0",
+  "status": "IMPLEMENTATION_CANDIDATE",
+  "lifecycle": [
+    "DISCOVERED",
+    "PLANNED",
+    "BUILT",
+    "PACKAGED",
+    "VERIFIED",
+    "PUBLISHED",
+    "INSTALLED",
+    "ACCEPTED",
+    "MAINTAINED",
+    "RETIRED"
+  ],
+  "artifact_classes": [
+    {
+      "id": "SOURCE",
+      "description": "Source trees, patches, repository snapshots"
+    },
+    {
+      "id": "BINARY",
+      "description": "Executables, libraries, firmware binaries"
+    },
+    {
+      "id": "APPLICATION",
+      "description": "Desktop, web, PWA and mobile applications"
+    },
+    {
+      "id": "RUNTIME",
+      "description": "Services, environments, containers and dependency bundles"
+    },
+    {
+      "id": "MODEL",
+      "description": "Weights, tokenizer, configuration and quantized model packages"
+    },
+    {
+      "id": "DATA",
+      "description": "Databases, datasets, graph and index snapshots"
+    },
+    {
+      "id": "KNOWLEDGE",
+      "description": "Documentation, atlases, schemas and ontologies"
+    },
+    {
+      "id": "MEDIA",
+      "description": "Images, audio, video, animation and editable project files"
+    },
+    {
+      "id": "HARDWARE",
+      "description": "BOM, CAD, PCB, firmware and verification dossiers"
+    },
+    {
+      "id": "SERVICE",
+      "description": "Deployment, integration, training and customer handover"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "source-portable",
+      "targets": [
+        "any"
+      ],
+      "requirements": [
+        "source_revision",
+        "manifest",
+        "sha256"
+      ]
+    },
+    {
+      "id": "developer",
+      "targets": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requirements": [
+        "source_revision",
+        "dependency_lock",
+        "test_instructions"
+      ]
+    },
+    {
+      "id": "runtime-online",
+      "targets": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requirements": [
+        "runtime_requirements",
+        "dependency_lock",
+        "launch_instructions"
+      ]
+    },
+    {
+      "id": "offline-cold-install",
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android"
+      ],
+      "requirements": [
+        "platform_profile",
+        "offline_dependencies",
+        "sha256",
+        "install_instructions",
+        "rollback_instructions",
+        "network_disabled_test"
+      ]
+    },
+    {
+      "id": "portable-usb",
+      "targets": [
+        "windows",
+        "linux"
+      ],
+      "requirements": [
+        "relative_paths",
+        "portable_launcher",
+        "integrity_verification",
+        "recovery_guide"
+      ]
+    },
+    {
+      "id": "container",
+      "targets": [
+        "linux",
+        "server"
+      ],
+      "requirements": [
+        "oci_digest",
+        "sbom",
+        "runtime_constraints"
+      ]
+    },
+    {
+      "id": "mobile-android",
+      "targets": [
+        "android-arm64"
+      ],
+      "requirements": [
+        "android_abi",
+        "api_level",
+        "permissions",
+        "device_test"
+      ]
+    },
+    {
+      "id": "model-local",
+      "targets": [
+        "cpu",
+        "cuda",
+        "rocm",
+        "metal",
+        "android"
+      ],
+      "requirements": [
+        "model_revision",
+        "runtime_compatibility",
+        "license_review",
+        "hardware_envelope"
+      ]
+    },
+    {
+      "id": "documentation",
+      "targets": [
+        "any"
+      ],
+      "requirements": [
+        "source_docs",
+        "version",
+        "rendered_output_optional"
+      ]
+    },
+    {
+      "id": "customer-handover",
+      "targets": [
+        "any"
+      ],
+      "requirements": [
+        "handover_guide",
+        "known_limits",
+        "acceptance_evidence",
+        "support_terms"
+      ]
+    }
+  ],
+  "publication_adapters": [
+    {
+      "id": "git",
+      "status": "AVAILABLE_FOR_SOURCE",
+      "notes": "Immutable commits/tags; not a binary distribution service."
+    },
+    {
+      "id": "github-release",
+      "status": "NOT_IMPLEMENTED",
+      "notes": "Durable versioned release assets; require immutable tag and checksums."
+    },
+    {
+      "id": "github-actions-artifact",
+      "status": "TEMPORARY_CI_ONLY",
+      "notes": "Use as staging; migrate before expiry."
+    },
+    {
+      "id": "oci-oras",
+      "status": "PROPOSED",
+      "notes": "Digest-addressed packages, SBOM and provenance attachments."
+    },
+    {
+      "id": "local-store",
+      "status": "PROPOSED",
+      "notes": "Content-addressed filesystem store with atomic import and restore test."
+    },
+    {
+      "id": "usb-export",
+      "status": "PROPOSED",
+      "notes": "Portable offline export with manifest, verifier and recovery instructions."
+    }
+  ],
+  "rules": {
+    "default_private_payloads_outside_git": true,
+    "require_immutable_source_revision": true,
+    "require_sha256_for_files": true,
+    "require_license_decision": true,
+    "no_automatic_execution_on_acquisition": true,
+    "no_claim_without_evidence": true
+  }
+}
