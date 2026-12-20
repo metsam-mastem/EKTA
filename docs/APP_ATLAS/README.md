@@ -16,7 +16,7 @@ Create an evidence-traceable inventory of the applications visible in the user's
 | APP-SRC-001 | `screen_1.jpg` | 1220 × 16285 | App names and icons visible |
 | APP-SRC-002 | `screen_2.jpg` | 1220 × 22114 | App names and icons visible; overlaps other captures |
 | APP-SRC-003 | `screen_3.jpg` | 1220 × 21942 | App names and icons visible; overlaps other captures |
-| APP-SRC-004 | `screen_4.jpg` | 1220 × 22051 | Mostly icon-only capture; labels are not reliably legible in current rendering |
+| APP-SRC-004 | `screen_4.jpg` | 1220 × 22051 | Mixed Persian/English labels in upper section; lower section still requires segmented OCR and visual review |
 
 Original image files remain the primary evidence. OCR is a discovery aid only and must not override visual verification. The ZIP archive and image files must be retained as source evidence with SHA-256 checksums when committed.
 
