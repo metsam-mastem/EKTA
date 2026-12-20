@@ -1,1 +1,11 @@
-{"appId":"org.ekta.repository","appName":"EKTA Repository","webDir":".","server":{"androidScheme":"https"},"android":{"allowMixedContent":false}}
+{
+  "appId": "org.ekta.repository",
+  "appName": "EKTA Repository",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
