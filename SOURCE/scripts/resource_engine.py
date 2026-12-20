@@ -185,7 +185,16 @@ def acquire(manifest, root, selected=None, rate_limit_bps=0):
         idx["resources"][rid] = {"sha256": digest, "bytes": size, "url": item["url"], "revision": item.get("revision"), "kind": item.get("kind", "file"), "category": item.get("category"), "license": item.get("license"), "license_review_note": item.get("license_review_note"), "acquired_at": now()}
         results.append({"id": rid, "status": status, "bytes": size, "sha256": digest})
         write_index(root, idx)
-    report = {"schema_version": VERSION, "generated_at": now(), "counts": {s: sum(x["status"] == s for x in results) for s in ("ACQUIRED", "CACHED", "BLOCKED_REVIEW_REQUIRED", "FAILED")}, "results": results}
+    report = {
+        "schema_version": VERSION,
+        "generated_at": now(),
+        "counts": {s: sum(x["status"] == s for x in results) for s in ("ACQUIRED", "CACHED", "BLOCKED_REVIEW_REQUIRED", "FAILED")},
+        "payload_bytes": {
+            "acquired": sum(x.get("bytes", 0) for x in results if x["status"] == "ACQUIRED"),
+            "reused_from_cache": sum(x.get("bytes", 0) for x in results if x["status"] == "CACHED"),
+        },
+        "results": results,
+    }
     (root / "reports").mkdir(parents=True, exist_ok=True)
     (root / "reports" / "last-acquisition.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
