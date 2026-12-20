@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ipaddress
+import uuid
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -12,6 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from .agent_factory import AgentFactoryError
 from .agent_inference import AgentInferenceService
 from .inference import InferenceError, LocalInferenceGateway
+from .local_inference_adapter import LocalInferenceAdapter
+from .model_gateway import ModelGateway, ModelGatewayError, ModelRequest
 
 
 class ChatMessage(BaseModel):
@@ -102,6 +105,46 @@ def create_inference_router(
             )
         except InferenceError as exc:
             raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+
+    @router.post("/api/v1/ai/platform/chat")
+    def platform_local_chat(payload: ChatRequest, request: Request) -> dict:
+        """Route local inference through the provider-neutral EKTA ModelGateway."""
+        _require_loopback(request)
+        local_adapter = LocalInferenceAdapter(
+            provider_id=payload.provider_id,
+            model_id=payload.model,
+            gateway=get_gateway(request),
+        )
+        model_gateway = ModelGateway([local_adapter], remote_access_enabled=False)
+        messages = tuple(item.model_dump() for item in payload.messages)
+        try:
+            get_gateway(request)._validate_chat(
+                payload.model, list(messages), payload.temperature, payload.max_tokens
+            )
+            result = model_gateway.complete(ModelRequest(
+                request_id=uuid.uuid4().hex,
+                messages=messages,
+                capability="text_generation",
+                locality="local_only",
+                provider_hint=payload.provider_id,
+                max_output_tokens=payload.max_tokens or 1024,
+                temperature=payload.temperature,
+            ))
+            return {
+                "request_id": result.request_id,
+                "provider_id": result.provider_id,
+                "model": result.model_id,
+                "content": result.output,
+                "finish_reason": result.finish_reason,
+                "usage": result.usage,
+                "locality": "local_only",
+                "routing": "model_gateway",
+            }
+        except InferenceError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+        except ModelGatewayError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @router.post("/api/v1/ai/agent/infer")
     def local_agent_inference(payload: AgentInferenceRequest, request: Request) -> dict:

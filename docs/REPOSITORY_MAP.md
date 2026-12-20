@@ -17,7 +17,7 @@ EKTA/
 │   ├── INDEPENDENCE_AND_RECOVERY.md
 │   ├── TROUBLESHOOTING.md
 │   ├── AGENT_ONBOARDING.md
-│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
+│   ├── QR_FAST_RESPONSE/ # Offline-first QR decoding adapters, signed actions, security and benchmarks (initial runtime slice)\n│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   ├── HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/ # Page-reviewed electronics, electrical, robotics and mechatronics source atlas
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
@@ -307,6 +307,15 @@ The initial coordinator does not execute models, adapters, external processes or
 - tools/validate_sheed_forge_manifest.py and tests/sheed_forge/ — manifest validation tooling and contract tests.
 - .github/workflows/sheed-forge-contract.yml — read-only CI contract validation; does not execute CAD builds or publish artifacts.
 - docs/INFERENCE_SHELL/ — external platform reference and H2H orchestration pattern derived from Hth.pdf and checked against official sources.
+
+
+## Software Intelligence Atlas (ESIA)
+
+- `docs/SOFTWARE_INTELLIGENCE_ATLAS/` — discovery, architecture, evidence protocol and commercialization assessment.
+- `data/software-catalog.json` — curated software seed catalog; upstream identity links require item-level metadata verification.
+- `schemas/software-record.schema.json` — software record contract.
+- `tools/validate_software_atlas.py`, `tests/test_software_atlas.py` — standard-library structural validation and focused tests.
+- `.github/workflows/software-atlas.yml` — focused catalog validation workflow.
 
 
 ## Universal Workbench Integration Architecture (UWIA)

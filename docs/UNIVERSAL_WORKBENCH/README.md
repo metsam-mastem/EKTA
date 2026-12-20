@@ -36,12 +36,13 @@ It is an integration architecture, not a second application runtime. It reuses E
 | Hardware and device integration | HES / UDDF / EID | Reuse specialist adapters and device contracts |
 | Application packaging | UAPGE / Android Forge | Reuse target packaging adapters |
 | Universal knowledge | UKA / CAEA and specialist atlases | Supply cross-domain context and profiles |
-| Canonical memory | UCM + Knowledge Intelligence | Project-scoped context retrieval and provenance |
-| Creative production | Media & Motion Foundry + JARYAN Creative Studio | Modality-specific production profiles and engine handoff |
 | Model/provider routing | AI Platform Runtime / Model Gateway | AI assistance behind shared locality and policy rules |
+| Creative production | Media & Motion Foundry + JARYAN Creative Studio | Modality-specific production profiles and engine handoff |
+| Canonical memory | UCM + Knowledge Intelligence | Project-scoped context retrieval and provenance |
 
 ## Navigation
 
+- [EKTA Workbench Runner (WBR)](../WBR/README.md) — bounded model-to-artifact execution service and three runtime profiles.
 - [System architecture](ARCHITECTURE.md)
 - [Workspace model and lifecycle](WORKSPACE_MODEL.md)
 - [Toolbox and adapter contract](TOOLBOX_AND_ADAPTER_CONTRACT.md)
@@ -65,3 +66,8 @@ This package establishes contracts and integration direction only. It does not c
 6. Deny by default; least privilege and explicit approval for sensitive actions.
 7. No PASS or implementation claim without exact-revision evidence.
 8. Domain profiles are compositions, not new canonical taxonomy values.
+
+
+## Universal AI Creation & Accessibility
+
+[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) is a cross-domain user-access and task-composition layer hosted by the existing workbench. It adds progressive interaction and guided workflows without introducing a second shell, runtime, tool registry or execution planner.

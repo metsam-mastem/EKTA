@@ -80,3 +80,89 @@ The selected target is one central Organization. The connected account's organiz
 The provisioning job later completed and failed at the OSV zero-finding gate. It reported nine unique advisories: one Critical, four High and four Moderate findings. Bouncy Castle appears in both the Critical and High advisories. The exact nine advisory IDs and versions are recorded in a review comment on [PR #321](https://github.com/metsam-mastem/EKTA/pull/321). A CI artifact containing lockfiles, reports and SBOM evidence was uploaded as artifact 17285717023.
 
 A review comment was posted requesting dependency-path tracing, compatible upgrades, regenerated lock/verification metadata and a fresh exact-head scan. The PR must not merge while the zero-finding gate fails. This is a real security blocker, not a tooling-only failure.
+
+
+## Follow-up implementation — repository lifecycle controller
+
+- Feature branch: `feat/git-ecosystem-repository-control-v0.1`.
+- Added `tools/git-ecosystem/repository_control.py` for repository listing, metadata inspection, personal/org repository creation, and strongly gated deletion.
+- Added deterministic tests for repository-name validation and deletion backup evidence.
+- Added `docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_CONTROL.md` with ChatGPT connector capability boundaries, local/Termux setup, permissions and operational gates.
+- Updated the Git Ecosystem validation workflow to run the new unit tests.
+- All mutating commands are dry-run by default and require `--apply`.
+- Delete additionally requires a matching backup report, restore-test result, SHA-256, LFS, metadata and owner-approval fields, an explicit destructive flag and exact typed repository name.
+- Unit tests: NOT RUN in this connector-only execution environment; CI execution is pending PR creation.
+- Live repository create/delete: NOT RUN.
+- Termux acceptance: NOT RUN.
+- Main branch unchanged; no merge performed.
+
+
+### Lifecycle controller hardening follow-up
+
+- Added separate personal-account and organization inventory/create routes.
+- Personal repository creation now checks the authenticated GitHub login before POST /user/repos.
+- Organization inventory uses the organization repositories endpoint.
+- Repository deletion now requires a detached OpenSSL SHA-256 signature over the backup-verification report, checked against a separately provisioned trusted public key.
+- Added tests for valid and invalid backup-attestation signatures.
+- The CI validation run observed on the initial PR head passed the validate job, but it predates the signature-gate hardening. The latest PR head has no completed check result at the time of this update; final test status remains NOT VERIFIED.
+- No live create/delete operation has been run.
+
+
+### Verification result correction — 2026-12-19
+
+- GitHub Actions workflow `EKTA Git Ecosystem Tooling` run [50439739861](https://github.com/metsam-mastem/EKTA/actions/runs/50439739861) completed with conclusion **success** on commit `a1048a0c0e05af605a0def6dcd11c1e00b8c74ea`.
+- Verified steps: shell syntax; repository lifecycle controller unit tests; JSON Schema parsing; YAML parsing.
+- The successful run includes the repository lifecycle code, signed backup-attestation verification and tests as of commit `47b6d9fdc807aab77550095bd142a55b78760609`. The subsequent `a1048a0` change was documentation-only.
+- Unit tests: PASS in GitHub Actions.
+- Live repository create/delete: NOT RUN.
+- Termux acceptance: NOT RUN.
+- PR #335 remains open as draft; no merge or publication performed.
+
+
+### Follow-up audit — backup verifier fail-closed correction
+
+- Re-inspected `verify_backup.sh` and found that it could print PASS when no checksum manifests were discovered; the previous restore test also did not prove LFS object completeness or complete GitHub metadata export.
+- Replaced the verifier with strict inventory/index matching, mandatory mirror/bundle/checksum presence, checksum and Git integrity checks, isolated bundle restore, LFS pointer-to-object presence checks, and validation of the metadata JSON files currently exported.
+- The verifier now returns `FAIL` on missing/corrupt evidence and `PARTIAL` (exit 3) when current Git/bundle/LFS/export checks pass but full GitHub metadata coverage is still incomplete.
+- The current export scope does not include every GitHub data surface (including Discussions, Wiki contents, Packages, Actions artifacts, environments, webhooks, and complete permission/configuration state). The verifier intentionally cannot issue a deletion-eligible PASS.
+- Automated CI validation for this correction: PENDING.
+- Real backup run, LFS completeness validation, isolated owner-device restore, and Termux acceptance: NOT RUN.
+- Repository deletion remains BLOCKED; no live repository lifecycle mutation was performed.
+
+
+### CI observation after verifier hardening
+
+- Latest authored feature-branch commit in this continuation: `5a345e588e0dfbcd27203438dd74e1d4ad76e057`.
+- The GitHub Actions run lookup returned no run associated with this commit for the targeted push event, and the commit combined-status endpoint returned no status checks.
+- Therefore the new verifier and workflow-trigger adjustment are **NOT VERIFIED** by CI at this observation point. The earlier PASS on run `50439739861` applies only to its recorded commit and does not cover this correction.
+- No local Termux execution or real backup/restore test was performed.
+
+
+### Local Control Bridge implementation — 2026-12-19
+
+- Added `tools/git-ecosystem/local_control_bridge.py`: a Python standard-library HTTP bridge bound exclusively to `127.0.0.1`.
+- Exposed routes: unauthenticated `GET /health`; bearer-authenticated `GET /v1/repos`; bearer-authenticated `GET /v1/repos/{owner}/{repository}`.
+- Mutating HTTP methods are rejected. No arbitrary shell, filesystem, GitHub endpoint, or mutation proxy is exposed.
+- Requires an environment-provided bearer token of at least 32 characters and uses constant-time token comparison.
+- Writes credential-free JSONL audit records with mode 0600; requests are rejected with 503 if audit logging cannot be written.
+- Added bridge integration tests for health, authentication, list/inspect routes, unknown routes, method rejection, token length, audit permissions and audit failure.
+- Updated PR #335 description to accurately distinguish the earlier PASS run from the latest unverified code head.
+- Latest observed PR head: `bae5c92a0a54ffb879bd08067399bc5eb4b4390c`; PR #335 remains open and Draft.
+- Latest-head workflow lookup and combined commit status returned no checks. New bridge and fail-closed verifier changes: **NOT VERIFIED** by CI.
+- Local test execution and Termux/device acceptance: NOT RUN.
+- Branch comparison at latest observation: 29 commits ahead and 3 commits behind `main`; no rebase or merge from main was performed.
+- No repository lifecycle mutation, PR merge, publication, or external network exposure was performed.
+
+### Local bridge execution procedure
+
+Termux setup and local-only curl checks are documented in `REPOSITORY_CONTROL.md`. The bridge does not create a remote connection from ChatGPT to the phone: the phone's loopback interface is not reachable from a hosted ChatGPT session. A separately authenticated transport/MCP client is required for remote orchestration; this bridge intentionally remains read-only until its threat model and approval flow are independently reviewed.
+
+
+### Final PR state recheck
+
+- Latest feature-branch head: `bcae5c4b906e2b079aca3046542810365f07f948`.
+- PR #335: OPEN, DRAFT, not merged; GitHub's latest PR metadata reports `mergeable=true`.
+- Branch comparison remains 30 commits ahead / 3 commits behind `main`. No synchronization commit was added.
+- The three commits on `main` since the merge base affect paths outside the nine files currently changed by this PR in the observed comparison.
+- Despite the current mergeable flag, latest-head CI checks remain absent from the connector's workflow-run and combined-status lookups. Do not treat this as a test pass.
+- Owner review and explicit merge approval remain required.

@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "device_id": "EXAMPLE-RP2040-DEVICE",
+  "board_id": "EXAMPLE-BOARD-REV-UNCONFIRMED",
+  "connector_id": "J1",
+  "pin_id": "J1-GP2",
+  "physical_number": "board-specific",
+  "identity_status": "DOCUMENTED",
+  "electrical": {
+    "domain": "3.3V logic domain (example only)",
+    "direction": "output",
+    "signal_class": "digital",
+    "notes": "Illustrative record only. Confirm exact board schematic and revision before use."
+  },
+  "capabilities": ["GPIO", "PWM"],
+  "protocol_refs": [],
+  "allowed_operations": [],
+  "runtime": {
+    "mode": "unconfigured",
+    "state": "QUARANTINED"
+  },
+  "evidence": [
+    {
+      "kind": "DATASHEET",
+      "status": "REPORTED",
+      "reference": "SRC-EPF-001",
+      "date": "2026-12-19",
+      "notes": "Reference establishes RP2040 family capabilities, not this physical board routing."
+    }
+  ],
+  "confidence": "LOW",
+  "limitations": [
+    "Example schema record; not a verified physical pinout.",
+    "Do not connect external circuitry based on this example."
+  ]
+}

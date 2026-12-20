@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+manifest_id: YEE-TRACE-COLLECTIONS-0001
+collections:
+  - collection_id: claims
+    record_type: claim
+    status: REGISTERED
+    path: data/inventions/claim-register.json
+    records_key: records
+    schema_path: schemas/claim.schema.json
+    id_field: id
+  - collection_id: sources
+    record_type: source
+    status: REGISTERED
+    path: data/inventions/source-register.json
+    records_key: records
+    schema_path: schemas/source-record.schema.json
+    id_field: id
+  - collection_id: evidence
+    record_type: evidence
+    status: NOT_REGISTERED
+    schema_path: schemas/evidence.schema.json
+    legacy_reference_paths:
+      - docs/EVIDENCE_INDEX.md
+      - docs/COMMERCIALIZATION/EVIDENCE_REGISTER_2026-12-11.csv
+  - collection_id: traceability_links
+    record_type: traceability_link
+    status: NOT_REGISTERED
+    schema_path: schemas/traceability-link.schema.json

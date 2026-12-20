@@ -1,0 +1,59 @@
+name: EPF-01 Contract and Firmware Checks
+
+on:
+  pull_request:
+    paths:
+      - "docs/HARDWARE_ENGINEERING/PIN_INTELLIGENCE/**"
+      - ".github/workflows/epf01-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/HARDWARE_ENGINEERING/PIN_INTELLIGENCE/**"
+      - ".github/workflows/epf01-ci.yml"
+
+jobs:
+  contracts-and-host:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs/HARDWARE_ENGINEERING/PIN_INTELLIGENCE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install host dependencies
+        run: pip install -r host/requirements.txt
+      - name: Validate JSON syntax
+        run: |
+          python -m json.tool PIN_PROFILE.schema.json >/dev/null
+          python -m json.tool examples/pin-profile.example.json >/dev/null
+      - name: Compile-check Python sources
+        run: |
+          python -m py_compile firmware/rp2040/main.py host/epf_host.py host/desktop.py tests/test_contracts.py
+      - name: Run EPF contract smoke tests
+        run: python -m unittest discover -s tests -v
+      - name: Install AVR toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc
+      - name: Compile AVR auxiliary firmware
+        run: |
+          avr-gcc -std=gnu11 -Wall -Wextra -Werror -Os -mmcu=atmega8 -DF_CPU=1000000UL -c firmware/avr/epf_avr.c -o /tmp/epf_avr.o
+
+  bare-rp2040-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM toolchain and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential
+      - name: Fetch Pico SDK
+        run: git clone --depth 1 --branch 2.2.0 --recurse-submodules https://github.com/raspberrypi/pico-sdk.git /tmp/pico-sdk
+      - name: Configure bare RP2040 firmware
+        working-directory: docs/HARDWARE_ENGINEERING/PIN_INTELLIGENCE/firmware/rp2040_c
+        run: cmake -S . -B build -G Ninja -DPICO_SDK_PATH=/tmp/pico-sdk -DPICO_BOARD=pico
+      - name: Compile UF2
+        working-directory: docs/HARDWARE_ENGINEERING/PIN_INTELLIGENCE/firmware/rp2040_c
+        run: cmake --build build

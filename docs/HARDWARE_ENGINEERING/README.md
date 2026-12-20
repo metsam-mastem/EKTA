@@ -212,6 +212,11 @@ The EDPA bus/interconnect workstream provides the system-bus model and detailed 
 The AI Computational Storage workstream is maintained in [AI Computational Storage (AICS)](AI_COMPUTATIONAL_STORAGE/README.md). It defines a modular CSP-first architecture, system requirements, BOM profiles, implementation WBS, source register and verification plan. Its status is PROPOSED/RESEARCHED; no hardware implementation or benchmark is claimed.
 
 
+## EPF-01 — Pin Intelligence Development Unit
+
+The additive [EKTA PIN INTELLIGENCE / EPF-01](PIN_INTELLIGENCE/README.md) workstream defines a dual-controller RP2040 + AVR low-voltage test fixture, evidence-aware pin profiles, EPCP command contract, recycled-first BOM, wiring proposal, firmware starters and local host service. Its source code is prototype-only; firmware compilation, physical assembly, electrical safety validation and hardware tests remain NOT RUN. USB 3.x and USB-C Power Delivery are separate future modules and are not capabilities of the RP2040 GPIO/USB Full-Speed prototype.
+
+
 ## HES Specialist Operations — Architect, Worker and Skills
 
 The specialist role and execution boundaries are defined in:
@@ -243,3 +248,13 @@ The proposed HAWK-300 workshop project is indexed under [HES Workshop Equipment]
 ## Physical Intelligence — Visual Discovery & Reverse Engineering
 
 The cross-domain physical-product discovery workflow is indexed at [EKTA Physical Intelligence](../PHYSICAL_INTELLIGENCE/README.md). It orchestrates visual observations, marking/OCR alternatives, parallel search lanes, candidate evidence and abstention while reusing EID for canonical electronics identity and HES for engineering validation. The first local-first query-planning prototype is dependency-free; OCR, image search, image embeddings, PCB reconstruction and network adapters remain staged and are not claimed as implemented.
+
+
+## Comprehensive Hardware, Electronics & Workflow Atlas
+
+The consolidated topic and workflow index is available in [Hardware, Electronics & Circuit Engineering Atlas](HARDWARE_ELECTRONICS_WORKFLOW_ATLAS.md). It catalogs hardware system classes, engineering foundations, component families, circuit families, PCB engineering, embedded systems, interfaces, power systems, mechanical/thermal integration, laboratory equipment, simulation, manufacturing, verification, software toolchains, standards topics and 26 hardware lifecycle workflows. This is a documentation and navigation index; specialist ownership remains with HES, EDPA, EID, Semiconductor Atlas, PESA, BAIE, UEIL and the Robotics Manufacturing Factory. No exhaustive research, software installation, physical build or hardware validation is implied.
+
+
+## Transformer Winding Material Recovery
+
+The additive [Transformer Copper Winding Recovery and Reuse](TRANSFORMER_MATERIAL_RECOVERY.md) note records material classification, reuse routes for electronics and art, conservative transformer disassembly gates, electrical verification limits, workshop inventory labels and evidence requirements. It is an initial documentation record based on user-supplied photographs; exact component identity, source research and physical tests remain NOT RUN. The guide does not authorize mains work or safety-critical reuse.
