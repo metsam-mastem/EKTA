@@ -693,11 +693,6 @@ The additive FontLab implementation and operating contract are in [projects/font
 The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
 
 
-## EMEW — Android Engineering Workstation
-
-برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
-
-
 ## Applied Systems Engineering Atlas
 
 The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) provides a cross-domain method for system definition, architecture selection, lifecycle engineering, system composition, verification, validation and evidence-based application design. It reuses EKTA taxonomy and specialist atlases; it does not duplicate their canonical technical records. Its initial documentation baseline is registered as EKTA-ATL-000011. Runtime implementation and validation remain staged.
