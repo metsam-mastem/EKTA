@@ -10,7 +10,7 @@ IRAOE reduces avoidable network transfer and repeated acquisition. It does not b
 
 ## Integration boundaries
 
-- Git repositories and GitHub source snapshots: delegate to EKTA's existing repository-intelligence and Hugging Face resource-worker integrations. Do not duplicate their Git acquisition logic.
+- Git repositories and GitHub source snapshots: intended adapter targets are EKTA's repository-intelligence and Hugging Face resource-worker integrations. Those are separate workstreams; this v0.1 HTTP engine does not yet invoke them.
 - Direct HTTPS resources: use tools/internet_resource_acquisition.py.
 - Canonical knowledge: retain in the existing EKTA Git-native stores and registries.
 - Derived artifacts: place in a user-selected output directory; do not commit bulk third-party archives by default.
@@ -39,7 +39,7 @@ Contract: [internet-resource-acquisition-manifest.schema.json](../../schemas/int
 - Credential-free URLs; redirects must remain HTTPS and within the allowlist.
 - Manifest validation, unique IDs and path-traversal rejection.
 - Bounded transfer size per resource.
-- HTTP Range resume when the server supports it; a full response safely restarts the partial file.
+- HTTP Range resume when the server supports it and a stable ETag or Last-Modified validator is available; a full response safely restarts the partial file.
 - ETag-based If-Range when available.
 - SHA-256 verification when an expected digest is supplied.
 - Atomic finalization from .part to destination.
