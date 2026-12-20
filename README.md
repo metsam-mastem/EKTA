@@ -3,7 +3,7 @@
 
 **اطلس جامع دانش، مفاهیم، معماری‌ها، روش‌ها و فنون مهندسی**
 
-[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) · [SHEED-FORGE](projects/sheed-forge/README.md) · [inference shell Reference](docs/INFERENCE_SHELL/README.md) · [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md)
+[English](#english) · [فارسی](#معرفی-پروژه) · [Security Policy](SECURITY.md) · [Completion Sweep](docs/audits/EKTA_COMPLETION_SWEEP_2026-12-15.md) · [Invention Factory](docs/INVENTION_FACTORY/README.md) · [PowerBox P30](docs/INVENTION_FACTORY/products/powerbox-p30/README.md) · [Master Handoff](docs/MASTER_HANDOFF.md) · [Unified Architecture](docs/UNIFIED_ARCHITECTURE.md) · [Engineering Fabric](architecture/engineering-fabric/README.md) · [Repository Map](docs/REPOSITORY_MAP.md) · [Agent Contract](AGENTS.md) · [Commercial Adjudication](docs/COMMERCIALIZATION/ADJUDICATION_REPORT_2026-12-11.md) · [Remediation Plan](docs/COMMERCIALIZATION/REMEDIATION_PLAN_2026-12-11.md) · [DARBAST Context Framework](architecture/darbast/README.md) · [Knowledge Intelligence — RAG & MCP](docs/KNOWLEDGE_INTELLIGENCE/README.md) · [Systems Graph/Vector/Signal Atlas](docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) · [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) · [SHEED-FORGE](projects/sheed-forge/README.md) · [inference shell Reference](docs/INFERENCE_SHELL/README.md) · [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md) · [Internet Resource Acquisition](integrations/internet-resource-acquisition/README.md)
 
 برای اطلس زبان‌ها و نظام‌های ارتباطی انسانی، جانوری، صوری و محاسباتی، به [Language Systems Atlas](docs/LANGUAGE_SYSTEMS_ATLAS/README.md) مراجعه کنید.
 
@@ -32,6 +32,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 ## Software Intelligence Atlas (ESIA)
 
 برای کشف، طبقه‌بندی، ارزیابی، مقایسه و ترکیب نرم‌افزارهای موجود و طراحی محصولات نرم‌افزاری پیشنهادی، به [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md)، [کاتالوگ نرم‌افزارها](data/software-catalog.json)، [قرارداد رکورد](schemas/software-record.schema.json) و [پروتکل کشف و شواهد](docs/SOFTWARE_INTELLIGENCE_ATLAS/DISCOVERY_PROTOCOL.md) مراجعه کنید. کاتالوگ اولیه، فهرست گزینش‌شده است و به معنی نصب، آزمون یا تأیید همه قابلیت‌ها نیست.
+
+## Internet Resource Acquisition & Optimization Engine (IRAOE)
+
+برای دریافت کنترل‌شده منابع HTTPS، دانلود قابل‌بازیابی، محدودسازی حجم و نرخ انتقال، بررسی Hash و گزارش مصرف به [IRAOE](integrations/internet-resource-acquisition/README.md) مراجعه کنید. دریافت مخازن Git و منابع Hugging Face به Adapterهای تخصصی موجود واگذار می‌شود؛ وضعیت ادغام آن‌ها باید مستقل بررسی شود.
 
 ## Offline, Online and Hybrid Runtime Modes
 
