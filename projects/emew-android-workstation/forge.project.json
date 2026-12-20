@@ -36,8 +36,8 @@
   ],
   "toolchain": {
     "java": "17",
-    "android_gradle_plugin": "9.5.3",
-    "gradle": "9.9.4",
+    "android_gradle_plugin": "9.4.1",
+    "gradle": "9.8.1",
     "lockfile_required": true
   },
   "build": {
