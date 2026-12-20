@@ -240,3 +240,12 @@ Until these gates pass, the integrated hub remains a partial implementation, not
 - Exact-head CI for all 12 PRs: NOT RUN in this audit.
 - Local test suite: NOT RUN.
 - Merge, deployment and publication: NOT RUN.
+
+
+## 14. Follow-up checks after PR creation
+
+- The selected change-ledger workflow run `50696698204` completed with job conclusion `success` for `Record supported repository event`. This validates that single event-capture execution only; it is not evidence that repository-wide CI or the other workflows passed.
+- The sampled workflow files commonly reference Actions by major tags such as `actions/checkout@v4` and `actions/setup-python@v5`. The SOURCE acquisition workflows inspected include a checkout action pinned to full commit `11bd71901bbe5b1630ceea73d27597364c9af683`. The change-ledger workflow uses `actions/github-script@v7`; consider pinning it to a verified full commit SHA under the repository's supply-chain policy. GitHub's security guidance recommends pinning actions to full commit SHAs and auditing action source: https://docs.github.com/en/actions/how-tos/secure-your-work.
+- The EAIR change-manifest record states that the change-ledger workflow does not checkout or execute pull-request code and that external PR events must remain metadata-only. Preserve that boundary during any future edits.
+- PR #384 was created as a draft with one added audit file. Its exact-head workflow run and combined status were not returned by the available run/status queries at the time of this follow-up; CI remains `NOT RUN / NOT OBSERVED`, not PASS.
+- No changes were made to the workflow, existing registries, main branch or other PRs during this follow-up.
