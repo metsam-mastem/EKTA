@@ -1,0 +1,162 @@
+[
+  {
+    "id": "EAA-CAT-AI-ASSISTANTS",
+    "label": "AI assistants and chat clients",
+    "description": "AI assistants and chat clients; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-AI-AGENTS",
+    "label": "AI agents and agent orchestration",
+    "description": "AI agents and agent orchestration; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-AI-CODING-AGENT",
+    "label": "AI coding agents and code-generation tools",
+    "description": "AI coding agents and code-generation tools; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-LOCAL-AI",
+    "label": "Local AI, inference and model runtimes",
+    "description": "Local AI, inference and model runtimes; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-ML-RESOURCES",
+    "label": "Models, datasets and ML development",
+    "description": "Models, datasets and ML development; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-MOBILE-IDE",
+    "label": "Mobile IDEs and code editors",
+    "description": "Mobile IDEs and code editors; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-DEVELOPER-TOOLS",
+    "label": "Developer tools, compilers and terminals",
+    "description": "Developer tools, compilers and terminals; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-ANDROID-TERMINAL",
+    "label": "Android terminals and shell environments",
+    "description": "Android terminals and shell environments; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-ANDROID-LINUX",
+    "label": "Linux distributions and user-space environments on Android",
+    "description": "Linux distributions and user-space environments on Android; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-GIT-DEVOPS",
+    "label": "Git hosting, version control and DevOps",
+    "description": "Git hosting, version control and DevOps; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-API-BACKEND",
+    "label": "APIs, backend, cloud and deployment",
+    "description": "APIs, backend, cloud and deployment; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-DATABASES",
+    "label": "Databases, SQL and data management",
+    "description": "Databases, SQL and data management; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-KNOWLEDGE",
+    "label": "Notes, knowledge bases and personal information management",
+    "description": "Notes, knowledge bases and personal information management; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-AUTOMATION",
+    "label": "Automation, orchestration and workflows",
+    "description": "Automation, orchestration and workflows; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-DESIGN",
+    "label": "Graphic design, UI/UX and illustration",
+    "description": "Graphic design, UI/UX and illustration; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-3D",
+    "label": "3D modeling, scanning and spatial capture",
+    "description": "3D modeling, scanning and spatial capture; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-VIDEO",
+    "label": "Video, animation and motion design",
+    "description": "Video, animation and motion design; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-AUDIO",
+    "label": "Audio, music and voice",
+    "description": "Audio, music and voice; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-CAPTURE-OCR",
+    "label": "Capture, scanning, OCR and document processing",
+    "description": "Capture, scanning, OCR and document processing; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-FILE-STORAGE",
+    "label": "File management, cloud storage, backup and transfer",
+    "description": "File management, cloud storage, backup and transfer; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-NETWORKING",
+    "label": "Browsers, networking, VPN and communications",
+    "description": "Browsers, networking, VPN and communications; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-SECURITY",
+    "label": "Security, privacy and authentication",
+    "description": "Security, privacy and authentication; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-PRODUCTIVITY",
+    "label": "Office, tasks, notes and collaboration",
+    "description": "Office, tasks, notes and collaboration; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-EDUCATION",
+    "label": "Education, learning and research",
+    "description": "Education, learning and research; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-GEO",
+    "label": "Maps, navigation and geospatial tools",
+    "description": "Maps, navigation and geospatial tools; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-ANDROID-SYSTEM",
+    "label": "Android system utilities and accessibility",
+    "description": "Android system utilities and accessibility; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-FINANCE-LOCAL",
+    "label": "Finance, commerce and local services",
+    "description": "Finance, commerce and local services; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-ENTERTAINMENT",
+    "label": "Games and entertainment",
+    "description": "Games and entertainment; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-REMOTE-DEV",
+    "label": "Remote development and remote agent control",
+    "description": "Remote development and remote agent control; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-UNRESOLVED",
+    "label": "Unresolved or uncategorized observations",
+    "description": "Unresolved or uncategorized observations; use as a non-exclusive category tag."
+  },
+  {
+    "id": "EAA-CAT-LOCAL-EXECUTION",
+    "label": "Local execution environments",
+    "description": "Tools that run shells, runtimes, commands or workloads locally on a device."
+  },
+  {
+    "id": "EAA-CAT-APP-DISTRIBUTION",
+    "label": "Android app distribution and package repositories",
+    "description": "App catalogs, repository metadata, package installation and update distribution."
+  }
+]
