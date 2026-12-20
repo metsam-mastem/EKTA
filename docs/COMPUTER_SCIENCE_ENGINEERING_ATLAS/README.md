@@ -87,6 +87,11 @@ The atlas reaches implementation-ready status only when:
 6. duplicate or conflicting ownership is resolved through explicit decisions;
 7. repository-wide validators and exact-head CI pass.
 
+## CS2023 taxonomy crosswalk
+
+- [CS2023 to EKTA taxonomy crosswalk](CS2023_EKTA_CROSSWALK.md) — نگاشت اولیه ۱۷ حوزه به شناسه‌های موجود قلمرو، دامنه و لایه.
+- [Machine-readable crosswalk](cs2023-ekta-crosswalk.json) — داده ساخت‌یافته برای اعتبارسنجی و تولید گزارش پوشش.
+
 ## Related atlases
 
 - [Software Intelligence Atlas](../SOFTWARE_INTELLIGENCE_ATLAS/README.md)
