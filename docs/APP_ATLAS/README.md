@@ -24,11 +24,11 @@ The filenames preserve the order supplied by the user. The visible alphabetical 
 
 ## Current extraction snapshot
 
-- **832 candidate observations** are stored in `catalog/candidate-observations.jsonl`.
+- **832 candidate observations** and **924 candidate icon slots** are stored in `catalog/candidate-observations.jsonl`.
 - Counts by supplied source: screen 1 = 172; screen 2 = 211; screen 3 = 202; screen 4 = 247.
 - These are observation rows, not 832 confirmed unique applications. Repeated labels, OCR errors, clipped labels, folder shortcuts and duplicate icons are intentionally retained.
 - Screenshot 4 has readable Persian and English labels throughout the visible A–C region; the first OCR-only assessment that called it icon-only was incorrect and has been superseded.
-- Pixel coordinates and per-icon crop paths are not yet populated for every observation.
+- The coordinate slot ledger contains 924 projection-based candidates. The 92-slot difference from the label register is a review queue, not a confirmed missing-app count. Every crop and row still requires visual confirmation.
 
 ## Evidence states
 
