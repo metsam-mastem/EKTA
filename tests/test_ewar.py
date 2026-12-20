@@ -37,6 +37,23 @@ def test_write_operation_is_not_exposed_through_inspection_gateway():
         invoke_operation("uapge.web.generate", {"destination": "/tmp/output"})
 
 
+def test_non_object_arguments_are_rejected():
+    with pytest.raises(EWAInvocationError):
+        invoke_operation("uapge.engines.list", [])
+
+
+def test_unexpected_api_fields_are_rejected(tmp_path):
+    app = FastAPI()
+    app.include_router(create_ewar_router(tmp_path, "k" * 40))
+    client = TestClient(app, client=("127.0.0.1", 1234))
+    response = client.post(
+        "/api/v1/ewar/invoke",
+        json={"operation_id": "uapge.engines.list", "arguments": {}, "approval": True},
+        headers={"Authorization": "Bearer " + "k" * 40},
+    )
+    assert response.status_code == 422
+
+
 def test_router_requires_authentication_and_loopback(tmp_path):
     app = FastAPI()
     app.include_router(create_ewar_router(tmp_path, "k" * 40))
