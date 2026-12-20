@@ -78,10 +78,10 @@ class QRFastResponseTests(unittest.TestCase):
     def test_oversized_input_is_rejected(self):
         small = FastResponseRuntime(
             keyring={"test-v1": self.key}, handlers={}, replay_store=self.store,
-            max_payload_bytes=16,
+            max_payload_bytes=128,
         )
         self.assertEqual(
-            small.process("https://example.invalid/long-path")["reason"],
+            small.process("https://example.invalid/" + ("x" * 200))["reason"],
             "PAYLOAD_TOO_LARGE",
         )
 

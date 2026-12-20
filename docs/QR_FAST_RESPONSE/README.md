@@ -5,7 +5,7 @@
 **Runtime profile:** Offline-first; Android, Web/PWA, Windows and Linux targets  
 **Evidence state:** IMPLEMENTED for the decoded-text action runtime; camera decoding and platform packaging remain NOT RUN.
 
-## 1. Scope
+Architecture decision: [ADR-QR-0001](ADR-QR-0001-offline-first-runtime.md).\n\n## 1. Scope
 
 This subsystem accepts decoded machine-readable identifiers and routes explicitly authorized local actions. The architecture separates image capture, symbol decoding, payload interpretation, trust validation, action routing, local execution, and telemetry.
 

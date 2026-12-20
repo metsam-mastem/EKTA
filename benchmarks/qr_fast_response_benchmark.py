@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import statistics
 import sys
 import time
@@ -26,7 +27,7 @@ from ekta_runtime.qr_response import (
 
 def percentile(values: list[float], quantile: float) -> float:
     ordered = sorted(values)
-    index = min(len(ordered) - 1, max(0, int((len(ordered) - 1) * quantile)))
+    index = min(len(ordered) - 1, max(0, math.ceil(len(ordered) * quantile) - 1))
     return ordered[index]
 
 

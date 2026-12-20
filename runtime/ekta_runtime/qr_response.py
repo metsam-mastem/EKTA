@@ -131,6 +131,13 @@ class FastResponseRuntime:
         max_ttl_seconds: int = 300,
         clock_skew_seconds: int = 30,
     ) -> None:
+        if not keyring or any(
+            not isinstance(key, bytes) or len(key) < 32
+            for key in keyring.values()
+        ):
+            raise ValueError("keyring must contain keys of at least 32 bytes")
+        if max_payload_bytes < 128 or max_ttl_seconds < 1 or clock_skew_seconds < 0:
+            raise ValueError("invalid runtime limits")
         self.keyring = dict(keyring)
         self.handlers = dict(handlers)
         self.replay_store = replay_store or SQLiteReplayStore()
@@ -142,7 +149,10 @@ class FastResponseRuntime:
         """Process decoded QR text. External URLs are never fetched or opened."""
         if not isinstance(decoded_text, str) or not decoded_text:
             return {"status": "INVALID_INPUT"}
-        raw = decoded_text.encode("utf-8")
+        try:
+            raw = decoded_text.encode("utf-8")
+        except UnicodeEncodeError:
+            return {"status": "REJECTED", "reason": "INVALID_TEXT_ENCODING"}
         if len(raw) > self.max_payload_bytes:
             return {"status": "REJECTED", "reason": "PAYLOAD_TOO_LARGE"}
 
