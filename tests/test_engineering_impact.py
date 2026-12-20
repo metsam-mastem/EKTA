@@ -100,6 +100,8 @@ components:
             nodes = {item["id"]: item for item in report["impacted_nodes"]}
             self.assertIn("plugin:PLUGIN-001", nodes)
             self.assertIn("agent:AGENT-001", nodes)
+            self.assertEqual(nodes["plugin:PLUGIN-001"]["impact"], "DIRECT")
+            self.assertEqual(nodes["agent:AGENT-001"]["impact"], "TRANSITIVE")
 
     def test_unmapped_changed_paths_remain_visible(self):
         with tempfile.TemporaryDirectory() as temporary:

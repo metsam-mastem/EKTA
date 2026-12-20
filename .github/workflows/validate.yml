@@ -138,6 +138,7 @@ jobs:
             build/knowledge-graph.json
             build/repository-analytics.json
             build/capability-genome.json
+            build/engineering-impact.json
             build/offline-readiness.json
           if-no-files-found: error
           retention-days: 14
