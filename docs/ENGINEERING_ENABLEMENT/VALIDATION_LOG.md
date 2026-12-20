@@ -48,3 +48,24 @@ This evidence does not establish semantic completeness, repository-wide dependen
 
 
 - CI run `50600067378` on commit `02a8bb44c599a31d6748a4cb09c77dd51cc0179b` failed before the new impact-analysis step: the workflow checked out the exact PR head but the existing Capability Genome step still referenced the synthetic `GITHUB_SHA` merge commit, which was not present in the checkout. Corrective change: revision-bound CI tools now resolve the checked-out `HEAD` explicitly. This preserves exact-head testing and avoids mixing a PR merge ref with a branch-head tree.
+
+
+## Engineering Impact Analysis — exact-head verification
+
+**Verified revision:** `66ead7005b3e18ae1a3ba6cb297e4922afc4e1cd`  
+**Workflow run:** [50600162141](https://github.com/metsam-mastem/EKTA/actions/runs/50600162141)  
+**Event:** pull_request  
+**Result:** PASS
+
+- YEKSOO capability registry validation: PASS.
+- Revision-bound repository inventory: PASS.
+- Capability Genome generation: PASS.
+- Engineering Impact Report generation and JSON Schema validation: PASS.
+- Focused impact-analysis tests: 6/6 PASS.
+- Core unittest suite: 687 tests PASS.
+- VES model suite: 19 tests PASS.
+- Documentation, identifier integrity, semantic integrity, traceability schemas, UPDS, continuity, ECPS, frontend, repository analytics and graph export: PASS.
+- CI artifact upload: PASS; includes the engineering impact JSON report.
+- No test skips were added by this implementation. Existing suite skip count is unchanged.
+
+This is verification of the bounded static-analysis scope only. It does not establish dynamic dependency completeness, production security or release readiness.

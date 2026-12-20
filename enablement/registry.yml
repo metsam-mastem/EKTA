@@ -107,9 +107,9 @@ components:
     authority: YEKSOO
     summary: A read-only impact report resolves Git diffs, canonical capability/documentation links and transitive tracked Python imports at exact base/head revisions.
     evidence:
-      - revision: 3ae11c71ca6d0deaed44de557534d1f5f518aef4
+      - revision: 66ead7005b3e18ae1a3ba6cb297e4922afc4e1cd
         path: tools/engineering_impact.py
-        claim: The revision contains the bounded static impact analyzer, versioned report schema and focused tests; CI verification is tracked separately in the validation log.
+        claim: Exact-head GitHub Actions run 50600162141 passed the impact report generation and all six focused impact-analysis tests on this revision.
     limitations: [Static Python imports under runtime and tools only, No dynamic imports or runtime wiring, Capability dependencies limited to explicit Capability Genome edges, Analysis completeness remains PARTIAL]
   - id: YEE-CAP-010
     name: Evidence-aware Knowledge Ingestion

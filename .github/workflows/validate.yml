@@ -107,7 +107,7 @@ jobs:
         run: |
           BASE_SHA="$PR_BASE_SHA"
           if [[ -z "$BASE_SHA" ]]; then BASE_SHA="$PUSH_BEFORE_SHA"; fi
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then BASE_SHA="$(git show -s --format=%P "$GITHUB_SHA" | awk '{print $1}')"; fi
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then BASE_SHA="$(git show -s --format=%P HEAD | awk '{print $1}')"; fi
           if [[ -z "$BASE_SHA" ]]; then echo "No base revision is available for impact analysis."; exit 1; fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           HEAD_SHA="$(git rev-parse HEAD)"
@@ -137,7 +137,7 @@ jobs:
       - name: Upload graph and analytics projections
         uses: actions/upload-artifact@v4
         with:
-          name: ekta-graph-analytics-${{ github.sha }}
+          name: ekta-graph-analytics-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             build/knowledge-graph.json
             build/repository-analytics.json

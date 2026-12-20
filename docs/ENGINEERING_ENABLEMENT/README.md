@@ -1,5 +1,5 @@
 # YEKSOO Engineering Enablement
-**Document ID:** YEE-DOC-0001 · **Version:** 0.1.0 · **Status:** PARTIAL IMPLEMENTATION
+**Document ID:** YEE-DOC-0001 · **Version:** 0.2.0 · **Status:** PARTIAL IMPLEMENTATION
 
 YEKSOO Engineering Enablement is a cross-cutting engineering development and operations layer for EKTA. It connects repository intelligence, evidence-aware knowledge intake, traceability, controlled workflow orchestration, project federation, workbench services and quality governance.
 
@@ -25,8 +25,8 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 6. Workbench Integration — navigation, inspection, comparison, review, execution status and evidence views in existing EKTA surfaces.
 7. Quality and Productization — validation, security, reproducibility, recovery, release evidence, documentation and commercial-readiness controls.
 
-## Delivery status at 0.1.0
-- Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, unit tests and governance documentation.
+## Delivery status at 0.2.0
+- Implemented: capability crosswalk, JSON Schema, read-only registry validator, revision-bound repository inventory CLI, inventory report schema, revision-bound change-impact analyzer over canonical Capability Genome edges and tracked Python imports, impact report schema, focused tests and governance documentation.
 - Implemented (PARTIAL): deterministic read-only capability genome projection, JSON Schema, seven focused tests and CI artifact generation. Feature-head and post-merge mainline CI both passed; see [Capability Genome Validation](CAPABILITY_GENOME_VALIDATION.md).
 - CI evidence: successful exact-head run `48421611073` on revision `731175304472ef57eef6975d19e27eb778fb4c48`; see [validation log](VALIDATION_LOG.md).
 - Existing foundations reused: UPDS, EKTA Studio, EKTA Universe, repository coverage contract, traceability schemas/model, mainline plan-only Plugin Orchestration, current runtime and CI conventions.
