@@ -252,3 +252,15 @@ CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin
 ## مفاهیم پایه مهندسی نرم‌افزار، سیستم‌عامل و زیرساخت
 
 - [سری مستقل مفاهیم مهندسی بازنویسی‌شده](CONCEPT_SERIES_INDEPENDENT_REBUILD_2026-12-15.md) — ۱۵ مدخل تازه‌نویسی‌شده با شناسه‌های مستقل و منابع مشخص. این مدخل‌ها جایگزین بایت‌به‌بایت آرشیو گمشده نیستند و وضعیت بازیابی آرشیو اصلی در issue #214 جداگانه باقی می‌ماند.
+
+
+## Artifact Engineering & Delivery System (AEDS)
+
+- [Artifact Atlas and navigation](../docs/ARTIFACT_ATLAS/README.md)
+- [Architecture and interfaces](../docs/ARTIFACT_ATLAS/01-ARCHITECTURE.md)
+- [Formats and delivery profiles](../docs/ARTIFACT_ATLAS/02-FORMATS-AND-PROFILES.md)
+- [Build, packaging and integration pipeline](../docs/ARTIFACT_ATLAS/03-PIPELINE-AND-INTEGRATION.md)
+- [Implementation plan and acceptance matrix](../docs/ARTIFACT_ATLAS/04-IMPLEMENTATION-PLAN.md)
+- [Delivery Control Plane](../docs/DELIVERY/README.md)
+
+AEDS specifies output forms such as singleton HTML, static web, PWA, source bundle, portable directory/archive, platform installers, Android packages, containers, model packs, knowledge packs and engineering dossiers. Atlas entries are specifications, not proof of an implemented builder or installer. See the adapter status and evidence before using a delivery capability.
