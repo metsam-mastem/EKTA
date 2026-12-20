@@ -25,3 +25,14 @@ python scripts/app_atlas/detect_icon_slots.py \
 ```
 
 The detector writes a candidate slot JSONL, a row-count report and image crops. It is a heuristic visual indexing aid, not OCR or app identity resolution. Review every generated crop before matching it to an application.
+
+## Verify original source files
+
+After the original ZIP and JPEGs are uploaded to `docs/APP_ATLAS/assets/source/`:
+
+```bash
+python -m pip install pillow
+python scripts/app_atlas/verify_source_assets.py --source-dir docs/APP_ATLAS/assets/source
+```
+
+This checks archive integrity, exact byte sizes, SHA-256 values, image dimensions and ZIP-member order against the provenance manifest.
