@@ -39,6 +39,7 @@ It is an integration architecture, not a second application runtime. It reuses E
 
 ## Navigation
 
+- [EKTA Workbench Runner (WBR)](../WBR/README.md) — bounded model-to-artifact execution service and three runtime profiles.
 - [System architecture](ARCHITECTURE.md)
 - [Workspace model and lifecycle](WORKSPACE_MODEL.md)
 - [Toolbox and adapter contract](TOOLBOX_AND_ADAPTER_CONTRACT.md)
@@ -61,3 +62,8 @@ This package establishes contracts and integration direction only. It does not c
 6. Deny by default; least privilege and explicit approval for sensitive actions.
 7. No PASS or implementation claim without exact-revision evidence.
 8. Domain profiles are compositions, not new canonical taxonomy values.
+
+
+## Universal AI Creation & Accessibility
+
+[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) is a cross-domain user-access and task-composition layer hosted by the existing workbench. It adds progressive interaction and guided workflows without introducing a second shell, runtime, tool registry or execution planner.

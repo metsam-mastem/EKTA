@@ -13,6 +13,7 @@ This atlas is the system-level index. Existing EKTA authorities remain canonical
 - [Unified Architecture](../UNIFIED_ARCHITECTURE.md): repository-wide integration contract.
 - [AI Computational Storage](../HARDWARE_ENGINEERING/AI_COMPUTATIONAL_STORAGE/README.md): hardware and compute.
 - [Systems Graph/Vector/Signal Atlas](../SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md): graph and vector systems.
+- [AI Platform Runtime](../AI_PLATFORM_RUNTIME/README.md): executable provider-neutral model gateway slice and worker contract.
 
 No parallel canonical taxonomy, agent registry, RAG store, tool registry or ID namespace is created.
 
@@ -33,6 +34,7 @@ No parallel canonical taxonomy, agent registry, RAG store, tool registry or ID n
 14. [Source register](SOURCE_REGISTER.csv)
 15. [Machine-readable component catalog](system-catalog.json)
 16. [Catalog schema](../../schemas/ai-system-component.schema.json)
+17. [Mobile AI app ecosystem audit](14_MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
 
 ## Reference model
 ```mermaid
