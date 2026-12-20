@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Structural validator for EKTA Duality Observatory data (stdlib only)."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data/duality/duality.json"
+
+def validate():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    assert data["project_id"] == "EKTA-PRJ-DUALITY-0001"
+    assert len(data["qr_codes"]) == 2
+    ids = [q["id"] for q in data["qr_codes"]]
+    assert len(ids) == len(set(ids)), "duplicate QR IDs"
+    for q in data["qr_codes"]:
+        n = q["matrix_size"]
+        assert len(q["rows"]) == n, f'{q["id"]}: row count mismatch'
+        assert q["quiet_zone"] == 4, f'{q["id"]}: expected four-module quiet zone'
+        for row in q["rows"]:
+            assert len(row) == (n + 3) // 4, f'{q["id"]}: invalid row width'
+            int(row, 16)
+        assert q["payload"] and q["full_message"]
+    tree = data["tree"]
+    tree_ids = [x["id"] for x in tree]
+    assert len(tree_ids) == len(set(tree_ids)), "duplicate tree node IDs"
+    known = set(tree_ids)
+    for node in tree:
+        if node["parent"] is not None:
+            assert node["parent"] in known, f'unknown parent for {node["id"]}'
+    assert len(data["comparison"]) >= 3
+    assert data["safeguards"]
+    return f'OK: {len(ids)} QR records, {len(tree)} tree nodes, {len(data["comparison"])} comparison dimensions'
+
+if __name__ == "__main__":
+    print(validate())
