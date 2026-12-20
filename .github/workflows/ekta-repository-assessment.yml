@@ -1,6 +1,9 @@
 name: EKTA Repository Intelligence Assessment
 
 on:
+  push:
+    branches: ["main", "feat/repository-intelligence-assessment-v1"]
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "30 4 * * 1"
