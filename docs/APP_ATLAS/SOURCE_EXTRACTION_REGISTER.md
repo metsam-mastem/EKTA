@@ -28,3 +28,65 @@ The screenshot contains a long grid of icons, but labels are not reliably readab
 ## Review note
 
 The candidate strings above are transcription candidates from OCR and visual review. Ellipses indicate clipped labels. A name is not considered resolved until matched to a distinct app identity using package ID and/or authoritative developer/store evidence.
+
+## Screenshot 4 — additional Persian and English label candidates
+
+A second OCR pass was run with Persian and English language models. This materially improves extraction from the upper portion of screenshot 4. The following strings are OCR candidates and require visual/package-level confirmation; OCR direction and mixed-script layout can scramble adjacent labels.
+
+Persian candidates (normalized cautiously):
+- ساعت
+- مدیریت فایل‌ها
+- اسکنر
+- امضای ملت
+- بازار
+- باسلام
+- بله
+- سلامت من
+- بینا
+- ویر پارس (uncertain)
+- نامبر پرونده‌های متریال (uncertain/truncated)
+- پیام‌رسانی
+- پیام‌نگار
+- پیشخوان
+- تارا
+- تایپ هوش مصنوعی (possibly clipped)
+- تبدیل‌کننده عکس (uncertain)
+- تقویت‌کننده صدا
+- تلفن
+- ابزار دانلودها
+- دوربین
+- تنظیمات
+- دولت من
+- دیوار
+- روبوتیک (uncertain)
+- روبیکا
+- سرور موبایل
+- سازمان‌دهنده فایل (clipped)
+- ساعت ستاره (uncertain)
+- فروشگاه
+- صفحه نمایش (clipped)
+- ضبط کننده
+- بارکد
+- کلیپ‌کیبورد
+- فلوریس بورد (uncertain)
+- گالری
+- لنز
+- مانا (uncertain)
+- مخاطبین
+- مرکز نکسوس (uncertain)
+- مبدل برداری
+- مسیریاب هوش مصنوعی (clipped)
+- موسیقی
+- مینی‌بی (uncertain)
+- مرورگر
+- نشان
+- واتساپ
+- همراه بانک ملت
+- همیار هوش مصنوعی
+- همراه بانک
+- هوش مصنوعی آلفا
+- یادداشت‌ها
+
+English candidates also present in screenshot 4 include: Maps; ShareMe; Play Store (OCR may show “Play”); Acode; Accio; Adobe Express; Adobe Acrobat; Adobe Photoshop; Adobe Firefly; ActiveCollab; AnyLLM; AnyClaw; App Organizer; App Builder Studio; ApkForge; API Client - REST; Appwright; AppMint; AppMaker; App Prompter; Arc Search; Aptoide; Appy Pie; Archive Manager; Audio Editor; Astra AI.
+
+**Important:** this OCR pass shows that screenshot 4 is not wholly icon-only. Its upper section contains readable Persian and English labels. The lower portion still needs segmented OCR and visual review. Do not treat any uncertain Persian transcription as an exact app identity.
