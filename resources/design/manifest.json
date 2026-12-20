@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21",
+  "title": "EKTA Contextual Design & UI Resource Vault",
+  "policy": {
+    "quality": "Curate only useful, maintained, editable and technically coherent sources. Keep discovery links separate from downloadable payloads.",
+    "caps": "Maximum 10 downloadable assets per functional topic; exactly 3 curated choices per style group.",
+    "licensing": "Only source archives with verified permissive licenses may enter the mirror bundle. Figma Community assets remain link-and-use resources unless their individual terms explicitly permit external copying and redistribution.",
+    "safety": "Never execute downloaded code. Validate ZIP structure, CRC, size, license presence and SHA-256. Dependencies and install scripts require separate review.",
+    "offline": "Prefer source-owned components and local assets. Flag cloud auth, hosted APIs, external fonts and remote services as online dependencies."
+  },
+  "download_profile": {
+    "archive_format": "zip",
+    "max_archive_mb": 100,
+    "parallel_workers": 4,
+    "store_binary_in_git": false,
+    "output_directory": "build/design-vault",
+    "bundle_name": "ekta-design-vault.zip"
+  },
+  "styles": [
+    {
+      "id": "executive-minimal",
+      "label": "Executive Minimal"
+    },
+    {
+      "id": "swiss-editorial",
+      "label": "Swiss / Editorial"
+    },
+    {
+      "id": "modern-product",
+      "label": "Modern Product / SaaS"
+    },
+    {
+      "id": "data-command",
+      "label": "Data / Command Center"
+    },
+    {
+      "id": "technical-industrial",
+      "label": "Technical / Industrial"
+    },
+    {
+      "id": "creative-portfolio",
+      "label": "Creative / Portfolio"
+    },
+    {
+      "id": "ai-native",
+      "label": "AI-native / Agentic"
+    },
+    {
+      "id": "adaptive-persona",
+      "label": "Adaptive Persona / Brand"
+    }
+  ],
+  "topics": [
+    {
+      "id": "dashboards-reporting",
+      "label": "Dashboards & Reporting",
+      "max_assets": 10
+    },
+    {
+      "id": "websites-webapps",
+      "label": "Websites & Web Applications",
+      "max_assets": 10
+    },
+    {
+      "id": "ui-design-systems",
+      "label": "UI Kits & Design Systems",
+      "max_assets": 10
+    },
+    {
+      "id": "figma-prototyping",
+      "label": "Figma & Prototyping",
+      "max_assets": 10
+    },
+    {
+      "id": "ai-interfaces",
+      "label": "AI & Agent Interfaces",
+      "max_assets": 10
+    },
+    {
+      "id": "icons-visual-assets",
+      "label": "Icons & Visual Assets",
+      "max_assets": 10
+    },
+    {
+      "id": "brand-persona",
+      "label": "Brand & Persona Styling",
+      "max_assets": 10
+    },
+    {
+      "id": "ux-research",
+      "label": "UX Research & Handoff",
+      "max_assets": 10
+    }
+  ],
+  "assets": [
+    {
+      "id": "shadcn-admin",
+      "title": "Shadcn Admin",
+      "style": "executive-minimal",
+      "topic": "dashboards-reporting",
+      "kind": "source-archive",
+      "repository": "satnaing/shadcn-admin",
+      "branch": "main",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/satnaing/shadcn-admin/zip/refs/heads/main",
+      "source_url": "https://github.com/satnaing/shadcn-admin",
+      "estimated_repo_kb": 3356,
+      "download_status": "queued",
+      "notes": "Compact React/Vite admin dashboard starter. Check auth and optional service integrations before offline adoption."
+    },
+    {
+      "id": "shadcnstore-dashboard",
+      "title": "Shadcn Dashboard + Landing Page",
+      "style": "modern-product",
+      "topic": "dashboards-reporting",
+      "kind": "source-archive",
+      "repository": "shadcnstore/shadcn-dashboard-landing-template",
+      "branch": "main",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/shadcnstore/shadcn-dashboard-landing-template/zip/refs/heads/main",
+      "source_url": "https://github.com/shadcnstore/shadcn-dashboard-landing-template",
+      "estimated_repo_kb": 9222,
+      "download_status": "queued",
+      "notes": "Dashboard and public-site starter. Verify optional services and environment variables before running."
+    },
+    {
+      "id": "gentelella",
+      "title": "Gentelella v4",
+      "style": "data-command",
+      "topic": "dashboards-reporting",
+      "kind": "source-archive",
+      "repository": "ColorlibHQ/gentelella",
+      "branch": "master",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/ColorlibHQ/gentelella/zip/refs/heads/master",
+      "source_url": "https://github.com/ColorlibHQ/gentelella",
+      "estimated_repo_kb": 74580,
+      "download_status": "queued",
+      "notes": "Vanilla JS/SCSS/Vite dashboard with many interactive pages. Larger archive; keep as reference starter, not the default compact base."
+    },
+    {
+      "id": "shadcn-ui",
+      "title": "shadcn/ui component system",
+      "style": "swiss-editorial",
+      "topic": "ui-design-systems",
+      "kind": "source-archive",
+      "repository": "shadcn-ui/ui",
+      "branch": "main",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/shadcn-ui/ui/zip/refs/heads/main",
+      "source_url": "https://github.com/shadcn-ui/ui",
+      "estimated_repo_kb": 77949,
+      "download_status": "queued",
+      "notes": "Composable, accessible source-owned component system; archive includes monorepo material, so evaluate sparse/package-level use."
+    },
+    {
+      "id": "material3-figma",
+      "title": "Material 3 Design Kit for Figma",
+      "style": "modern-product",
+      "topic": "figma-prototyping",
+      "kind": "figma-community",
+      "license": "Figma Community terms; check resource page",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://www.figma.com/community",
+      "download_status": "link-only",
+      "notes": "Use through Figma Community/UI kit flow; no external mirroring until item-specific rights are checked."
+    },
+    {
+      "id": "mui-figma-community",
+      "title": "MUI for Figma — Community edition",
+      "style": "executive-minimal",
+      "topic": "figma-prototyping",
+      "kind": "figma-community",
+      "license": "Figma Community terms; check resource page",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://mui.com/material-ui/design-resources/material-ui-for-figma/",
+      "download_status": "link-only",
+      "notes": "Free community kit; full version is paid. Confirm current Community resource terms before use."
+    },
+    {
+      "id": "goop-figma-kits",
+      "title": "Goop Meadow / Trail Figma kits",
+      "style": "adaptive-persona",
+      "topic": "figma-prototyping",
+      "kind": "figma-community",
+      "license": "Figma Community terms; check each file",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://goop.so/figma",
+      "download_status": "link-only",
+      "notes": "Two design directions in one source family; choose one per product context to avoid redundant kit duplication."
+    },
+    {
+      "id": "shadcn-ai-elements",
+      "title": "shadcn/ui AI Elements",
+      "style": "ai-native",
+      "topic": "ai-interfaces",
+      "kind": "component-registry",
+      "license": "MIT for shadcn/ui base; verify each registry component",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://ui.shadcn.com/docs/ai-elements",
+      "download_status": "registry-install",
+      "notes": "Use current shadcn-native AI Elements path. Install only selected components through registry; no bulk archive."
+    },
+    {
+      "id": "assistant-ui",
+      "title": "assistant-ui",
+      "style": "ai-native",
+      "topic": "ai-interfaces",
+      "kind": "source-reference",
+      "repository": "assistant-ui/assistant-ui",
+      "branch": "main",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://github.com/assistant-ui/assistant-ui",
+      "download_status": "reference-only",
+      "notes": "Large monorepo (GitHub reports about 293 MB); prefer package/component install, not whole-repository download."
+    },
+    {
+      "id": "vercel-ai-elements-legacy",
+      "title": "Vercel AI Elements legacy repository",
+      "style": "ai-native",
+      "topic": "ai-interfaces",
+      "kind": "excluded",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://github.com/vercel/ai-elements",
+      "download_status": "excluded",
+      "notes": "Deprecated at end of November 2026; use shadcn-native successor instead."
+    },
+    {
+      "id": "square-ui",
+      "title": "Square UI",
+      "style": "data-command",
+      "topic": "dashboards-reporting",
+      "kind": "excluded",
+      "license": "Custom restrictive license",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://github.com/zerostaticthemes/square-ui",
+      "download_status": "excluded",
+      "notes": "License prohibits redistribution/republishing as standalone UI kits or template collections; do not mirror."
+    },
+    {
+      "id": "open-design-systems",
+      "title": "Open Design Systems directory",
+      "style": "swiss-editorial",
+      "topic": "ui-design-systems",
+      "kind": "catalog",
+      "license": "Per-project",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://www.designsystems.com/open-design-systems/",
+      "download_status": "link-only",
+      "notes": "Discovery index only; each linked system needs separate license and maintenance review."
+    },
+    {
+      "id": "shadcn-registry",
+      "title": "shadcn/ui registries and blocks",
+      "style": "modern-product",
+      "topic": "ui-design-systems",
+      "kind": "registry",
+      "license": "Per-registry/component",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://ui.shadcn.com/docs/registry",
+      "download_status": "registry-install",
+      "notes": "Install exact components into the target project; retain source and license notices."
+    },
+    {
+      "id": "figma-community",
+      "title": "Figma Community resource library",
+      "style": "creative-portfolio",
+      "topic": "figma-prototyping",
+      "kind": "catalog",
+      "license": "Per-resource; free and paid differ",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://www.figma.com/community",
+      "download_status": "link-only",
+      "notes": "Find wireframes, UI kits, site templates, widgets and plugins; no bulk scraping."
+    },
+    {
+      "id": "lucide-icons",
+      "title": "Lucide icon library",
+      "style": "technical-industrial",
+      "topic": "icons-visual-assets",
+      "kind": "package-reference",
+      "license": "ISC",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://lucide.dev/",
+      "download_status": "package-install",
+      "notes": "Consistent line icons; install package or copy selected SVGs with license notice."
+    },
+    {
+      "id": "heroicons",
+      "title": "Heroicons",
+      "style": "executive-minimal",
+      "topic": "icons-visual-assets",
+      "kind": "package-reference",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://heroicons.com/",
+      "download_status": "package-install",
+      "notes": "Small coherent icon family; avoid installing alongside multiple overlapping icon packs."
+    },
+    {
+      "id": "tabler-icons",
+      "title": "Tabler Icons",
+      "style": "creative-portfolio",
+      "topic": "icons-visual-assets",
+      "kind": "package-reference",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://tabler.io/icons",
+      "download_status": "package-install",
+      "notes": "Large outline icon family; subset by actual app usage."
+    },
+    {
+      "id": "openui-design-system",
+      "title": "OpenUI Design System",
+      "style": "technical-industrial",
+      "topic": "ui-design-systems",
+      "kind": "source-reference",
+      "repository": "openui/design-system",
+      "branch": "main",
+      "license": "Check repository license before download",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://github.com/openui/design-system",
+      "download_status": "license-review",
+      "notes": "Framework-agnostic, accessible and themeable web component work; not admitted to mirror until exact license verified."
+    },
+    {
+      "id": "wunderui",
+      "title": "WunderUI agentic design system",
+      "style": "ai-native",
+      "topic": "ai-interfaces",
+      "kind": "commercial-reference",
+      "license": "Free/paid terms; per-product review",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://wunderui.com/",
+      "download_status": "link-only",
+      "notes": "Figma+React+agent-oriented system; do not mirror commercial assets. Evaluate as a design reference."
+    },
+    {
+      "id": "goop-design-system",
+      "title": "Goop React + Tailwind design system",
+      "style": "adaptive-persona",
+      "topic": "brand-persona",
+      "kind": "reference",
+      "license": "Per-kit terms",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://goop.so/figma",
+      "download_status": "link-only",
+      "notes": "Design/code alignment reference; only import under explicit asset license."
+    },
+    {
+      "id": "figma-variables",
+      "title": "Figma variables and modes",
+      "style": "adaptive-persona",
+      "topic": "brand-persona",
+      "kind": "platform-feature",
+      "license": "Figma platform terms",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://help.figma.com/hc/en-us/articles/14506821864087-Create-and-manage-variables-and-modes",
+      "download_status": "platform-workflow",
+      "notes": "Use variables/modes to express brand invariants and context-specific themes."
+    },
+    {
+      "id": "ux-research-kit",
+      "title": "Figma UX research and wireframe resources",
+      "style": "editorial-placeholder",
+      "topic": "ux-research",
+      "kind": "catalog",
+      "license": "Per-resource",
+      "license_verified": false,
+      "download_url": null,
+      "source_url": "https://www.figma.com/community",
+      "download_status": "link-only",
+      "notes": "Select interview, journey-map, usability-test and wireframe files individually."
+    }
+  ]
+}
