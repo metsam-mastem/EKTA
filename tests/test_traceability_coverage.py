@@ -140,7 +140,8 @@ class TraceabilityCoverageTests(unittest.TestCase):
             self.assertEqual(report["summary"]["unregistered_collection_count"], 2)
             self.assertEqual(report["summary"]["unresolved_source_reference_count"], 0)
             self.assertEqual(report["summary"]["claims_without_evidence_count"], 1)
-            self.assertEqual(report["collections"][2]["legacy_reference_paths"], ["docs/EVIDENCE_INDEX.md"])
+            collections = {item["collection_id"]: item for item in report["collections"]}
+            self.assertEqual(collections["evidence"]["legacy_reference_paths"], ["docs/EVIDENCE_INDEX.md"])
 
     def test_unresolved_claim_source_reference_fails_coverage(self):
         with tempfile.TemporaryDirectory() as temporary:

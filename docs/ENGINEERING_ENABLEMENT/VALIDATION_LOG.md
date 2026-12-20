@@ -76,3 +76,6 @@ This is verification of the bounded static-analysis scope only. It does not esta
 - Test-first RED: workflow run `50600724486` failed at test discovery with the expected missing-module error before the implementation existed (688 tests discovered, one import error, five existing skips).
 - Implemented scope: manifest-declared claim/source collections, schema validation, duplicate detection, bidirectional source/claim links, mature-claim evidence requirement, explicit NOT_REGISTERED evidence/link collections, legacy index references, revision-bound JSON/Markdown report and CI artifact.
 - Exact-head validation remains pending; no PASS claim is made until the full workflow completes.
+
+
+- First implementation CI run `50601026913`: all repository validators and both new report generators passed; the 695-test suite had one test assertion failure because the test assumed manifest ordering while the report deliberately sorts collections by stable ID. Corrective change: resolve the evidence collection by `collection_id` rather than positional index. No production code change was required for this failure.
