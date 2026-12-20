@@ -48,3 +48,8 @@ python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
 ```
 
 The registry validator and inventory are read-only. The inventory reads Git tree metadata, not file contents. Neither certifies the underlying subsystem as production-ready. EKTA governance, accepted ADRs, canonical schemas and subsystem contracts remain authoritative.
+
+
+## Capability discovery for accessible AI workflows
+
+[UCAP integration](../UNIVERSAL_AI_ACCESSIBILITY/INTEGRATION_CROSSWALK.md) resolves user goals against the existing EEE/YEE capability inventory. This is a consumer integration; no parallel capability registry is introduced.
