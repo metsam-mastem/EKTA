@@ -1,5 +1,14 @@
 name: EKTA Office + Design Resource Launch
 on:
+  push:
+    paths:
+      - ".github/workflows/resource-launch.yml"
+      - "resources/design/manifest.json"
+      - "resources/office/manifest.json"
+      - "tools/design_resources.py"
+      - "tools/office_resources.py"
+      - "tools/resource_launch.py"
+      - "tools/validate_design_manifest.py"
   workflow_dispatch:
     inputs:
       max_archive_mb:
