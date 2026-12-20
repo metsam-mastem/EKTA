@@ -1,0 +1,39 @@
+{
+  "event_id": "50697306629-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T03:23:32+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50697306629-1",
+    "workflow_run_id": "50697306629",
+    "ref": "refs/heads/docs/ekta-hub-integration-audit-2026-12-21",
+    "commit_sha": "5a7e0ec2f6333b03f0c477a3c91a4046833209bb",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(audit): record hub audit follow-up evidence",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50697306629"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
