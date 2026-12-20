@@ -52,7 +52,7 @@ The generated `android/` directory is build output in this MVP; the checked-in s
 4. Open **پشته‌ها** to inspect detected ecosystems and their manifest paths.
 5. The local index persists on the same browser profile/device.
 
-The importer stores file blobs and metadata in browser IndexedDB. Browser quotas, available storage, and device memory constrain very large imports. The first MVP accepts directory selection; ZIP archive extraction, incremental re-import, selective checkout and Git object-level synchronization are not yet implemented.
+The importer stores file blobs and metadata in browser IndexedDB. Browser quotas, available storage, and device memory constrain very large imports. The MVP accepts directory selection on desktop Chromium and multi-file selection on Android/mobile. Multi-file selection does not preserve folder paths. ZIP archive extraction, incremental re-import, selective checkout and Git object-level synchronization are not yet implemented.
 
 ## Online web deployment
 
