@@ -134,12 +134,13 @@ python tools/design_resources.py --manifest resources/design/manifest.json --out
 ```
 
 - `design-vault-validate.yml` validates the manifest, downloader syntax and dry-run on changes.
-- `design-vault-download.yml` is a manual GitHub Actions workflow that downloads approved archives in parallel and uploads a 14-day artifact.
-- Downloads are not run automatically on every push. No downloaded code is executed; ZIPs are validated, hashed and packaged without extraction.
+- `design-vault-download.yml` provides a manual design-only download workflow.
+- `resource-launch.yml` runs the Office and Design download layers concurrently when their manifests/tools change, and also supports manual dispatch.
+- Downloads are never triggered by unrelated pushes. No downloaded code is executed; ZIPs are validated, hashed and packaged without extraction.
 
 ## Current download state
 
-**0 binary archives downloaded in this session.** Six MIT/Apache source archives are queued for a reproducible parallel download. A manual CI workflow is provided, but it has not been dispatched in this session. Actual download and ZIP sizes remain unmeasured until that workflow or the local downloader runs.
+**0 binary archives downloaded so far.** Six MIT/Apache source archives are queued for parallel acquisition. The first automatic launch exposed a missing default for the push-triggered workflow input; that was corrected. The retry is currently queued in GitHub Actions: [resource launch run](https://github.com/metsam-mastem/ekta/actions/runs/50685076443). Actual transfer and ZIP sizes remain unmeasured until that run completes. GitHub's repository-size indicators sum to about 190.2 MiB for the six candidates, but that is not a downloaded-byte total.
 
 ## References
 
