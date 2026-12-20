@@ -134,6 +134,7 @@ These locations describe implemented files on this branch, not necessarily compl
 
 - `docs/COMPUTER_SCIENCE_ENGINEERING_ATLAS/` — CS2023 knowledge mapping, ecosystem implementation audit checklist, capability extraction catalog, source register and repository remediation plan.
 - The atlas reuses canonical taxonomy, encyclopedia, ESIA, SOURCE, execution capability catalog, runtime and existing CI; it does not introduce parallel registries or runtimes.
+- `CS2023_EKTA_CROSSWALK.md` and `cs2023-ekta-crosswalk.json` map all 17 CS2023 knowledge areas to existing EKTA taxonomy IDs; concept coverage remains NOT AUDITED.
 
 ## Unified architecture and integration contract
 
