@@ -92,7 +92,6 @@ The atlas reaches implementation-ready status only when:
 - [Software Intelligence Atlas](../SOFTWARE_INTELLIGENCE_ATLAS/README.md)
 - [AI Systems Engineering Atlas](../AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
 - [Knowledge Intelligence / RAG](../KNOWLEDGE_INTELLIGENCE/README.md)
-- [Repository Exploration Atlas](../REPOSITORY_EXPLORATION/README.md)
 - [Unified Architecture](../UNIFIED_ARCHITECTURE.md)
 - [Execution capability catalog](../../execution-lab/execution-capabilities.json)
 - [Canonical taxonomy](../../taxonomy/MASTER_TAXONOMY.md)
