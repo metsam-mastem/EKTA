@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/platform-connector.schema.json",
+  "title":"EKTA GPCA Platform Connector Profile",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["connector_id","platform_id","version","operations","authentication","access_mode","status","documentation_url","limitations"],
+  "properties":{
+    "connector_id":{"type":"string","pattern":"^GPCA-CON-[0-9]{4}$"},
+    "platform_id":{"type":"string","pattern":"^GPCA-PLT-[0-9]{4}$"},
+    "version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "operations":{"type":"array","items":{"type":"string"}},
+    "authentication":{"enum":["NONE","API_KEY","OAUTH2","TOKEN","INSTANCE_CREDENTIAL","UNKNOWN"]},
+    "scopes":{"type":"array","items":{"type":"string"}},
+    "access_mode":{"enum":["READ_ONLY","READ_WRITE","UNKNOWN"]},
+    "status":{"enum":["PROPOSED","DOCUMENTED","IMPLEMENTED","TESTED","ENABLED","BLOCKED","DEPRECATED"]},
+    "documentation_url":{"type":"string","format":"uri"},
+    "rate_limit_policy":{"type":"string"},
+    "last_verified":{"type":"string","format":"date"},
+    "limitations":{"type":"array","items":{"type":"string"}}
+  }
+}
