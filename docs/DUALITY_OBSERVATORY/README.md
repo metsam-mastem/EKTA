@@ -95,6 +95,7 @@ A successful structural validation does not replace scanning the rendered QR cod
 - [Roadmap and acceptance](ROADMAP.md)
 - [Conceptual SVG map](../../assets/duality-observatory/duality-map.svg)
 - [Application](../../apps/duality-observatory/index.html)
+- [Taxonomy crosswalk](../../data/duality/taxonomy-crosswalk.json)
 - [Canonical data](../../data/duality/duality.json)
 - [Validator](../../tools/validate_duality_observatory.py)
 - [Test](../../tests/test_duality_observatory.py)
