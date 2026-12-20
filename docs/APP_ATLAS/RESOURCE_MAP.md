@@ -66,3 +66,23 @@ The existence of a repository does not establish that it is the complete app sou
 | https://f-droid.org/packages/org.fdroid.fdroid/ | Client listing and package metadata | Official app listing |
 
 **Important architecture note:** F-Droid's client, repository server tools and app metadata/build recipes are separate resources. The F-Droid project uses GitLab for its official source repositories. The license of the client does not automatically apply to every app distributed through its catalog.
+
+## 6. Spck Editor
+
+| Resource | Role | Status |
+|---|---|---|
+| https://docs.spck.io/en/ | Official documentation | Official |
+| https://docs.spck.io/en/editor | Edition and feature guide | Official |
+| https://docs.spck.io/en/git-support | Git and pull-request workflow documentation | Official |
+| https://github.com/spck-io/spck-docs | Documentation source | Official; verified |
+
+**Important source boundary:** the GitHub repository found is the documentation source, not verified source code for the Spck Android app. Do not label it as the app's source repository.
+
+## 7. Pydroid 3
+
+| Resource | Role | Status |
+|---|---|---|
+| https://play.google.com/store/apps/details?id=ru.iiec.pydroid3 | Official app listing, package ID and feature/legal statements | Official listing |
+| Public app source repository | Not identified in this research pass | Unresolved; do not infer absence |
+
+**Important licensing boundary:** the listing says some bundled binaries are GPL/LGPL and directs users to contact the developer for source. This does not make the entire Pydroid app open source and does not authorize redistribution of its APK.
