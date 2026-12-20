@@ -221,8 +221,10 @@ def analyze_impact(repo_root: Path, base: str, head: str = "HEAD") -> dict[str, 
         if node.get("type") == "repository_artifact" and node.get("label") in changed_paths:
             _add_reason(direct_node_reasons, node_id, f"referenced_artifact_changed:{node['label']}")
 
+    direct_node_ids = set(direct_node_reasons)
+    node_reasons = {key: set(value) for key, value in direct_node_reasons.items()}
     impacted_node_ids = _propagate(
-        set(direct_node_reasons), reverse_capability, direct_node_reasons,
+        direct_node_ids, reverse_capability, node_reasons,
         "dependent_on_impacted_node",
     )
 
@@ -239,18 +241,9 @@ def analyze_impact(repo_root: Path, base: str, head: str = "HEAD") -> dict[str, 
             "id": node_id,
             "type": node["type"],
             "label": node["label"],
-            "impact": "DIRECT" if node_id in direct_node_reasons else "TRANSITIVE",
-            "reasons": sorted(direct_node_reasons.get(node_id, set())),
+            "impact": "DIRECT" if node_id in direct_node_ids else "TRANSITIVE",
+            "reasons": sorted(node_reasons.get(node_id, set())),
         })
-
-    # Direct node reasons are also retained on transitive nodes by the propagation map.
-    for item in impacted_nodes:
-        if not item["reasons"]:
-            item["reasons"] = sorted(direct_node_reasons.get(item["id"], set()))
-        if item["impact"] == "TRANSITIVE":
-            item["reasons"] = sorted(direct_node_reasons.get(item["id"], set()) or {
-                reason for reason in direct_node_reasons.get(item["id"], set())
-            })
 
     impacted_paths = [
         {
