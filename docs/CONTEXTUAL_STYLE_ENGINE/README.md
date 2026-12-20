@@ -122,3 +122,15 @@ The design-vault validation workflow compiles this renderer and generates the ga
 - Theme tokens are deterministic and versioned.
 - Adapter output includes source, license and provenance.
 - User can preview, approve, reject and revert every generated style.
+
+
+## Profile-driven web adapter (implemented)
+
+The web adapter consumes the resolved profile JSON and emits a static, dependency-free web shell plus CSS custom properties. It supports LTR/RTL direction, responsive navigation, keyboard focus styling, reduced-motion preferences, and a bounded CSS token allowlist. It deliberately contains placeholder module data and no backend or telemetry.
+
+```bash
+python tools/contextual_style_resolver.py --output build/style-profile.json
+python tools/build_web_adapter.py --profile build/style-profile.json --output-dir build/web-adapter
+```
+
+Outputs: `build/web-adapter/index.html` and `build/web-adapter/theme.css`. CI compiles the adapter, runs its safety/RTL tests, and builds the shell from the sample profile. This is a static adapter MVP; live dashboard data, authentication, agent runtime and production design-system components remain separate integration tasks.
