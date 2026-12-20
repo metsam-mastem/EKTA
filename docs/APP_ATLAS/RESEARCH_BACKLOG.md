@@ -8,14 +8,14 @@
 - [x] Inspect representative crops from all four images.
 - [x] Detect alphabetical continuity: supplied order is not alphabetical.
 - [ ] Upload original ZIP/JPEG binaries to EKTA and verify byte-for-byte.
-- [ ] Generate full contact sheets and stable crop IDs.
+- [x] Add a reproducible icon-slot detector and stable candidate slot IDs.\n- [ ] Generate and upload verified contact sheets/crops.
 
 ## Phase 1 — Observation ledger
 - [x] Preserve initial OCR candidate strings from screenshots 1–3.
 - [x] Perform segmented English OCR across screenshots 1–4.
 - [x] Perform Persian OCR on screenshot 4 upper sections.
 - [ ] Complete visual label transcription for every row in all four screenshots.
-- [ ] Record one observation per icon, including coordinate and crop.
+- [x] Generate a 924-entry projection-based icon-slot coordinate ledger.\n- [ ] Visually confirm each candidate slot and reconcile the 92-slot difference.\n- [ ] Record one observation per confirmed icon, including coordinate and crop.
 - [ ] Separate folders/categories/system shortcuts from app icons.
 - [ ] Record repeated icons and duplicate-looking labels without premature merging.
 - [ ] Count all visible icons and reconcile count against ledger.
