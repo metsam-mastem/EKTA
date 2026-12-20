@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/resource-manifest.schema.json",
+  "title": "EKTA RAKE Resource Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "kind",
+          "max_bytes",
+          "approved_for_local_acquisition",
+          "license_reviewed",
+          "license_review_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+$"
+          },
+          "kind": {
+            "enum": [
+              "source_archive",
+              "release_asset",
+              "document",
+              "dataset",
+              "model",
+              "package",
+              "runtime",
+              "other"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "expected_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "category": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "license": {
+            "type": "string"
+          },
+          "license_reviewed": {
+            "type": "boolean"
+          },
+          "license_review_note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_for_local_acquisition": {
+            "type": "boolean"
+          },
+          "approved_for_redistribution": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  }
+}

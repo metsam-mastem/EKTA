@@ -2,7 +2,7 @@
 
 **Project ID:** EKTA-PRJ-DUALITY-0001  
 **Version:** 0.1.0  
-**Status:** IMPLEMENTED — static local-first prototype; validation pending  
+**Status:** IMPLEMENTED — static local-first prototype; structural validation and exact software-decoder verification passed; multi-device scan pending  
 **Parent:** EKTA Knowledge Intelligence / Atlas of Atlases  
 **Canonical app:** `apps/duality-observatory/`  
 **Canonical data:** `data/duality/duality.json`
@@ -42,7 +42,7 @@ Static local UI (HTML/CSS/JS)
 EKTA validation tool (Python stdlib)
 ```
 
-The app reads canonical data from the repository. It does not write back to the repository, transmit scan data, track users, or require a network connection when served locally.
+The app embeds a generated copy of the canonical JSON so it opens directly from `file://` as well as a local HTTP server. Run `python tools/build_duality_app.py` after changing the canonical JSON; the validator rejects stale embedded data. It does not write back to the repository, transmit scan data, track users or require network access.
 
 ## Religious-text handling
 

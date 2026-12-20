@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Structural validator for EKTA Duality Observatory data (stdlib only)."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/duality/duality.json"
+APP = ROOT / "apps/duality-observatory/index.html"
 
 def validate():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    html = APP.read_text(encoding="utf-8")
+    match = re.search(r'<script id="duality-data" type="application/json">(.*?)</script>', html, re.S)
+    assert match, "missing embedded canonical data block"
+    embedded = json.loads(match.group(1))
+    assert embedded == data, "embedded app data is stale; run tools/build_duality_app.py"
     assert data["project_id"] == "EKTA-PRJ-DUALITY-0001"
     assert len(data["qr_codes"]) == 2
     ids = [q["id"] for q in data["qr_codes"]]

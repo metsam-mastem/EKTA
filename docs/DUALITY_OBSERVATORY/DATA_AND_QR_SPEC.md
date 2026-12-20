@@ -40,3 +40,8 @@ These are thematic pointers only. Exact Arabic, translation wording and interpre
 ## Versioning
 
 Changing any QR payload requires regenerating its matrix and incrementing the data version. A payload and matrix must be updated atomically. Preserve previous versions in Git history.
+
+
+## Independent decode evidence
+
+On 2026-12-20, OpenCV QRCodeDetector decoded both canonical matrices and returned the exact declared UTF-8 payloads. Reproduce with `python -m pip install -r tools/requirements-duality-qr-verification.txt` followed by `python tools/verify_duality_qr.py`. This is independent software-decoder evidence, not multi-device acceptance; scanning on multiple physical devices remains a release gate.

@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtime"))
@@ -31,7 +32,8 @@ class InventionFactoryTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["status"], "PROPOSED")
-        self.assertEqual(len(data["records"]), 12)
+        expected = json.loads((ROOT / "data/inventions/catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["records"]), len(expected["records"]))
         self.assertTrue(all(item["id"].startswith("IF-") for item in data["records"]))
 
     def test_existing_world_and_overview_routes_remain_available(self):
