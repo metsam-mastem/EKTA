@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/app-atlas-record.schema.json",
-  "title": "EKTA Application Atlas Record",
+  "title": "EKTA Application Atlas Identity Record",
   "type": "object",
   "required": [
     "id",
@@ -46,7 +46,12 @@
         "AMBIGUOUS",
         "IDENTITY_MATCHED",
         "RESEARCHED",
-        "VERIFIED"
+        "TECHNICALLY_REVIEWED",
+        "VERIFIED",
+        "NOT_FOUND",
+        "DISCONTINUED",
+        "DUPLICATE_CONFIRMED",
+        "OUT_OF_SCOPE"
       ]
     },
     "categories": {
@@ -99,6 +104,13 @@
         "format": "uri"
       }
     },
+    "store_listings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
     "github_repositories": {
       "type": "array",
       "items": {
@@ -106,7 +118,21 @@
         "format": "uri"
       }
     },
+    "gitlab_repositories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
     "huggingface_resources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "privacy_policy_urls": {
       "type": "array",
       "items": {
         "type": "string",
@@ -134,6 +160,12 @@
         "type": "string"
       }
     },
+    "observation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "duplicate_candidate_ids": {
       "type": "array",
       "items": {
@@ -145,6 +177,13 @@
         "string",
         "null"
       ]
+    },
+    "last_reviewed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
     },
     "review_notes": {
       "type": "string"
