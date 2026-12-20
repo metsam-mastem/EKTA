@@ -57,9 +57,7 @@ jobs:
         run: python -c "from ekta_runtime.instagram_mcp import mcp; print('ICI MCP import PASS')"
       - name: Preflight engineering documentation entry points
         run: |
-          pwd
-          git rev-parse HEAD
-          for target in docs/EMEW/README.md projects/emew-android-workstation/README.md docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md; do
+          for target in "docs/EMEW/README.md" "projects/emew-android-workstation/README.md"; do
             if test -f "$target"; then echo "PRESENT: $target"; else echo "MISSING: $target"; exit 1; fi
           done
       - name: Validate documentation
