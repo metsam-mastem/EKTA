@@ -16,7 +16,7 @@ TOKEN_MAP = {
     "type.display": "--ekta-font-display",
     "radius": "--ekta-radius",
 }
-SAFE_VALUE = re.compile(r"^[#(),.%\w\s\-/'"]+$")
+SAFE_VALUE = re.compile(r"""^[#(),.%\w\s\-/'"]+$""")
 
 def css_value(value):
     value = str(value)
