@@ -58,10 +58,18 @@ Candidates: Digipay; Tapsi; Bankino; ANZ Cloud Storage; Play Billing Lab; Aptoid
 ## 18. Games and entertainment
 Candidates: Roblox; Namava; PolyBuzz; YouTube; YT Music; SoundCloud; Pinterest.
 
-## 19. Unknown / unresolved / icon-only
-- All icons in screenshot 4 remain unresolved until coordinate-indexed crop review or an Android package inventory is available.
+## 19. Finance, commerce and local services
+Candidates: Digipay; Tapsi; Bankino; ANZ Cloud Storage; Play Billing Lab; Aptoide; Appy Pie; Bizplanr; Bankino; Banket; باسلام; بازار; دیوار; تارا; همراه بانک ملت; همراه بانک سپه; بیمه سلامت من.
+
+## 20. Persian-language, regional and government/service applications
+Candidates: ایتا; بله; سروش+; روبیکا; نشان; دولت من; پیشخوان; پیام‌نگار; پیام‌رسانی; پارس نامبر; عدلا; همیار; هامون; شکن; آتنا; امضای ملت; اف‌دروید; فلوریس بورد; کلیپ‌کیبورد; سندنگار; بینا ویرا; مینی‌بی.
+These labels are transcription candidates. Confirm exact brand spelling, publisher, package ID and official domain before assigning capabilities or ownership.
+
+## 21. Unknown / unresolved / icon-only
+- The 832 observation rows are not 832 confirmed unique apps; duplicates, folders, shortcuts and OCR mistakes are retained.
+- Coordinate-level icon crops remain pending across all four images.
 - Clipped labels and OCR-only strings remain provisional.
-- Similar labels (for example, two entries named CodeWords) must remain separate until package IDs and icon evidence establish identity.
+- Similar labels (for example, repeated CodeWords, ChatGPT, Clipboard or AI Hub) must remain separate until package IDs and icon evidence establish identity.
 
 ## Next review actions
 1. Add source-image coordinates and crop references to each candidate.
@@ -70,3 +78,7 @@ Candidates: Roblox; Namava; PolyBuzz; YouTube; YT Music; SoundCloud; Pinterest.
 4. Add sourced feature, pricing, offline and API statements.
 5. Link only verified GitHub repositories and Hugging Face resources.
 6. Generate JSONL/CSV records and run schema validation.
+
+
+## Cross-cutting review note
+The supplied file order is not the likely alphabetical reading order. Use screen_4 → screen_3 → screen_2 → screen_1 for browsing, while preserving original file order in provenance. See [SOURCE_SEQUENCE_AND_OVERLAP.md](SOURCE_SEQUENCE_AND_OVERLAP.md).
