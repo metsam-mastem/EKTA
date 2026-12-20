@@ -57,7 +57,7 @@ For each identity:
 - [ ] Propose adopt/adapt/integrate/replace/reference/avoid decision.
 
 ## Phase 6 — Quality assurance and publication
-- [x] Add JSONL/schema and cross-reference validator script.\n- [ ] Run validator in a clean checkout and fix all reported issues.
+- [x] Add JSONL/schema and cross-reference validator script.\n- [x] Run validator in a clean GitHub Actions checkout; APP ATLAS validation passed (run 50627755753).
 - [ ] Validate all URLs and repository ownership.
 - [ ] Run duplicate and alias consistency checks.
 - [ ] Check every factual claim has evidence.
