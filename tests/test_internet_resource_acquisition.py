@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+import jsonschema
 
 from tools.internet_resource_acquisition import load_manifest, build_plan
 
@@ -64,3 +65,9 @@ def test_manifest_rejects_windows_path_separators_and_drive_prefixes(tmp_path):
         load_manifest(write_manifest(tmp_path, [resource(destination=r"..\\outside.zip")]))
     with pytest.raises(ValueError, match="destination"):
         load_manifest(write_manifest(tmp_path, [resource(destination="C:/outside.zip")]))
+
+def test_committed_manifest_conforms_to_json_schema():
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "integrations/internet-resource-acquisition/registry/resource-manifest.json").read_text(encoding="utf-8"))
+    schema = json.loads((root / "schemas/internet-resource-acquisition-manifest.schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(instance=manifest, schema=schema)
