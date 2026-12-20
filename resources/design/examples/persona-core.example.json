@@ -1,0 +1,28 @@
+{
+  "persona_id": "example-ekta-persona",
+  "identity_signature": "EXAMPLE-PERSONA",
+  "brand_core": {
+    "accent": "#6D4AFF",
+    "mark": "EXAMPLE-MARK",
+    "voice": "clear, confident, curious"
+  },
+  "invariants": [
+    "identity_signature",
+    "brand_core.accent",
+    "brand_core.mark",
+    "brand_core.voice",
+    "accessibility.minimum_contrast"
+  ],
+  "forbidden_drift": [
+    "impersonation",
+    "deceptive_affiliation",
+    "cultural_stereotyping",
+    "low_contrast",
+    "hidden_ai_actions"
+  ],
+  "accessibility": {
+    "minimum_contrast": 4.5,
+    "keyboard_focus_required": true,
+    "reduced_motion_supported": true
+  }
+}
