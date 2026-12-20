@@ -1,6 +1,6 @@
 # Universal AI Creation & Accessibility Platform
 
-**Program ID:** EKTA-UCAP-0001  
+**ID:** EKTA-UCAP-0001  
 **Version:** 0.1.0  
 **Status:** PROPOSED — integration architecture and contract baseline  
 **Scope:** Cross-cutting user-access and task-completion layer  
