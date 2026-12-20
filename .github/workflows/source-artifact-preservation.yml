@@ -1,0 +1,120 @@
+name: EKTA preserve completed source artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_dropbox_migration:
+        type: boolean
+        description: Confirm transfer of the 50 verified source snapshots to Dropbox
+        required: true
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ekta-source-artifact-preservation
+  cancel-in-progress: false
+
+jobs:
+  preserve:
+    if: inputs.confirm_dropbox_migration == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Verify Dropbox credentials are configured
+        env:
+          DROPBOX_APP_KEY: \${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: \${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: \${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          if [[ -z "$DROPBOX_APP_KEY" || -z "$DROPBOX_APP_SECRET" || -z "$DROPBOX_REFRESH_TOKEN" ]]; then
+            echo "::error::Dropbox migration is blocked. Configure DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_REFRESH_TOKEN repository secrets."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install Zstandard
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+
+      - name: Download initial acquisition artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ekta-source-batch-*
+          path: preservation/initial
+          run-id: 50033242623
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
+
+      - name: Download remaining acquisition artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ekta-source-batch-*
+          path: preservation/remainder
+          run-id: 50035128982
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
+
+      - name: Download corrected Ardour artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ekta-ardour-source-50034882788
+          path: preservation/ardour
+          run-id: 50034882788
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
+
+      - name: Verify all inner source archives
+        run: |
+          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --output preservation-manifest.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("preservation-manifest.json").read_text())
+          if d["resource_count"] != 50:
+              raise SystemExit(f"Expected 50 verified resources, got {d['resource_count']}")
+          if not d["verified"]:
+              raise SystemExit("One or more archive manifests are incomplete")
+          print("PASS: all 50 inner archives match their SHA-256 records")
+          PY
+
+      - name: Build migration bundle
+        run: |
+          tar -cf - preservation preservation-manifest.json | zstd -3 -T0 -o ekta-source-preservation-\${{ github.run_id }}.tar.zst
+          sha256sum ekta-source-preservation-\${{ github.run_id }}.tar.zst > ekta-source-preservation-\${{ github.run_id }}.tar.zst.sha256
+
+      - name: Upload bundle with resumable Dropbox session and verify remote content hash
+        env:
+          DROPBOX_APP_KEY: \${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: \${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: \${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          python SOURCE/scripts/dropbox_uploader.py \
+            --file ekta-source-preservation-\${{ github.run_id }}.tar.zst \
+            --dropbox-path /EKTA/source-acquisitions/preserved-50/ekta-source-preservation-\${{ github.run_id }}.tar.zst \
+            --receipt dropbox-preservation-receipt.json
+
+      - name: Preserve migration evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-source-preservation-evidence-\${{ github.run_id }}
+          path: |
+            preservation-manifest.json
+            ekta-source-preservation-\${{ github.run_id }}.tar.zst.sha256
+            dropbox-preservation-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
