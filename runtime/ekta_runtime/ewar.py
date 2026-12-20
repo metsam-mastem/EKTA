@@ -234,3 +234,31 @@ def create_ewar_router(root: Path, api_token: str | None) -> APIRouter:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
 
     return router
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Expose the capability catalog and safe inspection calls to local scripts."""
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(prog="ekta-ewar", description="EKTA Engineering Workbench & Automation Runtime")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("capabilities", help="list canonical callable and planned capabilities")
+    invoke = sub.add_parser("invoke", help="invoke an allowlisted read-only inspection operation")
+    invoke.add_argument("operation_id")
+    invoke.add_argument("--arguments", default="{}", help="JSON object; read-only operations currently accept {}")
+    args = parser.parse_args(argv)
+    if args.command == "capabilities":
+        print(json.dumps(list_capabilities(), ensure_ascii=False, indent=2))
+        return 0
+    try:
+        arguments = json.loads(args.arguments)
+        result = invoke_operation(args.operation_id, arguments)
+    except (json.JSONDecodeError, EWAInvocationError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
