@@ -691,3 +691,8 @@ The additive FontLab implementation and operating contract are in [projects/font
 ## EKTA Git Ecosystem
 
 The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
+
+
+## Applied Systems Engineering Atlas
+
+The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) provides a cross-domain method for system definition, architecture selection, lifecycle engineering, system composition, verification, validation and evidence-based application design. It reuses EKTA taxonomy and specialist atlases; it does not duplicate their canonical technical records. Its initial documentation baseline is registered as EKTA-ATL-000011. Runtime implementation and validation remain staged.

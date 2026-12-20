@@ -1,0 +1,28 @@
+# System Case Template
+
+- ID: ASEA-SYS-xxxxxx
+- Title:
+- Version:
+- Status: PROPOSED
+- Purpose / mission:
+- Stakeholders:
+- Operational context:
+- System boundary:
+- Explicit exclusions:
+- Assumptions:
+- Constraints:
+- Use scenarios:
+- Required capabilities:
+- System elements:
+- Interfaces:
+- Dependencies:
+- Operating modes:
+- Failure / degraded modes:
+- Measures and acceptance criteria:
+- Risks and hazards:
+- Verification plan:
+- Validation plan:
+- Configuration baseline:
+- Evidence references:
+- Known limitations:
+- Review history:
