@@ -132,6 +132,7 @@ Never infer a higher status from a lower one.
 - [Real-world system-body narrative: wastewater treatment plant](REAL_WORLD_SYSTEM_BODY_NARRATIVE.md)
 - [OMNILANG and Product Factory integration](OMNILANG_PRODUCT_FACTORY.md)
 - [Discovery register and critical assessment](DISCOVERY_REGISTER.md)
+- [EKTA integration crosswalk](EKTA_INTEGRATION_CROSSWALK.md)
 - [Body Genome schema](../../schemas/system-body.schema.json)
 - [Reference validator](../../tools/system_body_validate.py)
 - [Example body manifest](../../examples/system-bodies/knowledge-file-system/body.json)
