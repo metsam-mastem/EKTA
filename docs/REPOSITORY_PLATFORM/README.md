@@ -24,7 +24,7 @@ From the repository root:
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/apps/repository-platform/`. On first visit, install the PWA from the browser menu. After the application shell is cached, it opens offline.
+For a fully integrated local experience, start the existing EKTA Runtime using `sh scripts/start.sh` (Windows: `powershell -ExecutionPolicy Bypass -File scripts/start.ps1`) and open `http://127.0.0.1:8000/platform/`. The platform is mounted by the existing FastAPI runtime and can read its health and UEIL capability endpoints on the same origin. For a static-only preview, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/apps/repository-platform/`; in this mode Runtime integration is unavailable. On first visit, install the PWA from the browser menu. After the application shell is cached, it opens offline.
 
 ### Android
 
@@ -79,5 +79,5 @@ Open **اتصال و همگام‌سازی**, enter `metsam-mastem/EKTA`, and ch
 - No private-repository auth or GitHub write access.
 - No ZIP/TAR import, clone/pull, bidirectional sync or conflict resolver.
 - No execution of imported stacks.
-- No claim that all 2,700+ repository entries have been exhaustively mapped to runnable app features.
+- No claim that all 2,700+ repository entries have been exhaustively mapped to runnable app features.\n- Runtime mounting is read-only at this stage: health and UEIL capability discovery only; execution, write operations and privileged adapters remain outside the MVP.
 - Android CI build is a packaging target; an APK is not claimed until Actions succeeds and its artifact is verified.
