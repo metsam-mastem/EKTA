@@ -58,3 +58,9 @@ def test_manifest_rejects_path_traversal(tmp_path):
 def test_manifest_rejects_unbounded_or_invalid_size(tmp_path):
     with pytest.raises(ValueError, match="max_bytes"):
         load_manifest(write_manifest(tmp_path, [resource(max_bytes=0)]))
+
+def test_manifest_rejects_windows_path_separators_and_drive_prefixes(tmp_path):
+    with pytest.raises(ValueError, match="destination"):
+        load_manifest(write_manifest(tmp_path, [resource(destination=r"..\\outside.zip")]))
+    with pytest.raises(ValueError, match="destination"):
+        load_manifest(write_manifest(tmp_path, [resource(destination="C:/outside.zip")]))
