@@ -237,8 +237,8 @@
       "parent": "technology"
     },
     {
-      "id": "ethics",
-      "label": "اخلاق",
+      "id": "applied-ethics",
+      "label": "اخلاق کاربردی",
       "parent": "ethics"
     },
     {
