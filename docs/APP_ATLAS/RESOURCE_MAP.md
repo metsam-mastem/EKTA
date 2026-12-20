@@ -54,3 +54,15 @@ No Hugging Face model, dataset or Space has been attached to these four applicat
 ## Research coverage rule
 
 The existence of a repository does not establish that it is the complete app source, that its license covers every bundled asset, or that the app itself is fully open source. Every resource record must state its role, owner, license evidence, last checked date and relationship confidence.
+
+## 5. F-Droid
+
+| Resource | Role | Status |
+|---|---|---|
+| https://gitlab.com/fdroid/fdroidclient | Android client source | Official; verified |
+| https://gitlab.com/fdroid/fdroidserver | Repository server and maintenance tools | Official project repository |
+| https://gitlab.com/fdroid/fdroiddata | App metadata and build recipes | Official project repository |
+| https://f-droid.org/en/docs/Release_Channels_and_Signing_Keys/ | Release channels and signing-key documentation | Official docs |
+| https://f-droid.org/packages/org.fdroid.fdroid/ | Client listing and package metadata | Official app listing |
+
+**Important architecture note:** F-Droid's client, repository server tools and app metadata/build recipes are separate resources. The F-Droid project uses GitLab for its official source repositories. The license of the client does not automatically apply to every app distributed through its catalog.
