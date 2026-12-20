@@ -8,6 +8,7 @@ Current repository-wide audit package (2026-12-20):
 4. [Byte-level audit method](EKTA_BYTE_LEVEL_AUDIT_METHOD_2026-12-20.md) — exact tracked-blob hashing and scope limits.
 5. [Byte census tool](../../tools/audit_repository_bytes.py) — reproducible SHA-256 manifest and exact duplicate detection.
 6. [Byte census workflow](../../.github/workflows/ekta-byte-audit.yml) — exact-revision CI artifact generation.
+7. [Exact-duplicate triage](EKTA_EXACT_DUPLICATE_TRIAGE_2026-12-20.md) — disposition of both byte-identical groups; no deletion.
 
 ## Verified byte-census evidence
 
