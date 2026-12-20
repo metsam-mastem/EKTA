@@ -253,3 +253,8 @@ The cross-domain physical-product discovery workflow is indexed at [EKTA Physica
 ## Comprehensive Hardware, Electronics & Workflow Atlas
 
 The consolidated topic and workflow index is available in [Hardware, Electronics & Circuit Engineering Atlas](HARDWARE_ELECTRONICS_WORKFLOW_ATLAS.md). It catalogs hardware system classes, engineering foundations, component families, circuit families, PCB engineering, embedded systems, interfaces, power systems, mechanical/thermal integration, laboratory equipment, simulation, manufacturing, verification, software toolchains, standards topics and 26 hardware lifecycle workflows. This is a documentation and navigation index; specialist ownership remains with HES, EDPA, EID, Semiconductor Atlas, PESA, BAIE, UEIL and the Robotics Manufacturing Factory. No exhaustive research, software installation, physical build or hardware validation is implied.
+
+
+## Transformer Winding Material Recovery
+
+The additive [Transformer Copper Winding Recovery and Reuse](TRANSFORMER_MATERIAL_RECOVERY.md) note records material classification, reuse routes for electronics and art, conservative transformer disassembly gates, electrical verification limits, workshop inventory labels and evidence requirements. It is an initial documentation record based on user-supplied photographs; exact component identity, source research and physical tests remain NOT RUN. The guide does not authorize mains work or safety-critical reuse.
