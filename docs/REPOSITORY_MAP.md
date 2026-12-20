@@ -316,3 +316,13 @@ The initial coordinator does not execute models, adapters, external processes or
 - `schemas/software-record.schema.json` — software record contract.
 - `tools/validate_software_atlas.py`, `tests/test_software_atlas.py` — standard-library structural validation and focused tests.
 - `.github/workflows/software-atlas.yml` — focused catalog validation workflow.
+
+
+## EKTA Duality Observatory
+
+- `docs/DUALITY_OBSERVATORY/` — project charter, conceptual model, QR/data specification and staged roadmap.
+- `apps/duality-observatory/index.html` — offline-capable static web UI with locally rendered QR canvases, knowledge tree and comparison view.
+- `data/duality/duality.json` — canonical messages, QR matrices, tree nodes, comparison dimensions and safeguards.
+- `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
+
+The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
