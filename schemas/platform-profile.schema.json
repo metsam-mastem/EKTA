@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/platform-profile.schema.json",
+  "title":"EKTA GPCA Platform Profile",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["platform_id","name","domain","canonical_url","hosting_model","access_model","evidence_status","source_ids","limitations"],
+  "properties":{
+    "platform_id":{"type":"string","pattern":"^GPCA-PLT-[0-9]{4}$"},
+    "name":{"type":"string","minLength":2},
+    "operator":{"type":"string"},
+    "domain":{"type":"string","minLength":2},
+    "canonical_url":{"type":"string","format":"uri"},
+    "documentation_url":{"type":"string","format":"uri"},
+    "api_surface":{"type":"array","items":{"type":"string"}},
+    "hosting_model":{"enum":["hosted","self-hosted","hosted-and-self-managed","community-and-standards","open-source-ecosystem","community-and-project-network"]},
+    "access_model":{"enum":["public","public-and-account-scoped","account-scoped","instance-defined","unknown"]},
+    "evidence_status":{"enum":["DISCOVERED","PRIMARY_SOURCE_REVIEWED","REPRODUCED","INDEPENDENTLY_VALIDATED","BLOCKED","DEPRECATED"]},
+    "source_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "limitations":{"type":"array","items":{"type":"string"}},
+    "license_status":{"type":"string"},
+    "last_reviewed":{"type":"string","format":"date"}
+  }
+}
