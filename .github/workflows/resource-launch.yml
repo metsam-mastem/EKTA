@@ -1,0 +1,36 @@
+name: EKTA Office + Design Resource Launch
+on:
+  workflow_dispatch:
+    inputs:
+      max_archive_mb:
+        description: Maximum size per design source archive (MB)
+        required: true
+        default: "100"
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate design resource manifest
+        run: python tools/validate_design_manifest.py
+      - name: Validate downloader syntax
+        run: python -m py_compile tools/design_resources.py tools/office_resources.py tools/resource_launch.py
+      - name: Run Office and Design layers concurrently
+        run: |
+          python tools/resource_launch.py --root build/resource-launch
+      - name: Upload measured bundle and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-resource-launch
+          path: |
+            build/resource-launch/ekta-resource-launch.zip
+            build/resource-launch/launch-report.json
+            build/resource-launch/office/download-report.json
+            build/resource-launch/design/download-report.json
+            build/resource-launch/design/SHA256SUMS.txt
+          retention-days: 14
+          if-no-files-found: warn
