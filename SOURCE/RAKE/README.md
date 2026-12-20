@@ -55,7 +55,8 @@ See SOURCE/schemas/resource-manifest.schema.json. Every resource has a stable ID
 |---|---|
 | Generic HTTP(S) acquisition | Implemented; CI pending |
 | HTTP Range resume | Implemented; server-dependent |
-| SHA-256 content-addressed deduplication | Implemented |\n| Per-resource transfer rate limiting | Implemented in this change; CI pending |
+| SHA-256 content-addressed deduplication | Implemented |
+| Per-resource transfer rate limiting | Implemented in this change; CI pending |
 | Explicit license-review gate | Implemented |
 | Safe ZIP/TAR extraction | Implemented; CI pending |
 | GitHub source snapshots | Reuse SOURCE/scripts/source_fetcher.py |
