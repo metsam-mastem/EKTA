@@ -9,6 +9,7 @@ EKTA/
 ├── LICENSE-STATUS.md
 ├── docs/
 │   ├── USER_DOCUMENTATION_INDEX.md
+│   ├── EWAR/               # Integrated engineering workbench and automation runtime
 │   ├── PROJECT_OVERVIEW.md
 │   ├── USER_SETUP.md
 │   ├── USER_INSTALLATION.md
