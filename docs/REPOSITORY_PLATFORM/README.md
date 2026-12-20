@@ -35,6 +35,7 @@ For local Android builds, install Node.js 20+, Java 21 and Android SDK, then:
 ```bash
 cd apps/repository-platform
 npm install
+npm run prepare:web
 npx cap add android
 npm run android:sync
 cd android
