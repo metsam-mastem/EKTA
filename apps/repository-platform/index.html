@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111713"><meta name="description" content="EKTA Universal Repository Platform — offline-first repository workspace">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>EKTA · Repository Platform</title>
+<style>
+:root{color-scheme:dark;--bg:#101511;--panel:#19211b;--panel2:#202a22;--line:#354137;--text:#edf3ed;--muted:#a0aea2;--accent:#d1dda9;--good:#8bd5a5;--warn:#e5c27b;--bad:#ed9189;font:15px/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#26372b 0,transparent 42%),var(--bg);color:var(--text)}
+header{padding:24px max(18px,calc((100vw - 1250px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.brand small{color:var(--accent);letter-spacing:.13em}.brand h1{margin:2px 0;font-size:clamp(23px,4vw,36px)}p{color:var(--muted);margin:4px 0}
+main{max-width:1250px;margin:auto;padding:20px 16px 55px}.status{border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--good);font-size:12px}
+.tabs,.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}button,input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}button{cursor:pointer}button.primary{background:#d1dda9;color:#172017;border-color:#d1dda9;font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}input{min-width:170px;flex:1}button:hover{border-color:var(--accent)}
+.tab[aria-selected=true]{border-color:var(--accent);color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0}.stat,.panel,.stack{background:linear-gradient(145deg,var(--panel),#151b16);border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:24px;display:block}.stat span,.muted{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:14px}.stacklist{display:grid;gap:9px}.stack h3{margin:2px 0 4px;font-size:16px}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--accent);font-size:11px;margin:2px}
+.hidden{display:none!important}.drop{border:1px dashed #71806e;border-radius:14px;padding:22px;text-align:center;background:#182019}.drop input{margin-top:10px}.log{max-height:210px;overflow:auto;white-space:pre-wrap;background:#0b100c;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.6 ui-monospace,monospace;color:#c4d2c3}
+.item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}.item code{color:var(--accent);overflow-wrap:anywhere}
+.note{border-right:3px solid var(--warn);padding:9px 12px;background:#282318;color:#e8d8ae;border-radius:6px;font-size:13px}
+footer{color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><small>ENGINEERING KNOWLEDGE & TECHNIQUES ATLAS</small><h1>EKTA Repository Platform</h1><p>یک هسته، چند پشته مستقل؛ محلی، آفلاین و همگام با Git</p></div><div class="status" id="network">در حال بررسی اتصال…</div></header>
+<main>
+<div class="tabs" role="tablist"><button class="tab" data-tab="overview" aria-selected="true">نمای کلی</button><button class="tab" data-tab="import" aria-selected="false">ورود مخزن</button><button class="tab" data-tab="stacks" aria-selected="false">پشته‌ها</button><button class="tab" data-tab="sync" aria-selected="false">اتصال و همگام‌سازی</button></div>
+<section id="overview">
+<div class="grid"><div class="stat"><b id="fileCount">0</b><span>فایل واردشده</span></div><div class="stat"><b id="stackCount">0</b><span>پشته شناسایی‌شده</span></div><div class="stat"><b id="bytesCount">0 B</b><span>حجم محلی</span></div><div class="stat"><b id="sourceCount">0</b><span>منبع ثبت‌شده</span></div></div>
+<div class="layout"><div class="panel"><h2>فضای کاری</h2><p>مخزن محلی را وارد کن یا نسخه آنلاین را بررسی کن. داده‌های واردشده در IndexedDB همین دستگاه ذخیره می‌شوند.</p><div class="actions"><button class="primary" data-goto="import">وارد کردن پوشه مخزن</button><button data-goto="sync">اتصال به GitHub</button></div><div id="recent" class="muted">هنوز منبعی وارد نشده است.</div></div><div class="panel"><h2>وضعیت سامانه</h2><div id="health"></div></div></div>
+</section>
+<section id="import" class="hidden">
+<div class="panel"><h2>ورود پوشه یا سورس</h2><p>پوشه checkout شده EKTA را انتخاب کن. مرورگر فایل‌ها را می‌خواند، ساختار و manifestها را تحلیل می‌کند و نسخه محلی را در پایگاه داده دستگاه نگه می‌دارد.</p>
+<div class="drop"><strong>انتخاب پوشه ریشه مخزن</strong><br><span class="muted">Chrome / Edge و مرورگرهای سازگار · انتخاب پوشه کامل</span><br><input id="folderInput" type="file" webkitdirectory directory multiple></div>
+<div class="note" style="margin-top:12px">امنیت: این نسخه فقط فایل‌ها و manifestها را می‌خواند. هیچ اسکریپت، برنامه، workflow یا باینری واردشده را اجرا نمی‌کند. برای مخزن‌های بزرگ، محدودیت فضای ذخیره‌سازی مرورگر و حافظه دستگاه تعیین‌کننده است.</div>
+<div id="importProgress" class="muted" style="margin-top:12px">آماده ورود.</div><pre id="importLog" class="log">در انتظار انتخاب پوشه…</pre></div>
+</section>
+<section id="stacks" class="hidden"><div class="panel"><h2>رجیستری پشته‌های کشف‌شده</h2><p>پشته‌ها بر اساس نشانه‌های واقعی فایل‌ها تشخیص داده می‌شوند؛ وجود manifest به‌تنهایی به معنی نصب یا قابلیت اجرا نیست.</p><div id="stacksList" class="stacklist"></div></div></section>
+<section id="sync" class="hidden"><div class="layout"><div class="panel"><h2>اتصال به مخزن آنلاین</h2><p>برای خواندن ساختار GitHub، نام مخزن عمومی را وارد کن. این عملیات فقط خواندنی است و نیاز به توکن ندارد.</p><div class="toolbar"><input id="repoName" value="metsam-mastem/EKTA" aria-label="GitHub repository"><button class="primary" id="connectRepo">بررسی مخزن</button></div><div id="remoteResult" class="muted">اتصال هنوز انجام نشده است.</div></div><div class="panel"><h2>قواعد همگام‌سازی</h2><ul><li>Git مرجع canonical برای سورس و تاریخچه است.</li><li>IndexedDB فقط نسخه محلی و مشتق‌شده است.</li><li>هیچ فایلی خودکار روی main نوشته نمی‌شود.</li><li>تعارض‌ها باید به changeset و بررسی انسانی تبدیل شوند.</li><li>اتصال خصوصی و عملیات نوشتن در مرحله بعد با OAuth/توکن امن و تأیید صریح اضافه می‌شود.</li></ul></div></div></section>
+<footer>EKTA Repository Platform · MVP 0.1 · PWA · IndexedDB · GitHub read-only connector · Android package target: Capacitor</footer>
+</main><script type="module" src="./app.js"></script></body></html>
