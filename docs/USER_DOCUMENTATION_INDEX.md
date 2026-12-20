@@ -252,3 +252,11 @@ CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin
 ## مفاهیم پایه مهندسی نرم‌افزار، سیستم‌عامل و زیرساخت
 
 - [سری مستقل مفاهیم مهندسی بازنویسی‌شده](CONCEPT_SERIES_INDEPENDENT_REBUILD_2026-12-15.md) — ۱۵ مدخل تازه‌نویسی‌شده با شناسه‌های مستقل و منابع مشخص. این مدخل‌ها جایگزین بایت‌به‌بایت آرشیو گمشده نیستند و وضعیت بازیابی آرشیو اصلی در issue #214 جداگانه باقی می‌ماند.
+
+
+## علوم کامپیوتر و مهندسی نرم‌افزار
+
+- [اطلس علوم کامپیوتر و مهندسی نرم‌افزار](COMPUTER_SCIENCE_ENGINEERING_ATLAS/README.md) — نگاشت ۱۷ حوزه CS2023 به دانش و معماری EKTA.
+- [چک‌لیست ممیزی اکوسیستم محاسباتی](COMPUTER_SCIENCE_ENGINEERING_ATLAS/IMPLEMENTATION_AUDIT_CHECKLIST.md) — ممیزی دانش، ابزارها، پیاده‌سازی، امنیت، عملیات و کیفیت مخزن.
+- [کاتالوگ استخراج قابلیت](COMPUTER_SCIENCE_ENGINEERING_ATLAS/CAPABILITY_EXTRACTION_CATALOG.md) — تبدیل دانش به قابلیت، رابط، ابزار و محصول.
+- [برنامه اصلاح ساختار مخزن](COMPUTER_SCIENCE_ENGINEERING_ATLAS/REPOSITORY_REMEDIATION_PLAN.md) — اقدامات مرحله‌ای و غیرمخرب.
