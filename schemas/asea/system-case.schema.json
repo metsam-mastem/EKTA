@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/asea/system-case.schema.json",
+  "title": "ASEA System Case",
+  "type": "object",
+  "required": ["id", "record_type", "title", "version", "status", "purpose", "boundary", "context", "elements", "interfaces", "scenarios", "measures", "limitations"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ASEA-SYS-[0-9]{6}$"},
+    "record_type": {"const": "SystemCase"},
+    "title": {"type": "string", "minLength": 3},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "RESEARCHED", "VERIFIED", "IMPLEMENTED", "VALIDATED", "NOT_RUN", "BLOCKED", "DEPRECATED"]},
+    "purpose": {"type": "string", "minLength": 10},
+    "boundary": {"type": "object", "required": ["included", "excluded"], "properties": {"included": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "excluded": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "context": {"type": "object", "required": ["environment", "stakeholders", "assumptions", "constraints"], "properties": {"environment": {"type": "string"}, "stakeholders": {"type": "array", "items": {"type": "string"}}, "assumptions": {"type": "array", "items": {"type": "string"}}, "constraints": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "elements": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^ASEA-ELE-[0-9]{6}$"}},
+    "interfaces": {"type": "array", "items": {"type": "string", "pattern": "^ASEA-IFC-[0-9]{6}$"}},
+    "scenarios": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "measures": {"type": "array", "items": {"type": "object", "required": ["name", "unit", "acceptance"], "properties": {"name": {"type": "string"}, "unit": {"type": "string"}, "acceptance": {"type": "string"}, "method": {"type": "string"}}, "additionalProperties": false}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "owner": {"type": "string"},
+    "updated": {"type": "string", "format": "date"}
+  },
+  "additionalProperties": false
+}
