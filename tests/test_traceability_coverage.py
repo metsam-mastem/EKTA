@@ -92,6 +92,16 @@ class TraceabilityCoverageTests(unittest.TestCase):
             "id": "EKTA-SRC-000001",
             "claims_supported": ["EKTA-CLM-000001"]
         }
+        manifest_schema = {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "required": ["schema_version", "manifest_id", "collections"],
+            "properties": {
+                "schema_version": {"type": "string"},
+                "manifest_id": {"const": "YEE-TRACE-COLLECTIONS-0001"},
+                "collections": {"type": "array", "items": {"type": "object"}}
+            }
+        }
         files = {
             "config/traceability-collections.yml": "schema_version: 1.0.0\nmanifest_id: YEE-TRACE-COLLECTIONS-0001\ncollections:\n" + json.dumps(manifest["collections"], indent=2),
             "data/claims.json": json.dumps({"records": [claim]}, indent=2),
