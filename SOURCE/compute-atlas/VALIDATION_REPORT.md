@@ -84,3 +84,22 @@ No upstream source was executed, extracted, built, installed, or committed. No 1
 - Cross-batch verification of all 50 archives against the immutable commit pins: PENDING; integrity-ledger workflow is queued.
 - Dropbox persistence: BLOCKED pending OAuth secrets. GitHub Actions artifacts are retained for 30 days.
 - Model weights, package dependency closures, SDKs and documentation/data packs: NOT RUN.
+
+
+## Post-acquisition reconciliation — 2026-12-20
+
+This section supersedes earlier acquisition NOT RUN statements for the curated 50-repository source snapshot set only.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Curated source snapshots | PASS — 50/50 | Acquisition ledger artifact from run 50599498912; 11 batches; 3.138 GiB source payload |
+| Ardour source snapshot | PASS | Corrected pinned GIT_WORKTREE archive; the placeholder GitHub tarball was superseded |
+| Inner archive SHA-256 records | RECORDED | Per-resource SHA-256 values in the acquisition ledger; independent restore verification remains required |
+| Durable storage migration | BLOCKED | Current storage is temporary GitHub Actions artifacts; retention register lists 11 artifacts and expiry timestamps |
+| Dropbox upload | BLOCKED / NOT EVIDENCED | Existing workflow requires DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_REFRESH_TOKEN repository secrets; successful remote receipt not present in the ledger |
+| Other PDF resource classes | NOT RUN | Toolchains, package dependency closures, model weights, technical documents, knowledge datasets, device-service tools, reverse-engineering tools and automation stack remain separate acquisition queues |
+| Full offline readiness | NOT RUN | Requires dependency closure, runtime, models/data, license review, platform compatibility and offline workload/restore tests |
+
+**Important distinction:** 50/50 refers only to the curated Git source snapshot allowlist. It does not mean all 111 discovery candidates, the 17 model candidates, toolchains, package caches or knowledge datasets have been acquired. GitHub Actions artifacts are temporary staging objects, not a durable offline vault.
+
+See [ARTIFACT_RETENTION_REGISTER_2026-12-20.md](ARTIFACT_RETENTION_REGISTER_2026-12-20.md) for exact artifact IDs, sizes and expiry times. See [RAKE](../RAKE/README.md) for the new manifest-driven acquisition and content-addressed cache implementation.

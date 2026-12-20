@@ -1,0 +1,14 @@
+languagesystem DFLT dflt;
+languagesystem arab dflt;
+
+feature init {
+  sub beh by beh.init;
+} init;
+
+feature medi {
+  sub beh by beh.medi;
+} medi;
+
+feature fina {
+  sub beh by beh.fina;
+} fina;
