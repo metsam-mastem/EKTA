@@ -75,3 +75,10 @@ This initial intake is not a complete or verified catalog. Some OCR names are tr
 6. Populate the structured catalog and validate against the schema.
 7. Generate category indexes, duplicate report, unknown-icon queue, and EKTA integration map.
 8. Add automated schema/link validation and publish a reviewed snapshot.
+
+## Working indexes
+
+- [Source extraction register](SOURCE_EXTRACTION_REGISTER.md) — OCR and visually observed label candidates, preserving uncertainty and repeats.
+- [Source evidence manifest](SOURCE_EVIDENCE_MANIFEST.md) — dimensions, hashes and binary-storage status for the ZIP and original screenshots.
+- [Provisional category index](PROVISIONAL_CATEGORY_INDEX.md) — candidate groupings for research triage; not final identity verification.
+- [Application record schema](../../schemas/app-atlas-record.schema.json) — structured record contract.
