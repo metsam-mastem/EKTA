@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21",
+  "title": "EKTA Office Resource Vault",
+  "policy": {
+    "redistribution": "Only redistribute files whose license explicitly permits it. Commercial/vendor installers and assets remain external; store official URLs, version metadata and checksums instead.",
+    "downloads": "The downloader fetches only entries with a verified direct_url. Catalog pages are retained as discovery links and are never scraped or bulk-downloaded.",
+    "safety": "Downloads are not executed. Archives are not extracted. Review licenses and scan files before use."
+  },
+  "software": [
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "kind": "office-suite",
+      "license": "MPL-2.0/LGPL-3.0-or-later; verify component notices",
+      "official_page": "https://www.libreoffice.org/download/",
+      "direct_url": null,
+      "download_mode": "platform-selector",
+      "notes": "Writer, Calc, Impress, Draw, Base, Math; cross-platform."
+    },
+    {
+      "id": "apache-openoffice",
+      "name": "Apache OpenOffice",
+      "kind": "office-suite",
+      "license": "Apache-2.0",
+      "official_page": "https://www.openoffice.org/download/",
+      "direct_url": null,
+      "download_mode": "platform-language-selector",
+      "notes": "Writer, Calc, Impress, Draw, Base, Math. Verify signatures and hashes."
+    },
+    {
+      "id": "onlyoffice-desktop",
+      "name": "ONLYOFFICE Desktop Editors",
+      "kind": "office-suite",
+      "license": "AGPL-3.0; check bundled components",
+      "official_page": "https://www.onlyoffice.com/download-desktop",
+      "direct_url": null,
+      "download_mode": "platform-selector",
+      "notes": "Desktop editors; official GitHub releases: https://github.com/ONLYOFFICE/DesktopEditors/releases"
+    },
+    {
+      "id": "microsoft-365",
+      "name": "Microsoft 365 / Office",
+      "kind": "office-suite",
+      "license": "Proprietary; subscription or applicable license",
+      "official_page": "https://www.microsoft.com/microsoft-365",
+      "direct_url": null,
+      "download_mode": "account-installer",
+      "notes": "Use licensed account installation; no redistributable installer mirror."
+    }
+  ],
+  "template_catalogs": [
+    {
+      "id": "microsoft-create",
+      "name": "Microsoft Create templates",
+      "scope": [
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "Access",
+        "Publisher"
+      ],
+      "url": "https://create.microsoft.com/",
+      "download": "Per-template download; check terms on each asset."
+    },
+    {
+      "id": "microsoft-support-templates",
+      "name": "Microsoft pre-built templates guide",
+      "scope": [
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "Access",
+        "Project",
+        "Publisher"
+      ],
+      "url": "https://support.microsoft.com/en-us/office/foundations-experiences/download-free-pre-built-templates",
+      "download": "In-app and Microsoft Create discovery."
+    },
+    {
+      "id": "libreoffice-extensions",
+      "name": "LibreOffice Extensions and Templates",
+      "scope": [
+        "Writer",
+        "Calc",
+        "Impress",
+        "Draw"
+      ],
+      "url": "https://extensions.libreoffice.org/",
+      "download": "Filter by Templates; each item has its own download and license."
+    },
+    {
+      "id": "apache-extensions",
+      "name": "Apache OpenOffice Extensions and Templates",
+      "scope": [
+        "Writer",
+        "Calc",
+        "Impress",
+        "Draw"
+      ],
+      "url": "https://www.openoffice.org/eo/extensions/index.html",
+      "download": "Separate extension and template catalogs."
+    },
+    {
+      "id": "exav-examples",
+      "name": "EXAV example office files",
+      "scope": [
+        "DOCX",
+        "XLSX",
+        "PPTX"
+      ],
+      "url": "https://www.exav.org/viewer/examples/",
+      "download": "Example inventory exposes per-file license and size; confirm direct links before mirroring."
+    }
+  ],
+  "formats": {
+    "word": [
+      "DOCX",
+      "DOC",
+      "ODT",
+      "RTF",
+      "TXT",
+      "PDF",
+      "HTML",
+      "EPUB",
+      "DOTX",
+      "OTT"
+    ],
+    "spreadsheet": [
+      "XLSX",
+      "XLS",
+      "ODS",
+      "CSV",
+      "TSV",
+      "FODS",
+      "XLTX",
+      "OTS"
+    ],
+    "presentation": [
+      "PPTX",
+      "PPT",
+      "ODP",
+      "OTP",
+      "PPSX",
+      "POTX",
+      "FODP"
+    ],
+    "database": [
+      "ACCDB",
+      "MDB",
+      "ODB",
+      "SQL",
+      "DB"
+    ],
+    "diagrams": [
+      "VSDX",
+      "VSD",
+      "ODG",
+      "SVG",
+      "DRAWIO",
+      "PDF"
+    ],
+    "email_calendar": [
+      "EML",
+      "MSG",
+      "MBOX",
+      "ICS",
+      "VCF"
+    ],
+    "notes_publishing": [
+      "ONE",
+      "PUB",
+      "SLA",
+      "IDML",
+      "ODT",
+      "PDF"
+    ],
+    "interchange": [
+      "XML",
+      "JSON",
+      "CSV",
+      "ZIP",
+      "PDF_A",
+      "PDF_UA"
+    ]
+  },
+  "resource_families": [
+    "Word: letters, reports, proposals, contracts, CVs, resumes, minutes, SOPs, manuals, policies, forms, labels, mail-merge, academic papers, books, RTL/Persian layouts.",
+    "Excel: budgets, accounting, cashflow, inventory, procurement, project plans, Gantt, dashboards, KPI, risk registers, timesheets, engineering calculators, data cleaning, pivot tables, Power Query examples.",
+    "PowerPoint: pitch decks, strategy, training, lectures, research posters, project reviews, product demos, storyboards, brand decks, infographic layouts.",
+    "Access/Base: relational database examples, schema, forms, reports, queries, sample datasets.",
+    "Visio/Draw: flowcharts, BPMN, UML, ERD, network, electrical, org charts, architecture and process maps.",
+    "Outlook/OneNote/Publisher/Project: mail templates, calendar packs, note systems, brochures, newsletters, schedules and project plans.",
+    "Cross-cutting: fonts, themes, icons, diagrams, macros, VBA, Office Scripts, LibreOffice Basic/Python, add-ins, accessibility checklists and test fixtures."
+  ],
+  "direct_downloads": []
+}
