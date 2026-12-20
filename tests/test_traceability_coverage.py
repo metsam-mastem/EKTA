@@ -216,6 +216,21 @@ class TraceabilityCoverageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 analyze_coverage(root, revision)
 
+
+    def test_malformed_reference_containers_are_reported_without_crashing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.make_repository(root)
+            data = json.loads((root / "data/claims.json").read_text(encoding="utf-8"))
+            data["records"][0]["source_ids"] = None
+            data["records"][0]["evidence_ids"] = None
+            data["records"][0]["status"] = []
+            (root / "data/claims.json").write_text(json.dumps(data), encoding="utf-8")
+            revision = self.commit_changes(root, "malform claim reference containers")
+            report = analyze_coverage(root, revision)
+            self.assertEqual(report["status"], "FAIL")
+            self.assertEqual(report["summary"]["invalid_record_count"], 1)
+
     def test_report_is_revision_bound_and_schema_valid(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -90,6 +90,11 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
     if manifest_errors:
         raise ValueError("invalid collection manifest: " + "; ".join(e.message for e in manifest_errors))
 
+    collection_ids = [item["collection_id"] for item in manifest["collections"]]
+    record_types = [item["record_type"] for item in manifest["collections"]]
+    if len(set(collection_ids)) != len(collection_ids) or len(set(record_types)) != len(record_types):
+        raise ValueError("collection_id and record_type values must be unique in the manifest")
+
     findings: list[dict[str, str]] = []
     collection_reports: list[dict[str, Any]] = []
     by_type: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -179,14 +184,23 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
     orphan_sources = claims_without_evidence = mature_without_evidence = 0
 
     for claim_id, claim in sorted(claims.items()):
-        source_ids, evidence_ids = claim.get("source_ids", []), claim.get("evidence_ids", [])
+        source_ids = claim.get("source_ids", [])
+        evidence_ids = claim.get("evidence_ids", [])
+        if not isinstance(source_ids, list):
+            source_ids = []
+        if not isinstance(evidence_ids, list):
+            evidence_ids = []
         if not evidence_ids:
             claims_without_evidence += 1
-            if claim.get("status") in MATURE_CLAIM_STATUSES:
+            if isinstance(claim.get("status"), str) and claim.get("status") in MATURE_CLAIM_STATUSES:
                 mature_without_evidence += 1
                 _add(findings, "MATURE_CLAIM_WITHOUT_EVIDENCE", "ERROR", "claims", claim_id,
                      detail="VERIFIED, IMPLEMENTED and VALIDATED claims require typed evidence.")
         for source_id in source_ids:
+            if not isinstance(source_id, str):
+                _add(findings, "INVALID_REFERENCE_VALUE", "ERROR", "claims", claim_id,
+                     detail="source_ids entries must be strings.")
+                continue
             if collection_status.get("source") != "REGISTERED":
                 _add(findings, "SOURCE_REFERENCE_UNVERIFIABLE", "WARNING", "claims", claim_id, source_id,
                      "Source collection is not registered at this revision.")
@@ -199,6 +213,10 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
                 _add(findings, "SOURCE_CLAIM_RECIPROCAL_MISMATCH", "ERROR", "claims", claim_id, source_id,
                      "Source does not list the claim in claims_supported.")
         for evidence_id in evidence_ids:
+            if not isinstance(evidence_id, str):
+                _add(findings, "INVALID_REFERENCE_VALUE", "ERROR", "claims", claim_id,
+                     detail="evidence_ids entries must be strings.")
+                continue
             if collection_status.get("evidence") != "REGISTERED":
                 unverifiable_evidence += 1
                 _add(findings, "EVIDENCE_REFERENCE_UNVERIFIABLE", "WARNING", "claims", claim_id, evidence_id,
@@ -210,10 +228,16 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
 
     for source_id, source in sorted(sources.items()):
         supported = source.get("claims_supported", [])
-        resolved_claims = [claim_id for claim_id in supported if claim_id in claims]
+        if not isinstance(supported, list):
+            supported = []
+        resolved_claims = [claim_id for claim_id in supported if isinstance(claim_id, str) and claim_id in claims]
         if not resolved_claims:
             orphan_sources += 1
         for claim_id in supported:
+            if not isinstance(claim_id, str):
+                _add(findings, "INVALID_REFERENCE_VALUE", "ERROR", "sources", source_id,
+                     detail="claims_supported entries must be strings.")
+                continue
             if claim_id not in claims:
                 unresolved_claim += 1
                 _add(findings, "UNRESOLVED_CLAIM_REFERENCE", "ERROR", "sources", source_id, claim_id,
@@ -226,7 +250,7 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
     for link_id, link in sorted(links.items()):
         for field in ("source_id", "target_id"):
             endpoint = link.get(field, "")
-            if endpoint not in id_owner:
+            if not isinstance(endpoint, str) or endpoint not in id_owner:
                 _add(findings, "UNVERIFIABLE_LINK_ENDPOINT", "WARNING", "traceability_links", link_id, endpoint,
                      f"{field} cannot be resolved through registered typed collections.")
 
