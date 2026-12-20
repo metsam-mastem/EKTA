@@ -76,7 +76,7 @@ Run:
 
 ```bash
 python tools/validate_duality_observatory.py
-python -m unittest tests.test_duality_observatory
+python -m unittest discover -s tests -p 'test_duality_observatory.py'
 ```
 
 A successful structural validation does not replace scanning the rendered QR codes with independent scanner applications or review of the religious references.
