@@ -1,0 +1,22 @@
+Net,From,To,Notes
++3V3_AUX,J3 pin 2,ATmega8A VCC pin 7 and AVCC pin 20,Current limited; local 100nF
+GND,J3 pin 1,ATmega8A GND pins 8 and 22,Common reference only after power topology review
+UART_RX_AVR,J3 pin 3 RP2040 GP4 TX,ATmega8A PD0/RXD pin 2,3.3V logic
+UART_TX_AVR,ATmega8A PD1/TXD pin 3,J3 pin 4 RP2040 GP5 RX,3.3V logic
+AVR_RESET,ATmega8A RESET pin 1,10k pull-up to +3V3 and ISP reset,No floating reset
+AVR_AVCC,+3V3_AUX,ATmega8A AVCC pin 20,Decouple locally even if ADC not used
+AVR_AREF,ATmega8A AREF pin 21,Datasheet-recommended capacitor/reference network,Do not short blindly to rail
+AVR_GND,ATmega8A GND pin 8 and 22,GND plane,Verify DIP-28 orientation notch
+I2C_SDA,J3 pin 5,Fixture I2C modules,Open drain and single pull-up bank
+I2C_SCL,J3 pin 6,Fixture I2C modules,Open drain and single pull-up bank
+SPI_SCK,J3 pin 7,Fixture SPI modules,Define voltage and bus length
+SPI_MOSI,J3 pin 8,Fixture SPI modules,Define voltage and bus length
+SPI_MISO,J3 pin 9,Fixture SPI modules,Define voltage and bus length
+SPI_CS,J3 pin 10,Fixture SPI modules,Default inactive high
+FIXTURE_ENABLE_N,J3 pin 11,Hardware output-enable gate,External pull to disabled state
+FAULT_N,J3 pin 12,Hardware fault collector,Fail-safe default state and pull-up
+ANALOG0,J3 pin 13,Protected attenuator/clamp to ADC0,No raw external unknown signal
+ANALOG1,J3 pin 14,Protected attenuator/clamp to ADC1,No raw external unknown signal
+PWM_OUT,J3 pin 16,Current-limited output stage,Hardware disable in reset state
+SWDIO,J3 pin 19,RP2040 SWDIO,Debug only
+SWCLK,J3 pin 20,RP2040 SWCLK,Debug only
