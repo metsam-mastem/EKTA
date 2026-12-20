@@ -93,6 +93,37 @@ The official F-Droid listing describes the client as an installable catalog for 
 - Metadata/build recipes: https://gitlab.com/fdroid/fdroiddata
 - Signing and release channels: https://f-droid.org/en/docs/Release_Channels_and_Signing_Keys/
 
-## Research boundary
 
-These four apps are a first technical seed set selected for relevance to EKTA's local/mobile developer environment. No claim is made that every capability is offline, that all repositories have compatible licenses, or that any app was installed and tested. Claim-level evidence is stored in `catalog/evidence.jsonl`; identity records are stored in `catalog/applications.jsonl`; repository roles are stored in `catalog/repository-resources.jsonl`.
+## 6. Spck Editor
+
+**Identity:** Spck Editor; standard, Lite and NodeJS editions are distinct variants.
+**Status:** researched seed; verify exact screenshot edition/package. 
+**Package ID:** `io.spck` for the standard Google Play listing.
+**Official docs:** https://docs.spck.io/en/
+**Documentation source:** https://github.com/spck-io/spck-docs
+
+The official docs describe a mobile-first code editor with project preview, Git and AI features. Git support includes clone, commit, push, pull, branches, history and merge-conflict resolution. Enhanced Git plans add pull-request creation/review/merge. Spck CLI delegates larger or remote Git work to the connected computer. The public GitHub repository found is the documentation source, not verified mobile app source.
+
+**EKTA relevance:** compare Spck with Acode for a phone-based Git workbench. Its native libgit2 local mode, PR token permissions, remote CLI and ACP agent control are useful architecture references. Assess local storage, repository-size limits and account/token handling.
+
+**Source links**
+- Getting started: https://docs.spck.io/en/editor
+- Git support: https://docs.spck.io/en/git-support
+- Documentation source: https://github.com/spck-io/spck-docs
+
+## 7. Pydroid 3
+
+**Identity:** Pydroid 3 — IDE for Python 3.
+**Status:** researched seed; package identity and offline-interpreter claim are supported by the official listing.
+**Package ID:** `ru.iiec.pydroid3`.
+**Developer:** Lider Soft KZ.
+**Official listing:** https://play.google.com/store/apps/details?id=ru.iiec.pydroid3
+
+The listing describes an Android Python IDE with an offline interpreter, pip and a curated wheel repository, terminal, debugger, and optional C/C++/Fortran toolchain and scientific libraries. Some capabilities and libraries are premium-only or device-dependent. The listing also states that some bundled binaries are GPL/LGPL and instructs users to contact the developer for source; that does not make the complete app open source.
+
+**EKTA relevance:** candidate for local Python scripts, data processing and small scientific workloads on Android. Benchmark native-wheel availability, interpreter compatibility, memory/storage consumption, premium boundaries and reproducibility. Treat the app as a tool to evaluate, not a source-code base to import.
+
+**Source links**
+- Google Play listing: https://play.google.com/store/apps/details?id=ru.iiec.pydroid3
+
+## Research boundary
