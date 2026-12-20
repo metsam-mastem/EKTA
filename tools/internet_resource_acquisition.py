@@ -159,7 +159,7 @@ def download_one(item: dict[str, Any], output_root: Path, timeout: int = 30, rat
                 raise ValueError("server returned partial content without a valid resume request")
             if append:
                 content_range = response.headers.get("Content-Range", "")
-                match = re.fullmatch(r"bytes (\\d+)-(\\d+)/(\\d+|\\*)", content_range)
+                match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+|\*)", content_range)
                 if not match or int(match.group(1)) != offset:
                     raise ValueError("server returned an invalid Content-Range for resume")
             if not append:
