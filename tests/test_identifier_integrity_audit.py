@@ -175,5 +175,21 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
             self.assertNotIn("EKTA-EXEC-CATALOG-0001", report["unresolved_references"])
 
 
+    def test_artifact_id_labels_and_structured_fields_are_canonical(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "artifact.md").write_text(
+                "**Artifact ID:** EKTA-CAEA-WASM-ART-001\\n", encoding="utf-8"
+            )
+            (root / "artifact.json").write_text(
+                '{"artifact_id":"EKTA-CAEA-WASM-ART-002"}', encoding="utf-8"
+            )
+            report = MODULE.scan_repository(root, ["artifact.md", "artifact.json"])
+            self.assertIn("EKTA-CAEA-WASM-ART-001", report["declared_ids"])
+            self.assertIn("EKTA-CAEA-WASM-ART-002", report["declared_ids"])
+            self.assertEqual(report["duplicate_declarations"], {})
+            self.assertEqual(report["unresolved_references"], {})
+
+
 if __name__ == "__main__":
     unittest.main()
