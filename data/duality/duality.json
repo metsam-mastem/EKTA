@@ -1,0 +1,288 @@
+{
+  "project_id": "EKTA-PRJ-DUALITY-0001",
+  "version": "0.1.0",
+  "updated": "2026-12-20",
+  "description": "Local-first educational experiment on constructive order and harmful disorder patterns.",
+  "qr_codes": [
+    {
+      "id": "EKTA-DUALITY-QR-ORDER-001",
+      "title": "Ordered path — Noor",
+      "payload": "EKTA NOOR: Truth, justice, mercy, wisdom, cooperation. Quran 16:90; 20:114; 49:13.",
+      "error_correction": "M",
+      "quiet_zone": 4,
+      "matrix_size": 45,
+      "rows": [
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "01fcee9d47f0",
+        "010529440410",
+        "0175f64f05d0",
+        "0175bf9fd5d0",
+        "0174a72a15d0",
+        "010443000410",
+        "01fd555557f0",
+        "000147535000",
+        "010511e0fce0",
+        "01aae93be3b0",
+        "00744f9d7670",
+        "00c2382111a0",
+        "00d703176d20",
+        "01909ee2ba80",
+        "00a47250fbb0",
+        "001af4154ae0",
+        "0047f0f2bda0",
+        "00d8fda73210",
+        "019735feebd0",
+        "011b471102b0",
+        "006f5097f4f0",
+        "00a827a66340",
+        "0165c3d92b30",
+        "00bb95602320",
+        "00b455666cb0",
+        "0102402fd290",
+        "013e1edda630",
+        "01288e1355c0",
+        "0104b886ff50",
+        "0001a77a7100",
+        "01fcfef6d5d0",
+        "010477237190",
+        "0174ccd0bf90",
+        "0174e3331d70",
+        "0174d31d4ef0",
+        "0104e6465990",
+        "01fdf7223890",
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "000000000000"
+      ],
+      "full_message": "مسیر روشن: حقیقت‌جویی، عدالت، رحمت، خرد، فروتنی، همکاری و مراقبت از جان و طبیعت. روش: مشاهده، پرسش، سنجش شواهد، اصلاح خطا و عمل مسئولانه.",
+      "references": [
+        {
+          "type": "Quran",
+          "locator": "16:90",
+          "theme": "justice and excellence",
+          "verification": "reference only; exact wording/translation requires edition review"
+        },
+        {
+          "type": "Quran",
+          "locator": "20:114",
+          "theme": "prayer for increase in knowledge",
+          "verification": "reference only; exact wording/translation requires edition review"
+        },
+        {
+          "type": "Quran",
+          "locator": "49:13",
+          "theme": "knowing one another across peoples",
+          "verification": "reference only; exact wording/translation requires edition review"
+        }
+      ],
+      "interpretation": "Constructive principles; not a claim that symmetry is morally good."
+    },
+    {
+      "id": "EKTA-DUALITY-QR-WARNING-001",
+      "title": "Disordered path — warning",
+      "payload": "EKTA WARNING: Deception, hatred, violence, harm, and broken trust. Repair with truth, empathy, justice.",
+      "error_correction": "M",
+      "quiet_zone": 4,
+      "matrix_size": 49,
+      "rows": [
+        "0000000000000",
+        "0000000000000",
+        "0000000000000",
+        "0000000000000",
+        "01fd17fef37f0",
+        "0105935709410",
+        "0174a1b4905d0",
+        "01758806a85d0",
+        "01747f21725d0",
+        "010496758f410",
+        "01fd5555557f0",
+        "0001449269000",
+        "016ea9a9d44b0",
+        "00b868ee0df90",
+        "0154c15b05ce0",
+        "01e05715f4600",
+        "00a646a489820",
+        "010159116a6f0",
+        "00be5d2d074b0",
+        "00b8ba7b21bb0",
+        "0157b02aa6b80",
+        "01c1de1fb5ca0",
+        "009e265824740",
+        "00895ad67c2e0",
+        "0027d3087e5d0",
+        "00f2573a1bda0",
+        "00fdb19609ee0",
+        "006a1724a5120",
+        "01b4c687d18c0",
+        "001109a9e0430",
+        "00f53e71c7770",
+        "00d13b7f148a0",
+        "0184dd3bd5be0",
+        "001aa307a1280",
+        "015e59586d340",
+        "005142830ccc0",
+        "00ce3de87ffd0",
+        "000160bec31f0",
+        "01fde24acf5a0",
+        "0105f39081110",
+        "01745305e9f70",
+        "01756fb931ad0",
+        "01751c24ce6b0",
+        "0104695d779a0",
+        "01fdc57e8f020",
+        "0000000000000",
+        "0000000000000",
+        "0000000000000",
+        "0000000000000"
+      ],
+      "full_message": "این مسیر بیانیه‌ای نمادین و هشداردهنده درباره ضد‌ارزش‌هاست، نه متن دینی و نه دستورالعمل: فریب، نفرت، خشونت، تبعیض، آسیب محیط‌زیستی و شکستن اعتماد. راه ترمیم: حقیقت‌سنجی، همدلی، عدالت و پاسخ‌گویی.",
+      "references": [],
+      "interpretation": "Warning and prevention lens; not a label for people or communities."
+    }
+  ],
+  "tree": [
+    {
+      "id": "root",
+      "label": "درخت دانش",
+      "parent": null,
+      "description": "ریشه: هستی، پرسش، نیت و مشاهده."
+    },
+    {
+      "id": "science",
+      "label": "علوم و طبیعت",
+      "parent": "root",
+      "children": [
+        "physics",
+        "biology",
+        "ecology"
+      ]
+    },
+    {
+      "id": "logic",
+      "label": "منطق و ریاضیات",
+      "parent": "root",
+      "children": [
+        "logic-math",
+        "geometry",
+        "statistics"
+      ]
+    },
+    {
+      "id": "technology",
+      "label": "فناوری و مهندسی",
+      "parent": "root",
+      "children": [
+        "software",
+        "hardware",
+        "ai-systems"
+      ]
+    },
+    {
+      "id": "ethics",
+      "label": "اخلاق و جامعه",
+      "parent": "root",
+      "children": [
+        "ethics",
+        "philosophy",
+        "governance"
+      ]
+    },
+    {
+      "id": "physics",
+      "label": "فیزیک",
+      "parent": "science"
+    },
+    {
+      "id": "biology",
+      "label": "زیست‌شناسی",
+      "parent": "science"
+    },
+    {
+      "id": "ecology",
+      "label": "بوم‌شناسی",
+      "parent": "science"
+    },
+    {
+      "id": "logic-math",
+      "label": "منطق و ریاضیات",
+      "parent": "logic"
+    },
+    {
+      "id": "geometry",
+      "label": "هندسه",
+      "parent": "logic"
+    },
+    {
+      "id": "statistics",
+      "label": "آمار",
+      "parent": "logic"
+    },
+    {
+      "id": "software",
+      "label": "نرم‌افزار",
+      "parent": "technology"
+    },
+    {
+      "id": "hardware",
+      "label": "سخت‌افزار",
+      "parent": "technology"
+    },
+    {
+      "id": "ai-systems",
+      "label": "سامانه‌های هوشمند",
+      "parent": "technology"
+    },
+    {
+      "id": "ethics",
+      "label": "اخلاق",
+      "parent": "ethics"
+    },
+    {
+      "id": "philosophy",
+      "label": "فلسفه",
+      "parent": "ethics"
+    },
+    {
+      "id": "governance",
+      "label": "حکمرانی",
+      "parent": "ethics"
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Geometry",
+      "order": "Symmetry, proportion, regularity",
+      "disorder": "Irregularity or fragmentation (not inherently evil)"
+    },
+    {
+      "dimension": "Information",
+      "order": "Traceability and correction",
+      "disorder": "Deception, manipulation and distortion"
+    },
+    {
+      "dimension": "Social systems",
+      "order": "Cooperation and accountability",
+      "disorder": "Coercion, distrust and exclusion"
+    },
+    {
+      "dimension": "Ecology",
+      "order": "Stewardship and regeneration",
+      "disorder": "Degradation and unsustainable extraction"
+    },
+    {
+      "dimension": "Knowledge",
+      "order": "Inquiry, evidence and humility",
+      "disorder": "Dogmatism and contempt for evidence"
+    }
+  ],
+  "safeguards": [
+    "Do not classify people as order or chaos.",
+    "Visual symmetry is not proof of moral goodness.",
+    "Distinguish empirical, normative and interpretive claims.",
+    "Treat yin-yang as metaphor, not scientific proof."
+  ]
+}
