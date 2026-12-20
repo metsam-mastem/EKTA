@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.0.0",
+  "portfolio_id": "EKTA-AIF-ACQUISITION-PORTFOLIO",
+  "updated": "2026-12-21",
+  "status": "curated-candidates-not-yet-acquired",
+  "policy": {
+    "default_state": "candidate",
+    "automatic_download": false,
+    "automatic_install": false,
+    "automatic_execution": false,
+    "require_immutable_revision": true,
+    "require_sha256": true,
+    "require_license_review": true,
+    "weights_in_public_git": false
+  },
+  "protocols": [
+    {
+      "id": "hf-cli",
+      "class": "model-dataset-space",
+      "command": "hf download OWNER/REPO --revision COMMIT_SHA --local-dir TARGET",
+      "docs": "https://huggingface.co/docs/huggingface_hub/guides/download"
+    },
+    {
+      "id": "git",
+      "class": "source",
+      "command": "git clone URL; git checkout FULL_COMMIT_SHA",
+      "docs": "https://git-scm.com/docs/git-clone"
+    },
+    {
+      "id": "github-release",
+      "class": "release",
+      "command": "gh release download TAG --repo OWNER/REPO --dir TARGET",
+      "docs": "https://cli.github.com/manual/gh_release_download"
+    },
+    {
+      "id": "ollama",
+      "class": "runtime-model",
+      "command": "ollama pull MODEL:TAG",
+      "docs": "https://docs.ollama.com"
+    },
+    {
+      "id": "pip-wheelhouse",
+      "class": "python-dependencies",
+      "command": "pip download --require-hashes -r requirements.lock -d wheelhouse",
+      "docs": "https://pip.pypa.io/en/stable/cli/pip_download/"
+    },
+    {
+      "id": "oci",
+      "class": "container",
+      "command": "docker pull IMAGE@sha256:DIGEST; docker save IMAGE@sha256:DIGEST -o image.tar",
+      "docs": "https://docs.docker.com/reference/cli/docker/image/save/"
+    },
+    {
+      "id": "modelscope",
+      "class": "model-dataset",
+      "command": "modelscope download --model OWNER/REPO",
+      "docs": "https://modelscope.cn/docs"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "qwen3-4b",
+      "type": "model",
+      "domain": [
+        "general-text",
+        "reasoning",
+        "coding",
+        "agents",
+        "multilingual"
+      ],
+      "upstream": "https://huggingface.co/Qwen/Qwen3-4B",
+      "repo_id": "Qwen/Qwen3-4B",
+      "license": "Apache-2.0 (verify pinned revision)",
+      "download": "hf download Qwen/Qwen3-4B --revision COMMIT_SHA --local-dir models/qwen3-4b",
+      "priority": "core",
+      "state": "candidate"
+    },
+    {
+      "id": "gemma-3-4b-it",
+      "type": "model",
+      "domain": [
+        "general-text",
+        "vision",
+        "multimodal"
+      ],
+      "upstream": "https://huggingface.co/google/gemma-3-4b-it",
+      "repo_id": "google/gemma-3-4b-it",
+      "license": "Gemma terms; review acceptance and use conditions",
+      "download": "hf download google/gemma-3-4b-it --revision COMMIT_SHA --local-dir models/gemma-3-4b-it",
+      "priority": "core",
+      "state": "candidate"
+    },
+    {
+      "id": "deepseek-r1-distill-qwen-7b",
+      "type": "model",
+      "domain": [
+        "reasoning",
+        "math",
+        "coding"
+      ],
+      "upstream": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "license": "Verify exact model card and inherited base-model notices",
+      "download": "hf download deepseek-ai/DeepSeek-R1-Distill-Qwen-7B --revision COMMIT_SHA --local-dir models/deepseek-r1-distill-qwen-7b",
+      "priority": "professional",
+      "state": "candidate"
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "type": "model",
+      "domain": [
+        "speech-to-text",
+        "translation",
+        "audio"
+      ],
+      "upstream": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "license": "Apache-2.0 model card; verify pinned revision",
+      "download": "hf download openai/whisper-large-v3-turbo --revision COMMIT_SHA --local-dir models/whisper-large-v3-turbo",
+      "priority": "core",
+      "state": "candidate"
+    },
+    {
+      "id": "kokoro-82m",
+      "type": "model",
+      "domain": [
+        "text-to-speech",
+        "audio"
+      ],
+      "upstream": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "repo_id": "hexgrad/Kokoro-82M",
+      "license": "Apache-2.0 (verify voice assets and language coverage)",
+      "download": "hf download hexgrad/Kokoro-82M --revision COMMIT_SHA --local-dir models/kokoro-82m",
+      "priority": "core",
+      "state": "candidate"
+    },
+    {
+      "id": "flux-1-schnell",
+      "type": "model",
+      "domain": [
+        "text-to-image",
+        "image-generation"
+      ],
+      "upstream": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "repo_id": "black-forest-labs/FLUX.1-schnell",
+      "license": "Apache-2.0 for Schnell; not transferable to other FLUX variants",
+      "download": "hf download black-forest-labs/FLUX.1-schnell --revision COMMIT_SHA --local-dir models/flux-1-schnell",
+      "priority": "professional",
+      "state": "candidate"
+    },
+    {
+      "id": "sdxl-base-1.0",
+      "type": "model",
+      "domain": [
+        "text-to-image",
+        "image-to-image"
+      ],
+      "upstream": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "repo_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "license": "CreativeML Open RAIL++-M; review use restrictions",
+      "download": "hf download stabilityai/stable-diffusion-xl-base-1.0 --revision COMMIT_SHA --local-dir models/sdxl-base-1.0",
+      "priority": "professional",
+      "state": "candidate"
+    },
+    {
+      "id": "wan2.2-ti2v-5b",
+      "type": "model",
+      "domain": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "upstream": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "repo_id": "Wan-AI/Wan2.2-TI2V-5B",
+      "license": "Apache-2.0 on current model card; review all components",
+      "download": "hf download Wan-AI/Wan2.2-TI2V-5B --revision COMMIT_SHA --local-dir models/wan2.2-ti2v-5b",
+      "priority": "research",
+      "state": "candidate",
+      "size_note": "Observed repository listing is about 34.2 GB; recheck before download."
+    },
+    {
+      "id": "musicgen-small",
+      "type": "model",
+      "domain": [
+        "text-to-music",
+        "audio-generation"
+      ],
+      "upstream": "https://huggingface.co/facebook/musicgen-small",
+      "repo_id": "facebook/musicgen-small",
+      "license": "Code and model weights have distinct terms; research/use restrictions require review",
+      "download": "hf download facebook/musicgen-small --revision COMMIT_SHA --local-dir models/musicgen-small",
+      "priority": "research",
+      "state": "candidate"
+    },
+    {
+      "id": "llama-cpp",
+      "type": "source",
+      "domain": [
+        "local-inference",
+        "quantization",
+        "cpu-gpu-runtime"
+      ],
+      "upstream": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT; verify release and submodules",
+      "download": "git clone https://github.com/ggml-org/llama.cpp.git"
+    },
+    {
+      "id": "ollama",
+      "type": "source-runtime",
+      "domain": [
+        "local-model-runtime",
+        "model-management"
+      ],
+      "upstream": "https://github.com/ollama/ollama",
+      "license": "MIT; verify dependencies and platform package",
+      "download": "git clone https://github.com/ollama/ollama.git"
+    },
+    {
+      "id": "vllm",
+      "type": "source-runtime",
+      "domain": [
+        "gpu-serving",
+        "batch-inference",
+        "openai-compatible-api"
+      ],
+      "upstream": "https://github.com/vllm-project/vllm",
+      "license": "Apache-2.0; check optional dependencies",
+      "download": "git clone https://github.com/vllm-project/vllm.git"
+    },
+    {
+      "id": "comfyui",
+      "type": "source-runtime",
+      "domain": [
+        "image-generation",
+        "video-workflows",
+        "node-graphs"
+      ],
+      "upstream": "https://github.com/Comfy-Org/ComfyUI",
+      "license": "GPL-3.0; custom nodes and model weights have separate terms",
+      "download": "git clone https://github.com/Comfy-Org/ComfyUI.git"
+    },
+    {
+      "id": "diffusers",
+      "type": "source-library",
+      "domain": [
+        "diffusion",
+        "image-video-pipelines"
+      ],
+      "upstream": "https://github.com/huggingface/diffusers",
+      "license": "Apache-2.0; model licenses separate",
+      "download": "git clone https://github.com/huggingface/diffusers.git"
+    },
+    {
+      "id": "transformers",
+      "type": "source-library",
+      "domain": [
+        "model-loading",
+        "text-vision-audio"
+      ],
+      "upstream": "https://github.com/huggingface/transformers",
+      "license": "Apache-2.0; model licenses separate",
+      "download": "git clone https://github.com/huggingface/transformers.git"
+    },
+    {
+      "id": "whisper-cpp",
+      "type": "source-runtime",
+      "domain": [
+        "offline-asr",
+        "native-inference"
+      ],
+      "upstream": "https://github.com/ggml-org/whisper.cpp",
+      "license": "MIT; model files separately acquired",
+      "download": "git clone https://github.com/ggml-org/whisper.cpp.git"
+    },
+    {
+      "id": "pytorch",
+      "type": "source-runtime",
+      "domain": [
+        "tensor-runtime",
+        "training",
+        "inference"
+      ],
+      "upstream": "https://github.com/pytorch/pytorch",
+      "license": "BSD-3-Clause; platform wheels and accelerator stack must match",
+      "download": "git clone https://github.com/pytorch/pytorch.git"
+    },
+    {
+      "id": "onnxruntime",
+      "type": "source-runtime",
+      "domain": [
+        "cross-platform-inference",
+        "edge"
+      ],
+      "upstream": "https://github.com/microsoft/onnxruntime",
+      "license": "MIT; execution providers vary",
+      "download": "git clone https://github.com/microsoft/onnxruntime.git"
+    },
+    {
+      "id": "open-webui",
+      "type": "source-app",
+      "domain": [
+        "local-chat-ui",
+        "model-gateway-ui"
+      ],
+      "upstream": "https://github.com/open-webui/open-webui",
+      "license": "BSD-3-Clause; check edition and dependency terms",
+      "download": "git clone https://github.com/open-webui/open-webui.git"
+    },
+    {
+      "id": "langgraph",
+      "type": "source-library",
+      "domain": [
+        "agent-orchestration",
+        "stateful-workflows"
+      ],
+      "upstream": "https://github.com/langchain-ai/langgraph",
+      "license": "MIT; dependencies separately reviewed",
+      "download": "git clone https://github.com/langchain-ai/langgraph.git"
+    },
+    {
+      "id": "autogen",
+      "type": "source-library",
+      "domain": [
+        "multi-agent-framework",
+        "agent-conversation"
+      ],
+      "upstream": "https://github.com/microsoft/autogen",
+      "license": "MIT; check package and version status",
+      "download": "git clone https://github.com/microsoft/autogen.git"
+    },
+    {
+      "id": "sentence-transformers",
+      "type": "source-library",
+      "domain": [
+        "embeddings",
+        "semantic-search",
+        "reranking"
+      ],
+      "upstream": "https://github.com/UKPLab/sentence-transformers",
+      "license": "Apache-2.0; model weights separately reviewed",
+      "download": "git clone https://github.com/UKPLab/sentence-transformers.git"
+    },
+    {
+      "id": "datasets-library",
+      "type": "source-library",
+      "domain": [
+        "dataset-loading",
+        "streaming",
+        "processing"
+      ],
+      "upstream": "https://github.com/huggingface/datasets",
+      "license": "Apache-2.0; each dataset has its own license",
+      "download": "git clone https://github.com/huggingface/datasets.git"
+    },
+    {
+      "id": "blender",
+      "type": "source-application",
+      "domain": [
+        "3d",
+        "animation",
+        "rendering",
+        "vfx"
+      ],
+      "upstream": "https://github.com/blender/blender",
+      "license": "GPL-3.0-or-later; official platform builds available",
+      "download": "https://www.blender.org/download/"
+    },
+    {
+      "id": "ffmpeg",
+      "type": "source-tool",
+      "domain": [
+        "audio-video-transcode",
+        "media-probe"
+      ],
+      "upstream": "https://github.com/FFmpeg/FFmpeg",
+      "license": "Build configuration determines LGPL/GPL and codec obligations",
+      "download": "https://ffmpeg.org/download.html"
+    },
+    {
+      "id": "kicad",
+      "type": "source-application",
+      "domain": [
+        "electronics",
+        "schematic",
+        "pcb"
+      ],
+      "upstream": "https://gitlab.com/kicad/code/kicad",
+      "license": "GPL-3.0-or-later; use official downloads",
+      "download": "https://www.kicad.org/download/"
+    },
+    {
+      "id": "freecad",
+      "type": "source-application",
+      "domain": [
+        "cad",
+        "mechanical-engineering"
+      ],
+      "upstream": "https://github.com/FreeCAD/FreeCAD",
+      "license": "LGPL-2.1-or-later with components; review notices",
+      "download": "https://www.freecad.org/downloads.php"
+    },
+    {
+      "id": "ros2",
+      "type": "source-platform",
+      "domain": [
+        "robotics",
+        "middleware",
+        "simulation"
+      ],
+      "upstream": "https://github.com/ros2/ros2",
+      "license": "Apache-2.0 core; packages have individual licenses",
+      "download": "https://docs.ros.org/"
+    },
+    {
+      "id": "ultrachat-200k",
+      "type": "dataset",
+      "domain": [
+        "instruction-following",
+        "dialogue-research"
+      ],
+      "upstream": "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k",
+      "repo_id": "HuggingFaceH4/ultrachat_200k",
+      "license": "Review dataset card, source content and privacy constraints",
+      "download": "hf download HuggingFaceH4/ultrachat_200k --repo-type dataset --revision COMMIT_SHA"
+    },
+    {
+      "id": "common-voice",
+      "type": "dataset",
+      "domain": [
+        "speech",
+        "multilingual-asr"
+      ],
+      "upstream": "https://commonvoice.mozilla.org/en/datasets",
+      "license": "Dataset release terms; verify language subset and release version",
+      "download": "Official dataset release portal"
+    },
+    {
+      "id": "wikipedia-dumps",
+      "type": "dataset",
+      "domain": [
+        "encyclopedia",
+        "offline-knowledge"
+      ],
+      "upstream": "https://dumps.wikimedia.org/",
+      "license": "CC BY-SA and project-specific terms; comply with attribution/share-alike",
+      "download": "Official dated dump files; use incremental dumps where available"
+    },
+    {
+      "id": "arxiv-bulk",
+      "type": "dataset",
+      "domain": [
+        "scientific-papers",
+        "research-index"
+      ],
+      "upstream": "https://info.arxiv.org/help/bulk_data/index.html",
+      "license": "Per-paper rights; metadata and bulk access have separate terms",
+      "download": "Official arXiv bulk data / export API; do not assume full-text redistribution rights"
+    }
+  ],
+  "execution_profiles": {
+    "core": [
+      "qwen3-4b",
+      "whisper-large-v3-turbo",
+      "kokoro-82m",
+      "llama-cpp",
+      "ollama",
+      "transformers",
+      "sentence-transformers"
+    ],
+    "professional": [
+      "deepseek-r1-distill-qwen-7b",
+      "gemma-3-4b-it",
+      "flux-1-schnell",
+      "sdxl-base-1.0",
+      "comfyui",
+      "diffusers",
+      "vllm",
+      "open-webui",
+      "langgraph"
+    ],
+    "research": [
+      "wan2.2-ti2v-5b",
+      "musicgen-small",
+      "pytorch",
+      "onnxruntime",
+      "autogen",
+      "ultrachat-200k",
+      "common-voice",
+      "wikipedia-dumps",
+      "arxiv-bulk"
+    ],
+    "engineering": [
+      "blender",
+      "ffmpeg",
+      "kicad",
+      "freecad",
+      "ros2"
+    ]
+  },
+  "notes": [
+    "No entry is automatically approved for download or commercial use.",
+    "Resolve all model/dataset revisions to immutable commits before locking.",
+    "Large models and datasets require disk/bandwidth preflight; WAN2.2 TI2V-5B is a large multi-tens-of-GB download.",
+    "Source code license does not grant rights to associated model weights, datasets, voices, faces or generated assets."
+  ]
+}
