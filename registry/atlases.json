@@ -335,6 +335,42 @@
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ADR-ASEA-0001.md"
       ],
       "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000012",
+      "name": "EKTA Rust Language & Systems Engineering Atlas",
+      "short_name": "Rust Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Source-backed atlas for Rust language core, syntax and semantics, ownership, compiler/toolchain, standard library, Cargo, crate ecosystem, security, quality and EKTA integration.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/RUST_ATLAS",
+      "entry_document": "docs/RUST_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/RUST_ATLAS/README.md",
+        "docs/RUST_ATLAS/CORE_AND_TOOLCHAIN.md",
+        "docs/RUST_ATLAS/SYNTAX_ATLAS.md",
+        "docs/RUST_ATLAS/STANDARD_LIBRARY.md",
+        "docs/RUST_ATLAS/CARGO_AND_BUILD.md",
+        "docs/RUST_ATLAS/CRATE_ECOSYSTEM.md",
+        "docs/RUST_ATLAS/SECURITY_AND_QUALITY.md",
+        "docs/RUST_ATLAS/INTEGRATION_AND_ROADMAP.md",
+        "docs/RUST_ATLAS/SOURCES.md",
+        "rust/crates/ekta-geometry/README.md",
+        ".github/workflows/cesa-rust.yml"
+      ],
+      "notes": "Initial curated research and documentation baseline. Existing CESA geometry crate and its CI workflow are preserved. Full crates.io crawler, structured crate schema, automated assessment, workspace-wide validation and offline mirror are not implemented. Candidate crate names require item-level license, version, maintenance and security review."
     }
   ]
 }
