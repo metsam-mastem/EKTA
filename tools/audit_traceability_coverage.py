@@ -41,7 +41,7 @@ def _safe_path(value: str) -> str:
     if not isinstance(value, str) or not value:
         raise ValueError("manifest path must be a non-empty string")
     path = PurePosixPath(value)
-    if path.is_absolute() or "\\" in value or ".." in path.parts or "." in path.parts:
+    if path.is_absolute() or ":" in value or "\\" in value or ".." in path.parts or "." in path.parts:
         raise ValueError(f"manifest path escapes or ambiguously addresses the repository: {value}")
     return path.as_posix()
 
@@ -208,10 +208,14 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
                 unresolved_source += 1
                 _add(findings, "UNRESOLVED_SOURCE_REFERENCE", "ERROR", "claims", claim_id, source_id,
                      "Claim references a source ID absent from the registered source collection.")
-            elif claim_id not in sources[source_id].get("claims_supported", []):
-                reciprocal.add((claim_id, source_id))
-                _add(findings, "SOURCE_CLAIM_RECIPROCAL_MISMATCH", "ERROR", "claims", claim_id, source_id,
-                     "Source does not list the claim in claims_supported.")
+            else:
+                supported_claims = sources[source_id].get("claims_supported", [])
+                if not isinstance(supported_claims, list):
+                    supported_claims = []
+                if claim_id not in supported_claims:
+                    reciprocal.add((claim_id, source_id))
+                    _add(findings, "SOURCE_CLAIM_RECIPROCAL_MISMATCH", "ERROR", "claims", claim_id, source_id,
+                         "Source does not list the claim in claims_supported.")
         for evidence_id in evidence_ids:
             if not isinstance(evidence_id, str):
                 _add(findings, "INVALID_REFERENCE_VALUE", "ERROR", "claims", claim_id,
@@ -242,16 +246,21 @@ def analyze_coverage(repo_root: Path, revision: str = "HEAD") -> dict[str, Any]:
                 unresolved_claim += 1
                 _add(findings, "UNRESOLVED_CLAIM_REFERENCE", "ERROR", "sources", source_id, claim_id,
                      "Source lists a claim ID absent from the registered claim collection.")
-            elif source_id not in claims[claim_id].get("source_ids", []):
-                reciprocal.add((claim_id, source_id))
-                _add(findings, "SOURCE_CLAIM_RECIPROCAL_MISMATCH", "ERROR", "sources", source_id, claim_id,
-                     "Claim does not list the source in source_ids.")
+            else:
+                claim_sources = claims[claim_id].get("source_ids", [])
+                if not isinstance(claim_sources, list):
+                    claim_sources = []
+                if source_id not in claim_sources:
+                    reciprocal.add((claim_id, source_id))
+                    _add(findings, "SOURCE_CLAIM_RECIPROCAL_MISMATCH", "ERROR", "sources", source_id, claim_id,
+                         "Claim does not list the source in source_ids.")
 
     for link_id, link in sorted(links.items()):
         for field in ("source_id", "target_id"):
             endpoint = link.get(field, "")
             if not isinstance(endpoint, str) or endpoint not in id_owner:
-                _add(findings, "UNVERIFIABLE_LINK_ENDPOINT", "WARNING", "traceability_links", link_id, endpoint,
+                _add(findings, "UNVERIFIABLE_LINK_ENDPOINT", "WARNING", "traceability_links", link_id,
+                     str(endpoint) if endpoint is not None else "",
                      f"{field} cannot be resolved through registered typed collections.")
 
     registered = sum(status == "REGISTERED" for status in collection_status.values())

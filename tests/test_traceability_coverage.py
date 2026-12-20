@@ -226,10 +226,13 @@ class TraceabilityCoverageTests(unittest.TestCase):
             data["records"][0]["evidence_ids"] = None
             data["records"][0]["status"] = []
             (root / "data/claims.json").write_text(json.dumps(data), encoding="utf-8")
-            revision = self.commit_changes(root, "malform claim reference containers")
+            sources = json.loads((root / "data/sources.json").read_text(encoding="utf-8"))
+            sources["records"][0]["claims_supported"] = None
+            (root / "data/sources.json").write_text(json.dumps(sources), encoding="utf-8")
+            revision = self.commit_changes(root, "malform claim and source reference containers")
             report = analyze_coverage(root, revision)
             self.assertEqual(report["status"], "FAIL")
-            self.assertEqual(report["summary"]["invalid_record_count"], 1)
+            self.assertEqual(report["summary"]["invalid_record_count"], 2)
 
     def test_report_is_revision_bound_and_schema_valid(self):
         with tempfile.TemporaryDirectory() as temporary:
