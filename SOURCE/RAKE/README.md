@@ -34,7 +34,7 @@ Git stores manifests, schemas, provenance and reports. Large raw archives, model
     python SOURCE/scripts/resource_engine.py verify
     python SOURCE/scripts/resource_engine.py extract ./archive.zip --destination ./workspace/extracted
 
-Transfers are sequential by default. The optional rate limit is expressed in bytes/second and applies to each resource transfer; 262144 is 256 KiB/s. It controls transfer rate and congestion, but does not reduce the number of bytes billed by an operator. A partial .part file is resumed with HTTP Range and If-Range when supported; if the server does not honor Range, the transfer safely restarts. Completed objects are finalized atomically into the SHA-256 store. Identical bytes share one blob.
+Transfers are sequential by default. The optional rate limit is expressed in bytes/second and applies to each resource transfer; 262144 is 256 KiB/s. It controls transfer rate and congestion, but does not reduce the number of bytes billed by an operator. A partial .part file is resumed with HTTP Range and If-Range when supported; if the server does not honor Range, the transfer safely restarts. Completed objects are finalized atomically into the SHA-256 store. Identical bytes share one blob. The acquisition report separates payload bytes acquired from payload bytes reused from the local cache; this is a payload-level estimate of avoided repeat transfer, not a carrier billing statement or wire-overhead measurement.
 
 ## Manifest and approval
 
