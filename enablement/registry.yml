@@ -106,6 +106,10 @@ components:
     canonical_paths: [docs/ENGINEERING_ENABLEMENT/IMPACT_ANALYSIS.md, docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md, tools/engineering_impact.py, schemas/engineering-impact-report.schema.json, tests/test_engineering_impact.py]
     authority: YEKSOO
     summary: A read-only impact report resolves Git diffs, canonical capability/documentation links and transitive tracked Python imports at exact base/head revisions.
+    evidence:
+      - revision: 3ae11c71ca6d0deaed44de557534d1f5f518aef4
+        path: tools/engineering_impact.py
+        claim: The revision contains the bounded static impact analyzer, versioned report schema and focused tests; CI verification is tracked separately in the validation log.
     limitations: [Static Python imports under runtime and tools only, No dynamic imports or runtime wiring, Capability dependencies limited to explicit Capability Genome edges, Analysis completeness remains PARTIAL]
   - id: YEE-CAP-010
     name: Evidence-aware Knowledge Ingestion

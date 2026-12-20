@@ -37,3 +37,11 @@ Workflow run: https://github.com/metsam-mastem/EKTA/actions/runs/48421611073
 
 ## Limitations
 This evidence does not establish semantic completeness, repository-wide dependency analysis, license clearance, production security, plugin code execution, remote worker isolation, backup/restore readiness, hardware safety or commercial readiness. Inventory classifications are path/extension based and the inventory reads no file contents.
+
+
+## Engineering Impact Analysis — v0.2.0 tranche
+
+- Test-first RED: workflow run `50599518025` failed at test discovery with the expected `ModuleNotFoundError: tools.engineering_impact` before the implementation existed. The suite reported 682 tests and one import error.
+- First implementation CI: workflow run `50599789370` stopped at `validate_enablement.py` because the new `YEE-CAP-009` PARTIAL registry entry lacked revision-bound evidence. The impact analyzer had not yet been executed by that run.
+- Correction: added a revision-bound implementation-presence evidence record for `YEE-CAP-009`; added exact base-revision fetching to CI because checkout is shallow by default; added an assertion distinguishing DIRECT from TRANSITIVE capability impact.
+- Latest branch candidate: `3ae11c71ca6d0deaed44de557534d1f5f518aef4` (before the registry evidence correction). Final exact-head CI remains pending and must be recorded only after completion.
