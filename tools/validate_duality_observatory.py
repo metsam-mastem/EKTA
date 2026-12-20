@@ -16,9 +16,14 @@ def validate():
         n = q["matrix_size"]
         assert len(q["rows"]) == n, f'{q["id"]}: row count mismatch'
         assert q["quiet_zone"] == 4, f'{q["id"]}: expected four-module quiet zone'
+        values = []
         for row in q["rows"]:
             assert len(row) == (n + 3) // 4, f'{q["id"]}: invalid row width'
-            int(row, 16)
+            value = int(row, 16)
+            assert value >> (n - 4) == 0, f'{q["id"]}: left quiet zone is not blank'
+            assert value & 0b1111 == 0, f'{q["id"]}: right quiet zone is not blank'
+            values.append(value)
+        assert all(value == 0 for value in values[:4] + values[-4:]), f'{q["id"]}: top/bottom quiet zone is not blank'
         assert q["payload"] and q["full_message"]
     tree = data["tree"]
     tree_ids = [x["id"] for x in tree]
