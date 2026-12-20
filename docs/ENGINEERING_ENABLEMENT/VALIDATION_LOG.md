@@ -44,7 +44,7 @@ This evidence does not establish semantic completeness, repository-wide dependen
 - Test-first RED: workflow run `50599518025` failed at test discovery with the expected `ModuleNotFoundError: tools.engineering_impact` before the implementation existed. The suite reported 682 tests and one import error.
 - First implementation CI: workflow run `50599789370` stopped at `validate_enablement.py` because the new `YEE-CAP-009` PARTIAL registry entry lacked revision-bound evidence. The impact analyzer had not yet been executed by that run.
 - Correction: added a revision-bound implementation-presence evidence record for `YEE-CAP-009`; added exact base-revision fetching to CI because checkout is shallow by default; added an assertion distinguishing DIRECT from TRANSITIVE capability impact.
-- Latest branch candidate: `3ae11c71ca6d0deaed44de557534d1f5f518aef4` (before the registry evidence correction). Final exact-head CI remains pending and must be recorded only after completion.
+- The early candidate `3ae11c71ca6d0deaed44de557534d1f5f518aef4` was superseded by subsequent checkout, evidence and exact-head fixes; final results are recorded below.
 
 
 - CI run `50600067378` on commit `02a8bb44c599a31d6748a4cb09c77dd51cc0179b` failed before the new impact-analysis step: the workflow checked out the exact PR head but the existing Capability Genome step still referenced the synthetic `GITHUB_SHA` merge commit, which was not present in the checkout. Corrective change: revision-bound CI tools now resolve the checked-out `HEAD` explicitly. This preserves exact-head testing and avoids mixing a PR merge ref with a branch-head tree.
@@ -75,7 +75,59 @@ This is verification of the bounded static-analysis scope only. It does not esta
 
 - Test-first RED: workflow run `50600724486` failed at test discovery with the expected missing-module error before the implementation existed (688 tests discovered, one import error, five existing skips).
 - Implemented scope: manifest-declared claim/source collections, schema validation, duplicate detection, bidirectional source/claim links, mature-claim evidence requirement, explicit NOT_REGISTERED evidence/link collections, legacy index references, revision-bound JSON/Markdown report and CI artifact.
-- Exact-head validation remains pending; no PASS claim is made until the full workflow completes.
+- At this point in the log, exact-head validation was pending; final results are recorded below.
 
 
 - First implementation CI run `50601026913`: all repository validators and both new report generators passed; the 695-test suite had one test assertion failure because the test assumed manifest ordering while the report deliberately sorts collections by stable ID. Corrective change: resolve the evidence collection by `collection_id` rather than positional index. No production code change was required for this failure.
+
+
+- CI run `50601423130` on revision `a3edc5f164594b34519d91a585f77f56998f8f9d` exposed a robustness defect: malformed `source_ids=null` reached reciprocal membership checking and raised `TypeError`. Corrective change: normalize malformed reference containers, validate reference item types before lookup, guard malformed link endpoints and reject colon-containing manifest paths. Added a regression test covering malformed claim/source reference containers.
+
+## Traceability Coverage — exact-head verification
+
+**Verified revision:** `a9678e87ff4b91eab6f6102048788e789c44ad42`  
+**Workflow run:** [50601516141](https://github.com/metsam-mastem/EKTA/actions/runs/50601516141)  
+**Event:** pull_request  
+**Result:** PASS
+
+- Traceability coverage report generation and report-schema validation: PASS.
+- Impact analysis report generation and report-schema validation: PASS.
+- Focused traceability tests: 9/9 PASS.
+- Focused impact-analysis tests: 6/6 PASS.
+- Core unittest suite: 696 tests PASS.
+- VES model suite: 19 tests PASS.
+- Both reports uploaded in the CI artifact.
+
+### Verified traceability baseline
+
+| Measure | Result |
+|---|---:|
+| Claims | 6 |
+| Sources | 6 |
+| Valid records | 12 |
+| Invalid records | 0 |
+| Duplicate IDs | 0 |
+| Unresolved source/claim references | 0 |
+| Reciprocal source/claim mismatches | 0 |
+| Orphan sources | 0 |
+| Claims without typed evidence | 6 |
+| Mature claims missing evidence | 0 |
+| Registered typed collections | 2 |
+| NOT_REGISTERED typed collections | 2 |
+| Legacy evidence index references | 2 |
+| Report status | PARTIAL |
+
+PARTIAL is the correct result: claim/source integrity is valid, but typed evidence and traceability-link collections are not registered. Legacy indexes are not treated as canonical evidence records.
+
+### Verified impact-analysis baseline
+
+The exact-head report compared mainline `b63a38336e24fd8cd5567c1ddea532e38be9a03a` with the tested branch head:
+
+- 18 changed files and 18 impacted paths.
+- 30 impacted capability/artifact nodes.
+- 73 static Python dependency edges.
+- 0 Python parse errors.
+- 0 unresolved Capability Genome references.
+- 3 unmapped changed paths were surfaced for review: `.github/workflows/validate.yml`, `docs/ENGINEERING_ENABLEMENT/SOURCE_REGISTER.md` and `docs/ENGINEERING_ENABLEMENT/VALIDATION_LOG.md`. These paths are now being added to their owning capability declarations; the next CI report will verify the updated mapping.
+
+This validation does not establish full dynamic dependency coverage, typed evidence completeness, production security or commercial release readiness.

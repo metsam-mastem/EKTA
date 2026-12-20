@@ -45,6 +45,9 @@ components:
       - revision: 31aecf332a5921bc967d4f97159ef6f8595bd0cd
         path: docs/TRACEABILITY_MODEL.md
         claim: The traceability model describes initial schema validation and later repository-wide integrity rollout as incomplete.
+      - revision: a9678e87ff4b91eab6f6102048788e789c44ad42
+        path: tools/audit_traceability_coverage.py
+        claim: Exact-head GitHub Actions run 50601516141 passed the traceability coverage report and all nine focused traceability audit tests.
     limitations: [Only manifest-declared record collections are audited, Typed evidence and traceability-link collections remain NOT_REGISTERED, No automatic claim promotion or truth inference]
   - id: YEE-CAP-005
     name: Repository Search and Graph Coverage
@@ -77,13 +80,16 @@ components:
     capability: Cross-cutting capability registry, repository intelligence, ingestion, orchestration governance, federation and assurance.
     status: PARTIAL
     owner: YEKSOO
-    canonical_paths: [docs/ENGINEERING_ENABLEMENT/README.md, docs/ENGINEERING_ENABLEMENT/ARCHITECTURE.md, enablement/registry.yml, tools/validate_enablement.py]
+    canonical_paths: [docs/ENGINEERING_ENABLEMENT/README.md, docs/ENGINEERING_ENABLEMENT/ARCHITECTURE.md, docs/ENGINEERING_ENABLEMENT/SOURCE_REGISTER.md, enablement/registry.yml, tools/validate_enablement.py]
     authority: YEKSOO
-    summary: Version 0.1.0 establishes architecture, crosswalk, registry validation, repository inventory and governance documentation; full operational capabilities remain staged.
+    summary: Version 0.3.0 establishes architecture, capability governance, repository inventory, revision-bound impact analysis and typed claim/source traceability coverage; full ingestion, execution and federation capabilities remain staged.
     evidence:
       - revision: 731175304472ef57eef6975d19e27eb778fb4c48
         path: docs/ENGINEERING_ENABLEMENT/README.md
         claim: "PR #72 exact-head CI run 48421611073 passed registry validation, inventory, core and VES tests, frontend validation and graph export for the bounded 0.1.0 package."
+      - revision: a9678e87ff4b91eab6f6102048788e789c44ad42
+        path: docs/ENGINEERING_ENABLEMENT/README.md
+        claim: Exact-head CI run 50601516141 passed the 0.3.0 enablement package validation, repository intelligence and traceability audit.
     limitations: [No production security certification, no full ingestion/orchestration/federation runtime, no commercial license clearance]
   - id: YEE-CAP-008
     name: Repository Inventory and Coverage
@@ -149,13 +155,17 @@ components:
     limitations: [No SDK or adapter implementation]
   - id: YEE-CAP-014
     name: Workbench and Assurance Integration
-    capability: Existing Studio integration, security, recovery, SBOM and release controls.
-    status: PROPOSED
+    capability: CI validation, evidence logging, security, recovery, SBOM and release assurance.
+    status: PARTIAL
     owner: YEKSOO_ASSURANCE
-    canonical_paths: [docs/ENGINEERING_ENABLEMENT/SECURITY_MODEL.md, docs/ENGINEERING_ENABLEMENT/OPERATIONS.md]
+    canonical_paths: [.github/workflows/validate.yml, docs/ENGINEERING_ENABLEMENT/SECURITY_MODEL.md, docs/ENGINEERING_ENABLEMENT/OPERATIONS.md, docs/ENGINEERING_ENABLEMENT/VALIDATION_LOG.md]
     authority: YEKSOO
-    summary: Integrates assurance and operator views through EKTA Studio; productization gates remain incomplete.
-    limitations: [No production security audit, backup/restore proof or commercial license clearance]
+    summary: Exact-revision CI validation and evidence logging are implemented; production security audit, backup/restore proof, SBOM policy and release certification remain incomplete.
+    evidence:
+      - revision: a9678e87ff4b91eab6f6102048788e789c44ad42
+        path: .github/workflows/validate.yml
+        claim: Exact-head CI run 50601516141 passed all repository validation stages and generated both revision-bound YEKSOO reports.
+    limitations: [No production security audit, backup/restore proof, complete SBOM policy or commercial license clearance]
 
   - id: YEE-CAP-015
     name: Capability Genome Projection
