@@ -7,6 +7,7 @@ executes downloaded content.
 """
 from __future__ import annotations
 import argparse, concurrent.futures, hashlib, json, pathlib, re, sys, time, urllib.request, zipfile
+from urllib.parse import urlparse
 from datetime import datetime, timezone
 
 UA="EKTA-Design-Resource-Vault/1.0 (+https://github.com/metsam-mastem/ekta)"
@@ -35,6 +36,9 @@ def verify_zip(path,max_bytes):
         return {"entries":len(names),"uncompressed_bytes":sum(i.file_size for i in z.infolist()),"license_file_present":True}
 
 def download(item,out,max_bytes,retries):
+    parsed=urlparse(item["download_url"])
+    if parsed.scheme!="https" or parsed.hostname!="codeload.github.com":
+        return {"id":item["id"],"status":"failed","error":"download host is not allowlisted"}
     dest=out/(safe_id(item["id"])+".zip")
     if dest.exists():
         return {"id":item["id"],"status":"already-present","bytes":dest.stat().st_size,"sha256":sha256(dest)}
