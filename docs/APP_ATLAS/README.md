@@ -1,39 +1,47 @@
 # EKTA Application Atlas (EAA)
 
-**Status:** source intake and candidate extraction in progress  
-**Source set:** user-supplied ZIP `apssss.zip`, containing four consecutive Android app-drawer screenshots  
-**Captured source date:** 2026-12-20 (ingestion date; screenshot capture date not independently established)  
-**Canonical home:** `docs/APP_ATLAS/`
+**Status:** source intake and candidate-ledger construction in progress  
+**Ingestion date:** 2026-12-20  
+**Canonical home:** `docs/APP_ATLAS/`  
+**Primary source:** user-supplied `apssss.zip`, containing four full-resolution, vertically stitched Android app-drawer screenshots.
 
 ## Purpose
 
-Create an evidence-traceable inventory of the applications visible in the user's app repository. Each candidate is to be identified, disambiguated, classified, researched against official sources, and linked to existing EKTA capabilities without assuming that an app is installed, open-source, offline-capable, or verified.
+Build a complete, evidence-traceable inventory of the applications visible in the supplied screenshots. Each visible label/icon must be recorded before identity resolution. Each resolved application must have a separate technical dossier, official sources, repository/resource mapping, and an EKTA integration assessment.
 
-## Source evidence
+The atlas is not a list of installed apps inferred from account data. It records only what is visible in the supplied image evidence.
 
-| ID | Source file | Native dimensions | Notes |
-|---|---|---:|---|
-| APP-SRC-001 | `screen_1.jpg` | 1220 × 16285 | App names and icons visible |
-| APP-SRC-002 | `screen_2.jpg` | 1220 × 22114 | App names and icons visible; overlaps other captures |
-| APP-SRC-003 | `screen_3.jpg` | 1220 × 21942 | App names and icons visible; overlaps other captures |
-| APP-SRC-004 | `screen_4.jpg` | 1220 × 22051 | Mixed Persian/English labels in upper section; lower section still requires segmented OCR and visual review |
+## Source set and ordering
 
-Original image files remain the primary evidence. OCR is a discovery aid only and must not override visual verification. The ZIP archive and image files must be retained as source evidence with SHA-256 checksums when committed.
+| Source ID | File | Dimensions | Supplied order | Inferred alphabetical sequence |
+|---|---|---:|---:|---:|
+| APP-SRC-001 | `screen_1.jpg` | 1220 × 16285 | 1 | 4 — R–Z and numeric tail |
+| APP-SRC-002 | `screen_2.jpg` | 1220 × 22114 | 2 | 3 — L–R |
+| APP-SRC-003 | `screen_3.jpg` | 1220 × 21942 | 3 | 2 — C–L |
+| APP-SRC-004 | `screen_4.jpg` | 1220 × 22051 | 4 | 1 — A–C and Persian/system labels |
 
-## Evidence and confidence states
+The filenames preserve the order supplied by the user. The visible alphabetical progression indicates the likely reading order is **screen_4 → screen_3 → screen_2 → screen_1**. This inferred order is a navigation aid, not a change to source provenance. Boundary overlaps and repeated app labels must be checked before deduplication.
 
-- `OBSERVED_LABEL`: app label legible in a source image.
-- `OCR_CANDIDATE`: label extracted by OCR but not visually confirmed.
-- `ICON_ONLY`: icon visible, label unavailable.
-- `IDENTITY_MATCHED`: exact app identity confirmed from developer/store evidence.
-- `AMBIGUOUS`: multiple plausible apps or uncertain spelling.
-- `DUPLICATE_CANDIDATE`: repeated label/icon; may be separate versions or shortcuts.
-- `RESEARCHED`: official capabilities and platform details sourced.
-- `VERIFIED`: claims cross-checked against authoritative sources; this does not mean the app was installed or tested.
+## Current extraction snapshot
 
-## Classification model
+- **832 candidate observations** are stored in `catalog/candidate-observations.jsonl`.
+- Counts by supplied source: screen 1 = 172; screen 2 = 211; screen 3 = 202; screen 4 = 247.
+- These are observation rows, not 832 confirmed unique applications. Repeated labels, OCR errors, clipped labels, folder shortcuts and duplicate icons are intentionally retained.
+- Screenshot 4 has readable Persian and English labels throughout the visible A–C region; the first OCR-only assessment that called it icon-only was incorrect and has been superseded.
+- Pixel coordinates and per-icon crop paths are not yet populated for every observation.
 
-Use a multi-label taxonomy rather than a single exclusive category:
+## Evidence states
+
+- `OCR_CANDIDATE`: text extracted by OCR or initial visual transcription; not yet confirmed against a crop.
+- `VISUALLY_CONFIRMED`: exact label checked against the original screenshot crop.
+- `IDENTITY_MATCHED`: exact product identity matched to authoritative developer/store evidence.
+- `RESEARCHED`: core technical dossier populated with claim-level sources.
+- `TECHNICALLY_REVIEWED`: repositories, license, APIs, offline behavior and risks assessed.
+- `VERIFIED`: record passed the complete QA gates. This does not imply the app was installed or tested.
+- Exception states: `AMBIGUOUS`, `NOT_FOUND`, `DISCONTINUED`, `DUPLICATE_CONFIRMED`, `OUT_OF_SCOPE`.
+
+## Multi-label taxonomy
+
 1. AI assistants, agents and model clients
 2. AI development, inference and local model tooling
 3. Software engineering, IDEs, compilers and coding
@@ -52,33 +60,35 @@ Use a multi-label taxonomy rather than a single exclusive category:
 16. Education, learning and research
 17. Maps, navigation and geospatial tools
 18. Device utilities, accessibility and system tools
-19. Games and entertainment
-20. Other / unresolved
+19. Finance, commerce and local services
+20. Games and entertainment
+21. Other / unresolved
 
-## Record requirements
+## Core record rules
 
-Every application record should contain: stable ID; observed label; normalized name; developer/publisher; package ID where available; category tags; concise description; capability list; supported platforms; pricing/licensing; offline/local execution; API/integration support; official website/store listing; GitHub repository; Hugging Face model/dataset/space links when relevant; evidence URLs and access date; confidence; duplicate/alias links; EKTA integration mapping; and review status.
+The atlas separates screenshot observations, canonical app identities, evidence claims and repository resources. Names alone are never used as identity keys. Android package ID is preferred; otherwise use a stable official product URL plus publisher.
 
-Do not infer open-source status from an app name or from the existence of an unrelated GitHub project. Do not infer Hugging Face relevance unless an actual model, dataset, Space, or organization relationship is found.
+Every feature, price, offline claim, API claim, license statement and repository association must have its own evidence record. A GitHub search result or Hugging Face name match is not proof of official ownership.
 
 ## Current limitations
 
-This initial intake is not a complete or verified catalog. Some OCR names are truncated, misspelled, duplicated, or ambiguous. The fourth source is currently icon-heavy with unreadable labels. No claim is made that every icon has been identified. Full research and image-to-record matching remain open.
+1. Source ZIP/JPEG binaries are hashed but not yet stored as verified binary assets in GitHub.
+2. The 832 observation rows still need coordinate-level crop linkage and visual confirmation.
+3. Identity resolution and publisher/package matching remain incomplete.
+4. App-by-app feature, pricing, privacy, offline, API and license research remains incomplete except for the first seed records.
+5. GitHub/Hugging Face resource mapping must be done after exact identity resolution.
+6. No full coverage claim is made until the visible icon count and observation ledger reconcile.
 
-## Next stages
+## Navigation
 
-1. Re-run OCR in image segments and manually inspect all screenshot rows.
-2. Build a coordinate-indexed icon/label ledger for all four sources.
-3. Resolve names against official Play Store/developer sources.
-4. Deduplicate aliases and identify app variants.
-5. Research GitHub and Hugging Face relationships.
-6. Populate the structured catalog and validate against the schema.
-7. Generate category indexes, duplicate report, unknown-icon queue, and EKTA integration map.
-8. Add automated schema/link validation and publish a reviewed snapshot.
-
-## Working indexes
-
-- [Source extraction register](SOURCE_EXTRACTION_REGISTER.md) — OCR and visually observed label candidates, preserving uncertainty and repeats.
-- [Source evidence manifest](SOURCE_EVIDENCE_MANIFEST.md) — dimensions, hashes and binary-storage status for the ZIP and original screenshots.
-- [Provisional category index](PROVISIONAL_CATEGORY_INDEX.md) — candidate groupings for research triage; not final identity verification.
-- [Application record schema](../../schemas/app-atlas-record.schema.json) — structured record contract.
+- [Source extraction register](SOURCE_EXTRACTION_REGISTER.md)
+- [Source evidence manifest](SOURCE_EVIDENCE_MANIFEST.md)
+- [Provisional category index](PROVISIONAL_CATEGORY_INDEX.md)
+- [Research protocol](RESEARCH_PROTOCOL.md)
+- [Source acquisition and storage](SOURCE_ACQUISITION_AND_STORAGE.md)
+- [Data model and glossary](DATA_MODEL_AND_GLOSSARY.md)
+- [Research backlog](RESEARCH_BACKLOG.md)
+- [Candidate observation ledger](catalog/candidate-observations.jsonl)
+- [Application identity schema](../../schemas/app-atlas-record.schema.json)
+- [Observation schema](../../schemas/app-atlas-observation.schema.json)
+- [Evidence schema](../../schemas/app-atlas-evidence.schema.json)
