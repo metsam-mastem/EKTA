@@ -1,0 +1,31 @@
+{
+  "catalog_id":"EKTA-GPCA-SOURCES","version":"0.1.0","as_of":"2026-12-20","status":"DISCOVERY_LEADS",
+  "notice":"GPCA-local source aliases; not canonical EKTA-SRC identifiers. Reconcile with central Source Registry before promotion.",
+  "records":[
+    {"source_id":"GPCA-SRC-001","publisher":"GitHub","title":"REST API documentation","url":"https://docs.github.com/en/rest","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-002","publisher":"GitHub","title":"GraphQL API documentation","url":"https://docs.github.com/en/graphql","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-003","publisher":"GitLab","title":"API documentation","url":"https://docs.gitlab.com/api/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-004","publisher":"Hugging Face","title":"Hub API documentation","url":"https://huggingface.co/docs/hub/en/api","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-005","publisher":"Kaggle","title":"API documentation","url":"https://www.kaggle.com/docs/api","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-006","publisher":"Hackaday","title":"Developer API documentation","url":"https://dev.hackaday.io/docs","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-007","publisher":"CTFtime","title":"API documentation","url":"https://ctftime.org/api/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-008","publisher":"Discourse","title":"API documentation","url":"https://docs.discourse.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-009","publisher":"OpenReview","title":"API documentation","url":"https://docs.openreview.net/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-010","publisher":"Product Hunt","title":"API documentation","url":"https://api.producthunt.com/v2/docs","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-011","publisher":"Open Collective","title":"Developer documentation","url":"https://developers.opencollective.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-012","publisher":"OWASP","title":"Official portal","url":"https://owasp.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-013","publisher":"OSHWA","title":"Official portal","url":"https://oshwa.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-014","publisher":"ROS","title":"Official documentation","url":"https://docs.ros.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-015","publisher":"Forgejo","title":"Official documentation","url":"https://forgejo.org/docs/latest/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-016","publisher":"Codeberg","title":"Official portal","url":"https://codeberg.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-017","publisher":"SourceHut","title":"Official portal","url":"https://sourcehut.org/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-018","publisher":"Hackster","title":"Official community portal","url":"https://www.hackster.io/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-019","publisher":"Hackaday","title":"Official project community","url":"https://hackaday.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-020","publisher":"Indie Hackers","title":"Founder community","url":"https://www.indiehackers.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-021","publisher":"Devpost","title":"Hackathon platform","url":"https://devpost.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-022","publisher":"HackerOne","title":"Security platform","url":"https://www.hackerone.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-023","publisher":"Bugcrowd","title":"Security platform","url":"https://www.bugcrowd.com/","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-024","publisher":"PortSwigger","title":"Web Security Academy","url":"https://portswigger.net/web-security","source_type":"official_documentation","review_status":"DISCOVERED"},
+    {"source_id":"GPCA-SRC-025","publisher":"Hugging Face","title":"Hub portal","url":"https://huggingface.co/","source_type":"official_documentation","review_status":"DISCOVERED"}
+  ]
+}
