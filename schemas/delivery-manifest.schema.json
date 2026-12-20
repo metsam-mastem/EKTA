@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/delivery-manifest.schema.json",
+  "title": "EKTA Delivery Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "delivery_id",
+    "name",
+    "artifact_class",
+    "version",
+    "source",
+    "target",
+    "artifacts",
+    "policy",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "delivery_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{3,79}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_class": {
+      "enum": [
+        "SOURCE",
+        "BINARY",
+        "APPLICATION",
+        "RUNTIME",
+        "MODEL",
+        "DATA",
+        "KNOWLEDGE",
+        "MEDIA",
+        "HARDWARE",
+        "SERVICE"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{7,64}$"
+        },
+        "build_recipe": {
+          "type": "string"
+        },
+        "toolchain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "platform",
+        "architecture"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "media_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license_status",
+        "redistribution"
+      ],
+      "properties": {
+        "license_status": {
+          "enum": [
+            "REVIEWED",
+            "RESTRICTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "redistribution": {
+          "enum": [
+            "ALLOWED",
+            "PROHIBITED",
+            "CONDITIONAL",
+            "UNKNOWN"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "status"
+        ],
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "digest": {
+          "type": "string"
+        }
+      }
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "install": {
+          "type": "string"
+        },
+        "update": {
+          "type": "string"
+        },
+        "uninstall": {
+          "type": "string"
+        },
+        "rollback": {
+          "type": "string"
+        },
+        "acceptance": {
+          "type": "string"
+        }
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "PLANNED",
+        "BUILT",
+        "PACKAGED",
+        "VERIFIED",
+        "PUBLISHED",
+        "INSTALLED",
+        "ACCEPTED",
+        "MAINTAINED",
+        "RETIRED"
+      ]
+    }
+  }
+}
