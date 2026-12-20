@@ -54,9 +54,11 @@ class ResourceEngineTests(unittest.TestCase):
             root = Path(td) / "cache"
             item = self.item(body)
             response = Response(body, headers={"Content-Length": str(len(body))})
-            with patch("resource_engine.urllib.request.urlopen", return_value=response), \\
-                 patch("resource_engine.time.monotonic", side_effect=[0.0, 0.0]), \\
-                 patch("resource_engine.time.sleep") as sleep:
+            with (
+                patch("resource_engine.urllib.request.urlopen", return_value=response),
+                patch("resource_engine.time.monotonic", side_effect=[0.0, 0.0]),
+                patch("resource_engine.time.sleep") as sleep,
+            ):
                 digest, size = download(item, root, rate_limit_bps=1)
             self.assertEqual(digest, hashlib.sha256(body).hexdigest())
             self.assertEqual(size, len(body))
