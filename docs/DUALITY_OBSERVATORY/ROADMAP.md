@@ -1,0 +1,44 @@
+# Roadmap and Acceptance Gates
+
+## v0.1 — static prototype
+
+- [x] Local-first app shell.
+- [x] Canonical JSON content.
+- [x] Two QR matrix renderers and PNG export.
+- [x] Expandable knowledge-tree projection.
+- [x] Comparative view and epistemic safeguards.
+- [x] Standard-library structural validator.
+- [ ] Independent QR scan verification on multiple devices.
+- [ ] Authoritative Qur'an edition and translation metadata review.
+- [ ] CI integration and repository-wide link checks.
+
+## v0.2 — evidence and graph integration
+
+- [ ] Assign canonical concept IDs after checking existing encyclopedia records.
+- [ ] Map tree nodes to existing taxonomy IDs and typed graph predicates.
+- [ ] Add claim/evidence records with provenance and confidence.
+- [ ] Add user-created experiment notes as exportable files; no silent repository writes.
+- [ ] Add bilingual Persian/English message presentation and reviewed translations.
+
+## v0.3 — interactive experiment lab
+
+- [ ] Side-by-side claim classification: descriptive / normative / interpretive.
+- [ ] Counterexample and uncertainty capture.
+- [ ] Scenario comparison and feedback-loop diagrams.
+- [ ] Export experiment report as Markdown/JSON.
+- [ ] Accessibility and mobile scanner usability review.
+
+## v1.0 — validated release
+
+Acceptance requires:
+1. Independent scanners decode both QR payloads exactly.
+2. App loads with network disabled from a local static server.
+3. Validator and tests pass in CI.
+4. Religious references have verified edition/translator metadata and review.
+5. All claims have clear epistemic labels and provenance.
+6. No personal data collection, tracking or remote QR requests.
+7. Documentation accurately states implemented versus planned capabilities.
+
+## Explicit non-goals
+
+No moral ranking of individuals, no deterministic “good/evil” classifier, no religious authority claims, no AI consciousness inference, and no scientific claim that geometry reveals moral character.
