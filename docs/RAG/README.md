@@ -11,7 +11,8 @@ This subsystem catalogs and engineers RAG capabilities as reusable EKTA services
 ## Navigation
 
 - [Architecture and deployment profiles](ARCHITECTURE.md)
-- [External source register](SOURCE_REGISTER.csv)
+- [External source register — 100 candidate repositories](SOURCE_REGISTER.csv)
+- [Repository Harvester — automated discovery and snapshot workflow](REPOSITORY_HARVESTER.md)
 - [Integration and verification plan](INTEGRATION_PLAN.md)
 
 ## System boundary
@@ -31,6 +32,10 @@ EKTA remains the canonical source of governed knowledge. RAG indexes are derived
 9. **Generation:** evidence-bounded answer synthesis, citations, abstention and conflict reporting.
 10. **Interfaces:** local API, CLI, web workbench and MCP server/client adapters.
 11. **Evaluation and operations:** golden datasets, retrieval and answer metrics, tracing, latency/cost, access isolation, freshness and regression gates.
+
+## Repository discovery and 100-project register
+
+The initial source register now contains 100 candidate entries across RAG frameworks, multimodal parsing, crawling, graph/ontology systems, vector and lexical search, memory, orchestration, evaluation and observability. Their status is discovery-only until exact upstream metadata, licenses, capabilities and security are reviewed. The read-only [Repository Harvester](REPOSITORY_HARVESTER.md) automates future GitHub discovery and preserves timestamped snapshots; it does not clone or execute third-party code.
 
 ## Initial technology shortlist
 

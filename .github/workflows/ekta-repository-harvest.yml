@@ -1,0 +1,43 @@
+name: EKTA Repository Discovery
+
+on:
+  pull_request:
+    paths:
+      - 'tools/repository_harvester/**'
+      - '.github/workflows/ekta-repository-harvest.yml'
+      - 'docs/RAG/**'
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-repository-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: python -m py_compile tools/repository_harvester/harvest.py
+      - name: Run read-only repository discovery
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/repository_harvester/harvest.py \
+            --output-dir artifacts/repository-harvest \
+            --per-page 50 --max-pages 2
+      - name: Upload discovery snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-repository-harvest-${{ github.run_id }}
+          path: artifacts/repository-harvest/
+          if-no-files-found: warn
+          retention-days: 90
