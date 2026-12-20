@@ -10,6 +10,7 @@ Current repository-wide audit package (2026-12-20):
 6. [Byte census workflow](../../.github/workflows/ekta-byte-audit.yml) — exact-revision CI artifact generation.
 7. [Exact-duplicate triage](EKTA_EXACT_DUPLICATE_TRIAGE_2026-12-20.md) — disposition of both byte-identical groups; no deletion.
 8. [Live PR and branch inventory](EKTA_LIVE_PR_BRANCH_INVENTORY_2026-12-20.md) — all 22 open PRs and 364 branches, with six confirmed dirty PRs.
+9. [Dirty PR overlap map](EKTA_DIRTY_PR_OVERLAP_MAP_2026-12-20.md) — shared README and canonical registry paths across six dirty PRs.
 
 ## Verified byte-census evidence
 
