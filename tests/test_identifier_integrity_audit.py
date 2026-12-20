@@ -153,5 +153,27 @@ class IdentifierIntegrityAuditTests(unittest.TestCase):
         self.assertEqual(len(jaf_areas), 1)
 
 
+    def test_catalog_id_is_canonical_and_markdown_reference_is_not_duplicate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "execution-lab").mkdir()
+            (root / "execution-lab" / "execution-capabilities.json").write_text(
+                '{"catalog_id":"EKTA-EXEC-CATALOG-0001","entries":[]}', encoding="utf-8"
+            )
+            (root / "execution-lab" / "EXECUTABLE_KNOWLEDGE.md").write_text(
+                "**Catalog reference:** EKTA-EXEC-CATALOG-0001\\n", encoding="utf-8"
+            )
+            report = MODULE.scan_repository(
+                root,
+                [
+                    "execution-lab/execution-capabilities.json",
+                    "execution-lab/EXECUTABLE_KNOWLEDGE.md",
+                ],
+            )
+            self.assertIn("EKTA-EXEC-CATALOG-0001", report["declared_ids"])
+            self.assertEqual(report["duplicate_declarations"], {})
+            self.assertNotIn("EKTA-EXEC-CATALOG-0001", report["unresolved_references"])
+
+
 if __name__ == "__main__":
     unittest.main()
