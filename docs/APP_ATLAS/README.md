@@ -101,3 +101,5 @@ Every feature, price, offline claim, API claim, license statement and repository
 - [Application identity schema](../../schemas/app-atlas-record.schema.json)
 - [Observation schema](../../schemas/app-atlas-observation.schema.json)
 - [Evidence schema](../../schemas/app-atlas-evidence.schema.json)
+- [Repository resource schema](../../schemas/app-atlas-repository-resource.schema.json)
+- [Coverage and QA snapshot](reports/coverage-report.md)
