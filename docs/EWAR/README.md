@@ -48,6 +48,23 @@ These are canonical subsystem entry points, not EWAR-owned duplicates:
 
 An adapter listed as `PARTIAL`, `CANDIDATE`, `NOT_IMPLEMENTED` or `NOT RUN` must not be presented as a working build route.
 
+## Local operation
+
+Install the existing EKTA Python package in the repository environment, then run:
+
+```bash
+python -m pip install -e ".[dev]"
+ekta-ewar capabilities
+ekta-ewar invoke android_forge.doctor
+```
+
+For the local HTTP facade, set `EWAR_API_TOKEN` to a random secret of at least 32 characters and start the existing API bound to loopback:
+
+```bash
+export EWAR_API_TOKEN="<high-entropy-local-secret>"
+uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000
+```
+
 ## API contract
 
 All requests require `Authorization: Bearer <EWAR_API_TOKEN>`, where the configured token is at least 32 characters and is stored outside Git.
