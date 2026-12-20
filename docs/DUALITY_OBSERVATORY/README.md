@@ -81,6 +81,22 @@ python -m unittest discover -s tests -p 'test_duality_observatory.py'
 
 A successful structural validation does not replace scanning the rendered QR codes with independent scanner applications or review of the religious references.
 
+## Geometry experiment runner
+
+Run a deterministic local experiment (no network calls):
+
+```bash
+python tools/duality_experiment.py --width 32 --height 32 --seed 1 --noise 0.15 --revision "$(git rev-parse HEAD)" --output experiment.json
+```
+
+The runner reports binary-symbol Shannon entropy, vertical-reflection pair agreement and observed changed-cell fraction. Repeated runs with identical dimensions, seeds and noise produce identical measurements; timestamps differ. Run its tests with:
+
+```bash
+python -m unittest tests.test_duality_experiment
+```
+
+The generated artifact digest identifies the deterministic baseline grid. Preserve the output JSON alongside the exact source revision and environment when archiving a run. Metrics describe the generated grid only and are not proxies for moral, semantic or scientific value.
+
 ## Integration boundaries
 
 - Reuses EKTA's existing taxonomy and Knowledge Intelligence; does not create a new canonical taxonomy.
