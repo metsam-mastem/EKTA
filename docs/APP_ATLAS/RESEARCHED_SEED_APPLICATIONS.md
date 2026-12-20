@@ -73,6 +73,26 @@ The core repository is an open-source coding agent. The current official mobile 
 - Current mobile source: https://github.com/anomalyco/opencode-mobile
 - Migration notice: https://github.com/anomalyco/opencode-android
 
+## 5. F-Droid
+
+**Identity:** F-Droid client  
+**Status:** researched seed; package identity and license are supported by the official listing.  
+**Package ID:** `org.fdroid.fdroid`  
+**Official listing:** https://f-droid.org/packages/org.fdroid.fdroid/  
+**Client source:** https://gitlab.com/fdroid/fdroidclient  
+**Repository tools:** https://gitlab.com/fdroid/fdroidserver  
+**Metadata/build recipes:** https://gitlab.com/fdroid/fdroiddata
+
+The official F-Droid listing describes the client as an installable catalog for browsing, installing and tracking updates for libre Android software. It declares GPL-3.0-or-later. F-Droid's official release documentation names the GitLab client repository and documents release signing. The client, repository server tools and app metadata/build recipes are separate project resources.
+
+**EKTA relevance:** F-Droid is a useful reference for an auditable Android package catalog, signed repository indexes, APK hash verification, app metadata and reproducible-build workflows. It is not a blanket license for apps distributed through F-Droid; each app retains its own licensing and redistribution conditions.
+
+**Source links**
+- Client source: https://gitlab.com/fdroid/fdroidclient
+- Server tools: https://gitlab.com/fdroid/fdroidserver
+- Metadata/build recipes: https://gitlab.com/fdroid/fdroiddata
+- Signing and release channels: https://f-droid.org/en/docs/Release_Channels_and_Signing_Keys/
+
 ## Research boundary
 
 These four apps are a first technical seed set selected for relevance to EKTA's local/mobile developer environment. No claim is made that every capability is offline, that all repositories have compatible licenses, or that any app was installed and tested. Claim-level evidence is stored in `catalog/evidence.jsonl`; identity records are stored in `catalog/applications.jsonl`; repository roles are stored in `catalog/repository-resources.jsonl`.
