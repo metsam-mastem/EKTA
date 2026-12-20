@@ -65,7 +65,7 @@ def _walk_structured(
             if key_text == "atlas_id" and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 # Catalogs may refer to an atlas declared by the canonical AoA registry.
                 registrations.add(child)
-            elif key_text in {"id", "manifest_id", "map_id", "model_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+            elif key_text in {"id", "manifest_id", "map_id", "model_id", "catalog_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 if "EXAMPLE" in child:
                     registrations.add(child)
                 else:
@@ -167,7 +167,11 @@ def scan_repository(root: Path, tracked_paths: Iterable[str] | None = None) -> d
             parse_errors.append(f"{relative}: {exc.__class__.__name__}")
 
         _walk_structured(structured, local_declarations, local_references, local_registrations)
-        # EAIR is the canonical owner of registry_id; protocol IDs are declared by their protocol records.\n        if relative == "registry/asset-intelligence/registry.json" and isinstance(structured, dict):\n            registry_id = structured.get("registry_id")\n            if isinstance(registry_id, str) and ID_FULL_RE.fullmatch(registry_id):\n                local_declarations.add(registry_id)\n        # The Atlas of Atlases registry is the canonical owner of atlas IDs.
+        # EAIR is the canonical owner of registry_id; protocol IDs are declared by their protocol records.
+        if relative == "registry/asset-intelligence/registry.json" and isinstance(structured, dict):
+            registry_id = structured.get("registry_id")
+            if isinstance(registry_id, str) and ID_FULL_RE.fullmatch(registry_id):
+                local_declarations.add(registry_id)\n        # The Atlas of Atlases registry is the canonical owner of atlas IDs.
         if relative == "registry/atlases.json" and isinstance(structured, dict):
             for atlas in structured.get("entries", []):
                 atlas_id = atlas.get("atlas_id") if isinstance(atlas, dict) else None
