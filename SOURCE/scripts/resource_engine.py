@@ -84,7 +84,7 @@ def plan(manifest, root):
         rows.append({"id": item["id"], "kind": item.get("kind", "file"), "category": item.get("category"), "status": "CACHED" if exists else ("READY" if is_approved(item) else "REVIEW_REQUIRED"), "max_bytes": item.get("max_bytes", 2 * 1024**3)})
     return {"schema_version": VERSION, "generated_at": now(), "counts": {s: sum(x["status"] == s for x in rows) for s in ("CACHED", "READY", "REVIEW_REQUIRED")}, "resources": rows}
 
-def download(item, root, retries=4):
+def download(item, root, retries=4, rate_limit_bps=0):
     rid, url = item["id"], item["url"]
     limit = item.get("max_bytes", 2 * 1024**3)
     stage = root / "staging"
@@ -99,6 +99,8 @@ def download(item, root, retries=4):
     if meta.get("url") != url:
         part.unlink(missing_ok=True); state.unlink(missing_ok=True); meta = {}
     for attempt in range(retries + 1):
+        transfer_started = time.monotonic()
+        transferred = 0
         offset = part.stat().st_size if part.exists() else 0
         headers = {"User-Agent": "EKTA-RAKE/1.0", "Accept-Encoding": "identity"}
         if offset:
@@ -126,6 +128,11 @@ def download(item, root, retries=4):
                         total += len(chunk)
                         if total > limit: raise ResourceError(rid + ": stream exceeds max_bytes")
                         stream.write(chunk)
+                        transferred += len(chunk)
+                        if rate_limit_bps > 0:
+                            expected_elapsed = transferred / rate_limit_bps
+                            elapsed = time.monotonic() - transfer_started
+                            time.sleep(max(0.0, expected_elapsed - elapsed))
                     stream.flush(); os.fsync(stream.fileno())
                 if expected_total is not None and total != expected_total:
                     raise ResourceError(rid + ": incomplete transfer; rerun to resume")
@@ -155,7 +162,7 @@ def download(item, root, retries=4):
             time.sleep(min(2 ** attempt * 2, 30))
     raise ResourceError(rid + ": acquisition failed")
 
-def acquire(manifest, root, selected=None):
+def acquire(manifest, root, selected=None, rate_limit_bps=0):
     idx, results = read_index(root), []
     for item in manifest["resources"]:
         rid = item["id"]
@@ -170,7 +177,7 @@ def acquire(manifest, root, selected=None):
             digest, size, status = cached_digest, cached_path.stat().st_size, "CACHED"
         else:
             try:
-                digest, size = download(item, root)
+                digest, size = download(item, root, rate_limit_bps=rate_limit_bps)
                 status = "ACQUIRED"
             except (ResourceError, OSError) as exc:
                 results.append({"id": rid, "status": "FAILED", "error": str(exc)})
@@ -242,13 +249,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__); sub = p.add_subparsers(dest="command", required=True)
     for name in ("plan", "acquire"):
         s = sub.add_parser(name); s.add_argument("--manifest", required=True, type=Path); s.add_argument("--cache", type=Path, default=Path.home()/".cache/ekta/rake")
-        if name == "acquire": s.add_argument("--id", action="append", dest="ids")
+        if name == "acquire":
+            s.add_argument("--id", action="append", dest="ids")
+            s.add_argument("--rate-limit-bps", type=int, default=0, help="Maximum transfer rate per resource in bytes/second; 0 means unlimited")
     v = sub.add_parser("verify"); v.add_argument("--cache", type=Path, default=Path.home()/".cache/ekta/rake")
     e = sub.add_parser("extract"); e.add_argument("archive", type=Path); e.add_argument("--destination", required=True, type=Path); e.add_argument("--max-files", type=int, default=100000); e.add_argument("--max-bytes", type=int, default=8*1024**3)
     a = p.parse_args()
+    if getattr(a, "rate_limit_bps", 0) < 0:
+        p.error("--rate-limit-bps must be >= 0")
     try:
         if a.command == "plan": result = plan(load_manifest(a.manifest), a.cache)
-        elif a.command == "acquire": result = acquire(load_manifest(a.manifest), a.cache, set(a.ids) if a.ids else None)
+        elif a.command == "acquire": result = acquire(load_manifest(a.manifest), a.cache, set(a.ids) if a.ids else None, a.rate_limit_bps)
         elif a.command == "verify": result = verify(a.cache)
         else: result = extract_archive(a.archive, a.destination, a.max_files, a.max_bytes)
         print(json.dumps(result, indent=2, ensure_ascii=False))
