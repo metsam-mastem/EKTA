@@ -36,9 +36,7 @@ It is not a second knowledge atlas, project-documentation system, graph, search 
 ## Start here
 [Charter](CHARTER.md) · [Architecture](ARCHITECTURE.md) · [Capability model](CAPABILITY_MODEL.md) · [Integration crosswalk](INTEGRATION_CROSSWALK.md) · [Repository intelligence](REPOSITORY_INTELLIGENCE.md) · [Capability genome](CAPABILITY_GENOME.md) · [Capability genome validation](CAPABILITY_GENOME_VALIDATION.md) · [Validation log](VALIDATION_LOG.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY_MODEL.md) · [Data/evidence](DATA_AND_EVIDENCE.md) · [Workflows](WORKFLOWS.md) · [Roadmap](ROADMAP.md) · [Operations](OPERATIONS.md) · [Source register](SOURCE_REGISTER.md) · [System map](SYSTEM_MAP.mmd)
 
-## Revision-bound impact analysis: [Impact Analysis](IMPACT_ANALYSIS.md) · [Traceability Coverage](TRACEABILITY_COVERAGE.md), `tools/engineering_impact.py`, `schemas/engineering-impact-report.schema.json`; run `python tools/engineering_impact.py --base <BASE_SHA> --head HEAD --format markdown`.
-
-Machine-readable entry points
+## Revision-bound impact analysis: [Impact Analysis](IMPACT_ANALYSIS.md) · [Traceability Coverage](TRACEABILITY_COVERAGE.md), `tools/engineering_impact.py`, `schemas/engineering-impact-report.schema.json`; run `python tools/engineering_impact.py --base <BASE_SHA> --head HEAD --format markdown`.\n\nMachine-readable entry points
 Registry: `enablement/registry.yml`; registry schema: `schemas/engineering-enablement-registry.schema.json`; inventory report schema: `schemas/repository-inventory.schema.json`; capability genome: `tools/capability_genome.py`; genome schema: `schemas/capability-genome.schema.json`; registry validator: `tools/validate_enablement.py`; inventory: `tools/engineering_enablement_inventory.py`; tests: `tests/test_enablement_registry.py` and `tests/test_repository_inventory.py`.
 
 From repository root:
@@ -50,8 +48,3 @@ python -m unittest discover -s tests -p 'test_enablement_registry.py' -v
 ```
 
 The registry validator and inventory are read-only. The inventory reads Git tree metadata, not file contents. Neither certifies the underlying subsystem as production-ready. EKTA governance, accepted ADRs, canonical schemas and subsystem contracts remain authoritative.
-
-
-## Capability discovery for accessible AI workflows
-
-[UCAP integration](../UNIVERSAL_AI_ACCESSIBILITY/INTEGRATION_CROSSWALK.md) resolves user goals against the existing EEE/YEE capability inventory. This is a consumer integration; no parallel capability registry is introduced.
