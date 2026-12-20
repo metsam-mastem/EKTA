@@ -24,7 +24,7 @@ JAF project manifest: [forge.project.json](forge.project.json)
 - Unit tests for command policy and workspace name/path policy.
 - Instrumentation smoke tests for command execution and workspace creation.
 - JAF-compatible project manifest.
-- Gradle Wrapper 9.9.4 with official distribution and wrapper JAR SHA-256 checks.
+- Gradle Wrapper 9.8.1 with official distribution and wrapper JAR SHA-256 checks.
 - Strict Gradle dependency locking and SHA-256 dependency verification metadata.
 - Multi-stage CI with OSV all-findings scan, zero-finding gate, SPDX SBOM, license inventory, lint, JVM tests and emulator instrumentation.
 - Debug APK packaging is a separate manual gate and runs only after preflight and emulator tests pass.
@@ -33,8 +33,8 @@ JAF project manifest: [forge.project.json](forge.project.json)
 
 | Component | Version |
 |---|---:|
-| Android Gradle Plugin | 9.5.3 |
-| Gradle Wrapper | 9.9.4 |
+| Android Gradle Plugin | 9.4.1 |
+| Gradle Wrapper | 9.8.1 |
 | Kotlin Compose plugin | 2.5.0 |
 | Compose BOM | 2026.12.00 |
 | Android compile SDK | 37.2 |
