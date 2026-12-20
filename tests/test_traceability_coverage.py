@@ -110,6 +110,7 @@ class TraceabilityCoverageTests(unittest.TestCase):
         }
         import yaml
         files["config/traceability-collections.yml"] = yaml.safe_dump(manifest, sort_keys=False)
+        files["schemas/traceability-collections.schema.json"] = json.dumps(manifest_schema)
         for name, schema in schemas.items():
             files[f"schemas/{name}"] = json.dumps(schema, indent=2)
         for relative, content in files.items():
