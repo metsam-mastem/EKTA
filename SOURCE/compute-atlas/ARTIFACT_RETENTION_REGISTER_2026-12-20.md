@@ -33,3 +33,8 @@
 7. Keep this register and the source acquisition ledger in Git; keep large payloads outside ordinary Git history.
 
 **Current state:** TEMPORARY_ACTIONS_STORAGE; durable migration and restore drill are not evidenced by this register.
+
+
+## Separate integrity-ledger artifact
+
+The aggregate acquisition ledger is also preserved as a separate Actions artifact: run 50599498912, artifact ID 17355550957, name ekta-source-integrity-ledger-50599498912, 7,053 bytes, expiry 2027-01-19 08:06:52 UTC. The preservation workflow downloads this ledger alongside the 11 batch artifacts.
