@@ -38,8 +38,8 @@
 | Semiconductor Atlas | [Semiconductor Atlas](../semiconductor-atlas/README.md) | IC، processor، MCU و فناوری ساخت |
 | Hardware Engineering | [Hardware Research](../HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/) | منابع و اطلس تحقیق سخت‌افزار |
 | Systems Graph/Vector/Signal | [Systems Graph Vector Signal Atlas](../SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md) | گراف، سیگنال، موج، فیلتر و کنترل |
-| Mathematical Universe | [Mathematical Universe](../MATHEMATICAL_UNIVERSE/README.md) | مدل‌های ریاضی و ساختارهای محاسباتی |
-| HES | [HES research handoff](../HES/README.md) | مهندسی سخت‌افزار و سیستم‌های تعبیه‌شده |
+| Mathematical Universe | [Mathematical Universe](../MATHEMATICAL_UNIVERSE/ARCHITECTURE.md) | مدل‌های ریاضی و ساختارهای محاسباتی |
+| HES | [HES research handoff](../HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/README.md) | مهندسی سخت‌افزار و سیستم‌های تعبیه‌شده |
 
 ## D. کارگاه، محصول و موتورهای ساخت
 
