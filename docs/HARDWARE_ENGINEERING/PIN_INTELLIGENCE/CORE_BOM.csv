@@ -1,0 +1,27 @@
+Ref,Qty,Part / Candidate,Package,Function,Status
+U1,1,RP2040,QFN-56 7x7 0.4mm,Main MCU,MANDATORY exact part/footprint verification
+U2,1,W25Q128JV family,SOIC-8 or verified package,128Mbit QSPI NOR,CANDIDATE exact suffix/voltage/package check
+U3,1,AP2112K-3.3 or reviewed equivalent,SOT-23-5,3.3V LDO,CANDIDATE thermal/stability/current check
+J1,1,USB-C USB2 receptacle,USB2-only 16-pin,Power and USB FS data,MANDATORY footprint/orientation check
+X1,1,12MHz crystal ABM8-272-T3 or equivalent,per exact MPN,RP2040 clock,CANDIDATE verify ESR/CL
+Y1,1,SWD header,1x4 2.54mm,Debug/programming,MANDATORY
+J2,1,GPIO expansion header,2x20 2.54mm,GPIO breakout,MANDATORY keyed/labelled
+J3,1,Interface connector,2x10 2.54mm,Core-to-fixture interconnect,MANDATORY pinout freeze
+SW1,1,BOOTSEL button,tactile,QSPI_SS boot strap,MANDATORY
+SW2,1,RUN reset button,tactile,Reset,MANDATORY
+R1-R2,2,5.1k 1%,0603,USB-C CC Rd,CANDIDATE
+R3-R4,2,27R 1%,0603,USB D+/D- series resistors,REFERENCE-DERIVED review
+R5,1,10k 1%,0603,QSPI_SS pull-up option,OPTIONAL DNI until flash review
+R6,1,1k 1%,0603,BOOTSEL series path,REFERENCE-DERIVED
+R7,1,10k 1%,0603,RUN pull-up,MANDATORY
+R8,1,1k 1%,0603,LED current limit,MANDATORY
+C1,1,10uF X5R/X7R >=10V,0805,VBUS input bulk,CANDIDATE LDO datasheet review
+C2,1,10uF X5R/X7R >=6.3V,0805,3V3 output bulk,CANDIDATE LDO stability review
+C3-C10,8,100nF X7R,0402/0603,3V3 decoupling,MANDATORY
+C11-C12,2,1uF X7R,0402/0603,VREG_VIN and VREG_VOUT,MANDATORY per RP2040 guide
+C13,1,100nF X7R,0402/0603,Flash decoupling,MANDATORY
+C14-C15,2,15pF C0G 5%,0402/0603,Crystal load capacitors,REFERENCE-DERIVED recalculate
+R9,1,1k 1%,0603,Crystal series resistor,REFERENCE-DERIVED verify
+D1,1,Low-capacitance USB2 ESD array,SOT/DFN,Protect D+/D-,CANDIDATE choose exact capacitance/clamp
+F1,1,Resettable fuse/current limiter,suitable footprint,VBUS protection,CANDIDATE size after power budget
+TP1-TP13,13,Test pads,>=1mm,Power/reset/debug/USB/UART,MANDATORY

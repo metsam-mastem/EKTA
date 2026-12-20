@@ -1,0 +1,37 @@
+Net,From,To,Notes
+VBUS,J1 USB-C VBUS,F1 input,5V default sink only; no PD
+VBUS_PROTECTED,F1 output,U3 LDO IN,Current limit and reverse-current path reviewed
++3V3,U3 LDO OUT,U1 RP2040 IOVDD pins 1/10/23/33/42/49,Local 100nF per supply pin/group
++3V3,U3 LDO OUT,U1 ADC_AVDD pin 43,Quiet local decoupling
++3V3,U3 LDO OUT,U1 VREG_VIN pin 45,Place 1uF close to pin
++3V3,U3 LDO OUT,U2 QSPI flash VCC,Local 100nF at flash
++1V1,U1 VREG_VOUT pin 44,U1 VDD pins 22/46/50,Internal regulator output; 1uF close; verify datasheet
+GND,J1 GND and shield,U1 exposed pad pin 57,Ground plane; exposed pad vias
+USB_DP,J1 A6/B6 joined,D1 ESD then R3 then U1 pin 47,USB2 FS differential route
+USB_DM,J1 A7/B7 joined,D1 ESD then R4 then U1 pin 48,USB2 FS differential route
+CC1,J1 CC1,R1 5.1k to GND,USB-C UFP/sink Rd
+CC2,J1 CC2,R2 5.1k to GND,USB-C UFP/sink Rd
+QSPI_SS,U1 pin 56,U2 flash CS and BOOTSEL network,Direct short; boot strap per reference
+QSPI_SCLK,U1 pin 52,U2 flash CLK,Direct short
+QSPI_SD0,U1 pin 53,U2 flash IO0,Direct short
+QSPI_SD1,U1 pin 55,U2 flash IO1,Direct short
+QSPI_SD2,U1 pin 54,U2 flash IO2,Direct short
+QSPI_SD3,U1 pin 51,U2 flash IO3,Direct short
+XIN,U1 pin 20,X1 12MHz crystal network,Compact loop
+XOUT,U1 pin 21,X1 12MHz crystal network,Compact loop
+RUN,U1 pin 26,R7 10k pull-up and SW2 reset-to-GND,Debounce/layout review
+SWDIO,U1 pin 25,Y1 SWD header,Include target voltage reference and GND
+SWCLK,U1 pin 24,Y1 SWD header,Include GND
+GP2,U1 pin 4,R8 1k then status LED to GND,Known onboard indicator only
+GP3,U1 pin 5,SW3 button to GND,Input pull-up
+GP4,U1 pin 6,J3 pin 3 UART1_TX,RP2040 to AVR RXD
+GP5,U1 pin 7,J3 pin 4 UART1_RX,AVR TXD to RP2040
+GP6,U1 pin 8,J3 pin 5 I2C_SDA,Open-drain; one pull-up bank only
+GP7,U1 pin 9,J3 pin 6 I2C_SCL,Open-drain; one pull-up bank only
+GP10,U1 pin 13,J3 pin 7 SPI1_SCK,Interface bus
+GP11,U1 pin 14,J3 pin 8 SPI1_TX,Interface bus
+GP12,U1 pin 15,J3 pin 9 SPI1_RX,Interface bus
+GP13,U1 pin 16,J3 pin 10 SPI1_CS,Interface bus
+GP15,U1 pin 18,J3 pin 16 PWM output,Series-limited and hardware output-enable
+GP26_ADC0,U1 pin 38,J3 pin 13 protected analog front-end,Input must be bounded to ADC range
+GP27_ADC1,U1 pin 39,J3 pin 14 protected analog front-end,Input must be bounded to ADC range

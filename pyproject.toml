@@ -18,6 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=9.0.3,<10.0", "httpx>=0.27,<1.0"]
 instagram-mcp = ["mcp>=1.0,<2.0"]
+wbr-mcp = ["mcp>=1.0,<2.0"]
 security = ["cryptography>=50.0.0,<51.0"]
 
 [project.scripts]
@@ -27,6 +28,7 @@ ekta-sources = "ekta_runtime.source_tools:main"
 jaf = "ekta_runtime.android_forge:main"
 uapge = "ekta_runtime.uapge:main"
 ici-mcp = "ekta_runtime.instagram_mcp:main"
+ekta-wbr-mcp = "ekta_runtime.wbr_mcp:main"
 
 [tool.setuptools]
 package-dir = {"" = "runtime"}
