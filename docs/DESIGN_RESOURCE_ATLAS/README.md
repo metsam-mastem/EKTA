@@ -106,6 +106,23 @@ Use the current shadcn-native AI Elements docs and install only required compone
 
 Figma is a design environment, not a generic direct-download mirror. Use Community resources in Figma, inspect the exact resource license, record creator and attribution, and export only when the license and product terms allow it. Figma describes UI kits as libraries of components/styles/variables and separately explains Community resource licensing.
 
+## Executable contextual style resolver
+
+The first deterministic resolver MVP is available:
+- `resources/design/style-presets.json`: eight style families.
+- `resources/design/examples/`: sample identity kernel and context.
+- `schemas/persona-core.schema.json` and `schemas/style-context.schema.json`: input contracts.
+- `tools/contextual_style_resolver.py`: generates a style profile, preserves the persona signature/core accent, sets RTL for Persian locales, and checks text/canvas contrast.
+- `tests/test_contextual_style_resolver.py`: tests identity invariants, bounded overrides, RTL and contrast.
+
+Run:
+```bash
+python tools/contextual_style_resolver.py
+python -m unittest discover -s tests -p "test_contextual_style*.py"
+```
+
+This MVP produces tokens and an adapter profile; it does not yet render a full website, Figma file, avatar or motion scene. Those are subsequent adapters.
+
 ## Download and CI
 
 Local preview and download:
