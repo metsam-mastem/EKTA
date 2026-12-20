@@ -45,3 +45,6 @@ This evidence does not establish semantic completeness, repository-wide dependen
 - First implementation CI: workflow run `50599789370` stopped at `validate_enablement.py` because the new `YEE-CAP-009` PARTIAL registry entry lacked revision-bound evidence. The impact analyzer had not yet been executed by that run.
 - Correction: added a revision-bound implementation-presence evidence record for `YEE-CAP-009`; added exact base-revision fetching to CI because checkout is shallow by default; added an assertion distinguishing DIRECT from TRANSITIVE capability impact.
 - Latest branch candidate: `3ae11c71ca6d0deaed44de557534d1f5f518aef4` (before the registry evidence correction). Final exact-head CI remains pending and must be recorded only after completion.
+
+
+- CI run `50600067378` on commit `02a8bb44c599a31d6748a4cb09c77dd51cc0179b` failed before the new impact-analysis step: the workflow checked out the exact PR head but the existing Capability Genome step still referenced the synthetic `GITHUB_SHA` merge commit, which was not present in the checkout. Corrective change: revision-bound CI tools now resolve the checked-out `HEAD` explicitly. This preserves exact-head testing and avoids mixing a PR merge ref with a branch-head tree.

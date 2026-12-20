@@ -98,7 +98,7 @@ jobs:
       - name: Generate read-only repository inventory
         run: python tools/engineering_enablement_inventory.py --format markdown
       - name: Generate revision-bound capability genome
-        run: python tools/capability_genome.py --revision "$GITHUB_SHA" --format json --output build/capability-genome.json
+        run: python tools/capability_genome.py --revision "$(git rev-parse HEAD)" --format json --output build/capability-genome.json
       - name: Generate revision-bound engineering impact report
         shell: bash
         env:
@@ -133,7 +133,7 @@ jobs:
       - name: Export typed knowledge graph
         run: python tools/build_graph.py
       - name: Generate deterministic repository analytics
-        run: python tools/analyze_repository.py --output build/repository-analytics.json --revision "$GITHUB_SHA"
+        run: python tools/analyze_repository.py --output build/repository-analytics.json --revision "$(git rev-parse HEAD)"
       - name: Upload graph and analytics projections
         uses: actions/upload-artifact@v4
         with:
