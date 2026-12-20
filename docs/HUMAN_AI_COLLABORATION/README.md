@@ -55,3 +55,8 @@ The target is measurable complementarity—not maximum automation, conversationa
 ## Status boundary
 
 This package is a researched specification and learning resource. It does not install a runtime, train model weights, create an account-wide memory export, run longitudinal experiments or prove that every described capability is implemented. Refer to the relevant subsystem and exact CI evidence before making operational claims.
+
+
+## Applied access and guided creation
+
+[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) applies these human–AI collaboration and learning principles to accessible task completion. Contextual explanations are optional; task execution must not require users to complete a course first.
