@@ -1,6 +1,6 @@
 # ممیزی اکوسیستم اپلیکیشن‌های هوش مصنوعی موبایل — EKTA
 
-**شناسه:** EKTA-AISEA-MOBILE-APP-AUDIT-2026-12-19  
+**Audit ID:** EKTA-AISEA-MOBILE-APP-AUDIT-2026-12-19  
 **تاریخ:** 2026-12-19 · **نسخه:** 0.1.0  
 **وضعیت:** RESEARCHED / PROPOSED؛ نه IMPLEMENTED و نه VALIDATED  
 **دامنه:** All Research  
