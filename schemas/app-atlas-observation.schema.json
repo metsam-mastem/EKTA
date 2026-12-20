@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/app-atlas-observation.schema.json",
+  "title": "EKTA Application Atlas Observation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "source_image_id",
+    "supplied_file_order",
+    "inferred_alphabetical_order",
+    "raw_label",
+    "extraction_method",
+    "status",
+    "evidence_ids"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "pattern": "^EAA-OBS-[0-9]{6}$"
+    },
+    "source_image_id": {
+      "type": "string",
+      "pattern": "^APP-SRC-[0-9]{3}$"
+    },
+    "supplied_file_order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "inferred_alphabetical_order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "raw_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label_language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": [
+        "OCR_AND_VISUAL_REGISTER",
+        "VISUAL_LABEL_TRANSCRIPTION",
+        "MANUAL_TRANSCRIPTION",
+        "OCR_ONLY",
+        "ICON_ONLY"
+      ]
+    },
+    "ocr_engine": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ocr_pass": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bounding_box_px": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "crop_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OCR_CANDIDATE",
+        "VISUALLY_CONFIRMED",
+        "IDENTITY_MATCHED",
+        "AMBIGUOUS",
+        "DUPLICATE_CANDIDATE",
+        "ICON_ONLY",
+        "NOT_FOUND"
+      ]
+    },
+    "application_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^EAA-APP-[0-9]{6}$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

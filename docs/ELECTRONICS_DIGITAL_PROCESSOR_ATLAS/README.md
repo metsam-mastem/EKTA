@@ -47,3 +47,7 @@ Record source revision, units, conditions, assumptions, uncertainty and applicab
 ## Bus Architecture & Interconnect Engineering (BAIE)
 
 BAIE defines the cross-domain bus and interconnect engineering model. It separates data, address and control transaction functions from electrical power distribution, and classifies shared buses, serial links, switched fabrics, bridges and on-chip interconnects. Start with [BAIE architecture](08_BUS_AND_INTERCONNECT_ARCHITECTURE.md) and its [document index](BUS_ARCHITECTURE/README.md). The machine-readable record contract is [bus-interface.schema.json](../../schemas/bus-interface.schema.json). BAIE reuses HES, EID, Semiconductor Atlas, PESA and UEIL authorities; it does not create a parallel component registry or taxonomy.
+
+## RF engineering and antenna-art interface
+
+CAEA's [Antenna Art & Electromagnetic Sculpture](../CREATIVE_ARTS_ATLAS/ANTENNA_ART_AND_ELECTROMAGNETIC_SCULPTURE.md) documents the creative application layer and candidate artwork prototypes. EDPA remains authoritative for electromagnetic and electronic foundations; detailed antenna design, RF simulation, measurement, EMC and regulatory claims require specialist RF sources and evidence. This cross-link does not transfer RF engineering ownership to CAEA or establish any prototype as calculated, simulated, measured or validated.

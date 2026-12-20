@@ -46,3 +46,11 @@ Listing a standard does not claim certification or full compliance. Confirm curr
 `AGENTS.md`; `GOVERNANCE.md`; `docs/GOVERNANCE.md`; `docs/UNIFIED_ARCHITECTURE.md`; `docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md`; `docs/EKTA_STUDIO/README.md`; `docs/EKTA_UNIVERSE/README.md`; `docs/TRACEABILITY_MODEL.md`; `docs/REPOSITORY_COVERAGE.md`; `LICENSE-STATUS.md`.
 
 Prefer normative primary standards, official specifications and vendor documentation. Record exact edition/version, publication date, accessed section, license/access terms and supported claim. Do not infer legal permission from public availability.
+
+
+## Revision-bound impact analysis references
+
+- Git documentation, `git diff`: https://git-scm.com/docs/git-diff
+- Git documentation, `git ls-tree`: https://git-scm.com/docs/git-ls-tree
+- Python 3.11 AST reference: https://docs.python.org/3.11/library/ast.html
+- JSON Schema Draft 2020-12: https://json-schema.org/draft/2020-12
