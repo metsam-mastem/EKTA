@@ -74,3 +74,27 @@ A package is complete only if the acceptance criteria are met and evidence is at
 8. Run exact-head CI, fix failures, rebase and repeat.
 9. Merge only after required checks and review.
 10. Run post-merge census and close the ledger with exact evidence.
+
+
+## Execution checkpoint — 2026-12-20
+
+### A0/A1 evidence
+
+- Recursive tree captured from main: 2,285 entries, not truncated.
+- Recursive tree captured from the PR checkout merge ref: 2,292 entries, not truncated.
+- Byte census workflow run: [50615029984](https://github.com/metsam-mastem/EKTA/actions/runs/50615029984), SUCCESS.
+- Tested checkout commit: `549ed5fa23923a55d23c5f82c0856f77c205821a`.
+- Tracked blobs: 1,950; successful reads: 1,950; failures: 0.
+- Total tracked blob bytes: 9,419,717.
+- Gitlinks: 2; symlinks: 0; LFS pointers: 0.
+- Exact duplicate groups: 2 (4 paths total), pending semantic/context review.
+- Artifact uploaded: 338,749 bytes; artifact digest recorded by GitHub as `sha256:3eb3ab1ed762152c8488b06a45f9cfa8a09e7884d84277e35be9ab636cc5afdb`.
+
+### Disposition
+
+- A0: PARTIAL — recursive tree and exact PR checkout census captured; full PR/branch state reconciliation remains open.
+- A1: GREEN for tracked blobs in the tested checkout; external LFS payload and gitlink submodule contents are outside the script's stated scope.
+- A2: PARTIAL — structural inventory exists at tree level; full semantic classification remains.
+- A3/A4/A5/A6/A7/A8/A9/A10/A11: NOT COMPLETE; execute only with evidence and preserve existing subsystem authorities.
+
+The byte-census result is not a claim that semantic duplicates are safe to remove, that the two gitlinks' contents were scanned, or that all repository PRs/branches are reconciled.
