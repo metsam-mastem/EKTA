@@ -23,8 +23,9 @@ The census found two SHA-256 duplicate groups (four paths). Exact equality is a 
   - `templates/project-control/project-record.yml`
   - `upds/pmcs/projects/EKTA-PRJ-PMCS-0001.yml`
 - Observed content: byte-identical YAML. The supposed template contains a concrete project ID, title, owner, work packages, milestone and project-specific risk. The second path is the corresponding PMCS project record.
-- Risk: a project-specific instance is currently duplicated into a template namespace. Future edits may drift; consumers may also treat the template as a reusable starter.
-- Disposition: **KEEP BOTH TEMPORARILY; FLAG AS TEMPLATE-SEMANTIC DEFECT (P1)**. Do not remove or rewrite either path until template consumers and PMCS loader/tests are identified. The intended remediation is likely a genuinely parameterized starter template (placeholders, no live project identity/evidence) while retaining the canonical project instance in `upds/pmcs/projects/`. Validate schema, loader, tests and docs before changing it.
+- Consumer inspection: `tests/test_pmcs_validation.py::test_schema_template` loads this file and checks that it validates against the PMCS schema. `tools/validate_pmcs.py` loads production records only from `upds/pmcs/projects/`; it does not load the template. The PMCS protocol explicitly identifies the `upds/pmcs/projects/` record as canonical.
+- Risk: this is not evidence of two simultaneously loaded production records. It is a non-generic template/example copied byte-for-byte from a live canonical project record. Future project creation from this file could accidentally clone the PMCS project's identity, title, owner and work packages.
+- Disposition: **KEEP BOTH; FLAG TEMPLATE QUALITY DEFECT (P1), NOT A RUNTIME DUPLICATE**. Preserve the canonical live record. Convert the template into a clearly marked reusable starter (valid example ID, neutral values and explicit placeholder instructions) only after updating the test and verifying every reference. Validate schema, loader, tests and docs before changing it.
 
 ## Follow-up acceptance
 
