@@ -22,7 +22,7 @@ ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?\b"
 ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?$")
 DEFINITION_LABEL_RE = re.compile(
     r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|Decision|"
-    r"Architecture|Evidence|Test|Case|Contract|Work\s+package|Audit|Archive|"
+    r"Architecture|Evidence|Test|Case|Contract|Work\s+package|Audit|Archive|Artifact|"
     r"Procedure|Continuity|Protocol|Research(?:\s+record)?|Model)(?:\s+ID)?|ID):?"
     r"\*{0,2}\s*:?\s*(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?)"
 )
