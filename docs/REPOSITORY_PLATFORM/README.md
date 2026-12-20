@@ -54,6 +54,10 @@ The generated `android/` directory is build output in this MVP; the checked-in s
 
 The importer stores file blobs and metadata in browser IndexedDB. Browser quotas, available storage, and device memory constrain very large imports. The first MVP accepts directory selection; ZIP archive extraction, incremental re-import, selective checkout and Git object-level synchronization are not yet implemented.
 
+## Online web deployment
+
+After this PR is reviewed and merged, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow deploys the PWA from `apps/repository-platform/` to the repository GitHub Pages site on pushes to `main`. Until Pages is enabled and a successful deployment is visible, do not assume a public app URL exists. The app can always be run locally with the one-command HTTP server above.
+
 ## Online connection
 
 Open **اتصال و همگام‌سازی**, enter `metsam-mastem/EKTA`, and choose **بررسی مخزن**. The online connector reads repository metadata and the recursive Git tree using GitHub's public API. It does not clone, download all blobs, write commits, authenticate private repositories, or modify GitHub.
