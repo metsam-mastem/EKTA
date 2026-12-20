@@ -696,5 +696,3 @@ The GitHub-wide repository governance, inventory, backup/archive gates, Manifest
 ## EMEW — Android Engineering Workstation
 
 برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
-
-
