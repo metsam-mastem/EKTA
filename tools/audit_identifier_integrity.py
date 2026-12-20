@@ -24,7 +24,7 @@ DEFINITION_LABEL_RE = re.compile(
     r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|Decision|"
     r"Architecture|Evidence|Test|Case|Contract|Work\s+package|Audit|Archive|"
     r"Procedure|Continuity|Protocol|Research(?:\s+record)?|Model)(?:\s+ID)?|ID):?"
-    r"\*{0,2}\s*:?\s*(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?)"
+    r"\*{0,2}\s*:?\s*(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?)`?"
 )
 TEXT_SUFFIXES = {
     ".md", ".markdown", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml",
