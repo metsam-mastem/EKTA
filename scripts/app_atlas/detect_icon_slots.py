@@ -36,7 +36,7 @@ def main() -> int:
     p.add_argument("--threshold",type=float,default=100.0)
     p.add_argument("--min-distance",type=int,default=230)
     args=p.parse_args()
-    crop_root=args.output_dir/"crops"
+    crop_root=args.output_dir/"assets"/"crops"
     crop_root.mkdir(parents=True,exist_ok=True)
     slots=[]; report={"algorithm":"horizontal-bright-pixel-projection-v1","review_required":True,"sources":{}}
     for sid,(filename,supplied_order,alpha_order,skip_header) in SOURCES.items():
