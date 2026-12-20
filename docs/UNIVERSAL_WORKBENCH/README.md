@@ -62,8 +62,3 @@ This package establishes contracts and integration direction only. It does not c
 6. Deny by default; least privilege and explicit approval for sensitive actions.
 7. No PASS or implementation claim without exact-revision evidence.
 8. Domain profiles are compositions, not new canonical taxonomy values.
-
-
-## Universal AI Creation & Accessibility
-
-[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) is a cross-domain user-access and task-composition layer hosted by the existing workbench. It adds progressive interaction and guided workflows without introducing a second shell, runtime, tool registry or execution planner.
