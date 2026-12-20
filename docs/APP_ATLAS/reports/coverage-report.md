@@ -33,6 +33,12 @@
 - A fourth schema was added for repository resources.
 - A GitHub Actions workflow was added to run schema and cross-reference validation on pull requests and relevant pushes.
 
+## Automated validation
+
+- GitHub Actions workflow `APP ATLAS validation`: **PASS**.
+- Run ID: `50627755753`.
+- The clean-checkout Python validator successfully validated JSONL records against all five JSON Schemas and checked unique IDs, category references and cross-entity references.
+
 ## What this report does not claim
 
 - 832 does not mean 832 distinct apps. The ledger intentionally retains repeated labels and ambiguous observations.
