@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/metsam-mastem/EKTA/blob/main/schemas/opportunity-profile.schema.json",
+  "title":"EKTA GPCA Opportunity Profile",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["opportunity_id","title","opportunity_type","source_url","eligibility_status","compensation_status","evidence_status","source_ids","limitations"],
+  "properties":{
+    "opportunity_id":{"type":"string","pattern":"^GPCA-OPP-[0-9]{6}$"},
+    "title":{"type":"string","minLength":3},
+    "opportunity_type":{"enum":["JOB","FREELANCE","BOUNTY","COMPETITION","GRANT","SPONSORSHIP","MARKETPLACE","SERVICE_LEAD","PRODUCT_DEMAND"]},
+    "source_url":{"type":"string","format":"uri"},
+    "geography":{"type":["string","null"]},
+    "deadline":{"type":["string","null"],"format":"date"},
+    "compensation_amount":{"type":["number","null"],"minimum":0},
+    "compensation_currency":{"type":["string","null"],"minLength":3,"maxLength":3},
+    "eligibility_status":{"enum":["ELIGIBLE","INELIGIBLE","UNKNOWN","REQUIRES_REVIEW"]},
+    "compensation_status":{"enum":["PUBLISHED","NOT_PUBLISHED","UNVERIFIED","NOT_APPLICABLE"]},
+    "evidence_status":{"enum":["DISCOVERED","PRIMARY_SOURCE_REVIEWED","REPRODUCED","INDEPENDENTLY_VALIDATED","BLOCKED","EXPIRED"]},
+    "source_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "limitations":{"type":"array","items":{"type":"string"}}
+  }
+}
