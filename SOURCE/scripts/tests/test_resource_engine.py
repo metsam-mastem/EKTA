@@ -1,7 +1,7 @@
 import hashlib, json, tarfile, tempfile, unittest, zipfile
 from pathlib import Path
 from unittest.mock import patch
-from resource_engine import ResourceError, load_manifest, plan, acquire, verify, extract_archive, blob
+from resource_engine import ResourceError, load_manifest, plan, acquire, verify, extract_archive, blob, download
 
 class Response:
     def __init__(self, data, status=200, headers=None): self.data=data; self.status=status; self.headers=headers or {}
@@ -47,6 +47,21 @@ class ResourceEngineTests(unittest.TestCase):
                 result=acquire({"schema_version":"1.0.0","resources":[item]},root)
             self.assertEqual(result["counts"]["ACQUIRED"],1)
             self.assertEqual(blob(root,item["expected_sha256"]).read_bytes(),body)
+
+    def test_rate_limit_throttles_transfer_without_changing_content(self):
+        body = b"payload"
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "cache"
+            item = self.item(body)
+            response = Response(body, headers={"Content-Length": str(len(body))})
+            with patch("resource_engine.urllib.request.urlopen", return_value=response), \\
+                 patch("resource_engine.time.monotonic", side_effect=[0.0, 0.0]), \\
+                 patch("resource_engine.time.sleep") as sleep:
+                digest, size = download(item, root, rate_limit_bps=1)
+            self.assertEqual(digest, hashlib.sha256(body).hexdigest())
+            self.assertEqual(size, len(body))
+            sleep.assert_called_once_with(float(len(body)))
+
     def test_zip_path_traversal_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             z=Path(td)/"bad.zip"
