@@ -33,3 +33,16 @@ The original SHA-256 values were independently recomputed from the active extrac
 A segmented OCR/visual review identified an important sequence detail: although the supplied filenames are numbered 1–4, the alphabetical reading progression is likely 4 → 3 → 2 → 1 (A–C → C–L → L–R → R–Z/numeric). Keep both order fields. The original source filenames and checksums remain unchanged.
 
 **Binary upload status remains pending.** No GitHub path is to be described as containing these source bytes until a raw download is fetched and its SHA-256 matches this manifest.
+
+## Icon-grid reconciliation — 2026-12-20
+
+A horizontal pixel-projection pass produced a separate coordinate candidate ledger:
+- APP-SRC-001: 45 candidate rows × 4 columns = 180 slots.
+- APP-SRC-002: 62 candidate rows × 4 columns = 248 slots.
+- APP-SRC-003: 62 candidate rows × 4 columns = 248 slots.
+- APP-SRC-004: 62 candidate rows × 4 columns = 248 slots.
+- Total: 924 candidate icon slots.
+
+The label ledger currently contains 832 candidate observations, producing a 92-slot reconciliation difference. This difference is **not** a certified count of missing applications: row detection can include false positives, partial rows or launcher UI, and some labels may represent folders or duplicate shortcuts. Every coordinate crop must be visually checked.
+
+The coordinate records are stored in `catalog/icon-slots.jsonl`; the detector source is `scripts/app_atlas/detect_icon_slots.py`; the review method is documented in `ICON_SLOT_AUDIT.md`. Crop paths are planned paths until the image crops are generated and uploaded.
