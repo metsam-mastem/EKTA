@@ -89,6 +89,7 @@ Every feature, price, offline claim, API claim, license statement and repository
 - [Data model and glossary](DATA_MODEL_AND_GLOSSARY.md)
 - [Research backlog](RESEARCH_BACKLOG.md)
 - [Candidate observation ledger](catalog/candidate-observations.jsonl)
+- [Human-readable candidate label export (CSV)](catalog/candidate-labels.csv)
 - [Icon slot coordinate ledger](catalog/icon-slots.jsonl)
 - [Icon slot audit](ICON_SLOT_AUDIT.md)
 - [Application identities](catalog/applications.jsonl)
