@@ -23,7 +23,6 @@ def main():
       ("design","tools/design_resources.py","resources/design/manifest.json",str(root/"design"),a.max_mb)
     ]
     if a.dry_run:
-      jobs=[(n,s,m,o) for n,s,m,o in jobs]
       cmds=[[sys.executable,s,"--manifest",m,"--output",o,"--dry-run"] + (["--max-mb",str(a.max_mb)] if name=="design" else []) for name,s,m,o,_ in jobs]
       for (name,*_),cmd in zip(jobs,cmds):
         p=subprocess.run(cmd,capture_output=True,text=True)
