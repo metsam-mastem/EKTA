@@ -1,0 +1,40 @@
+name: Hugging Face Initial Source Acquisition
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hf-resource-worker-initial-acquisition.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-resource-initial-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire-allowlisted-tool-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate acquisition plan
+        run: python scripts/huggingface_resource_worker.py --plan
+      - name: Run existing worker against the 16-entry allowlist
+        run: >-
+          python scripts/huggingface_resource_worker.py
+          --download-tools
+          --output-dir build/huggingface-resource-bundle
+      - name: Upload source snapshots and acquisition report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-huggingface-tool-sources-initial-${{ github.run_number }}
+          path: build/huggingface-resource-bundle/
+          if-no-files-found: error
+          retention-days: 14
