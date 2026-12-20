@@ -114,7 +114,7 @@
       "id": "shadcnstore-dashboard",
       "title": "Shadcn Dashboard + Landing Page",
       "style": "modern-product",
-      "topic": "dashboards-reporting",
+      "topic": "websites-webapps",
       "kind": "source-archive",
       "repository": "shadcnstore/shadcn-dashboard-landing-template",
       "branch": "main",
@@ -226,32 +226,6 @@
       "notes": "Large monorepo (GitHub reports about 293 MB); prefer package/component install, not whole-repository download."
     },
     {
-      "id": "vercel-ai-elements-legacy",
-      "title": "Vercel AI Elements legacy repository",
-      "style": "ai-native",
-      "topic": "ai-interfaces",
-      "kind": "excluded",
-      "license": "Apache-2.0",
-      "license_verified": true,
-      "download_url": null,
-      "source_url": "https://github.com/vercel/ai-elements",
-      "download_status": "excluded",
-      "notes": "Deprecated at end of November 2026; use shadcn-native successor instead."
-    },
-    {
-      "id": "square-ui",
-      "title": "Square UI",
-      "style": "data-command",
-      "topic": "dashboards-reporting",
-      "kind": "excluded",
-      "license": "Custom restrictive license",
-      "license_verified": true,
-      "download_url": null,
-      "source_url": "https://github.com/zerostaticthemes/square-ui",
-      "download_status": "excluded",
-      "notes": "License prohibits redistribution/republishing as standalone UI kits or template collections; do not mirror."
-    },
-    {
       "id": "open-design-systems",
       "title": "Open Design Systems directory",
       "style": "swiss-editorial",
@@ -281,7 +255,7 @@
       "id": "figma-community",
       "title": "Figma Community resource library",
       "style": "creative-portfolio",
-      "topic": "figma-prototyping",
+      "topic": "ux-research",
       "kind": "catalog",
       "license": "Per-resource; free and paid differ",
       "license_verified": false,
@@ -384,17 +358,115 @@
       "notes": "Use variables/modes to express brand invariants and context-specific themes."
     },
     {
-      "id": "ux-research-kit",
-      "title": "Figma UX research and wireframe resources",
-      "style": "editorial-placeholder",
-      "topic": "ux-research",
+      "id": "adminlte",
+      "title": "AdminLTE 4",
+      "style": "data-command",
+      "topic": "dashboards-reporting",
       "kind": "catalog",
-      "license": "Per-resource",
+      "license": "MIT (repo license checked)",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://github.com/ColorlibHQ/AdminLTE",
+      "download_status": "link-only",
+      "notes": "Responsive Bootstrap dashboard with RTL support; repository is large (~150 MB by GitHub repository-size metric), so prefer package-level installation."
+    },
+    {
+      "id": "tremor",
+      "title": "Tremor React dashboard components",
+      "style": "data-command",
+      "topic": "dashboards-reporting",
+      "kind": "source-archive",
+      "repository": "tremorlabs/tremor",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/tremorlabs/tremor/zip/refs/heads/main",
+      "source_url": "https://github.com/tremorlabs/tremor",
+      "estimated_repo_kb": 4769,
+      "download_status": "queued",
+      "notes": "Dashboard-focused React components; verify framework compatibility and dependencies."
+    },
+    {
+      "id": "radix-primitives",
+      "title": "Radix Primitives",
+      "style": "technical-industrial",
+      "topic": "ui-design-systems",
+      "kind": "source-archive",
+      "repository": "radix-ui/primitives",
+      "branch": "main",
+      "license": "MIT",
+      "license_verified": true,
+      "download_url": "https://codeload.github.com/radix-ui/primitives/zip/refs/heads/main",
+      "source_url": "https://github.com/radix-ui/primitives",
+      "estimated_repo_kb": 24907,
+      "download_status": "queued",
+      "notes": "Accessible low-level primitives; use as a foundation, not a second visual design system."
+    },
+    {
+      "id": "carbon-design-system",
+      "title": "IBM Carbon Design System",
+      "style": "swiss-editorial",
+      "topic": "ui-design-systems",
+      "kind": "catalog",
+      "repository": "carbon-design-system/carbon",
+      "branch": "main",
+      "license": "Apache-2.0",
+      "license_verified": true,
+      "download_url": null,
+      "source_url": "https://github.com/carbon-design-system/carbon",
+      "estimated_repo_kb": 8060756,
+      "download_status": "link-only",
+      "notes": "Extensive enterprise system with React, web components, Sass, tokens and icons; full monorepo is multi-gigabyte, so install scoped packages only."
+    },
+    {
+      "id": "penpot",
+      "title": "Penpot — open design and prototyping platform",
+      "style": "creative-portfolio",
+      "topic": "ux-research",
+      "kind": "platform-reference",
+      "license": "AGPL-3.0; verify current project terms",
       "license_verified": false,
       "download_url": null,
-      "source_url": "https://www.figma.com/community",
+      "source_url": "https://penpot.app/",
       "download_status": "link-only",
-      "notes": "Select interview, journey-map, usability-test and wireframe files individually."
+      "notes": "Open-source design/prototyping platform alternative; self-hosting and its service architecture require separate review."
+    }
+  ],
+  "download_limits": {
+    "max_assets_per_topic": 10,
+    "assets_per_style": 3,
+    "style_counts": {
+      "executive-minimal": 3,
+      "modern-product": 3,
+      "data-command": 3,
+      "swiss-editorial": 3,
+      "adaptive-persona": 3,
+      "ai-native": 3,
+      "creative-portfolio": 3,
+      "technical-industrial": 3
+    },
+    "topic_counts": {
+      "dashboards-reporting": 4,
+      "websites-webapps": 1,
+      "ui-design-systems": 6,
+      "figma-prototyping": 3,
+      "ai-interfaces": 3,
+      "ux-research": 2,
+      "icons-visual-assets": 3,
+      "brand-persona": 2
+    },
+    "total_curated_assets": 24
+  },
+  "excluded_resources": [
+    {
+      "id": "square-ui",
+      "source_url": "https://github.com/zerostaticthemes/square-ui",
+      "reason": "Custom license prohibits redistribution or republishing its components/templates as standalone kits or collections."
+    },
+    {
+      "id": "vercel-ai-elements-legacy",
+      "source_url": "https://github.com/vercel/ai-elements",
+      "reason": "Deprecated at end of November 2026; prefer current shadcn/ui AI Elements."
     }
   ]
 }
