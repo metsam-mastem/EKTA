@@ -29,11 +29,12 @@ Git stores manifests, schemas, provenance and reports. Large raw archives, model
 
     python SOURCE/scripts/resource_engine.py plan --manifest SOURCE/manifests/my-resources.json
     python SOURCE/scripts/resource_engine.py acquire --manifest SOURCE/manifests/my-resources.json
+    python SOURCE/scripts/resource_engine.py acquire --manifest SOURCE/manifests/my-resources.json --rate-limit-bps 262144
     python SOURCE/scripts/resource_engine.py acquire --manifest SOURCE/manifests/my-resources.json --id resource-id
     python SOURCE/scripts/resource_engine.py verify
     python SOURCE/scripts/resource_engine.py extract ./archive.zip --destination ./workspace/extracted
 
-Transfers are sequential by default. A partial .part file is resumed with HTTP Range and If-Range when supported; if the server does not honor Range, the transfer safely restarts. Completed objects are finalized atomically into the SHA-256 store. Identical bytes share one blob.
+Transfers are sequential by default. The optional rate limit is expressed in bytes/second and applies to each resource transfer; 262144 is 256 KiB/s. It controls transfer rate and congestion, but does not reduce the number of bytes billed by an operator. A partial .part file is resumed with HTTP Range and If-Range when supported; if the server does not honor Range, the transfer safely restarts. Completed objects are finalized atomically into the SHA-256 store. Identical bytes share one blob.
 
 ## Manifest and approval
 
@@ -54,7 +55,7 @@ See SOURCE/schemas/resource-manifest.schema.json. Every resource has a stable ID
 |---|---|
 | Generic HTTP(S) acquisition | Implemented; CI pending |
 | HTTP Range resume | Implemented; server-dependent |
-| SHA-256 content-addressed deduplication | Implemented |
+| SHA-256 content-addressed deduplication | Implemented |\n| Per-resource transfer rate limiting | Implemented in this change; CI pending |
 | Explicit license-review gate | Implemented |
 | Safe ZIP/TAR extraction | Implemented; CI pending |
 | GitHub source snapshots | Reuse SOURCE/scripts/source_fetcher.py |
