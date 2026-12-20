@@ -1,11 +1,14 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "generated_at": "2026-12-21",
-  "title": "EKTA Office Resource Vault",
+  "title": "EKTA Office — Curated Style Pack",
   "policy": {
     "redistribution": "Only redistribute files whose license explicitly permits it. Commercial/vendor installers and assets remain external; store official URLs, version metadata and checksums instead.",
     "downloads": "The downloader fetches only entries with a verified direct_url. Catalog pages are retained as discovery links and are never scraped or bulk-downloaded.",
-    "safety": "Downloads are not executed. Archives are not extracted. Review licenses and scan files before use."
+    "safety": "Downloads are not executed. Archives are not extracted. Review licenses and scan files before use.",
+    "selection": "Deduplicate by content and purpose. Maximum 10 assets per functional topic. Exactly 3 distinct assets per visual style in the curated target.",
+    "admission": "A candidate is downloadable only after its individual file URL, file integrity, editability, compatibility and license are verified. Catalog pages are discovery-only.",
+    "exclusion": "Exclude duplicate variants, broken or suspicious files, stale/unsupported formats, unclear-license assets, and sources with redistribution restrictions from the EKTA mirror list."
   },
   "software": [
     {
@@ -17,16 +20,6 @@
       "direct_url": null,
       "download_mode": "platform-selector",
       "notes": "Writer, Calc, Impress, Draw, Base, Math; cross-platform."
-    },
-    {
-      "id": "apache-openoffice",
-      "name": "Apache OpenOffice",
-      "kind": "office-suite",
-      "license": "Apache-2.0",
-      "official_page": "https://www.openoffice.org/download/",
-      "direct_url": null,
-      "download_mode": "platform-language-selector",
-      "notes": "Writer, Calc, Impress, Draw, Base, Math. Verify signatures and hashes."
     },
     {
       "id": "onlyoffice-desktop",
@@ -51,66 +44,67 @@
   ],
   "template_catalogs": [
     {
+      "id": "microsoft-word",
+      "name": "Microsoft Word templates",
+      "scope": [
+        "DOCX"
+      ],
+      "url": "https://word.cloud.microsoft/create/en/templates/",
+      "download": "Discover individual assets; check each asset's terms."
+    },
+    {
+      "id": "microsoft-excel",
+      "name": "Microsoft Excel templates",
+      "scope": [
+        "XLSX"
+      ],
+      "url": "https://excel.cloud.microsoft/create/en/templates/",
+      "download": "Discover individual assets; inspect formulas and macros."
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "name": "Microsoft PowerPoint templates",
+      "scope": [
+        "PPTX"
+      ],
+      "url": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "download": "Discover individual assets; check theme and embedded asset rights."
+    },
+    {
       "id": "microsoft-create",
-      "name": "Microsoft Create templates",
-      "scope": [
-        "Word",
-        "Excel",
-        "PowerPoint",
-        "Access",
-        "Publisher"
-      ],
-      "url": "https://create.microsoft.com/",
-      "download": "Per-template download; check terms on each asset."
-    },
-    {
-      "id": "microsoft-support-templates",
-      "name": "Microsoft pre-built templates guide",
-      "scope": [
-        "Word",
-        "Excel",
-        "PowerPoint",
-        "Access",
-        "Project",
-        "Publisher"
-      ],
-      "url": "https://support.microsoft.com/en-us/office/foundations-experiences/download-free-pre-built-templates",
-      "download": "In-app and Microsoft Create discovery."
-    },
-    {
-      "id": "libreoffice-extensions",
-      "name": "LibreOffice Extensions and Templates",
-      "scope": [
-        "Writer",
-        "Calc",
-        "Impress",
-        "Draw"
-      ],
-      "url": "https://extensions.libreoffice.org/",
-      "download": "Filter by Templates; each item has its own download and license."
-    },
-    {
-      "id": "apache-extensions",
-      "name": "Apache OpenOffice Extensions and Templates",
-      "scope": [
-        "Writer",
-        "Calc",
-        "Impress",
-        "Draw"
-      ],
-      "url": "https://www.openoffice.org/eo/extensions/index.html",
-      "download": "Separate extension and template catalogs."
-    },
-    {
-      "id": "exav-examples",
-      "name": "EXAV example office files",
+      "name": "Microsoft Create",
       "scope": [
         "DOCX",
         "XLSX",
         "PPTX"
       ],
-      "url": "https://www.exav.org/viewer/examples/",
-      "download": "Example inventory exposes per-file license and size; confirm direct links before mirroring."
+      "url": "https://create.microsoft.com/",
+      "download": "General discovery; do not bulk scrape."
+    },
+    {
+      "id": "libreoffice-templates",
+      "name": "LibreOffice templates and extensions",
+      "scope": [
+        "ODT",
+        "ODS",
+        "ODP",
+        "OTT",
+        "OTS",
+        "OTP"
+      ],
+      "url": "https://extensions.libreoffice.org/",
+      "download": "Per-item license, file and maintenance review required."
+    },
+    {
+      "id": "libreoffice-built-in",
+      "name": "LibreOffice built-in template manager",
+      "scope": [
+        "ODT",
+        "ODS",
+        "ODP"
+      ],
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/guide/template_manager.html",
+      "download": "Built-in templates and online discovery; not a downloadable catalog mirror."
     }
   ],
   "formats": {
@@ -185,13 +179,378 @@
     ]
   },
   "resource_families": [
-    "Word: letters, reports, proposals, contracts, CVs, resumes, minutes, SOPs, manuals, policies, forms, labels, mail-merge, academic papers, books, RTL/Persian layouts.",
-    "Excel: budgets, accounting, cashflow, inventory, procurement, project plans, Gantt, dashboards, KPI, risk registers, timesheets, engineering calculators, data cleaning, pivot tables, Power Query examples.",
-    "PowerPoint: pitch decks, strategy, training, lectures, research posters, project reviews, product demos, storyboards, brand decks, infographic layouts.",
-    "Access/Base: relational database examples, schema, forms, reports, queries, sample datasets.",
-    "Visio/Draw: flowcharts, BPMN, UML, ERD, network, electrical, org charts, architecture and process maps.",
-    "Outlook/OneNote/Publisher/Project: mail templates, calendar packs, note systems, brochures, newsletters, schedules and project plans.",
-    "Cross-cutting: fonts, themes, icons, diagrams, macros, VBA, Office Scripts, LibreOffice Basic/Python, add-ins, accessibility checklists and test fixtures."
+    "Business & administration (maximum 9 curated assets): executive report, proposal, business dashboard.",
+    "Project & product (maximum 6): project brief, project tracker, roadmap deck.",
+    "Engineering (maximum 3): requirements/test workbook, technical report, design-review deck.",
+    "Research & education (maximum 3): research paper, data workbook, lecture deck.",
+    "Creative & portfolio (maximum 3): portfolio document, production tracker, portfolio deck.",
+    "Everyday essentials (maximum 3): letter, household budget, concise presentation."
   ],
-  "direct_downloads": []
+  "direct_downloads": [
+    {
+      "id": "style-01",
+      "title": "Executive report",
+      "style": "Swiss / International Typographic",
+      "topic": "Business & administration",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Document structure, grid, restrained typography."
+    },
+    {
+      "id": "style-02",
+      "title": "Executive KPI dashboard",
+      "style": "Swiss / International Typographic",
+      "topic": "Business & administration",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Clean metrics, legible charts, no decorative clutter."
+    },
+    {
+      "id": "style-03",
+      "title": "Executive briefing deck",
+      "style": "Swiss / International Typographic",
+      "topic": "Business & administration",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Grid-led master slides and editable charts."
+    },
+    {
+      "id": "style-04",
+      "title": "Long-form proposal / white paper",
+      "style": "Editorial / Publishing",
+      "topic": "Business & administration",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/business-templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Strong hierarchy, contents, callouts and print quality."
+    },
+    {
+      "id": "style-05",
+      "title": "Research paper / literature review",
+      "style": "Editorial / Publishing",
+      "topic": "Research & education",
+      "asset_type": "ODT",
+      "official_page": "https://extensions.libreoffice.org/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Styles, citations, footnotes and RTL-safe structure."
+    },
+    {
+      "id": "style-06",
+      "title": "Case-study portfolio",
+      "style": "Editorial / Publishing",
+      "topic": "Creative & portfolio",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Narrative layouts and image/text balance."
+    },
+    {
+      "id": "style-07",
+      "title": "Business plan / proposal",
+      "style": "Corporate Minimal",
+      "topic": "Business & administration",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/business-templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Professional standard correspondence and proposals."
+    },
+    {
+      "id": "style-08",
+      "title": "Operating budget / cashflow",
+      "style": "Corporate Minimal",
+      "topic": "Business & administration",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Auditable formulas, inputs separated from outputs."
+    },
+    {
+      "id": "style-09",
+      "title": "Simple meeting / status deck",
+      "style": "Corporate Minimal",
+      "topic": "Everyday essentials",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Neutral, reusable layouts."
+    },
+    {
+      "id": "style-10",
+      "title": "Product requirements / project brief",
+      "style": "Modern Technology",
+      "topic": "Project & product",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Sections for goals, scope, risks and acceptance."
+    },
+    {
+      "id": "style-11",
+      "title": "Sprint / issue / milestone tracker",
+      "style": "Modern Technology",
+      "topic": "Project & product",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Filters, validation, conditional formatting."
+    },
+    {
+      "id": "style-12",
+      "title": "Product roadmap / architecture overview",
+      "style": "Modern Technology",
+      "topic": "Project & product",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Modular diagrams and roadmap visuals."
+    },
+    {
+      "id": "style-13",
+      "title": "Management report",
+      "style": "Data / Analytical",
+      "topic": "Business & administration",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Insight-first narrative, tables and chart references."
+    },
+    {
+      "id": "style-14",
+      "title": "KPI / portfolio performance workbook",
+      "style": "Data / Analytical",
+      "topic": "Project & product",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Formula integrity, charts, pivots where supported."
+    },
+    {
+      "id": "style-15",
+      "title": "Data findings presentation",
+      "style": "Data / Analytical",
+      "topic": "Research & education",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Charts remain editable; clear axes and sources."
+    },
+    {
+      "id": "style-16",
+      "title": "Requirements traceability & verification matrix",
+      "style": "Engineering / Technical",
+      "topic": "Engineering",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "IDs, traceability, test status, evidence fields."
+    },
+    {
+      "id": "style-17",
+      "title": "Technical specification / test report",
+      "style": "Engineering / Technical",
+      "topic": "Engineering",
+      "asset_type": "ODT",
+      "official_page": "https://extensions.libreoffice.org/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Revision history, tables, figures, test evidence."
+    },
+    {
+      "id": "style-18",
+      "title": "Design review / system architecture deck",
+      "style": "Engineering / Technical",
+      "topic": "Engineering",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Block diagrams, interface and decision slides."
+    },
+    {
+      "id": "style-19",
+      "title": "Scientific manuscript / lab report",
+      "style": "Academic / Scientific",
+      "topic": "Research & education",
+      "asset_type": "ODT",
+      "official_page": "https://extensions.libreoffice.org/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "References, equations, captions and structured styles."
+    },
+    {
+      "id": "style-20",
+      "title": "Experiment / dataset workbook",
+      "style": "Academic / Scientific",
+      "topic": "Research & education",
+      "asset_type": "ODS",
+      "official_page": "https://extensions.libreoffice.org/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Data dictionary, units, validation and reproducibility."
+    },
+    {
+      "id": "style-21",
+      "title": "Lecture / research seminar deck",
+      "style": "Academic / Scientific",
+      "topic": "Research & education",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Readable diagrams and teaching sequence."
+    },
+    {
+      "id": "style-22",
+      "title": "Creative project brief / treatment",
+      "style": "Creative / Visual Portfolio",
+      "topic": "Creative & portfolio",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Visual hierarchy without sacrificing editability."
+    },
+    {
+      "id": "style-23",
+      "title": "Production / asset tracker",
+      "style": "Creative / Visual Portfolio",
+      "topic": "Creative & portfolio",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Shot, asset, owner, status and delivery fields."
+    },
+    {
+      "id": "style-24",
+      "title": "Portfolio / pitch presentation",
+      "style": "Creative / Visual Portfolio",
+      "topic": "Creative & portfolio",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Image-led but restrained and editable."
+    },
+    {
+      "id": "style-25",
+      "title": "One-page letter / memo",
+      "style": "Everyday / Essential Minimal",
+      "topic": "Everyday essentials",
+      "asset_type": "DOCX",
+      "official_page": "https://word.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Plain, clean, accessible."
+    },
+    {
+      "id": "style-26",
+      "title": "Personal / household budget",
+      "style": "Everyday / Essential Minimal",
+      "topic": "Everyday essentials",
+      "asset_type": "XLSX",
+      "official_page": "https://excel.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Simple categories and transparent formulas."
+    },
+    {
+      "id": "style-27",
+      "title": "Short general-purpose presentation",
+      "style": "Everyday / Essential Minimal",
+      "topic": "Everyday essentials",
+      "asset_type": "PPTX",
+      "official_page": "https://powerpoint.cloud.microsoft/create/en/templates/",
+      "direct_url": null,
+      "download_mode": "candidate-discovery-only",
+      "license": "pending-per-asset-verification",
+      "status": "not-yet-approved-for-download",
+      "acceptance_note": "Small set of versatile layouts."
+    }
+  ],
+  "download_limits": {
+    "max_assets_per_topic": 10,
+    "assets_per_style": 3,
+    "style_count": 9,
+    "target_asset_count": 27,
+    "topic_counts": {
+      "Business & administration": 6,
+      "Project & product": 6,
+      "Engineering": 3,
+      "Research & education": 6,
+      "Creative & portfolio": 3,
+      "Everyday essentials": 3
+    }
+  }
 }
