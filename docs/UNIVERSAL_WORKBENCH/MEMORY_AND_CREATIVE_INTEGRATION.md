@@ -17,6 +17,7 @@ Connect the Universal Workbench to EKTA's existing memory, software development 
 | Taxonomy and concept identity | EKTA taxonomy and encyclopedia | Read-only context and typed references |
 | Knowledge relations | Existing graph runtime | Related-project and dependency context |
 | Full-text retrieval | Existing search runtime / UCM FTS5 | Scoped retrieval adapter |
+| Knowledge intelligence and evidence-linked discovery | Knowledge Intelligence | Typed retrieval and provenance-aware context assembly |
 | Model/provider routing | AI Platform Runtime / Model Gateway (PR #343) | AI-assisted editor and production requests |
 | Agent identity and lifecycle | Agent Ecosystem | Delegated, policy-bound tasks |
 | Tools, plugins and workflow DAG | Plugin Orchestration | Tool resolution and execution planning |
