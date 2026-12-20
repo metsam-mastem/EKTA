@@ -1,74 +1,66 @@
 # EKTA Office Resource Vault
 
-**Status:** resource atlas and downloader foundation; not a claim that all vendor files or templates have been mirrored.
+**Status:** compact, style-curated resource catalog. See [Curated Pro Collection](./CURATED_PRO_COLLECTION.md) and the [machine-readable manifest](../../resources/office/manifest.json).
 
-## Purpose
-A license-aware, platform-neutral catalog for office suites, document formats, templates, sample files, add-ins, automation, fonts and documentation. Canonical metadata lives in `resources/office/manifest.json`; downloaded payloads are generated locally and are not committed by default.
+## Selection rules
 
-## Start here
-- [Machine-readable resource manifest](../../resources/office/manifest.json)
-- [Downloader, checksum and archive tool](../../tools/office_resources.py)
+- Nine visual styles, exactly three distinct candidate assets per style (27 candidates total).
+- No more than 10 assets in any functional topic.
+- Remove duplicates and reject broken, unsafe, obsolete, uneditable or unclear-license files.
+- Discovery pages are not direct download URLs. Only exact, individually verified `direct_url` entries are downloaded.
 
-## Software and official download portals
-| Product | Official source | Notes |
+## Preferred office software
+
+| Product | Official source | Use |
 |---|---|---|
-| LibreOffice | https://www.libreoffice.org/download/ | Free/open-source suite; platform-specific packages |
-| Apache OpenOffice | https://www.openoffice.org/download/ | Free/open-source; verify release signatures/checksums |
-| ONLYOFFICE Desktop Editors | https://www.onlyoffice.com/download-desktop | Desktop editors; [GitHub releases](https://github.com/ONLYOFFICE/DesktopEditors/releases) |
-| Microsoft 365 / Office | https://www.microsoft.com/microsoft-365 | Proprietary; install through licensed account |
+| LibreOffice | https://www.libreoffice.org/download/ | Primary open-format suite; Writer, Calc, Impress, Draw, Base, Math |
+| ONLYOFFICE Desktop Editors | https://www.onlyoffice.com/download-desktop | Additional DOCX/XLSX/PPTX compatibility testing |
+| Microsoft 365 / Office | https://www.microsoft.com/microsoft-365 | Reference compatibility target; proprietary licensed installation |
 
-Some vendors use platform, language, account or mirror selectors. Those are official download portals, not stable direct binary URLs. The manifest marks them as catalog-only so the script will not guess an installer URL.
+Apache OpenOffice is not part of this compact preferred shortlist. This is a scope and maintenance choice, not a claim that the software is defective.
 
-## Template and sample catalogs
+## Approved template discovery portals
+
+- Word: https://word.cloud.microsoft/create/en/templates/
+- Word business templates: https://word.cloud.microsoft/create/en/business-templates/
+- Excel: https://excel.cloud.microsoft/create/en/templates/
+- PowerPoint: https://powerpoint.cloud.microsoft/create/en/templates/
 - Microsoft Create: https://create.microsoft.com/
-- Microsoft pre-built templates: https://support.microsoft.com/en-us/office/foundations-experiences/download-free-pre-built-templates
-- LibreOffice extensions/templates: https://extensions.libreoffice.org/
-- Apache OpenOffice extensions/templates: https://www.openoffice.org/eo/extensions/index.html
-- EXAV office sample files (DOCX/XLSX/PPTX, with per-file license and size): https://www.exav.org/viewer/examples/
+- LibreOffice templates/extensions: https://extensions.libreoffice.org/
+- LibreOffice template manager: https://help.libreoffice.org/latest/en-US/text/shared/guide/template_manager.html
 
-Templates are obtained individually. Do not scrape a catalog or mirror its entire contents unless its terms and license expressly permit it.
+Each asset needs its own license and file-level review. Do not scrape catalogs or mirror assets without permission.
 
-## Format atlas
+## Formats
 
-| Family | Main formats | Template formats |
-|---|---|---|
-| Word processing | DOCX, DOC, ODT, RTF, TXT, PDF, HTML, EPUB | DOTX, OTT |
-| Spreadsheets | XLSX, XLS, ODS, CSV, TSV, FODS | XLTX, OTS |
-| Presentations | PPTX, PPT, ODP, PPSX | POTX, OTP, FODP |
-| Databases | ACCDB, MDB, ODB, SQL, DB | application-specific |
-| Diagrams | VSDX, VSD, ODG, SVG, DRAWIO | application-specific |
-| Email/calendar | EML, MSG, MBOX, ICS, VCF | application-specific |
-| Publishing/notes | PUB, IDML, SLA, ONE, PDF | application-specific |
-| Interchange/archive | XML, JSON, ZIP, PDF/A, PDF/UA | schemas and profiles |
-
-## Content coverage
-1. Word: business correspondence, reports, contracts, proposals, CVs, manuals, policies, forms, labels, mail merge, academic publishing and Persian/RTL layouts.
-2. Excel: budgets, accounting, inventory, procurement, cash flow, project plans, Gantt, KPI dashboards, risk registers, timesheets, engineering calculators, pivot tables and data-cleaning examples.
-3. PowerPoint: pitch decks, strategy, training, lectures, posters, reviews, demos, storyboards and infographics.
-4. Access/Base: relational schemas, sample databases, queries, forms and reports.
-5. Visio/Draw: flowcharts, BPMN, UML, ERD, network, electrical and architecture diagrams.
-6. Outlook/OneNote/Publisher/Project: email, calendar, notes, brochures, newsletters and schedules.
-7. Cross-cutting: fonts, themes, icons, macros, VBA, Office Scripts, LibreOffice Basic/Python, add-ins, accessibility and test fixtures.
+| Family | Preferred editable formats |
+|---|---|
+| Documents | DOCX, ODT, DOTX, OTT |
+| Spreadsheets | XLSX, ODS, XLTX, OTS, CSV |
+| Presentations | PPTX, ODP, POTX, OTP |
+| Databases | ACCDB, ODB, SQL, SQLite |
+| Diagrams | VSDX, ODG, SVG, DRAWIO |
+| Interchange | PDF/A, PDF/UA, XML, JSON, CSV |
 
 ## Download and package
-Run:
+
 ```bash
+python tools/office_resources.py --manifest resources/office/manifest.json --output build/office-vault --dry-run
 python tools/office_resources.py --manifest resources/office/manifest.json --output build/office-vault
 ```
-Only manifest entries with a verified `direct_url` are downloaded. The tool writes SHA-256 checksums, a download report and a ZIP archive. Catalog pages are listed but not crawled. Use `--dry-run` to preview. The initial manifest intentionally has no guessed direct binary URLs; add direct links only after validating their target, license and checksum.
 
-## Storage and size policy
-- Keep the manifest, documentation, scripts and license/provenance metadata in Git.
-- Put bulk installers, template collections and generated archives in GitHub Releases, Git LFS, or external object storage—not ordinary Git history.
-- Commit a small, license-compatible starter set of original/CC0 fixtures only after validation.
-- Record original URL, retrieval date, version, byte size, SHA-256, license, author and redistribution permission for every payload.
-- Estimate actual storage from the downloader report; catalog pages alone have no meaningful payload size.
+The downloader processes only entries with a verified `direct_url`. It does not crawl catalog pages, execute installers, or extract downloaded archives. It produces a report, SHA-256 list and ZIP archive.
 
-## Acceptance checklist
-- [ ] Every downloadable asset has a verified direct URL and license.
-- [ ] SHA-256 recorded; archive integrity checked.
-- [ ] No vendor installer or restricted template redistributed without permission.
-- [ ] DOCX/XLSX/PPTX and ODT/ODS/ODP fixtures open in at least two engines.
-- [ ] Persian/RTL rendering, fonts, formulas, charts, links and accessibility checked.
-- [ ] Archive reproducibility and extraction path safety tested.
-- [ ] Actual compressed/uncompressed sizes reported from downloaded bytes.
+## Current status
+
+The curated manifest currently contains **27 discovery candidates and 0 verified direct binary URLs**. This means the list has been organized and deduplicated, but no asset payload is yet approved for automated download. Actual downloaded and compressed sizes remain **0 bytes** until exact files and licenses are verified.
+
+## QA gate
+
+- [ ] Exact file URL and source page verified.
+- [ ] License and storage/redistribution rights recorded.
+- [ ] File opens and is editable in its target suite.
+- [ ] Representative cross-suite open/export test passes.
+- [ ] Persian/RTL, fonts, page breaks, formulas, charts and slide masters checked as applicable.
+- [ ] File scanned; archive integrity checked; SHA-256 recorded.
+- [ ] Actual uncompressed and compressed sizes measured.
