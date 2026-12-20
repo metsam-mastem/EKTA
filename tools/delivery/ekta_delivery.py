@@ -91,15 +91,23 @@ def verify_manifest(root: Path, manifest_path: Path) -> dict:
         raise ValueError("artifacts must be a non-empty list")
     seen = set()
     for item in artifacts:
+        if not isinstance(item, dict):
+            raise ValueError("artifact entry must be an object")
         rel = safe_relative(item["path"])
         key = rel.as_posix()
         if key in seen:
             raise ValueError(f"duplicate artifact path: {key}")
         seen.add(key)
-        target = (root / Path(*rel.parts)).resolve(strict=True)
+        unresolved = root / Path(*rel.parts)
+        cursor = root
+        for part in rel.parts:
+            cursor = cursor / part
+            if cursor.is_symlink():
+                raise ValueError(f"symlink is not allowed: {key}")
+        target = unresolved.resolve(strict=True)
         if root != target and root not in target.parents:
             raise ValueError(f"path escapes root: {key}")
-        if not target.is_file() or target.is_symlink():
+        if not target.is_file():
             raise ValueError(f"not a regular file: {key}")
         if target.stat().st_size != item["size_bytes"]:
             raise ValueError(f"size mismatch: {key}")
@@ -108,6 +116,22 @@ def verify_manifest(root: Path, manifest_path: Path) -> dict:
             raise ValueError(f"invalid SHA-256: {key}")
         if sha256(target) != expected:
             raise ValueError(f"SHA-256 mismatch: {key}")
+    actual = set()
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"symlink is not allowed: {path.relative_to(root)}")
+        if path.is_file():
+            actual.add(path.relative_to(root).as_posix())
+    manifest_abs = manifest_path.resolve()
+    try:
+        manifest_rel = manifest_abs.relative_to(root).as_posix()
+        actual.discard(manifest_rel)
+    except ValueError:
+        pass
+    if actual != seen:
+        missing = sorted(seen - actual)
+        extra = sorted(actual - seen)
+        raise ValueError(f"file inventory mismatch; missing={missing}, unlisted={extra}")
     return {"verified": True, "delivery_id": data["delivery_id"],
             "files": len(artifacts), "bytes": sum(x["size_bytes"] for x in artifacts)}
 
