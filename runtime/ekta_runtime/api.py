@@ -40,6 +40,7 @@ embedded_workbench = EmbeddedWorkbench(DEFAULT_ROOT)
 ueil_repository = UEILRepository(DEFAULT_ROOT)
 
 JBR_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "jbr"
+REPOSITORY_PLATFORM_WEB_ROOT = DEFAULT_ROOT / "apps" / "repository-platform"
 
 app = FastAPI(
     title="EKTA Knowledge Runtime",
@@ -48,6 +49,8 @@ app = FastAPI(
 )
 if JBR_WEB_ROOT.is_dir():
     app.mount("/jbr", StaticFiles(directory=str(JBR_WEB_ROOT), html=True), name="jbr")
+if REPOSITORY_PLATFORM_WEB_ROOT.is_dir():
+    app.mount("/platform", StaticFiles(directory=str(REPOSITORY_PLATFORM_WEB_ROOT), html=True), name="repository-platform")
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
 app.include_router(content_operations_router)
