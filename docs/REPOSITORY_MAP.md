@@ -322,6 +322,7 @@ The initial coordinator does not execute models, adapters, external processes or
 
 - `docs/DUALITY_OBSERVATORY/` — project charter, conceptual model, QR/data specification and staged roadmap.
 - `apps/duality-observatory/index.html` — offline-capable static web UI with locally rendered QR canvases, knowledge tree and comparison view.
+- `assets/duality-observatory/duality-map.svg` — authored conceptual vector diagram.
 - `data/duality/duality.json` — canonical messages, QR matrices, tree nodes, comparison dimensions and safeguards.
 - `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
 
