@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "EKTA-IRAOE-RESOURCE-MANIFEST-0001",
+  "description": "Explicitly allowlisted HTTPS resources for bounded local acquisition. Add resources only after source, license, size and redistribution review.",
+  "resources": []
+}
