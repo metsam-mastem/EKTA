@@ -15,5 +15,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3"
-  }
+  },
+  "type": "module"
 }
