@@ -71,6 +71,8 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ## Invention Factory
 
+For the ten-opportunity capability discovery portfolio, canonical owner crosswalk, bounded MVP backlog and staged acceptance plan, see [Capability Discovery & Engineering Opportunity Portfolio](docs/INVENTION_FACTORY/CAPABILITY_DISCOVERY/README.md). This package reuses existing EKTA owners and does not create parallel registries or runtimes.
+
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
 
 ## معرفی پروژه
@@ -689,6 +691,11 @@ The additive FontLab implementation and operating contract are in [projects/font
 ## EKTA Git Ecosystem
 
 The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
+
+
+## EMEW — Android Engineering Workstation
+
+برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
 
 
 ## Applied Systems Engineering Atlas

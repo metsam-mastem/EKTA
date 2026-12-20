@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["id", "title", "kind", "status", "summary", "evidence_state", "created_on"],
   "properties": {
-    "id": {"type": "string", "pattern": "^IF-[A-Z]{3}-[0-9]{3}$"},
+    "id": {"type": "string", "pattern": "^IF-[A-Z0-9]{3}-[0-9]{3}$"},
     "title": {"type": "string", "minLength": 2},
     "kind": {"enum": ["platform", "product", "research_track", "experiment"]},
     "status": {"enum": ["DISCOVERED", "RESEARCHED", "PROPOSED", "IMPLEMENTED", "EXPERIMENTED", "VALIDATED", "BLOCKED", "NOT_RUN", "SUPERSEDED"]},

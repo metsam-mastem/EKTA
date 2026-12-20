@@ -316,3 +316,11 @@ The initial coordinator does not execute models, adapters, external processes or
 - `schemas/software-record.schema.json` — software record contract.
 - `tools/validate_software_atlas.py`, `tests/test_software_atlas.py` — standard-library structural validation and focused tests.
 - `.github/workflows/software-atlas.yml` — focused catalog validation workflow.
+
+
+## Universal Workbench Integration Architecture (UWIA)
+
+- `docs/UNIVERSAL_WORKBENCH/` owns cross-domain workspace composition, workspace/profile/toolbox contracts, adapter integration, execution boundaries and acceptance gates.
+- `docs/UNIVERSAL_WORKBENCH/MEMORY_AND_CREATIVE_INTEGRATION.md` maps UWIA to the existing UCM, Knowledge Intelligence, Model Gateway, EKTA Studio, Media & Motion Foundry and JARYAN Creative Studio owners.
+- UWIA reuses existing UCM memory/provenance, Plugin Orchestration, Agent Ecosystem, Workspace services, Media Foundry asset intake and specialist engines. It does not create a parallel memory store, plugin registry, worker scheduler or media engine.
+- `tests/test_uwia_memory_creative_integration.py` checks integration navigation and canonical owner paths.
