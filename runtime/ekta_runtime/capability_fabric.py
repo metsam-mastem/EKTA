@@ -88,6 +88,23 @@ class CapabilityFabric:
             con.execute("INSERT INTO contexts VALUES(?,?,?,?)", (context_id, capability_id, json.dumps(payload, ensure_ascii=False), now))
         return {"id": context_id, "capability_id": capability_id, "created_at": now}
 
+    def list_contexts(self, capability_id: str | None = None) -> list[dict[str, Any]]:
+        query, args = "SELECT * FROM contexts", ()
+        if capability_id:
+            query, args = query + " WHERE capability_id=?", (capability_id,)
+        with self._connect() as con:
+            return [dict(row) | {"payload": json.loads(row["payload"])} for row in con.execute(query + " ORDER BY created_at DESC", args)]
+
+    def write_temp(self, name: str, content: str) -> dict[str, Any]:
+        safe_name = Path(name).name
+        if not safe_name or safe_name != name or len(content.encode("utf-8")) > 10 * 1024 * 1024:
+            raise ValueError("Invalid temporary filename or payload exceeds 10 MiB")
+        temp_id = "tmp-" + uuid.uuid4().hex
+        target = self.temp / temp_id / safe_name
+        target.parent.mkdir(parents=True)
+        target.write_text(content, encoding="utf-8")
+        return {"id": temp_id, "name": safe_name, "path": str(target.relative_to(self.root)), "size": target.stat().st_size, "created_at": utcnow(), "retention": "ephemeral; cleanup policy pending"}
+
     def create_workspace(self, capability_id: str | None, label: str) -> dict[str, Any]:
         if not label.strip() or len(label) > 100:
             raise ValueError("Workspace label must contain 1–100 characters")
@@ -151,6 +168,11 @@ class ContextInput(BaseModel):
     payload: dict[str, Any] = Field(default_factory=dict)
 
 
+class TempInput(BaseModel):
+    name: str
+    content: str
+
+
 class WorkspaceInput(BaseModel):
     capability_id: str | None = None
     label: str = "Workspace"
@@ -185,6 +207,18 @@ def create_capability_router(fabric: CapabilityFabric) -> APIRouter:
     @router.post("/contexts")
     def context(body: ContextInput):
         return fabric.save_context(body.capability_id, body.payload)
+
+    @router.get("/contexts")
+    def contexts(capability_id: str | None = None):
+        items = fabric.list_contexts(capability_id)
+        return {"items": items, "count": len(items)}
+
+    @router.post("/temp")
+    def temp(body: TempInput):
+        try:
+            return fabric.write_temp(body.name, body.content)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
 
     @router.post("/workspaces")
     def workspace(body: WorkspaceInput):
