@@ -29,10 +29,6 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
 
-## EMEW — Android Engineering Workstation
-
-برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
-
 ## Software Intelligence Atlas (ESIA)
 
 برای کشف، طبقه‌بندی، ارزیابی، مقایسه و ترکیب نرم‌افزارهای موجود و طراحی محصولات نرم‌افزاری پیشنهادی، به [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md)، [کاتالوگ نرم‌افزارها](data/software-catalog.json)، [قرارداد رکورد](schemas/software-record.schema.json) و [پروتکل کشف و شواهد](docs/SOFTWARE_INTELLIGENCE_ATLAS/DISCOVERY_PROTOCOL.md) مراجعه کنید. کاتالوگ اولیه، فهرست گزینش‌شده است و به معنی نصب، آزمون یا تأیید همه قابلیت‌ها نیست.
@@ -74,6 +70,8 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 برای برنامه تکامل افزایشی EKTA به زیرساخت دانش، هوشمندی، قابلیت و کشف، [منشور PROMETHEUS](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/README.md)، [نقشه یکپارچه‌سازی](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/INTEGRATION_CROSSWALK.md)، [برنامه فازها و برآوردها](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/PHASE_PLAN.md) و [دفتر پیشرفت و شواهد](docs/UNIVERSAL_INTELLIGENCE_EVOLUTION/PROGRESS.md) را ببینید. این برنامه لایه‌ای افزایشی است و معماری یا زیرسامانه‌های موجود را جایگزین نمی‌کند.
 
 ## Invention Factory
+
+For the ten-opportunity capability discovery portfolio, canonical owner crosswalk, bounded MVP backlog and staged acceptance plan, see [Capability Discovery & Engineering Opportunity Portfolio](docs/INVENTION_FACTORY/CAPABILITY_DISCOVERY/README.md). This package reuses existing EKTA owners and does not create parallel registries or runtimes.
 
 برای چرخه اکتشاف تا اختراع، سبد محصولات، گزارش مأموریت ۰۰۱، آزمایش‌ها و سیاست منابع متن‌باز، به [EKTA Invention Factory](docs/INVENTION_FACTORY/README.md) مراجعه کنید. این زیرسامانه افزایشی است و هسته دانش و معماری موجود EKTA را جایگزین نمی‌کند.
 
@@ -693,3 +691,13 @@ The additive FontLab implementation and operating contract are in [projects/font
 ## EKTA Git Ecosystem
 
 The GitHub-wide repository governance, inventory, backup/archive gates, Manifest contract, project factory, CI/CD baseline and dashboard plan are documented in [EKTA Git Ecosystem](docs/EKTA_GIT_ECOSYSTEM/README.md). No repository deletion or archival is authorized before independent backup and restore verification.
+
+
+## EMEW — Android Engineering Workstation
+
+برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
+
+
+## Applied Systems Engineering Atlas
+
+The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) provides a cross-domain method for system definition, architecture selection, lifecycle engineering, system composition, verification, validation and evidence-based application design. It reuses EKTA taxonomy and specialist atlases; it does not duplicate their canonical technical records. Its initial documentation baseline is registered as EKTA-ATL-000011. Runtime implementation and validation remain staged.

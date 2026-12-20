@@ -70,3 +70,8 @@ Tests are in tests/test_repo_intelligence.py. The utility uses only Python's sta
 
 
 Custom output paths are constrained to the repository-local ignored `build/` directory. The tool rejects traversal paths and symlinked build roots, and oversized source files are split into traceable character ranges rather than silently truncated. Each emitted part respects the configured chunk limit.
+
+
+## External tool integration atlas
+
+For the formal GitIngest and GitDiagram operating guides, source-kit register, privacy controls, repository readiness criteria, workflow contracts and reverse-engineering method, see the [Repository Intelligence Atlas](REPOSITORY_INTELLIGENCE/README.md). The existing local utility remains the bounded, offline-first source preparation tool; the external services are optional consumers.

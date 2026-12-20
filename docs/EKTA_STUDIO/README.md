@@ -63,8 +63,3 @@ Every stage emits durable artifacts linked to the canonical knowledge and source
 ## Initial acceptance
 
 This foundation is accepted when the product boundaries, non-destructive rules, asset model, adapter strategy, roadmap and self-modification policy are documented and linked. It does not imply a running integrated IDE.
-
-
-## Universal AI Creation & Accessibility
-
-[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) defines the outcome-first, progressive interaction layer for guided AI creation and task completion. It composes Studio/UWIA with existing model, capability, orchestration, domain-engine and evidence owners; it is not a second workspace runtime.

@@ -198,8 +198,3 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 ## Antenna Art & Electromagnetic Sculpture
 
 - [Antenna Art & Electromagnetic Sculpture](ANTENNA_ART_AND_ELECTROMAGNETIC_SCULPTURE.md) — antenna geometry as artistic form, RF requirements, reclaimed materials, interactive signal visualization, prototype classes, verification and safety boundaries.
-
-
-## Accessible creative production
-
-[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) composes creative knowledge and production engines into guided, conversational and visual creation paths. CAEA remains the authority for creative knowledge, methods and learning content.
