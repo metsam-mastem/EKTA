@@ -54,7 +54,7 @@ jobs:
               event_id: eventId,
               event_type: eventType,
               action: e.action || null,
-              occurred_at: e.repository && e.sender ? (e.head_commit?.timestamp || e.release?.published_at || occurredAt) : occurredAt,
+              occurred_at: e.head_commit?.timestamp || e.pull_request?.updated_at || e.issue?.updated_at || e.release?.published_at || occurredAt,
               repository: `${repo.owner}/${repo.repo}`,
               actor: {
                 login: e.sender?.login || e.pusher?.name || 'unknown',
