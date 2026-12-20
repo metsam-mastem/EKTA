@@ -1,6 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 BIN="$PREFIX/bin/cloudflared"
+PORT="${JARYAN_MCP_PORT:-8765}"
 if ! command -v curl >/dev/null 2>&1; then
   pkg install -y curl
 fi
@@ -18,4 +19,4 @@ if [ ! -x "$BIN" ]; then
 fi
 echo "Starting temporary HTTPS tunnel to local bridge."
 echo "Keep this process running. The generated hostname may change on restart."
-exec "$BIN" tunnel --url http://127.0.0.1:8765
+exec "$BIN" tunnel --url "http://127.0.0.1:$PORT"

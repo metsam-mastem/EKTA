@@ -179,6 +179,7 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Research register](RESEARCH_REGISTER.md)
 - [Sonic Production Lab](SONIC_PRODUCTION/README.md)
 
+
 ## Art Science and Engineering Expansion
 
 - [Art Science Framework](ART_SCIENCE_FRAMEWORK.md) — epistemic claim classes, research domains, methods and evidence controls.
@@ -186,12 +187,17 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Art Engineering and Systems Art](ART_ENGINEERING_SYSTEMS.md) — engineering domains, architecture, lifecycle, feedback, verification and an interactive-light-sculpture example.
 - [Artistic Skills and Competency Model](ARTISTIC_SKILLS_COMPETENCY_MODEL.md) — skill dimensions, progression, practice design and assessment.
 
+
 ## Practice, fabrication and systems extensions
 
 - [Artistic Technique Atlas](ARTISTIC_TECHNIQUE_ATLAS.md) — technique families across visual, spatial, textile, sonic, performance, film, literary, design and computational arts.
 - [Materials, Tools and Workshop Atlas](MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md) — material families, equipment, workshop zoning, capability and traceability.
 - [Creative Systems Patterns](CREATIVE_SYSTEMS_PATTERNS.md) — rule-based, generative, feedback, agent-based, networked, participatory, data-driven and responsive systems.
 - [Arts Learning and Curriculum Architecture](ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md) — learning dimensions, curriculum layers, assessment and accessibility.
+
+## Antenna Art & Electromagnetic Sculpture
+
+- [Antenna Art & Electromagnetic Sculpture](ANTENNA_ART_AND_ELECTROMAGNETIC_SCULPTURE.md) — antenna geometry as artistic form, RF requirements, reclaimed materials, interactive signal visualization, prototype classes, verification and safety boundaries.
 
 ## Wire Art and Schematic Modeling
 

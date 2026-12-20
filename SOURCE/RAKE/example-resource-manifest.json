@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Example controlled resource queue",
+  "description": "Intentionally unapproved example; replace URL, digest and review evidence before acquisition.",
+  "resources": [
+    {
+      "id": "example-doc",
+      "kind": "document",
+      "url": "https://example.org/manual.pdf",
+      "revision": "replace-with-immutable-revision",
+      "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "max_bytes": 104857600,
+      "category": "documentation",
+      "tags": [
+        "example",
+        "manual"
+      ],
+      "license": "REVIEW_REQUIRED",
+      "license_reviewed": false,
+      "license_review_note": "",
+      "approved_for_local_acquisition": false,
+      "approved_for_redistribution": false
+    }
+  ]
+}

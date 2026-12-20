@@ -24,3 +24,17 @@ PUBLIC, INTERNAL, CONFIDENTIAL and RESTRICTED. Classification/retention policies
 
 ## Versioning
 Use semantic versioning for stable public contracts. Minor versions may add backward-compatible optional fields. Breaking changes require new major version, migration guide, compatibility window and test fixtures. Unknown fields are rejected for security-sensitive manifests unless an extension namespace is defined.
+
+
+## Manifest-driven traceability coverage
+
+The authoritative collection locator is `config/traceability-collections.yml`. It registers the existing claim and source collections without copying or renumbering their records. The typed evidence and traceability-link collections are explicitly `NOT_REGISTERED`; legacy evidence indexes are listed as references only and are not promoted into canonical records.
+
+Run:
+
+```bash
+python tools/audit_traceability_coverage.py --revision HEAD --format markdown
+python tools/audit_traceability_coverage.py --revision HEAD --format json --output build/traceability-coverage.json
+```
+
+The audit validates each registered record against its existing JSON Schema, checks duplicate IDs, resolves claim/source references in both directions, detects mature claims without typed evidence, and emits a revision-bound report. It is read-only and does not allocate IDs or change claim status. See [Traceability Coverage](TRACEABILITY_COVERAGE.md).
