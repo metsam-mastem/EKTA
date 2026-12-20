@@ -46,7 +46,8 @@ class InventionSourceRegistryTests(unittest.TestCase):
     def test_read_only_api_keeps_portfolio_catalog_available(self):
         response = self.client.get("/api/v1/inventions/catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.json()["records"]), 12)
+        expected = json.loads((ROOT / "data/inventions/catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(response.json()["records"]), len(expected["records"]))
 
     def test_source_claim_cross_references_are_bidirectional(self):
         sources = json.loads((ROOT / "data/inventions/source-register.json").read_text(encoding="utf-8"))["records"]

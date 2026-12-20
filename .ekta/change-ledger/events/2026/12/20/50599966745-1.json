@@ -1,0 +1,39 @@
+{
+  "event_id": "50599966745-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-20T11:37:08+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50599966745-1",
+    "workflow_run_id": "50599966745",
+    "ref": "refs/heads/feat/asset-intelligence-registry-v1",
+    "commit_sha": "3c8206283f8ac475bfdd406b43ddb7c2c8dec936",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(registry): recognize EAIR and catalog identity declarations",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50599966745"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

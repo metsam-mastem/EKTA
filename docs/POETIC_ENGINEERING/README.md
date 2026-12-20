@@ -1,7 +1,7 @@
 # EKTA Poetic Engineering & Cross-Domain Meaning Engine
 ## اطلس مهندسی شاعرانه و موتور هم‌ترازی دانش
 
-**Atlas ID (proposed):** EKTA-ATL-000009  
+**Atlas ID:** EKTA-ATL-000012  
 **Version:** 0.1.0  
 **Lifecycle:** PROPOSED / DOCUMENTED FOUNDATION  
 **Implementation:** deterministic mapping evaluator v0.1 is included in this branch; semantic discovery, corpus-scale ingestion, UI and production runtime are NOT IMPLEMENTED.  

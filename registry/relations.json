@@ -83,7 +83,70 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas contributes business, customer and service-operation concepts to universal knowledge navigation.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000007",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas is intended to be navigated and operated through existing EKTA Studio workbench composition, without creating a parallel workbench.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md",
+        "docs/CONTENT_OPERATIONS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA reuses EKTA canonical taxonomy, identifiers, provenance and governance.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/DATA_MODEL.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000003",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA uses CESA for canonical computational, mathematical and spatial engineering knowledge.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000005",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA composes hardware and embedded systems while HES retains detailed hardware-domain ownership.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000007",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA provides system-case and engineering decision methods that can be consumed by EKTA Studio.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000012",
       "to": "EKTA-ATL-000002",
       "type": "CONTRIBUTES_TO",
       "status": "PROPOSED",
@@ -93,7 +156,7 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000012",
       "to": "EKTA-ATL-000001",
       "type": "USES_TAXONOMY",
       "status": "PROPOSED",

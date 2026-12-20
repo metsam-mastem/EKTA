@@ -103,3 +103,10 @@ ICI is an upstream source-intake path, not a publishing adapter. ESPC is the pro
 ## Current implementation boundary
 
 This v0.1.0 deposit is documentation and schema foundation only. It does not implement a new application UI, database service, scheduler, publishing gateway, analytics collector, billing system or production agent. Existing subsystem capabilities retain their own status. CODE runtime and integration tests are NOT RUN because no runtime implementation is included in this change.
+
+
+## Customer, User & Commerce Operations Atlas
+
+The [Customer, User & Commerce Operations Atlas](CUSTOMER_COMMERCE_ATLAS.md) extends CODE with cross-business actor and account roles, segmentation and personas, customer lifecycle, CRM responsibilities, membership/loyalty/subscription concepts, requests and service cases, quote/order/payment/receipt/delivery distinctions, marketing and sales funnels, content production/distribution funnels, channel catalogue, scenarios, service quality, metrics and privacy controls. The [operational model](CUSTOMER_COMMERCE_OPERATIONAL_MODEL.md) defines entity boundaries, relationships, state patterns, event envelopes, delivery evidence and required test scenarios.
+
+This is a documentation-level reference model. Existing CODE remains authoritative for content and distribution; Applied Systems Studio remains authoritative for its service-led commercialization workstream. No production CRM, billing, POS, loyalty ledger, customer database or messaging runtime is claimed.

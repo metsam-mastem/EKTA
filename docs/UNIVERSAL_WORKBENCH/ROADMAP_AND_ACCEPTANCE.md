@@ -1,7 +1,7 @@
 # UWIA — Implementation Roadmap and Acceptance
 
-**Status:** PROPOSED  
-**Version target:** 0.1 architecture baseline
+**Status:** ACTIVE PLAN / architecture baseline  
+**Version target:** 0.1 integration increment
 
 ## 1. Delivery stages
 
@@ -13,7 +13,7 @@
 | P3 | Workspace shell | Project switcher, tabs, split panes, command palette, layout persistence | Keyboard, RTL/LTR, accessibility and recovery tests |
 | P4 | Local execution | Isolated process adapter, terminal handoff, job state, cancellation and audit | Resource limits, path boundaries and reproducible test evidence |
 | P5 | Workflow orchestration | Reuse Plugin Orchestration DAG planner, approvals, retries and evidence binding | Cycle, dependency, policy and idempotency tests |
-| P6 | Domain packs | First profiles for software, research, electronics, AI, data and creative production | Each profile has adapter matrix and domain acceptance tests |
+| P6 | Domain packs | Software, research, electronics, AI, data and creative production | Each profile has adapter matrix and domain acceptance tests |
 | P7 | Hybrid and distributed | Optional model, remote worker and sync adapters | Threat model, authentication, transfer policy and failure recovery |
 | P8 | Commercial readiness | Packaging, licensing, support, update channel, telemetry policy and cost model | Release review and user validation |
 
@@ -61,7 +61,17 @@ Schema validation; manifest compatibility; profile resolution; dependency graph 
 
 ## 5. Current evidence status
 
-This documentation package is an architecture proposal. No runtime, schema validator, plugin sandbox, Android integration, browser automation, domain adapter or performance benchmark is implemented by this change. Those gates are `NOT RUN` until a corresponding implementation and exact-revision evidence exist.
+The existing UWIA package includes architecture, workspace model, toolbox/adapter contract, domain profiles, security/execution model, workspace/profile/toolbox/invocation/result schemas and focused schema tests. These are contract-level capabilities. They do not imply a running universal shell, resolver, sandbox or general execution broker.
+
+Separately, EKTA contains:
+- UCM v0.1 deterministic reference runtime and focused tests.
+- Existing Workspace staging/draft/backup services.
+- Existing EKTA Studio browser workbench and local runtime API.
+- Media & Motion Foundry bounded local project/intake/validation/FFmpeg rough-cut pipeline.
+- JARYAN Creative Studio architecture and project contracts.
+- Model Gateway implementation proposal in PR #343 and UCM v0.2 extension in PR #342.
+
+Exact-head test and CI outcomes must be recorded independently for each branch. The current integration branch has not yet been validated by CI.
 
 ## 6. P1 contract implementation state
 
@@ -78,4 +88,34 @@ Automated tests cover Draft 2020-12 schema validity, positive fixtures, invalid/
 
 **Implementation boundary:** These are declarative contracts and tests. They do not yet implement a workspace/profile/toolbox resolver, runtime manifest loader, authorization service, execution broker or persistence migration.
 
-**Evidence state:** schema/test execution is pending the exact-head GitHub Actions run. Until the run completes successfully, schema validation is NOT RUN from the repository CI perspective.
+**Evidence state:** Existing test source is present. Exact-head test execution for this new integration branch remains NOT RUN until GitHub Actions reports a completed run.
+
+## 7. Memory, IDE and creative integration
+
+The new integration contract is [MEMORY_AND_CREATIVE_INTEGRATION.md](MEMORY_AND_CREATIVE_INTEGRATION.md). It maps UCM, Knowledge Intelligence, the existing graph/search services, AI Model Gateway, EKTA Studio/UWIA, Media & Motion Foundry, JARYAN Creative Studio and specialist engines.
+
+Implementation sequence:
+1. Reconcile UCM v0.2 (PR #342) and Model Gateway (PR #343) contracts without duplicating their owners.
+2. Reuse existing workspace/file staging and Media Foundry asset intake.
+3. Deliver one read-only UCM context retrieval path scoped by project/workspace/task.
+4. Deliver one end-to-end media job through the existing FFmpeg renderer with output digest and evidence registration.
+5. Deliver one code workspace smoke path using existing editor/terminal handoff.
+6. Add additional modality workers only after per-worker licensing, sandbox, resource and conformance gates.
+
+### Worker maturity policy
+
+- `IMPLEMENTED`: executable code exists and focused tests pass on the exact revision.
+- `PARTIAL`: a bounded operation exists; unsupported operations are explicit.
+- `CANDIDATE`: researched engine; no EKTA adapter is claimed.
+- `NOT RUN`: required execution/CI evidence is absent.
+- `BLOCKED`: a prerequisite or policy gate prevents execution.
+
+## 8. Required integration test cases
+
+- UCM memory reference resolves to source and digest; unrelated project context is excluded.
+- Model Gateway local-only routing never selects remote adapters.
+- Workspace asset registration preserves original bytes and does not overwrite source.
+- Media Foundry ingest → validate → render produces a digest-bound evidence record.
+- Worker resolution rejects missing version, incompatible platform, unknown license and ungranted capability.
+- Preview never executes active content in the parent workbench origin.
+- Mobile profile exposes only platform-supported capabilities and delegates heavy jobs.

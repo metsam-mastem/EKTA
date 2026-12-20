@@ -28,3 +28,8 @@ Package caches are not downloaded wholesale. Build a separate dependency closure
 ## Validation
 
 See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for verified checks and NOT RUN items. The current adapter runtime is a limited local execution slice; it does not yet provide a general worker scheduler, sandbox, vector database, hardware I/O or production process isolation.
+
+
+## Acquisition ledger reconciliation — 2026-12-20
+
+The published acquisition ledger reports 50/50 curated repository snapshots and 3.138 GiB of source archive bytes across 11 acquisition batches, including the corrected Ardour Git-worktree snapshot. The ledger records GitHub Actions artifact storage with temporary 30-day retention; this is not durable offline-vault storage. Preserve the artifacts before expiry and migrate them to a configured durable backend with checksum verification and restore evidence. Remaining resource classes in `PDF_RESOURCE_REGISTER.md` are separate queues and are not implied to be downloaded. Generic resource acquisition and cache semantics are documented in [RAKE](../RAKE/README.md).

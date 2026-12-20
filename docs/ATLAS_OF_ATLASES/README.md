@@ -79,6 +79,14 @@ EKTA
 
 An atlas can have separate maturity values for content, software/runtime, data, and validation. Never compress them into one completion percentage.
 
+## Registered atlas: ASEA
+
+The [Applied Systems Engineering Atlas](../APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) is registered as EKTA-ATL-000011. It owns applied system-case modeling, architecture selection, lifecycle and evidence-oriented composition methods. It references rather than duplicates specialist-domain content.
+
+## Registered atlas: Poetic Engineering
+
+The [Poetic Engineering Atlas](../POETIC_ENGINEERING/README.md) is registered as EKTA-ATL-000012. It provides creator-aware, evidence-first mappings between canonical engineering knowledge and literary/artistic works; it reuses rather than duplicates the concept graph and source corpus.
+
 ## How to add an atlas
 
 1. Check for an existing atlas before creating a new identity.

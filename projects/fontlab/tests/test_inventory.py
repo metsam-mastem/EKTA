@@ -118,3 +118,16 @@ def test_cli_sources_validate(capsys, tmp_path: Path) -> None:
     manifest.write_text('{"schema_version":1,"sources":[]}', encoding="utf-8")
     assert main(["sources","validate",str(manifest)]) == 0
     assert json.loads(capsys.readouterr().out)["valid"] is True
+
+def test_source_manifest_requires_full_commit_sha_and_https_license_evidence(tmp_path: Path) -> None:
+    manifest = tmp_path / "sources.json"
+    source = {
+        "id": "S1", "name": "Demo", "url": "https://example.org/repo", "role": "test",
+        "pinned_revision": "abc", "license_state": "VERIFIED_OPEN",
+        "license_evidence": "file:///tmp/LICENSE"
+    }
+    manifest.write_text(json.dumps({"schema_version": 1, "sources": [source]}), encoding="utf-8")
+    result = validate_source_manifest(manifest)
+    assert result["valid"] is False
+    assert any("40-character" in error for error in result["errors"])
+    assert any("HTTPS license_evidence" in error for error in result["errors"])
