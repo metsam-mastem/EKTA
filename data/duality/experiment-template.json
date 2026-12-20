@@ -3,10 +3,10 @@
   "experiment_id": "EKTA-DUAL-EXP-000001",
   "protocol_version": "0.1.0",
   "status": "PROPOSED",
-  "source_revision": "0000000000000000000000000000000000000000",
+  "source_revision": "1f098c98790be66dd89ab1a647d2a510e18bf03c",
   "input_artifact": {
     "uri": "data/duality/duality.json",
-    "sha256": "REPLACE_WITH_COMPUTED_SHA256"
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
   },
   "generator": {
     "name": "deterministic-grid-pattern",
@@ -39,5 +39,7 @@
   },
   "environment": "Record OS, runtime and implementation version",
   "observed_at": "2026-12-20T00:00:00Z",
-  "limitations": []
+  "limitations": [
+    "Template only: replace the all-zero SHA-256 with the computed digest of the input artifact before recording a run."
+  ]
 }
