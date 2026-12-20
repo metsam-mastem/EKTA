@@ -15,6 +15,17 @@ class JaryanBrowserRuntimeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
 
+    def test_repository_platform_is_served_by_runtime(self):
+        response = self.client.get("/platform/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("EKTA Repository Platform", response.text)
+        self.assertIn('id="runtimeStatus"', response.text)
+
+    def test_repository_platform_assets_are_served(self):
+        for asset in ("app.js", "manifest.webmanifest", "sw.js", "icon.svg"):
+            response = self.client.get(f"/platform/{asset}")
+            self.assertEqual(response.status_code, 200, asset)
+
     def test_jbr_home_is_served(self):
         response = self.client.get("/jbr/")
         self.assertEqual(response.status_code, 200)
