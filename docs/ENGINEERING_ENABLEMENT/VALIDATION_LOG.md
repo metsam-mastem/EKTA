@@ -119,15 +119,54 @@ This is verification of the bounded static-analysis scope only. It does not esta
 
 PARTIAL is the correct result: claim/source integrity is valid, but typed evidence and traceability-link collections are not registered. Legacy indexes are not treated as canonical evidence records.
 
-### Verified impact-analysis baseline
+### Consolidated 0.3.0 exact-head verification
 
-The exact-head report compared mainline `b63a38336e24fd8cd5567c1ddea532e38be9a03a` with the tested branch head:
+**Verified revision:** `b405802abc81769e416cfb052182a83cb93683f1`  
+**Workflow run:** [50601781924](https://github.com/metsam-mastem/EKTA/actions/runs/50601781924)  
+**Event:** pull_request  
+**Result:** PASS
 
-- 18 changed files and 18 impacted paths.
-- 30 impacted capability/artifact nodes.
-- 73 static Python dependency edges.
-- 0 Python parse errors.
-- 0 unresolved Capability Genome references.
-- 3 unmapped changed paths were surfaced for review: `.github/workflows/validate.yml`, `docs/ENGINEERING_ENABLEMENT/SOURCE_REGISTER.md` and `docs/ENGINEERING_ENABLEMENT/VALIDATION_LOG.md`. These paths are now being added to their owning capability declarations; the next CI report will verify the updated mapping.
+- Core unittest suite: 696 tests PASS.
+- Focused impact-analysis tests: 6/6 PASS.
+- Focused traceability tests: 9/9 PASS.
+- VES model suite: 19 tests PASS.
+- Impact and traceability report generation and JSON Schema validation: PASS.
+- Capability Genome, repository inventory, documentation, identifier/semantic integrity, UPDS, continuity, ECPS, frontend and graph export: PASS.
+- CI artifact upload: PASS; contains both `engineering-impact.json` and `traceability-coverage.json`.
+
+### Impact report
+
+| Measure | Result |
+|---|---:|
+| Changed paths | 18 |
+| Impacted paths | 18 |
+| Impacted capability/artifact nodes | 33 |
+| Static Python dependency edges | 73 |
+| Python parse errors | 0 |
+| Unresolved Capability Genome references | 0 |
+| Unmapped changed paths | 0 |
+
+The three previously unmapped operational paths were added to the owning capability declarations in YEE-CAP-007 and YEE-CAP-014. The exact-head report now maps every changed path.
+
+### Traceability coverage report
+
+| Measure | Result |
+|---|---:|
+| Claims | 6 |
+| Sources | 6 |
+| Valid records | 12 |
+| Invalid records | 0 |
+| Duplicate IDs | 0 |
+| Unresolved source/claim references | 0 |
+| Reciprocal mismatches | 0 |
+| Orphan sources | 0 |
+| Claims without typed evidence | 6 |
+| Mature claims missing evidence | 0 |
+| Registered typed collections | 2 |
+| NOT_REGISTERED typed collections | 2 |
+| Legacy evidence index references | 2 |
+| Report status | PARTIAL |
+
+PARTIAL is intentional and accurate: all registered claim/source records are valid and consistent, but typed evidence and traceability-link collections remain NOT_REGISTERED. Legacy evidence indexes have not been silently promoted into canonical records.
 
 This validation does not establish full dynamic dependency coverage, typed evidence completeness, production security or commercial release readiness.
