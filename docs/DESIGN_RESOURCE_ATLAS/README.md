@@ -140,7 +140,9 @@ python tools/design_resources.py --manifest resources/design/manifest.json --out
 
 ## Current download state
 
-**0 binary archives downloaded so far.** Six MIT/Apache source archives are queued for parallel acquisition. The first automatic launch exposed a missing default for the push-triggered workflow input; that was corrected. The retry is currently queued in GitHub Actions: [resource launch run](https://github.com/metsam-mastem/ekta/actions/runs/50685076443). Actual transfer and ZIP sizes remain unmeasured until that run completes. GitHub's repository-size indicators sum to about 190.2 MiB for the six candidates, but that is not a downloaded-byte total.
+**Design acquisition: 6/6 archives downloaded; 0 failures.** The successful parallel launch measured 49,244,032 bytes (46.96 MiB) of source ZIP payload. The six archives passed ZIP validation and SHA-256 verification; license files were detected in all six. The combined inner bundle is 95,185,335 bytes (90.76 MiB), and the GitHub Actions artifact is 95,216,616 bytes (90.79 MiB), including reports and the bundled archive. The artifact is available at [resource launch run #2](https://github.com/metsam-mastem/ekta/actions/runs/50685076443) and is retained until 2027-01-03 21:56 UTC.
+
+**Office acquisition: 0 binary bytes.** Its 30 catalog entries were processed as link-only because the manifest does not yet contain validated direct archive URLs. This layer completed without errors, but it must not be described as a completed Office download. Full measured results and all six SHA-256 hashes are recorded in [the launch report](../RESOURCE_VAULT/LAUNCH_REPORT_2026-12-20.md).
 
 ## References
 
