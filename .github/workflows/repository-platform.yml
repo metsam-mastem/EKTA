@@ -60,7 +60,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Android wrapper
         working-directory: apps/repository-platform
-        run: npx cap add android
+        run: npm run prepare:web && npx cap add android
       - name: Build debug APK
         working-directory: apps/repository-platform/android
         run: ./gradlew assembleDebug
