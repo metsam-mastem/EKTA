@@ -30,8 +30,6 @@ from .file_drafts_api import create_file_drafts_router
 from .inference_api import create_inference_router
 from .forge_api import create_forge_router
 from .wbr import create_wbr_router
-from .orchestration_catalog_api import create_orchestration_catalog_router
-from .ewar import create_ewar_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -58,8 +56,6 @@ app.include_router(create_file_drafts_router(DEFAULT_ROOT))
 app.include_router(create_inference_router())
 app.include_router(create_forge_router(DEFAULT_ROOT))
 app.include_router(create_wbr_router(DEFAULT_ROOT / ".ekta" / "wbr" / "artifacts", os.environ.get("WBR_API_TOKEN")))
-app.include_router(create_orchestration_catalog_router(DEFAULT_ROOT))
-app.include_router(create_ewar_router(DEFAULT_ROOT, os.environ.get("EWAR_API_TOKEN")))
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 app.state.content_operations_store = ContentStore(DEFAULT_ROOT)
 
