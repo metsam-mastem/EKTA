@@ -1,0 +1,14 @@
+{
+  "id": "ASEA-TST-000001",
+  "record_type": "VerificationRecord",
+  "requirement_id": "ASEA-REQ-000001",
+  "method": "test",
+  "configuration": "Illustrative fixture configuration; no hardware build exists.",
+  "environment": "Schema fixture only.",
+  "procedure": "Validate this JSON document against the ASEA verification-record schema.",
+  "expected": "The record conforms to the schema and retains an explicit non-production limitation.",
+  "observed": "Not executed against a device; this fixture is intended for schema validation.",
+  "result": "NOT RUN",
+  "evidence_refs": [],
+  "limitations": ["This is a documentation and schema fixture, not evidence that the sensing node passed a test."]
+}
