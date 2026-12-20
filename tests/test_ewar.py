@@ -1,11 +1,8 @@
-import ipaddress
-from pathlib import Path
-
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from ekta_runtime.ewar import (
-    EWARemoteAccessError,
     EWAInvocationError,
     create_ewar_router,
     invoke_operation,
@@ -31,13 +28,11 @@ def test_read_only_invocation_returns_android_environment_report():
 
 
 def test_unknown_operation_is_rejected():
-    import pytest
     with pytest.raises(EWAInvocationError):
         invoke_operation("shell.exec", {"command": "echo unsafe"})
 
 
 def test_write_operation_is_not_exposed_through_inspection_gateway():
-    import pytest
     with pytest.raises(EWAInvocationError):
         invoke_operation("uapge.web.generate", {"destination": "/tmp/output"})
 
@@ -54,7 +49,7 @@ def test_router_requires_authentication_and_loopback(tmp_path):
         headers={"Authorization": "Bearer " + "k" * 40},
     )
     assert accepted.status_code == 200
-    assert accepted.json()["status"] == "PASS"
+    assert accepted.json()["status"] == "INSPECTED"
 
 
 def test_router_rejects_non_loopback_clients(tmp_path):
