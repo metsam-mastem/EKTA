@@ -81,6 +81,15 @@ Every feature, price, offline claim, API claim, license statement and repository
 5. GitHub/Hugging Face resource mapping must be done after exact identity resolution.
 6. No full coverage claim is made until the visible icon count and observation ledger reconcile.
 
+## Consolidated mobile AI ecosystem references
+
+The former `AI_SYSTEMS_ENGINEERING_ATLAS` documentation set has been consolidated here under [`AI_SYSTEMS_REFERENCE/`](AI_SYSTEMS_REFERENCE/). The migration preserves its app audit, technical reference documents, source register and machine-readable component catalog. This is a documentation consolidation only: proposed architectures and untested capabilities remain proposed/not run.
+
+- [Consolidation index](AI_SYSTEMS_REFERENCE/README.md)
+- [Mobile AI app ecosystem audit](AI_SYSTEMS_REFERENCE/14_MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
+- [Source register](AI_SYSTEMS_REFERENCE/SOURCE_REGISTER.csv)
+- [Component catalog](AI_SYSTEMS_REFERENCE/system-catalog.json)
+
 ## Navigation
 
 - [Source extraction register](SOURCE_EXTRACTION_REGISTER.md)
