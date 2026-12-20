@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "EKTA-PRJ-DUALITY-0001",
+  "status": "curated-navigation-crosswalk",
+  "authority_note": "This file maps observatory navigation branches to existing EKTA taxonomy identifiers. It does not mint concept identities or assert exhaustive coverage. Canonical concept records remain under encyclopedia/concepts/.",
+  "taxonomy_sources": {
+    "territories": "taxonomy/territories.yml",
+    "domains": "taxonomy/domains.yml",
+    "layers": "taxonomy/layers.yml",
+    "knowledge_types": "taxonomy/knowledge-types.yml",
+    "relations": "taxonomy/relations.yml"
+  },
+  "branches": [
+    {
+      "tree_node_id": "sciences-nature",
+      "label_fa": "علوم و طبیعت",
+      "territory_ids": [
+        "engineering-sciences-mathematics"
+      ],
+      "domain_ids": [],
+      "layer_ids": [
+        "physical-implementation"
+      ],
+      "knowledge_type_ids": [
+        "concept",
+        "principle",
+        "model",
+        "research"
+      ],
+      "mapping_status": "partial"
+    },
+    {
+      "tree_node_id": "logic-mathematics",
+      "label_fa": "منطق و ریاضیات",
+      "territory_ids": [
+        "engineering-sciences-mathematics"
+      ],
+      "domain_ids": [
+        "systems-engineering"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "application-agent"
+      ],
+      "knowledge_type_ids": [
+        "concept",
+        "principle",
+        "algorithm",
+        "model"
+      ],
+      "mapping_status": "partial"
+    },
+    {
+      "tree_node_id": "technology-engineering",
+      "label_fa": "فناوری و مهندسی",
+      "territory_ids": [
+        "systems-engineering",
+        "software-engineering",
+        "electronics-semiconductors",
+        "robotics-control-mechatronics"
+      ],
+      "domain_ids": [
+        "software-engineering",
+        "electrical-electronic",
+        "embedded-firmware",
+        "robotics-mechatronics",
+        "ai-ml-systems"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "workflow-orchestration",
+        "service-data",
+        "platform-runtime",
+        "firmware-control",
+        "hardware-architecture"
+      ],
+      "knowledge_type_ids": [
+        "architecture",
+        "component",
+        "interface",
+        "pattern",
+        "technique",
+        "method",
+        "tool",
+        "implementation"
+      ],
+      "mapping_status": "curated"
+    },
+    {
+      "tree_node_id": "ethics-society",
+      "label_fa": "اخلاق و جامعه",
+      "territory_ids": [
+        "engineering-sciences-mathematics",
+        "applied-interdisciplinary-engineering"
+      ],
+      "domain_ids": [
+        "systems-engineering",
+        "human-factors-ux",
+        "safety-reliability",
+        "documentation-standards-governance"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "human-experience",
+        "workflow-orchestration"
+      ],
+      "knowledge_type_ids": [
+        "principle",
+        "method",
+        "standard",
+        "metric",
+        "research"
+      ],
+      "mapping_status": "partial"
+    }
+  ],
+  "allowed_relation_predicates": [
+    "IS_A",
+    "PART_OF",
+    "USES",
+    "DEPENDS_ON",
+    "IMPLEMENTS",
+    "EXTENDS",
+    "CONTROLS",
+    "EXECUTES",
+    "SCHEDULES",
+    "OBSERVES",
+    "CONNECTS_TO",
+    "CONSUMES",
+    "PRODUCES",
+    "VERIFIED_BY",
+    "DEFINED_BY",
+    "ALTERNATIVE_TO",
+    "COMPETES_WITH",
+    "RELATED_TO",
+    "SUPERSEDES",
+    "DERIVED_FROM"
+  ],
+  "rules": [
+    "Do not create concept IDs from display labels.",
+    "Resolve concept IDs only from existing canonical encyclopedia records.",
+    "Do not infer semantic edges from tree parent-child placement; hierarchy is navigation only.",
+    "Use only registered predicates from taxonomy/relations.yml.",
+    "Keep unresolved or ambiguous mappings explicit.",
+    "Do not interpret geometric symmetry as moral or scientific evidence."
+  ]
+}

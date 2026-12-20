@@ -325,3 +325,14 @@ The initial coordinator does not execute models, adapters, external processes or
 - `docs/UNIVERSAL_WORKBENCH/MEMORY_AND_CREATIVE_INTEGRATION.md` maps UWIA to the existing UCM, Knowledge Intelligence, Model Gateway, EKTA Studio, Media & Motion Foundry and JARYAN Creative Studio owners.
 - UWIA reuses existing UCM memory/provenance, Plugin Orchestration, Agent Ecosystem, Workspace services, Media Foundry asset intake and specialist engines. It does not create a parallel memory store, plugin registry, worker scheduler or media engine.
 - `tests/test_uwia_memory_creative_integration.py` checks integration navigation and canonical owner paths.
+
+## EKTA Duality Observatory
+
+- `docs/DUALITY_OBSERVATORY/` — project charter, conceptual model, QR/data specification and staged roadmap.
+- `apps/duality-observatory/index.html` — offline-capable static web UI with locally rendered QR canvases, knowledge tree and comparison view.
+- `assets/duality-observatory/duality-map.svg` — authored conceptual vector diagram.
+- `data/duality/duality.json` — canonical messages, QR matrices, tree nodes, comparison dimensions and safeguards.
+- `data/duality/taxonomy-crosswalk.json` — curated links to existing EKTA taxonomy IDs; no parallel concept registry.
+- `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
+
+The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
