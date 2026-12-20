@@ -1,6 +1,6 @@
 # Executable Knowledge Catalog
 
-**Document ID:** EKTA-EXEC-CATALOG-0001  
+**Catalog reference:** EKTA-EXEC-CATALOG-0001 (canonical declaration: `execution-capabilities.json`)  
 **Version:** `0.1.0`  
 **Status:** Initial implementation inventory; capability-level verification is not yet asserted.
 
