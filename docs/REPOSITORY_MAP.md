@@ -17,7 +17,7 @@ EKTA/
 │   ├── INDEPENDENCE_AND_RECOVERY.md
 │   ├── TROUBLESHOOTING.md
 │   ├── AGENT_ONBOARDING.md
-│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
+│   ├── QR_FAST_RESPONSE/ # Offline-first QR decoding adapters, signed actions, security and benchmarks (initial runtime slice)\n│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   ├── HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/ # Page-reviewed electronics, electrical, robotics and mechatronics source atlas
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
