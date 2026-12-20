@@ -34,7 +34,7 @@ def _safe_destination(value: Any) -> str:
 
 def load_manifest(path: Path = DEFAULT_MANIFEST) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("schema_version") != "1.0.0" or not isinstance(data.get("resources"), list):
+    if not isinstance(data, dict) or data.get("schema_version") != "1.0.0" or not isinstance(data.get("resources"), list):
         raise ValueError("unsupported or malformed resource manifest")
     seen: set[str] = set()
     for item in data["resources"]:
