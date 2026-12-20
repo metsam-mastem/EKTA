@@ -156,4 +156,4 @@ Use explicit maturity labels: IMPLEMENTED, PARTIAL, PROPOSED, VERIFIED, NOT_RUN,
 6. Define threat model, license decision, release policy, and production boundaries.
 7. Deliver a narrow local-first launch slice with measurable acceptance criteria.
 
-See [Architecture](ARCHITECTURE.md), [Navigation and Addressing](NAVIGATION_AND_ADDRESSING.md), [Roadmap and Maturity](ROADMAP_AND_MATURITY.md), and [System Map](SYSTEM_MAP.mmd).
+See [Architecture](ARCHITECTURE.md), [Navigation and Addressing](NAVIGATION_AND_ADDRESSING.md), [Roadmap and Maturity](ROADMAP_AND_MATURITY.md), [Project Integration Matrix](PROJECT_INTEGRATION_MATRIX.md), and [System Map](SYSTEM_MAP.mmd).
