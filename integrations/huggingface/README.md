@@ -36,7 +36,9 @@ The plan command does not download anything. The download command clones only th
 
 ## GitHub Actions
 
-The workflow supports manual execution and a weekly schedule. It uploads source snapshots and the report as a GitHub Actions artifact. The catalog, worker, and workflow are versioned in EKTA; downloaded third-party source trees are kept as run artifacts rather than copied into the EKTA Git history. This avoids repository bloat, preserves upstream licensing notices, and prevents unreviewed vendor code from silently becoming part of EKTA.
+The scheduled/manual workflow uploads downloaded sources and the report as a GitHub Actions artifact. The one-time initial acquisition workflow, `.github/workflows/hf-resource-worker-initial-acquisition.yml`, is configured to run on the merge push to `main` and acquire the current 16-entry tool allowlist once. Its output is a temporary 14-day Actions artifact. The catalog, worker, and workflows are versioned in EKTA; downloaded third-party source trees are kept as run artifacts rather than copied into the EKTA Git history.
+
+This worker acquires source repositories only. It does not download model weights, datasets, platform installers, or package dependency closures. Those remain separate, revision-pinned and license-gated acquisition classes.
 
 ## Security and integrity
 
@@ -55,8 +57,9 @@ Android/Termux is suitable for the Hub CLI, metadata work, and small CPU workflo
 
 ## Evidence states
 
-- Catalog and worker source: IMPLEMENTED on the feature branch.
-- Unit tests: included; NOT_RUN by this authoring operation.
-- Source downloads: NOT_RUN until the workflow or local command is executed.
-- Runtime/GPU compatibility: NOT_RUN.
+- Catalog and worker source: IMPLEMENTED.
+- Worker unit tests: included; must pass in pull-request CI.
+- Initial 16-repository source acquisition: scheduled by the one-time merge-triggered workflow; not complete until its run artifact is verified.
+- Runtime/GPU compatibility: NOT RUN.
+- Model weights and datasets: NOT RUN.
 - Third-party license review: required before redistribution or vendoring.
