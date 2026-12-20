@@ -24,6 +24,8 @@ SHA256_PATTERN = re.compile(r"[a-f0-9]{64}")
 def _safe_destination(value: Any) -> str:
     if not isinstance(value, str) or not value:
         raise ValueError("destination must be a non-empty relative path")
+    if "\\" in value or "\x00" in value or ":" in value:
+        raise ValueError(f"unsafe destination path: {value!r}")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
         raise ValueError(f"unsafe destination path: {value!r}")
@@ -101,8 +103,20 @@ class _AllowlistedRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def download_one(item: dict[str, Any], output_root: Path, timeout: int = 30, rate_limit_bps: int = 0) -> dict[str, Any]:
-    target = output_root / item["destination"]
-    target.parent.mkdir(parents=True, exist_ok=True)
+    root = output_root.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    destination = PurePosixPath(item["destination"])
+    parent = root
+    for component in destination.parts[:-1]:
+        parent = parent / component
+        if parent.exists() and parent.is_symlink():
+            raise ValueError("destination parent must not be a symlink")
+        parent.mkdir(exist_ok=True)
+    target = parent / destination.parts[-1]
+    if target.is_symlink():
+        raise ValueError("destination must not be a symlink")
+    if not target.resolve().is_relative_to(root):
+        raise ValueError("destination resolves outside output directory")
     expected = item.get("sha256")
     if target.exists():
         if expected and _digest(target) == expected:
