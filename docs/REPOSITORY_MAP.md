@@ -18,7 +18,8 @@ EKTA/
 │   ├── INDEPENDENCE_AND_RECOVERY.md
 │   ├── TROUBLESHOOTING.md
 │   ├── AGENT_ONBOARDING.md
-│   ├── QR_FAST_RESPONSE/ # Offline-first QR decoding adapters, signed actions, security and benchmarks (initial runtime slice)\n│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
+│   ├── QR_FAST_RESPONSE/ # Offline-first QR decoding adapters, signed actions, security and benchmarks (initial runtime slice)
+│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   ├── HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/ # Page-reviewed electronics, electrical, robotics and mechatronics source atlas
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
@@ -101,7 +102,21 @@ See [EID index](../encyclopedia/electronics/eid/README.md). EID reuses parent ta
 - MCP reuses Plugin Orchestration and shared policy gates; ICI's local stdio server remains a bounded subsystem implementation. General EKTA-wide RAG runtime and MCP Client/Server/Gateway remain PROPOSED / NOT IMPLEMENTED until code and tests establish them.
 
 
-## PowerBox P30 product package\n\n- `docs/INVENTION_FACTORY/products/powerbox-p30/` — product requirements, mechanical/electrical architecture, preliminary BOM, source register, verification gates and progress ledger.\n- `assets/powerbox-p30/` and `cad/powerbox-p30/` — authored SVG and parametric OpenSCAD concept assets; not released manufacturing drawings.\n- `tools/powerbox_p30/` — asset consistency validator and byte-preserving original-media intake utility.\n\n## AI Systems Engineering Atlas\n\n- `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` — system architecture, component taxonomy, models/inference, multimodal, agents, data/memory, infrastructure, safety, evaluation, provider comparison, implementation guide and roadmap.\n- `docs/AI_SYSTEMS_ENGINEERING_ATLAS/SOURCE_REGISTER.csv` and `system-catalog.json` — source register and machine-readable component/relationship catalog.\n- `schemas/ai-system-component.schema.json` — component catalog contract.\n- `assets/ai-systems-atlas/` — six authored SVG reference diagrams.\n- `tools/validate_ai_system_atlas.py` — schema, relationship, source and SVG consistency validator.\n\n## Additional engineering foundations
+## PowerBox P30 product package
+
+- `docs/INVENTION_FACTORY/products/powerbox-p30/` — product requirements, mechanical/electrical architecture, preliminary BOM, source register, verification gates and progress ledger.
+- `assets/powerbox-p30/` and `cad/powerbox-p30/` — authored SVG and parametric OpenSCAD concept assets; not released manufacturing drawings.
+- `tools/powerbox_p30/` — asset consistency validator and byte-preserving original-media intake utility.
+
+## AI Systems Engineering Atlas
+
+- `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` — system architecture, component taxonomy, models/inference, multimodal, agents, data/memory, infrastructure, safety, evaluation, provider comparison, implementation guide and roadmap.
+- `docs/AI_SYSTEMS_ENGINEERING_ATLAS/SOURCE_REGISTER.csv` and `system-catalog.json` — source register and machine-readable component/relationship catalog.
+- `schemas/ai-system-component.schema.json` — component catalog contract.
+- `assets/ai-systems-atlas/` — six authored SVG reference diagrams.
+- `tools/validate_ai_system_atlas.py` — schema, relationship, source and SVG consistency validator.
+
+## Additional engineering foundations
 
 - `docs/MATHEMATICAL_UNIVERSE/`, `schemas/mathematical-object.schema.json`, `schemas/coordinate-frame.schema.json`, `runtime/ekta_runtime/mathematics.py`: MUA contracts and reference validation.
 - `projects/vel/`, `runtime/ekta_runtime/vel.py`, `schemas/vel-model.schema.json`, `tools/validate_vel.py`: VEL model language and validator.
