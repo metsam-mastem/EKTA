@@ -16,9 +16,9 @@
 | Screenshot 2 observations | 211 | Supplied file order 2; inferred alphabetical position 3 |
 | Screenshot 3 observations | 202 | Supplied file order 3; inferred alphabetical position 2 |
 | Screenshot 4 observations | 247 | Supplied file order 4; inferred alphabetical position 1 |
-| Researched application identities | 5 | Termux, UserLAnd, Acode, OpenCode, F-Droid |
-| Claim-level evidence records | 15 | Official source claims for the five seed apps |
-| Repository resource records | 12 | Official source repos, asset repos, docs/legacy source roles |
+| Researched application identities | 7 | Termux, UserLAnd, Acode, OpenCode, F-Droid, Spck Editor, Pydroid 3 |
+| Claim-level evidence records | 21 | Official source claims for the seven seed apps |
+| Repository resource records | 13 | Official source repos, asset repos, docs/legacy source roles |
 | Hugging Face resources linked to seed apps | 0 | No direct app-to-HF relationship verified in this pass |
 | Binary source files verified in GitHub | 0 | Hash manifest exists; binary upload remains pending |
 
