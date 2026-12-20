@@ -260,3 +260,5 @@ CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin
 - [چک‌لیست ممیزی اکوسیستم محاسباتی](COMPUTER_SCIENCE_ENGINEERING_ATLAS/IMPLEMENTATION_AUDIT_CHECKLIST.md) — ممیزی دانش، ابزارها، پیاده‌سازی، امنیت، عملیات و کیفیت مخزن.
 - [کاتالوگ استخراج قابلیت](COMPUTER_SCIENCE_ENGINEERING_ATLAS/CAPABILITY_EXTRACTION_CATALOG.md) — تبدیل دانش به قابلیت، رابط، ابزار و محصول.
 - [برنامه اصلاح ساختار مخزن](COMPUTER_SCIENCE_ENGINEERING_ATLAS/REPOSITORY_REMEDIATION_PLAN.md) — اقدامات مرحله‌ای و غیرمخرب.
+
+- [نگاشت ۱۷ حوزه CS2023 به Taxonomy اکتا](COMPUTER_SCIENCE_ENGINEERING_ATLAS/CS2023_EKTA_CROSSWALK.md) — نگاشت موقت مبتنی بر شناسه‌های موجود؛ پوشش مفاهیم هنوز ممیزی نشده است.
