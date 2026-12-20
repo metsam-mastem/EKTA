@@ -28,75 +28,22 @@ Adobe Express; Adobe Acrobat; AdBuddy; ActiveCollab; Agent; AFS; Adobe Photoshop
 
 **Review caveat:** these are visible-label transcriptions. Some suffixes are clipped, OCR punctuation may be imperfect, and repeated names represent separate observations until icon/crop/package checks determine whether they are duplicates, variants or different publishers. Do not silently normalize ambiguous Persian labels.
 
-## Known overlap / duplicate candidates
+## Sequence and overlap findings
 
-- Screenshot 2 repeats the R–S region also seen in screenshot 1.
-- Screenshot 3 overlaps the L–M region seen in screenshot 2.
-- Repeated labels such as CodeWords, Dropbox, DeepSeek, Devs.ai, Grok, HTML to APK, Instagram, InSaver, JARYAN MOTION, and several screenshot/long-capture utilities require icon/package-level disambiguation.
-- Similar labels are not necessarily duplicates: different publishers, packages, editions, or shortcuts may exist.
+The supplied file order is 1 → 2 → 3 → 4, but the visible alphabetical progression is most plausibly read as **4 → 3 → 2 → 1**:
+- screen_4: A–C plus Persian/system labels;
+- screen_3: C–L;
+- screen_2: L–R;
+- screen_1: R–Z and numeric tail.
+
+Boundary repetitions around C, L and R require coordinate-level review. Do not treat the initial overlap hypothesis as a confirmed duplicate map.
+
+## Repeated-label candidates
+
+Repeated labels such as CodeWords, Dropbox, DeepSeek, Devs.ai, Grok, HTML to APK, Instagram, InSaver, JARYAN MOTION, AI Chat, AI Hub, Aloha, AnyClaw, ChatGPT, Clipboard, Copilot, and screenshot/long-capture utilities require icon/package-level disambiguation.
+
+Similar labels are not necessarily duplicates: different publishers, packages, editions, or shortcuts may exist. Keep each occurrence in the observation ledger until identity evidence supports a merge.
 
 ## Review note
 
 The candidate strings above are transcription candidates from OCR and visual review. Ellipses indicate clipped labels. A name is not considered resolved until matched to a distinct app identity using package ID and/or authoritative developer/store evidence.
-
-## Screenshot 4 — additional Persian and English label candidates
-
-A second OCR pass was run with Persian and English language models. This materially improves extraction from the upper portion of screenshot 4. The following strings are OCR candidates and require visual/package-level confirmation; OCR direction and mixed-script layout can scramble adjacent labels.
-
-Persian candidates (normalized cautiously):
-- ساعت
-- مدیریت فایل‌ها
-- اسکنر
-- امضای ملت
-- بازار
-- باسلام
-- بله
-- سلامت من
-- بینا
-- ویر پارس (uncertain)
-- نامبر پرونده‌های متریال (uncertain/truncated)
-- پیام‌رسانی
-- پیام‌نگار
-- پیشخوان
-- تارا
-- تایپ هوش مصنوعی (possibly clipped)
-- تبدیل‌کننده عکس (uncertain)
-- تقویت‌کننده صدا
-- تلفن
-- ابزار دانلودها
-- دوربین
-- تنظیمات
-- دولت من
-- دیوار
-- روبوتیک (uncertain)
-- روبیکا
-- سرور موبایل
-- سازمان‌دهنده فایل (clipped)
-- ساعت ستاره (uncertain)
-- فروشگاه
-- صفحه نمایش (clipped)
-- ضبط کننده
-- بارکد
-- کلیپ‌کیبورد
-- فلوریس بورد (uncertain)
-- گالری
-- لنز
-- مانا (uncertain)
-- مخاطبین
-- مرکز نکسوس (uncertain)
-- مبدل برداری
-- مسیریاب هوش مصنوعی (clipped)
-- موسیقی
-- مینی‌بی (uncertain)
-- مرورگر
-- نشان
-- واتساپ
-- همراه بانک ملت
-- همیار هوش مصنوعی
-- همراه بانک
-- هوش مصنوعی آلفا
-- یادداشت‌ها
-
-English candidates also present in screenshot 4 include: Maps; ShareMe; Play Store (OCR may show “Play”); Acode; Accio; Adobe Express; Adobe Acrobat; Adobe Photoshop; Adobe Firefly; ActiveCollab; AnyLLM; AnyClaw; App Organizer; App Builder Studio; ApkForge; API Client - REST; Appwright; AppMint; AppMaker; App Prompter; Arc Search; Aptoide; Appy Pie; Archive Manager; Audio Editor; Astra AI.
-
-**Important:** this OCR pass shows that screenshot 4 is not wholly icon-only. Its upper section contains readable Persian and English labels. The lower portion still needs segmented OCR and visual review. Do not treat any uncertain Persian transcription as an exact app identity.
