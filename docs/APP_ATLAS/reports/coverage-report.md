@@ -10,6 +10,8 @@
 |---|---:|---|
 | Original screenshot assets | 4 | Full-resolution JPEGs extracted from the user ZIP |
 | Candidate observations | 832 | Visible-label candidates; not unique verified applications |
+| Candidate icon slots | 924 | Coordinate-projection candidates; require visual confirmation |
+| Reconciliation difference | 92 | Candidate slots minus label observations; not a certified missing-app count |
 | Screenshot 1 observations | 172 | Supplied file order 1; inferred alphabetical position 4 |
 | Screenshot 2 observations | 211 | Supplied file order 2; inferred alphabetical position 3 |
 | Screenshot 3 observations | 202 | Supplied file order 3; inferred alphabetical position 2 |
@@ -34,7 +36,7 @@
 ## What this report does not claim
 
 - 832 does not mean 832 distinct apps. The ledger intentionally retains repeated labels and ambiguous observations.
-- No exact total icon count has been certified yet.
+- No exact total icon count has been certified yet. The 924-slot projection is an estimate pending visual audit.
 - Not every observation has pixel coordinates or a crop file.
 - Only four application identities have initial technical research.
 - The full set of official docs, APIs, source repositories, SDKs and model resources has not yet been researched.
