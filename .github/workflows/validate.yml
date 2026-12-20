@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           submodules: recursive
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -109,7 +110,8 @@ jobs:
           if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then BASE_SHA="$(git show -s --format=%P "$GITHUB_SHA" | awk '{print $1}')"; fi
           if [[ -z "$BASE_SHA" ]]; then echo "No base revision is available for impact analysis."; exit 1; fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          python tools/engineering_impact.py --base "$BASE_SHA" --head "$GITHUB_SHA" --format json --output build/engineering-impact.json
+          HEAD_SHA="$(git rev-parse HEAD)"
+          python tools/engineering_impact.py --base "$BASE_SHA" --head "$HEAD_SHA" --format json --output build/engineering-impact.json
       - name: Validate chat-independent continuity package
         run: python tools/validate_continuity.py
       - name: Validate ECPS projection contracts

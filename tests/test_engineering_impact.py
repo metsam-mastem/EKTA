@@ -122,7 +122,7 @@ components:
             jsonschema.Draft202012Validator.check_schema(schema)
             jsonschema.validate(report, schema)
 
-    def test_rejects_non_ancestor_base_revision(self):
+    def test_rejects_invalid_base_revision(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             base, head = self.make_repository(root)

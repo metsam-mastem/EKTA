@@ -18,7 +18,7 @@ Estimate the affected EKTA paths and declared capabilities before a change is me
 ## Analysis procedure
 
 1. Resolve base and head to full Git commit SHAs.
-2. Require base to be an ancestor of head.
+2. Resolve both revisions independently; compare their Git trees directly. The analyzer does not claim branch ancestry.
 3. Read the name-status diff, preserving rename source and destination.
 4. Build Capability Genome projections at both revisions.
 5. Build static Python import graphs at both revisions and union their edges, retaining removed dependencies.
@@ -56,7 +56,7 @@ A clean report is not evidence that no impact exists. A zero unmapped count does
 
 ## Acceptance criteria
 
-- Base/head revisions are exact 40-character commits and base is an ancestor of head.
+- Base/head revisions resolve to exact 40-character commits; the report records both immutable revisions.
 - Added, modified, deleted and renamed paths are preserved.
 - Direct and transitive Python import impact is deterministic.
 - Canonical capability and documentation dependencies propagate without creating duplicate registries.

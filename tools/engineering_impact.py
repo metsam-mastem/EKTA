@@ -168,7 +168,6 @@ def analyze_impact(repo_root: Path, base: str, head: str = "HEAD") -> dict[str, 
     try:
         base_revision = _resolve_revision(root, base)
         head_revision = _resolve_revision(root, head)
-        _git(root, "merge-base", "--is-ancestor", base_revision, head_revision)
         changes = _changed_files(root, base_revision, head_revision)
         base_genome = build_genome(root, base_revision)
         head_genome = build_genome(root, head_revision)
