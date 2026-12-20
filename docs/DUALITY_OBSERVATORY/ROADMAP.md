@@ -20,7 +20,7 @@
 - [ ] Resolve remaining science, logic, AI and ethics nodes as canonical records are researched.
 - [ ] Add claim/evidence records with provenance and confidence.
 - [x] Define reproducible geometry/information experiment protocol and JSON schema/template.
-- [ ] Add user-created experiment notes as exportable files; no silent repository writes.
+- [x] Add a deterministic local experiment runner with seeded perturbation, entropy, symmetry and noise metrics plus unit tests.\n- [ ] Add user-created experiment notes as exportable files; no silent repository writes.
 - [ ] Add bilingual Persian/English message presentation and reviewed translations.
 
 ## v0.2 — integration hardening
