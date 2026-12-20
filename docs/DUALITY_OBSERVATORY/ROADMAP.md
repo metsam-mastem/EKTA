@@ -16,10 +16,18 @@
 
 - [x] Add a curated navigation crosswalk to existing EKTA territory, domain, layer and knowledge-type IDs; do not mint concept IDs.
 - [x] Bind the allowed relation vocabulary to the existing predicate registry; tree hierarchy remains navigation, not a semantic edge.
-- [ ] Resolve individual tree claims to existing canonical concept IDs after inspecting encyclopedia records.
+- [x] Add a first-pass concept crosswalk to existing canonical IDs; unresolved branches are explicitly marked and no new IDs are minted.
+- [ ] Resolve remaining science, logic, AI and ethics nodes as canonical records are researched.
 - [ ] Add claim/evidence records with provenance and confidence.
-- [ ] Add user-created experiment notes as exportable files; no silent repository writes.
+- [x] Define reproducible geometry/information experiment protocol and JSON schema/template.
+- [x] Add a deterministic local experiment runner with seeded perturbation, entropy, symmetry and noise metrics plus unit tests.\n- [ ] Add user-created experiment notes as exportable files; no silent repository writes.
 - [ ] Add bilingual Persian/English message presentation and reviewed translations.
+
+## v0.2 — integration hardening
+
+- [x] Align crosswalk node identifiers with the actual canonical tree node IDs.
+- [x] Repair the ethics branch child reference (`applied-ethics`) and regenerate the embedded app data.
+- [ ] Add automated validation that every bound concept ID resolves to exactly one canonical record.
 
 ## v0.3 — interactive experiment lab
 
