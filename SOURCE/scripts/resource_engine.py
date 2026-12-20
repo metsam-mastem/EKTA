@@ -163,9 +163,11 @@ def acquire(manifest, root, selected=None):
         if not is_approved(item):
             results.append({"id": rid, "status": "BLOCKED_REVIEW_REQUIRED"}); continue
         expected = item.get("expected_sha256")
-        if expected and blob(root, expected).is_file() and digest_file(blob(root, expected)) == expected:
-            digest, size = expected, blob(root, expected).stat().st_size
-            status = "CACHED"
+        cached = idx["resources"].get(rid, {})
+        cached_digest = expected or (cached.get("sha256") if cached.get("url") == item["url"] and cached.get("revision") == item.get("revision") else None)
+        cached_path = blob(root, cached_digest) if cached_digest else None
+        if cached_path and cached_path.is_file() and digest_file(cached_path) == cached_digest:
+            digest, size, status = cached_digest, cached_path.stat().st_size, "CACHED"
         else:
             try:
                 digest, size = download(item, root)

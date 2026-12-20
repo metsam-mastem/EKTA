@@ -30,6 +30,9 @@ class ResourceEngineTests(unittest.TestCase):
                 result=acquire(load_manifest(self.manifest(td,[item])),root)
             self.assertEqual(result["counts"]["ACQUIRED"],1)
             self.assertEqual(blob(root,item["expected_sha256"]).read_bytes(),body)
+            with patch("resource_engine.urllib.request.urlopen",side_effect=AssertionError("cache should prevent a second transfer")):
+                second=acquire(load_manifest(self.manifest(td,[item])),root)
+            self.assertEqual(second["counts"]["CACHED"],1)
             self.assertTrue(verify(root)["verified"])
     def test_resume_range(self):
         body=b"abcdef"
