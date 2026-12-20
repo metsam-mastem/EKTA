@@ -25,6 +25,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 ---
 
+## EKTA Duality Observatory
+
+برای آزمایش آموزشی نظم، آشوب، هندسه، ارزش‌ها، دو QR واقعی و درخت دانش تعاملی، به [EKTA Duality Observatory](docs/DUALITY_OBSERVATORY/README.md) و [اجرای محلی](apps/duality-observatory/index.html) مراجعه کنید. این نمونه آفلاین‌محور است؛ دو QR، داده کانونیکال، درخت ناوبری و مقایسه را ارائه می‌کند و مرز میان استعاره، تفسیر و ادعای علمی را صریح نگه می‌دارد.
+
 ## Atlas of Atlases — Registry and Explorer
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
