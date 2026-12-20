@@ -14,8 +14,9 @@
 
 ## v0.2 — evidence and graph integration
 
-- [ ] Assign canonical concept IDs after checking existing encyclopedia records.
-- [ ] Map tree nodes to existing taxonomy IDs and typed graph predicates.
+- [x] Add a curated navigation crosswalk to existing EKTA territory, domain, layer and knowledge-type IDs; do not mint concept IDs.
+- [x] Bind the allowed relation vocabulary to the existing predicate registry; tree hierarchy remains navigation, not a semantic edge.
+- [ ] Resolve individual tree claims to existing canonical concept IDs after inspecting encyclopedia records.
 - [ ] Add claim/evidence records with provenance and confidence.
 - [ ] Add user-created experiment notes as exportable files; no silent repository writes.
 - [ ] Add bilingual Persian/English message presentation and reviewed translations.
