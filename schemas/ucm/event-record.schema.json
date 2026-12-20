@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/ucm/event-record.schema.json",
+  "title": "UCM Temporal Event Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ucm_version",
+    "id",
+    "record_type",
+    "event_type",
+    "temporal",
+    "source_ids",
+    "lifecycle"
+  ],
+  "properties": {
+    "ucm_version": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^urn:ekta:ucm:event:"
+    },
+    "record_type": {
+      "const": "event"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "ingested_at"
+      ],
+      "properties": {
+        "event_time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "ingested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "processed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "system_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "system_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "status",
+        "version"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "active",
+            "superseded",
+            "retracted"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

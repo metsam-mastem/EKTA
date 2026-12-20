@@ -83,7 +83,28 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas contributes business, customer and service-operation concepts to universal knowledge navigation.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000007",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas is intended to be navigated and operated through existing EKTA Studio workbench composition, without creating a parallel workbench.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md",
+        "docs/CONTENT_OPERATIONS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
       "to": "EKTA-ATL-000001",
       "type": "USES_TAXONOMY",
       "status": "DOCUMENTED",
@@ -94,7 +115,7 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000011",
       "to": "EKTA-ATL-000003",
       "type": "COMPLEMENTS",
       "status": "DOCUMENTED",
@@ -104,7 +125,7 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000011",
       "to": "EKTA-ATL-000005",
       "type": "COMPLEMENTS",
       "status": "DOCUMENTED",
@@ -114,7 +135,7 @@
       ]
     },
     {
-      "from": "EKTA-ATL-000009",
+      "from": "EKTA-ATL-000011",
       "to": "EKTA-ATL-000007",
       "type": "COMPLEMENTS",
       "status": "DOCUMENTED",

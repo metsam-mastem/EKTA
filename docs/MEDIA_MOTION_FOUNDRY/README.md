@@ -84,3 +84,8 @@ Tests: `python -m unittest tests.test_media_foundry -v`. Real media render in CI
 ## Local model acquisition
 
 The governed model catalog, hardware profiler, model checksum tooling and offline acquisition procedure are maintained by [EKTA AI Foundry](../AI_FOUNDRY/README.md). Media model weights remain separate from this source repository and must pass the Foundry's license, revision, hardware and checksum gates.
+
+
+## Guided creation and inclusive access
+
+[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/VERTICAL_SLICE.md) defines a beginner-accessible intake, planning, preview and revision path over this Foundry. This Foundry remains authoritative for media project manifests, asset provenance, validation and rendering; UCAP does not replace those engines or claim that AI generation is already implemented.

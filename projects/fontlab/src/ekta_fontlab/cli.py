@@ -11,6 +11,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from .acquisition import acquire_github_source
+from .bundle import create_offline_bundle
+from .engines import build_with_fontmake, run_fontbakery, run_fontforge
+from .rendering import rasterize_text
+from .shaping import shape_text
+from .server import serve
+from .text_audit import audit_text
+
 FONT_EXTENSIONS = {".ttf", ".otf", ".woff", ".woff2", ".ttc", ".otc"}
 LICENSE_STATES = {"UNREVIEWED", "VERIFIED_OPEN", "RESTRICTED", "PROPRIETARY", "UNKNOWN", "CONFLICT"}
 SCHEMA = """
@@ -179,12 +187,20 @@ def validate_source_manifest(path: Path) -> dict[str, Any]:
         state = source.get("license_state")
         if not isinstance(state, str) or state not in LICENSE_STATES:
             errors.append(f"{prefix}.license_state is invalid")
-        if not source.get("pinned_revision"):
+        revision = source.get("pinned_revision")
+        if not revision:
             warnings.append(f"{sid or prefix}: no immutable revision pinned")
+        elif not isinstance(revision, str) or len(revision) != 40 or any(ch not in "0123456789abcdef" for ch in revision):
+            errors.append(f"{sid or prefix}: pinned_revision must be a full lowercase 40-character commit SHA")
+        evidence = source.get("license_evidence")
+        if state == "VERIFIED_OPEN":
+            parsed_evidence = urlparse(evidence) if isinstance(evidence, str) else None
+            if not parsed_evidence or parsed_evidence.scheme != "https" or not parsed_evidence.netloc:
+                errors.append(f"{sid or prefix}: verified-open requires an HTTPS license_evidence URL")
+        elif evidence is not None and not isinstance(evidence, str):
+            errors.append(f"{sid or prefix}: license_evidence must be a string or null")
         if state != "VERIFIED_OPEN":
             warnings.append(f"{sid or prefix}: license is not verified open")
-        if state == "VERIFIED_OPEN" and not source.get("license_evidence"):
-            errors.append(f"{sid or prefix}: verified-open requires license_evidence")
     return {
         "valid": not errors, "source_count": len(sources),
         "pinned_count": sum(bool(s.get("pinned_revision")) for s in sources if isinstance(s, dict)),
@@ -204,10 +220,50 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--output", type=Path)
     scan.add_argument("--db", type=Path)
     scan.add_argument("--max-file-mb", type=int, default=128)
+    build = sub.add_parser("build", help="Build a UFO or Designspace source with fontmake")
+    build.add_argument("source", type=Path)
+    build.add_argument("--output-dir", type=Path, required=True)
+    build.add_argument("--format", choices=("ttf", "otf", "variable"), default="ttf")
+    build.add_argument("--timeout", type=int, default=600)
+    qa = sub.add_parser("qa", help="Run FontBakery checks on a local font")
+    qa.add_argument("font", type=Path)
+    qa.add_argument("--profile", choices=("universal", "googlefonts"), default="universal")
+    qa.add_argument("--timeout", type=int, default=300)
+    forge = sub.add_parser("fontforge", help="Convert a font using FontForge")
+    forge.add_argument("source", type=Path)
+    forge.add_argument("output", type=Path)
+    forge.add_argument("--timeout", type=int, default=300)
     sources = sub.add_parser("sources", help="Validate source and license registry")
     sources_sub = sources.add_subparsers(dest="sources_command", required=True)
     validate = sources_sub.add_parser("validate")
     validate.add_argument("manifest", nargs="?", type=Path, default=Path("sources.lock.json"))
+    fetch = sources_sub.add_parser("fetch", help="Download a pinned GitHub source archive with required SHA-256")
+    fetch.add_argument("repository")
+    fetch.add_argument("revision")
+    fetch.add_argument("--sha256", required=True)
+    fetch.add_argument("--destination", type=Path, required=True)
+    fetch.add_argument("--timeout", type=int, default=60)
+    shape = sub.add_parser("shape", help="Shape text with HarfBuzz")
+    shape.add_argument("font", type=Path)
+    shape.add_argument("text")
+    shape.add_argument("--direction", choices=("ltr", "rtl", "ttb", "btt"))
+    shape.add_argument("--script")
+    shape.add_argument("--language")
+    render = sub.add_parser("render", help="Rasterize text with FreeType")
+    render.add_argument("font", type=Path)
+    render.add_argument("text")
+    render.add_argument("--pixel-size", type=int, default=32)
+    web = sub.add_parser("serve", help="Start loopback-only local workbench")
+    web.add_argument("root", type=Path)
+    web.add_argument("--host", default="127.0.0.1")
+    web.add_argument("--port", type=int, default=8765)
+    bundle = sub.add_parser("bundle", help="Build a portable offline wheel bundle")
+    bundle.add_argument("--project-dir", type=Path, default=Path.cwd())
+    bundle.add_argument("--output", type=Path, required=True)
+    bundle.add_argument("--timeout", type=int, default=1800)
+    audit = sub.add_parser("text-audit", help="Inspect Unicode, script hints and bidi classes")
+    audit.add_argument("text")
+    audit.add_argument("--output", type=Path)
     return parser
 
 
@@ -225,6 +281,82 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "init-db":
         initialize_database(args.database)
         print(f"Database initialized: {args.database}")
+        return 0
+    if args.command == "build":
+        try:
+            result = build_with_fontmake(args.source, args.output_dir, args.format, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
+    if args.command == "fontforge":
+        try:
+            result = run_fontforge(args.source, args.output, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
+    if args.command == "qa":
+        try:
+            result = run_fontbakery(args.font, args.profile, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["success"] else 2
+    if args.command == "text-audit":
+        try:
+            result = audit_text(args.text)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        rendered = json.dumps(result, ensure_ascii=False, indent=2)
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered + "\\n", encoding="utf-8")
+        else:
+            print(rendered)
+        return 0
+    if args.command == "bundle":
+        try:
+            result = create_offline_bundle(args.project_dir, args.output, args.timeout)
+        except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "serve":
+        try:
+            serve(args.root, args.host, args.port)
+        except (OSError, ValueError) as exc:
+            print(f"server error: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if args.command == "shape":
+        try:
+            result = shape_text(args.font, args.text, direction=args.direction, script=args.script, language=args.language)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "render":
+        try:
+            result = rasterize_text(args.font, args.text, pixel_size=args.pixel_size)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == "sources" and args.sources_command == "fetch":
+        try:
+            result = acquire_github_source(args.repository, args.revision, args.sha256, args.destination, args.timeout)
+        except (OSError, ValueError) as exc:
+            print(json.dumps({"success":False,"error":str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     if args.command == "sources":
         try:

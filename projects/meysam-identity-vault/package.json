@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node tests/check.mjs"
+    "check": "node tests/check.mjs && node engine/identity/claims.test.mjs"
   },
   "engines": {
     "node": ">=20"

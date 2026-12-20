@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/qr-action-envelope.schema.json",
+  "title": "EKTA Signed QR Action Envelope",
+  "description": "Version 1 local action envelope. Signature is HMAC-SHA256 over canonical JSON with the signature property omitted.",
+  "type": "object",
+  "required": ["version", "action_id", "issued_at", "expires_at", "nonce", "payload", "key_id", "signature"],
+  "properties": {
+    "version": {"const": 1},
+    "action_id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"},
+    "issued_at": {"type": "integer", "minimum": 0},
+    "expires_at": {"type": "integer", "minimum": 0},
+    "nonce": {"type": "string", "minLength": 16, "maxLength": 128},
+    "payload": {"type": "object"},
+    "key_id": {"type": "string", "minLength": 1},
+    "signature": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}

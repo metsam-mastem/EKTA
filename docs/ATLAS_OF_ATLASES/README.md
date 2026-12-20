@@ -81,7 +81,7 @@ An atlas can have separate maturity values for content, software/runtime, data, 
 
 ## Registered atlas: ASEA
 
-The [Applied Systems Engineering Atlas](../APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) is registered as EKTA-ATL-000009. It owns applied system-case modeling, architecture selection, lifecycle and evidence-oriented composition methods. It references rather than duplicates specialist-domain content.
+The [Applied Systems Engineering Atlas](../APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) is registered as EKTA-ATL-000011. It owns applied system-case modeling, architecture selection, lifecycle and evidence-oriented composition methods. It references rather than duplicates specialist-domain content.
 
 ## How to add an atlas
 

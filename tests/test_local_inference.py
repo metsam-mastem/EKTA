@@ -167,6 +167,33 @@ class LocalInferenceTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["content"], "سلام از مدل محلی")
 
+    def test_platform_chat_route_uses_provider_neutral_gateway(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
+        client = TestClient(app, client=("127.0.0.1", 12345))
+        response = client.post("/api/v1/ai/platform/chat", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "messages": [{"role": "user", "content": "سلام"}],
+            "temperature": 0.2,
+            "max_tokens": 64,
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["routing"], "model_gateway")
+        self.assertEqual(response.json()["locality"], "local_only")
+        self.assertEqual(response.json()["content"], "سلام از مدل محلی")
+
+    def test_platform_chat_route_is_loopback_only(self):
+        app = FastAPI()
+        app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
+        remote = TestClient(app, client=("10.0.0.5", 12345))
+        response = remote.post("/api/v1/ai/platform/chat", json={
+            "provider_id": "ollama",
+            "model": "qwen3:4b",
+            "messages": [{"role": "user", "content": "hello"}],
+        })
+        self.assertEqual(response.status_code, 403)
+
     def test_api_rejects_extra_fields_and_unknown_provider(self):
         app = FastAPI()
         app.include_router(create_inference_router(LocalInferenceGateway({"ollama": self.base_url})))
