@@ -194,3 +194,8 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 - [Materials, Tools and Workshop Atlas](MATERIALS_TOOLS_AND_WORKSHOP_ATLAS.md) — material families, equipment, workshop zoning, capability and traceability.
 - [Creative Systems Patterns](CREATIVE_SYSTEMS_PATTERNS.md) — rule-based, generative, feedback, agent-based, networked, participatory, data-driven and responsive systems.
 - [Arts Learning and Curriculum Architecture](ARTS_LEARNING_AND_CURRICULUM_ARCHITECTURE.md) — learning dimensions, curriculum layers, assessment and accessibility.
+
+
+## Accessible creative production
+
+[UCAP](../UNIVERSAL_AI_ACCESSIBILITY/README.md) composes creative knowledge and production engines into guided, conversational and visual creation paths. CAEA remains the authority for creative knowledge, methods and learning content.
