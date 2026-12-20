@@ -5,6 +5,9 @@ on:
       - "resources/design/**"
       - "tools/design_resources.py"
       - "tools/validate_design_manifest.py"
+      - "tools/render_style_gallery.py"
+      - "tools/contextual_style_resolver.py"
+      - "tests/**"
       - ".github/workflows/design-vault-validate.yml"
   pull_request:
     paths:
@@ -28,5 +31,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_contextual_style*.py"
       - name: Generate example style profile
         run: python tools/contextual_style_resolver.py --output build/style-profile.json
+      - name: Render eight-style gallery
+        run: python tools/render_style_gallery.py --output build/style-gallery/index.html
       - name: Preview eligible downloads
         run: python tools/design_resources.py --dry-run
