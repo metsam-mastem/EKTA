@@ -1,5 +1,4 @@
 {
-  "$schema": "../../schemas/duality-experiment.schema.json",
   "protocol_version": "0.1.0",
   "status": "PROPOSED",
   "source_revision": "1f098c98790be66dd89ab1a647d2a510e18bf03c",
