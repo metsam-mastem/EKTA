@@ -198,3 +198,10 @@ This v0.3 package establishes domain architecture, engineering methods, science/
 ## Antenna Art & Electromagnetic Sculpture
 
 - [Antenna Art & Electromagnetic Sculpture](ANTENNA_ART_AND_ELECTROMAGNETIC_SCULPTURE.md) — antenna geometry as artistic form, RF requirements, reclaimed materials, interactive signal visualization, prototype classes, verification and safety boundaries.
+
+## Wire Art and Schematic Modeling
+
+- [WASM — Wire Art & Schematic Modeling](WASM/README.md) — wire as visual, geometric, schematic and fabrication medium; material, path-planning and artifact-package architecture.
+- [WASM design methods](WASM/DESIGN_METHODS.md) — geometry primitives, visual-to-path translation, material calibration and validation rules.
+- [WASM materials, fabrication and safety](WASM/MATERIALS_FABRICATION_SAFETY.md) — recovered transformer wire, forming, joining, electrical boundaries and inspection.
+- [WIRE-SCHEMATIC-001](WASM/WIRE_SCHEMATIC_001.md) — electromagnetic-field study panel prototype specification.

@@ -22,7 +22,7 @@ ID_RE = re.compile(r"\bEKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?\b"
 ID_FULL_RE = re.compile(r"^EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?$")
 DEFINITION_LABEL_RE = re.compile(
     r"^\s*\*{0,2}(?:(?:Document|Record|Specification|Workflow|Workstream|Project|Decision|"
-    r"Architecture|Evidence|Test|Case|Contract|Work\s+package|Audit|Archive|"
+    r"Architecture|Evidence|Test|Case|Contract|Work\s+package|Audit|Archive|Artifact|"
     r"Procedure|Continuity|Protocol|Research(?:\s+record)?|Model)(?:\s+ID)?|ID):?"
     r"\*{0,2}\s*:?\s*(EKTA-(?:[A-Z0-9]+-)*[A-Z0-9]+-\d{3,6}(?:-\d{2}-\d{2})?)"
 )
@@ -65,7 +65,7 @@ def _walk_structured(
             if key_text == "atlas_id" and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 # Catalogs may refer to an atlas declared by the canonical AoA registry.
                 registrations.add(child)
-            elif key_text in {"id", "manifest_id", "map_id", "model_id", "catalog_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
+            elif key_text in {"id", "manifest_id", "map_id", "model_id", "catalog_id", "artifact_id"} and isinstance(child, str) and ID_FULL_RE.fullmatch(child):
                 if "EXAMPLE" in child:
                     registrations.add(child)
                 else:
