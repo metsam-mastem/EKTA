@@ -193,3 +193,17 @@ agents:
     approval_gates: [worker_job_authorization, adapter_capability_check, physical_hardware_action, firmware_flash, device_control, canonical_write]
     max_steps: 30
     timeout_seconds: 600
+  - agent_id: "ekta.omnimind"
+    version: "0.2.0"
+    name: "EKTA OMNIMIND — Universal Software Intelligence"
+    role: "universal_software_intelligence"
+    status: "registered"
+    purpose: "Discover, evaluate, acquire, understand, install, compose, regenerate, package, verify, repair and deliver software through existing EKTA resource, memory, knowledge, agent and execution authorities; preserve provenance and abstain when evidence or authorization is insufficient."
+    autonomy_mode: "plan_only"
+    capabilities: [DISCOVER, INSPECT, VIEW, IMPORT, EXPORT, TEST]
+    plugin_dependencies: ["ekta.knowledge.core"]
+    input_contract: "schemas/agent-task.schema.json"
+    output_contract: "schemas/agent-task.schema.json"
+    approval_gates: [external_network_access, artifact_acquisition, software_installation, dependency_installation, sandbox_execution, privileged_execution, canonical_memory_write, publication]
+    max_steps: 60
+    timeout_seconds: 1800
