@@ -31,7 +31,7 @@ def safe_tag(filename,digest):
     stem=re.sub(r"[^a-z0-9._-]+","-",Path(filename).stem.lower()).strip(".-_")[:48] or "archive"
     return f"archive-{stem}-{digest[:12]}"
 def publish(source,repository=DEFAULT_REPOSITORY,tag=None,title=None,notes=None,target=None,dry_run=False):
-    source=Path(source).expanduser().resolve(); details=inspect_file(source)
+    source=Path(source).expanduser(); details=inspect_file(source); source=source.resolve()
     tag=tag or safe_tag(source.name,details["sha256"])
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}",tag): raise PublishError("invalid release tag")
     manifest={"schema_version":"1.0.0","record_type":"ekta.release-asset","repository":repository,"release_tag":tag,"asset":details,
