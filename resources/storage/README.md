@@ -29,11 +29,11 @@ Release tag format: resources-run-<workflow-run-id>.
 
 ## Recovery of the current acquisition
 
-The first acquisition run (`50685076443`) remains recorded as historical evidence. The latest successful acquisition run is `50707119898`; its Actions artifact (`17398791742`) was converted into a published Release:
+The first acquisition run (`50685076443`) remains recorded as historical evidence. The latest successful acquisition run is `50707616536`; its Actions artifact (`17398791742`) was converted into a published Release:
 
-- [EKTA Resource Bundle — Run 50707119898](https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898)
-- ZIP asset: `ekta-resource-launch-50707119898.zip` (95,189,120 bytes)
-- Package SHA-256: `3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1`
+- [EKTA Resource Bundle — Run 50707616536](https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707616536)
+- ZIP asset: `ekta-resource-launch-50707616536.zip` (95,189,118 bytes)
+- Package SHA-256: `0858013a3d6ba4507464ad9cde83dd69b626ff6b30c1b36f38038651f2fe01aa`
 - Supporting assets: `resource-release-manifest.json` and `SHA256SUMS.txt`
 
 The source workflow publishes directly, so future successful acquisitions do not depend on cross-workflow event delivery. The `workflow_run` trigger remains an additional idempotent path; the recovery workflow refuses to overwrite an existing release tag.
