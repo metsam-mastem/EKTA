@@ -30,7 +30,7 @@ The official platform documentation describes Apps, Flows, Agents, Skills, Knowl
 7. Provider-specific output must be normalized into EKTA contracts with provenance.
 
 ## Related EKTA systems
-- [AI Systems Engineering Atlas](../AI_SYSTEMS_ENGINEERING_ATLAS/README.md)
+- [AI Systems Engineering Atlas](../APP_ATLAS/AI_SYSTEMS_REFERENCE/README.md)
 - [Universal Workbench Integration Architecture](../UNIVERSAL_WORKBENCH/README.md)
 - [Knowledge Intelligence](../KNOWLEDGE_INTELLIGENCE/README.md)
 - [Plugin Orchestration](../PLUGIN_ORCHESTRATION/README.md)
