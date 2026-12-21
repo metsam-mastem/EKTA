@@ -109,3 +109,4 @@ Every feature, price, offline claim, API claim, license statement and repository
 - [Repository resource schema](../../schemas/app-atlas-repository-resource.schema.json)
 - [Icon slot schema](../../schemas/app-atlas-icon-slot.schema.json)
 - [Coverage and QA snapshot](reports/coverage-report.md)
+- [Mobile AI application ecosystem audit](MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
