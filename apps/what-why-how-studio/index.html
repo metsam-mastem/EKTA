@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="EKTA What-Why-How Studio — a local-first engineering case workspace">
+<title>EKTA · چیستی، چرایی و چگونگی</title>
+<style>
+:root {
+  color-scheme: dark light;
+  --bg: #101311;
+  --panel: #191f1b;
+  --panel-raised: #202923;
+  --line: #354137;
+  --text: #edf3ed;
+  --muted: #a0aea2;
+  --primary: #bd6257;
+  --primary-soft: #39221f;
+  --secondary: #a8c58f;
+  --good: #8bd5a5;
+  --warn: #e5c27b;
+  --bad: #ed9189;
+  font: 15px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 82% 0%, #29372d 0, transparent 43%), var(--bg); color: var(--text); }
+button, input, textarea, select { font: inherit; }
+button, input, textarea, select { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+button { cursor: pointer; }
+button:hover, input:focus, textarea:focus, select:focus { border-color: var(--secondary); outline: none; }
+button:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+button.ghost { background: transparent; }
+button.danger { color: var(--bad); }
+header { border-bottom: 1px solid var(--line); padding: 22px max(16px, calc((100vw - 1240px) / 2)); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand small, .eyebrow { color: var(--secondary); letter-spacing: .12em; font-size: 11px; }
+h1 { margin: 2px 0; font-size: clamp(24px, 4vw, 38px); line-height: 1.3; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+h3 { font-size: 16px; margin: 0 0 5px; }
+p { color: var(--muted); margin: 5px 0; }
+.header-actions, .toolbar, .tabs, .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.status { border: 1px solid var(--line); border-radius: 99px; padding: 5px 10px; color: var(--good); font-size: 12px; }
+main { max-width: 1240px; margin: auto; padding: 20px 16px 55px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr); gap: 14px; align-items: stretch; }
+.panel, .stat, .stage-card { background: linear-gradient(145deg, var(--panel), #151b16); border: 1px solid var(--line); border-radius: 14px; padding: 15px; min-width: 0; }
+.intro .panel:first-child { border-right: 3px solid var(--primary); }
+.principle { background: var(--panel-raised); border-radius: 10px; padding: 12px; color: var(--text); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 14px 0; }
+.stat b { display: block; font-size: 22px; }
+.stat span, .muted, .hint { color: var(--muted); font-size: 12px; }
+.tabs { margin: 18px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+.tab[aria-selected="true"] { border-color: var(--primary); background: var(--primary-soft); color: #ffd9d3; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .7fr); gap: 14px; align-items: start; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 13px; color: var(--secondary); font-weight: 650; }
+textarea { min-height: 92px; resize: vertical; width: 100%; }
+input { width: 100%; }
+.help { border-right: 2px solid var(--secondary); padding: 9px 11px; background: var(--panel-raised); border-radius: 7px; margin: 10px 0; font-size: 13px; color: var(--muted); }
+.checklist { display: grid; gap: 8px; margin-top: 10px; }
+.check { display: flex; gap: 8px; align-items: flex-start; border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 13px; }
+.check input { width: auto; margin-top: 6px; accent-color: var(--secondary); }
+.stage-list { display: grid; gap: 8px; }
+.stage-link { display: flex; justify-content: space-between; gap: 8px; text-align: right; width: 100%; }
+.stage-link.active { border-color: var(--secondary); color: var(--secondary); }
+.stage-link small { color: var(--muted); }
+.progress { height: 7px; background: #0c100d; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+.progress > span { display: block; height: 100%; background: var(--secondary); width: 0; transition: width .2s; }
+.actions { margin-top: 14px; }
+.case-title { font-size: 19px; font-weight: 750; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--secondary); }
+.hidden { display: none !important; }
+footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+@media (max-width: 820px) { .intro, .workspace { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } header { align-items: flex-start; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <small>EKTA · ENGINEERING THINKING WORKSPACE</small>
+    <h1>چیستی، چرایی و چگونگی</h1>
+    <p>از یک ایده خام تا یک پرونده مهندسی قابل بررسی و تحویل</p>
+  </div>
+  <div class="header-actions">
+    <span class="status" id="saveStatus" aria-live="polite">ذخیره محلی فعال</span>
+    <button id="newCase" class="ghost">پرونده تازه</button>
+    <button id="exportCase">خروجی JSON</button>
+    <button id="importButton">ورود JSON</button>
+    <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+<main>
+<section class="intro">
+  <div class="panel">
+    <div class="eyebrow">THE ENGINEERING QUESTION LOOP</div>
+    <div class="case-title" id="caseTitle">پرونده نمونه: سامانه اطلس مهندسی</div>
+    <p>این محیط یک روش ساخت‌یافته برای روشن‌کردن مسئله، سنجش ضرورت، طراحی سازوکار و تعریف شواهد پذیرش فراهم می‌کند.</p>
+    <div class="principle">اصل راهنما: «تعریف» را با «دلیل»، «راهکار پیشنهادی» را با «قابلیت پیاده‌سازی» و «ادعا» را با «شواهد آزموده‌شده» اشتباه نگیریم.</div>
+  </div>
+  <div class="panel">
+    <h2>وضعیت پرونده</h2>
+    <div class="progress"><span id="overallProgress"></span></div>
+    <div class="muted" id="progressLabel">۰ از ۲۰ فیلد تکمیل شده</div>
+    <div class="actions">
+      <button id="copyPrompt" class="ghost">ساخت پرسش‌نامه مرور</button>
+      <button id="resetDemo" class="ghost danger">بازنشانی نمونه</button>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><b id="completedCount">0</b><span>فیلدهای تکمیل‌شده</span></div>
+  <div class="stat"><b id="stageCount">0/5</b><span>مرحله‌های دارای محتوا</span></div>
+  <div class="stat"><b id="riskCount">0</b><span>ریسک/محدودیت ثبت‌شده</span></div>
+  <div class="stat"><b id="caseStatus">DRAFT</b><span>وضعیت پرونده</span></div>
+</section>
+<nav class="tabs" role="tablist" aria-label="مراحل پرونده">
+  <button class="tab" data-stage="what" aria-selected="true">01 · چیستی</button>
+  <button class="tab" data-stage="why" aria-selected="false">02 · چرایی</button>
+  <button class="tab" data-stage="how" aria-selected="false">03 · چگونگی</button>
+  <button class="tab" data-stage="proof" aria-selected="false">04 · اثبات</button>
+  <button class="tab" data-stage="delivery" aria-selected="false">05 · تحویل</button>
+</nav>
+<div class="workspace">
+  <section class="panel">
+    <div class="eyebrow" id="stageEyebrow">01 / DEFINE THE THING</div>
+    <h2 id="stageTitle">چیستی — دقیقاً درباره چه چیزی صحبت می‌کنیم؟</h2>
+    <p id="stageDescription">هویت، مسئله، مرزها و موجودیت مورد بررسی را روشن کن.</p>
+    <div class="help" id="stageHelp">تعریف باید به‌اندازه‌ای دقیق باشد که دو نفر مستقل، موضوع تقریباً یکسانی را از آن برداشت کنند.</div>
+    <div class="form-grid" id="stageFields"></div>
+    <div class="actions">
+      <button id="prevStage" class="ghost">مرحله قبل</button>
+      <button id="nextStage" class="primary">مرحله بعد</button>
+    </div>
+  </section>
+  <aside class="panel">
+    <h2>نقشه مسیر</h2>
+    <p>هر مرحله خروجی مشخصی دارد؛ ناقص‌بودن یک مرحله پنهان نمی‌شود.</p>
+    <div class="stage-list" id="stageList"></div>
+    <div class="help"><b>راهنمای وضعیت:</b><br>پیش‌نویس ≠ تأییدشده. تکمیل فیلدها فقط نشانه پوشش اولیه است، نه اثبات صحت.</div>
+    <h3>کنترل‌های پرونده</h3>
+    <div class="field" style="margin-top:8px">
+      <label for="statusSelect">وضعیت چرخه عمر</label>
+      <select id="statusSelect">
+        <option value="DRAFT">DRAFT · پیش‌نویس</option>
+        <option value="IN_REVIEW">IN_REVIEW · در بازبینی</option>
+        <option value="ACCEPTED">ACCEPTED · پذیرفته‌شده</option>
+        <option value="REJECTED">REJECTED · ردشده</option>
+        <option value="ARCHIVED">ARCHIVED · بایگانی</option>
+      </select>
+    </div>
+    <div class="actions"><button id="validateCase">اعتبارسنجی پرونده</button></div>
+    <p id="validationResult" class="hint" aria-live="polite">هنوز اعتبارسنجی اجرا نشده است.</p>
+  </aside>
+</div>
+<footer>
+  EKTA · What-Why-How Studio v0.1.0 · Local-first · No analytics · No external dependencies.
+  <br>پیش‌نویس‌ها در حافظه محلی همین مرورگر ذخیره می‌شوند. این نسخه به فایل‌های canonical یا GitHub چیزی نمی‌نویسد.
+</footer>
+</main>
+<script>
+"use strict";
+const STORAGE_KEY = "ekta.what-why-how-studio.v1";
+const stages = [
+  { id:"what", code:"01 / DEFINE THE THING", title:"چیستی — دقیقاً درباره چه چیزی صحبت می‌کنیم؟", description:"هویت، مسئله، مرزها و موجودیت مورد بررسی را روشن کن.", help:"تعریف باید به‌اندازه‌ای دقیق باشد که دو نفر مستقل، موضوع تقریباً یکسانی را از آن برداشت کنند.", fields:[
+    ["definition","تعریف فشرده","در یک یا دو جمله بگو این چیز چیست."],
+    ["problem","مسئله یا نیاز","چه وضعیت مشخصی را بررسی می‌کنیم؟"],
+    ["not_definition","چه چیزی نیست؟","مرزهای منفی و موارد خارج از دامنه را بنویس."],
+    ["users","ذی‌نفعان و کاربران","چه کسانی با آن درگیرند یا از آن اثر می‌پذیرند؟"],
+    ["inputs_outputs","ورودی‌ها و خروجی‌ها","چه چیزی دریافت می‌کند و چه چیزی تولید می‌کند؟"]
+  ]},
+  { id:"why", code:"02 / JUSTIFY THE NEED", title:"چرایی — چرا باید وجود داشته باشد؟", description:"ضرورت، ارزش، گزینه‌های جایگزین و هزینه‌های انتخاب را آشکار کن.", help:"«جالب است» یا «می‌توان ساخت» دلیل کافی نیست. مسئله واقعی، پیامد عدم اقدام و شواهد تقاضا را ثبت کن.", fields:[
+    ["need","ضرورت واقعی","اگر این راهکار وجود نداشته باشد چه مشکل مهمی باقی می‌ماند؟"],
+    ["value","ارزش و پیامد مطلوب","چه چیزی برای چه کسی بهتر می‌شود و چگونه سنجیده می‌شود؟"],
+    ["alternatives","جایگزین‌ها","چه راهکارهای ساده‌تر یا موجودی مسئله را حل می‌کنند؟"],
+    ["costs","هزینه‌ها و بده‌بستان‌ها","هزینه ساخت، نگهداری، پیچیدگی و فرصت ازدست‌رفته چیست؟"],
+    ["assumptions","فرض‌ها و ریسک‌ها","کدام فرض‌ها هنوز اثبات نشده‌اند؟"]
+  ]},
+  { id:"how", code:"03 / DESIGN THE MECHANISM", title:"چگونگی — چگونه کار خواهد کرد؟", description:"معماری، اجزا، جریان داده، وابستگی‌ها و رفتار شکست را طراحی کن.", help:"به‌جای فهرست فناوری‌ها، مسیر علت و معلولی را شرح بده: ورودی ← پردازش ← تصمیم ← خروجی.", fields:[
+    ["architecture","معماری کلان","لایه‌ها، مرزها و مسئولیت هر بخش چیست؟"],
+    ["components","اجزا و مسئولیت‌ها","هر جزء چه کاری انجام می‌دهد و مالک آن کدام زیرسامانه است؟"],
+    ["flow","جریان کار و داده","گام‌های اصلی از شروع تا خروجی چیست؟"],
+    ["dependencies","وابستگی‌ها و پیش‌نیازها","چه منابع، داده، مهارت، سخت‌افزار یا سرویس‌هایی لازم است؟"],
+    ["failure_modes","حالت‌های شکست و بازیابی","چه چیزی ممکن است خراب شود و رفتار امن/بازیابی چیست؟"]
+  ]},
+  { id:"proof", code:"04 / VERIFY THE CLAIMS", title:"اثبات — از کجا می‌فهمیم درست کار می‌کند؟", description:"ادعاها را به معیار پذیرش، آزمون و شواهد قابل بازبینی وصل کن.", help:"وضعیت NOT_RUN را صادقانه نگه دار. وجود کد یا سند به‌تنهایی اثبات عملکرد نیست.", fields:[
+    ["claims","ادعاهای قابل بررسی","چه ادعاهایی درباره کارایی، صحت یا ارزش مطرح می‌شود؟"],
+    ["acceptance_criteria","معیارهای پذیرش","برای قبول یا رد هر ادعا چه معیار کمی/کیفی داریم؟"],
+    ["tests","آزمون‌ها و روش سنجش","چه آزمونی، در چه محیطی و با چه ورودی‌ای اجرا می‌شود؟"],
+    ["evidence","شواهد موجود","لینک، شناسه، گزارش، نتیجه اجرا یا مرجع هر شاهد چیست؟"],
+    ["limitations","محدودیت‌ها و عدم قطعیت","چه چیزی هنوز بررسی نشده یا نتیجه را محدود می‌کند؟"]
+  ]},
+  { id:"delivery", code:"05 / PACKAGE THE OUTCOME", title:"تحویل — چه چیزی واقعاً تحویل می‌دهیم؟", description:"آرتیفکت‌ها، نسخه، مسئولیت، نصب، نگهداری و پذیرش را مشخص کن.", help:"تحویل با «ساخته شد» یکی نیست. خروجی باید قابل دریافت، راه‌اندازی، بررسی و نگهداری باشد.", fields:[
+    ["artifacts","اقلام تحویلی","کد، مستندات، بسته، داده، مدل، گزارش یا سخت‌افزار دقیقاً چیست؟"],
+    ["owner","مالک و مسئول نگهداری","چه کسی مسئول محصول، عملیات و پاسخ به خطاست؟"],
+    ["milestone","نسخه و نقطه تحویل","نسخه، تاریخ یا نقطه کنترل بعدی چیست؟"],
+    ["handover","راهنمای راه‌اندازی و استفاده","کاربر چگونه نصب، اجرا، پشتیبان‌گیری و بازیابی می‌کند؟"],
+    ["maintenance","نگهداری و چرخه عمر","به‌روزرسانی، سازگاری، امنیت و بازنشستگی چگونه مدیریت می‌شود؟"]
+  ]}
+];
+const demo = {
+  case_id:"wwh-demo-001", title:"سامانه اطلس مهندسی EKTA", version:"0.1.0",
+  status:"DRAFT", created_at:"2026-12-21", updated_at:"2026-12-21",
+  what:{
+    definition:"یک محیط مهندسی محلی‌محور برای کشف، پیونددهی و تبدیل دانش مهندسی به تصمیم، اجرا و شواهد.",
+    problem:"دانش، سورس، مستندات و ابزارها پراکنده‌اند و مسیر تبدیل یافته به خروجی قابل سنجش روشن نیست.",
+    not_definition:"جایگزین Git، جایگزین همه ابزارهای تخصصی یا تضمین‌کننده فهم کامل و خودکار همه فایل‌ها نیست.",
+    users:"پژوهشگر، مهندس نرم‌افزار و سخت‌افزار، معمار سیستم، توسعه‌دهنده و عامل‌های کمکی.",
+    inputs_outputs:"ورودی: مخزن، اسناد، کد و شواهد. خروجی: نقشه دانش، تصمیم ثبت‌شده، گردش‌کار، آزمون و بسته تحویل."
+  },
+  why:{
+    need:"برای کاهش گسست میان پژوهش، معماری، پیاده‌سازی و تحویل به یک مسیر قابل ردیابی نیاز است.",
+    value:"کاهش دوباره‌کاری و افزایش قابلیت کشف، بازتولید و بررسی؛ باید با زمان یافتن، پوشش شواهد و نرخ موفقیت آزمون سنجیده شود.",
+    alternatives:"Git و Markdown به‌تنهایی، Wiki، ابزار مدیریت پروژه یا ترکیب محدود چند ابزار موجود.",
+    costs:"هزینه مدل‌سازی، نگهداری قراردادها، شاخص‌گذاری و کنترل کیفیت؛ خطر پیچیدگی بیش از حد و ساخت قابلیت‌های تکراری.",
+    assumptions:"کاربران ساختارمند بودن داده را می‌پذیرند؛ داده‌های canonical در Git باقی می‌مانند؛ عملکرد آفلاین ارزش عملی دارد."
+  },
+  how:{
+    architecture:"رکوردهای Git-native به‌عنوان منبع حقیقت؛ UI محلی به‌عنوان نما؛ ایندکس و گراف به‌عنوان projection قابل بازسازی.",
+    components:"Repository Platform برای پوسته، Atlas Registry برای کشف، Knowledge Intelligence برای بازیابی، Delivery Control Plane برای تحویل.",
+    flow:"ورود منبع → نرمال‌سازی → طبقه‌بندی → پیوند → بازبینی → تصمیم → اجرا → آزمون → بسته تحویل.",
+    dependencies:"Git، مرورگر مدرن، داده‌های ساخت‌یافته و در مراحل بعد Runtime محلی و ابزارهای تخصصی.",
+    failure_modes:"منبع ناقص، شناسه تکراری، داده ناسازگار، فضای ذخیره ناکافی یا ابزار غیرقابل دسترس؛ هر مورد باید با گزارش خطا و عدم ادعای موفقیت مدیریت شود."
+  },
+  proof:{
+    claims:"هر قابلیت باید مالک، مسیر منبع، نسخه و آزمون پذیرش مشخص داشته باشد.",
+    acceptance_criteria:"رکورد معتبر، مسیرهای قابل پیمایش، اجرای آفلاین، خروجی قابل بازسازی و عدم تغییر داده canonical بدون تأیید.",
+    tests:"اعتبارسنجی schema، آزمون واحد، آزمون رابط، آزمون آفلاین و آزمون بازیابی.",
+    evidence:"در این نمونه، موارد بالا معیار پیشنهادی‌اند و به‌عنوان نتیجه آزموده‌شده تلقی نمی‌شوند.",
+    limitations:"پوشش کامل تمام مخزن، جست‌وجوی معنایی عمومی و اجرای ایمن همه ابزارها هنوز ادعای این نمونه نیست."
+  },
+  delivery:{
+    artifacts:"سورس اپلیکیشن، قرارداد داده، راهنمای کاربری، آزمون‌ها و گردش‌کار اعتبارسنجی.",
+    owner:"مالک محصول EKTA؛ مسئولیت هر زیرسامانه باید در رجیستری مالکیت مشخص شود.",
+    milestone:"نمونه v0.1.0؛ گام بعد اتصال خواندنی به رجیستری‌ها و ذخیره پرونده در Workspace.",
+    handover:"اجرای فایل index.html یا میزبانی استاتیک محلی؛ خروجی JSON برای انتقال پرونده.",
+    maintenance:"نسخه‌بندی schema، آزمون سازگاری، بازبینی وابستگی‌ها و حفظ امکان خروجی‌گرفتن از داده."
+  }
+};
+let data = loadLocal() || structuredClone(demo);
+let currentStage = "what";
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function loadLocal(){ try { const raw=localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; } }
+function save(){ data.updated_at=new Date().toISOString().slice(0,10); try { localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); $("saveStatus").textContent="ذخیره شد · همین دستگاه"; } catch (_) { $("saveStatus").textContent="ذخیره محلی ناموفق"; } renderSummary(); }
+function stageComplete(stage){ return stages.find(s=>s.id===stage).fields.every(f=>String(data[stage]?.[f[0]]||"").trim().length>0); }
+function fieldCount(){ return stages.reduce((n,s)=>n+s.fields.filter(f=>String(data[s.id]?.[f[0]]||"").trim()).length,0); }
+function renderSummary(){
+ const count=fieldCount(), total=20, completeStages=stages.filter(s=>stageComplete(s.id)).length;
+ $("completedCount").textContent=count; $("stageCount").textContent=completeStages+"/5"; $("caseStatus").textContent=data.status;
+ $("overallProgress").style.width=Math.round(count/total*100)+"%"; $("progressLabel").textContent=count+" از "+total+" فیلد تکمیل شده";
+ $("riskCount").textContent=String([data.why?.assumptions,data.how?.failure_modes,data.proof?.limitations].filter(x=>String(x||"").trim()).length);
+ $("caseTitle").textContent=data.title||"پرونده بدون عنوان";
+ $("statusSelect").value=data.status||"DRAFT";
+ renderStageList();
+}
+function renderStageList(){
+ $("stageList").innerHTML=stages.map((s,i)=>'<button class="stage-link '+(currentStage===s.id?"active":"")+'" data-go="'+s.id+'"><span>'+(i+1)+". "+s.title.split(" — ")[0]+'</span><small>'+(stageComplete(s.id)?"تکمیل اولیه":"در انتظار")+'</small></button>').join("");
+ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showStage(b.dataset.go)));
+}
+function renderStage(){
+ const s=stages.find(x=>x.id===currentStage); $("stageEyebrow").textContent=s.code; $("stageTitle").textContent=s.title; $("stageDescription").textContent=s.description; $("stageHelp").textContent=s.help;
+ $("stageFields").innerHTML=s.fields.map(f=>'<div class="field"><label for="field-'+f[0]+'">'+esc(f[1])+'</label><textarea id="field-'+f[0]+'" data-field="'+f[0]+'" placeholder="'+esc(f[2])+'">'+esc(data[currentStage]?.[f[0]]||"")+'</textarea><span class="hint">'+esc(f[2])+'</span></div>').join("");
+ document.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",()=>{data[currentStage][el.dataset.field]=el.value;save();renderStageList();}));
+ document.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.stage===currentStage)));
+ $("prevStage").disabled=stages[0].id===currentStage; $("nextStage").textContent=currentStage==="delivery"?"بازگشت به چیستی":"مرحله بعد";
+ renderStageList();
+}
+function showStage(id){ currentStage=id; renderStage(); }
+function validate(){
+ const missing=[]; stages.forEach(s=>s.fields.forEach(f=>{if(!String(data[s.id]?.[f[0]]||"").trim())missing.push(s.id+"."+f[0]);}));
+ const issues=[];
+ if(!String(data.title||"").trim())issues.push("عنوان پرونده خالی است.");
+ if(!String(data.what?.definition||"").trim())issues.push("تعریف موجودیت ثبت نشده است.");
+ if(!String(data.why?.alternatives||"").trim())issues.push("جایگزین‌ها بررسی نشده‌اند.");
+ if(!String(data.proof?.acceptance_criteria||"").trim())issues.push("معیار پذیرش تعریف نشده است.");
+ $("validationResult").textContent=issues.length ? "نیازمند تکمیل: "+issues.join(" ")+" · "+missing.length+" فیلد خالی." : "ساختار اولیه کامل است؛ این نتیجه صحت ادعاها یا اجرای آزمون‌ها را اثبات نمی‌کند.";
+ $("validationResult").style.color=issues.length?"var(--warn)":"var(--good)";
+ return {valid:issues.length===0,missing,issues};
+}
+function downloadJson(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=(data.case_id||"ekta-case")+".json";a.click();URL.revokeObjectURL(url);
+}
+function makeReviewPrompt(){
+ const lines=["مرور مهندسی پرونده: "+(data.title||"بدون عنوان"),"وضعیت: "+data.status];
+ stages.forEach(s=>{lines.push("",s.title);s.fields.forEach(f=>lines.push("- "+f[1]+": "+(data[s.id]?.[f[0]]||"ثبت نشده")));});
+ lines.push("لطفاً تناقض‌ها، فرض‌های بی‌شاهد، جایگزین‌های نادیده‌گرفته‌شده، معیارهای مبهم و ریسک‌های اجرا را نقد کن. هیچ قابلیت یا نتیجه آزموده‌نشده‌ای را تأییدشده تلقی نکن.");
+ return lines.join("\n");
+}
+document.querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>showStage(b.dataset.stage)));
+$("prevStage").addEventListener("click",()=>{const i=stages.findIndex(s=>s.id===currentStage);showStage(stages[Math.max(0,i-1)].id);});
+$("nextStage").addEventListener("click",()=>{const i=stages.findIndex(s=>s.id===currentStage);showStage(stages[(i+1)%stages.length].id);});
+$("newCase").addEventListener("click",()=>{if(!confirm("پرونده فعلی در خروجی JSON ذخیره نشده است. پرونده تازه ساخته شود؟"))return;data=structuredClone(demo);data.case_id="wwh-"+Date.now();data.title="پرونده جدید";stages.forEach(s=>Object.keys(data[s.id]).forEach(k=>data[s.id][k]=""));save();showStage("what");});
+$("resetDemo").addEventListener("click",()=>{if(!confirm("داده محلی نمونه با نسخه اولیه جایگزین شود؟"))return;data=structuredClone(demo);save();showStage("what");});
+$("exportCase").addEventListener("click",downloadJson);
+$("importButton").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;if(file.size>1024*1024){alert("حداکثر اندازه فایل ۱ MiB است.");return;}try{const candidate=JSON.parse(await file.text());if(!candidate.case_id||!candidate.what||!candidate.why||!candidate.how||!candidate.proof||!candidate.delivery)throw Error("ساختار پرونده معتبر نیست.");data=candidate;save();showStage("what");$("validationResult").textContent="پرونده وارد شد؛ برای بررسی کامل، اعتبارسنجی را اجرا کن.";}catch(err){alert("ورود ناموفق: "+err.message);}e.target.value="";});
+$("statusSelect").addEventListener("change",e=>{data.status=e.target.value;save();});
+$("validateCase").addEventListener("click",validate);
+$("copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(makeReviewPrompt());$("saveStatus").textContent="پرسش‌نامه مرور کپی شد";}catch(_){const w=window.open("","_blank");if(w){w.document.write("<pre>"+esc(makeReviewPrompt())+"</pre>");}}});
+renderSummary();renderStage();
+</script>
+</body>
+</html>
