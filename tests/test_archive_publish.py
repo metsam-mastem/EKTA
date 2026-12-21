@@ -32,3 +32,11 @@ def test_existing_release_tag_never_overwritten(tmp_path):
         except publisher.PublishError as e: assert "refusing overwrite" in str(e)
         else: raise AssertionError("existing tag overwritten")
         assert run.call_count==1
+
+def test_symlink_input_rejected(tmp_path):
+    real=tmp_path/"real.zip"; make_zip(real)
+    link=tmp_path/"alias.zip"
+    link.symlink_to(real)
+    try: publisher.inspect_file(link)
+    except publisher.PublishError as e: assert "symlink" in str(e)
+    else: raise AssertionError("symlink input accepted")
