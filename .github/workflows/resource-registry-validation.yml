@@ -1,0 +1,54 @@
+name: EKTA Resource Registry Validation
+
+on:
+  pull_request:
+    paths:
+      - "SOURCE/registry/**"
+      - "SOURCE/scripts/resource_registry.py"
+      - "SOURCE/scripts/tests/test_resource_registry.py"
+      - "SOURCE/schemas/source-record.schema.json"
+      - "resources/design/manifest.json"
+      - "resources/office/manifest.json"
+      - "resources/acquisitions/**"
+      - "tests/test_resource_registry.py"
+      - ".github/workflows/resource-registry-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "SOURCE/registry/**"
+      - "SOURCE/scripts/resource_registry.py"
+      - "SOURCE/scripts/tests/test_resource_registry.py"
+      - "SOURCE/schemas/source-record.schema.json"
+      - "resources/design/manifest.json"
+      - "resources/office/manifest.json"
+      - "resources/acquisitions/**"
+      - "tests/test_resource_registry.py"
+      - ".github/workflows/resource-registry-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resource-registry-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build deterministic resource registry snapshot
+        run: python SOURCE/scripts/resource_registry.py build --output SOURCE/registry/resource-registry.snapshot.json
+      - name: Validate registry snapshot
+        run: python SOURCE/scripts/resource_registry.py validate SOURCE/registry/resource-registry.snapshot.json
+      - name: Test registry integration
+        run: python -m unittest tests.test_resource_registry -v
+      - name: Ensure committed snapshot is current
+        run: git diff --exit-code -- SOURCE/registry/resource-registry.snapshot.json
