@@ -54,8 +54,10 @@ async function readZip(file){
   if(uncompressed>134217728)throw Error("فایل بزرگ‌تر از سقف 128 MiB است: "+name);
   total+=uncompressed;if(total>536870912)throw Error("حجم بازشده ZIP از سقف 512 MiB بیشتر است.");
   if((compressed===0&&uncompressed>0)||(compressed>0&&uncompressed/compressed>200))throw Error("نسبت فشرده‌سازی مشکوک است: "+name);
-  if(local+30>bytes.length||u32(local)!==0x04034b50)throw Error("هدر فایل ZIP خراب است: "+name);
-  const dataStart=local+30+u16(local+26)+u16(local+28),dataEnd=dataStart+compressed;if(dataEnd>bytes.length)throw Error("داده فایل خارج از محدوده است: "+name);
+  if(local+30>centralOffset||u32(local)!==0x04034b50)throw Error("هدر فایل ZIP خراب است: "+name);
+  const localFlags=u16(local+6),localMethod=u16(local+8),localNameLen=u16(local+26),localExtraLen=u16(local+28),localName=decoder.decode(bytes.slice(local+30,local+30+localNameLen)).replace(/\\/g,"/");
+  if(localFlags!==flags||localMethod!==method||localName!==name)throw Error("هدر محلی و فهرست ZIP هم‌خوان نیست: "+name);
+  const dataStart=local+30+localNameLen+localExtraLen,dataEnd=dataStart+compressed;if(dataEnd>centralOffset)throw Error("داده فایل خارج از محدوده است: "+name);
   let raw=bytes.slice(dataStart,dataEnd);
   if(method===8){const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));raw=new Uint8Array(await new Response(stream).arrayBuffer());}
   if(raw.length!==uncompressed)throw Error("اندازه فایل پس از بازکردن سازگار نیست: "+name);
