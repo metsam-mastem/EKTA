@@ -1,4 +1,8 @@
 name: EKTA Office + Design Resource Launch
+
+concurrency:
+  group: ekta-resource-launch-${{ github.ref }}
+  cancel-in-progress: false
 on:
   push:
     paths:
