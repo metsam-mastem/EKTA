@@ -10,7 +10,7 @@
 
 AEDS defines how EKTA creates, transforms, validates, packages, installs, publishes, transfers and hands over digital and engineering artifacts. It covers outputs from a single HTML document to source projects, portable applications, installers, APKs, model/data packs, media projects and hardware fabrication dossiers.
 
-AEDS is an independent specialized system with its own versioned taxonomy, format profiles, adapter catalog, delivery contracts and release lifecycle. It integrates with EKTA through stable interfaces; it does not replace existing build engines, package managers, source registries or domain-specific authorities.
+AEDS is a specialized artifact-domain subsystem. It owns the versioned artifact taxonomy, format profiles and adapter descriptors. Delivery identity, manifest contracts, lifecycle, integrity verification and acceptance state remain owned by the EKTA Delivery Control Plane. AEDS consumes those interfaces and does not create a competing delivery lifecycle or manifest authority.
 
 ## Canonical components
 
