@@ -41,7 +41,7 @@ Exact normalized HTTP(S) URL collisions are reported in `duplicate_groups`. Reco
 - `METADATA_ONLY`: metadata exists; no durable source payload is established.
 - `NOT_PERFORMED` / `NOT_EXECUTED`: archive extraction or execution has not occurred.
 
-The six design archives were reacquired in workflow run `50707119898`, with six successful downloads and zero failures. Their measured bundle is durably published at [EKTA Resource Bundle — Run 50707119898](https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898). The Release contains the ZIP package, `resource-release-manifest.json`, and `SHA256SUMS.txt`. The source Actions artifact remains temporary and expires on `2027-01-04T01:23:29Z`; the Release is the durable copy.
+The six design archives were reacquired in workflow run `50707616536`, with six successful downloads and zero failures. Their measured bundle is durably published at [EKTA Resource Bundle — Run 50707616536](https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707616536). The Release contains the ZIP package, `resource-release-manifest.json`, and `SHA256SUMS.txt`. The source Actions artifact remains temporary and expires on `2027-01-04T01:27:53Z`; the Release is the durable copy.
 
 ## CLI
 
@@ -67,9 +67,9 @@ The projection is dependency-free and uses Python's standard library. Search is 
 - SOURCE catalog: 139 records; the declared `count` field has been corrected to 139.
 - Design manifest: 24 assets.
 - Office manifest: 3 software entries, 6 template catalogs and 27 template candidates.
-- Acquisition inventory: 2 workflow runs retained as history; latest run 50707119898, 6 inspected design archives and a published GitHub Release.
+- Acquisition inventory: 3 workflow runs retained as history; latest run 50707616536, 6 inspected design archives and a published GitHub Release.
 - Expected projection record count: 199, before URL duplicate grouping.
-- Acquired design archive payload: 49,244,032 bytes. This is not the outer Actions artifact size. The complete measured bundle is stored in the GitHub Release; its ZIP asset is 95,189,120 bytes.
+- Acquired design archive payload: 49,244,032 bytes. This is not the outer Actions artifact size. The complete measured bundle is stored in the GitHub Release; its ZIP asset is 95,189,118 bytes.
 
 ## Validation and limitations
 
