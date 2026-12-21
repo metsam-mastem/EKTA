@@ -29,6 +29,49 @@ async function probeRuntime(){
 async function refresh(){inventory=await allFiles();stacks=detectStacks(inventory);$("fileCount").textContent=inventory.length;$("stackCount").textContent=stacks.length;$("bytesCount").textContent=fmt(inventory.reduce((n,x)=>n+x.size,0));$("sourceCount").textContent=inventory.length?1:0;$("recent").textContent=inventory.length?("آخرین فضای واردشده: "+(await getMeta("root"))+" · "+inventory.length+" فایل"):"هنوز منبعی وارد نشده است.";
 $("health").innerHTML="<div class='item'><span>پایگاه داده محلی</span><b>فعال</b></div><div class='item'><span>حالت آفلاین</span><b>آماده</b></div><div class='item'><span>اجرای کد واردشده</span><b>غیرفعال</b></div><div class='item'><span>همگام‌سازی نوشتنی</span><b>موجود نیست</b></div>";
 $("stacksList").innerHTML=stacks.length?stacks.map(s=>"<article class='stack'><h3>"+esc(s.label)+" <span class='tag'>"+s.count+" نشانه</span></h3><span class='muted'>"+esc(s.status)+" · "+esc(s.id)+"</span><div>"+s.examples.map(e=>"<div class='item'><code>"+esc(e)+"</code></div>").join("")+"</div></article>").join(""):"<p>هنوز پشته‌ای کشف نشده؛ ابتدا سورس را وارد کن.</p>";}
+async function readZip(file){
+ if(typeof DecompressionStream==="undefined")throw Error("این مرورگر API فشرده‌گشایی امن ZIP را پشتیبانی نمی‌کند؛ ZIP را روی دسکتاپ استخراج و پوشه را وارد کن.");
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
+ const u16=(p)=>view.getUint16(p,true),u32=(p)=>view.getUint32(p,true);
+ let eocd=-1;for(let p=Math.max(0,bytes.length-65557);p<=bytes.length-22;p++){if(u32(p)===0x06054b50)eocd=p;}
+ if(eocd<0)throw Error("ساختار ZIP معتبر نیست (EOCD پیدا نشد).");
+ if(u16(eocd+4)!==0||u16(eocd+6)!==0||u16(eocd+8)!==u16(eocd+10))throw Error("ZIP چندبخشی پشتیبانی نمی‌شود.");
+ const count=u16(eocd+10),centralSize=u32(eocd+12),centralOffset=u32(eocd+16);
+ if(count===0xffff||centralSize===0xffffffff||centralOffset===0xffffffff)throw Error("ZIP64 در این نسخه پشتیبانی نمی‌شود.");
+ if(count>100000||centralOffset+centralSize>bytes.length)throw Error("فهرست ZIP خارج از محدوده یا بیش از حد بزرگ است.");
+ const decoder=new TextDecoder("utf-8",{fatal:false}),entries=[];let p=centralOffset,total=0;
+ for(let i=0;i<count;i++){
+  if(p+46>bytes.length||u32(p)!==0x02014b50)throw Error("فهرست مرکزی ZIP خراب است.");
+  const madeBy=bytes[p+5],flags=u16(p+8),method=u16(p+10),crc=u32(p+16),compressed=u32(p+20),uncompressed=u32(p+24),nameLen=u16(p+28),extraLen=u16(p+30),commentLen=u16(p+32),external=u32(p+38),local=u32(p+42);
+  if(flags&1)throw Error("ZIP رمزگذاری‌شده پشتیبانی نمی‌شود.");
+  if(method!==0&&method!==8)throw Error("روش فشرده‌سازی ZIP پشتیبانی نمی‌شود: "+method);
+  if(compressed===0xffffffff||uncompressed===0xffffffff||local===0xffffffff)throw Error("ZIP64 پشتیبانی نمی‌شود.");
+  const end=p+46+nameLen+extraLen+commentLen;if(end>bytes.length)throw Error("رکورد ZIP ناقص است.");
+  const name=decoder.decode(bytes.slice(p+46,p+46+nameLen)).replace(/\\/g,"/");
+  p=end;if(!name||name.endsWith("/"))continue;
+  if(name.startsWith("/")||/^[a-zA-Z]:/.test(name)||name.split("/").some(part=>part===".."||part==="."||part==="")||name.includes("\\0"))throw Error("مسیر ناامن در ZIP رد شد.");
+  const unixMode=madeBy===3?(external>>>16)&0xf000:0;if(unixMode===0xa000)throw Error("لینک نمادین در ZIP مجاز نیست.");
+  if(uncompressed>134217728)throw Error("فایل بزرگ‌تر از سقف 128 MiB است: "+name);
+  total+=uncompressed;if(total>536870912)throw Error("حجم بازشده ZIP از سقف 512 MiB بیشتر است.");
+  if((compressed===0&&uncompressed>0)||(compressed>0&&uncompressed/compressed>200))throw Error("نسبت فشرده‌سازی مشکوک است: "+name);
+  if(local+30>bytes.length||u32(local)!==0x04034b50)throw Error("هدر فایل ZIP خراب است: "+name);
+  const dataStart=local+30+u16(local+26)+u16(local+28),dataEnd=dataStart+compressed;if(dataEnd>bytes.length)throw Error("داده فایل خارج از محدوده است: "+name);
+  let raw=bytes.slice(dataStart,dataEnd);
+  if(method===8){const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));raw=new Uint8Array(await new Response(stream).arrayBuffer());}
+  if(raw.length!==uncompressed)throw Error("اندازه فایل پس از بازکردن سازگار نیست: "+name);
+  if(crc32(raw)!==crc)throw Error("CRC فایل ZIP معتبر نیست: "+name);
+  entries.push({path:name,name:name.split("/").pop(),size:raw.length,type:"application/octet-stream",lastModified:file.lastModified,blob:new Blob([raw])});
+ }
+ return entries;
+}
+function crc32(data){let crc=0xffffffff;for(const byte of data){crc^=byte;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^0xffffffff)>>>0;}
+async function importEntries(entries,root){
+ if(!entries.length)throw Error("هیچ فایل قابل واردسازی در منبع پیدا نشد.");
+ $("importLog").textContent="";$("importProgress").textContent="در حال ورود "+entries.length+" فایل…";log("Source: "+root);
+ let done=0,bytes=0;for(const entry of entries){try{await put(STORE,entry);done++;bytes+=entry.size;if(done%100===0){$("importProgress").textContent=done+" / "+entries.length+" · "+fmt(bytes);}}catch(e){log("ERROR "+entry.path+": "+e.message);$("importProgress").textContent="ذخیره‌سازی متوقف شد؛ احتمالاً سهمیه مرورگر پر شده است.";break;}}
+ await put(META,{key:"root",value:root});await put(META,{key:"importedAt",value:new Date().toISOString()});log("Stored "+done+" files · "+fmt(bytes));$("importProgress").textContent="ورود تمام شد: "+done+" فایل · "+fmt(bytes);await refresh();
+}
+async function importZip(file){try{$("importProgress").textContent="در حال بررسی و بازکردن ZIP…";const entries=await readZip(file);await importEntries(entries,file.name);}catch(e){$("importProgress").textContent="ورود ZIP ناموفق: "+e.message;log("ZIP ERROR: "+e.message);}}
 async function importFolder(files){if(!files.length)return;const root=(files[0].webkitRelativePath||files[0].name).split("/")[0];$("importLog").textContent="";$("importProgress").textContent="در حال ورود "+files.length+" فایل…";log("Root: "+root);
 let done=0,bytes=0;for(const f of files){const rel=f.webkitRelativePath||f.name;const path=rel.includes("/")?rel.slice(rel.indexOf("/")+1):rel;if(!path)continue;try{await put(STORE,{path, name:f.name,size:f.size,type:f.type,lastModified:f.lastModified,blob:f});done++;bytes+=f.size;if(done%100===0){$("importProgress").textContent=done+" / "+files.length+" · "+fmt(bytes);}}catch(e){log("ERROR "+path+": "+e.message);$("importProgress").textContent="ذخیره‌سازی متوقف شد؛ احتمالاً سهمیه مرورگر پر شده است.";break;}}
 await put(META,{key:"root",value:root});await put(META,{key:"importedAt",value:new Date().toISOString()});log("Stored "+done+" files · "+fmt(bytes));$("importProgress").textContent="ورود تمام شد: "+done+" فایل · "+fmt(bytes);await refresh();}
@@ -36,6 +79,7 @@ function tab(name){document.querySelectorAll("main>section").forEach(s=>s.classL
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.goto)));
 $("folderInput").addEventListener("change",e=>importFolder([...e.target.files]));
 $("filesInput").addEventListener("change",e=>importFolder([...e.target.files]));
+$("zipInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(file)importZip(file);e.target.value="";});
 $("connectRepo").addEventListener("click",async()=>{const repo=$("repoName").value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ $("remoteResult").textContent="فرمت باید owner/repository باشد.";return;}$("remoteResult").textContent="در حال خواندن GitHub…";try{const r=await fetch("https://api.github.com/repos/"+repo);if(!r.ok)throw Error("GitHub HTTP "+r.status);const data=await r.json();const t=await fetch("https://api.github.com/repos/"+repo+"/git/trees/"+data.default_branch+"?recursive=1");if(!t.ok)throw Error("Tree HTTP "+t.status);const tree=await t.json();remote={repo,branch:data.default_branch,sha:tree.sha,files:tree.tree||[]};$("remoteResult").innerHTML="<b>"+esc(data.full_name)+"</b><div class='item'><span>شاخه</span><code>"+esc(data.default_branch)+"</code></div><div class='item'><span>تعداد مسیرها</span><b>"+remote.files.length+"</b></div><div class='item'><span>Commit tree</span><code>"+esc(tree.sha.slice(0,12))+"</code></div><p>اتصال خواندنی موفق؛ سورس دانلود یا اجرا نشده است.</p>";}catch(e){$("remoteResult").textContent="اتصال ناموفق: "+e.message+" · حالت محلی همچنان فعال است."; }});
 window.addEventListener("online",()=>{$("network").textContent="آنلاین";});window.addEventListener("offline",()=>{$("network").textContent="آفلاین · داده محلی فعال";});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
