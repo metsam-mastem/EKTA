@@ -28,7 +28,7 @@ These are logical boundaries, not a requirement for one process or microservice 
 ## Control plane vs data plane
 The control plane manages identity, policies, registries, quotas, routing configuration and deployments. The data plane processes live requests, assembles context, invokes models/tools, retrieves evidence and streams responses. Small systems may keep both in one application with separate modules; larger systems may separate them for isolation and scale.
 
-![Control/data plane](../../assets/ai-systems-atlas/control-data-plane.svg)
+![Control/data plane](../../../assets/ai-systems-atlas/control-data-plane.svg)
 
 ## Request lifecycle
 1. Receive request; assign request, tenant, session and trace IDs.
