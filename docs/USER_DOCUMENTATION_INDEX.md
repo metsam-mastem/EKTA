@@ -264,3 +264,12 @@ CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin
 - [Delivery Control Plane](DELIVERY/README.md)
 
 AEDS specifies output forms such as singleton HTML, static web, PWA, source bundle, portable directory/archive, platform installers, Android packages, containers, model packs, knowledge packs and engineering dossiers. Atlas entries are specifications, not proof of an implemented builder or installer. See the adapter status and evidence before using a delivery capability.
+
+
+## Application Atlas
+
+- [Application Atlas — English index](APP_ATLAS/README.md)
+- [راهنمای فارسی اطلس اپلیکیشن‌ها](APP_ATLAS/README.fa.md)
+- [Mobile AI application ecosystem audit](APP_ATLAS/MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
+
+The Application Atlas owns app identity, evidence, technical dossiers and ecosystem audits. System-level AI architecture remains in the AI Systems Engineering Atlas.
