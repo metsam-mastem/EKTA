@@ -48,25 +48,34 @@ def canonical_url(value):
 
 def _license(value):
     if isinstance(value, dict):
+        code = str(value.get("code", "UNKNOWN"))
         return {
-            "declared": value.get("code", "UNKNOWN"),
+            "declared": code,
             "model": value.get("model", "UNKNOWN"),
             "data": value.get("data", "UNKNOWN"),
             "documentation": value.get("documentation", "UNKNOWN"),
             "spdx_id": value.get("spdx_id"),
-            "verified": value.get("code") not in (None, "", "UNVERIFIED")
-            and not str(value.get("code", "")).startswith("NOASSERTION"),
+            "verified": bool(code.strip()) and not any(
+                marker in code.casefold()
+                for marker in ("unverified", "noassertion", "pending", "check ", "unknown")
+            ),
         }
     text = str(value or "UNKNOWN")
+    lowered = text.casefold()
+    review_markers = (
+        "unknown", "unverified", "noassertion", "pending",
+        "per-resource", "per-project", "per-product",
+        "check each", "check resource", "check repository",
+        "proprietary", "free/paid", "custom terms",
+    )
     return {
         "declared": text,
         "model": "UNKNOWN",
         "data": "UNKNOWN",
         "documentation": "UNKNOWN",
         "spdx_id": None,
-        "verified": text not in ("UNKNOWN", "UNVERIFIED", "pending-per-asset-verification"),
+        "verified": bool(text.strip()) and not any(marker in lowered for marker in review_markers),
     }
-
 
 def _record(record_id, authority, kind, name, category, url, license_value, **extra):
     return {
