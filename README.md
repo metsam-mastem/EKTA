@@ -29,6 +29,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای اجرای وب‌اپلیکیشن آفلاین، ورود سورس و کشف پشته‌های مستقل، اتصال خواندنی به GitHub و بسته‌بندی اندروید، از [راهنمای شروع سریع پلتفرم مخزن EKTA](docs/REPOSITORY_PLATFORM/README.md)، [معماری](docs/REPOSITORY_PLATFORM/ARCHITECTURE.md) و [برنامه پذیرش و آزمون](docs/REPOSITORY_PLATFORM/ACCEPTANCE.md) شروع کنید. برنامه وب در [apps/repository-platform](apps/repository-platform/) قرار دارد. این پوسته افزایشی است و مالکیت Runtime، UWIA، UCEF، Delivery، Atlas Explorer و Android Forge را حفظ می‌کند.
 
+## What-Why-How Studio
+
+برای تبدیل ایده‌ها و مسائل به پرونده‌های مهندسی ساخت‌یافته شامل چیستی، چرایی، چگونگی، اثبات و تحویل، به [What-Why-How Studio](docs/WHAT_WHY_HOW_STUDIO/README.md) و [رابط مستقل محلی](apps/what-why-how-studio/index.html) مراجعه کنید. این ابزار پیش‌نویس محلی می‌سازد و جایگزین رکوردهای canonical، شواهد یا Delivery Control Plane نیست.
+
 ## Atlas of Atlases — Registry and Explorer
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
