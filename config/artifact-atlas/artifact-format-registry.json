@@ -1,0 +1,267 @@
+{
+  "registry_id": "EKTA-ARTIFACT-FORMAT-REGISTRY",
+  "system_id": "EKTA-AEDS",
+  "version": "0.1.0",
+  "maturity": "DOCUMENTED_CATALOG",
+  "authority": "AEDS format taxonomy; delivery lifecycle and manifests remain owned by EKTA Delivery Control Plane",
+  "artifact_classes": [
+    "SOURCE",
+    "BINARY",
+    "APPLICATION",
+    "RUNTIME",
+    "MODEL",
+    "DATA",
+    "KNOWLEDGE",
+    "MEDIA",
+    "HARDWARE",
+    "SERVICE"
+  ],
+  "output_forms": [
+    {
+      "id": "singleton-html",
+      "format": [
+        "html"
+      ],
+      "profile": "single-html",
+      "status": "SPECIFIED",
+      "constraints": [
+        "browser-sandbox",
+        "embedded-assets-size-budget",
+        "no-embedded-secrets",
+        "file-open-and-http-behavior-tested"
+      ]
+    },
+    {
+      "id": "static-web",
+      "format": [
+        "html",
+        "css",
+        "js",
+        "assets"
+      ],
+      "profile": "web-static",
+      "status": "SPECIFIED",
+      "constraints": [
+        "relative-paths",
+        "mime-types",
+        "browser-compatibility"
+      ]
+    },
+    {
+      "id": "pwa",
+      "format": [
+        "webmanifest",
+        "service-worker",
+        "html",
+        "css",
+        "js",
+        "assets"
+      ],
+      "profile": "pwa-offline",
+      "status": "SPECIFIED",
+      "constraints": [
+        "https-or-localhost-install",
+        "cache-versioning",
+        "offline-reload-test"
+      ]
+    },
+    {
+      "id": "source-bundle",
+      "format": [
+        "zip",
+        "tar"
+      ],
+      "profile": "source-portable",
+      "status": "SPECIFIED",
+      "constraints": [
+        "source-revision",
+        "dependency-locks-when-applicable",
+        "license-state",
+        "sha256"
+      ]
+    },
+    {
+      "id": "portable-directory",
+      "format": [
+        "directory"
+      ],
+      "profile": "portable-usb",
+      "status": "SPECIFIED",
+      "constraints": [
+        "relative-paths",
+        "runtime-strategy",
+        "relocation-test",
+        "writable-data-location"
+      ]
+    },
+    {
+      "id": "installer",
+      "format": [
+        "exe",
+        "msi",
+        "pkg",
+        "deb",
+        "rpm",
+        "appimage",
+        "apk",
+        "aab"
+      ],
+      "profile": "platform-installer",
+      "status": "SPECIFIED",
+      "constraints": [
+        "platform-architecture",
+        "signing-state",
+        "install-update-uninstall-rollback-tests"
+      ]
+    },
+    {
+      "id": "container",
+      "format": [
+        "oci"
+      ],
+      "profile": "container",
+      "status": "SPECIFIED",
+      "constraints": [
+        "immutable-digest",
+        "sbom",
+        "runtime-constraints"
+      ]
+    },
+    {
+      "id": "model-pack",
+      "format": [
+        "safetensors",
+        "gguf",
+        "onnx",
+        "tokenizer",
+        "json"
+      ],
+      "profile": "model-local",
+      "status": "SPECIFIED",
+      "constraints": [
+        "model-revision",
+        "license-review",
+        "hardware-envelope",
+        "runtime-compatibility"
+      ]
+    },
+    {
+      "id": "knowledge-pack",
+      "format": [
+        "md",
+        "json",
+        "sqlite",
+        "html",
+        "pdf",
+        "epub"
+      ],
+      "profile": "knowledge-offline",
+      "status": "SPECIFIED",
+      "constraints": [
+        "provenance",
+        "schema-version",
+        "index-rebuild-test"
+      ]
+    },
+    {
+      "id": "media-project",
+      "format": [
+        "wav",
+        "flac",
+        "mp3",
+        "mp4",
+        "webm",
+        "svg",
+        "png",
+        "glb",
+        "blend"
+      ],
+      "profile": "media-project",
+      "status": "SPECIFIED",
+      "constraints": [
+        "codec-and-toolchain-metadata",
+        "editable-source-when-available",
+        "license-review"
+      ]
+    },
+    {
+      "id": "engineering-dossier",
+      "format": [
+        "step",
+        "stl",
+        "fcstd",
+        "kicad_pcb",
+        "gerber",
+        "bom",
+        "pdf"
+      ],
+      "profile": "customer-handover",
+      "status": "SPECIFIED",
+      "constraints": [
+        "units",
+        "revision",
+        "manufacturing-notes",
+        "verification-evidence"
+      ]
+    }
+  ],
+  "adapters": [
+    {
+      "id": "aeds.manifest.sha256",
+      "status": "IMPLEMENTED_PARENT_BRANCH",
+      "owner": "EKTA Delivery Control Plane",
+      "evidence": "tools/delivery/ekta_delivery.py"
+    },
+    {
+      "id": "aeds.archive.multi-engine",
+      "status": "DEPENDENCY_REVIEW_REQUIRED",
+      "owner": "HyperCompress",
+      "evidence": "PR #375"
+    },
+    {
+      "id": "aeds.html.singleton",
+      "status": "NOT_IMPLEMENTED",
+      "owner": "AEDS"
+    },
+    {
+      "id": "aeds.web.static",
+      "status": "PROJECT_SPECIFIC_ONLY",
+      "owner": "Existing web build systems"
+    },
+    {
+      "id": "aeds.pwa.bundle",
+      "status": "PROJECT_SPECIFIC_ONLY",
+      "owner": "Artifact Workbench / project-specific builders"
+    },
+    {
+      "id": "aeds.portable.directory",
+      "status": "NOT_IMPLEMENTED",
+      "owner": "AEDS + UAPGE"
+    },
+    {
+      "id": "aeds.platform.installer",
+      "status": "NOT_IMPLEMENTED",
+      "owner": "UAPGE"
+    },
+    {
+      "id": "aeds.android.apk",
+      "status": "PROJECT_SPECIFIC_CI_ONLY",
+      "owner": "Android Forge / UAPGE"
+    },
+    {
+      "id": "aeds.durable.publication",
+      "status": "NOT_IMPLEMENTED",
+      "owner": "Delivery Control Plane"
+    }
+  ],
+  "rules": {
+    "no_capability_from_catalog_presence": true,
+    "require_immutable_source_revision": true,
+    "require_sha256_inventory": true,
+    "require_license_decision_before_redistribution": true,
+    "no_automatic_execution_on_import": true,
+    "no_offline_claim_without_network_disabled_test": true,
+    "no_installer_claim_without_target_install_test": true,
+    "preserve_existing_domain_authorities": true
+  }
+}
