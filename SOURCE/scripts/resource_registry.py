@@ -111,6 +111,7 @@ def build_registry(root: Path = ROOT):
         raise RegistryError("office software, template_catalogs and direct_downloads must be arrays")
 
     acquired_by_repo = {}
+    durable_storage = acquisition.get("durable_storage") if acquisition else None
     if acquisition:
         for asset in acquisition.get("assets", []):
             repo = asset.get("repository")
@@ -145,7 +146,11 @@ def build_registry(root: Path = ROOT):
             license_verified=bool(item.get("license_verified", False)),
             license_reviewed=bool(item.get("license_verified", False)),
             acquisition=({
-                "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+                "state": (
+                    "DURABLE_RELEASE_PUBLISHED"
+                    if isinstance(durable_storage, dict) and durable_storage.get("state") == "PUBLISHED"
+                    else "ACQUIRED_AND_INSPECTED_TEMPORARY"
+                ),
                 "archive": acquired.get("file"),
                 "bytes": acquired.get("bytes"),
                 "sha256": acquired.get("sha256"),
@@ -154,6 +159,18 @@ def build_registry(root: Path = ROOT):
                 "artifact_name": acquisition.get("source", {}).get("artifact_name"),
                 "workflow_run_id": acquisition.get("source", {}).get("run_id"),
                 "artifact_expires_at": acquisition.get("source", {}).get("artifact_expires_at"),
+                "durable_release": ({
+                    "provider": durable_storage.get("provider"),
+                    "tag": durable_storage.get("tag"),
+                    "url": durable_storage.get("release_url"),
+                    "published_at": durable_storage.get("published_at"),
+                    "package_sha256": durable_storage.get("package_sha256"),
+                    "package_bytes": durable_storage.get("package_size_bytes"),
+                    "package_url": next((
+                        asset.get("download_url") for asset in durable_storage.get("assets", [])
+                        if asset.get("name", "").endswith(".zip")
+                    ), None),
+                } if isinstance(durable_storage, dict) and durable_storage.get("state") == "PUBLISHED" else None),
                 "extraction": "NOT_PERFORMED",
                 "execution": "NOT_EXECUTED",
             } if acquired else {"state": item.get("download_status", "UNKNOWN")}),
@@ -201,6 +218,15 @@ def build_registry(root: Path = ROOT):
     ]
 
     acquired_assets = acquisition.get("assets", []) if acquisition else []
+    acquisition_runs = (
+        acquisition.get("acquisition_runs", [])
+        if acquisition and isinstance(acquisition.get("acquisition_runs"), list)
+        else ([{
+            "source": acquisition.get("source", {}),
+            "assets": acquired_assets,
+            "durable_storage": durable_storage,
+        }] if acquisition else [])
+    )
     authority_counts = Counter(x["authority"] for x in records)
     unreviewed_licenses = sum(not x.get("license_reviewed", False) for x in records)
     actual_source_count = len(source_records)
@@ -232,22 +258,23 @@ def build_registry(root: Path = ROOT):
             "office_software_count": len(office_software),
             "office_template_catalog_count": len(office_templates),
             "office_template_candidate_count": len(office_candidates),
-            "acquisition_run_count": 1 if acquisition else 0,
+            "acquisition_run_count": len(acquisition_runs),
             "acquired_archive_count": len(acquired_assets),
             "acquired_payload_bytes": sum(x.get("bytes", 0) for x in acquired_assets),
         },
         "duplicate_groups": duplicate_groups,
-        "acquisitions": ([{
-            "workflow_run_id": acquisition.get("source", {}).get("run_id"),
-            "artifact_id": acquisition.get("source", {}).get("artifact_id"),
-            "artifact_name": acquisition.get("source", {}).get("artifact_name"),
-            "artifact_size_bytes": acquisition.get("source", {}).get("artifact_size_bytes"),
-            "artifact_sha256": acquisition.get("source", {}).get("artifact_sha256"),
-            "artifact_expires_at": acquisition.get("source", {}).get("artifact_expires_at"),
-            "assets": acquired_assets,
+        "acquisitions": [{
+            "workflow_run_id": run.get("source", {}).get("run_id"),
+            "artifact_id": run.get("source", {}).get("artifact_id"),
+            "artifact_name": run.get("source", {}).get("artifact_name"),
+            "artifact_size_bytes": run.get("source", {}).get("artifact_size_bytes"),
+            "artifact_sha256": run.get("source", {}).get("artifact_sha256"),
+            "artifact_expires_at": run.get("source", {}).get("artifact_expires_at"),
+            "assets": run.get("assets", []),
+            "durable_storage": run.get("durable_storage"),
             "extraction": "NOT_PERFORMED",
             "execution": "NOT_EXECUTED",
-        }] if acquisition else []),
+        } for run in acquisition_runs],
         "records": records,
     }
 
