@@ -1,0 +1,39 @@
+{
+  "event_id": "50700120100-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T03:49:53+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50700120100-1",
+    "workflow_run_id": "50700120100",
+    "ref": "refs/heads/main",
+    "commit_sha": "be0b66ba5adecdeb8a05d085861ed763c86fec2c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(platform): add offline-first universal repository web and Android shell\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* feat(repository-platform): add offline-first platform foundation\n\n* build(repository-platform): stage PWA assets for Capacitor\n\n* build(repository-platform): define reproducible Capacitor asset preparation\n\n* fix(repository-platform): isolate Capacitor web asset directory\n\n* fix(repository-platform): stage web assets before Android generation\n\n* docs(repository-platform): document Android asset preparation\n\n* docs: publish repository platform launch guide on root README\n\n* fix(repository-platform): declare ES module mode for syntax validation\n\n* feat(repository-platform): add optional GitHub Pages deployment\n\n* docs(repository-platform): explain GitHub Pages activation and deployment\n\n* feat(repository-platform): add Android-compatible multi-file intake\n\n* feat(repository-platform): support multi-file import on Android\n\n* docs(repository-platform): clarify mobile file intake limits\n\n* fix(repository-platform): correct mobile import event handler syntax\n\n* fix(repository-platform): upgrade Android SDK setup action\n\n* fix(web-adapter): repair malformed safe CSS value regex\n\n* feat(repository-platform): mount PWA inside the existing EKTA runtime\n\n* feat(repository-platform): expose live runtime connection status\n\n* feat(repository-platform): discover existing runtime and UEIL capabilities\n\n* test(repository-platform): verify runtime-mounted PWA assets\n\n* docs(repository-platform): prioritize integrated runtime launch\n\n* docs(repository-platform): document runtime API composition\n\n* ci(repository-platform): scope deployment permissions and track runtime tests",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50700120100"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
