@@ -3,7 +3,7 @@
 **Registry ID:** `ekta.source.resource-registry`  
 **Implementation:** `SOURCE/scripts/resource_registry.py`  
 **Projection:** `SOURCE/registry/resource-registry.snapshot.json`  
-**Status:** `IMPLEMENTED — VALIDATION PENDING CI`
+**Status:** `IMPLEMENTED — CI VALIDATION PASSED`
 
 ## Authority and integration model
 
