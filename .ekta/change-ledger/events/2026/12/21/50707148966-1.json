@@ -1,0 +1,39 @@
+{
+  "event_id": "50707148966-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T04:53:24+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50707148966-1",
+    "workflow_run_id": "50707148966",
+    "ref": "refs/heads/main",
+    "commit_sha": "ff478d328cb6d66297860a0b49f1be32e277ff49",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(storage): add immutable archive release publisher\n\nAdd a local archive publisher that validates ZIP integrity, records SHA-256 provenance, refuses release-tag overwrites, and publishes immutable GitHub Release assets with a Persian operational guide and focused tests.",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50707148966"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
