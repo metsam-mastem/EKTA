@@ -26,7 +26,7 @@ SOMA consumes EEF contracts and EKTA subsystem interfaces. It does not replace t
 | Software discovery | `docs/SOFTWARE_INTELLIGENCE_ATLAS/` | Query candidates; record selected implementation references |
 | Programming-language knowledge | `docs/LANGUAGE_SYSTEMS_ATLAS/` | Use language semantics and interoperability knowledge |
 | Rust ecosystem | `docs/RUST_ATLAS/` | Reuse Rust implementation knowledge and existing assets |
-| AI architecture | `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` | Compose AI organs under body-level policy and contracts |
+| AI architecture | `docs/APP_ATLAS/AI_SYSTEMS_REFERENCE/` | Compose AI organs under body-level policy and contracts |
 | Declared capability projection | `docs/ENGINEERING_ENABLEMENT/CAPABILITY_GENOME.md` | Map declared capabilities to body requirements; do not fork records |
 | Offline/hybrid runtime | `docs/RUNTIME_MODES/` | Select deployment profile and verify locality requirements |
 | Invention discovery | `docs/INVENTION_FACTORY/` | Convert unmet capability needs into bounded product opportunities |
