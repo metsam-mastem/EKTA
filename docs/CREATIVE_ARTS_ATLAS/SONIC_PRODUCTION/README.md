@@ -1,74 +1,62 @@
 # CAEA Sonic Production Lab
 
 **Document ID:** EKTA-DOM-CAEA-SONIC-0001  
-**Revision:** 0.1.0  
-**Status:** PROPOSED — workflow and product architecture  
+**Revision:** 0.2.0  
+**Status:** ACTIVE ARCHITECTURE BASELINE — staged implementation  
 **Parent:** Creative Arts & Engineering Atlas (CAEA), UKA-06  
 **Scope:** AI-assisted music generation, sound identity, sonic assets, production workflow, rights, quality control and commercialization.
 
 ## 1. Purpose
 
-The Sonic Production Lab defines a repeatable, evidence-aware workflow for creating original music and sound assets with AI music tools, including the ElevenLabs Music Maker integration. It turns a creative brief into a controlled production package rather than treating each generation as an isolated prompt.
+The Sonic Production Lab defines a repeatable, evidence-aware workflow for creating original music and sound assets. EKTA Music is its local-first executable product track. It is not a clone of proprietary Suno internals and does not require a cloud provider for its primary runtime.
 
-The lab is a documentation and workflow proposal. It does not claim that EKTA currently executes the external plugin, stores generated audio, validates copyright, or delivers a commercial production service.
+The product architecture and delivery gates are defined in the following implementation baseline:
 
-## 2. Entry points
+- [Local-first system architecture](LOCAL_FIRST_ARCHITECTURE.md)
+- [Open model and source license register](MODEL_AND_LICENSE_REGISTER.md)
+- [Benchmark and quality assurance protocol](BENCHMARK_PROTOCOL.md)
+- [Staged implementation and delivery roadmap](IMPLEMENTATION_ROADMAP.md)
+
+Existing workflow and asset contracts remain relevant:
 
 - [System architecture](ARCHITECTURE.md)
 - [Production workflow](PRODUCTION_WORKFLOW.md)
 - [Prompt library](PROMPT_LIBRARY.md)
 - [Product and commercialization model](PRODUCT_MODEL.md)
 - [Source register](SOURCE_REGISTER.md)
+- [Asset registry](ASSET_REGISTRY.md)
+- [Acceptance tests](ACCEPTANCE_TESTS.md)
+- [Runtime implementation plan](IMPLEMENTATION_PLAN.md)
+
+## 2. Product boundary
+
+EKTA Music covers composition planning, lyrics, local music generation, audio analysis, editing, MIDI, source separation, voice/speech workflows, mixing, mastering, project management, evaluation and cross-platform clients.
+
+The provider-neutral project format is canonical. Models are replaceable adapters. Model weights are acquired separately from source code and are admitted only after license and integrity review.
 
 ## 3. Core production lifecycle
 
-`BRIEF → CREATIVE DIRECTION → PROMPT / COMPOSITION PLAN → GENERATION → REVIEW → REVISION → RIGHTS CHECK → EXPORT → CATALOGUE`
+`BRIEF → CREATIVE DIRECTION → COMPOSITION IR → LOCAL MODEL / DSP → REVIEW → REVISION → RIGHTS CHECK → EXPORT → CATALOGUE`
 
-Each stage records inputs, outputs, responsible actor, tool/model version, status and evidence. A generated file is not approved merely because generation succeeded.
+Each stage records inputs, outputs, model/tool version, status and evidence. A generated file is not approved merely because generation succeeded.
 
-## 4. Supported asset classes
-
-| Asset class | Typical application | Acceptance focus |
-|---|---|---|
-| Brand sonic identity | Brand intro, sonic logo bed, product identity | Distinctiveness, repeatability, brand fit |
-| Background score | Film, documentary, product video | Timing, emotional fit, dialogue clearance |
-| Song / vocal track | Original lyrics, creator releases | Lyrics, vocal intelligibility, rights |
-| Game / interactive score | Game loops, adaptive scenes | Loop points, transitions, state coverage |
-| UI / device audio | Notifications, status cues, sound feedback | Recognition, loudness, fatigue, accessibility |
-| Ambient / focus audio | Work sessions, installations | Long-duration comfort, consistency |
-| Sound-art composition | Experimental and installation work | Artistic intent, spatial and technical requirements |
-
-## 5. Governance and maturity
+## 4. Governance and maturity
 
 - Creative proposals remain `PROPOSED` until reviewed.
 - Generated audio is an artifact, not proof of originality, legal clearance or technical quality.
-- Record the exact model identifier, prompt, composition plan where available, generation date, output format and asset hash.
-- Confirm the applicable subscription and usage terms for each intended commercial use.
-- Do not use reference audio without authority to upload it. Audio Reference guides sound characteristics; it is not a guaranteed remix or genre-transfer mechanism.
-- Do not imitate a living artist or request a copyrighted song reproduction.
+- Record exact model identifier, checkpoint revision, prompt, composition plan, generation date, output format and asset hash.
+- Code, weights, dataset and output-use terms are distinct license questions.
+- User-provided recordings require rights/consent preflight.
 - Keep source audio, generated output, edited master and delivery derivatives distinguishable.
+- Feature status is `IMPLEMENTED` only when code exists and `VALIDATED` only when reproducible evidence passes.
 
-## 6. Initial implementation boundary
+## 5. Existing asset and adapter contracts
 
-**Included in this proposal:** documentation, production checklist, prompt patterns, asset metadata recommendations and a small commercial validation path.
-
-**Not included:** plugin execution broker, API credential storage, automated rights determination, audio mastering, DAW integration, public asset hosting, royalty administration or sales claims.
-
-## 7. Acceptance criteria for a future implementation
-
-1. Every generation has a unique asset record and immutable prompt/model provenance.
-2. Rights and intended-use review is mandatory before external publication.
-3. Revisions preserve parent/derivative relationships and checksums.
-4. Review criteria distinguish creative quality, technical quality and rights status.
-5. The workflow can operate manually without assuming that a plugin call or paid API is available.
-
-
-## 4. Asset and adapter contracts
-
-- [Asset registry](ASSET_REGISTRY.md)
 - [Asset record schema](../../../schemas/sonic-asset-record.schema.json)
 - [Provider adapter schema](../../../schemas/sonic-provider-adapter.schema.json)
 - [Asset record fixture](ASSET_RECORD_EXAMPLE.json)
 - [Provider manifest fixture](PROVIDER_MANIFEST_EXAMPLE.json)
-- [Acceptance tests](ACCEPTANCE_TESTS.md)
-- [Runtime implementation plan](IMPLEMENTATION_PLAN.md)
+
+## 6. Initial delivery status
+
+The local-first architecture, model/license admission policy, benchmark protocol and staged roadmap have been added as the P0 engineering baseline. This is not yet a claim that the runtime, model inference, studio UI or mobile package has been implemented. Those deliverables are tracked by the roadmap and must pass their respective gates.
