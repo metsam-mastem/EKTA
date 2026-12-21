@@ -9,6 +9,7 @@ EKTA/
 ├── LICENSE-STATUS.md
 ├── docs/
 │   ├── USER_DOCUMENTATION_INDEX.md
+│   ├── WHAT_WHY_HOW_STUDIO/ # Guided working-case method: WHAT, WHY, HOW, PROOF and DELIVERY
 │   ├── EWAR/               # Integrated engineering workbench and automation runtime
 │   ├── PROJECT_OVERVIEW.md
 │   ├── USER_SETUP.md
@@ -30,6 +31,8 @@ EKTA/
 ├── decision-lab/         # RFCs and ADRs
 ├── execution-lab/        # playbooks, checklists and workflows
 ├── workflows/            # knowledge intake and maintenance procedures
+├── apps/                 # standalone browser workspaces and product interfaces
+│   └── what-why-how-studio/ # Local-first guided engineering case workspace
 ├── projects/             # project implementations and subsystem specifications
 │   ├── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
 │   └── sheed-forge/      # Manifest-driven multi-engine geometry build, QA and artifact delivery
