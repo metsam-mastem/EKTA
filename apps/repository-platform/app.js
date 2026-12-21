@@ -49,7 +49,7 @@ async function readZip(file){
   const end=p+46+nameLen+extraLen+commentLen;if(end>bytes.length)throw Error("رکورد ZIP ناقص است.");
   const name=decoder.decode(bytes.slice(p+46,p+46+nameLen)).replace(/\\/g,"/");
   p=end;if(!name||name.endsWith("/"))continue;
-  if(name.startsWith("/")||/^[a-zA-Z]:/.test(name)||name.split("/").some(part=>part===".."||part==="."||part==="")||name.includes("\\0"))throw Error("مسیر ناامن در ZIP رد شد.");
+  if(name.startsWith("/")||/^[a-zA-Z]:/.test(name)||name.split("/").some(part=>part===".."||part==="."||part==="")||name.includes(String.fromCharCode(0)))throw Error("مسیر ناامن در ZIP رد شد.");
   const unixMode=madeBy===3?(external>>>16)&0xf000:0;if(unixMode===0xa000)throw Error("لینک نمادین در ZIP مجاز نیست.");
   if(uncompressed>134217728)throw Error("فایل بزرگ‌تر از سقف 128 MiB است: "+name);
   total+=uncompressed;if(total>536870912)throw Error("حجم بازشده ZIP از سقف 512 MiB بیشتر است.");
