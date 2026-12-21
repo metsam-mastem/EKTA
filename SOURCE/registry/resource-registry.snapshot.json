@@ -33,31 +33,6 @@
   },
   "duplicate_groups": [
     {
-      "url_key": "https://www.figma.com/community",
-      "record_ids": [
-        "design:figma-community",
-        "design:material3-figma"
-      ]
-    },
-    {
-      "url_key": "https://goop.so/figma",
-      "record_ids": [
-        "design:goop-design-system",
-        "design:goop-figma-kits"
-      ]
-    },
-    {
-      "url_key": "https://word.cloud.microsoft/create/en/templates",
-      "record_ids": [
-        "office:candidate:style-01",
-        "office:candidate:style-10",
-        "office:candidate:style-13",
-        "office:candidate:style-22",
-        "office:candidate:style-25",
-        "office:template:microsoft-word"
-      ]
-    },
-    {
       "url_key": "https://excel.cloud.microsoft/create/en/templates",
       "record_ids": [
         "office:candidate:style-02",
@@ -68,6 +43,30 @@
         "office:candidate:style-23",
         "office:candidate:style-26",
         "office:template:microsoft-excel"
+      ]
+    },
+    {
+      "url_key": "https://extensions.libreoffice.org",
+      "record_ids": [
+        "office:candidate:style-05",
+        "office:candidate:style-17",
+        "office:candidate:style-19",
+        "office:candidate:style-20",
+        "office:template:libreoffice-templates"
+      ]
+    },
+    {
+      "url_key": "https://github.com/modelcontextprotocol/python-sdk",
+      "record_ids": [
+        "source:mcp-python",
+        "source:mcp-python-sdk"
+      ]
+    },
+    {
+      "url_key": "https://goop.so/figma",
+      "record_ids": [
+        "design:goop-design-system",
+        "design:goop-figma-kits"
       ]
     },
     {
@@ -93,20 +92,21 @@
       ]
     },
     {
-      "url_key": "https://extensions.libreoffice.org",
+      "url_key": "https://word.cloud.microsoft/create/en/templates",
       "record_ids": [
-        "office:candidate:style-05",
-        "office:candidate:style-17",
-        "office:candidate:style-19",
-        "office:candidate:style-20",
-        "office:template:libreoffice-templates"
+        "office:candidate:style-01",
+        "office:candidate:style-10",
+        "office:candidate:style-13",
+        "office:candidate:style-22",
+        "office:candidate:style-25",
+        "office:template:microsoft-word"
       ]
     },
     {
-      "url_key": "https://github.com/modelcontextprotocol/python-sdk",
+      "url_key": "https://www.figma.com/community",
       "record_ids": [
-        "source:mcp-python",
-        "source:mcp-python-sdk"
+        "design:figma-community",
+        "design:material3-figma"
       ]
     }
   ],
