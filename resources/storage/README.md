@@ -11,7 +11,7 @@
 
 ## Current implementation
 
-The workflow .github/workflows/resource-release.yml publishes successful EKTA Office + Design Resource Launch artifacts as GitHub Release assets. It also supports manual recovery using a source workflow run ID.
+The workflow `.github/workflows/resource-release.yml` publishes successful EKTA Office + Design Resource Launch artifacts as GitHub Release assets. It supports manual recovery using a source workflow run ID and a push-triggered recovery path that selects the latest successful acquisition run when the workflow file is updated.
 
 It validates the source workflow identity and success state, downloads the named artifact, checks required files, creates a ZIP package, tests archive integrity, calculates SHA-256, writes a release manifest and checksum file, then creates a release only if its tag does not already exist. Existing assets are never overwritten.
 
@@ -29,9 +29,14 @@ Release tag format: resources-run-<workflow-run-id>.
 
 ## Recovery of the current acquisition
 
-The current source artifact is workflow run 50685076443, artifact ekta-resource-launch, ID 17389927388. After this workflow is merged into the default branch, run EKTA Resource Release Publisher manually with run ID 50685076443. This converts the temporary Actions artifact into a persistent versioned Release asset.
+The first acquisition run (`50685076443`) remains recorded as historical evidence. The latest successful acquisition run is `50707119898`; its Actions artifact (`17398791742`) was converted into a published Release:
 
-The workflow_run trigger publishes future successful resource-launch runs automatically.
+- [EKTA Resource Bundle — Run 50707119898](https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898)
+- ZIP asset: `ekta-resource-launch-50707119898.zip` (95,189,120 bytes)
+- Package SHA-256: `3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1`
+- Supporting assets: `resource-release-manifest.json` and `SHA256SUMS.txt`
+
+The `workflow_run` trigger is retained for future successful resource-launch runs. The push recovery path is available for cases where a `workflow_run` event is not delivered.
 
 ## Operational constraints
 
