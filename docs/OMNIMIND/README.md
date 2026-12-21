@@ -379,3 +379,8 @@ Do not smuggle these operations under BUILD, IMPORT or another unrelated capabil
 6. Only then change the OMNIMIND profile from plan-only for the specifically verified operation.
 
 This is a deliberate blocker, not a cosmetic missing enum. It prevents the project from claiming that an agent can install software before the execution contract and enforcement path exist.
+
+
+## Companion document — installer execution contract
+
+- [Simple user-facing installer workflow, platform adapter contract, security gates and 15-minute acceptance target](INSTALLER_EXECUTION_CONTRACT.md)
