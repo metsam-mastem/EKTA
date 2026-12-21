@@ -1,0 +1,39 @@
+{
+  "event_id": "50713844181-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T05:52:42+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50713844181-1",
+    "workflow_run_id": "50713844181",
+    "ref": "refs/heads/feat/platform-zip-import-and-docs",
+    "commit_sha": "e8d77fa5dd87c7dc632c1c041f7f98e5015be571",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(platform): verify ZIP local headers and reject NUL paths",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50713844181"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
