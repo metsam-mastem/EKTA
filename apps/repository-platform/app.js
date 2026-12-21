@@ -33,17 +33,17 @@ async function readZip(file){
  if(typeof DecompressionStream==="undefined")throw Error("این مرورگر API فشرده‌گشایی امن ZIP را پشتیبانی نمی‌کند؛ ZIP را روی دسکتاپ استخراج و پوشه را وارد کن.");
  const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
  const u16=(p)=>view.getUint16(p,true),u32=(p)=>view.getUint32(p,true);
- let eocd=-1;for(let p=Math.max(0,bytes.length-65557);p<=bytes.length-22;p++){if(u32(p)===0x06054b50)eocd=p;}
+ let eocd=-1;for(let p=bytes.length-22;p>=Math.max(0,bytes.length-65557);p--){if(u32(p)===0x06054b50&&p+22+u16(p+20)===bytes.length){eocd=p;break;}}
  if(eocd<0)throw Error("ساختار ZIP معتبر نیست (EOCD پیدا نشد).");
  if(u16(eocd+4)!==0||u16(eocd+6)!==0||u16(eocd+8)!==u16(eocd+10))throw Error("ZIP چندبخشی پشتیبانی نمی‌شود.");
  const count=u16(eocd+10),centralSize=u32(eocd+12),centralOffset=u32(eocd+16);
  if(count===0xffff||centralSize===0xffffffff||centralOffset===0xffffffff)throw Error("ZIP64 در این نسخه پشتیبانی نمی‌شود.");
- if(count>100000||centralOffset+centralSize>bytes.length)throw Error("فهرست ZIP خارج از محدوده یا بیش از حد بزرگ است.");
- const decoder=new TextDecoder("utf-8",{fatal:false}),entries=[];let p=centralOffset,total=0;
+ if(count>100000||centralOffset+centralSize>eocd)throw Error("فهرست ZIP خارج از محدوده یا بیش از حد بزرگ است.");
+ const decoder=new TextDecoder("utf-8",{fatal:false}),entries=[],seen=new Set();let p=centralOffset,total=0;
  for(let i=0;i<count;i++){
   if(p+46>bytes.length||u32(p)!==0x02014b50)throw Error("فهرست مرکزی ZIP خراب است.");
   const madeBy=bytes[p+5],flags=u16(p+8),method=u16(p+10),crc=u32(p+16),compressed=u32(p+20),uncompressed=u32(p+24),nameLen=u16(p+28),extraLen=u16(p+30),commentLen=u16(p+32),external=u32(p+38),local=u32(p+42);
-  if(flags&1)throw Error("ZIP رمزگذاری‌شده پشتیبانی نمی‌شود.");
+  if(flags&0x41)throw Error("ZIP رمزگذاری‌شده پشتیبانی نمی‌شود.");
   if(method!==0&&method!==8)throw Error("روش فشرده‌سازی ZIP پشتیبانی نمی‌شود: "+method);
   if(compressed===0xffffffff||uncompressed===0xffffffff||local===0xffffffff)throw Error("ZIP64 پشتیبانی نمی‌شود.");
   const end=p+46+nameLen+extraLen+commentLen;if(end>bytes.length)throw Error("رکورد ZIP ناقص است.");
