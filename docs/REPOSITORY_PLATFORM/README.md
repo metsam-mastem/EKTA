@@ -56,7 +56,7 @@ The importer stores file blobs and metadata in browser IndexedDB. Browser quotas
 
 ## Online web deployment
 
-After this PR is reviewed and merged, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow deploys the PWA from `apps/repository-platform/` to the repository GitHub Pages site on pushes to `main`. Until Pages is enabled and a successful deployment is visible, do not assume a public app URL exists. The app can always be run locally with the one-command HTTP server above.
+To enable deployment, first configure **Settings → Pages → Build and deployment → Source: GitHub Actions**, then add the repository Actions variable `EKTA_PAGES_ENABLED=true` under **Settings → Secrets and variables → Actions → Variables**. The workflow deploys the PWA from `apps/repository-platform/` to GitHub Pages on pushes to `main` only when that variable is enabled. The deploy job is intentionally skipped by default because `GITHUB_TOKEN` cannot create the repository Pages site when Pages has not been enabled by an administrator. Until a successful deployment is visible, do not assume a public app URL exists. The app can always be run locally with the one-command HTTP server above.
 
 ## Online connection
 
