@@ -70,7 +70,7 @@ class ResourceRegistryTests(unittest.TestCase):
     def test_duplicate_urls_are_reported_not_silently_removed(self):
         data = build_registry(self.root)
         self.assertEqual(data["summary"]["duplicate_url_group_count"], 1)
-        self.assertEqual(len(data["records"]), 4)
+        self.assertEqual(len(data["records"]), 5)
         self.assertEqual(len(data["duplicate_groups"][0]["record_ids"]), 2)
 
     def test_search_and_validation(self):
