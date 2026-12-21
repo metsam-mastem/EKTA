@@ -11,7 +11,7 @@
 
 ## Current implementation
 
-The workflow `.github/workflows/resource-release.yml` publishes successful EKTA Office + Design Resource Launch artifacts as GitHub Release assets. It supports manual recovery using a source workflow run ID and a push-triggered recovery path that selects the latest successful acquisition run when the workflow file is updated.
+The primary publisher now runs inside `.github/workflows/resource-launch.yml` immediately after the Actions artifact upload. It packages the measured output, verifies ZIP integrity, calculates SHA-256, writes a provenance manifest and checksum file, then creates the immutable GitHub Release. `.github/workflows/resource-release.yml` remains the backfill/recovery path for previously completed runs and includes manual dispatch plus a push-triggered latest-successful-run recovery path.
 
 It validates the source workflow identity and success state, downloads the named artifact, checks required files, creates a ZIP package, tests archive integrity, calculates SHA-256, writes a release manifest and checksum file, then creates a release only if its tag does not already exist. Existing assets are never overwritten.
 
@@ -36,7 +36,7 @@ The first acquisition run (`50685076443`) remains recorded as historical evidenc
 - Package SHA-256: `3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1`
 - Supporting assets: `resource-release-manifest.json` and `SHA256SUMS.txt`
 
-The `workflow_run` trigger is retained for future successful resource-launch runs. The push recovery path is available for cases where a `workflow_run` event is not delivered.
+The source workflow publishes directly, so future successful acquisitions do not depend on cross-workflow event delivery. The `workflow_run` trigger remains an additional idempotent path; the recovery workflow refuses to overwrite an existing release tag.
 
 ## Operational constraints
 
