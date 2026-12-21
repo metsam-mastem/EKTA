@@ -364,3 +364,18 @@ The right strategy is to make the system useful at small scale first, while ensu
 The earlier OMNIMIND branch was closed and must not be merged: it had diverged from current `main` by 199 commits behind and its validation run failed in an unrelated repository-wide unit-test import. The failing test was `tests/test_web_adapter.py`, which could not import `tools/build_web_adapter.py` due to a malformed regex literal on that older branch. The current `main` version of that file uses a triple-quoted raw regex and no longer contains that syntax error. This does not prove the full current-main CI is green; it only identifies and separates the historical failure from OMNIMIND.
 
 This v0.2 branch is created from current `main`. Re-run exact-head CI and schema validation. Do not copy the old branch wholesale, force-push over concurrent work, or merge based on historical checks.
+
+
+## 17. Agent capability-contract gap discovered during v0.2.1 audit
+
+The current canonical agent-profile and agent-task schemas do not define first-class INSTALL, CONFIGURE, REPAIR or PACKAGE capabilities. The OMNIMIND profile therefore remains a registered planning/research/inspection role and does not receive executable installation authority merely because its purpose mentions installation.
+
+Do not smuggle these operations under BUILD, IMPORT or another unrelated capability. Before enabling installation, prepare a separate contract-impact change:
+1. Define narrowly scoped capabilities and their risk classes.
+2. Update both canonical schemas and all validators, fixtures, policy mappings and workflow planners.
+3. Map each capability to a concrete adapter and exact target scope.
+4. Add approval, sandbox, timeout, rollback/compensation and evidence requirements.
+5. Test deny-by-default behavior, unauthorized calls, replay/idempotency and failure recovery.
+6. Only then change the OMNIMIND profile from plan-only for the specifically verified operation.
+
+This is a deliberate blocker, not a cosmetic missing enum. It prevents the project from claiming that an agent can install software before the execution contract and enforcement path exist.
