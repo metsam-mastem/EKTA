@@ -86,6 +86,46 @@ class ResourceRegistryTests(unittest.TestCase):
         self.assertEqual(data["summary"]["source_catalog_count_status"], "PASS")
         self.assertEqual(data["summary"]["acquired_archive_count"], 1)
 
+    def test_durable_release_and_acquisition_history_are_indexed(self):
+        inventory_path = self.root / (
+            "resources/acquisitions/github-actions/2026-12-20-resource-launch/inventory.json"
+        )
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+        latest = {
+            "source": {
+                "run_id": 124, "artifact_id": 457, "artifact_name": "bundle-latest",
+                "artifact_expires_at": "2027-01-04T00:00:00Z",
+            },
+            "assets": inventory["assets"],
+            "durable_storage": {
+                "provider": "github_releases", "state": "PUBLISHED",
+                "tag": "resources-run-124", "release_url": "https://example.org/release/124",
+                "published_at": "2026-12-21T00:00:00Z",
+                "package_sha256": "b" * 64, "package_size_bytes": 2048,
+                "assets": [{
+                    "name": "bundle.zip",
+                    "download_url": "https://example.org/release/124/bundle.zip",
+                }],
+            },
+        }
+        inventory["acquisition_runs"] = [
+            {"source": inventory["source"], "assets": inventory["assets"]},
+            latest,
+        ]
+        inventory["durable_storage"] = latest["durable_storage"]
+        inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
+
+        data = build_registry(self.root)
+        design = next(x for x in data["records"] if x["record_id"] == "design:library-a-design")
+        self.assertEqual(data["summary"]["acquisition_run_count"], 2)
+        self.assertEqual(design["acquisition"]["state"], "DURABLE_RELEASE_PUBLISHED")
+        self.assertEqual(
+            design["acquisition"]["durable_release"]["package_sha256"], "b" * 64
+        )
+        self.assertEqual(
+            [x["workflow_run_id"] for x in data["acquisitions"]], [123, 124]
+        )
+
     def test_duplicate_urls_are_reported_not_silently_removed(self):
         data = build_registry(self.root)
         self.assertEqual(data["summary"]["duplicate_url_group_count"], 1)
