@@ -8,6 +8,10 @@ permissions:
   actions: read
   contents: write
 
+concurrency:
+  group: source-acquisition-integrity-main
+  cancel-in-progress: false
+
 jobs:
   verify-and-record:
     if: always()
@@ -170,14 +174,31 @@ jobs:
 
       - name: Commit verified acquisition ledger
         if: success()
+        shell: bash
         run: |
+          set -euo pipefail
+          ledger="SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json"
+          cp "$ledger" /tmp/ekta-acquisition-ledger.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin main
+            git reset --hard FETCH_HEAD
+            cp /tmp/ekta-acquisition-ledger.json "$ledger"
+            git add "$ledger"
+            if git diff --cached --quiet; then
+              echo "Acquisition ledger already matches main; no commit required."
+              exit 0
+            fi
             git commit -m "data(source): record verified 50-repository acquisition ledger"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo "Acquisition ledger commit pushed successfully."
+              exit 0
+            fi
+            echo "main advanced during push; retrying against latest main (attempt $attempt/5)."
+          done
+          echo "Could not publish acquisition ledger after five fast-forward retries."
+          exit 1
 
       - name: Preserve verification report
         if: always()
