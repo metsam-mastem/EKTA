@@ -96,7 +96,7 @@ footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line);
 <section class="intro">
   <div class="panel">
     <div class="eyebrow">THE ENGINEERING QUESTION LOOP</div>
-    <div class="case-title" id="caseTitle">پرونده نمونه: سامانه اطلس مهندسی</div>
+    <label for="caseTitleInput">عنوان پرونده</label><input id="caseTitleInput" value="پرونده نمونه: سامانه اطلس مهندسی" maxlength="160">
     <p>این محیط یک روش ساخت‌یافته برای روشن‌کردن مسئله، سنجش ضرورت، طراحی سازوکار و تعریف شواهد پذیرش فراهم می‌کند.</p>
     <div class="principle">اصل راهنما: «تعریف» را با «دلیل»، «راهکار پیشنهادی» را با «قابلیت پیاده‌سازی» و «ادعا» را با «شواهد آزموده‌شده» اشتباه نگیریم.</div>
   </div>
@@ -248,7 +248,7 @@ function save(){ data.updated_at=new Date().toISOString().slice(0,10); try { loc
 function stageComplete(stage){ return stages.find(s=>s.id===stage).fields.every(f=>String(data[stage]?.[f[0]]||"").trim().length>0); }
 function fieldCount(){ return stages.reduce((n,s)=>n+s.fields.filter(f=>String(data[s.id]?.[f[0]]||"").trim()).length,0); }
 function renderSummary(){
- const count=fieldCount(), total=20, completeStages=stages.filter(s=>stageComplete(s.id)).length;
+ const count=fieldCount(), total=25, completeStages=stages.filter(s=>stageComplete(s.id)).length;
  $("completedCount").textContent=count; $("stageCount").textContent=completeStages+"/5"; $("caseStatus").textContent=data.status;
  $("overallProgress").style.width=Math.round(count/total*100)+"%"; $("progressLabel").textContent=count+" از "+total+" فیلد تکمیل شده";
  $("riskCount").textContent=String([data.why?.assumptions,data.how?.failure_modes,data.proof?.limitations].filter(x=>String(x||"").trim()).length);
@@ -299,6 +299,7 @@ $("exportCase").addEventListener("click",downloadJson);
 $("importButton").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;if(file.size>1024*1024){alert("حداکثر اندازه فایل ۱ MiB است.");return;}try{const candidate=JSON.parse(await file.text());if(!candidate.case_id||!candidate.what||!candidate.why||!candidate.how||!candidate.proof||!candidate.delivery)throw Error("ساختار پرونده معتبر نیست.");data=candidate;save();showStage("what");$("validationResult").textContent="پرونده وارد شد؛ برای بررسی کامل، اعتبارسنجی را اجرا کن.";}catch(err){alert("ورود ناموفق: "+err.message);}e.target.value="";});
 $("statusSelect").addEventListener("change",e=>{data.status=e.target.value;save();});
+$("caseTitleInput").addEventListener("input",e=>{data.title=e.target.value;save();});
 $("validateCase").addEventListener("click",validate);
 $("copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(makeReviewPrompt());$("saveStatus").textContent="پرسش‌نامه مرور کپی شد";}catch(_){const w=window.open("","_blank");if(w){w.document.write("<pre>"+esc(makeReviewPrompt())+"</pre>");}}});
 renderSummary();renderStage();
