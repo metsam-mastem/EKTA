@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from jsonschema import validate as validate_json_schema
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLAS = ROOT / "docs" / "AI_SYSTEMS_ENGINEERING_ATLAS"
+ATLAS = ROOT / "docs" / "APP_ATLAS" / "AI_SYSTEMS_REFERENCE"
 CATALOG = ATLAS / "system-catalog.json"
 SCHEMA = ROOT / "schemas" / "ai-system-component.schema.json"
 SOURCE_REGISTER = ATLAS / "SOURCE_REGISTER.csv"
@@ -73,7 +73,7 @@ def validate_catalog_data(catalog: dict, source_ids: set[str]) -> list[str]:
 
 def validate_repository(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
-    atlas = root / "docs" / "AI_SYSTEMS_ENGINEERING_ATLAS"
+    atlas = root / "docs" / "APP_ATLAS" / "AI_SYSTEMS_REFERENCE"
     catalog_path = atlas / "system-catalog.json"
     schema_path = root / "schemas" / "ai-system-component.schema.json"
     register_path = atlas / "SOURCE_REGISTER.csv"
