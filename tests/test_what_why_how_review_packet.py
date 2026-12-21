@@ -6,7 +6,7 @@ from pathlib import Path
 from tools.what_why_how.prepare_review_packet import build_review_packet
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/what-why-how/ekta-platform.case.json"
 
 
