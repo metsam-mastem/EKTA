@@ -78,7 +78,7 @@ The JSON Schema in `schemas/delivery-manifest.schema.json` defines the v1 manife
 
 ## Initial executable tool
 
-`python tools/delivery/ekta_delivery.py manifest --root DIST --output delivery.json --delivery-id EKTA-EXAMPLE-001 --name "Example" --kind SOURCE --version 0.1.0 --source-revision <commit>`
+`python tools/delivery/ekta_delivery.py manifest --root DIST --output delivery.json --delivery-id EXAMPLE-DELIVERY-001 --name "Example" --kind SOURCE --version 0.1.0 --source-revision <commit>`
 
 `python tools/delivery/ekta_delivery.py verify --root DIST --manifest delivery.json`
 
