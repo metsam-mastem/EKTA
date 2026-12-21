@@ -12,6 +12,11 @@ on:
       - EKTA Office + Design Resource Launch
     types:
       - completed
+  # Recovery trigger: publishing this workflow file also archives the latest
+  # successful acquisition run, even if a workflow_run event was not delivered.
+  push:
+    paths:
+      - ".github/workflows/resource-release.yml"
 
 permissions:
   actions: read
@@ -35,9 +40,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
           INPUT_RUN_ID: ${{ inputs.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           RUN_ID="${EVENT_RUN_ID:-${INPUT_RUN_ID}}"
+          if [ -z "$RUN_ID" ]; then
+            RUNS_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/resource-launch.yml/runs?status=success&per_page=50")"
+            RUN_ID="$(jq -r '[.workflow_runs[] | select(.name == "EKTA Office + Design Resource Launch" and .conclusion == "success")] | sort_by(.created_at) | last | .id // empty' <<< "$RUNS_JSON")"
+          fi
           test -n "$RUN_ID"
           RUN_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$RUN_ID")"
           WORKFLOW_NAME="$(jq -r '.name' <<< "$RUN_JSON")"
