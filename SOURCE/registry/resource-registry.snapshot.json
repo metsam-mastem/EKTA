@@ -27,7 +27,7 @@
     "office_software_count": 3,
     "office_template_catalog_count": 6,
     "office_template_candidate_count": 27,
-    "acquisition_run_count": 1,
+    "acquisition_run_count": 2,
     "acquired_archive_count": 6,
     "acquired_payload_bytes": 49244032
   },
@@ -186,6 +186,126 @@
           "uncompressed_bytes": 4663365
         }
       ],
+      "durable_storage": null,
+      "extraction": "NOT_PERFORMED",
+      "execution": "NOT_EXECUTED"
+    },
+    {
+      "workflow_run_id": 50707119898,
+      "artifact_id": 17398791742,
+      "artifact_name": "ekta-resource-launch",
+      "artifact_size_bytes": 95216619,
+      "artifact_sha256": "fc4127dfd99fe930fc66b7707e6830366e822b03cc5af0ba60662721212cab19",
+      "artifact_expires_at": "2027-01-04T01:23:29Z",
+      "assets": [
+        {
+          "id": "shadcn-admin",
+          "file": "shadcn-admin.zip",
+          "repository": "satnaing/shadcn-admin",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1326868,
+          "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
+          "entries": 266,
+          "uncompressed_bytes": 2063234
+        },
+        {
+          "id": "shadcnstore-dashboard",
+          "file": "shadcnstore-dashboard.zip",
+          "repository": "shadcnstore/shadcn-dashboard-landing-template",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 563663,
+          "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
+          "entries": 335,
+          "uncompressed_bytes": 1396982
+        },
+        {
+          "id": "gentelella",
+          "file": "gentelella.zip",
+          "repository": "ColorlibHQ/gentelella",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 18648527,
+          "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
+          "entries": 240,
+          "uncompressed_bytes": 20713166
+        },
+        {
+          "id": "shadcn-ui",
+          "file": "shadcn-ui.zip",
+          "repository": "shadcn-ui/ui",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 25879525,
+          "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
+          "entries": 6580,
+          "uncompressed_bytes": 52610249
+        },
+        {
+          "id": "tremor",
+          "file": "tremor.zip",
+          "repository": "tremorlabs/tremor",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1204589,
+          "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
+          "entries": 198,
+          "uncompressed_bytes": 1850926
+        },
+        {
+          "id": "radix-primitives",
+          "file": "radix-primitives.zip",
+          "repository": "radix-ui/primitives",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1620860,
+          "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
+          "entries": 808,
+          "uncompressed_bytes": 4663365
+        }
+      ],
+      "durable_storage": {
+        "provider": "github_releases",
+        "state": "PUBLISHED",
+        "release_id": 490578563,
+        "tag": "resources-run-50707119898",
+        "title": "EKTA Resource Bundle — Run 50707119898",
+        "release_url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+        "published_at": "2026-12-21T01:24:42Z",
+        "assets": [
+          {
+            "name": "ekta-resource-launch-50707119898.zip",
+            "asset_id": 913388542,
+            "size_bytes": 95189120,
+            "sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+          },
+          {
+            "name": "resource-release-manifest.json",
+            "asset_id": 913388548,
+            "size_bytes": 581,
+            "sha256": "6e4f1de90157547f2a8363567ab3fe5275144679d47e7f01da03b37fca008643",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/resource-release-manifest.json"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "asset_id": 913388551,
+            "size_bytes": 103,
+            "sha256": "0f4c3512cff41ec8cfdd160546884a18f2971d2ca05871a63fe962210c6d033a",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/SHA256SUMS.txt"
+          }
+        ],
+        "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+        "package_size_bytes": 95189120,
+        "verification": {
+          "release_published": "PASS",
+          "release_asset_metadata": "PASS",
+          "package_sha256_source": "GitHub Release asset API digest",
+          "package_archive_download_and_local_rehash": "NOT_RUN",
+          "source_archive_execution": "NOT_PERFORMED"
+        }
+      },
       "extraction": "NOT_PERFORMED",
       "execution": "NOT_EXECUTED"
     }
@@ -349,15 +469,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "gentelella.zip",
         "bytes": 18648527,
         "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
@@ -629,15 +758,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "radix-primitives.zip",
         "bytes": 1620860,
         "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
@@ -666,15 +804,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "shadcn-admin.zip",
         "bytes": 1326868,
         "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
@@ -757,15 +904,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "shadcn-ui.zip",
         "bytes": 25879525,
         "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
@@ -794,15 +950,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "shadcnstore-dashboard.zip",
         "bytes": 563663,
         "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
@@ -858,15 +1023,24 @@
       "license_verified": true,
       "license_reviewed": true,
       "acquisition": {
-        "state": "ACQUIRED_AND_INSPECTED_TEMPORARY",
+        "state": "DURABLE_RELEASE_PUBLISHED",
         "archive": "tremor.zip",
         "bytes": 1204589,
         "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
         "license_file_present": true,
-        "artifact_id": 17389927388,
+        "artifact_id": 17398791742,
         "artifact_name": "ekta-resource-launch",
-        "workflow_run_id": 50685076443,
-        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "workflow_run_id": 50707119898,
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "durable_release": {
+          "provider": "github_releases",
+          "tag": "resources-run-50707119898",
+          "url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+          "published_at": "2026-12-21T01:24:42Z",
+          "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+          "package_bytes": 95189120,
+          "package_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+        },
         "extraction": "NOT_PERFORMED",
         "execution": "NOT_EXECUTED"
       },
