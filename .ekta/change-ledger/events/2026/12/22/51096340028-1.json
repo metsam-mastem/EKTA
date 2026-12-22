@@ -1,0 +1,39 @@
+{
+  "event_id": "51096340028-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T15:29:51Z",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "dependabot[bot]",
+    "actor_type": "bot",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096340028-1",
+    "workflow_run_id": "51096340028",
+    "ref": "refs/heads/dependabot/github_actions/actions/configure-pages-6",
+    "commit_sha": "59941590df6463bf2d25ac8946e3c9e2a580fa5c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "build(deps): bump actions/configure-pages from 5 to 6\n\nBumps [actions/configure-pages](https://github.com/actions/configure-pages) from 5 to 6.\n- [Release notes](https://github.com/actions/configure-pages/releases)\n- [Commits](https://github.com/actions/configure-pages/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: actions/configure-pages\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096340028"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
