@@ -20,7 +20,7 @@ A release candidate requires static tests, browser smoke, a complete playthrough
 
 ## Known v0.1 gaps
 - Gamepad API polling is implemented for the first connected controller; controller/device compatibility has NOT RUN.
-- Checkpoint data is written to LocalStorage; load/continue behavior needs an explicit verified implementation before save/restore can be marked passed.
+- Stage checkpoint save and Continue restore are implemented; browser persistence tests have NOT RUN. The checkpoint restores stage, score and health, not exact enemy/pickup/boss positions.
 - Browser automation and device tests have not run.
 - Reduced-motion, remapping, captions and a richer settings/help UI are not yet present.
 - The prototype is not a Genesis ROM and does not model exact VDP/FM/PSG hardware.
