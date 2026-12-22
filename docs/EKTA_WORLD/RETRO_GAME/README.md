@@ -11,8 +11,8 @@ Open `apps/ekta-world-retro/index.html` directly in a modern browser. It has no 
 
 - Keyboard: arrows or A/D to move, X to jump, Z to attack, P/Escape to pause, Enter to start.
 - Touch: on-screen left/right, attack and jump buttons.
-- Gamepad: browser key events are supported; native Gamepad API polling is not implemented in v0.1.
-- Save: checkpoint button writes a local browser record. Cross-device sync is not provided.
+- Gamepad: standard Gamepad API polling supports the first connected controller, left stick/D-pad, A (jump), X (attack), and Start (pause). Controller/browser compatibility still requires device testing.
+- Save: checkpoint button stores stage, score and health in LocalStorage; Continue restores the saved stage-start checkpoint. Enemy/pickup/boss state is reset on restore. Cross-device sync is not provided.
 - Worlds: Verdant Ruins, Neon Foundry, Abyss Core. The third world includes the Null Architect boss.
 
 ## Relationship to EKTA World
