@@ -73,7 +73,7 @@ class GitRemoteManagerTests(unittest.TestCase):
         MODULE.configure_remote(
             self.repo, "origin", "https://github.com/owner/new.git", apply=True
         )
-        self.assertIn("owner/new.git", [item["url"] for item in MODULE.list_remotes(self.repo)])
+        self.assertIn("https://github.com/owner/new.git", [item["url"] for item in MODULE.list_remotes(self.repo)])
 
     def test_rejects_invalid_remote_names(self):
         for name in ("bad/name", "-option", ""):
