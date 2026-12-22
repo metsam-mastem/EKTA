@@ -84,6 +84,7 @@ def package_project(project_dir: Path, output_zip: Path) -> dict[str, Any]:
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    archive_digest = hashlib.sha256(output.read_bytes()).hexdigest()
     return {
         "status": "PACKAGED",
         "adapter_id": "browser-canvas",
@@ -93,6 +94,7 @@ def package_project(project_dir: Path, output_zip: Path) -> dict[str, Any]:
         "file_count": len(files),
         "uncompressed_bytes": total,
         "content_sha256": digest.hexdigest(),
+        "archive_sha256": archive_digest,
         "execution_performed": False,
         "network_access_performed": False,
     }
