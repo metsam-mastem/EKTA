@@ -12,3 +12,7 @@
 - [Offline launcher](../../apps/gamefoundry/index.html)
 - [Existing playable EKTA World Retro game](../../apps/ekta-world-retro/index.html)
 - [Existing retro game technical atlas](../EKTA_WORLD/RETRO_GAME/KNOWLEDGE_ATLAS.md)
+
+- [Adapter contract and support matrix](ADAPTER_CONTRACT.md)
+- [Adapter registry](ADAPTERS.json)
+- [Offline browser Canvas starter](../../apps/gamefoundry/samples/canvas-starter/index.html)
