@@ -14,7 +14,7 @@ Each website entry MUST include:
 ## Entries
 | ID | Name | Status | Path |
 |---|---|---|---|
-| `takrazm` | Takrazm sports retail reference | Initial implementation; live-site visual verification blocked | `takrazm/` |
+| `takrazm` | Takrazm sports retail reference | Live evidence captured; visual parity and runtime integration pending | `takrazm/` |
 
 ## Reproduction policy
 Implement observable layout patterns and user-facing behavior. Do not copy private source code, proprietary brand assets, product photography, text, customer data or protected design assets without permission. Clearly distinguish verified observations from inferred or proposed behavior.
