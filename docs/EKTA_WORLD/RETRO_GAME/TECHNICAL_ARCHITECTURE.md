@@ -10,7 +10,7 @@ Single self-contained HTML document. Canvas 2D renders a 320×224 logical frameb
 - **Player physics:** acceleration/friction, gravity, capped vertical velocity, axis-separated horizontal and vertical platform resolution, top landing, underside collision, side blocking, world-edge clamps, six-frame coyote window and eight-frame jump buffer.
 - **Combat:** directional melee hitboxes, enemy/boss AABB checks, invulnerability cooldown, enemy stun/recoil, boss health and aimed projectile hitboxes.
 - **World:** three stage layouts, stage-specific enemies, collectibles, exit gate, boss encounter and bounded enemy movement.
-- **Rendering:** procedural original shapes, parallax layers, stage palettes, HUD and camera shake.
+- **Rendering:** procedural original shapes, a velocity-driven EKO walk cycle, parallax layers, stage palettes, HUD and camera shake.
 - **Audio:** Web Audio oscillators/envelopes, created or resumed after user interaction.
 - **Persistence:** versioned LocalStorage checkpoint schema. Loading validates version and field types, clamps score/health and rejects invalid stage values. Restore is a stage-start checkpoint, not a full simulation snapshot.
 - **Test seam:** test-only hooks are exposed only when the explicit window.__EKTA_TEST__ flag is set; normal play does not publish debug hooks.
