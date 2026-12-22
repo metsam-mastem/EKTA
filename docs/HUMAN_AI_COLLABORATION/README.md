@@ -55,3 +55,8 @@ The target is measurable complementarity—not maximum automation, conversationa
 ## Status boundary
 
 This package is a researched specification and learning resource. It does not install a runtime, train model weights, create an account-wide memory export, run longitudinal experiments or prove that every described capability is implemented. Refer to the relevant subsystem and exact CI evidence before making operational claims.
+
+
+## ECP 2.0 — Engineering Collaboration Protocol
+
+The operational collaboration profile, runbook, authorization policy, prompt library, request schema, delivery criteria and Agent Skill are maintained in [ECP 2.0](ECP_2.0/README.md). This package specializes the existing HAIC method and reuses canonical EKTA registries and runtime contracts; it does not create a parallel runtime or permission system.
