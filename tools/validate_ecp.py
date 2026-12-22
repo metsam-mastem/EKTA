@@ -53,7 +53,7 @@ def validate_skill(skill_path: Path = SKILL_FILE, root: Path = ROOT) -> list[str
         content = skill_path.read_text(encoding="utf-8")
     except OSError as exc:
         return [f"Agent Skill cannot be read: {exc}"]
-    match = re.match(r"^---\\s*\\n(.*?)\\n---\\s*\\n", content, flags=re.DOTALL)
+    match = re.match(r"^---\s*\n(.*?)\n---\s*\n", content, flags=re.DOTALL)
     if not match:
         return ["Agent Skill must start with YAML frontmatter delimited by ---"]
     try:
@@ -75,7 +75,7 @@ def validate_skill(skill_path: Path = SKILL_FILE, root: Path = ROOT) -> list[str
     for heading in ("## Canonical references", "## Workflow", "## TEIR", "## Stop conditions"):
         if heading not in content:
             errors.append(f"Agent Skill missing required section: {heading}")
-    refs = re.findall(r"^\\s*-\\s+`((?:docs|schemas|orchestration)/[^`]+)`", content, flags=re.MULTILINE)
+    refs = re.findall(r"^\s*-\s+`((?:docs|schemas|orchestration)/[^`]+)`", content, flags=re.MULTILINE)
     for reference in refs:
         if not (root / reference).is_file():
             errors.append(f"Agent Skill reference does not resolve: {reference}")
