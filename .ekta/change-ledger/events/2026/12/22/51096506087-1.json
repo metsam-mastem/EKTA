@@ -1,0 +1,39 @@
+{
+  "event_id": "51096506087-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T15:30:33Z",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "dependabot[bot]",
+    "actor_type": "bot",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096506087-1",
+    "workflow_run_id": "51096506087",
+    "ref": "refs/heads/dependabot/gradle/projects/emew-android-workstation/org.apache.commons-commons-lang3-3.22.0",
+    "commit_sha": "f8f7091015cbc1d94043057685d71c951be3071f",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "build(deps): bump org.apache.commons:commons-lang3\n\nBumps org.apache.commons:commons-lang3 from 3.18.0 to 3.22.0.\n\n---\nupdated-dependencies:\n- dependency-name: org.apache.commons:commons-lang3\n  dependency-version: 3.22.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096506087"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
