@@ -172,6 +172,6 @@ The existing Git Ecosystem workflow `.github/workflows/ekta-git-ecosystem.yml` r
 | SSH authentication from user's Termux device | NOT RUN — device not accessible from this session |
 | HTTPS credential-helper authentication | NOT RUN |
 | Real EKTA fetch/push | NOT RUN |
-| GitHub Actions result | Pending workflow execution |
+| GitHub Actions result | PASS — run #102 / validation workflow completed successfully; 8 remote tests and 18 existing ecosystem tests passed |
 
 A GitHub API connection is not evidence that the user's Termux SSH key or local Git remote is configured. Device-level checks must be performed on the device.
