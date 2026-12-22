@@ -53,6 +53,6 @@ ECP در این بسته به معنی Engineering Collaboration Protocol است
 
 ## محدودیت اجرایی باقی‌مانده
 
-- Runtime adapter برای تبدیل envelope به Agent Task: NOT IMPLEMENTED؛ نیازمند ADR، capability crosswalk، approval enforcement و تست مستقل است.
+- Pure request-to-Agent-Task projection adapter: IMPLEMENTED در runtime/ekta_runtime/ecp_adapter.py؛ اجرای task، approval enforcement و tool invocation همچنان خارج از دامنه و غیرفعال است.
 - Human-in-the-loop benchmark: NOT RUN؛ داده واقعی، evaluator مستقل و ثبت زمان/هزینه لازم است.
 - Skill auto-discovery/execution: NOT ENABLED؛ فرمت بسته‌بندی و cold-start validation به معنی فعال‌سازی runtime نیست.
