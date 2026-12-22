@@ -38,11 +38,11 @@ Open http://127.0.0.1:8000
 Copy `wordpress/takrazm-reference/` into `wp-content/themes/`, activate it, install WooCommerce separately, create a Primary menu in Appearance → Menus, and configure a site logo. The theme uses native WooCommerce product/category APIs; product catalog data is not bundled.
 
 ## Verification
-- Python smoke tests: PASS (5/5 in local isolated test run).
+- Python smoke tests: PASS (6/6 in local isolated test run).
 - PHP syntax lint: PASS for functions.php, header.php and front-page.php.
 - WordPress runtime and WooCommerce integration: NOT RUN.
 - Screenshot pixel-diff / visual parity: NOT RUN.
 - Checkout and payment flows: NOT RUN.
 
 ## Limitations
-The screenshot files are currently hosted as signed temporary capture links; they expire around 2026-12-29 17:05 UTC. The images have not yet been exported as durable binary files into the repository. Exact computed CSS geometry and interaction states require a browser DevTools measurement pass. Do not copy Takrazm's logo, proprietary font files, product photography or page copy into a redistributed theme without permission.
+The screenshot files are currently hosted as signed temporary capture links; desktop and mobile captures expire around 2026-12-29 17:05–17:10 UTC. The images have not yet been exported as durable binary files into the repository. Exact computed CSS geometry and interaction states require a browser DevTools measurement pass. Do not copy Takrazm's logo, proprietary font files, product photography or page copy into a redistributed theme without permission.
