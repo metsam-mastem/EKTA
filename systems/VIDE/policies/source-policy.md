@@ -13,7 +13,7 @@
 
 ## Engine licensing
 
-- Crawl4AI: Apache-2.0; include required notices/attribution when distributing according to upstream terms.
+- Crawl4AI: Apache-2.0; deployment pin currently targets upstream 0.9.6. Include required notices/attribution when distributing according to upstream terms.
 - Crawlee: Apache-2.0; include license and notice obligations when distributing.
 - Firecrawl: primarily AGPL-3.0; no vendoring or modified redistribution without a component-level license and compliance review. Keep the API adapter.
 - Pin exact release versions and record repository URL, tag/commit, license, checksum, dependency inventory and review date before production deployment.
