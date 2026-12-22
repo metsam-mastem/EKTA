@@ -16,7 +16,7 @@ Open apps/ekta-world-retro/index.html in a modern browser. It has no network req
 - Worlds: Verdant Ruins, Neon Foundry and Abyss Core. The third world includes the Null Architect boss and aimed projectiles.
 
 ## v0.3 engineering
-The candidate adds axis-separated platform collision response (top, underside and side), world-edge clamps, AABB combat hitboxes, bounded hover/chase behavior, stage transient resets, input cleanup, safer Gamepad access and validated checkpoint loading. The headless suite now covers collision geometry, coyote time, save validation and stage reset. CI must pass on the final candidate SHA before merge.
+The candidate includes a procedural two-pose EKO walk cycle and adds axis-separated platform collision response (top, underside and side), world-edge clamps, AABB combat hitboxes, bounded hover/chase behavior, stage transient resets, input cleanup, safer Gamepad access and validated checkpoint loading. The headless suite now covers collision geometry, coyote time, save validation and stage reset. CI must pass on the final candidate SHA before merge.
 
 ## Relationship and boundaries
 The game is a separate entertainment mode. It must not mint canonical knowledge IDs, mutate repository data, execute agents or imply that game achievements are verified EKTA delivery. The browser build is Genesis-inspired, not a native Genesis ROM. SGDK/68000 production is a separate target in docs/MEDIA_MOTION_FOUNDRY/RETRO_16BIT_SDK.md.
