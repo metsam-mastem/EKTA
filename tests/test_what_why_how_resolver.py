@@ -16,9 +16,9 @@ class TypedAuthorityResolverTests(unittest.TestCase):
             "resources": [{"id": "src-1", "name": "Source One"}]
         }), encoding="utf-8")
         (root / "docs/APP_ATLAS/catalog/evidence.jsonl").write_text(
-            '{"evidence_id":"ev-1","claim":"Claim"}\\n', encoding="utf-8")
+            '{"evidence_id":"ev-1","claim":"Claim"}\n', encoding="utf-8")
         (root / "docs/APP_ATLAS/catalog/repository-resources.jsonl").write_text(
-            '{"resource_id":"repo-1","evidence_ids":["ev-1"]}\\n', encoding="utf-8")
+            '{"resource_id":"repo-1","evidence_ids":["ev-1"]}\n', encoding="utf-8")
         return tmp, root
 
     def test_resolves_json_authority_with_revision_and_digest(self):
@@ -51,7 +51,7 @@ class TypedAuthorityResolverTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         path = root / "docs/APP_ATLAS/catalog/evidence.jsonl"
         path.write_text(
-            '{"evidence_id":"ev-1"}\\n{"evidence_id":"ev-1"}\\n',
+            '{"evidence_id":"ev-1"}\n{"evidence_id":"ev-1"}\n',
             encoding="utf-8")
         result = resolve_authority(root, "evidence", "ev-1")
         self.assertEqual(result["status"], "AMBIGUOUS")
