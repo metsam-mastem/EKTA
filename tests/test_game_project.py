@@ -33,6 +33,33 @@ class GameProjectValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "inside the project"):
                 validate_project(root)
 
+    def test_rejects_malformed_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "game.project.json").write_text("{broken", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "valid UTF-8 JSON"):
+                validate_project(root)
+
+    def test_rejects_non_string_target_and_adapter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.html").write_text("ok", encoding="utf-8")
+            manifest = {
+                "schema_version": "1.0",
+                "game_id": "test.invalid",
+                "engine": {"adapter_id": 7},
+                "targets": ["web", ""],
+                "entry_point": "index.html",
+            }
+            (root / "game.project.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "adapter_id"):
+                validate_project(root)
+
+    def test_rejects_missing_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Missing game.project.json"):
+                validate_project(Path(tmp) / "empty")
+
 
 if __name__ == "__main__":
     unittest.main()
