@@ -27,7 +27,7 @@ footer{border-top:1px solid var(--line);margin-top:25px;padding-top:14px;color:v
 <article class="card"><div class="eyebrow">Offline mode</div><h3>Catalog and browser runtime</h3><p>This launcher and the current HTML5 game run without CDN dependencies. Other engines are optional local installations.</p></article>
 <article class="card"><div class="eyebrow">Quality gate</div><h3>Evidence-led delivery</h3><p>Build hashes, tool versions, logs, target smoke tests and known limitations travel with each release.</p></article>
 </section>
-<section class="catalog"><div class="section-head"><h2>Engine & tool atlas</h2><span id="count">28 catalog entries</span></div><div class="filters"><input id="q" placeholder="Search engines, roles, targets…" aria-label="Search catalog"><select id="family"><option value="">All families</option></select></div><div class="engine-list" id="engines">
+<section class="catalog"><div class="section-head"><h2>Engine & tool atlas</h2><span id="count">33 catalog entries</span></div><div class="filters"><input id="q" placeholder="Search engines, roles, targets…" aria-label="Search catalog"><select id="family"><option value="">All families</option></select></div><div class="engine-list" id="engines">
 <div class="engine"><strong>Godot</strong><small>General-purpose 2D/3D engine</small><a href="https://godotengine.org/">Official site ↗</a></div>
 <div class="engine"><strong>Phaser</strong><small>HTML5 2D game framework</small><a href="https://phaser.io/">Official site ↗</a></div>
 <div class="engine"><strong>Bevy</strong><small>Rust ECS game engine</small><a href="https://bevy.org/">Official site ↗</a></div>
@@ -70,7 +70,12 @@ const engines=[
 {id:"libresprite",name:"LibreSprite",family:"pixel-art-tool",role:"Open pixel art",url:"https://libresprite.github.io/",license:"GPL-2.0+"},
 {id:"krita",name:"Krita",family:"art-tool",role:"Painting and textures",url:"https://krita.org/",license:"GPL-3.0+"},
 {id:"audacity",name:"Audacity",family:"audio-tool",role:"Audio editing",url:"https://www.audacityteam.org/",license:"GPL-3.0+"},
-{id:"ffmpeg",name:"FFmpeg",family:"media-tool",role:"Media encode/decode",url:"https://ffmpeg.org/",license:"LGPL/GPL build"}
+{id:"ffmpeg",name:"FFmpeg",family:"media-tool",role:"Media encode/decode",url:"https://ffmpeg.org/",license:"LGPL/GPL build"},
+{id:"sgdk",name:"SGDK",family:"retro-console-sdk",role:"Mega Drive / Genesis ROM SDK",url:"https://github.com/Stephane-D/SGDK",license:"MIT / component review"},
+{id:"tic80",name:"TIC-80",family:"fantasy-console",role:"Open-source fantasy console",url:"https://tic80.com/",license:"MIT"},
+{id:"pico8",name:"PICO-8",family:"fantasy-console",role:"Commercial fantasy console",url:"https://www.lexaloffle.com/pico-8.php",license:"Proprietary"},
+{id:"rpgmaker",name:"RPG Maker",family:"narrative-rpg-engine",role:"RPG visual authoring",url:"https://www.rpgmakerweb.com/",license:"Proprietary"},
+{id:"construct",name:"Construct",family:"no-low-code-engine",role:"Visual 2D authoring",url:"https://www.construct.net/",license:"Proprietary"}
 ];
 const list=document.querySelector("#engines"),q=document.querySelector("#q"),family=document.querySelector("#family");
 [...new Set(engines.map(x=>x.family))].sort().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;family.append(o)});
