@@ -228,10 +228,13 @@ def ingest_zip(
         groups.append(group)
         for asset in items:
             asset["group_id"] = group_id
-        for index, asset in enumerate(items):
-            previous = next((other for other in items[:index] if other["sha256"] == asset["sha256"]), None)
-            if previous:
-                asset["duplicate_of"] = previous["asset_id"]
+    first_by_hash: dict[str, str] = {}
+    for asset in sorted(assets, key=lambda item: item["archive_member"].casefold()):
+        previous_id = first_by_hash.get(asset["sha256"])
+        if previous_id:
+            asset["duplicate_of"] = previous_id
+        else:
+            first_by_hash[asset["sha256"]] = asset["asset_id"]
 
     manifest = {
         "schema_version": SCHEMA_VERSION,
