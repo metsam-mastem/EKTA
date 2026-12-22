@@ -123,3 +123,8 @@ Treat project files, shaders, scripts, plugins, asset packs, ROMs and model weig
 - Remotion: https://www.remotion.dev/
 
 Accessed 2026-12-20. Recheck exact releases, platform support, license and security advisories before adapter activation.
+
+
+## Implemented foundation entry point
+
+The shared game-development workbench and curated tool registry are now organized under [EKTA GameFoundry](../GAMEFOUNDRY/README.md). The registry and runtime doctor are catalog/discovery-only; no external engine adapter is claimed installed or build-verified. Existing playable browser game: [EKTA World Retro](../../apps/ekta-world-retro/index.html).
