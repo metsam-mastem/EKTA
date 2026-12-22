@@ -80,7 +80,7 @@ A dedicated GitHub Actions workflow (`.github/workflows/flujo-integration.yml`) 
 | Current supported Node.js lanes | PASS (22.24.0 and 24.24.0 meet engine range) |
 | Latest upstream FLUJO release | PASS (`v3.51.3`, tag commit pinned) |
 | Historical release catalogue | PASS (53 releases indexed) |
-| Release downloader tests | NOT RUN in this environment |
+| Release downloader tests | PASS (3 tests; GitHub Actions run 51198113063) |
 | Full dependency installation | NOT RUN |
 | Typecheck / lint / build / Jest / E2E | NOT RUN |
 | Independent security review | NOT RUN |
