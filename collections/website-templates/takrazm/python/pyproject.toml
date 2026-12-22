@@ -16,5 +16,8 @@ dev = ["pytest>=8", "httpx>=0.27"]
 where = ["."]
 include = ["takrazm*"]
 
+[tool.setuptools.package-data]
+takrazm = ["templates/*.html", "static/*.css"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
