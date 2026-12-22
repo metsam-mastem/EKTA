@@ -1,0 +1,39 @@
+{
+  "event_id": "51200000337-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:10:23+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51200000337-1",
+    "workflow_run_id": "51200000337",
+    "ref": "refs/heads/feat/vibe-brand-engineering-atlas-v0.1",
+    "commit_sha": "44f891c601fa6b082b176874d69ee88b3445da8f",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(vibe): add brand-identity.example.json",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51200000337"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
