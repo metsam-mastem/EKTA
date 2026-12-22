@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "h2ai-request-orchestrator",
+  "version": "0.1.0",
+  "description": "Routes natural-language requests and project work to the right verified outcome using bounded workflows, existing host tools, explicit authority and evidence-based delivery.",
+  "author": {
+    "name": "EKTA"
+  },
+  "keywords": [
+    "request-routing",
+    "workflow-orchestration",
+    "project-execution",
+    "quality-assurance",
+    "evidence",
+    "skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "H2AI Request Orchestrator",
+        "shortDescription": "Route requests to outcomes",
+        "longDescription": "Turn questions, ideas, research, project instructions and follow-up messages into the right verified outcome. The workflow classifies intent, recovers relevant context, defines a bounded destination, plans dependencies, resolves available host tools, checks permissions, verifies artifacts and records evidence. It supports direct answers, research, design, development, integration, audits, operations, creative work and commercial validation. It uses host-native tools when available and does not provide an independent remote execution service. High-impact actions such as merge, publish, deploy, payment, deletion and device control remain separately approval-gated.",
+        "developerName": "EKTA",
+        "category": "Productivity",
+        "capabilities": [
+          "Workflow orchestration",
+          "Task planning",
+          "Quality assurance"
+        ],
+        "defaultPrompt": [
+          "Route this request to the right workflow and verified deliverable.",
+          "Turn this idea into a bounded execution plan with acceptance tests.",
+          "Audit this project, recover its current state and report evidence-backed gaps."
+        ]
+      }
+    }
+  }
+}
