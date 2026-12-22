@@ -1,0 +1,39 @@
+{
+  "event_id": "51096342139-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T15:29:52Z",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "dependabot[bot]",
+    "actor_type": "bot",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096342139-1",
+    "workflow_run_id": "51096342139",
+    "ref": "refs/heads/dependabot/github_actions/actions/github-script-9",
+    "commit_sha": "209709fcd03e5a8abf898f3b56e3e23b95382609",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "build(deps): bump actions/github-script from 7 to 9\n\nBumps [actions/github-script](https://github.com/actions/github-script) from 7 to 9.\n- [Release notes](https://github.com/actions/github-script/releases)\n- [Commits](https://github.com/actions/github-script/compare/v7...v9)\n\n---\nupdated-dependencies:\n- dependency-name: actions/github-script\n  dependency-version: '9'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096342139"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
