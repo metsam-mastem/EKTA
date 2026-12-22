@@ -310,3 +310,60 @@ plugins:
     timeout_seconds: 900
     evidence_required: true
     notes: "Research conclusions require claim-level source records; registry status is not evidence of execution."
+  - plugin_id: "vide.crawl4ai.adapter"
+    version: "0.2.0"
+    name: "VIDE Crawl4AI Adapter"
+    description: "Primary bounded web extraction adapter for VIDE through the local or explicitly approved Crawl4AI service."
+    kind: "adapter"
+    status: "registered"
+    owner: "EKTA VIDE"
+    license: "Apache-2.0 upstream; see systems/VIDE/policies/source-policy.md"
+    tool_versions: ["Crawl4AI 0.9.x; deployment pin is independently reviewed"]
+    platforms: ["python>=3.11", "docker"]
+    capabilities: [DISCOVER, INSPECT, IMPORT, TEST]
+    permissions: [network.access]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 600
+    evidence_required: true
+    notes: "Adapter code is present. No EKTA worker dispatch or production service connection is enabled by registration."
+  - plugin_id: "vide.crawlee.worker"
+    version: "0.2.0"
+    name: "VIDE Crawlee Worker"
+    description: "Optional bounded same-hostname Playwright crawler with robots.txt respect and no stealth or proxy rotation."
+    kind: "adapter"
+    status: "registered"
+    owner: "EKTA VIDE"
+    license: "Apache-2.0 upstream; see systems/VIDE/policies/source-policy.md"
+    tool_versions: ["Crawlee for Python >=1.11,<2", "Playwright Chromium"]
+    platforms: ["python>=3.11", "linux", "windows", "macos"]
+    capabilities: [DISCOVER, INSPECT, IMPORT, TEST]
+    permissions: [network.access, process.spawn]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 1800
+    evidence_required: true
+    notes: "Optional worker source is present; package/browser installation and execution broker integration remain unverified."
+  - plugin_id: "vide.firecrawl.adapter"
+    version: "0.2.0"
+    name: "VIDE Firecrawl Compatibility Adapter"
+    description: "Retained Firecrawl v2 compatibility adapter and retryable single-page fallback for VIDE."
+    kind: "adapter"
+    status: "registered"
+    owner: "EKTA VIDE"
+    license: "Primarily AGPL-3.0 upstream; adapter only, no source vendoring"
+    tool_versions: ["Firecrawl v2 API-compatible"]
+    platforms: ["python>=3.11"]
+    capabilities: [INSPECT, IMPORT, TEST]
+    permissions: [network.access]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: []
+    output_schemas: []
+    timeout_seconds: 300
+    evidence_required: true
+    notes: "Fallback is restricted to retryable single-page service failures; policy/auth/rate-limit denials are terminal."
