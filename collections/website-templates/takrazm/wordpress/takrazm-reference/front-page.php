@@ -33,10 +33,13 @@
         echo '<ul class="products columns-4">';
         foreach ($products as $product):
           $post_object = get_post($product->get_id());
-          setup_postdata($GLOBALS['post'] = $post_object);
+          $GLOBALS['post'] = $post_object;
+          $GLOBALS['product'] = $product;
+          setup_postdata($post_object);
           wc_get_template_part('content', 'product');
         endforeach;
         wp_reset_postdata();
+        unset($GLOBALS['product']);
         echo '</ul>';
       else:
         echo '<div class="tr-empty">' . esc_html__('محصولی برای نمایش وجود ندارد.', 'takrazm-reference') . '</div>';
