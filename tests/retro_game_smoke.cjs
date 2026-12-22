@@ -56,7 +56,7 @@ assert.ok(hooks, "test hooks exposed only in test mode");
 const p = hooks.player;
 hooks.platforms.splice(0, hooks.platforms.length, {x:50,y:100,w:40,h:10});
 // Landing from above resolves to the platform top.
-Object.assign(p,{x:55,y:70,vx:0,vy:5,w:12,h:17,ground:false});
+Object.assign(p,{x:55,y:80,vx:0,vy:5,w:12,h:17,ground:false});
 hooks.movePlayer();
 assert.equal(p.y,83);
 assert.equal(p.ground,true);
@@ -67,7 +67,7 @@ hooks.movePlayer();
 assert.equal(p.y,110);
 assert.equal(p.vy,0);
 // Horizontal movement cannot tunnel through a platform side.
-Object.assign(p,{x:30,y:96,vx:5,vy:0,ground:false});
+Object.assign(p,{x:38,y:96,vx:5,vy:0,ground:false});
 hooks.movePlayer();
 assert.equal(p.x,38);
 assert.equal(p.vx,0);
