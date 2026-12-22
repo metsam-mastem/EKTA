@@ -1,0 +1,16 @@
+/*
+Theme Name: Takrazm Reference
+Theme URI: https://github.com/metsam-mastem/EKTA
+Author: EKTA Web Reverse Engineering Lab
+Description: Clean-room Persian RTL sports retail storefront starter with WooCommerce compatibility.
+Version: 0.1.0
+Requires at least: 6.2
+Tested up to: 6.8
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+Text Domain: takrazm-reference
+*/
+:root{--tr-ink:#17212b;--tr-muted:#66717d;--tr-accent:#c62828;--tr-surface:#fff;--tr-canvas:#f4f6f8;--tr-line:#e4e8ec;--tr-radius:12px;--tr-width:1240px}
+*{box-sizing:border-box}html{direction:rtl}body{margin:0;background:var(--tr-canvas);color:var(--tr-ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}a:hover{color:var(--tr-accent)}img{max-width:100%;height:auto}.tr-container{width:min(calc(100% - 32px),var(--tr-width));margin-inline:auto}.tr-topbar{background:#17212b;color:#fff;font-size:13px;padding:6px 0}.tr-header{background:#fff;border-bottom:1px solid var(--tr-line)}.tr-header-inner{display:flex;align-items:center;gap:24px;padding:18px 0}.tr-brand{font-size:24px;font-weight:800;white-space:nowrap}.tr-search{flex:1}.tr-search input{width:100%;padding:12px 16px;border:1px solid var(--tr-line);border-radius:8px;font:inherit}.tr-nav{background:#fff;border-bottom:1px solid var(--tr-line)}.tr-nav ul{display:flex;gap:24px;list-style:none;padding:10px 0;margin:0;flex-wrap:wrap}.tr-main{padding:28px 0}.tr-section{margin:0 0 32px}.tr-section h1,.tr-section h2{margin:0 0 16px}.tr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tr-card{background:#fff;border:1px solid var(--tr-line);border-radius:var(--tr-radius);overflow:hidden}.tr-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}.tr-card-body{padding:14px}.tr-price{font-weight:700;color:var(--tr-accent)}.tr-footer{background:#17212b;color:#fff;padding:32px 0;margin-top:48px}.tr-button{display:inline-block;background:var(--tr-accent);color:#fff;padding:9px 16px;border-radius:8px}.tr-empty{background:#fff;padding:28px;border:1px solid var(--tr-line);border-radius:var(--tr-radius)}
+@media(max-width:900px){.tr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tr-header-inner{gap:12px;flex-wrap:wrap}.tr-search{order:3;flex-basis:100%}}
+@media(max-width:600px){.tr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tr-container{width:min(calc(100% - 20px),var(--tr-width))}.tr-nav ul{gap:12px}.tr-brand{font-size:20px}}
