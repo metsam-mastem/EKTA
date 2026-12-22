@@ -37,7 +37,7 @@ AEDS coordinates and records delivery. It is not a universal compiler, runtime, 
 - **Artifact Workbench** — browser-based artifact intake, editing, preview and project export.
 - **UAPGE** — installer and portable package generation target.
 - **Universal Workbench / WBR** — workspace and build-task orchestration.
-- **UCEF** — capability discovery, run tracking and artifact indexing.
+- **UCEF** — proposed capability/run integration; PR #376 is closed unmerged, so it is not assumed to be available at runtime.
 - **EKTA Runtime** — trusted execution adapters and API boundary.
 - **SOURCE / RAKE** — acquisition, source provenance and safe extraction.
 - **Git / GitHub Actions** — source history, CI and temporary build staging; Actions artifacts are not durable releases.
