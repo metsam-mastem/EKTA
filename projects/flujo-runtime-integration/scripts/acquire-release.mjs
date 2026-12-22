@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Transform } from 'node:stream';
 import { Readable } from 'node:stream';
@@ -76,8 +76,10 @@ async function downloadVerified(asset, destination, tag) {
 
   const expected = asset.digest.slice('sha256:'.length).toLowerCase();
   const hash = createHash('sha256');
+  let receivedBytes = 0;
   const meter = new Transform({
     transform(chunk, encoding, callback) {
+      receivedBytes += chunk.length;
       hash.update(chunk);
       callback(null, chunk);
     }
@@ -86,6 +88,9 @@ async function downloadVerified(asset, destination, tag) {
   try {
     await pipeline(Readable.fromWeb(response.body), meter, createWriteStream(temporary, { flags: 'wx' }));
     const actual = hash.digest('hex');
+    if (Number.isSafeInteger(asset.size) && receivedBytes !== asset.size) {
+      throw new Error(`size mismatch: expected ${asset.size} bytes, received ${receivedBytes}`);
+    }
     if (actual !== expected) throw new Error(`SHA-256 mismatch: expected ${expected}, received ${actual}`);
     await rename(temporary, destination);
     await writeFile(`${destination}.verified.json`, JSON.stringify({
@@ -109,6 +114,14 @@ async function main() {
   const outputDir = path.resolve(options.out, release.tag_name, `${options.platform}-${options.arch}`);
   await mkdir(outputDir, { recursive: true });
   const destination = path.join(outputDir, asset.name);
+  for (const candidate of [destination, `${destination}.verified.json`]) {
+    try {
+      await access(candidate);
+      throw new Error(`refusing to overwrite existing artifact or receipt: ${candidate}; choose a new --out directory`);
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+  }
   const digest = await downloadVerified(asset, destination, release.tag_name);
   process.stdout.write(JSON.stringify({ status: 'PASS', version: release.tag_name, asset: asset.name, destination, sha256: digest }, null, 2) + '\n');
 }
