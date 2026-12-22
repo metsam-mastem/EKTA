@@ -155,3 +155,16 @@ The upstream landing page displayed 3.50.3 while the release and package metadat
 - `tests/acquire-release.test.mjs` adds deterministic version parsing and artifact-selection tests.
 
 **Execution status:** downloader implementation is committed to the feature branch, but its real network download and test suite have **NOT RUN** in this environment. No desktop installer or runtime binary is claimed as downloaded or installed. Historical binaries are intentionally acquired on demand; mirroring all versions/platforms would duplicate many gigabytes and is not required for reproducible compatibility testing.
+
+
+## 12. Dedicated integration CI evidence
+
+GitHub Actions workflow `.github/workflows/flujo-integration.yml` completed successfully for commit `59d046612d9a3b4899791be4c7771848733adc76`:
+
+- Run: [51198113063](https://github.com/metsam-mastem/EKTA/actions/runs/51198113063)
+- Node.js syntax check: PASS
+- Release version / platform asset-selection tests: PASS (3 tests)
+- Python archive auditor and read-only adapter tests: PASS (12 tests)
+- Release catalogue / source manifest JSON consistency: PASS
+
+This verifies the checked-in integration foundation and deterministic selection logic. It does **not** verify an actual binary download, installer execution, FLUJO runtime startup, dependency installation, production API behavior or security acceptance; those remain NOT RUN/BLOCKED.
