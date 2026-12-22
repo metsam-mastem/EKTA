@@ -22,11 +22,12 @@ Acceptance: all required checks have evidence and no unresolved critical/high fi
 
 ## Phase 2 — Adapter contract and compatibility
 
-- [ ] Inspect exact API route inventory and authentication behavior.
+- [x] Inspect exact API route inventory and selected read-only handler behavior.
 - [ ] Generate versioned OpenAPI/JSON schemas for supported calls.
-- [ ] Implement health/capability discovery and flow invocation.
-- [ ] Implement run polling, cancellation, timeout and idempotency.
-- [ ] Implement human-task handoff without treating timeout as approval.
+- [x] Implement loopback-first read-only client for health, flows, active runs, human tasks, approvals and flow model scope.
+- [ ] Implement flow invocation, run polling, cancellation, timeout and idempotency (write-capable adapter remains disabled).
+- [ ] Implement human-task answer/approval handoff without treating timeout as approval.
+- [x] Add 12 synthetic adapter/archive tests.
 - [ ] Add contract tests against a disposable FLUJO instance.
 
 Acceptance: adapter passes positive, negative, timeout, replay and authorization tests.
