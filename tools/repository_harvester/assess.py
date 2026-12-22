@@ -22,6 +22,15 @@ def request_json(url: str, token: str | None, timeout: int = 30):
                     retry = max(1, int(reset) - int(time.time()))
                 time.sleep(min(max(retry,5),90))
                 continue
+            if exc.code in (408,425,500,502,503,504) and attempt < 4:
+                retry = int(exc.headers.get("Retry-After","0") or 0)
+                time.sleep(min(max(retry, 2 ** attempt), 30))
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < 4:
+                time.sleep(min(2 ** attempt, 30))
+                continue
             raise
 
 def _age_days(value: str | None, now: dt.datetime) -> int | None:
