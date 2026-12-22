@@ -150,7 +150,7 @@ def validate() -> list[str]:
             relative = target.split("#", 1)[0]
             target_path = (path.parent / relative).resolve()
             if relative and not target_path.exists():
-                errors.append(f"{path.relative_to(ROOT)}: broken local link {target}")
+                errors.append(f"{path.relative_to(ROOT)}: broken local link {target} (resolved={target_path}, root={ROOT}, exists={target_path.exists()})")
     return errors
 
 
