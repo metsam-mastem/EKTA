@@ -64,6 +64,34 @@ class AEDSDeliveryTests(unittest.TestCase):
 
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "preserve")
 
+    def test_build_rejects_symlink_source_root(self) -> None:
+        source = self.make_source()
+        source_link = self.root / "source-link"
+        source_link.symlink_to(source, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symbolic link"):
+            self.build(source_link, self.root / "delivery", "EKTA-AEDS-TEST-004")
+
+    def test_build_rejects_symlink_output_path(self) -> None:
+        source = self.make_source()
+        target = self.root / "empty-target"
+        target.mkdir()
+        output_link = self.root / "delivery-link"
+        output_link.symlink_to(target, target_is_directory=True)
+
+        with self.assertRaisesRegex(ValueError, "symbolic link"):
+            self.build(source, output_link, "EKTA-AEDS-TEST-005")
+        self.assertTrue(target.is_dir())
+        self.assertEqual(list(target.iterdir()), [])
+
+    def test_verify_requires_manifest_inside_delivery_root(self) -> None:
+        output = self.root / "delivery"
+        result = self.build(self.make_source(), output, "EKTA-AEDS-TEST-006")
+        external_manifest = self.root / "external-delivery.json"
+        external_manifest.write_bytes(Path(result["manifest"]).read_bytes())
+
+        with self.assertRaisesRegex(ValueError, "inside"):
+            verify_delivery(output, external_manifest)
+
     def test_verify_delivery_detects_archive_tampering(self) -> None:
         output = self.root / "delivery"
         result = self.build(self.make_source(), output, "EKTA-AEDS-TEST-003")
