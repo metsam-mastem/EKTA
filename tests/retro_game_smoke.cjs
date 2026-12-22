@@ -84,6 +84,31 @@ assert.equal(p.coyote,0);
 Object.assign(p,{ground:false,coyote:0,vy:0});
 hooks.jump();
 assert.equal(p.vy,0);
+// Jump buffer remains eligible for all eight update opportunities.
+Object.assign(p,{ground:false,coyote:0,buffer:0,vy:0});
+hooks.pressed.add("KeyX");
+hooks.processJumpInput();
+hooks.pressed.clear();
+assert.equal(p.buffer,7);
+for(let i=0;i<6;i++)hooks.processJumpInput();
+assert.equal(p.buffer,1);
+p.ground=true;
+hooks.processJumpInput();
+assert.equal(p.vy,-4.25);
+assert.equal(p.buffer,0);
+// Coyote grace accepts the sixth frame and expires after it.
+Object.assign(p,{ground:false,coyote:6,buffer:0,vy:0});
+for(let i=0;i<5;i++)hooks.processJumpInput();
+assert.equal(p.coyote,1);
+p.buffer=1;
+hooks.processJumpInput();
+assert.equal(p.vy,-4.25);
+Object.assign(p,{ground:false,coyote:6,buffer:0,vy:0});
+for(let i=0;i<6;i++)hooks.processJumpInput();
+assert.equal(p.coyote,0);
+p.buffer=1;
+hooks.processJumpInput();
+assert.equal(p.vy,0);
 // Corrupt or unsupported checkpoint records are ignored safely.
 store.set("ekta-world-retro-save-v1", JSON.stringify({version:99,stage:2,score:12,hp:3}));
 assert.equal(hooks.readSave(),null);
