@@ -6,7 +6,7 @@ pluginManagement {
 // This covers AGP-created lint/buildscript configurations as well as app configurations.
 gradle.beforeProject {
     val securityPinnedModules = arrayOf(
-        "com.google.guava:guava:33.7.2-android",
+        "com.google.guava:guava:33.8.0-android",
         "com.google.guava:failureaccess:1.0.3",
         "org.bouncycastle:bcprov-jdk18on:1.87",
         "org.bouncycastle:bcpkix-jdk18on:1.87",
