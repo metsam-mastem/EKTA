@@ -63,5 +63,44 @@ class ThemeEngineTests(unittest.TestCase):
                 builder.build(manifest, output)
 
 
+    def test_build_is_byte_for_byte_reproducible(self):
+        import hashlib
+        import os
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "input.json"
+            manifest.write_text(json.dumps(self.sample()), encoding="utf-8")
+            first = root / "first"
+            second = root / "second"
+            with patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1735689600"}):
+                archive_one = builder.build(manifest, first)
+                archive_two = builder.build(manifest, second)
+            digest_one = hashlib.sha256(archive_one.read_bytes()).hexdigest()
+            digest_two = hashlib.sha256(archive_two.read_bytes()).hexdigest()
+            self.assertEqual(digest_one, digest_two)
+            meta_one = json.loads((first / "package-manifest.json").read_text(encoding="utf-8"))
+            meta_two = json.loads((second / "package-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta_one["generated_at_utc"], "2025-01-01T00:00:00+00:00")
+            self.assertEqual(meta_one, meta_two)
+
+    def test_rejects_source_date_epoch_before_zip_minimum(self):
+        import os
+        from unittest.mock import patch
+
+        with patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "0"}):
+            with self.assertRaises(ValueError):
+                builder.reproducible_timestamp()
+
+    def test_rejects_non_integer_source_date_epoch(self):
+        import os
+        from unittest.mock import patch
+
+        with patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "invalid"}):
+            with self.assertRaises(ValueError):
+                builder.reproducible_timestamp()
+
+
 if __name__ == "__main__":
     unittest.main()
