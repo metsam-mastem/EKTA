@@ -1,0 +1,39 @@
+{
+  "event_id": "51198111217-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T02:59:58+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51198111217-1",
+    "workflow_run_id": "51198111217",
+    "ref": "refs/heads/feat/ecp-2.0-collaboration-operating-system",
+    "commit_sha": "48f8a53e84f5d10e46f96f5011364c17a55b3f63",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(ecp): correct skill metadata validation patterns",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51198111217"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
