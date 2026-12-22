@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,37 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "EKTA WordPress Engineering Atlas",
+      "short_name": "WPEA",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Evidence-led WordPress core, APIs, plugins, themes, block editor, runtime, operations, security, data lifecycle and commercial ecosystem atlas.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/WORDPRESS_ENGINEERING_ATLAS",
+      "entry_document": "docs/WORDPRESS_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/WORDPRESS_ENGINEERING_ATLAS/README.md",
+        "docs/WORDPRESS_ENGINEERING_ATLAS/ARCHITECTURE.md",
+        "docs/WORDPRESS_ENGINEERING_ATLAS/sources.json",
+        "docs/WORDPRESS_ENGINEERING_ATLAS/RESOURCE_POLICY.md",
+        "tools/wpea/download_official_assets.py",
+        "tests/test_wpea_catalog.py"
+      ],
+      "notes": "Initial scoped atlas and curated source catalog. No full mirror, production runtime, exhaustive plugin/theme index or verified artifact downloads are claimed."
     }
   ]
 }

@@ -1,0 +1,172 @@
+{
+  "catalog_id": "EKTA-WPEA-SOURCES",
+  "catalog_version": "0.1.0",
+  "updated": "2026-12-23",
+  "note": "Curated starting inventory, not an exhaustive plugin/theme directory. Verify current releases and license terms before use.",
+  "sources": [
+    {
+      "id": "WPEA-SRC-CORE-001",
+      "name": "WordPress Core Development",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/wordpress-develop",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Core source, tests, build tooling and development workflow",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-CORE-002",
+      "name": "WordPress Distribution",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/WordPress",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Build/distribution repository; distinguish from development source",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-BLOCK-001",
+      "name": "Gutenberg",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/gutenberg",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Block editor project and reusable packages",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-CLI-001",
+      "name": "WP-CLI",
+      "kind": "source_repository",
+      "url": "https://github.com/wp-cli/wp-cli",
+      "authority": "official",
+      "license": "MIT",
+      "purpose": "Command-line administration and development",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-COMM-001",
+      "name": "WooCommerce",
+      "kind": "source_repository",
+      "url": "https://github.com/woocommerce/woocommerce",
+      "authority": "official",
+      "license": "GPL-3.0-or-later",
+      "purpose": "Commerce platform and extension ecosystem",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-TEST-001",
+      "name": "WordPress Coding Standards",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/WordPress-Coding-Standards",
+      "authority": "community",
+      "license": "MIT",
+      "purpose": "PHP_CodeSniffer rules for WordPress coding standards",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-TEST-002",
+      "name": "WP Test Suite",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/wordpress-develop/tree/trunk/tests",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Core test suite and test bootstrap",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-PLAY-001",
+      "name": "WordPress Playground",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/wordpress-playground",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Browser-based WordPress runtime and experimentation",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-SRC-ENV-001",
+      "name": "wp-env",
+      "kind": "source_repository",
+      "url": "https://github.com/WordPress/gutenberg/tree/trunk/packages/env",
+      "authority": "official",
+      "license": "MIT",
+      "purpose": "Local WordPress development environment tooling",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-CORE-001",
+      "name": "Developer Resources",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/",
+      "authority": "official",
+      "purpose": "Canonical developer documentation portal",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-PLUGIN-001",
+      "name": "Plugin Handbook",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/plugins/",
+      "authority": "official",
+      "purpose": "Plugin development and security guidance",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-THEME-001",
+      "name": "Theme Handbook",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/themes/",
+      "authority": "official",
+      "purpose": "Classic and block theme development",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-BLOCK-001",
+      "name": "Block Editor Handbook",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/block-editor/",
+      "authority": "official",
+      "purpose": "Block editor development APIs and architecture",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-REST-001",
+      "name": "REST API Handbook",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/rest-api/",
+      "authority": "official",
+      "purpose": "REST endpoints, authentication and extension",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DOC-CLI-001",
+      "name": "WP-CLI Commands",
+      "kind": "documentation",
+      "url": "https://developer.wordpress.org/cli/commands/",
+      "authority": "official",
+      "purpose": "Command reference",
+      "status": "DISCOVERED"
+    },
+    {
+      "id": "WPEA-DIST-CORE-001",
+      "name": "Latest WordPress ZIP",
+      "kind": "distribution",
+      "url": "https://wordpress.org/latest.zip",
+      "authority": "official",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Official install distribution; mutable latest alias, resolve and record exact version before production use",
+      "status": "AVAILABLE_ON_DEMAND"
+    },
+    {
+      "id": "WPEA-DIST-CLI-001",
+      "name": "WP-CLI PHAR",
+      "kind": "distribution",
+      "url": "https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar",
+      "authority": "official",
+      "license": "MIT",
+      "purpose": "Standalone WP-CLI executable; verify published checksum/signature where available",
+      "status": "AVAILABLE_ON_DEMAND"
+    }
+  ]
+}
