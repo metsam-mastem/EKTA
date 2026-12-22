@@ -87,3 +87,8 @@ The repository now includes a research and compatibility dossier for the open Ag
 - [Full Persian research dossier](../AGENT_SKILLS_STANDARD/RESEARCH_DOSSIER_FA.md)
 
 This is a documentation-only compatibility proposal. It reuses the existing agent profiles, HES skill specifications, Plugin Orchestration and Universal Intelligence Evolution ownership. It does not create a parallel skill registry, grant tool permissions, or enable script execution.
+
+
+## ECP 2.0 operating protocol and onboarding
+
+Use [ECP 2.0](../HUMAN_AI_COLLABORATION/ECP_2.0/README.md) as the interaction and delivery protocol for substantial cross-domain work. Start with its [operating runbook](../HUMAN_AI_COLLABORATION/ECP_2.0/OPERATING_RUNBOOK_FA.md), apply the [authorization policy](../HUMAN_AI_COLLABORATION/ECP_2.0/AUTONOMY_AND_AUTHORIZATION.md), and use the [work-package integration contract](../HUMAN_AI_COLLABORATION/ECP_2.0/WORK_PACKAGE_INTEGRATION.md) when producing canonical Agent Task envelopes. The reusable procedure is packaged as [ekta-collaboration-protocol Skill](../../.agents/skills/ekta-collaboration-protocol/SKILL.md). Skill metadata does not enable execution or grant capabilities.
