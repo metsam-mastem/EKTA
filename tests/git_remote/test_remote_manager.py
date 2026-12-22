@@ -69,7 +69,7 @@ class GitRemoteManagerTests(unittest.TestCase):
             self.repo, "origin", "https://github.com/owner/new.git", apply=False
         )
         self.assertTrue(message.startswith("DRY-RUN"))
-        self.assertIn("owner/old.git", [item["url"] for item in MODULE.list_remotes(self.repo)])
+        self.assertIn("git@github.com:owner/old.git", [item["url"] for item in MODULE.list_remotes(self.repo)])
         MODULE.configure_remote(
             self.repo, "origin", "https://github.com/owner/new.git", apply=True
         )
