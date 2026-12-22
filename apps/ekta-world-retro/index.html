@@ -26,7 +26,7 @@ const enemySets=[
 [{x:66,y:140,type:'drone',min:42,max:95},{x:128,y:100,type:'guard',min:100,max:150},{x:185,y:172,type:'guard',min:160,max:215},{x:246,y:80,type:'drone',min:220,max:280}],
 [{x:58,y:124,type:'wraith',min:35,max:90},{x:115,y:88,type:'guard',min:92,max:140},{x:178,y:128,type:'wraith',min:155,max:205},{x:244,y:88,type:'guard',min:220,max:275}]
 ];
-platforms=layouts[n].map(p=>({...p}));enemies=enemySets[n].map((e,i)=>({...e,w:e.type==='drone'||e.type==='wraith'?13:12,h:13,hp:e.type==='guard'?2:1,alive:true,vx:i%2?-.55:.55,phase:i*1.7,stun:0}));
+platforms=layouts[n].map(p=>({...p}));enemies=enemySets[n].map((e,i)=>({...e,w:e.type==='drone'||e.type==='wraith'?13:12,h:13,hp:e.type==='guard'?2:1,alive:true,vx:i%2?-.55:.55,phase:i*1.7,baseY:e.y,stun:0}));
 items=[{x:78,y:n===0?135:138},{x:144,y:n===1?98:115},{x:232,y:n===2?85:130},{x:295,y:n===0?110:125}].map(o=>({...o,taken:false}));
 projectiles=[];boss=n===2?{x:270,y:110,w:32,h:36,hp:10,max:10,dir:-1,flash:0,shotClock:0,phase:0}:null;
 player.x=22;player.y=150;player.vx=player.vy=0;cam=0;exitX=304;$('stage').textContent='WORLD '+(n+1)+'-1';}
@@ -43,7 +43,7 @@ const left=keys.has('ArrowLeft')||keys.has('KeyA')||padKeys.has('ArrowLeft'),rig
 if(player.buffer>0&&(player.ground||player.coyote>0)){jump();player.buffer=0}player.vy=Math.min(5,player.vy+.22);player.x+=player.vx;player.y+=player.vy;player.x=Math.max(0,Math.min(308,player.x));player.ground=false;
 for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&player.y+player.h>=p.y&&player.y+player.h-player.vy<=p.y+3&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.ground=true;player.coyote=6}}
 if(!player.ground&&player.y+player.h>=190){player.y=173;player.vy=0;player.ground=true;player.coyote=6}if(pressed.has('KeyZ'))hit();
-for(const e of enemies){if(!e.alive)continue;if(e.stun>0)e.stun--;else{e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;if(e.type==='hopper'){e.phase+=.075;e.y=(stage===0?172:stage===1?96:88)+Math.max(0,Math.sin(e.phase))*-12}else if(e.type==='drone'||e.type==='wraith'){e.phase+=.045;e.y+=(Math.sin(e.phase)*.65);e.x+=Math.sign(player.x-e.x)*.18}}if(Math.abs(e.x-player.x)<12&&Math.abs(e.y-player.y)<15)damage()}
+for(const e of enemies){if(!e.alive)continue;if(e.stun>0)e.stun--;else{e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;if(e.type==='hopper'){e.phase+=.075;e.y=(stage===0?172:stage===1?96:88)+Math.max(0,Math.sin(e.phase))*-12}else if(e.type==='drone'||e.type==='wraith'){e.phase+=.045;e.y=e.baseY+Math.sin(e.phase)*12;e.x+=Math.sign(player.x-e.x)*.18}}if(Math.abs(e.x-player.x)<12&&Math.abs(e.y-player.y)<15)damage()}
 if(boss){boss.phase++;boss.x+=boss.dir*(.65+Math.sin(boss.phase*.035)*.35);if(boss.x<205||boss.x>280)boss.dir*=-1;if(boss.flash>0)boss.flash--;boss.shotClock++;if(boss.shotClock>95){boss.shotClock=0;const dx=player.x-boss.x,dy=player.y-boss.y,len=Math.max(1,Math.hypot(dx,dy));projectiles.push({x:boss.x+boss.w/2,y:boss.y+boss.h/2,vx:dx/len*1.35,vy:dy/len*1.1,life:110})}if(Math.abs(boss.x-player.x)<34&&Math.abs(boss.y-player.y)<38)damage()}
 for(let i=projectiles.length-1;i>=0;i--){const q=projectiles[i];q.x+=q.vx;q.y+=q.vy;q.life--;if(q.life<=0||q.x<0||q.x>W+cam||q.y<0||q.y>H){projectiles.splice(i,1);continue}if(Math.abs(q.x-player.x-6)<9&&Math.abs(q.y-player.y-8)<10){projectiles.splice(i,1);damage()}}
 for(const it of items)if(!it.taken&&Math.abs(it.x-player.x)<13&&Math.abs(it.y-player.y)<18){it.taken=true;score+=250;tone(780,.1,'triangle')}
