@@ -11,6 +11,7 @@ from pathlib import Path
 TOOLS = Path(__file__).parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
+import ekta_aeds
 from ekta_aeds import build_source_delivery, verify_delivery
 from delivery import ekta_delivery
 
@@ -94,6 +95,31 @@ class AEDSDeliveryTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "inside"):
             verify_delivery(output, external_manifest)
+
+    def test_cli_build_and_verify_commands(self) -> None:
+        source = self.make_source()
+        output = self.root / "cli-delivery"
+        with contextlib.redirect_stdout(io.StringIO()):
+            build_result = ekta_aeds.main([
+                "source-bundle",
+                "--source", str(source),
+                "--output", str(output),
+                "--delivery-id", "EKTA-AEDS-TEST-009",
+                "--name", "CLI Source Bundle",
+                "--version", "0.1.0",
+                "--source-revision", "abcdef0123456789",
+                "--engine", "xz",
+            ])
+        self.assertEqual(build_result, 0)
+        manifest = output / "delivery.json"
+        with contextlib.redirect_stdout(io.StringIO()):
+            verify_result = ekta_aeds.main([
+                "verify",
+                "--root", str(output),
+                "--manifest", str(manifest),
+            ])
+        self.assertEqual(verify_result, 0)
+        self.assertTrue((output / "CLI-Source-Bundle-0.1.0.ekpak").is_file())
 
     def test_manifest_generation_does_not_claim_verification(self) -> None:
         root = self.root / "payload"
