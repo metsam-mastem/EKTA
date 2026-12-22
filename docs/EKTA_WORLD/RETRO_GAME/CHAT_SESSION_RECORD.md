@@ -1,47 +1,42 @@
 # Chat Session Record — EKTA WORLD Retro Game
 **Record ID:** EKTA-WORLD-CHAT-2026-12-22-01  
 **Date:** 2026-12-22  
-**Source:** curated engineering record of the user/assistant production conversation; not a full platform export.
+**Source:** curated engineering record of the user/assistant production conversation.
 
-## User brief
-User requested a complete retro game studio role simulation, with the assistant covering creative direction, game design, level design, engine programming, pixel art, animation, motion design, chiptune, sound, UI and QA. Target feel: Sega Genesis-era 16-bit, 320×224 internal resolution, crisp pixel scaling, constrained palette, fixed 60 fps, parallax, animated sprites, impact feedback, FM/PSG-inspired sound and responsive controls including coyote time/input buffering where appropriate.
+## User brief and product decisions
+The user requested an original Genesis-era-inspired game and a complete virtual studio workflow covering creative direction, game design, level design, gameplay engineering, pixel art, animation, motion design, chiptune, sound, UI and QA. Product: EKTA WORLD: The Lost Core; hero EKO; stages Verdant Ruins, Neon Foundry and Abyss Core; final boss The Null Architect. Constraints: 320×224 logical canvas, crisp pixel scaling, fixed-step 60 Hz simulation, parallax, synthesized FM/PSG-inspired sound, responsive controls, at least three stages, boss, score/health, pause/save/game-over/ending, touch/keyboard/gamepad, one offline HTML file, no CDN/external assets and original IP.
 
-Mandatory product requirements: original intro/logo, press-start, menus, settings/help, at least three distinct stages, multiple enemies, pickups, final boss, score/lives, pause, save, game over, ending, touch/keyboard/gamepad support. Technical target: one standalone offline HTML file, no CDN/external assets, original graphics and music. User requested staged delivery, no approval pauses and honest testing claims.
-
-## Product decisions
-- Game: **EKTA WORLD: The Lost Core**.
-- Hero: EKO, memory-core explorer.
-- Stages: Verdant Ruins, Neon Foundry, Abyss Core.
-- Final boss: The Null Architect.
-- Browser-first implementation remains separate from authentic SGDK/68000 ROM work.
-- Game is an optional entertainment surface, not the canonical EKTA knowledge world.
-- Source, visuals and sound patterns must be original.
-- User requested repository integration, documentation, prompts, knowledge atlas and this conversation's engineering decisions to be recorded in EKTA.
-
-## v0.1 repository delivery
-- PR #405 merged to main.
-- Standalone game: apps/ekta-world-retro/index.html.
+## Repository delivery
+- PR #405 delivered v0.1 and merged to main.
+- Standalone source: apps/ekta-world-retro/index.html.
 - Runtime route: /retro-game/; Knowledge World navigation links to it.
-- GDD, architecture, production workflow, knowledge atlas, QA record and this session record are in docs/EKTA_WORLD/RETRO_GAME/.
-- Contract CI passed on the PR head. Physical browser/device tests were not performed.
+- Documentation package: docs/EKTA_WORLD/RETRO_GAME/.
+- PR #407 is the continuing gameplay/physics candidate on feat/ekta-world-gameplay-engine-v0.2. It remains separate from main until exact-head CI and merge checks are complete.
 
-## v0.2 gameplay engineering candidate
-- PR #407: https://github.com/metsam-mastem/EKTA/pull/407
-- Branch: feat/ekta-world-gameplay-engine-v0.2
-- Adds stage-specific layouts and enemy rosters, patrol/hop/hover-chase/two-hit guard behaviors, boss projectiles and a checkpoint ordering fix.
-- Adds Node VM headless smoke coverage for startup, frame scheduling, HUD, LocalStorage save and Continue.
-- Exact gameplay candidate head passed all three workflows: focused game CI run 51095647583, repository validation run 51095647783 and repository intelligence run 51095647687.
-- Real browser rendering/playthrough, physical mobile audio/touch and gamepad compatibility remain unverified.
+## v0.2 gameplay
+- Three stage-specific platform layouts and enemy rosters.
+- Scout patrol, hopper bob, bounded drone/wraith hover-chase and two-hit guard behavior.
+- Null Architect health bar, aimed projectiles and final-exit lock.
+- Stage-gate checkpoint ordering fix.
+- Initial Node VM boot/frame/HUD/save/continue smoke test.
 
-## Known technical boundaries
-- Browser Canvas/Web Audio is Genesis-inspired, not a Genesis VDP/YM2612/PSG/68000 implementation.
-- Save state is a stage-start checkpoint (stage, score, health), not a full simulation snapshot.
-- Headless stubs do not prove browser rendering, audio output, physical input or sustained 60 FPS.
-- The exact 61-colour hardware palette limit is not yet enforced by a runtime validator.
+## v0.3 physics and runtime hardening
+- Replaced landing-only handling with axis-separated horizontal and vertical platform resolution.
+- Added side blocking, underside collision, top landing and world-edge clamps.
+- Added AABB combat hitboxes for player melee, enemy contact, boss contact and boss projectiles.
+- Bounded drone/wraith chase to patrol ranges; clear boss projectiles on boss defeat.
+- Reset coyote, jump-buffer, attack, invulnerability and movement state when a new stage loads.
+- Clear keyboard/gamepad edge state on window blur and guard optional Gamepad axes/buttons.
+- Validate checkpoint schema version and field types; clamp score/health and reject invalid stage/save data.
+- Added headless tests for landing, underside, side, bounds, coyote-time, corrupt/unsupported saves and stage transient reset.
+- Test-only hooks are exposed only when window.__EKTA_TEST__ is explicitly enabled by the harness.
+
+## Evidence boundaries
+Earlier v0.2 CI runs passed on an earlier SHA; they do not certify v0.3. All v0.3 tests and full repository validation must pass against the exact final candidate SHA. Real browser rendering/playthrough, physical mobile audio/touch, physical gamepad compatibility and sustained 60 FPS remain unverified. Canvas/Web Audio is Genesis-inspired, not a native Genesis/68000/VDP/YM2612/PSG build.
 
 ## Handoff
-1. Fix remaining escaped-newline formatting in the production/design/architecture/atlas documentation.
-2. Re-run exact-head CI after documentation cleanup.
-3. Merge only after all relevant required checks pass; keep unrelated PRs untouched.
-4. Run browser automation and physical mobile/controller checks before calling the game release-ready.
-5. Continue with collision/physics test coverage, deterministic input replay, sprite atlas tooling and a separate SGDK port.
+1. Wait for exact-head focused and full EKTA CI.
+2. Inspect PR diff, review threads, branch divergence and mergeability; fix any conflicts without force-pushing over concurrent work.
+3. Merge only after required checks pass and the expected head SHA matches.
+4. Perform browser automation and physical mobile/controller QA before release claims.
+5. Continue with deterministic replay, sprite atlas tooling, level authoring tools and a separate SGDK port.
