@@ -1,5 +1,5 @@
 from pathlib import Path
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -41,14 +41,16 @@ async def shop(request: Request, q: str = ""):
 async def category(request: Request, slug: str):
     selected = next((c for c in CATEGORIES if c["slug"] == slug), None)
     if selected is None:
-        return render(request, "category.html", title="دسته‌بندی یافت نشد", category=None, products=[])
+        raise HTTPException(status_code=404, detail="Category not found")
     products = [p for p in PRODUCTS if p["category_slug"] == slug]
     return render(request, "category.html", title=selected["name"], category=selected, products=products)
 
 @app.get("/product/{slug}", response_class=HTMLResponse)
 async def product(request: Request, slug: str):
     selected = next((p for p in PRODUCTS if p["slug"] == slug), None)
-    return render(request, "product.html", title=selected["name"] if selected else "محصول یافت نشد", product=selected)
+    if selected is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return render(request, "product.html", title=selected["name"], product=selected)
 
 @app.get("/health")
 async def health():
