@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111a21"><title>EKTA GameFoundry</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151b;--panel:#17232c;--panel2:#1d2c36;--line:#30424c;--text:#e7eef1;--muted:#9aadb6;--mint:#75d8c6;--gold:#e5c27e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1b3d3b55,transparent 35%),var(--bg);color:var(--text);font:14px/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#101a21ed;backdrop-filter:blur(12px)}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#2c7d72,#1a3b46);display:grid;place-items:center;font-weight:900;color:#e3fff8}
+h1{font-size:18px;margin:0}header p{font-size:11px;color:var(--muted);margin:0}.status{margin-left:auto;color:var(--mint);font-size:11px;border:1px solid #32665e;padding:4px 9px;border-radius:20px}
+main{max-width:1180px;margin:auto;padding:26px 20px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.hero h2{font-size:clamp(24px,4vw,36px);margin:0}.hero p{color:var(--muted);max-width:650px;margin:5px 0 0}.actions{display:flex;flex-wrap:wrap;gap:9px}
+a.btn{display:inline-flex;text-decoration:none;background:var(--mint);color:#08221e;padding:10px 15px;border-radius:10px;font-weight:800}a.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.card h3{margin:0 0 5px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mint);margin-bottom:6px}.wide{grid-column:span 2}.catalog{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}input,select{background:#101b22;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;min-width:0}input{width:min(360px,100%)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.engine-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.engine{background:#142029;border:1px solid var(--line);border-radius:11px;padding:12px}.engine strong{display:block}.engine small{display:block;color:var(--muted);margin:3px 0 8px}.engine a{color:var(--mint);font-size:11px;text-decoration:none}.tag{display:inline-block;font-size:10px;color:var(--gold);border:1px solid #62553b;padding:1px 6px;border-radius:20px;margin-top:5px}
+.notice{margin-top:18px;padding:13px 15px;border:1px solid #5b5037;background:#322b1c66;border-radius:12px;color:#d9c99e;font-size:12px}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:14px;color:var(--muted);font-size:11px}
+@media(max-width:800px){.grid,.engine-list{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.hero{display:block}.actions{margin-top:14px}}@media(max-width:520px){.grid,.engine-list{grid-template-columns:1fr}.wide{grid-column:auto}header{padding:12px}.status{display:none}main{padding:20px 13px}}
+</style></head>
+<body>
+<header><div class="logo">EK</div><div><h1>EKTA GameFoundry</h1><p>Game engines · studio tools · runtime · delivery</p></div><div class="status">OFFLINE-FIRST FOUNDATION</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">EKTA / MEDIA & MOTION FOUNDRY</div><h2>Build. Run. Test. Ship.</h2><p>A unified workbench for game projects without forcing every engine into one runtime. Catalog first, provision deliberately, execute in isolated adapters.</p></div><div class="actions"><a class="btn" href="../ekta-world-retro/index.html">▶ Play EKTA Retro Game</a><a class="btn secondary" href="../../docs/GAMEFOUNDRY/README.md">Documentation</a></div></section>
+<section class="grid">
+<article class="card wide"><div class="eyebrow">Playable now</div><h3>EKTA World — The Lost Core</h3><p>Original offline browser platform game with keyboard, touch and gamepad controls. The game is already committed separately; GameFoundry launches it without coupling its save data to EKTA's knowledge graph.</p><p style="margin-top:10px"><a class="btn" href="../ekta-world-retro/index.html">Launch game</a></p></article>
+<article class="card"><div class="eyebrow">Local toolchain</div><h3>Safe engine doctor</h3><p>Run <code>PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor</code> to detect known executable names on PATH. It does not run binaries.</p></article>
+<article class="card"><div class="eyebrow">Project system</div><h3>Engine-native projects</h3><p>Each game keeps its native project files. EKTA adds shared identity, rights, assets, target profiles, builds and evidence around them.</p></article>
+<article class="card"><div class="eyebrow">Offline mode</div><h3>Catalog and browser runtime</h3><p>This launcher and the current HTML5 game run without CDN dependencies. Other engines are optional local installations.</p></article>
+<article class="card"><div class="eyebrow">Quality gate</div><h3>Evidence-led delivery</h3><p>Build hashes, tool versions, logs, target smoke tests and known limitations travel with each release.</p></article>
+</section>
+<section class="catalog"><div class="section-head"><h2>Engine & tool atlas</h2><span id="count">26 catalog entries</span></div><div class="filters"><input id="q" placeholder="Search engines, roles, targets…" aria-label="Search catalog"><select id="family"><option value="">All families</option></select></div><div class="engine-list" id="engines">
+<div class="engine"><strong>Godot</strong><small>General-purpose 2D/3D engine</small><a href="https://godotengine.org/">Official site ↗</a></div>
+<div class="engine"><strong>Phaser</strong><small>HTML5 2D game framework</small><a href="https://phaser.io/">Official site ↗</a></div>
+<div class="engine"><strong>Bevy</strong><small>Rust ECS game engine</small><a href="https://bevy.org/">Official site ↗</a></div>
+<div class="engine"><strong>Defold</strong><small>Lightweight cross-platform engine</small><a href="https://defold.com/">Official site ↗</a></div>
+<div class="engine"><strong>Babylon.js</strong><small>Web 3D engine</small><a href="https://www.babylonjs.com/">Official site ↗</a></div>
+<div class="engine"><strong>Three.js</strong><small>3D rendering library</small><a href="https://threejs.org/">Official site ↗</a></div>
+<div class="engine"><strong>Unity</strong><small>Commercial 2D/3D engine</small><a href="https://unity.com/">Official site ↗</a><span class="tag">Proprietary</span></div>
+<div class="engine"><strong>Unreal Engine</strong><small>High-end 3D engine</small><a href="https://www.unrealengine.com/">Official site ↗</a><span class="tag">Proprietary</span></div>
+<div class="engine"><strong>Blender</strong><small>3D content and animation pipeline</small><a href="https://www.blender.org/">Official site ↗</a></div>
+</div></section>
+<div class="notice"><strong>Honest status:</strong> Catalog entries are not installed engines. No engine is downloaded or executed by this page. External adapter support is enabled only after pinned toolchain installation, rights review, sample build and target-runtime verification.</div>
+<footer>EKTA GameFoundry · Foundation 0.1.0 · Existing EKTA services remain authoritative for projects, assets, permissions, orchestration and artifact lineage.</footer>
+</main>
+<script>
+const engines=[
+{id:"godot",name:"Godot Engine",family:"full-engine",role:"General-purpose 2D/3D",url:"https://godotengine.org/",license:"MIT"},
+{id:"unity",name:"Unity",family:"full-engine",role:"Commercial 2D/3D",url:"https://unity.com/",license:"Proprietary"},
+{id:"unreal",name:"Unreal Engine",family:"full-engine",role:"High-end 3D",url:"https://www.unrealengine.com/",license:"Proprietary"},
+{id:"defold",name:"Defold",family:"full-engine",role:"Lightweight cross-platform 2D/3D",url:"https://defold.com/",license:"Defold"},
+{id:"cocos",name:"Cocos Creator",family:"full-engine",role:"2D/3D mobile and web",url:"https://www.cocos.com/en",license:"Mixed"},
+{id:"bevy",name:"Bevy",family:"code-first-engine",role:"Rust ECS",url:"https://bevy.org/",license:"MIT/Apache"},
+{id:"phaser",name:"Phaser",family:"web-2d-framework",role:"HTML5 2D games",url:"https://phaser.io/",license:"MIT"},
+{id:"pixijs",name:"PixiJS",family:"web-2d-renderer",role:"2D renderer",url:"https://pixijs.com/",license:"MIT"},
+{id:"babylonjs",name:"Babylon.js",family:"web-3d-engine",role:"Web 3D engine",url:"https://www.babylonjs.com/",license:"Apache-2.0"},
+{id:"threejs",name:"Three.js",family:"web-3d-library",role:"3D rendering library",url:"https://threejs.org/",license:"MIT"},
+{id:"playcanvas",name:"PlayCanvas",family:"web-3d-engine",role:"Web 3D editor and engine",url:"https://playcanvas.com/",license:"MIT + services"},
+{id:"raylib",name:"raylib",family:"code-first-library",role:"Cross-platform game programming",url:"https://www.raylib.com/",license:"zlib"},
+{id:"sdl",name:"SDL",family:"multimedia-library",role:"Low-level multimedia",url:"https://www.libsdl.org/",license:"zlib"},
+{id:"monogame",name:"MonoGame",family:"code-first-framework",role:"C# game framework",url:"https://monogame.net/",license:"Microsoft Public"},
+{id:"love2d",name:"LÖVE",family:"code-first-engine",role:"Lua 2D games",url:"https://love2d.org/",license:"zlib"},
+{id:"libgdx",name:"libGDX",family:"code-first-framework",role:"Java cross-platform",url:"https://libgdx.com/",license:"Apache-2.0"},
+{id:"o3de",name:"Open 3D Engine",family:"full-engine",role:"Open-source 3D",url:"https://o3de.org/",license:"Apache-2.0"},
+{id:"stride",name:"Stride",family:"full-engine",role:"C# 2D/3D",url:"https://www.stride3d.net/",license:"MIT"},
+{id:"gdevelop",name:"GDevelop",family:"no-low-code-engine",role:"Event-driven authoring",url:"https://gdevelop.io/",license:"Mixed"},
+{id:"renpy",name:"Ren'Py",family:"narrative-engine",role:"Visual novels",url:"https://www.renpy.org/",license:"MIT engine"},
+{id:"blender",name:"Blender",family:"content-creation",role:"3D modeling, rigging, animation",url:"https://www.blender.org/",license:"GPL-3.0+"},
+{id:"tiled",name:"Tiled",family:"level-editor",role:"2D tilemap editor",url:"https://www.mapeditor.org/",license:"GPL-2.0+"},
+{id:"ldtk",name:"LDtk",family:"level-editor",role:"2D level design",url:"https://ldtk.io/",license:"MIT"},
+{id:"aseprite",name:"Aseprite",family:"pixel-art-tool",role:"Pixel art and sprites",url:"https://www.aseprite.org/",license:"Commercial"},
+{id:"libresprite",name:"LibreSprite",family:"pixel-art-tool",role:"Open pixel art",url:"https://libresprite.github.io/",license:"GPL-2.0+"},
+{id:"krita",name:"Krita",family:"art-tool",role:"Painting and textures",url:"https://krita.org/",license:"GPL-3.0+"},
+{id:"audacity",name:"Audacity",family:"audio-tool",role:"Audio editing",url:"https://www.audacityteam.org/",license:"GPL-3.0+"},
+{id:"ffmpeg",name:"FFmpeg",family:"media-tool",role:"Media encode/decode",url:"https://ffmpeg.org/",license:"LGPL/GPL build"}
+];
+const list=document.querySelector("#engines"),q=document.querySelector("#q"),family=document.querySelector("#family");
+[...new Set(engines.map(x=>x.family))].sort().forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;family.append(o)});
+function render(){const term=q.value.toLowerCase();const rows=engines.filter(x=>(!family.value||x.family===family.value)&&[x.name,x.role,x.family,x.license].join(" ").toLowerCase().includes(term));list.replaceChildren();rows.forEach(x=>{const el=document.createElement("article");el.className="engine";const strong=document.createElement("strong");strong.textContent=x.name;const small=document.createElement("small");small.textContent=x.role+" · "+x.family;const link=document.createElement("a");link.href=x.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official site ↗";const tag=document.createElement("span");tag.className="tag";tag.textContent=x.license;el.append(strong,small,link,document.createElement("br"),tag);list.append(el)});document.querySelector("#count").textContent=rows.length+" / "+engines.length+" entries"}
+q.addEventListener("input",render);family.addEventListener("change",render);render();
+</script></body></html>
