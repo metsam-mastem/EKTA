@@ -33,6 +33,7 @@ const sandbox = {
     querySelectorAll(){ return []; }
   },
   window: {
+    __EKTA_TEST__: true,
     AudioContext: AudioContextStub,
     addEventListener(type, fn){ (listeners[type] ||= []).push(fn); }
   },
@@ -50,6 +51,32 @@ const match = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(match, "inline game script exists");
 vm.runInNewContext(match[1], sandbox, {timeout: 2000});
 assert.equal(typeof element("start").onclick, "function");
+const hooks = sandbox.window.__EKTA_TEST_HOOKS__;
+assert.ok(hooks, "test hooks exposed only in test mode");
+const p = hooks.player;
+hooks.platforms.splice(0, hooks.platforms.length, {x:50,y:100,w:40,h:10});
+// Landing from above resolves to the platform top.
+Object.assign(p,{x:55,y:70,vx:0,vy:5,w:12,h:17,ground:false});
+hooks.movePlayer();
+assert.equal(p.y,83);
+assert.equal(p.ground,true);
+assert.equal(p.vy,0);
+// Jumping into the underside resolves below the platform.
+Object.assign(p,{x:55,y:111,vx:0,vy:-5,ground:false});
+hooks.movePlayer();
+assert.equal(p.y,110);
+assert.equal(p.vy,0);
+// Horizontal movement cannot tunnel through a platform side.
+Object.assign(p,{x:30,y:96,vx:5,vy:0,ground:false});
+hooks.movePlayer();
+assert.equal(p.x,38);
+assert.equal(p.vx,0);
+// World boundaries clamp position and velocity.
+Object.assign(p,{x:307,y:40,vx:5,vy:0,ground:false});
+hooks.movePlayer();
+assert.equal(p.x,308);
+assert.equal(p.vx,0);
+hooks.loadLevel(0);
 element("start").onclick();
 let t=0;
 for(let i=0;i<180;i++){
