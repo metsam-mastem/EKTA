@@ -1,7 +1,7 @@
 # EKTA WORLD: The Lost Core — Release Notes
 
 ## 0.2.0 — Gameplay Engineering
-**Status:** Candidate; pending exact-head repository CI and merge.
+**Status:** Candidate; exact-head CI passed; awaiting documentation cleanup commit verification and merge.
 
 ### Added
 - Three stage-specific platform layouts and enemy rosters.
@@ -16,7 +16,9 @@
 - Stage-gate checkpoint is written after the next stage is loaded, so Continue resumes the newly unlocked stage.
 
 ### Verification
-- Focused GitHub Actions workflow: pending exact-head result at time of candidate preparation.
+- Retro-game focused workflow passed on exact gameplay candidate head: run 51095647583.
+- Repository-wide validation passed on exact gameplay candidate head: run 51095647783.
+- Repository intelligence assessment passed: run 51095647687.
 - Headless smoke is not a real browser rendering or full playthrough.
 - Physical mobile, audio and controller tests remain unrun.
 
