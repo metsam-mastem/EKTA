@@ -33,8 +33,9 @@ The supplied ZIP already reports package version 3.51.3, which matches the lates
 | Linux x64 | `flujo-desktop-linux-x86_64.AppImage` | `flujo-desktop-linux-amd64.deb` |
 | macOS ARM64 | `flujo-desktop-mac-arm64.dmg` | — |
 | macOS x64 | `flujo-desktop-mac-x64.dmg` | — |
+| Android / Termux | No official desktop installer in the release assets | Use the npm/CLI path only after validating Node engine, native dependencies and process constraints; Android support is NOT established by the desktop release matrix |
 
-The release's desktop binaries are large (roughly 480–613 MB each). Downloading every historical platform binary would duplicate many gigabytes and provides no additional compatibility guarantee. The catalogue retains every release version; `scripts/acquire-release.mjs` downloads a selected version/platform into a version-isolated directory and verifies its SHA-256 before making it available. It never executes the installer.
+The release's desktop binaries are large (roughly 480–613 MB each). Android is not a published desktop target; do not install Windows/Linux/macOS artifacts on Android. A Termux/npm route is a separate compatibility experiment and is not accepted until tested. Downloading every historical platform binary would duplicate many gigabytes and provides no additional compatibility guarantee. The catalogue retains every release version; `scripts/acquire-release.mjs` downloads a selected version/platform into a version-isolated directory and verifies its SHA-256 before making it available. It never executes the installer.
 
 ## Exact-version acquisition
 
