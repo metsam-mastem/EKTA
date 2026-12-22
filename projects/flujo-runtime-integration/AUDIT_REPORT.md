@@ -115,7 +115,11 @@ Do not delegate to FLUJO:
 - final approval of high-impact operations;
 - claims of multi-tenant isolation.
 
-## 8. Verification status
+## 8. Execution environment constraint
+
+The available build container reports Node.js `v22.16.0`, while the supplied FLUJO package requires `^22.23.4 || ^24.22.1`. The available runtime is below the declared engine floor. Therefore dependency installation and FLUJO build/test commands were not attempted in this environment; doing so would not provide a valid acceptance result. A compatible Node runtime is required before Phase 1.
+
+## 9. Verification status
 
 | Verification | Status |
 |---|---|
