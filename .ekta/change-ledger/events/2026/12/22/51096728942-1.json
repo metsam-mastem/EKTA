@@ -1,0 +1,39 @@
+{
+  "event_id": "51096728942-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T15:31:29Z",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "dependabot[bot]",
+    "actor_type": "bot",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096728942-1",
+    "workflow_run_id": "51096728942",
+    "ref": "refs/heads/dependabot/gradle/projects/emew-android-workstation/gradle-wrapper-9.9.4",
+    "commit_sha": "696c9c94629aec495f85a96347208a968f6cf671",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "build(deps): bump gradle-wrapper in /projects/emew-android-workstation\n\nBumps [gradle-wrapper](https://github.com/gradle/gradle) from 9.8.1 to 9.9.4.\n- [Release notes](https://github.com/gradle/gradle/releases)\n- [Commits](https://github.com/gradle/gradle/compare/v9.8.1...v9.9.4)\n\n---\nupdated-dependencies:\n- dependency-name: gradle-wrapper\n  dependency-version: 9.9.4\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096728942"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
