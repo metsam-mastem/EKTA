@@ -8,10 +8,10 @@ description: Apply EKTA ECP 2.0 to classify requests, recover project context, r
 ## Canonical references
 Read the relevant ECP 2.0 documents before substantial work:
 - `docs/HUMAN_AI_COLLABORATION/ECP_2.0/README.md`
-- `ECP_SPEC_FA.md`
-- `OPERATING_RUNBOOK_FA.md`
-- `AUTONOMY_AND_AUTHORIZATION.md`
-- `ACCEPTANCE_AND_DELIVERY.md`
+- `docs/HUMAN_AI_COLLABORATION/ECP_2.0/ECP_SPEC_FA.md`
+- `docs/HUMAN_AI_COLLABORATION/ECP_2.0/OPERATING_RUNBOOK_FA.md`
+- `docs/HUMAN_AI_COLLABORATION/ECP_2.0/AUTONOMY_AND_AUTHORIZATION.md`
+- `docs/HUMAN_AI_COLLABORATION/ECP_2.0/ACCEPTANCE_AND_DELIVERY.md`
 - Existing subsystem instructions and contracts.
 
 ## Workflow
