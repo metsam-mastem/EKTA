@@ -1,0 +1,34 @@
+{
+  "case_id": "EKTA-USEF-EXAMPLE-001",
+  "name": "Local repair service pilot",
+  "version": "0.1.0",
+  "status": "PROPOSED",
+  "entity_types": ["ENTERPRISE", "ORGANIZATION", "SERVICE", "PROJECT"],
+  "purpose": "Validate a small local repair service with a measurable customer outcome and controlled operating cost.",
+  "scope": {
+    "included": ["One service category", "One defined service area", "Booking and job tracking", "Cost and margin measurement"],
+    "excluded": ["Multi-city expansion", "Custom ERP development", "Unverified legal or tax assumptions"]
+  },
+  "stakeholders": [
+    {"name": "Customer", "interest": "Reliable repair outcome and transparent price", "role": "Buyer and user"},
+    {"name": "Operator", "interest": "Safe work, clear scheduling and positive contribution", "role": "Delivery"}
+  ],
+  "requirements": [
+    {"id": "REQ-001", "statement": "Each accepted job shall have a recorded scope, agreed price and responsible operator.", "priority": "MUST", "owner": "Operations", "acceptance_criterion": "100% of accepted pilot jobs have all three fields before work starts.", "verification_method": "Record inspection"}
+  ],
+  "assumptions": [
+    {"statement": "A reachable customer segment has recurring repair demand.", "kind": "HYPOTHESIS", "source": "Not yet established", "confidence": "LOW"}
+  ],
+  "architecture_refs": ["EKTA-ATL-000011"],
+  "decision_refs": [],
+  "risk_refs": [],
+  "kpi_refs": ["KPI-JOB-COMPLETION", "KPI-CONTRIBUTION-PER-JOB"],
+  "evidence_discipline": {
+    "claims_require_sources": true,
+    "tests_require_evidence": true,
+    "unverified_is_not_pass": true
+  },
+  "owner": "TBD",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23"
+}
