@@ -7,9 +7,6 @@ on:
       - "tools/git-remote/**"
       - "tests/git_remote/**"
       - "docs/GIT_REMOTE_CONNECTIVITY.md"
-      - "tools/git-remote/**"
-      - "tests/git_remote/**"
-      - "docs/GIT_REMOTE_CONNECTIVITY.md"
       - "docs/EKTA_GIT_ECOSYSTEM/**"
       - ".github/workflows/ekta-git-ecosystem.yml"
   push:
@@ -19,6 +16,9 @@ on:
     paths:
       - "tools/git-ecosystem/**"
       - "tests/git_ecosystem/**"
+      - "tools/git-remote/**"
+      - "tests/git_remote/**"
+      - "docs/GIT_REMOTE_CONNECTIVITY.md"
       - "docs/EKTA_GIT_ECOSYSTEM/**"
       - ".github/workflows/ekta-git-ecosystem.yml"
 permissions:
