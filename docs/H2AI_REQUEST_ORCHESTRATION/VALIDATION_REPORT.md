@@ -5,7 +5,6 @@
 **Validation environment:** Python 3.13.5; jsonschema 4.26.0  
 **Date:** 2026-12-23  
 **Pull request:** [#427 — feat(h2ai): add universal request orchestration skill and private plugin](https://github.com/metsam-mastem/EKTA/pull/427)  
-**PR head SHA:** 5db39f15fab04e56608d5f44d6f88acdd3ede086  
 **PR diff:** 22 files changed, 2,248 additions, 0 deletions
 
 ## 1. Results
@@ -22,7 +21,7 @@
 | Plugin Creator save | PASS | Private plugin record returned |
 | Plugin Creator package inventory | PASS | Seven files listed; missing_paths empty |
 | Independent fresh-session invocation test | NOT RUN | Requires host-side user session verification |
-| EKTA GitHub Actions for this branch | NOT RUN | Pull-request workflow query returned zero runs for the exact PR head SHA |
+| EKTA GitHub Actions for this branch | NOT RUN | The exact-branch workflow lookup returned zero runs at report time; check the live PR for later commit runs |
 | Live UWIA / Plugin Orchestration runtime integration | NOT RUN | This branch adds routing policy and contract utility; no runtime broker integration claimed |
 | SkillGuard CLI scan | NOT RUN | SkillGuard command/runtime not available in the execution environment |
 
