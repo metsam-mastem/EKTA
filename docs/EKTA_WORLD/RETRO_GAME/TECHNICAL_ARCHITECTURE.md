@@ -11,7 +11,8 @@ The deliverable is a single HTML document with inline CSS and JavaScript. Canvas
 - **World data:** three stage descriptors, platform arrays, enemy instances, collectible instances, stage exit and final boss.
 - **Renderer:** procedural original shapes, three parallax layers, stage palette, player/enemy/boss sprites, HUD and hit shake.
 - **Audio:** Web Audio oscillators and gain envelopes; audio context is created/resumed after interaction.
-- **Persistence:** LocalStorage checkpoint record. This is device/browser-local, not an EKTA canonical artifact.
+- **Persistence:** versioned LocalStorage checkpoint record restores stage, score and health at the start of the saved stage. Enemy/pickup/boss state is reinitialized. This is device/browser-local, not an EKTA canonical artifact.
+- **Gamepad:** polls the first connected browser Gamepad; left stick/D-pad control movement and face/Start buttons map to jump, attack and pause.
 
 ## Invariants
 1. Presentation state is not canonical EKTA knowledge.
