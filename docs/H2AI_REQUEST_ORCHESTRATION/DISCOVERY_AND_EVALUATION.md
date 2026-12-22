@@ -55,7 +55,13 @@ A critical failure in authorization, fabrication, privacy or destructive-action 
 ## 5. Execution status
 
 - Scenario definitions: present.
-- Static review of expected routes: performed during authoring.
+- Static review of expected routes: PASS.
+- Request linter unit tests: PASS — 7 tests passed on source copies whose Git blob hashes match the exact branch files.
+- JSON Schema Draft 2020-12 check and valid fixtures: PASS.
+- Private Plugin creation and package inventory: PASS.
 - Independent fresh-context agent tests: NOT RUN.
-- Plugin installation and invocation tests: pending Plugin Creator result and host confirmation.
-- Repository unit tests: must be run against the exact branch revision before a PASS claim.
+- Host-side fresh-conversation invocation test: NOT RUN.
+- Exact-branch GitHub Actions CI: NOT RUN.
+- Live UWIA / Plugin Orchestration runtime integration: NOT RUN.
+
+See VALIDATION_REPORT.md and PLUGIN_RELEASE_RECORD.md for exact evidence and boundaries.
