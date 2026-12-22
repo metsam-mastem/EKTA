@@ -16,11 +16,9 @@
 
 ICI v0.3 adds an Android-installable PWA Share Target for local Instagram URL capture. Physical Android share-sheet behavior and live provider validation remain NOT RUN.
 
-
-## Additional project
+## Additional projects
 
 - [CPL — Creative Product Lab](creative-product-lab/README.md): service-first development of low-capital products combining craft, papier-mâché, electronics, embedded software and smart automation. Documentation baseline only; prototypes, customer validation and commercial evidence remain NOT RUN.
-
 - [JARYAN Workstation](jaryan-workstation/README.md): Local-first engineering workstation delivered through shared contracts across Web, Android, Linux Runtime and a parallel OS track. MVP foundation includes a loopback-only workspace API and Web console; Android packaging, process/container/MCP adapters and OS deployment remain planned or blocked.
-
 - [HMSI — HDD Manual Scratch Instrument](hdd-manual-scratch-instrument/README.md): low-cost manual HDD actuator scratch controller using position sensing and host-side sample scrubbing. Documentation v0.1.0; physical prototype and validation NOT RUN.
+- [FLUJO Runtime Integration](flujo-runtime-integration/README.md): external, replaceable AI-agent/flow runtime integration. v0.1.0 adds archive auditing, source provenance, architecture and security constraints. Live adapter, runtime build, MCP conformance and production deployment remain NOT RUN/BLOCKED.
