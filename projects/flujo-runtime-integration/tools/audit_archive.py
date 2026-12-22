@@ -29,12 +29,15 @@ def audit_archive(path: str | Path, max_member_bytes: int = 50 * 1024 * 1024) ->
     total_uncompressed = 0
     file_count = 0
     directory_count = 0
+    duplicate_count = 0
     crc_failure: str | None = None
 
     with zipfile.ZipFile(archive_path) as zf:
-        for info in zf.infolist():
+        all_entries = zf.infolist()
+        for info in all_entries:
             name = info.filename
             if name in seen:
+                duplicate_count += 1
                 findings.append({"severity": "high", "code": "DUPLICATE_MEMBER", "path": name})
             seen.add(name)
 
@@ -70,7 +73,6 @@ def audit_archive(path: str | Path, max_member_bytes: int = 50 * 1024 * 1024) ->
             aggregate.update(name.encode("utf-8", "surrogatepass") + b"\0" + bytes.fromhex(file_digest))
             members.append({"path": name, "size": info.file_size, "sha256": file_digest})
 
-        # testzip checks CRC for all members; member reads above also force decompression.
         try:
             failed = zf.testzip()
             if failed:
@@ -79,18 +81,20 @@ def audit_archive(path: str | Path, max_member_bytes: int = 50 * 1024 * 1024) ->
         except (OSError, RuntimeError, zipfile.BadZipFile, EOFError) as exc:
             findings.append({"severity": "critical", "code": "ZIP_TEST_FAILURE", "path": "", "detail": str(exc)})
 
+    blocking = {"critical", "high"}
     return {
         "archive": str(archive_path),
         "archive_sha256": archive_hash.hexdigest(),
-        "entry_count": len(seen),
+        "entry_count": len(all_entries),
         "file_count": file_count,
         "directory_count": directory_count,
+        "duplicate_count": duplicate_count,
         "uncompressed_bytes": total_uncompressed,
         "ordered_content_digest": aggregate.hexdigest(),
         "crc_failure": crc_failure,
         "findings": findings,
         "members": members,
-        "status": "PASS" if not any(f["severity"] == "critical" for f in findings) else "FAIL",
+        "status": "PASS" if not any(f["severity"] in blocking for f in findings) else "FAIL",
     }
 
 
