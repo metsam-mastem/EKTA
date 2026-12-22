@@ -1,0 +1,39 @@
+{
+  "event_id": "51203021508-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:27:42+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51203021508-1",
+    "workflow_run_id": "51203021508",
+    "ref": "refs/heads/feat/aivid-visual-identity-pipeline",
+    "commit_sha": "e686b52c4173742c2fde3e7554782e0a727fce96",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(aivid): implement local-first image identity intake engine",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51203021508"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
