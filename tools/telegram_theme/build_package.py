@@ -7,6 +7,7 @@ import hashlib
 import html
 import json
 import re
+import os
 import sys
 import zipfile
 from datetime import datetime, timezone
@@ -120,6 +121,32 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def reproducible_timestamp() -> datetime:
+    """Return the package timestamp from SOURCE_DATE_EPOCH (1980+), or a fixed epoch."""
+    raw_epoch = os.environ.get("SOURCE_DATE_EPOCH", "315532800")
+    try:
+        epoch = int(raw_epoch)
+    except ValueError as exc:
+        raise ValueError("SOURCE_DATE_EPOCH must be an integer Unix timestamp") from exc
+    if epoch < 315532800:
+        raise ValueError("SOURCE_DATE_EPOCH must be >= 315532800 (ZIP DOS epoch)")
+    return datetime.fromtimestamp(epoch, timezone.utc)
+
+
+def write_deterministic_zip(archive_path: Path, files: list[Path], root: Path) -> None:
+    """Write stable ZIP metadata and sorted paths for byte-for-byte reproducibility."""
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for path in sorted(files, key=lambda item: item.relative_to(root).as_posix()):
+            name = path.relative_to(root).as_posix()
+            info = zipfile.ZipInfo(name, date_time=reproducible_timestamp().timetuple()[:6])
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = (0o100644 & 0xFFFF) << 16
+            info.extra = b""
+            info.comment = b""
+            archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+
 def build(manifest_path: Path, output: Path, force: bool = False) -> Path:
     data = validate_manifest(json.loads(manifest_path.read_text(encoding="utf-8")))
     if output.is_symlink():
@@ -145,7 +172,7 @@ def build(manifest_path: Path, output: Path, force: bool = False) -> Path:
         "theme_name": data["theme_name"],
         "channel_name": data["channel_name"],
         "version": data["version"],
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc": reproducible_timestamp().isoformat(),
         "source_manifest": manifest_path.name,
         "files": [
             {"path": p.relative_to(output).as_posix(), "sha256": sha256(p), "size_bytes": p.stat().st_size}
@@ -156,9 +183,7 @@ def build(manifest_path: Path, output: Path, force: bool = False) -> Path:
     manifest_out = output / "package-manifest.json"
     manifest_out.write_text(json.dumps(package_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     zip_path = output / f"{stem}-{data['version']}.zip"
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for p in generated + [manifest_out]:
-            archive.write(p, p.relative_to(output).as_posix())
+    write_deterministic_zip(zip_path, generated + [manifest_out], output)
     return zip_path
 
 
