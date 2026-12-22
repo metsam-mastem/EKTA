@@ -7,6 +7,7 @@ on:
       - ".github/workflows/vide-validation.yml"
       - "orchestration/plugins.yml"
       - "orchestration/processing-engines.yml"
+      - "pyproject.toml"
   push:
     branches: [main]
     paths:
