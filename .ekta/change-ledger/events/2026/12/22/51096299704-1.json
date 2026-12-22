@@ -1,0 +1,39 @@
+{
+  "event_id": "51096299704-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T15:29:40Z",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "dependabot[bot]",
+    "actor_type": "bot",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096299704-1",
+    "workflow_run_id": "51096299704",
+    "ref": "refs/heads/dependabot/github_actions/actions/setup-python-7",
+    "commit_sha": "6f1e3d7ab28690f5bc196a978de4be27aceed12d",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "build(deps): bump actions/setup-python from 5 to 7\n\nBumps [actions/setup-python](https://github.com/actions/setup-python) from 5 to 7.\n- [Release notes](https://github.com/actions/setup-python/releases)\n- [Commits](https://github.com/actions/setup-python/compare/v5...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/setup-python\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096299704"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
