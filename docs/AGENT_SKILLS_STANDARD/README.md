@@ -36,3 +36,8 @@ The two original report texts are preserved for offline reference:
 - [Deep Research report 02](archive/DEEP_RESEARCH_REPORT_02.md)
 
 These are historical research snapshots. Re-check live product compatibility, current specification details and external claims before implementation.
+
+
+## ECP 2.0 reference Skill
+
+The ECP collaboration procedure is packaged at .agents/skills/ekta-collaboration-protocol/SKILL.md. Its metadata and repository references are checked by tools/validate_ecp.py and tests/test_ecp_validation.py. This validates packaging and cold-start readability only; it does not enable skill execution or grant runtime capabilities.
