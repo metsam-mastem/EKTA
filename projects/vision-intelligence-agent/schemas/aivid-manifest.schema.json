@@ -84,7 +84,7 @@
         "properties": {
           "asset_id": {
             "type": "string",
-            "pattern": "^AIVID-IMG-[a-f0-9]{16}$"
+            "pattern": "^AIVID-IMG-[a-f0-9]{16}-[a-f0-9]{8}$"
           },
           "sha256": {
             "type": "string",
