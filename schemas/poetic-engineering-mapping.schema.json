@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/poetic-engineering-mapping.schema.json",
+  "title": "EKTA Poetic Engineering Mapping Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mapping_id",
+    "status",
+    "mapping_level",
+    "direction",
+    "dimensions"
+  ],
+  "properties": {
+    "mapping_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "UNDER_REVIEW",
+        "ACCEPTED",
+        "REJECTED",
+        "VALIDATED",
+        "DEPRECATED"
+      ]
+    },
+    "mapping_level": {
+      "enum": [
+        "M0_LEXICAL",
+        "M1_IMAGISTIC",
+        "M2_SEMANTIC",
+        "M3_FUNCTIONAL_STRUCTURAL",
+        "M4_RELATIONAL_CONSTRAINT",
+        "M5_GENERATIVE_HYPOTHESIS"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "ENGINEERING_TO_LITERATURE",
+        "LITERATURE_TO_ENGINEERING",
+        "BIDIRECTIONAL",
+        "CROSS_DOMAIN"
+      ]
+    },
+    "source_text": {
+      "type": "string"
+    },
+    "creator": {
+      "type": "string"
+    },
+    "target_concept": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "function": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "differences": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "clarity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        },
+        "utility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSESSED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "source_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review_rating": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

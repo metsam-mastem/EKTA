@@ -1,0 +1,57 @@
+{
+  "mapping_id": "EKTA-PE-EXP-001-CANDIDATE",
+  "status": "CANDIDATE",
+  "mapping_level": "M2_SEMANTIC",
+  "direction": "LITERATURE_TO_ENGINEERING",
+  "source_text": "این حلقه که بر گردن او می‌بینی / دستی است که بر گردن یاری بوده است",
+  "creator": "Omar Khayyam (attribution unverified for this supplied couplet)",
+  "target_concept": "product_component_provenance",
+  "dimensions": {
+    "structure": {
+      "source_features": ["present object", "past state", "transformation"],
+      "target_features": ["current component", "prior lifecycle states", "recorded transformation"],
+      "review_rating": 2
+    },
+    "function": {
+      "source_features": ["evokes hidden past", "makes prior relation perceptible"],
+      "target_features": ["retrieves origin", "exposes prior lifecycle events"],
+      "review_rating": 3
+    },
+    "relations": {
+      "source_features": ["present form linked to prior use"],
+      "target_features": ["current asset linked to prior events"],
+      "review_rating": 3
+    },
+    "constraints": {
+      "source_features": ["past is implied, not fully documented"],
+      "target_features": ["provenance requires evidence and auditability"],
+      "review_rating": 1
+    },
+    "context": {
+      "source_features": ["poetic image", "human relation", "temporal memory"],
+      "target_features": ["asset lifecycle", "technical traceability", "product history"],
+      "review_rating": 2
+    },
+    "evidence": {
+      "source_features": ["user-supplied wording", "unverified attribution"],
+      "target_features": ["engineering concept requires authoritative definition"],
+      "review_rating": 1
+    },
+    "differences": {
+      "source_features": ["metaphorical implication", "human relation"],
+      "target_features": ["explicit records", "verifiable chain of custody"],
+      "review_rating": 4
+    },
+    "clarity": {
+      "source_features": ["object and past relation are identifiable"],
+      "target_features": ["provenance is a defined engineering/data concept"],
+      "review_rating": 3
+    },
+    "utility": {
+      "source_features": ["memorable explanation", "invites inquiry"],
+      "target_features": ["teaches why object history matters"],
+      "review_rating": 3
+    }
+  },
+  "notes": "Illustrative candidate fixture only. Human ratings are provisional placeholders for testing the scorer; they are not expert judgments and must not be published as a validated score."
+}
