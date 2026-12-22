@@ -17,7 +17,7 @@ Canonical implementation: `runtime/ekta_runtime/compute.py`. The API is mounted 
 - Python 3 execution in a disposable container.
 - Standard and data-analysis profiles (profile labels are capability metadata; image contents determine installed packages).
 - UTF-8 code and text-file inputs with path traversal protection.
-- Network disabled, read-only container root, non-root UID, dropped Linux capabilities, no-new-privileges, PID/memory/CPU limits and bounded wall time.
+- Network disabled, read-only container root, non-root UID mapped from the API worker, dropped Linux capabilities, no-new-privileges, PID/memory/CPU limits and bounded wall time.
 - Captured stdout/stderr and bounded output artifact inventory.
 - Capability discovery and job-result retrieval endpoints.
 - Local-first deployment; optional remote workers can be added behind the same contract.
