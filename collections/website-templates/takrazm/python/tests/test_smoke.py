@@ -38,3 +38,8 @@ def test_product_detail_contains_gallery_and_attributes():
     assert "نمای تصویر" in response.text
     assert "۳۰ سانتی‌متر" in response.text
     assert "بنفش" in response.text
+
+
+def test_unknown_category_and_product_return_404():
+    assert client.get("/category/does-not-exist").status_code == 404
+    assert client.get("/product/does-not-exist").status_code == 404
