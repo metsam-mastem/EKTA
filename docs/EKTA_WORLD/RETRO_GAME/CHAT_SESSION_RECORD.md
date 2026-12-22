@@ -28,7 +28,8 @@ The user requested an original Genesis-era-inspired game and a complete virtual 
 - Reset coyote, jump-buffer, attack, invulnerability and movement state when a new stage loads.
 - Clear keyboard/gamepad edge state on window blur and guard optional Gamepad axes/buttons.
 - Validate checkpoint schema version and field types; clamp score/health and reject invalid stage/save data.
-- Added headless tests for landing, underside, side, bounds, coyote-time, corrupt/unsupported saves and stage transient reset.
+- Added headless tests for landing, underside, side, bounds, exact coyote/jump-buffer windows, corrupt/unsupported saves, stage transient reset and simulated gamepad Start behavior.
+- Added Gamepad Start start/pause/resume behavior, a dedicated touch pause button with modal overlay priority, and a procedural EKO walk-cycle.
 - Test-only hooks are exposed only when window.__EKTA_TEST__ is explicitly enabled by the harness.
 
 ## Evidence boundaries
