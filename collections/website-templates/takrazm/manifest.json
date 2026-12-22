@@ -1,0 +1,18 @@
+{
+  "id": "takrazm",
+  "name": "Takrazm sports retail reconstruction",
+  "version": "0.1.0",
+  "source_url": "https://takrazm.com/",
+  "language": ["fa-IR"],
+  "direction": "rtl",
+  "reference_stack_reported": ["WordPress", "WooCommerce", "Yoast SEO", "WP Rocket"],
+  "implementations": {
+    "wordpress": "wordpress/takrazm-reference",
+    "python": "python"
+  },
+  "evidence_status": "PARTIAL",
+  "visual_parity_status": "NOT RUN",
+  "functional_test_status": "NOT RUN",
+  "rights_policy": "clean-room implementation; third-party assets and copy excluded",
+  "created": "2026-12-22"
+}
