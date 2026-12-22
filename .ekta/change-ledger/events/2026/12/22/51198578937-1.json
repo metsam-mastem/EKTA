@@ -1,0 +1,39 @@
+{
+  "event_id": "51198578937-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:02:27+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51198578937-1",
+    "workflow_run_id": "51198578937",
+    "ref": "refs/heads/feat/aeds-runtime-mvp-20261223",
+    "commit_sha": "9c3a5f50c09be500d914e820fefa63a56ed83c1c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(aeds): add runtime delivery guide to user index",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51198578937"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
