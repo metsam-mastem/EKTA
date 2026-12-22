@@ -37,6 +37,8 @@ ECP 2.0 پروتکل عملیاتی همکاری انسان و هوش مصنوع
 - [اتصال قرارداد درخواست به Agent Task](WORK_PACKAGE_INTEGRATION.md)
 - [پروتکل Benchmark تعامل](BENCHMARK_PROTOCOL.md)
 - [Agent Skill](../../../.agents/skills/ekta-collaboration-protocol/SKILL.md)
+- Runtime projection adapter: runtime/ekta_runtime/ecp_adapter.py
+- Adapter tests: tests/test_ecp_adapter.py
 
 ## مراجع canonical موجود که باید reuse شوند
 
