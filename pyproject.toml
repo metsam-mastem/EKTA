@@ -30,6 +30,7 @@ jaf = "ekta_runtime.android_forge:main"
 uapge = "ekta_runtime.uapge:main"
 ici-mcp = "ekta_runtime.instagram_mcp:main"
 ekta-wbr-mcp = "ekta_runtime.wbr_mcp:main"
+aivid = "ekta_runtime.visual_identity:main"
 ekta-ewar = "ekta_runtime.ewar:main"
 
 [tool.setuptools]
