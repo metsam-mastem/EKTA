@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { access, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Transform } from 'node:stream';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -126,7 +127,7 @@ async function main() {
   process.stdout.write(JSON.stringify({ status: 'PASS', version: release.tag_name, asset: asset.name, destination, sha256: digest }, null, 2) + '\n');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch(error => {
     process.stderr.write(`BLOCKED: ${error.message}\n`);
     process.exitCode = 1;
