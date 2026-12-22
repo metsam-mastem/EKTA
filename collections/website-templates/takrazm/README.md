@@ -1,19 +1,27 @@
 # Takrazm — Website Reconstruction Package
 
-Version: 0.1.0  
+Version: 0.2.0  
 Source: https://takrazm.com/  
 Repository: EKTA / Website Template Collection
 
 ## Scope
-A clean-room implementation of a Persian RTL sports-equipment storefront, informed by publicly indexed information about Takrazm. It is not the original site's source code and is not represented as an exact pixel-perfect clone.
+A clean-room implementation of a Persian RTL sports retail site, informed by real rendered-page captures and public HTML extraction. This is a reusable reference implementation, not the original site's source code and not a claim of pixel-perfect parity.
 
-Publicly indexed evidence identifies a Persian sports retail catalog covering martial arts, fitness equipment, cardio, gym equipment, CrossFit, yoga and Pilates. Public technology fingerprints report WordPress, WooCommerce, Yoast SEO and WP Rocket. These fingerprints are third-party observations and may not reflect the live deployment at the time of use.
+## Verified live observations
+- WordPress and WooCommerce product/category routes are directly observable.
+- Elementor header markup, a hierarchical WordPress navigation menu and Fibosearch (dgwt-wcas) search markup are directly observable.
+- The captured shop archive reports 1–30 of 5,695 results.
+- The inspected category page exposes nested category tiles and item counts.
+- The inspected product detail page exposes a multi-image gallery, description / additional information / reviews tabs, variable attributes (length and color), and related products.
+- Branding extraction observed #EC1B21 primary, #FF0000 accent, #EEEEEE background, Iran Yekan body font and 4px spacing unit.
+
+Full evidence, screenshot links, viewport dimensions, known gaps and provenance are recorded in [LIVE_CAPTURE_2026-12-22.md](research/LIVE_CAPTURE_2026-12-22.md), with the normalized page model in [PAGE_MODEL.md](research/PAGE_MODEL.md).
 
 ## Package components
-- `wordpress/`: WordPress theme with WooCommerce-aware layout hooks.
-- `python/`: FastAPI + Jinja2 reference storefront.
-- `research/`: evidence register, route inventory and reverse-engineering methodology.
-- `tests/`: smoke tests for the Python app.
+- `wordpress/takrazm-reference/`: WordPress theme with WooCommerce integration, responsive header, search, account/cart links, hierarchical menu, category grid and latest products on the front page.
+- `python/`: FastAPI + Jinja2 multi-page reference storefront with home, shop/search, category and product routes.
+- `research/`: evidence register, route inventory, capture records, brand tokens and repeatable reverse-engineering workflow.
+- `tests/`: Python smoke tests.
 - `manifest.json`: machine-readable package metadata.
 
 ## Run Python version
@@ -27,7 +35,14 @@ uvicorn takrazm.app:app --reload
 Open http://127.0.0.1:8000
 
 ## Install WordPress theme
-Copy `wordpress/takrazm-reference/` into `wp-content/themes/`, activate it, then install WooCommerce separately for commerce functionality. Create menus in Appearance → Menus and assign the Primary location.
+Copy `wordpress/takrazm-reference/` into `wp-content/themes/`, activate it, install WooCommerce separately, create a Primary menu in Appearance → Menus, and configure a site logo. The theme uses native WooCommerce product/category APIs; product catalog data is not bundled.
 
-## Important limitations
-The source website could not be fetched directly during this run. Its homepage and shop routes were inaccessible to the browser fetcher, and the execution container had no DNS/network access. Therefore, exact typography, spacing, colors, navigation, responsive breakpoints, product-card geometry, checkout behavior and plugin configuration remain unverified. Replace placeholder content and tune the theme only after obtaining authorized screenshots or a local browser-accessible reference.
+## Verification
+- Python smoke tests: PASS (5/5 in local isolated test run).
+- PHP syntax lint: PASS for functions.php, header.php and front-page.php.
+- WordPress runtime and WooCommerce integration: NOT RUN.
+- Screenshot pixel-diff / visual parity: NOT RUN.
+- Checkout and payment flows: NOT RUN.
+
+## Limitations
+The screenshot files are currently hosted as signed temporary capture links; they expire around 2026-12-29 17:05 UTC. The images have not yet been exported as durable binary files into the repository. Exact computed CSS geometry and interaction states require a browser DevTools measurement pass. Do not copy Takrazm's logo, proprietary font files, product photography or page copy into a redistributed theme without permission.
