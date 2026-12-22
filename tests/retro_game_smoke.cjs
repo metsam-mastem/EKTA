@@ -6,7 +6,7 @@ const elements = new Map();
 function element(id) {
   if (!elements.has(id)) elements.set(id, {
     id, textContent: "", onclick: null, dataset: {},
-    listeners: {}, classList: { add(){}, remove(){}, contains(){return false;} },
+    listeners: {}, classList: { add(){}, remove(){}, toggle(){}, contains(){return false;} },
     addEventListener(type, fn){ (this.listeners[type] ||= []).push(fn); },
     setPointerCapture(){},
     getContext(){ return context; }
