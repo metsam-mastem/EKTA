@@ -64,7 +64,7 @@ async function getRelease(version) {
   return releases.find(item => item.tag_name === tag && !item.draft && !item.prerelease);
 }
 
-async function downloadVerified(asset, destination) {
+async function downloadVerified(asset, destination, tag) {
   const url = new URL(asset.browser_download_url);
   if (url.protocol !== 'https:' || url.hostname !== 'github.com') throw new Error('asset URL is not an official HTTPS GitHub release URL');
   const response = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'EKTA-FLUJO-release-acquirer' } });
@@ -89,7 +89,7 @@ async function downloadVerified(asset, destination) {
     if (actual !== expected) throw new Error(`SHA-256 mismatch: expected ${expected}, received ${actual}`);
     await rename(temporary, destination);
     await writeFile(`${destination}.verified.json`, JSON.stringify({
-      repository: REPO, tag: asset.url?.split('/download/')[1]?.split('/')[0] ?? null,
+      repository: REPO, tag,
       asset: asset.name, size: asset.size, sha256: actual, source_digest: asset.digest,
       verified_at: new Date().toISOString(), url: asset.browser_download_url
     }, null, 2) + '\n', { flag: 'wx' });
@@ -109,7 +109,7 @@ async function main() {
   const outputDir = path.resolve(options.out, release.tag_name, `${options.platform}-${options.arch}`);
   await mkdir(outputDir, { recursive: true });
   const destination = path.join(outputDir, asset.name);
-  const digest = await downloadVerified(asset, destination);
+  const digest = await downloadVerified(asset, destination, release.tag_name);
   process.stdout.write(JSON.stringify({ status: 'PASS', version: release.tag_name, asset: asset.name, destination, sha256: digest }, null, 2) + '\n');
 }
 
