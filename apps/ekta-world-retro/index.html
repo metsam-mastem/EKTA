@@ -41,7 +41,7 @@ function processJumpInput(){if(pressed.has('KeyX'))player.buffer=8;if(player.buf
 function movePlayer(){
  const prevX=player.x,prevY=player.y,prevBottom=prevY+player.h;
  player.x+=player.vx;
- player.x=Math.max(0,Math.min(308,player.x));
+ if(player.x<0){player.x=0;player.vx=0}else if(player.x>308){player.x=308;player.vx=0}
  for(const p of platforms){
   if(player.y+player.h>p.y&&player.y<p.y+p.h&&player.x+player.w>p.x&&player.x<p.x+p.w){
    if(player.vx>0&&prevX+player.w<=p.x+1)player.x=p.x-player.w;
