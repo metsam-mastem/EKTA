@@ -36,6 +36,11 @@ class RetroGameContractTests(unittest.TestCase):
         for token in ("const layouts=[", "const enemySets=[", "baseY:e.y", "boss.shotClock", "projectiles.push", "boss.hp<=0"):
             self.assertIn(token, self.script)
 
+    def test_collision_and_checkpoint_contracts(self):
+        for token in ("function overlaps(", "function movePlayer(", "function readSave(", "window.__EKTA_TEST_HOOKS__", "player.coyote=6", "player.vx=0"):
+            self.assertIn(token, self.script)
+        self.assertIn("Corrupt or unsupported checkpoint records", (ROOT / "tests" / "retro_game_smoke.cjs").read_text(encoding="utf-8"))
+
     def test_javascript_syntax(self):
         result = subprocess.run(["node", "--check", "-"], input=self.script, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
