@@ -24,7 +24,9 @@ The archive's exact upstream Git commit was not embedded in the ZIP metadata and
 ## Included implementation
 
 - `tools/audit_archive.py`: standard-library ZIP integrity, path safety, duplicate-entry, symlink, size and SHA-256 auditor.
-- `tests/test_audit_archive.py`: synthetic archive tests for valid, corrupt, unsafe-path, duplicate and symlink cases.
+- `adapter/client.py`: loopback-first, read-only Python client for health, flow listing/detail, active runs, human tasks, approval inbox and flow model scope.
+- `ROUTE_COMPATIBILITY.md`: route-to-adapter mapping grounded in the upstream API inventory and handlers.
+- `tests/test_audit_archive.py` and `tests/test_client.py`: 12 synthetic tests for archive safety, URL restrictions, read-only requests, query encoding and JSON handling.
 - `SOURCE_MANIFEST.json`: source identity, license, archive measurements and known provenance limitations.
 - `AUDIT_REPORT.md`: source-grounded assessment and explicit verification boundaries.
 - `ARCHITECTURE.md`: subsystem boundaries and adapter architecture.
@@ -62,6 +64,7 @@ The auditor never extracts files. It reads every ZIP member, verifies CRC, hashe
 | Full dependency installation | NOT RUN |
 | Typecheck / lint / build / Jest / E2E | NOT RUN |
 | Independent security review | NOT RUN |
+| Read-only adapter unit tests (12 synthetic cases) | PASS |
 | EKTA-to-FLUJO live API contract test | NOT RUN |
 | Production deployment acceptance | BLOCKED |
 
