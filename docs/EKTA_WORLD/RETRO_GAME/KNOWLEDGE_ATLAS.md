@@ -15,8 +15,12 @@
 | Invulnerability window | Temporary damage immunity after a hit | Frame counter on player |
 | State machine | Explicit title/play/pause/end states | Main mode variable |
 | Local persistence | Save browser state locally | LocalStorage checkpoint |
-| Procedural sprite | Runtime-drawn character/enemy geometry | Original EKO and enemy primitives |\n| Patrol bounds | Minimum/maximum horizontal coordinates for an enemy | Per-enemy stage-specific min/max range |\n| Hover phase | Oscillating movement state | Bounded drone/wraith vertical movement around baseY |\n| Stun/recoil | Short interruption and pushback after a hit | Guard/enemy hit response |\n| Aimed projectile | Projectile velocity calculated from target vector | Null Architect attack pattern |\n| Headless smoke test | Runtime logic test with browser APIs stubbed | Node VM boot/frame/HUD/save/continue harness |
-| FM/PSG-inspired audio | Synthesized sound timbres evoking classic consoles | Web Audio oscillators; not chip emulation |
+| Procedural sprite | Runtime-drawn character/enemy geometry | Original EKO and enemy primitives |
+| Patrol bounds | Minimum/maximum horizontal coordinates for an enemy | Per-enemy stage-specific min/max range |
+| Hover phase | Oscillating movement state | Bounded drone/wraith vertical movement around baseY |
+| Stun/recoil | Short interruption and pushback after a hit | Guard/enemy hit response |
+| Aimed projectile | Projectile velocity calculated from target vector | Null Architect attack pattern |
+| Headless smoke test | Runtime logic test with browser APIs stubbed | Node VM boot/frame/HUD/save/continue harness |
 
 ## Genesis hardware facts versus this prototype
 The real Mega Drive/Genesis has a Motorola 68000 main CPU, a Z80 audio subsystem, a VDP, and YM2612 FM plus PSG sound generation. A browser Canvas game does not execute on those components. The project keeps a distinct native path in `docs/MEDIA_MOTION_FOUNDRY/RETRO_16BIT_SDK.md`.
@@ -36,7 +40,8 @@ The real Mega Drive/Genesis has a Motorola 68000 main CPU, a Z80 audio subsystem
 - Collision tunneling or incorrect landing after large delta spikes.
 - Input buffer never cleared or consumed twice.
 - Save records trusted without validation.
-- Boss can be bypassed or exit can trigger before defeat.\n- Stage checkpoint is written before the stage index advances, causing Continue to repeat the previous region.
+- Boss can be bypassed or exit can trigger before defeat.
+- Stage checkpoint is written before the stage index advances, causing Continue to repeat the previous region.
 - Audio starts before a user gesture and is silently blocked.
 - Touch buttons do not release after pointer cancellation.
 - Pixel art blurred by browser interpolation.
