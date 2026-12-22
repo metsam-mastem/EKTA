@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "game_id": "ekta.gamefoundry.canvas-starter",
+  "title": "EKTA Canvas Starter",
+  "engine": {
+    "adapter_id": "browser-canvas",
+    "version": "native-browser"
+  },
+  "targets": [
+    "web"
+  ],
+  "entry_scene": "index.html",
+  "logical_resolution": [
+    960,
+    540
+  ],
+  "target_fps": 60,
+  "input_map": {
+    "move_up": [
+      "ArrowUp",
+      "w"
+    ],
+    "move_down": [
+      "ArrowDown",
+      "s"
+    ],
+    "move_left": [
+      "ArrowLeft",
+      "a"
+    ],
+    "move_right": [
+      "ArrowRight",
+      "d"
+    ]
+  },
+  "assets": [],
+  "build_profiles": [
+    {
+      "id": "web-static",
+      "target": "web",
+      "offline": true
+    }
+  ],
+  "tests": [
+    {
+      "id": "manual-smoke",
+      "type": "manual",
+      "checks": [
+        "launch",
+        "keyboard-input",
+        "touch-input",
+        "pause-resume",
+        "score-update",
+        "collision-end"
+      ]
+    }
+  ],
+  "rights_record": "EKTA-ORIGINAL-CODE"
+}
