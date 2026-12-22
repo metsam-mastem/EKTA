@@ -1,0 +1,4670 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": {
+    "repository": "metsam-mastem/EKTA",
+    "branch": "main",
+    "commit": "d66c1d5129df14901922e8f5433568971f2fe44d",
+    "method": "Git tree metadata; file bodies not exhaustively parsed",
+    "generated_at": "2026-12-11"
+  },
+  "summary": {
+    "tracked_blob_count": 659,
+    "counts_by_root": {
+      ".github": 3,
+      ".gitignore": 1,
+      ".gitmodules": 1,
+      "AGENTS.md": 1,
+      "CHANGELOG.md": 1,
+      "CONTRIBUTING.md": 1,
+      "GOVERNANCE.md": 1,
+      "LICENSE-STATUS.md": 1,
+      "README.md": 1,
+      "architecture": 5,
+      "catalogs": 2,
+      "config": 1,
+      "data": 5,
+      "decision-lab": 4,
+      "docs": 240,
+      "enablement": 1,
+      "encyclopedia": 91,
+      "examples": 3,
+      "execution-lab": 1,
+      "integrations": 1,
+      "maps": 5,
+      "orchestration": 4,
+      "projects": 90,
+      "pyproject.toml": 1,
+      "references": 7,
+      "research": 5,
+      "runtime": 51,
+      "rust": 3,
+      "schemas": 34,
+      "scripts": 4,
+      "taxonomy": 9,
+      "templates": 13,
+      "tests": 44,
+      "tools": 19,
+      "upds": 1,
+      "workflows": 4
+    },
+    "limitations": [
+      "Inventory records repository paths and Git metadata only.",
+      "Presence in inventory does not imply content review, correctness, completeness, or runtime indexing."
+    ]
+  },
+  "files": [
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1190,
+      "blob_sha": "d70ed0ae11bf72361db68b34ffa6292f39dd924f"
+    },
+    {
+      "path": ".github/workflows/cesa-rust.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 546,
+      "blob_sha": "7051a918cb11b0b936af91ffb0f29f705dd3320b"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3074,
+      "blob_sha": "c6fd7dbde9ce8ac4f0a4831558444446d8e4ff03"
+    },
+    {
+      "path": ".gitignore",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 199,
+      "blob_sha": "86123e6005fcd38cec2a5fea9f9dbaf3493ac9a1"
+    },
+    {
+      "path": ".gitmodules",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 215,
+      "blob_sha": "223c53a900d3b0761ac0adc4050199df85380be6"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3460,
+      "blob_sha": "faa6dd2effe9e345534a91235c968e3b6a6f3f9d"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12277,
+      "blob_sha": "aec3ee3a58e8be5287e106b7b525bc59aa0b7019"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1894,
+      "blob_sha": "865d572958174fa749fc45ba4b1e72f71283e3c5"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 311,
+      "blob_sha": "34d11cd0a86038606b67b6db1d35a90a368f0fc6"
+    },
+    {
+      "path": "LICENSE-STATUS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 484,
+      "blob_sha": "194a6c15132568d8782dc2087845a02fe645b51b"
+    },
+    {
+      "path": "README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 38261,
+      "blob_sha": "a810983a9b2356be11f997b00596a33f9d461810"
+    },
+    {
+      "path": "architecture/umsf/ADR-0001-coordinate-semantics.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3149,
+      "blob_sha": "ac4747d153faf64b288844f7db61e86ba1389cd7"
+    },
+    {
+      "path": "architecture/umsf/DATA_CONTRACT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4213,
+      "blob_sha": "e08b68465a94121f3fd53b1433437ec52132bdcc"
+    },
+    {
+      "path": "architecture/umsf/MODEL_SPEC.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7497,
+      "blob_sha": "824a6da4b5a64ea1593117c9ef6986c7a2bb9fe6"
+    },
+    {
+      "path": "architecture/umsf/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4435,
+      "blob_sha": "54a0df1e583dad91b992a4468969c047340c8927"
+    },
+    {
+      "path": "architecture/umsf/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2564,
+      "blob_sha": "ec8edfce9d70188c342790420741d85d2c2b6b6f"
+    },
+    {
+      "path": "catalogs/ueil/capabilities.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2926,
+      "blob_sha": "80314f0414ebf4dc06aaa14308e25da1770f6447"
+    },
+    {
+      "path": "catalogs/ueil/deployment-profiles.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1121,
+      "blob_sha": "2c3741166f0a1b778ccaebe9916032a3664bfb3a"
+    },
+    {
+      "path": "config/ekta-persona.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2153,
+      "blob_sha": "04980181ce0e4ac4277caae0b123b438b6a37917"
+    },
+    {
+      "path": "data/hes/boards.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13955,
+      "blob_sha": "1b42907b48fdfbfc6734d1bbe9895015b595d965"
+    },
+    {
+      "path": "data/hes/experiments.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12032,
+      "blob_sha": "54779a497e4ed489574828c71221c7e54ce117c9"
+    },
+    {
+      "path": "data/inventions/catalog.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9117,
+      "blob_sha": "40d48eb44f750fa9051e15e5c0dd0bc637b83934"
+    },
+    {
+      "path": "data/inventions/claim-register.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4015,
+      "blob_sha": "e5e4d0a8c80dceabf1212ee9f568b7e776ed0c82"
+    },
+    {
+      "path": "data/inventions/source-register.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8612,
+      "blob_sha": "4edb830fcae7df045d0c116e619f0d12f944ab06"
+    },
+    {
+      "path": "decision-lab/ADR-3DCAP-SUBMODULE-INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1668,
+      "blob_sha": "f708dc2035c1767676273e32a9883e39238a2532"
+    },
+    {
+      "path": "decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2497,
+      "blob_sha": "0dba9edc30858785d8fbd83117b5b825bcdf95ea"
+    },
+    {
+      "path": "decision-lab/ADR/ADR-0001-license-and-content-policy.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1132,
+      "blob_sha": "02551eca1f54aaf0eba01fca24e096e3c5c42b72"
+    },
+    {
+      "path": "decision-lab/ADR/ADR-0002-runtime-stack.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2429,
+      "blob_sha": "232cf65c1cbb8cd53d3ddb569ac400d98e3f6aa3"
+    },
+    {
+      "path": "docs/ACTIVE_WORK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 15944,
+      "blob_sha": "34cc207ff43ade5085ed08135a0a4984aa0e56aa"
+    },
+    {
+      "path": "docs/AGENT_ECOSYSTEM/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5293,
+      "blob_sha": "4d14e5e95fe92f7cf744bd5a97565f9c9d2f21df"
+    },
+    {
+      "path": "docs/AGENT_ECOSYSTEM/SECURITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3322,
+      "blob_sha": "4b7b614ba0992034eb7120e40db636d2c4ea75cf"
+    },
+    {
+      "path": "docs/AGENT_ONBOARDING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4145,
+      "blob_sha": "e9488eabb42610902b98565e2da6fada17cc91c5"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/ADR-0001-LOCAL-MULTI-ENGINE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1974,
+      "blob_sha": "4d2d130ca46ffcffc6199b546d962f28022a05e0"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7825,
+      "blob_sha": "1de829e2fe712d76d700ffb874ea560f9ec8698e"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/ENGINE_CONTRACT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4217,
+      "blob_sha": "3583e4e69a4a4ad1bf985191cf4a6cf1da6e185c"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/LOCAL_SETUP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5250,
+      "blob_sha": "55e75dc85990f44d6031b58dcecacb080d0bbdbe"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/PROJECT_CHARTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6132,
+      "blob_sha": "00fef6b70041dada91404afe956020fded36daaf"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4982,
+      "blob_sha": "8869eca834f4dc0fdd9a9c2aa442474e545b6888"
+    },
+    {
+      "path": "docs/ANDROID_FORGE/V0.1_IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6921,
+      "blob_sha": "c7f9d130fc557bb422d01ce9381a9babfdea9184"
+    },
+    {
+      "path": "docs/CANONICAL_ARTIFACT_POLICY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5866,
+      "blob_sha": "aafe85604d290cdc3a675c4468880c429b01c159"
+    },
+    {
+      "path": "docs/COMMERCIALIZATION/EKTA_Checklist.csv",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2802,
+      "blob_sha": "7274ca7030586083104ce2e0d8efc40900ae8504"
+    },
+    {
+      "path": "docs/COMMERCIALIZATION/EKTA_Gap_Matrix.csv",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1228,
+      "blob_sha": "b5f6c986ed3f10261a6aba0f99a16640cade3560"
+    },
+    {
+      "path": "docs/COMMERCIALIZATION/EKTA_Risk_Register.csv",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1018,
+      "blob_sha": "7f626379cc9b29a5071ee5de89d2011a9cc4caad"
+    },
+    {
+      "path": "docs/COMMERCIALIZATION/INTEGRATION_ASSESSMENT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4186,
+      "blob_sha": "7605ed60ca5b167e19f6a0924cc06b0950f6398b"
+    },
+    {
+      "path": "docs/COMMERCIALIZATION/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1964,
+      "blob_sha": "5cfe23fec72ed56d9115840a6929f7454f601ea8"
+    },
+    {
+      "path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4111,
+      "blob_sha": "816b91b360975c04f9cba1a0d9b69825a6b3c14e"
+    },
+    {
+      "path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3967,
+      "blob_sha": "b5a69997701d56b2648abe842eaa0f12eb11850a"
+    },
+    {
+      "path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3999,
+      "blob_sha": "3d09dc1638ad376f9c832cea1d22b4f17f15e895"
+    },
+    {
+      "path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS/SCOPE_AND_DEPENDENCIES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3612,
+      "blob_sha": "d5361470fd8bb1b7887507eaa5250f1bdfb6ffeb"
+    },
+    {
+      "path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS/UNITS_AND_DIMENSIONS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1784,
+      "blob_sha": "6b975832a5f62b54fe10d44fe9994c98f0062b40"
+    },
+    {
+      "path": "docs/CONSTRAINTS_AND_ASSUMPTIONS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2332,
+      "blob_sha": "0632e152783bc78b16546cff0395a373a34ac0ba"
+    },
+    {
+      "path": "docs/CONTEXT_CONTINUITY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9803,
+      "blob_sha": "4f4eb2b284ef27caa3a64e804fead8b0e26b22a7"
+    },
+    {
+      "path": "docs/DECISION_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1316,
+      "blob_sha": "5e5a53dbf6f363b8c25b9721014f4089b2099976"
+    },
+    {
+      "path": "docs/EKTA_AGENT_SYSTEM.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2855,
+      "blob_sha": "f374ca061e4b20dea01ffa0f546902b2210692ca"
+    },
+    {
+      "path": "docs/EKTA_AUTORUN_AND_USAGE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2884,
+      "blob_sha": "68c693cde25bea482440e76a41dad87375059ff7"
+    },
+    {
+      "path": "docs/EKTA_IDENTITY_AND_CHARACTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3659,
+      "blob_sha": "82bf9e6682c55c61e59a0984e5f810ed01514080"
+    },
+    {
+      "path": "docs/EKTA_INTELLIGENCE/UNDERSTANDING_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6040,
+      "blob_sha": "df061780b76dab900d9ced6d9615724ced93f693"
+    },
+    {
+      "path": "docs/EKTA_KAI_LIVING_COMPANION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2770,
+      "blob_sha": "59558155c922dbd465e18ecdfdf537a59f411fd3"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6941,
+      "blob_sha": "d46f08889870f09b3454b802ad710a366f241240"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/IMPLEMENTATION_ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4973,
+      "blob_sha": "3354b6244b074d961daa7bcacf7b2e5b34f6a12f"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/KNOWLEDGE_ASSET_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5348,
+      "blob_sha": "1e9214a9e6d9915cc25d912df35bcdd00696dd6a"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3952,
+      "blob_sha": "c2f13d1240574c9cc87a089421fcbb8cadc3f1f9"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/SELF_EVOLUTION_GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3650,
+      "blob_sha": "ad8c8eee5ac7adf894fee22ec91026f65556f87d"
+    },
+    {
+      "path": "docs/EKTA_STUDIO/TOOL_ADAPTERS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4906,
+      "blob_sha": "f921746fe0b9b11d8288007be5e32a544caefcf0"
+    },
+    {
+      "path": "docs/EKTA_UNIVERSE/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7897,
+      "blob_sha": "3d7a4f88d236de0ae86ecc276c11e72378f81f61"
+    },
+    {
+      "path": "docs/EKTA_UNIVERSE/NAVIGATION_AND_ADDRESSING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6649,
+      "blob_sha": "244e00453fe792adaf904df9f146298c501d491c"
+    },
+    {
+      "path": "docs/EKTA_UNIVERSE/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11491,
+      "blob_sha": "3cc1e0632dc1109e371991eae536ceae42919776"
+    },
+    {
+      "path": "docs/EKTA_UNIVERSE/ROADMAP_AND_MATURITY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8464,
+      "blob_sha": "1cf0168d0f88bbf7307d23152eb1e94dbad6ddd4"
+    },
+    {
+      "path": "docs/EKTA_UNIVERSE/SYSTEM_MAP.mmd",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1740,
+      "blob_sha": "44590cc75ad13adfafa4109100f6360acc3d2a2a"
+    },
+    {
+      "path": "docs/EKTA_WORLD/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3155,
+      "blob_sha": "3fc6e90eecda78f12c7bcc34139fa2bff6793569"
+    },
+    {
+      "path": "docs/EKTA_WORLD/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1920,
+      "blob_sha": "205bdeb07b7a0698b8e2d574718789b2ca7fb607"
+    },
+    {
+      "path": "docs/EKTA_WORLD/WORLD_MAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1406,
+      "blob_sha": "65f413a9ca5f86eb571e27e94f03d20f5eb80a94"
+    },
+    {
+      "path": "docs/END_TO_END_LIFECYCLE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1939,
+      "blob_sha": "1cd78c4a4a2141bef62584b8b2ef76610790f812"
+    },
+    {
+      "path": "docs/ENGINEERING_DOCUMENTATION_SYSTEM.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6382,
+      "blob_sha": "b3426f3236893193e3907c5f4e1ee33be5b435ca"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3485,
+      "blob_sha": "0a4c1f383857011e25aae074b5dc3998e97cc097"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/CAPABILITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2894,
+      "blob_sha": "8236180dd4cc69948ed45061e9f4f989eaae2ca2"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/CHARTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4814,
+      "blob_sha": "df6f232ba08551af1d2eb95e4a5b5c3bcc806bd4"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/DATA_AND_EVIDENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2415,
+      "blob_sha": "003fe41f0b6846278b1929b85a68256b05e7237d"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2480,
+      "blob_sha": "bc1a5f1577c0c89d06dab54ee7e0128ba55c0f18"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/INTEGRATION_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4544,
+      "blob_sha": "9778c1c9faacf8db5d1608f10d788f5427cd6ce1"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/OPERATIONS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2469,
+      "blob_sha": "cfc58b60204b1e1d306e196d08118bc3fb4c6a3e"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5051,
+      "blob_sha": "f7159fc9f6ac5be7c61e79a85ff8e7bba058c276"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3765,
+      "blob_sha": "c5f2b5f627097ff8bf08b08325b1b5cf6d013511"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3589,
+      "blob_sha": "ec643c6599fb0a1dde8c04267373da3e37b08657"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/SECURITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3155,
+      "blob_sha": "3510a85e5933f5cf69101677040d90fb269fa9e9"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3621,
+      "blob_sha": "90cb16a801043b9a1bd11692e043fb1dc022f23b"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/SYSTEM_MAP.mmd",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1013,
+      "blob_sha": "49c002f9e1cdbec11f0eba49df33565d25db7e94"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/VALIDATION_LOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3238,
+      "blob_sha": "bca0ee8e19018074c854bdd6f549059924d272f3"
+    },
+    {
+      "path": "docs/ENGINEERING_ENABLEMENT/WORKFLOWS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2857,
+      "blob_sha": "42fc53b7a1e153e95c4e71bf0885511fe18655e3"
+    },
+    {
+      "path": "docs/ENGINEERING_KNOWLEDGE_ORGANIZATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6025,
+      "blob_sha": "7861a7cb31d6609a0fd8dff4f98dbe040e674e3d"
+    },
+    {
+      "path": "docs/ENGINEERING_LIFECYCLE_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4207,
+      "blob_sha": "47177fc168034359bd051f33bdbc2dbee55cebf6"
+    },
+    {
+      "path": "docs/ENGINEERING_TERMINOLOGY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12117,
+      "blob_sha": "52cc02d2c0e785175fcf0b51824ee6126d3902bf"
+    },
+    {
+      "path": "docs/EVIDENCE_INDEX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2627,
+      "blob_sha": "d982f67a61e220ed67ea45449b4c358bd06e42c1"
+    },
+    {
+      "path": "docs/GITHUB_DOCS_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4119,
+      "blob_sha": "a7a23e479cf409fea76a2cf22947e567653c5d8f"
+    },
+    {
+      "path": "docs/GLOSSARY_POLICY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 671,
+      "blob_sha": "0d96d2c97f164c0f4c49fcc88a7d2170c2102427"
+    },
+    {
+      "path": "docs/GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2085,
+      "blob_sha": "85ee01c6b97186db863495c542f92dff367b182e"
+    },
+    {
+      "path": "docs/GTCSA_WORKSTREAM_HANDOFF.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3653,
+      "blob_sha": "21116912071ecbe99de16ebfdae87d911f0c1805"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/ALTIUM_DESIGNER_DOSSIER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6920,
+      "blob_sha": "6117125d5ce600565d9bbe9064f24ab3ce1a037b"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8627,
+      "blob_sha": "ca41303978665e2f175d4607b218cc2ac05f7059"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/ARDUINO_DOSSIER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6381,
+      "blob_sha": "7453f1f3f4b6a08a4aa25491cea0096143743c84"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/DECISIONS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2367,
+      "blob_sha": "494089ce40be8509e8e76782f370f04147b47442"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/EMBEDDED_WORKBENCH.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5439,
+      "blob_sha": "63382f1e3e30f6b8a659577c7e555906cf485171"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/INTEGRATED_LIFECYCLE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4468,
+      "blob_sha": "4980a5b68e2fea02b2849878cad59c2affe29508"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/MODULE_CATALOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4316,
+      "blob_sha": "2bdcd4525dc7d9f2e6ea3ad1e6ab3ba3c755b687"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/01_KNOWLEDGE_ARCHITECTURE_AND_CURRICULUM.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3776,
+      "blob_sha": "ac9b3b0123917f9467b5955f96a8baf874b7a53a"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/02_ENGINEERING_DESIGN_WORKFLOW.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4665,
+      "blob_sha": "c21cdb8ded8773d0718bb1a6755a6bdb6a25ddf8"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/03_TOPOLOGY_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3347,
+      "blob_sha": "770d2af69b7b9ce28a4b89973726ae6296951c7b"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/04_COMPONENT_AND_MAGNETIC_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2856,
+      "blob_sha": "62ac8c421dbf9f9a39d0e7c17b5a2f93c53041c2"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/05_SIMULATION_MEASUREMENT_VERIFICATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2793,
+      "blob_sha": "dbca711c919e22739c69ed22819be4c6f34602da"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/06_SAFETY_STANDARDS_COMPLIANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2976,
+      "blob_sha": "cb4b5fc14716160e771d7d7f67973ff3c39879b0"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/07_FAULT_DIAGNOSIS_AND_REPAIR.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2830,
+      "blob_sha": "c8bd74bba0be0310353b60ab429960cf2efc035e"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/08_PRACTICAL_PROJECTS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2409,
+      "blob_sha": "4167b32f03dc48bc66894d4f06b93d8fbd2676cd"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/09_SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2906,
+      "blob_sha": "576875016752ca7a3267a4dfbcdc83df0b1ce8be"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/POWER_SUPPLY/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4085,
+      "blob_sha": "5050f896da86d122bc957eacf5557fdf8ba7eb4e"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/PROTEUS_DOSSIER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8302,
+      "blob_sha": "cf378d355e654f73ab853c2ee8dbd6d42d203362"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/RASPBERRY_PI_DOSSIER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6659,
+      "blob_sha": "ef81eb16bfe8e5c46fbbe11100d8500c6fbad683"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12689,
+      "blob_sha": "32b4a1f18dc372ae0a9cd40519536e7ccda6861b"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/RESEARCH_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10250,
+      "blob_sha": "48bf80f3315891eb4ea27349caae9d244ff84fd5"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3302,
+      "blob_sha": "a33cb58b37fee779f2f96a2c27476ee5d6dca826"
+    },
+    {
+      "path": "docs/HARDWARE_ENGINEERING/SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9703,
+      "blob_sha": "78e7277b15ad1d6369ad9da70979633b154a63c5"
+    },
+    {
+      "path": "docs/ID_NAMESPACE_AUDIT_2026-12-09.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4661,
+      "blob_sha": "9ec6011d51c805b07d44b50b0f3883a8c44fe6cb"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11073,
+      "blob_sha": "85e42d8511672b54034b9e42a8b907cd40b36a5a"
+    },
+    {
+      "path": "docs/INDEPENDENCE_AND_RECOVERY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7780,
+      "blob_sha": "007a6af6ea66d66e649980cfbc62344816665981"
+    },
+    {
+      "path": "docs/INPUT_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11377,
+      "blob_sha": "06dcef5dd1a6655c2a62d7bf8062f05de397a16c"
+    },
+    {
+      "path": "docs/INSTAGRAM_CONTENT_INTELLIGENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2120,
+      "blob_sha": "1b52dd701d02773752aa45f90841d9c9036be999"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_DOCUMENT_TEMPLATE_STANDARD.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3750,
+      "blob_sha": "c3e769ab2291dcf514618ae9c178979541faa4ee"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_DOCUMENT_UNIVERSE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13410,
+      "blob_sha": "525c67af637043afcfddd9bd5f69e11c413810ca"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_EKTA_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5563,
+      "blob_sha": "fdb33d5f3377ca2ad4859a147305b61e82827cb4"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_EKTA_INTEGRATION_DECISION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6452,
+      "blob_sha": "62ee63e49b47007f79c6e41268455efe822224c9"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6592,
+      "blob_sha": "30adff48c57040f2d932422f2b3493fedcde77e7"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_EXECUTION_BLUEPRINT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7259,
+      "blob_sha": "f73711447a7ba0794f5beacb6283491a96b67a87"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_IMPLEMENTATION_ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3017,
+      "blob_sha": "de81da27a5271601c606d600976f1d37a356888b"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_INPUT_AND_ARTIFACT_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7039,
+      "blob_sha": "778aed24610415a9a5521f34d05b7df76f16fbf3"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_INTEGRATION_INDEX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4508,
+      "blob_sha": "c783e3688796a0e592dde1e02e7620610472b349"
+    },
+    {
+      "path": "docs/INTEGRATION/UPDS_PROJECT_MEMORY_AND_CHAT_INDEPENDENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5319,
+      "blob_sha": "9df10b670224f1ed3bfd29e20e9bf9625e9a085e"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6278,
+      "blob_sha": "f5a0fa839c82d88e6e1c9a87533dc75078c0307d"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/DISCOVERY_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3825,
+      "blob_sha": "f98b023541e737042fa430aa79ad830d033d1760"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/EXPERIMENTS_AND_VALIDATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3953,
+      "blob_sha": "211ea48551c9bf92963b6545fd59a73c42355421"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/OPEN_SOURCE_AND_PROVENANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2817,
+      "blob_sha": "430b99796489ff96322f704c49685455edcfcbcd"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/PRODUCT_PORTFOLIO.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4125,
+      "blob_sha": "89bc04601cc0f83f1cdd290e9a20d15ad06fec1d"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6603,
+      "blob_sha": "ce6dc8e8df2252c14f6f1e00b74c8c8ba75b30b0"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/RESEARCH_REPORT_001.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6674,
+      "blob_sha": "c696688f13d7116f51684beefd4c88aaa9407077"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2687,
+      "blob_sha": "d0896a1bba6ff521755db8f6fbee8be961cdeb25"
+    },
+    {
+      "path": "docs/INVENTION_FACTORY/SOURCE_AUDIT_001.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5795,
+      "blob_sha": "491fb257f87262f6368402db58e7d9f651333ca2"
+    },
+    {
+      "path": "docs/KNOWLEDGE_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4844,
+      "blob_sha": "446950bb7b24a47e213e3d6943afce328008111a"
+    },
+    {
+      "path": "docs/KNOWLEDGE_OPERATING_WORKFLOW.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7760,
+      "blob_sha": "52faff3d3b2e298e4429b25b614531712c399af7"
+    },
+    {
+      "path": "docs/MASTER_HANDOFF.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 56427,
+      "blob_sha": "96fca7516a56dc9d694cf4311d48bd5aa71c207b"
+    },
+    {
+      "path": "docs/MATHEMATICAL_UNIVERSE/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6968,
+      "blob_sha": "f3b92a3c54d0e42b622b28af409aea2524afe287"
+    },
+    {
+      "path": "docs/MATHEMATICAL_UNIVERSE/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2836,
+      "blob_sha": "46d06ce0bab004a4ccb959022e84a119da115040"
+    },
+    {
+      "path": "docs/MATHEMATICAL_UNIVERSE/RESEARCH_AND_STANDARDS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3176,
+      "blob_sha": "5a240a85d07de875cfc31fd66facabc45fe8cefb"
+    },
+    {
+      "path": "docs/OPEN_ISSUES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10030,
+      "blob_sha": "ebcf502b114d91c219dd44f016407ca6fc919146"
+    },
+    {
+      "path": "docs/ORCHESTRATION/ACTIVE_WORKSTREAMS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10197,
+      "blob_sha": "7af748f96013c074a6121a83c2a9030341d6c019"
+    },
+    {
+      "path": "docs/ORCHESTRATION/EKTA_EXECUTION_ORCHESTRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4679,
+      "blob_sha": "0b8e5532d94263ae4a7d19e6f5710e482fff892e"
+    },
+    {
+      "path": "docs/ORCHESTRATION/INTEGRATION_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3335,
+      "blob_sha": "0229fafd5c45181a1e02270646811ef01265f34d"
+    },
+    {
+      "path": "docs/ORCHESTRATION/WORKSTREAM_HANDOFF_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 798,
+      "blob_sha": "5fe605c2356b106c3be172aa5bcc66a132d6482b"
+    },
+    {
+      "path": "docs/ORCHESTRATION/WORKSTREAM_RUN_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 910,
+      "blob_sha": "682cf433274cb3b1cf20095c5b34532685d78967"
+    },
+    {
+      "path": "docs/ORCHESTRATION/plans/2026-12-09-canonical-artifact-and-vendor-atlas.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4049,
+      "blob_sha": "79b9db31d7e44c59b625d1dfa4ffdd0900a366f4"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/ADR-PF-0001-EKTA-DOMAIN-INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2604,
+      "blob_sha": "28c4559d65ab4e20055ef38a8384c0ae81f7461c"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5061,
+      "blob_sha": "1267c3a914a8fb9e1b19d6b59a5995527ad4b6f8"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/COLOR_AND_INK_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3394,
+      "blob_sha": "66a3a4dbb8fa300262c56b617202d91e84af8eb5"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/CONTEXT_HANDOFF_2026-12-10.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6373,
+      "blob_sha": "e02fd51c40aa09fcdeaaaccae1459471cf686bd9"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/DOMAIN_TAXONOMY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5481,
+      "blob_sha": "27378b02c35095981df65d23fc5d7fbcde91aadb"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/OPEN_SOURCE_EQUIPMENT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3724,
+      "blob_sha": "b2ee246dc042704c221c5959fb1b8058cb2ef280"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/PAPER_AND_FIBER_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4973,
+      "blob_sha": "6427634e4353262f973a6b768ebcd7c33deccb8c"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/PREPRESS_POSTPRESS_PRODUCTION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2825,
+      "blob_sha": "0bff25b5cec46138d720071d8b3d3b8c5b18443e"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/PRINTING_PROCESS_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4597,
+      "blob_sha": "0b6df50f35f39148b574cb28769af54321c3a46a"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/PRODUCT_AND_COMMERCIALIZATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3120,
+      "blob_sha": "eddd3464117d7ab83b13f1145ea0f61ab92f5760"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6894,
+      "blob_sha": "6a77138f011a7038885a8020ee548c633626dcf0"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5930,
+      "blob_sha": "cb1adadc7f9ad958e797a1de792063cbc959aedc"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/TESTING_METROLOGY_HSE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3229,
+      "blob_sha": "902c1916b0dd04714faea62fd075355e679b7dd3"
+    },
+    {
+      "path": "docs/PAPERFORGE_ATLAS/WORKPLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3306,
+      "blob_sha": "dcb46ca7664f25577f861edf48837e42f0cb5fb9"
+    },
+    {
+      "path": "docs/PLUGIN_ORCHESTRATION/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6932,
+      "blob_sha": "0f4dd5e5150140924032ff6a0f1c051042b731fe"
+    },
+    {
+      "path": "docs/PROJECT_CHARTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4897,
+      "blob_sha": "4a011b6c462889a58de03f2d5e12f5856823c417"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5326,
+      "blob_sha": "a821d04abab5dd94cbc2f5c47bb9eee4b3458cfb"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-11-24.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 16339,
+      "blob_sha": "bfbc4edb74a25a86d4e09082908998b3710501fb"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/CHAT_SESSION_ARCHIVE_2026-12-09_HES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 18690,
+      "blob_sha": "cd7a491a1c3cbc640d51bcce6b359c843edfdb3a"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/CONTINUITY_MANIFEST.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4336,
+      "blob_sha": "4caa8474b6e4bd4e4d31f4f118c8a30912ed4550"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/ORCHESTRATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5518,
+      "blob_sha": "30a542e30b11962e8ed900dec25f9e9918524da3"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1514,
+      "blob_sha": "92f29d16698fc2e0195f8ad7d7b2a0b168b4c0fd"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY/RECOVERY_RUNBOOK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4037,
+      "blob_sha": "9e322f414c7ab8366ef1617696d92f0e118d0033"
+    },
+    {
+      "path": "docs/PROJECT_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1780,
+      "blob_sha": "842eb3bcbc0016115e77b81f4c17e7af044ebf16"
+    },
+    {
+      "path": "docs/PROJECT_OVERVIEW.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11948,
+      "blob_sha": "7669b319809d2a969979a051bb621ca82b16e4fa"
+    },
+    {
+      "path": "docs/PROJECT_STATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5077,
+      "blob_sha": "4e9f0cbe69dcd1e163fe735e5f18f877c6d60b83"
+    },
+    {
+      "path": "docs/PROJECT_STATE_2026-12-09.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3567,
+      "blob_sha": "cb6055ae0bb80402b3d41a36df25f81dccf6538b"
+    },
+    {
+      "path": "docs/PROJECT_STATE_2026-12-09_POST_STUDIO.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5739,
+      "blob_sha": "85d4ef2b6bd4d36332d64699157dee80cd5cb8c7"
+    },
+    {
+      "path": "docs/QUALITY_AND_EVIDENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1614,
+      "blob_sha": "36ac1c41b9ce247565c019efa0b6dce815094fb1"
+    },
+    {
+      "path": "docs/REPOSITORY_COVERAGE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2590,
+      "blob_sha": "053a7f78887f724bed915b0a310e18f19f2bab2d"
+    },
+    {
+      "path": "docs/REPOSITORY_INTEGRATION_MAP.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8538,
+      "blob_sha": "9691109921cf91bbadaf3a94f28028ecc65acb8a"
+    },
+    {
+      "path": "docs/REPOSITORY_MAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13755,
+      "blob_sha": "70b6f111c9cbb24b3b7d256dfb76e14c1d5c44a9"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2997,
+      "blob_sha": "45e9ff63e230c162e4c320711a85780dce07f113"
+    },
+    {
+      "path": "docs/ROADMAP_VENDOR_ECOSYSTEM_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3321,
+      "blob_sha": "da7f7c7670aebbd627f3d624259ae095840510d3"
+    },
+    {
+      "path": "docs/RUNTIME_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7050,
+      "blob_sha": "5edb4d8ce8f7143ff8d434101b9158382ebd2485"
+    },
+    {
+      "path": "docs/SECURITY_AND_STAGING_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1790,
+      "blob_sha": "eb582c59314de1e74cc8a2ea32f52c7ce300c083"
+    },
+    {
+      "path": "docs/SESSION_HANDOFF.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4886,
+      "blob_sha": "413ba86c35af0bb3ac27770e63a5fd87bf3bdbab"
+    },
+    {
+      "path": "docs/SOCIAL_CONNECTORS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1277,
+      "blob_sha": "938da3e6656870de4c4c0a6e95624094af2c74a7"
+    },
+    {
+      "path": "docs/TRACEABILITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5943,
+      "blob_sha": "0d045d97c6026d5529346a5207579af19c6a320f"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6599,
+      "blob_sha": "3f3702d18a350b63195dd9076d91ef0406d849d5"
+    },
+    {
+      "path": "docs/UAPGE/ANDROID_FORGE_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1929,
+      "blob_sha": "77894cd50e1965e36fd012cf9473ce5a9e7a14e8"
+    },
+    {
+      "path": "docs/UAPGE/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5173,
+      "blob_sha": "d84b96bb17696417d4c84adfcf6be0f714518c62"
+    },
+    {
+      "path": "docs/UAPGE/BUILD_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2111,
+      "blob_sha": "0f919806d2b8bf206bb692ed0fd7c2270dd96534"
+    },
+    {
+      "path": "docs/UAPGE/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2841,
+      "blob_sha": "7f68e858f57880174513acbd0f2be77a01e5d34f"
+    },
+    {
+      "path": "docs/UAPGE/PACK_SPECIFICATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2293,
+      "blob_sha": "d4219b12a9a385c2d1c7ee9dfd8679428532c969"
+    },
+    {
+      "path": "docs/UAPGE/PROJECT_CHARTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3710,
+      "blob_sha": "5bfe079da4530d252e8e9dd64862ca81252e0eae"
+    },
+    {
+      "path": "docs/UAPGE/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2869,
+      "blob_sha": "6d19743628079faf8b56eeee130e3e9adfcabbd1"
+    },
+    {
+      "path": "docs/UAPGE/SECURITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2618,
+      "blob_sha": "bf9b2ee4cffe39cc510d8dde11a089800d3b9a7f"
+    },
+    {
+      "path": "docs/UNIFIED_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13921,
+      "blob_sha": "1686bf6cbbb94494a025b2e90645ec4bedd5485c"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/ACCEPTANCE_CRITERIA.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2460,
+      "blob_sha": "e48c8e4b3fd44df87431bc34086340d9225c254e"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/ADR-0001-LOCAL-FIRST-INTEGRATED-LAB.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3627,
+      "blob_sha": "2b2245090f58a3a3f5ded984fe82cc93a57f76d8"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/AI_AGENT_AND_AUTOMATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2753,
+      "blob_sha": "8d84142aef5bd1a163f5380239c903b2778dab62"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/API_CONTRACT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1763,
+      "blob_sha": "73d9331aa782a47534e65dc7174be333936f7ef9"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5259,
+      "blob_sha": "ef548d5ed3f8fe57a6309f3df2b7d71ea22bd0dd"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/CAPABILITY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3101,
+      "blob_sha": "3c6a55d5523135646a660f1691b593387797bcec"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/DATA_EVIDENCE_AND_LIFECYCLE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2838,
+      "blob_sha": "b7e355f0e14ef04f640a64e9201723da10770c23"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/DEPLOYMENT_TOPOLOGIES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3666,
+      "blob_sha": "a090dd14e4f5649e14748b012a23a06099905a7a"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/DEVICE_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3323,
+      "blob_sha": "8b68c5a30bdb98ff53e04140b796bfc01f0cb244"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/ENGINEERING_TOOLCHAINS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3047,
+      "blob_sha": "4aba37c1f9cc4fbedf4cec3c2ac41b03d0013422"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/HARDWARE_PLATFORM.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3874,
+      "blob_sha": "3ed35e24b0f6ea71e126c31f94873e03e21fdb8d"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/IMPLEMENTATION_ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3025,
+      "blob_sha": "fa5e1cd15a1d2a186e1e1bb3171220e6880e88a6"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/INTEGRATION_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4564,
+      "blob_sha": "9cd43318e06b63dfd0b74adad062ae8b9b10ca81"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6742,
+      "blob_sha": "009c1e8671d60b015a803b211d2ef03ebbe04e44"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/REFERENCE_BOM_PROFILES.csv",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1536,
+      "blob_sha": "f5ffe975fd86cf1ee51f5aa153486e6dc5314750"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/SAFETY_SECURITY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3124,
+      "blob_sha": "7c45f5bd5c9ebac17b502d7bcad421178dde375a"
+    },
+    {
+      "path": "docs/UNIVERSAL_ENGINEERING_LAB/SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3746,
+      "blob_sha": "87c7f7e57460029bb7220f5a5d37ab14a8663d3c"
+    },
+    {
+      "path": "docs/UNIVERSAL_KNOWLEDGE_ATLAS/GLOSSARY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2648,
+      "blob_sha": "0b02163e537f59113904fb02f87658a0403f8ae6"
+    },
+    {
+      "path": "docs/UNIVERSAL_KNOWLEDGE_ATLAS/IMPLEMENTATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3618,
+      "blob_sha": "544365e6c39c5365cdf0b45719cc85619f563174"
+    },
+    {
+      "path": "docs/UNIVERSAL_KNOWLEDGE_ATLAS/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13204,
+      "blob_sha": "38e8934c3d966e54d7a8373e6abde98310212e06"
+    },
+    {
+      "path": "docs/UNIVERSAL_KNOWLEDGE_ATLAS/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1772,
+      "blob_sha": "aee6a86cd4accbd9cf93e360743f990fb9699871"
+    },
+    {
+      "path": "docs/USDO_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 16348,
+      "blob_sha": "468b981c3f8fb12acc0428897295ab1b1c11786c"
+    },
+    {
+      "path": "docs/USDO_INDEX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2050,
+      "blob_sha": "89e01c3e9a016ac6c28a62d770f3205b240624bc"
+    },
+    {
+      "path": "docs/USER_DOCUMENTATION_INDEX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 16336,
+      "blob_sha": "3d3001d95305fa945581692a032d2cee781659d4"
+    },
+    {
+      "path": "docs/USER_INSTALLATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5757,
+      "blob_sha": "090149c132c220ee3a4268abcebc62e5bce5c22d"
+    },
+    {
+      "path": "docs/USER_MANUAL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12162,
+      "blob_sha": "043e575a21727bc938df3454a4ad4c9c64a30e01"
+    },
+    {
+      "path": "docs/USER_SETUP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5982,
+      "blob_sha": "54f548ac761167f1b6ec9ccd1a301e656f06c9a4"
+    },
+    {
+      "path": "docs/VEL_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1720,
+      "blob_sha": "30d892e10bed61cbf78efbd8cadebba0abaf2610"
+    },
+    {
+      "path": "docs/VISION_AND_PRODUCT_STORY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5249,
+      "blob_sha": "423f265dae1c0c8b7585a31ef723f1834e239e17"
+    },
+    {
+      "path": "docs/WORKSPACE_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6927,
+      "blob_sha": "a2a962742ac976b9c86277fc12dc28404e0c74c4"
+    },
+    {
+      "path": "docs/audits/EKTA_IDENTIFIER_INTEGRITY_SCAN_2026-12-09.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5189,
+      "blob_sha": "0a22b336944e3bcefe58e942b79748219b070eec"
+    },
+    {
+      "path": "docs/audits/EKTA_REPOSITORY_AUDIT_2026-12-07.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 17352,
+      "blob_sha": "d38b1392869cec69be0bca495c5acfe019cdbd96"
+    },
+    {
+      "path": "docs/audits/EKTA_REPOSITORY_AUDIT_2026-12-09_POST_STUDIO.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12474,
+      "blob_sha": "6de63847a473acefb46826f40e01ff11e73833a5"
+    },
+    {
+      "path": "docs/audits/EKTA_REPOSITORY_TREE_DIFF_2026-12-09.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4919,
+      "blob_sha": "4c45b8b90c700b893d3a58dc3c1ba602c0c5df23"
+    },
+    {
+      "path": "docs/audits/EKTA_SEMANTIC_AND_REFERENCE_AUDIT_2026-12-09.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13632,
+      "blob_sha": "f397163d47a1606925581771fa62d896ee9c202d"
+    },
+    {
+      "path": "docs/integrations/3DCAP_EVIDENCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5490,
+      "blob_sha": "6de2d2c81569a30e1d11dcc9ebeedd772b3c97ea"
+    },
+    {
+      "path": "docs/integrations/3DCAP_EXECUTION_HANDOFF.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3332,
+      "blob_sha": "95ee02d55629c150a9f1ad33776e36e6dee94605"
+    },
+    {
+      "path": "docs/integrations/3DCAP_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11039,
+      "blob_sha": "552acfa85dc8b1f1dae0817a1d4ea39cea47302b"
+    },
+    {
+      "path": "docs/integrations/3DCAP_KNOWLEDGE_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4633,
+      "blob_sha": "3b13cc8cb5aedb8fd923fa3341e8cc2fbc3b2fc1"
+    },
+    {
+      "path": "docs/integrations/3DCAP_LICENSE_DEPENDENCY_REVIEW.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3025,
+      "blob_sha": "fea64b8a95c17d9f491de3766ae38acc51ecace6"
+    },
+    {
+      "path": "docs/integrations/3DCAP_SOURCE_INVENTORY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3940,
+      "blob_sha": "c887b0e71ddd0c56714cd84aa187dee6fff2c82f"
+    },
+    {
+      "path": "docs/integrations/GTC_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8794,
+      "blob_sha": "e0bfb3567c8b4667a20b527aa1495a2a540ecd9d"
+    },
+    {
+      "path": "docs/integrations/TELEGRAM_CONNECTOR/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3874,
+      "blob_sha": "d510a755671e48870c3051ee663a7c361582d125"
+    },
+    {
+      "path": "docs/integrations/TELEGRAM_CONNECTOR/USER_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4478,
+      "blob_sha": "ea932e3fd6ca82d864a517e0226887e91bae83e4"
+    },
+    {
+      "path": "docs/semiconductor-atlas/01_SCOPE_AND_TAXONOMY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9049,
+      "blob_sha": "92a3fb608239e35f459de214cb641999bae17dbe"
+    },
+    {
+      "path": "docs/semiconductor-atlas/02_IDENTIFICATION_PROTOCOL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8546,
+      "blob_sha": "5d66af363bf6db48d26fd64c7931ae3bb81c76ec"
+    },
+    {
+      "path": "docs/semiconductor-atlas/03_DEVICE_FAMILY_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7398,
+      "blob_sha": "8dca5614bd59da8c9be3fafe007f69d0c6a85d5c"
+    },
+    {
+      "path": "docs/semiconductor-atlas/04_RECORD_AND_EVIDENCE_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5609,
+      "blob_sha": "671ec323e5c9160b99152f8f161ee39f77379cdf"
+    },
+    {
+      "path": "docs/semiconductor-atlas/05_RESEARCH_SOURCES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7052,
+      "blob_sha": "2df345233e6da89eed3c0da687988ef6a2e18a24"
+    },
+    {
+      "path": "docs/semiconductor-atlas/06_WORK_PACKAGES_AND_ACCEPTANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5505,
+      "blob_sha": "26a2973f1c83134f071df2de4ef4ed342068e7ee"
+    },
+    {
+      "path": "docs/semiconductor-atlas/07_HISTORICAL_TIMELINE_AND_LINEAGES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5746,
+      "blob_sha": "8d2d15005e66ccc68aa35769631dc41b68bb943e"
+    },
+    {
+      "path": "docs/semiconductor-atlas/08_PROCESSOR_ARCHITECTURE_REFERENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4777,
+      "blob_sha": "7a82c54de5ae17163205ed1c17d0d61ef2fe6ad3"
+    },
+    {
+      "path": "docs/semiconductor-atlas/09_PACKAGE_MARKING_AND_PART_NUMBER_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4307,
+      "blob_sha": "58bbfdaafeae9c3b4c3cf2f555020aa0a7655e04"
+    },
+    {
+      "path": "docs/semiconductor-atlas/10_DATASHEET_EXTRACTION_AND_NORMALIZATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3989,
+      "blob_sha": "c4b9ceb815b7b9da9188ef6c5f43fa390a7dd197"
+    },
+    {
+      "path": "docs/semiconductor-atlas/11_LAB_TESTING_AND_REVERSE_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4298,
+      "blob_sha": "fa496facfac25a7a47b2be27d9850d060b07918d"
+    },
+    {
+      "path": "docs/semiconductor-atlas/12_COMPATIBILITY_SUBSTITUTION_AND_OBSOLESCENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3008,
+      "blob_sha": "2aaa53b87862b62b12870e54cb22fa2b01028d33"
+    },
+    {
+      "path": "docs/semiconductor-atlas/13_FABRICATION_RELIABILITY_AND_PACKAGING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3181,
+      "blob_sha": "d4b8fbb5a6783221098da6da45893c655a719ddc"
+    },
+    {
+      "path": "docs/semiconductor-atlas/14_DEVICE_FAMILY_COVERAGE_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4135,
+      "blob_sha": "1319c876bd95a41d370c97be46f32f3adbe95d3a"
+    },
+    {
+      "path": "docs/semiconductor-atlas/15_REPRESENTATIVE_DEVICE_CATALOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6518,
+      "blob_sha": "85d6555892174f3e6800c52079121a372864cb74"
+    },
+    {
+      "path": "docs/semiconductor-atlas/16_EXTENDED_COMPONENT_CATALOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4988,
+      "blob_sha": "206cdec0cbd996b53398c5c28bb2d51f86496c03"
+    },
+    {
+      "path": "docs/semiconductor-atlas/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5590,
+      "blob_sha": "2354a7b662d09a308e7d787b65e7a89259eca210"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-10-engineering-enablement-foundation.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2797,
+      "blob_sha": "a6716d805192b403d720ce973c12fd9a2f33236d"
+    },
+    {
+      "path": "enablement/registry.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10437,
+      "blob_sha": "3baa626720f6590c56f266ba8afb3187e29eee96"
+    },
+    {
+      "path": "encyclopedia/computational-engineering/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2111,
+      "blob_sha": "d351370d6bad3782dffa672814c95cd5adf6afe7"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000001-runtime.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3630,
+      "blob_sha": "939e80f291763d96f5ccc72b0adc748c39e5c43f"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000002-platform-runtime.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2634,
+      "blob_sha": "cf55c40717bd9e4bc4af8f9402b91b40ed44201c"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000003-workflow-runtime.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3163,
+      "blob_sha": "add2e46fe843ea7db3d2b2718035ca61254a6f87"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000004-scheduler.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2175,
+      "blob_sha": "1f6b1c7e865a3abbd43bb9033f0f4c91e992a35e"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000005-engine.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2009,
+      "blob_sha": "a128a98b508dede95cda5550f91f97254286f0c0"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000006-controller.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2170,
+      "blob_sha": "54d052c93e1f2a98421612e3c4cd2453064dcecb"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000007-manager.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1776,
+      "blob_sha": "945f12692aa3ceddb2016e236e14e334f28f300f"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000008-hardware-knowledge-atlas.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4472,
+      "blob_sha": "65a78df998a9e4f2bc1290812a0e9a55730104d5"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000009-integrated-circuit.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3179,
+      "blob_sha": "2dd96f7e7fb8e4746149f14372748b0027ce039d"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000010-microprocessor.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3185,
+      "blob_sha": "f757909bd9699e6deb62f40c28d579df239eed52"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000011-microcontroller.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3436,
+      "blob_sha": "0c27c50c3b1d43f8cc6c413bb3f352c62be702a9"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000012-system-on-chip.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3061,
+      "blob_sha": "77001894b1b95708ac99768b45ecbe37a3ddb77a"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000013-memory-integrated-circuit.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2576,
+      "blob_sha": "debdbcf0000a4b6c884ba7bb0af3e4900c19471d"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000014-digital-logic-integrated-circuit.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2247,
+      "blob_sha": "d2f6cc88c2beb813280ad8ef3607a850accb642b"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000015-analog-integrated-circuit.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2069,
+      "blob_sha": "c896313691461e19949daffab91d0558d7ed4877"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000016-chipset-platform-controller.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2429,
+      "blob_sha": "5387b0c08dfeea7e51127c1d1c66991a954202a6"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000017-programmable-logic-device.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2261,
+      "blob_sha": "4a8922de0ea8623603ac08b7efee835f1ffb20e0"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000018-intel-4004.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2547,
+      "blob_sha": "a566b2d364ac32f546de5c516c8a6a549f50ce49"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000019-zilog-z80.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2479,
+      "blob_sha": "7b97d4e52fba6b48c1fd44c20a8da53b4813828e"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000020-w65c02s.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2216,
+      "blob_sha": "1309f74f6aa027ea7d86f177df885410b32155ac"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000021-atmega328p.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2211,
+      "blob_sha": "270e56bd500b37cfa45885ca63c85216493c8793"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000022-stm32f103-medium-density.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2202,
+      "blob_sha": "1a422149cb9ffbba496c9b2bc435473d1c5165d8"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000023-raspberry-pi-rp2040.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2393,
+      "blob_sha": "92e2fab3f5507106797dda52664144a67560301d"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000024-esp32-d0wd-v3.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2656,
+      "blob_sha": "874f94cc631da3578e792a8caf0e6f11485be695"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000025-microchip-24lc256.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2444,
+      "blob_sha": "e40c823cf1b3dab3e03c90dc0ac3a204a6381f83"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000026-ti-sn74hc595.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2442,
+      "blob_sha": "8bf4ad99b7f3a08cc937d4a95fe7cb2e5b40fd18"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000027-ti-lm358.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1963,
+      "blob_sha": "f2f2822df4a6145f4b869620436111660c9f081b"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000028-ti-ne555.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2223,
+      "blob_sha": "6038d7238052cb19d50fa9f38b7da0a9f8d56541"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000029-ti-lm393.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1889,
+      "blob_sha": "3266a2037234ec4a2df0d0ec65f370f5f421f308"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000030-ti-sn74ls00.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1784,
+      "blob_sha": "aef8a138eb05ba1140133b24f6b958cec3a89dfd"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000031-nexperia-1n4148.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2328,
+      "blob_sha": "f2ad0f167f6769e119b8d1b902e59c5082bdbaa6"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000032-winbond-w25q128jv.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2420,
+      "blob_sha": "476cabb119556547c6e94ea785ed2097d282d54c"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000033-intel-440bx-chipset.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2161,
+      "blob_sha": "950f03d827c1574c3648bded293493ffc871f5fa"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000034-intel-8080.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2287,
+      "blob_sha": "facfa6a70bdf4c02556c1ec24960ea0bc217babd"
+    },
+    {
+      "path": "encyclopedia/concepts/EKTA-CON-000035-intel-mcs51-family.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2523,
+      "blob_sha": "4833d99a5ae6d2db53ca4f17159b9ed30cfbd72b"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/01-project-charter.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3026,
+      "blob_sha": "601eddfdefc246feca77f53b81406fb40c3d2b62"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/02-system-architecture.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3633,
+      "blob_sha": "dd878d8eaf94c212e97109d6d824994bca75b199"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/03-identification-protocol.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4603,
+      "blob_sha": "d6ef4d68cf07ae250f00c923fcce62151b2b74c1"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/04-image-acquisition-standard.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2225,
+      "blob_sha": "38331fef86abc8bd9830e491264d3fbe89152164"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/05-marking-decoding-method.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2143,
+      "blob_sha": "59c7933832d464b0fe8f9ededcc1e20f2aa3d7e6"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/06-package-and-taxonomy.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2247,
+      "blob_sha": "0c853a1a1198ac81b7c623a0b2422803837e8a18"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/07-source-and-datasheet-verification.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2462,
+      "blob_sha": "a6bfa089e2463bd3239a47036c11e007b65a9c6e"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/08-evidence-and-confidence.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2510,
+      "blob_sha": "905601132832d9fe71bf3b6ba7184596bd83260f"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/09-electrical-test-and-safety.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2798,
+      "blob_sha": "1b0ff397d19995f9e4e073ab23cf95c58be60abe"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/10-case-data-model.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1841,
+      "blob_sha": "3a92b1122b6af7be3932ee29b9a5f4225a9471e8"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/11-source-register.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3241,
+      "blob_sha": "455b8b01e9ce1b2799245ed05f63d46e5b51495d"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/12-roadmap-and-acceptance.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3268,
+      "blob_sha": "de02ca9c04c0fb43973223cd1809d1735f837677"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/13-open-source-landscape.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5090,
+      "blob_sha": "327c852dfc34180ca2a86e17a957daf29e8d74c0"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/14-marking-research-7n60c.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4277,
+      "blob_sha": "50e33b7b8b2e6aa033c076c31638fb510e1f3c1c"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/15-runtime-quickstart.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2772,
+      "blob_sha": "b623912006a9c6309165f021dc580742d16eb035"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/CHANGELOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1109,
+      "blob_sha": "94f0228e6d2f35bf4d6177ee23e893f2f1c48ad2"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4213,
+      "blob_sha": "0651e7723fd524825f411411a6aeff4a8c29869c"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/adr/ADR-0001-eid-as-ekta-domain.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1510,
+      "blob_sha": "528be11efb00d904d94c7b4362e26d69a46d5e54"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/adr/ADR-0002-read-only-runtime.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2079,
+      "blob_sha": "6ea6b554d18702317481e43fa664489300410ea3"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/cases/EID-CASE-0001-7N60C.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4202,
+      "blob_sha": "31968c2a58e4f08b49309810e9e69fc81c6ee481"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/cases/EID-CASE-0001.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9204,
+      "blob_sha": "cd21ef5fdfe5e6f9dcadffc6f0073b110e776463"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/schemas/eid-case.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12827,
+      "blob_sha": "f12e27d45fb0e032ada2c9dd88f2d59775540569"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/schemas/eid-component.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4362,
+      "blob_sha": "93727ae867120888bd57cd5328fd3572ff3b405c"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/schemas/eid-datasheet.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1811,
+      "blob_sha": "ba81986bfa9915e4a02d0b55a400256ed89affa7"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/schemas/eid-marking.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2472,
+      "blob_sha": "7fd6b16a63d6429534faf36e43702294dd538943"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/schemas/eid-package.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3094,
+      "blob_sha": "ba30292dffd60934c68dd107a156386ec955c321"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/taxonomy/component-classes.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7051,
+      "blob_sha": "fff52eb0f336fe8298d9460994642ef6b3560d50"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/taxonomy/package-families.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2509,
+      "blob_sha": "da621beec987a18695e73e573815efd188106546"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/templates/CANDIDATE_MATRIX_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 859,
+      "blob_sha": "8ef594c209d2d650d5867a69ef7d58251d1c871c"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/templates/CASE_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2054,
+      "blob_sha": "0e7ca8c70c0f1033e8c4572fb157df5037009bac"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/templates/CLAIM_LEDGER_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 560,
+      "blob_sha": "60e01d71e87a4d743c4f02a400df1248d3d5ca90"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/templates/SOURCE_REVIEW_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 718,
+      "blob_sha": "dc032bba82fedfa52b459cb8fb01eff8fe7730d4"
+    },
+    {
+      "path": "encyclopedia/electronics/eid/templates/TEST_REPORT_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 830,
+      "blob_sha": "151fe9b8ea0d7d2a4a1231a02e609f51d6bdd9ca"
+    },
+    {
+      "path": "encyclopedia/methods/EKTA-MTH-000001-collaboration-engineering.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 17565,
+      "blob_sha": "0887dced55e17ebf376c7bc77c0b3d8ee66e9908"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/01_ECOSYSTEM_AND_STACK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4747,
+      "blob_sha": "6a899066192e5deb1475e96c931d1466e644ee16"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/02_GPU_ARCHITECTURE_AND_EXECUTION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5237,
+      "blob_sha": "c9abf6946468adfebfef3c6597ddbb8debcf1ecc"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/03_MATHEMATICS_AND_NUMERICAL_COMPUTING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5170,
+      "blob_sha": "83c616474bc0c32ff22a1fcad74e67d0491c3d78"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/04_GEOMETRY_SPATIAL_AND_GRAPHICS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4567,
+      "blob_sha": "0cefac37f95685ad9da37848e266ee5c9a7b1883"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/05_PHYSICS_AND_ENGINEERING_SIMULATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5223,
+      "blob_sha": "c5113049d633f1594756ef5a2d05e678608ad6d2"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/06_AI_HPC_AND_DISTRIBUTED_SYSTEMS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3855,
+      "blob_sha": "cc076b85eed1994cdf4f34d2cc6852e62e837b01"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/07_PUBLIC_SOURCE_REVERSE_ENGINEERING.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4193,
+      "blob_sha": "09bc36612757a94802dc741a0d199329dbcf6f62"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/08_VERIFICATION_AND_BENCHMARKS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3391,
+      "blob_sha": "270041b935d717653a547f49150a5077444a09e3"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/09_RESEARCH_SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5166,
+      "blob_sha": "752f8771a7d631d1911dfcdf4a3c63f027a46f69"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/10_EKTA_INTEGRATION_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4540,
+      "blob_sha": "c797b8746ec9fba25d918eb158f6b109c028a56c"
+    },
+    {
+      "path": "encyclopedia/nvidia-engineering/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5192,
+      "blob_sha": "8da3066b487781e5f946b865d462dcf5d4a036c1"
+    },
+    {
+      "path": "encyclopedia/technology-systems/APPLE_PLATFORM_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3489,
+      "blob_sha": "6aa27201506d6c413254985e71425d8651f582eb"
+    },
+    {
+      "path": "encyclopedia/technology-systems/COMPANY_ECOSYSTEMS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 14867,
+      "blob_sha": "b131b6e9633ebdc7274b0fc599dfe2e15cd7204b"
+    },
+    {
+      "path": "encyclopedia/technology-systems/CROSS_VENDOR_COMPARISON.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5753,
+      "blob_sha": "bdf7e0307e87ede513a6916b001bd0bc55731a55"
+    },
+    {
+      "path": "encyclopedia/technology-systems/GOOGLE_PLATFORM_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2531,
+      "blob_sha": "4cf731c5a604524439cec6825e3065738613783d"
+    },
+    {
+      "path": "encyclopedia/technology-systems/HETEROGENEOUS_COMPUTING_ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7548,
+      "blob_sha": "d5888c91e513d90ce4a9c66f0595fb18410237f1"
+    },
+    {
+      "path": "encyclopedia/technology-systems/INTEL_PLATFORM_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2830,
+      "blob_sha": "eac307e617e9963e73a0ea245d8be51888270ad2"
+    },
+    {
+      "path": "encyclopedia/technology-systems/MICROSOFT_PLATFORM_ATLAS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2714,
+      "blob_sha": "cde8801574effa615e5f23ef74488a917c803a0c"
+    },
+    {
+      "path": "encyclopedia/technology-systems/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4877,
+      "blob_sha": "9d0f36b49b10e3d7559bfe5c85c3448e1cf7402f"
+    },
+    {
+      "path": "encyclopedia/technology-systems/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6159,
+      "blob_sha": "03ca6bb4edf3acadec298dcd0f3dcf331dfd1996"
+    },
+    {
+      "path": "encyclopedia/technology-systems/VENDOR_ATLAS_SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4000,
+      "blob_sha": "6df6a6ac83ab11f39b9f0076ce1c210a0382290a"
+    },
+    {
+      "path": "examples/USDO_CPU_EXAMPLE.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4623,
+      "blob_sha": "e95bb2f92f77e1ef66d9f08c0379cc26c5511646"
+    },
+    {
+      "path": "examples/android-forge/demo.project.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 604,
+      "blob_sha": "b4aa09ec29980f590661fe44870941a48679bece"
+    },
+    {
+      "path": "examples/mathematical-universe/quadratic-function.umo.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1277,
+      "blob_sha": "a32226abf0764dd5d06dc98fb9d4a36b8fb748fb"
+    },
+    {
+      "path": "execution-lab/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2269,
+      "blob_sha": "cda8dd751e978da34c476327b067a222b9a8e6fb"
+    },
+    {
+      "path": "integrations/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1432,
+      "blob_sha": "5c0f8405b7d3a8c738943e81b9ae4fff281eecbd"
+    },
+    {
+      "path": "maps/CROSS_LAYER_CONCEPTS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1776,
+      "blob_sha": "7f7e2b6d160a8a87947f6ffab97be8b84867f3ae"
+    },
+    {
+      "path": "maps/DOMAIN_RELATIONSHIP_MAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 785,
+      "blob_sha": "e64a84506e646fc5c5f8a702a6f0be912e0a26d3"
+    },
+    {
+      "path": "maps/KNOWLEDGE_GRAPH.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 750,
+      "blob_sha": "7b8eb58e34a96b175ef6d5ead76cddd80bf418f3"
+    },
+    {
+      "path": "maps/UNIVERSAL_ENGINEERING_STACK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 950,
+      "blob_sha": "7b8d192482b00d935da27c0ded0506c28df86ffc"
+    },
+    {
+      "path": "maps/USDO_RELATION_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2438,
+      "blob_sha": "e29344489dac6f426db31b47956d9b37e0d7aaac"
+    },
+    {
+      "path": "orchestration/HES_PARALLEL_WORKSTREAMS.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4069,
+      "blob_sha": "19a888686e749a59549c67e52afda4008e7179bd"
+    },
+    {
+      "path": "orchestration/WORKSTREAMS.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 14985,
+      "blob_sha": "d399969ed42ee5e0a5c3bd4f027d046bcdc15b7b"
+    },
+    {
+      "path": "orchestration/agents.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7566,
+      "blob_sha": "bc4086a7a7eb29214efa666f6a010bb785f7cc13"
+    },
+    {
+      "path": "orchestration/plugins.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4677,
+      "blob_sha": "9c677c2d9361a9d933e88d0be7b2fcae3f9a5421"
+    },
+    {
+      "path": "projects/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1354,
+      "blob_sha": "d32681ba6e391a7e822f9a1f08987565c6e8dd7f"
+    },
+    {
+      "path": "projects/ecps/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4731,
+      "blob_sha": "6978f0819206389b8e8fc3e3c5945460f6ca6efd"
+    },
+    {
+      "path": "projects/ecps/INTEGRATION_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5312,
+      "blob_sha": "9ef1b44876e66116373e0f17609a99a8315e5373"
+    },
+    {
+      "path": "projects/ecps/ORCHESTRATION_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3896,
+      "blob_sha": "c99908521b648fbd77d47e8f7d80dcc3a8e472b7"
+    },
+    {
+      "path": "projects/ecps/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3490,
+      "blob_sha": "e18755c6d7a6bb5ae26f0d9873b436010514b3c7"
+    },
+    {
+      "path": "projects/ecps/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5252,
+      "blob_sha": "78380b4b06b49503fe940fa1732b189cda288ed4"
+    },
+    {
+      "path": "projects/ecps/SPECIFICATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5748,
+      "blob_sha": "6afed4d6f70eac9c52dae49d8580c74e51020f7f"
+    },
+    {
+      "path": "projects/ecps/examples/integrated-engineering-view.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3741,
+      "blob_sha": "da2991ed126f6334b6359b7414e0dd766d6da7b5"
+    },
+    {
+      "path": "projects/ecps/src/ecps/__init__.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 246,
+      "blob_sha": "b4e8e87bd34726cbbcd2be3d1820326d57b25646"
+    },
+    {
+      "path": "projects/ecps/src/ecps/contracts.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7083,
+      "blob_sha": "d8b4d6c514f9a11cb14d53db235ce5578d830cf7"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/ACQUISITION_METHODS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3758,
+      "blob_sha": "8bb20bfd63369b31135746c9d125de3a63b68942"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5386,
+      "blob_sha": "af80663e4d5ee6dd3a4416acce59d4376c40dc2d"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/CHANGELOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1924,
+      "blob_sha": "eeaa7de1ebdf725e87c13169e3e3e0f90a099fb3"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4872,
+      "blob_sha": "1267f19b231898c1ea8fc9811f7800c95ce999c3"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/SECURITY_AND_RIGHTS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3253,
+      "blob_sha": "cabfc9fd104baf0c1c09b8f8d993855ab392eb62"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/USER_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5613,
+      "blob_sha": "2a67b68dcd0a72aa4bbe83d9d7de3c04aa004576"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/decisions/ADR-ICI-0001-acquisition-adapters.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2512,
+      "blob_sha": "f383bcc2583d2549aac7cbe198ddb9b0f840f8a1"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/decisions/ADR-ICI-0002-android-share-target.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2764,
+      "blob_sha": "87372bba564ba10a734fb4557584718e04da55d7"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/decisions/ADR-ICI-0003-android-media-share-intake.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2117,
+      "blob_sha": "a118036b83d3ddfab90220ff36dceeccc6460739"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/schemas/acquisition-result.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1415,
+      "blob_sha": "82d40bd03c8d2db56fd39ede9812b02adb7564c0"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/schemas/intake-record.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3339,
+      "blob_sha": "bb6c28df422442fb181427cfb29baa524963b0eb"
+    },
+    {
+      "path": "projects/instagram-content-intelligence/skills/instagram-content-ingestion/SKILL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3508,
+      "blob_sha": "01900173abd4d1a5eaac67959ae507269c51283e"
+    },
+    {
+      "path": "projects/jaryan-os/INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1907,
+      "blob_sha": "267e57a39b9c95df59be037cae5001be1be9262d"
+    },
+    {
+      "path": "projects/jaryan-os/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3112,
+      "blob_sha": "1fd5e1fa1254be232f89e42c51d1c5290845a695"
+    },
+    {
+      "path": "projects/jaryan-os/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1726,
+      "blob_sha": "2805e8b248623b5dec7b4e0141ba8700a2d3a725"
+    },
+    {
+      "path": "projects/jaryan-os/STATUS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1015,
+      "blob_sha": "063bb926e5c7ff39cae8231639801bb367ede4ba"
+    },
+    {
+      "path": "projects/jaryan-os/contracts/AGENT_GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1998,
+      "blob_sha": "abd6019399133b20aad6faffe4ed2d81c235ede1"
+    },
+    {
+      "path": "projects/jaryan-os/contracts/CAPABILITY_MANIFEST.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2936,
+      "blob_sha": "62a3c065cabcda35e4c377a210153d1aef16e127"
+    },
+    {
+      "path": "projects/jaryan-os/contracts/RUNTIME_CONTRACT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2332,
+      "blob_sha": "8ae9a81f7a428b1899145ba646ff193b9cdea998"
+    },
+    {
+      "path": "projects/jaryan-os/contracts/WORKFLOW_CONTRACT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1754,
+      "blob_sha": "32c5b9c37f6cf8353da787e419cdaa82528dab76"
+    },
+    {
+      "path": "projects/jaryan-os/docs/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5236,
+      "blob_sha": "e1aa6f93b86125bf03721b5adbf76a847cba9277"
+    },
+    {
+      "path": "projects/jaryan-os/docs/PRODUCT_SPEC.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3527,
+      "blob_sha": "dadf62841f6551035401726c373fa95d5579fae6"
+    },
+    {
+      "path": "projects/jaryan-os/docs/adr/0001-product-boundary.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1534,
+      "blob_sha": "0445d78925dbb2424feb64d6f813fe7597ce6dce"
+    },
+    {
+      "path": "projects/jaryan-os/project.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 674,
+      "blob_sha": "f42ffda224ca18941e21c40a0f9fe9887bbedf76"
+    },
+    {
+      "path": "projects/social-platform-connectors/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2648,
+      "blob_sha": "c2335a72084a2b8904351ca4f6fa730a9bfa0262"
+    },
+    {
+      "path": "projects/social-platform-connectors/CAPABILITY_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1381,
+      "blob_sha": "3bff12e9b5f2b9b6c02259e61f62bd317b15f907"
+    },
+    {
+      "path": "projects/social-platform-connectors/CHANGELOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1630,
+      "blob_sha": "3ee5489a806e6af8d239f89bb34588bfd25546d2"
+    },
+    {
+      "path": "projects/social-platform-connectors/OPERATIONS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2867,
+      "blob_sha": "f3d65adeaa5e01f73d1bd76855de2c27eeddc084"
+    },
+    {
+      "path": "projects/social-platform-connectors/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3024,
+      "blob_sha": "1f033830af5beb7df28e81c6c65242c5c8846ea0"
+    },
+    {
+      "path": "projects/social-platform-connectors/SECURITY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3370,
+      "blob_sha": "d23bb107df0bb50022ba8ad7e3d1a636e57b65dd"
+    },
+    {
+      "path": "projects/social-platform-connectors/USER_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6961,
+      "blob_sha": "89eab419bb407974f5a3992bc63bf61d507e1850"
+    },
+    {
+      "path": "projects/social-platform-connectors/project.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1536,
+      "blob_sha": "5d4a46917dd5120a2b435b1f9435c0bc11d14c8c"
+    },
+    {
+      "path": "projects/vel/CARD_CATALOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2971,
+      "blob_sha": "ae240c0e9dd368125d78d13f5d657adeac35084f"
+    },
+    {
+      "path": "projects/vel/EXECUTION_BOARD.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2420,
+      "blob_sha": "1f4184f6d9464ed7ed6bfcd257754af2ccee64bc"
+    },
+    {
+      "path": "projects/vel/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3853,
+      "blob_sha": "ddc220ab699aba79398f631839b0b43be24f6777"
+    },
+    {
+      "path": "projects/vel/RESEARCH_AND_ADAPTERS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4901,
+      "blob_sha": "a9e695ff557d3ce6603fb322e08197073d124e04"
+    },
+    {
+      "path": "projects/vel/ROADMAP.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2413,
+      "blob_sha": "caf3ff5c0c57916decf20bf7148751bfc0ccb2b3"
+    },
+    {
+      "path": "projects/vel/SPECIFICATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5030,
+      "blob_sha": "f7b27b602e42f0b9b5e5f67b2153faba1ba13384"
+    },
+    {
+      "path": "projects/vel/examples/local-ai-workstation.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3225,
+      "blob_sha": "7196b9482c6e8760555429600ee1ea6ef79f3ca7"
+    },
+    {
+      "path": "projects/ves/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3151,
+      "blob_sha": "c8436de23ad22d93a290ece25502362e2ab4cfd9"
+    },
+    {
+      "path": "projects/ves/docs/ARCHITECTURE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2281,
+      "blob_sha": "4a9f32aa3ec4989faaf8da60171cb0587af98498"
+    },
+    {
+      "path": "projects/ves/docs/CARD_LIBRARY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1576,
+      "blob_sha": "483d16ad93a219264435410aa6dadb1f62006c39"
+    },
+    {
+      "path": "projects/ves/docs/CATALOG.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1477,
+      "blob_sha": "c80e350704b6555549216c5dc9892d89424a648c"
+    },
+    {
+      "path": "projects/ves/docs/DATA_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1823,
+      "blob_sha": "2c613cb713c3c23cb1436e6c70086f2c95a4c496"
+    },
+    {
+      "path": "projects/ves/docs/EKTA_INTEGRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2112,
+      "blob_sha": "f952152b06a68dbf5ed1ef482bb7e8c0a97bb7b8"
+    },
+    {
+      "path": "projects/ves/docs/FORMS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1017,
+      "blob_sha": "cd96a59dbe666f4618bfae14d0d9ef9d9e4b4598"
+    },
+    {
+      "path": "projects/ves/docs/GOVERNANCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 965,
+      "blob_sha": "c5d0c15e31789b3af1ed7f0b884e778773e83841"
+    },
+    {
+      "path": "projects/ves/docs/INSTALLATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 932,
+      "blob_sha": "dffe35c32bfd251b57df2ee1f0ce9faf5e630c89"
+    },
+    {
+      "path": "projects/ves/docs/MVP_PLAN.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2058,
+      "blob_sha": "2a36f059fecf08f0de99663768e7d1552519899d"
+    },
+    {
+      "path": "projects/ves/docs/OPEN_SOURCE_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2851,
+      "blob_sha": "80bf7d1b31e683fda8a0147d846360805183b1e4"
+    },
+    {
+      "path": "projects/ves/docs/ORCHESTRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4504,
+      "blob_sha": "13e5478add20b789a92b826ded674a1a67db974d"
+    },
+    {
+      "path": "projects/ves/docs/PERSISTENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1199,
+      "blob_sha": "9a2fecb5f4a22cb7d6e6ec1a823dfef8164f446d"
+    },
+    {
+      "path": "projects/ves/docs/PRODUCT_SPEC.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2954,
+      "blob_sha": "fa133078ef12c6e1f9b60ed4ae51c7919cc02c11"
+    },
+    {
+      "path": "projects/ves/docs/RESEARCH_FINDINGS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8287,
+      "blob_sha": "5b0561d767a7e6a71e5e349d658ff74ee6fabda0"
+    },
+    {
+      "path": "projects/ves/docs/SECURITY_AND_DATA.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 659,
+      "blob_sha": "f3f48f2af5023c2a2ba56ded1bdc97e042e71065"
+    },
+    {
+      "path": "projects/ves/docs/STATUS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1823,
+      "blob_sha": "671805a31f8a6e04ab67f4cc25f614cabc342ef6"
+    },
+    {
+      "path": "projects/ves/docs/TAXONOMY_CROSSWALK.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1781,
+      "blob_sha": "3e6048f8f1a78dae49fe295d6a538a03159c7e83"
+    },
+    {
+      "path": "projects/ves/docs/USER_GUIDE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1012,
+      "blob_sha": "6f6eeeea567e72b23c7c5cc2a64b2d08eeb8ed79"
+    },
+    {
+      "path": "projects/ves/docs/UX_SYSTEM.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1997,
+      "blob_sha": "484c9ffc365088ffc84bd3347cf0c39b6c5784c7"
+    },
+    {
+      "path": "projects/ves/integration/ekta-taxonomy-crosswalk.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3740,
+      "blob_sha": "07b9be86517b19b3e376ff787f07f3a6e9d8be27"
+    },
+    {
+      "path": "projects/ves/pyproject.toml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 430,
+      "blob_sha": "ebd4584a7ac9ba3d2798a6281fe0ca8fcf519e3a"
+    },
+    {
+      "path": "projects/ves/schemas/board.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 844,
+      "blob_sha": "7bc752392a970d4e05978135c734e372d3990869"
+    },
+    {
+      "path": "projects/ves/schemas/entity.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 898,
+      "blob_sha": "696f1c055f638f14a18d1b2bbf9a7b62e29dc5b9"
+    },
+    {
+      "path": "projects/ves/schemas/form.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1017,
+      "blob_sha": "613196a39c7c1a2644e8ae57fea4f2843be9f277"
+    },
+    {
+      "path": "projects/ves/schemas/project.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2034,
+      "blob_sha": "4f3c12a9c492440c5fde2fa8bccb255a038f0619"
+    },
+    {
+      "path": "projects/ves/schemas/relationship.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 557,
+      "blob_sha": "20e6b00ff35253a61723e213ec8aabcbcbbe3e22"
+    },
+    {
+      "path": "projects/ves/src/ves_catalog.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7328,
+      "blob_sha": "edb491ca15c6b5a084fa0d30fdb8146101386424"
+    },
+    {
+      "path": "projects/ves/src/ves_core.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8149,
+      "blob_sha": "20547ae2111a9b37443a93a8b5f55fdfd0a6c463"
+    },
+    {
+      "path": "projects/ves/src/ves_forms.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3060,
+      "blob_sha": "6430b5bfc20f3586d324e6ae4fc1675fdfa4544d"
+    },
+    {
+      "path": "projects/ves/src/ves_storage.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3634,
+      "blob_sha": "b9bd5e9d4fbb1085e5b6c59b9224912ce72f1cd4"
+    },
+    {
+      "path": "projects/ves/tests/test_catalog.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 843,
+      "blob_sha": "cac252820823d073f13e46411d1baa31d882a676"
+    },
+    {
+      "path": "projects/ves/tests/test_core.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2689,
+      "blob_sha": "af93042eef4303bd2e813280222208f320d174cb"
+    },
+    {
+      "path": "projects/ves/tests/test_crosswalk.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1900,
+      "blob_sha": "b44df262a9ba845d302b362808422c3ed2d9025b"
+    },
+    {
+      "path": "projects/ves/tests/test_forms.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1498,
+      "blob_sha": "54e0b030f4c6030d69f9dce010848b9ba9b18d05"
+    },
+    {
+      "path": "projects/ves/tests/test_schemas.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1596,
+      "blob_sha": "135b022a165bb0fa9b7821a5088945f2404b6a54"
+    },
+    {
+      "path": "projects/ves/tests/test_storage.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1424,
+      "blob_sha": "786955792975d46610d3d1b05cbf2b69f22d1017"
+    },
+    {
+      "path": "projects/ves/web/app.js",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8107,
+      "blob_sha": "a593a7f67fd861e1eab37bcc795647adb94187d4"
+    },
+    {
+      "path": "projects/ves/web/catalog.js",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3583,
+      "blob_sha": "ffddc5f07650e91d634f2da43587634aa862ab6b"
+    },
+    {
+      "path": "projects/ves/web/index.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2611,
+      "blob_sha": "99e71f4c32363083039d962a8c79fa515fb8ad08"
+    },
+    {
+      "path": "projects/ves/web/styles.css",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4440,
+      "blob_sha": "a25420f080dffa6e8826369f4d95e86df51a9db0"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 854,
+      "blob_sha": "a15ccac56749ab54166744c57905b1fa8cf0c795"
+    },
+    {
+      "path": "references/COLLABORATION_STANDARDS_AND_SOURCES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6881,
+      "blob_sha": "85bdb1a824cc4d43d3b4b7e690b642f96eb425d5"
+    },
+    {
+      "path": "references/OPEN_SOURCE_PROJECTS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2146,
+      "blob_sha": "1dabe47bcad1d05a2b4ee86ad179adaa75162956"
+    },
+    {
+      "path": "references/PRIMARY_SOURCES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1297,
+      "blob_sha": "7b1908ae7630435be4e785b2c6083bd8f654e70b"
+    },
+    {
+      "path": "references/STANDARDS_INDEX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1802,
+      "blob_sha": "9060ba434c4bfeff4e129bc51bd9e1c09d7e86b4"
+    },
+    {
+      "path": "references/USDO_REFERENCE_NOTES.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4383,
+      "blob_sha": "52baa2447687e01422f9f91bf5e2abadabf100f8"
+    },
+    {
+      "path": "references/sources/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 598,
+      "blob_sha": "d20acb92d05f24bb9adba6047e5fecfeda763d4d"
+    },
+    {
+      "path": "references/sources/github-docs-taxonomy-map.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3079,
+      "blob_sha": "dca70addd0fdb00dcf5d91a43b600129ae7a6e2b"
+    },
+    {
+      "path": "research/GTC_AUDIT_2026-11-24.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2686,
+      "blob_sha": "1a47391bb45e8389113cd2fab8dc453c3701e499"
+    },
+    {
+      "path": "research/HANDWRITTEN_NOTE_ANALYSIS_2021.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3295,
+      "blob_sha": "d20d3cca96b699838efed9aa4eadb9ff132b0ed4"
+    },
+    {
+      "path": "research/RESEARCH_REGISTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2312,
+      "blob_sha": "53aa13222dd318be2db53da00fe473d929ad81f4"
+    },
+    {
+      "path": "research/SOURCE_EVALUATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 538,
+      "blob_sha": "1f8a3b582aabe6bceca69d4203ceb23f80f1ac1f"
+    },
+    {
+      "path": "research/sources/EKTA-SRC-000009-github-docs.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4460,
+      "blob_sha": "8f5c01b80f8d3c416ab2ca3efb963d024cb0817a"
+    },
+    {
+      "path": "runtime/ekta_runtime/__init__.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 65,
+      "blob_sha": "0f3d8d5d24dcdd0134e64df0f7be5dc5c054b04e"
+    },
+    {
+      "path": "runtime/ekta_runtime/android_forge.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9135,
+      "blob_sha": "bf1b8c26c6958b4404f9fb551c0e4722eee58ba5"
+    },
+    {
+      "path": "runtime/ekta_runtime/api.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 27094,
+      "blob_sha": "017e84dac07f7d03e3ed3f6d1d99e8d14477da5f"
+    },
+    {
+      "path": "runtime/ekta_runtime/cli.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1192,
+      "blob_sha": "bed8920f95a82516d653ea8da06932d95a229cd7"
+    },
+    {
+      "path": "runtime/ekta_runtime/content.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3478,
+      "blob_sha": "7af88f4c2d43c926cf97e6d25fb3e20440a91be9"
+    },
+    {
+      "path": "runtime/ekta_runtime/eid.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 16460,
+      "blob_sha": "1585626bb3d7d72f408b2f1d544cbd7013e808d7"
+    },
+    {
+      "path": "runtime/ekta_runtime/embedded.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5722,
+      "blob_sha": "9d0296c5c9513b688094bebe744407f70fac01d9"
+    },
+    {
+      "path": "runtime/ekta_runtime/frames.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2126,
+      "blob_sha": "e7aaab466e27ae5b3d482ba8331a55fca4b0e287"
+    },
+    {
+      "path": "runtime/ekta_runtime/geometry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6319,
+      "blob_sha": "690398fad9d58a18a00e43d16a4a53471c263627"
+    },
+    {
+      "path": "runtime/ekta_runtime/graph.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2701,
+      "blob_sha": "b62f5f9efb33610fc15bc0f25bfe9e3a54f5d22f"
+    },
+    {
+      "path": "runtime/ekta_runtime/ici_media_share.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8516,
+      "blob_sha": "15ce14c2624e2f046412ee572c45f60e6d5fd1fa"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_acquisition.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11368,
+      "blob_sha": "9380faeea0322db2fe5df1cbdf9a05bdbbfc6058"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_intake.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1781,
+      "blob_sha": "4235a299ca883b9ad276780b6db33668bca58b71"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_mcp.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6850,
+      "blob_sha": "eb9e0f1811ec1d1b02d94696c70494d6b45356d2"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_oauth.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12747,
+      "blob_sha": "7c015f821027e92cd005701d3dbc4b6a027bd1f6"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_share.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3595,
+      "blob_sha": "42df8ebf74db3142c1e174eba7f1c347033ce0d0"
+    },
+    {
+      "path": "runtime/ekta_runtime/instagram_urls.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2539,
+      "blob_sha": "18ea5ba8c31a74bdd4311a19180fc85a11bba24a"
+    },
+    {
+      "path": "runtime/ekta_runtime/mathematics.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5672,
+      "blob_sha": "c143cd16e4dce06ca5ee0ec78ca954b824acb510"
+    },
+    {
+      "path": "runtime/ekta_runtime/pesa_calculations.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4109,
+      "blob_sha": "82619de3035c9f7a13a243a6ed0e7f9ba87e9e5e"
+    },
+    {
+      "path": "runtime/ekta_runtime/plugin_orchestrator.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8662,
+      "blob_sha": "dd7072d38728bbdf738c3eedc9ece253af334fd9"
+    },
+    {
+      "path": "runtime/ekta_runtime/repository.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 18670,
+      "blob_sha": "dcc8c9b442025a1ebcf7dbfd5e45d3a8bfc2f728"
+    },
+    {
+      "path": "runtime/ekta_runtime/search.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6291,
+      "blob_sha": "2ed39cab4c5c11f51049a8f889ce8a9a5df746bd"
+    },
+    {
+      "path": "runtime/ekta_runtime/security.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 12380,
+      "blob_sha": "501f84338f907a758edbc97b2183955b5d8c23b1"
+    },
+    {
+      "path": "runtime/ekta_runtime/social_connectors.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 8552,
+      "blob_sha": "f9748f2d1d515680b3ec544228767567d6d573bc"
+    },
+    {
+      "path": "runtime/ekta_runtime/telegram_connector.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5285,
+      "blob_sha": "178c3a00c57f91f7a1fd6573fc9c7d4d22e3de9a"
+    },
+    {
+      "path": "runtime/ekta_runtime/ueil.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5222,
+      "blob_sha": "04a142c7066418d92b44a9a0ea6a687d94f34d52"
+    },
+    {
+      "path": "runtime/ekta_runtime/umsf.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11060,
+      "blob_sha": "86590fbc70853b9542f40aea8063157bdeec7f7f"
+    },
+    {
+      "path": "runtime/ekta_runtime/units.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3995,
+      "blob_sha": "d4ab62e31027d171ab432a6a8fbb4bd60c1b091c"
+    },
+    {
+      "path": "runtime/ekta_runtime/upds_registry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3376,
+      "blob_sha": "53c56deadc2e06f17339fd805cac68934016ef94"
+    },
+    {
+      "path": "runtime/ekta_runtime/vel.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10661,
+      "blob_sha": "0a4e332dff6907a1d664d892b4b78dadc91931cf"
+    },
+    {
+      "path": "runtime/ekta_runtime/workspace.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11695,
+      "blob_sha": "eac49b89e3113e03a9dbc58b09580e9d792d27ac"
+    },
+    {
+      "path": "runtime/web/cesa.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 18054,
+      "blob_sha": "73dba3e7cc51271055522feb8fc7f570fb1b1ee5"
+    },
+    {
+      "path": "runtime/web/eid.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13086,
+      "blob_sha": "4ff6ab5ea01e1cf23b1bc5c3e21928ea9edb1289"
+    },
+    {
+      "path": "runtime/web/ekta-companion.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7837,
+      "blob_sha": "a4a7039af2f5406cafaf22525219981d5270be55"
+    },
+    {
+      "path": "runtime/web/ekta-mascot.svg",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 997,
+      "blob_sha": "5835d6ae18bf7dca5e5f57e03e6ea1645f18955e"
+    },
+    {
+      "path": "runtime/web/embedded.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9243,
+      "blob_sha": "318a42ecd5bf2689a31b3a77cc51b303f46aec37"
+    },
+    {
+      "path": "runtime/web/ici/icon-192.png",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 730,
+      "blob_sha": "2351cca53c253690c80aad161fc51b8ffa4f1f3b"
+    },
+    {
+      "path": "runtime/web/ici/icon-512.png",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2180,
+      "blob_sha": "efe44d491ff1250894f48c38f9322403f9acc690"
+    },
+    {
+      "path": "runtime/web/ici/icon.svg",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 486,
+      "blob_sha": "b2946125e5e4a9e57548a37a0af00d507224edbb"
+    },
+    {
+      "path": "runtime/web/ici/index.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6305,
+      "blob_sha": "157704d7b27238b00bbc5ccf2e309ddb848d6410"
+    },
+    {
+      "path": "runtime/web/ici/manifest.webmanifest",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1256,
+      "blob_sha": "013793bbb9dcd97433e813b42d8ff3ca7f7aee28"
+    },
+    {
+      "path": "runtime/web/ici/sw.js",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 852,
+      "blob_sha": "17fda505714511d91c84bc1367749ef54e525824"
+    },
+    {
+      "path": "runtime/web/index.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 31853,
+      "blob_sha": "4b4a90871e5a6084cd3c29dc6ca4e1d51e564779"
+    },
+    {
+      "path": "runtime/web/inventions.css",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5465,
+      "blob_sha": "19471809cbcb9a74ec3a10e7d8e58566368103af"
+    },
+    {
+      "path": "runtime/web/inventions.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3795,
+      "blob_sha": "beba77389b34bb5d43405eaf16921b1ec6f8f4c1"
+    },
+    {
+      "path": "runtime/web/inventions.js",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5058,
+      "blob_sha": "7d6b7f405b2df41aee845ef2cc30d4ed0b544ae1"
+    },
+    {
+      "path": "runtime/web/workspace.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 13866,
+      "blob_sha": "2357c5f76dbaa05294f63761166340f5c379d647"
+    },
+    {
+      "path": "runtime/web/world-manifest.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5343,
+      "blob_sha": "64f0c3c5d923e3756c8448ba8a8be2e463755b8f"
+    },
+    {
+      "path": "runtime/web/world.css",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10222,
+      "blob_sha": "a6157bc91f707370679d3937018cf885023030f6"
+    },
+    {
+      "path": "runtime/web/world.html",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6300,
+      "blob_sha": "0ef1d094a94182f3b1e52fab0d42456e6f7e013a"
+    },
+    {
+      "path": "runtime/web/world.js",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 17937,
+      "blob_sha": "926cd735962f3f75d77b27ce14cc247e5e49646e"
+    },
+    {
+      "path": "rust/crates/ekta-geometry/Cargo.toml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 185,
+      "blob_sha": "363f652f872f9109bf889742b3cd821436808e64"
+    },
+    {
+      "path": "rust/crates/ekta-geometry/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 519,
+      "blob_sha": "823c339bc9361bb65ea367e5a143812479539267"
+    },
+    {
+      "path": "rust/crates/ekta-geometry/src/lib.rs",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5733,
+      "blob_sha": "c371264a182c2c9d237848d9af7ef7f6d822d83a"
+    },
+    {
+      "path": "schemas/CONCEPT_SCHEMA.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2042,
+      "blob_sha": "d18d02ecf8bb2cf09e7cbe6e54dc557b5513d0ec"
+    },
+    {
+      "path": "schemas/SOURCE_SCHEMA.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 392,
+      "blob_sha": "ded5b8e3a34f8ee212fe583f565601b0f899ad59"
+    },
+    {
+      "path": "schemas/agent-profile.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1815,
+      "blob_sha": "373f6d742339d9d2405c903c9d61467f0a8f7c60"
+    },
+    {
+      "path": "schemas/agent-task.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1681,
+      "blob_sha": "dd463aaee66ccad842f46cf22274662d3de498b2"
+    },
+    {
+      "path": "schemas/android-forge-project.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3466,
+      "blob_sha": "d3b1265fdaa587dcd663224012bba0109f90261f"
+    },
+    {
+      "path": "schemas/claim.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1426,
+      "blob_sha": "10577bbf0c824112202f62d4d0e373b3de88b094"
+    },
+    {
+      "path": "schemas/concept.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2982,
+      "blob_sha": "23da40e273a74996bafff32f3004fd362ba15fd0"
+    },
+    {
+      "path": "schemas/coordinate-frame.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1344,
+      "blob_sha": "8561f5ae6936165077f769e73c8b9f7c40adaebe"
+    },
+    {
+      "path": "schemas/ecps-projection.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2818,
+      "blob_sha": "35d7e29578c22c6d5ae8f988b05d919093ebfb65"
+    },
+    {
+      "path": "schemas/engineering-enablement-registry.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2480,
+      "blob_sha": "3e8ac9e22000035e8b0a63820674961336e4549a"
+    },
+    {
+      "path": "schemas/engineering-organization.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2455,
+      "blob_sha": "d3cd0a9d77b69bb9ff8c00943fa1a55d6bc5384c"
+    },
+    {
+      "path": "schemas/evidence.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1384,
+      "blob_sha": "5e818caf249c8c19b38ffac86fd87e2c2f3593d4"
+    },
+    {
+      "path": "schemas/hardware-digital-twin.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9161,
+      "blob_sha": "d6b54e1a364efff53ba439792857745d8e584e66"
+    },
+    {
+      "path": "schemas/hes-board.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2218,
+      "blob_sha": "6360c254225ca580e178c4e488b0ac03c17d5356"
+    },
+    {
+      "path": "schemas/hes-experiment.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1260,
+      "blob_sha": "fa4c8b0c80c1e8b1b78ec746bf9ae66c2cf538ac"
+    },
+    {
+      "path": "schemas/invention-record.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1670,
+      "blob_sha": "6a561a8f50a361fcb7b362924b25a65331d78985"
+    },
+    {
+      "path": "schemas/mathematical-object.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3139,
+      "blob_sha": "f58296ea43a48c1d0af959f2038367e0e6973fc3"
+    },
+    {
+      "path": "schemas/paperforge-material.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2731,
+      "blob_sha": "5820c25a4e94458e42ef90b457a358f6b30e0ea2"
+    },
+    {
+      "path": "schemas/paperforge-process.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2182,
+      "blob_sha": "178961cf399da097a499911ecde6168445194965"
+    },
+    {
+      "path": "schemas/plugin-manifest.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3062,
+      "blob_sha": "f1f36230d6aaf688ff75be0de5fd2b694bfbe646"
+    },
+    {
+      "path": "schemas/plugin-workflow.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2101,
+      "blob_sha": "2331359b9f176adf87d5acb4b19bd788cd07f0b8"
+    },
+    {
+      "path": "schemas/power-supply-design.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4350,
+      "blob_sha": "2639e86a62e85e2adc58422d199cdca6c08adfce"
+    },
+    {
+      "path": "schemas/repository-inventory.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3180,
+      "blob_sha": "34e2f5e18eb393ab7f65b0489f83c986ebbc873a"
+    },
+    {
+      "path": "schemas/source-record.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1956,
+      "blob_sha": "f6964409c585ed568cfb35f44c9013e7a3b452f5"
+    },
+    {
+      "path": "schemas/traceability-link.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1136,
+      "blob_sha": "3c2de06bb29514ea4a4063a84ee7c821ec41b607"
+    },
+    {
+      "path": "schemas/uapge-pack.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3686,
+      "blob_sha": "bed36d4ae520ed92516d65a0537760d6470a3218"
+    },
+    {
+      "path": "schemas/uapge-project.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2680,
+      "blob_sha": "84dde72e7e97dc3c4747db6c889b1cf29a2db33c"
+    },
+    {
+      "path": "schemas/ueil-capability.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1463,
+      "blob_sha": "761790fc9598eaa69e1db5a15b865e73949dc511"
+    },
+    {
+      "path": "schemas/ueil-device.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3197,
+      "blob_sha": "0dc3f2c1ac55786f536e290b22a3ebf61f300b27"
+    },
+    {
+      "path": "schemas/umsf.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2443,
+      "blob_sha": "43f267ceb08e66e3fb7095588a7cc296a8aac2a6"
+    },
+    {
+      "path": "schemas/upds-document.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3481,
+      "blob_sha": "92b43a846fdf66309c12b25a8dcc0b5acf66a798"
+    },
+    {
+      "path": "schemas/usdo-entity.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6021,
+      "blob_sha": "3096f5d96b4aa6caf070ebe1360ed92bbeaae346"
+    },
+    {
+      "path": "schemas/vel-model.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3790,
+      "blob_sha": "8cd21fa125b6f5b1f138bcd00fd006fe20f6ac7c"
+    },
+    {
+      "path": "schemas/workstream-registry.schema.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4911,
+      "blob_sha": "164dafd891c55d8fd8605196f1a81924c9cb3571"
+    },
+    {
+      "path": "scripts/install-autostart.ps1",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1368,
+      "blob_sha": "18307c209ca8685f11cdf365115e649c21406c95"
+    },
+    {
+      "path": "scripts/install-autostart.sh",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1095,
+      "blob_sha": "db262ddcc8f7e1bd6f0af50370f703bc8a51c003"
+    },
+    {
+      "path": "scripts/start.ps1",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 343,
+      "blob_sha": "efefa3e81018a75f6340f7899a2c5fccdcf4233d"
+    },
+    {
+      "path": "scripts/start.sh",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 272,
+      "blob_sha": "01cd7555b6566415c4cdf41087c30b9edf57eea1"
+    },
+    {
+      "path": "taxonomy/ENGINEERING_ORGANIZATION_VIEW.json",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5700,
+      "blob_sha": "a8f2ff1c7dc991e162c241451ecb90537b1c5df2"
+    },
+    {
+      "path": "taxonomy/MASTER_TAXONOMY.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5272,
+      "blob_sha": "a6e370a3275d7b9e3ef4eac54a5cec2b20386404"
+    },
+    {
+      "path": "taxonomy/TAXONOMY_MODEL.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1989,
+      "blob_sha": "68015291dbac3b506c6521a7b054c42b466bdba6"
+    },
+    {
+      "path": "taxonomy/domains.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2550,
+      "blob_sha": "36dc6e5216d6ea6dfb012611375484ddd9505904"
+    },
+    {
+      "path": "taxonomy/knowledge-types.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 440,
+      "blob_sha": "de0906b5bd2e53215b6bf8d7d6d441249d0ca4e8"
+    },
+    {
+      "path": "taxonomy/layers.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1008,
+      "blob_sha": "258a540df1c6df4b0c6e6a48089b29c2194bf9c2"
+    },
+    {
+      "path": "taxonomy/relations.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 311,
+      "blob_sha": "865b6f6bc194de160c96ef921c6869ae8bf32eac"
+    },
+    {
+      "path": "taxonomy/territories.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3694,
+      "blob_sha": "34c9f54c1323336fa9732afde79b500f3b810e86"
+    },
+    {
+      "path": "taxonomy/usdo-facets.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4337,
+      "blob_sha": "56d4e21c156c8eaf647486c6cc26a086508d1c03"
+    },
+    {
+      "path": "templates/ADR_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 273,
+      "blob_sha": "f41fff6f90a2d2ff4ebd243a8c69eaa9690b998f"
+    },
+    {
+      "path": "templates/CONCEPT_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 592,
+      "blob_sha": "8fa199ae6932fbd6e5476ff92dfd8b4a45dec200"
+    },
+    {
+      "path": "templates/KNOWLEDGE_WORK_ITEM_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1530,
+      "blob_sha": "a41ec7f61aff96178677fd163f409a7f63250dd5"
+    },
+    {
+      "path": "templates/PLAYBOOK_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 314,
+      "blob_sha": "f7ddfb1c84ea361272755e439adfd19e6ba16b7d"
+    },
+    {
+      "path": "templates/RESEARCH_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 399,
+      "blob_sha": "a2065cb7408259b3a9d43c5c4d04446310e4e632"
+    },
+    {
+      "path": "templates/TECHNIQUE_TEMPLATE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 368,
+      "blob_sha": "e6f36262c9a9c437c092111c4638eaedf41994d5"
+    },
+    {
+      "path": "templates/USDO_ENTITY_TEMPLATE.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1055,
+      "blob_sha": "f169e4ba5d5b4872ae4ce4c153af07badf3b5420"
+    },
+    {
+      "path": "templates/collaboration/COLLABORATION_CHARTER.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1934,
+      "blob_sha": "599fa21a1e6da408bff97a43518b105d0b4d1f50"
+    },
+    {
+      "path": "templates/collaboration/MEETING_RECORD.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 926,
+      "blob_sha": "35c7cff879c3c5a21ec4e00fb13cd438dd6667fb"
+    },
+    {
+      "path": "templates/collaboration/PARTNERSHIP_DUE_DILIGENCE.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2360,
+      "blob_sha": "b141c1af1ff4ae4903b1200906be9c8476e6a3db"
+    },
+    {
+      "path": "templates/collaboration/RACI_MATRIX.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1270,
+      "blob_sha": "8602563f708c870635495eaf2ee126cafa1caf9c"
+    },
+    {
+      "path": "templates/collaboration/README.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 894,
+      "blob_sha": "6b981300edcef5acd2205e1b53ec2a8995d1b294"
+    },
+    {
+      "path": "templates/collaboration/TEAM_WORKING_AGREEMENT.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1655,
+      "blob_sha": "6c04979de7626ba5bee0431d1c518ebd34ccb805"
+    },
+    {
+      "path": "tests/test_agent_ecosystem_contract.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3194,
+      "blob_sha": "098ac3144917e071c106efb736e49b349e277f51"
+    },
+    {
+      "path": "tests/test_android_forge.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4044,
+      "blob_sha": "10d8552ee2d28a85508fac9c162be795b1dcd7c1"
+    },
+    {
+      "path": "tests/test_continuity.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2539,
+      "blob_sha": "be47ef8e8b85e2c4001f91e909a18df9a3403ce2"
+    },
+    {
+      "path": "tests/test_ecps.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3369,
+      "blob_sha": "345cb17fee3762b4e8f818d24408be231d3cbfe8"
+    },
+    {
+      "path": "tests/test_eid.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 10317,
+      "blob_sha": "26a44a2a5229d884831e73a9adc08a88081f9621"
+    },
+    {
+      "path": "tests/test_embedded.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4233,
+      "blob_sha": "3f9ee567c1d99a349cb4892e007020ae79108250"
+    },
+    {
+      "path": "tests/test_enablement_registry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4493,
+      "blob_sha": "7c3c6d2e624be26908f1f3702edcbcce23add2c2"
+    },
+    {
+      "path": "tests/test_engineering_organization.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1386,
+      "blob_sha": "94d910483d7e4fb4e41af326db16059b09fae4ec"
+    },
+    {
+      "path": "tests/test_frames.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1384,
+      "blob_sha": "470b67df944a7ee38af1dfefdcb86358bee58863"
+    },
+    {
+      "path": "tests/test_frontend.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1121,
+      "blob_sha": "fcc8f4c6b2ca021b0673a32ea4562173dc358b29"
+    },
+    {
+      "path": "tests/test_geometry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2873,
+      "blob_sha": "817d9ac8a14d297fa2abdb78de4bb6ee79438ddf"
+    },
+    {
+      "path": "tests/test_ici_media_share.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5608,
+      "blob_sha": "96cba4225b4ecac358c4ea4b7c75e949fdeb8194"
+    },
+    {
+      "path": "tests/test_identifier_integrity_audit.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5639,
+      "blob_sha": "62087a6e17a38d1d77c3eef66fe52da45f75ccb4"
+    },
+    {
+      "path": "tests/test_instagram_content_acquisition.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9245,
+      "blob_sha": "d03eeba0d2574c016a3ac110841d890bba8eab92"
+    },
+    {
+      "path": "tests/test_instagram_content_intake.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2692,
+      "blob_sha": "f8521eed331a84b258edafd276486d2a63d84cb3"
+    },
+    {
+      "path": "tests/test_instagram_oauth.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5948,
+      "blob_sha": "7096a136d128e8af6066396df254fd77cd948955"
+    },
+    {
+      "path": "tests/test_instagram_share_target.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7298,
+      "blob_sha": "2c5f204528d67734be36be9f1c4080f96b9be22a"
+    },
+    {
+      "path": "tests/test_invention_factory.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1675,
+      "blob_sha": "c3ae50cda32c77466de71f1baf8c4303756e0827"
+    },
+    {
+      "path": "tests/test_invention_source_registry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2896,
+      "blob_sha": "6e2121c3166d69fc50c6a900606a0848d1a8c82b"
+    },
+    {
+      "path": "tests/test_mathematics.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3434,
+      "blob_sha": "2feae46e7639682124f149c33420729dbbff26ff"
+    },
+    {
+      "path": "tests/test_orchestration.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4271,
+      "blob_sha": "fcf3a0a0b251fb5793dfc00a8242ba9455258b01"
+    },
+    {
+      "path": "tests/test_paperforge_schemas.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3852,
+      "blob_sha": "b56d91a8a3255836e12d62c4e110f992b36d2a37"
+    },
+    {
+      "path": "tests/test_pesa_calculations.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3655,
+      "blob_sha": "0726a41cfd2e20adbd02030663e2a0ee1d624052"
+    },
+    {
+      "path": "tests/test_pesa_schema.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1967,
+      "blob_sha": "45a22636f3256c4ba8d9d027191e2ded4b9a2bd0"
+    },
+    {
+      "path": "tests/test_plugin_orchestrator.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7492,
+      "blob_sha": "3c74db82a842d3f78c03a108162075503336417d"
+    },
+    {
+      "path": "tests/test_repository_inventory.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4678,
+      "blob_sha": "09b6604b1a7024aceaf21f866359ed7550f954a3"
+    },
+    {
+      "path": "tests/test_runtime.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9271,
+      "blob_sha": "2fb75c0d1b976f281ad1e4c42b75a415af08cc47"
+    },
+    {
+      "path": "tests/test_schema.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1663,
+      "blob_sha": "8d2e567a3637292b836319a08aa53df3107edc52"
+    },
+    {
+      "path": "tests/test_social_connectors.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5299,
+      "blob_sha": "defcff0ae73cd890b48c550ba8a3413b9a3968ea"
+    },
+    {
+      "path": "tests/test_social_security.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4143,
+      "blob_sha": "2f19bf90669f010536163e01aaf1aa0a244651c6"
+    },
+    {
+      "path": "tests/test_telegram_connector.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4015,
+      "blob_sha": "b74ff4b61bc919c5a1530e857daf9d22d04c7da1"
+    },
+    {
+      "path": "tests/test_tools.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 648,
+      "blob_sha": "5306d993ebbe361ad1e3d64831219b7be8a7a2d8"
+    },
+    {
+      "path": "tests/test_traceability_contracts.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5054,
+      "blob_sha": "e3c78f47485c8bd9ce1654bb87249cc1694ded52"
+    },
+    {
+      "path": "tests/test_uapge_schemas.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3809,
+      "blob_sha": "772ecf5c5c273c275a3d8c49e95541c54a76ece5"
+    },
+    {
+      "path": "tests/test_ueil_contracts.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4184,
+      "blob_sha": "2d56161fdae0b23d5397baf5d70e6db0c6659c3e"
+    },
+    {
+      "path": "tests/test_ueil_runtime.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2507,
+      "blob_sha": "ba45d1bdc503e75e3c94bbff5553528d1adaba58"
+    },
+    {
+      "path": "tests/test_umsf.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 6344,
+      "blob_sha": "fbf03ccfa4e2ac40702fc0bbcb6d1523de55d15b"
+    },
+    {
+      "path": "tests/test_units.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1412,
+      "blob_sha": "1ae2c89b2435122d3b1a2585d7cc7e9155d22e0e"
+    },
+    {
+      "path": "tests/test_upds_registry.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3452,
+      "blob_sha": "2a3f7758966b6d25f917de220ea83730ba0e3035"
+    },
+    {
+      "path": "tests/test_upds_validation.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2846,
+      "blob_sha": "e0531104d79ba0ce2cfb8260c41f5b8f5d17148f"
+    },
+    {
+      "path": "tests/test_usdo.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1880,
+      "blob_sha": "5e04b8fd6ddb9872bb2d8fdd142dafd472a0d16b"
+    },
+    {
+      "path": "tests/test_vel.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3256,
+      "blob_sha": "6e6d7bfac91c56e052ec7ebcc1a9236586657d34"
+    },
+    {
+      "path": "tests/test_workspace.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4371,
+      "blob_sha": "11039ca2d8b9ac24475bb56f4e47fba5e9f58905"
+    },
+    {
+      "path": "tests/test_world.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2289,
+      "blob_sha": "fa95da56960255da7468b24bd92ca261fb42803c"
+    },
+    {
+      "path": "tools/audit_identifier_integrity.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 9870,
+      "blob_sha": "b0a254d15d6de51d8cb04a063c5fce9e5af5e594"
+    },
+    {
+      "path": "tools/build_graph.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 868,
+      "blob_sha": "4c6852bcd456b4c432f76386104963a02e834bea"
+    },
+    {
+      "path": "tools/engineering_enablement_inventory.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 11005,
+      "blob_sha": "b212375b49651b4f5d4cc4d2044594d65d6587d3"
+    },
+    {
+      "path": "tools/instagram_content_acquire.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1569,
+      "blob_sha": "b8b4b859c14d4442726d5aff57b4a1a27e4c90e9"
+    },
+    {
+      "path": "tools/instagram_content_intake.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1237,
+      "blob_sha": "7573ffd6192b2855f988fa979f25a6c2a257f77c"
+    },
+    {
+      "path": "tools/start_ici_local.sh",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 510,
+      "blob_sha": "7ff2fa4949c1276d5ea18f07597d93ed5b7baea8"
+    },
+    {
+      "path": "tools/upds_validation.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1285,
+      "blob_sha": "103301c80b7ef71ebdcddfe1affa685b3316f27d"
+    },
+    {
+      "path": "tools/validate_continuity.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3619,
+      "blob_sha": "0f82fce5ec7f9bca6719eb6280b1a6f0b010be8f"
+    },
+    {
+      "path": "tools/validate_docs.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4694,
+      "blob_sha": "a1d857eff1151fa5da2bacfcf88980a93119a625"
+    },
+    {
+      "path": "tools/validate_ecps.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1919,
+      "blob_sha": "1e830cf54f5f29b2f0c2952b1a0412eeba09695f"
+    },
+    {
+      "path": "tools/validate_eid.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 881,
+      "blob_sha": "0d502411f963c8f8c87632498c8bf6759b1609e4"
+    },
+    {
+      "path": "tools/validate_enablement.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5245,
+      "blob_sha": "16d6927e29b2279461d2f3bcb6399cfbc9257aea"
+    },
+    {
+      "path": "tools/validate_engineering_organization.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3654,
+      "blob_sha": "529f42a085ccbb687ddf1743060e19254e2af39a"
+    },
+    {
+      "path": "tools/validate_frontend.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 7378,
+      "blob_sha": "86e96394229703d855350fc412cf096c375f89c2"
+    },
+    {
+      "path": "tools/validate_orchestration.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 3732,
+      "blob_sha": "49fcbe7b16783e837dee495a496dd006ce30a2d4"
+    },
+    {
+      "path": "tools/validate_traceability.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1356,
+      "blob_sha": "41da6c562a465f2cd2f1a92f591e6604a4a1d26c"
+    },
+    {
+      "path": "tools/validate_upds.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1447,
+      "blob_sha": "e021c26e2135145d91990900394fdb4a77ee9f0a"
+    },
+    {
+      "path": "tools/validate_usdo.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2345,
+      "blob_sha": "c88a866f610639d4a7716f3937ccd031924f931f"
+    },
+    {
+      "path": "tools/validate_vel.py",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 1713,
+      "blob_sha": "64b219110c3a24aaaee5d69befdde8566668a6b1"
+    },
+    {
+      "path": "upds/records/EKTA-DOC-000001.yml",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 636,
+      "blob_sha": "910406fe48103da1da18e05fd35fbc6b4b44b358"
+    },
+    {
+      "path": "workflows/ENGINEERING_ORGANIZATION_ORCHESTRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 5791,
+      "blob_sha": "40c1a6362909d6f54615e4b2f615558b0f1dff0d"
+    },
+    {
+      "path": "workflows/INGEST_GITHUB_DOCS.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4321,
+      "blob_sha": "f0a7e51c70e4cfb246bbf206e8998b377ec75b6b"
+    },
+    {
+      "path": "workflows/USDO_ORCHESTRATION.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 4903,
+      "blob_sha": "b04bc45301f4566aaa50e443042c4959912b5bff"
+    },
+    {
+      "path": "workflows/knowledge-intake.md",
+      "git_object": "blob",
+      "mode": "100644",
+      "size_bytes": 2660,
+      "blob_sha": "88ee505ecf3e9d09ee4e2a391aa86a39a6ef9248"
+    }
+  ]
+}

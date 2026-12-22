@@ -1,0 +1,1 @@
+40a0aadf4858aca6505937adeddaf88870e542ff46c8ad9f02fb2ff1155dfef0  universal-localos-mvp-0.1.0.tar.gz

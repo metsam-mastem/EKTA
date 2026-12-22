@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/creative-studio-task.schema.json",
+  "title": "EKTA Creative Studio Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "project_id", "task_type", "task_revision", "inputs", "requested_capabilities", "depends_on", "resource_budget", "approval_required", "expected_outputs", "evidence_policy"],
+  "properties": {
+    "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,100}$"},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"},
+    "task_type": {"enum": ["script", "storyboard", "image.generate", "image.edit", "video.generate", "audio.generate", "audio.transcribe", "timeline.assemble", "media.render", "media.inspect", "content.localize", "quality.review", "delivery.export"]},
+    "task_revision": {"type": "string", "minLength": 1},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "requested_capabilities": {"type": "array", "uniqueItems": true, "items": {"enum": ["DISCOVER", "INSPECT", "VIEW", "IMPORT", "EXPORT", "EDIT", "BUILD", "SIMULATE", "TEST", "PUBLISH"]}},
+    "depends_on": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "resource_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeout_seconds", "max_output_bytes"],
+      "properties": {
+        "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+        "max_output_bytes": {"type": "integer", "minimum": 1},
+        "max_gpu_memory_mb": {"type": "integer", "minimum": 0},
+        "max_cost": {"type": "number", "minimum": 0},
+        "cost_currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+      }
+    },
+    "approval_required": {"type": "boolean"},
+    "expected_outputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "evidence_policy": {"enum": ["minimal", "standard", "reproducible", "forensic"]}
+  }
+}

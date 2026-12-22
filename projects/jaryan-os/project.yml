@@ -1,0 +1,31 @@
+project_id: JOS
+name: JARYAN OS — Computational Universe
+version: 0.1.0
+status: PROPOSED
+host_repository: metsam-mastem/EKTA
+project_root: projects/jaryan-os
+identity_boundary: independent-product
+primary_language: undecided
+reference_host: linux-user-space
+deployment_profiles:
+  - local-first
+  - hybrid
+  - distributed
+  - enterprise
+experience_modes:
+  - desktop-2d
+  - spatial-3d
+  - graph
+  - command
+  - agent
+foundational_contracts:
+  - contracts/CAPABILITY_MANIFEST.schema.json
+  - contracts/RUNTIME_CONTRACT.md
+  - contracts/WORKFLOW_CONTRACT.md
+  - contracts/AGENT_GOVERNANCE.md
+status_policy:
+  - PROPOSED
+  - IMPLEMENTED
+  - TESTED
+  - VALIDATED
+  - RELEASED

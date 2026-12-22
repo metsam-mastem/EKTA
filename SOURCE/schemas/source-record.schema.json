@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/source-record.schema.json",
+  "title": "EKTA External Source Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "upstream_url",
+    "license",
+    "acquisition_mode",
+    "offline_state",
+    "review_state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "upstream_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "model",
+        "data",
+        "documentation"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "documentation": {
+          "type": "string"
+        },
+        "spdx_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "acquisition_mode": {
+      "enum": [
+        "METADATA_ONLY",
+        "GIT_REFERENCE",
+        "SOURCE_VENDOR",
+        "RELEASE_ARTIFACT",
+        "LOCAL_CACHE",
+        "ADAPTER"
+      ]
+    },
+    "offline_state": {
+      "enum": [
+        "METADATA_ONLY",
+        "SOURCE_AVAILABLE",
+        "RUNTIME_AVAILABLE",
+        "MODEL_OR_DATA_AVAILABLE",
+        "OFFLINE_TESTED"
+      ]
+    },
+    "review_state": {
+      "enum": [
+        "DISCOVERED",
+        "METADATA_RECORDED",
+        "LICENSE_REVIEWED",
+        "VERSION_PINNED",
+        "ACQUIRED",
+        "HASH_VERIFIED",
+        "SECURITY_REVIEWED",
+        "TESTED",
+        "ADAPTER_APPROVED",
+        "INTEGRATED",
+        "REJECTED"
+      ]
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checksum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^([a-fA-F0-9]{64})?$"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_reviewed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    }
+  }
+}

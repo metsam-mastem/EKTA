@@ -1,0 +1,116 @@
+name: EKTA full curated source acquisition
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "SOURCE/compute-atlas/curated-repository-set.json"
+      - "SOURCE/scripts/tests/test_source_fetcher.py"
+      - "SOURCE/scripts/validate_compute_catalog.py"
+      - ".github/workflows/source-acquisition-full.yml"
+      - "SOURCE/scripts/source_fetcher.py"
+      - "SOURCE/scripts/tests/test_source_fetcher.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-full-curated-source-acquisition
+  cancel-in-progress: true
+
+jobs:
+  acquire:
+    name: Source batch ${{ matrix.offset }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        offset: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45]
+    steps:
+      - name: Checkout pinned EKTA revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install Zstandard
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+
+      - name: Validate registry and tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: |
+          python SOURCE/scripts/validate_compute_catalog.py
+          python -m unittest discover -s SOURCE/scripts/tests -v
+
+      - name: Download five pinned source snapshots sequentially
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python SOURCE/scripts/source_fetcher.py \
+            --registry SOURCE/compute-atlas/curated-repository-set.json \
+            --profile all \
+            --max-repos 5 \
+            --start-index "${{ matrix.offset }}" \
+            --max-total-mb 8192 \
+            --max-repo-mb 8192 \
+            --output SOURCE_ACQUISITION
+
+      - name: Verify every selected repository was downloaded
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("SOURCE_ACQUISITION/manifest.json").read_text(encoding="utf-8"))
+          bad = [x for x in manifest["results"] if x.get("status") != "DOWNLOADED"]
+          if bad:
+              for item in bad:
+                  print("NOT DOWNLOADED:", item.get("repo"), item.get("status"), item.get("error", ""))
+              raise SystemExit(1)
+          print("PASS:", len(manifest["results"]), "of", manifest["limits"]["selected_count"], "source snapshots downloaded")
+          PY
+
+      - name: Build batch archive and checksum
+        run: |
+          tar -cf - SOURCE_ACQUISITION | zstd -19 -T0 -o "ekta-source-batch-${{ matrix.offset }}.tar.zst"
+          sha256sum "ekta-source-batch-${{ matrix.offset }}.tar.zst" > "ekta-source-batch-${{ matrix.offset }}.tar.zst.sha256"
+
+      - name: Upload verified batch to Dropbox when credentials are configured
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          if [[ -z "$DROPBOX_APP_KEY" || -z "$DROPBOX_APP_SECRET" || -z "$DROPBOX_REFRESH_TOKEN" ]]; then
+            echo "BLOCKED: Dropbox OAuth secrets are not configured; the batch will remain in the 30-day Actions artifact." | tee dropbox-upload-status.txt
+          else
+            python SOURCE/scripts/dropbox_uploader.py \
+              --file "ekta-source-batch-${{ matrix.offset }}.tar.zst" \
+              --dropbox-path "/EKTA/source-acquisitions/${{ github.run_id }}/batch-${{ matrix.offset }}/ekta-source-batch-${{ matrix.offset }}.tar.zst" \
+              --receipt "dropbox-upload-receipt.json"
+            echo "PASS: Dropbox upload and remote content_hash verification completed." | tee dropbox-upload-status.txt
+          fi
+
+      - name: Preserve source batch and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-source-batch-${{ matrix.offset }}-${{ github.run_id }}
+          path: |
+            SOURCE_ACQUISITION/
+            ekta-source-batch-${{ matrix.offset }}.tar.zst
+            ekta-source-batch-${{ matrix.offset }}.tar.zst.sha256
+            dropbox-upload-status.txt
+            dropbox-upload-receipt.json
+          if-no-files-found: warn
+          retention-days: 30

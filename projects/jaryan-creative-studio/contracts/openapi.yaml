@@ -1,0 +1,108 @@
+openapi: 3.1.0
+info:
+  title: JARYAN Creative Studio API
+  version: 0.1.0
+  description: >
+    Contract baseline only. Endpoints are not mounted by the current EKTA runtime.
+    Authorization and execution remain disabled until a reviewed broker exists.
+servers:
+  - url: http://127.0.0.1:8000/api/v1/creative
+paths:
+  /projects:
+    get:
+      operationId: listCreativeProjects
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Project list }
+    post:
+      operationId: createCreativeProject
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreativeProject" }
+      responses:
+        "201": { description: Project created }
+        "403": { description: Capability denied }
+  /projects/{projectId}:
+    get:
+      operationId: getCreativeProject
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: projectId, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Project detail }
+        "404": { description: Not found }
+  /models:
+    get:
+      operationId: listCreativeModels
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Read-only model descriptors
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ModelDescriptor" }
+  /workflows/plan:
+    post:
+      operationId: planCreativeWorkflow
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreativeTask" }
+      responses:
+        "200": { description: Deterministic plan; no execution }
+        "422": { description: Invalid task graph }
+  /jobs:
+    post:
+      operationId: requestCreativeJob
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreativeTask" }
+      responses:
+        "202": { description: Accepted for policy evaluation; not proof of execution }
+        "403": { description: Missing capability or approval }
+        "409": { description: Revision conflict }
+  /jobs/{jobId}:
+    get:
+      operationId: getCreativeJob
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: jobId, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Job state and evidence }
+  /jobs/{jobId}/cancel:
+    post:
+      operationId: cancelCreativeJob
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: jobId, required: true, schema: { type: string } }
+      responses:
+        "202": { description: Cancellation requested }
+  /publish:
+    post:
+      operationId: publishCreativeArtifact
+      security: [{ bearerAuth: [] }]
+      responses:
+        "403": { description: Human approval and PUBLISH grant required }
+        "501": { description: Publishing adapter not implemented }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreativeProject:
+      $ref: "../../../schemas/creative-studio-project.schema.json"
+    ModelDescriptor:
+      $ref: "../../../schemas/creative-studio-model.schema.json"
+    CreativeTask:
+      $ref: "../../../schemas/creative-studio-task.schema.json"

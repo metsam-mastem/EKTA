@@ -1,0 +1,69 @@
+{
+  "registry_version": "0.1.0",
+  "policy": {
+    "default_availability": "research_only",
+    "automatic_download": false,
+    "automatic_install": false,
+    "commercial_use_requires_license_review": true,
+    "remote_inference_requires_explicit_grant": true
+  },
+  "models": [
+    {
+      "model_id": "wan.video",
+      "version": "2.2",
+      "provider": "Alibaba Wan",
+      "task_capabilities": ["video.text_to_video", "video.image_to_video"],
+      "availability": "weights_available",
+      "license": "Apache-2.0 (verify exact component and release)",
+      "execution_modes": ["local"],
+      "source": "https://github.com/Wan-Video/Wan2.2",
+      "evidence_status": "RESEARCHED",
+      "notes": "Check model-specific checkpoints, dependencies, hardware profile and commercial terms before use."
+    },
+    {
+      "model_id": "hunyuan.video",
+      "version": "1.5",
+      "provider": "Tencent Hunyuan",
+      "task_capabilities": ["video.text_to_video", "video.image_to_video"],
+      "availability": "weights_available",
+      "license": "Tencent Hunyuan community license; review current terms",
+      "execution_modes": ["local"],
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "evidence_status": "RESEARCHED",
+      "notes": "Do not treat as Apache-2.0 or unrestricted commercial open source."
+    },
+    {
+      "model_id": "longcat.video",
+      "version": "current",
+      "provider": "Meituan",
+      "task_capabilities": ["video.text_to_video", "video.video_continuation"],
+      "availability": "weights_available",
+      "license": "Review repository and checkpoint-specific license",
+      "execution_modes": ["local"],
+      "source": "https://github.com/meituan/LongCat-Video",
+      "evidence_status": "RESEARCHED"
+    },
+    {
+      "model_id": "flux.image",
+      "version": "family",
+      "provider": "Black Forest Labs",
+      "task_capabilities": ["image.text_to_image", "image.image_to_image"],
+      "availability": "research_only",
+      "license": "Model/version-specific; review commercial restrictions",
+      "execution_modes": ["local", "hosted"],
+      "source": "https://github.com/black-forest-labs/flux",
+      "evidence_status": "RESEARCHED"
+    },
+    {
+      "model_id": "qwen.image",
+      "version": "family",
+      "provider": "Qwen",
+      "task_capabilities": ["image.text_to_image", "image.edit"],
+      "availability": "research_only",
+      "license": "Model/checkpoint-specific; verify before deployment",
+      "execution_modes": ["local", "hosted"],
+      "source": "https://github.com/QwenLM",
+      "evidence_status": "RESEARCHED"
+    }
+  ]
+}

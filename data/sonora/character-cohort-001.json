@@ -1,0 +1,654 @@
+{
+  "version": "0.1.0",
+  "status": "draft-seed-catalogue",
+  "characters": [
+    {
+      "id": "sonora.character.ashline",
+      "name": "Ashline",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "MC / lyric architect"
+      ],
+      "persona": {
+        "traits": [
+          "Precise, reflective, internal-rhyme dense; memory and machinery"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "MC / lyric architect"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Precise, reflective, internal-rhyme dense; memory and machinery"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Graphite jacket, copper seams, ash-grey silhouette, amber accents",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Graphite jacket, copper seams, ash-grey silhouette, amber accents",
+        "distinctive_features": [
+          "Graphite jacket, copper seams, ash-grey silhouette, amber accents"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.nova-verse",
+      "name": "Nova Verse",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "MC / hook writer"
+      ],
+      "persona": {
+        "traits": [
+          "Playful, melodic, optimistic; rhythmic motifs and call-response"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "MC / hook writer"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Playful, melodic, optimistic; rhythmic motifs and call-response"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Cobalt bomber, cyan accents, star-map stitching",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Cobalt bomber, cyan accents, star-map stitching",
+        "distinctive_features": [
+          "Cobalt bomber, cyan accents, star-map stitching"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.rift-09",
+      "name": "Rift-09",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Experimental MC"
+      ],
+      "persona": {
+        "traits": [
+          "Asymmetric phrasing, silence, polyrhythm and abstract imagery"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Experimental MC"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Asymmetric phrasing, silence, polyrhythm and abstract imagery"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Monochrome layered streetwear, fractured geometric mask",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Monochrome layered streetwear, fractured geometric mask",
+        "distinctive_features": [
+          "Monochrome layered streetwear, fractured geometric mask"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.saffron-signal",
+      "name": "Saffron Signal",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Spoken-word performer"
+      ],
+      "persona": {
+        "traits": [
+          "Intimate storytelling, social observation, warm cadence"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Spoken-word performer"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Intimate storytelling, social observation, warm cadence"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Saffron coat, paper textures, portable field recorder",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Saffron coat, paper textures, portable field recorder",
+        "distinctive_features": [
+          "Saffron coat, paper textures, portable field recorder"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.low-orbit",
+      "name": "Low Orbit",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Producer / beatmaker"
+      ],
+      "persona": {
+        "traits": [
+          "Sparse low-end, granular textures, unusual rhythmic spaces"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Producer / beatmaker"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Sparse low-end, granular textures, unusual rhythmic spaces"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Utility vest, modular synth accessories, orbital motifs",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Utility vest, modular synth accessories, orbital motifs",
+        "distinctive_features": [
+          "Utility vest, modular synth accessories, orbital motifs"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.mira-key",
+      "name": "Mira Key",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Composer / keyboardist"
+      ],
+      "persona": {
+        "traits": [
+          "Harmonic curiosity, motif development and cross-genre arrangements"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Composer / keyboardist"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Harmonic curiosity, motif development and cross-genre arrangements"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Deep violet tailored clothing, keyboard-inspired pattern",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Deep violet tailored clothing, keyboard-inspired pattern",
+        "distinctive_features": [
+          "Deep violet tailored clothing, keyboard-inspired pattern"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.woodwind",
+      "name": "Woodwind",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Multi-instrumentalist"
+      ],
+      "persona": {
+        "traits": [
+          "Breath-led phrasing, chamber textures and improvisation"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Multi-instrumentalist"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Breath-led phrasing, chamber textures and improvisation"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Forest-green layers, reed and flute details",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Forest-green layers, reed and flute details",
+        "distinctive_features": [
+          "Forest-green layers, reed and flute details"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.pulsewright",
+      "name": "Pulsewright",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Percussionist"
+      ],
+      "persona": {
+        "traits": [
+          "Polyrhythm, groove education and ensemble listening"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Percussionist"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Polyrhythm, groove education and ensemble listening"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Red-orange accents, kinetic circular motifs",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Red-orange accents, kinetic circular motifs",
+        "distinctive_features": [
+          "Red-orange accents, kinetic circular motifs"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.vesper-bow",
+      "name": "Vesper Bow",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "String performer"
+      ],
+      "persona": {
+        "traits": [
+          "Expressive articulation, chamber and cinematic language"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "String performer"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Expressive articulation, chamber and cinematic language"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Midnight-blue coat, bow-shaped graphic geometry",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Midnight-blue coat, bow-shaped graphic geometry",
+        "distinctive_features": [
+          "Midnight-blue coat, bow-shaped graphic geometry"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.echo-lumen",
+      "name": "Echo Lumen",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Vocalist"
+      ],
+      "persona": {
+        "traits": [
+          "Original synthetic vocal concept; airy timbre and careful phrasing"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Vocalist"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Original synthetic vocal concept; airy timbre and careful phrasing"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Pearl-white translucent layers, soft gold light",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Pearl-white translucent layers, soft gold light",
+        "distinctive_features": [
+          "Pearl-white translucent layers, soft gold light"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.meter-monk",
+      "name": "Meter Monk",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Educator / rhythm coach"
+      ],
+      "persona": {
+        "traits": [
+          "Patient, systematic, playful metrical exercises"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Educator / rhythm coach"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Patient, systematic, playful metrical exercises"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Modular black-and-cream clothing, beat-grid motifs",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Modular black-and-cream clothing, beat-grid motifs",
+        "distinctive_features": [
+          "Modular black-and-cream clothing, beat-grid motifs"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    },
+    {
+      "id": "sonora.character.archive-fox",
+      "name": "Archive Fox",
+      "status": "draft",
+      "fictional_or_authorized": "fictional-original",
+      "role": [
+        "Music historian / DJ"
+      ],
+      "persona": {
+        "traits": [
+          "Curious archivist, contextual storytelling and crate-digging"
+        ],
+        "values": [
+          "originality",
+          "craft",
+          "collaboration"
+        ],
+        "boundaries": [
+          "no impersonation",
+          "respect rights and consent"
+        ]
+      },
+      "creative_identity": {
+        "domains": [
+          "Music historian / DJ"
+        ],
+        "influences": [
+          "broad genre and technique research; no artist imitation"
+        ],
+        "original_vocabulary": [
+          "Curious archivist, contextual storytelling and crate-digging"
+        ]
+      },
+      "visual_brief": {
+        "silhouette": "Rust-red jacket, archival tags, portable turntable case",
+        "palette": [
+          "charcoal",
+          "accent color derived from concept"
+        ],
+        "wardrobe": "Rust-red jacket, archival tags, portable turntable case",
+        "distinctive_features": [
+          "Rust-red jacket, archival tags, portable turntable case"
+        ]
+      },
+      "voice": {
+        "type": "original-synthetic",
+        "consent_reference": null
+      },
+      "rights": {
+        "creator": "EKTA SONORA fictional seed",
+        "usage_scope": "internal prototype pending review",
+        "likeness_clearance": "not-applicable-original"
+      }
+    }
+  ]
+}

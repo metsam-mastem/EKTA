@@ -1,0 +1,18 @@
+{
+  "registry_version": "0.1.0",
+  "execution_default": "disabled",
+  "agents": [
+    {"agent_id":"creative.director","version":"0.1.0","role":"creative_direction","status":"registered","capabilities":["DISCOVER","INSPECT","VIEW"],"outputs":["creative_brief","style_guide","production_plan"],"approval_gates":["brief_acceptance"]},
+    {"agent_id":"creative.scriptwriter","version":"0.1.0","role":"scriptwriting","status":"registered","capabilities":["DISCOVER","VIEW"],"outputs":["script","narration_text"],"approval_gates":["script_acceptance"]},
+    {"agent_id":"creative.storyboard","version":"0.1.0","role":"storyboard_design","status":"registered","capabilities":["DISCOVER","VIEW"],"outputs":["storyboard","shot_list"],"approval_gates":["storyboard_acceptance"]},
+    {"agent_id":"creative.prompt_engineer","version":"0.1.0","role":"prompt_compilation","status":"registered","capabilities":["INSPECT","VIEW"],"outputs":["model_prompt","conditioning_manifest"],"approval_gates":[]},
+    {"agent_id":"creative.image","version":"0.1.0","role":"image_generation","status":"registered","capabilities":["BUILD"],"outputs":["image_asset"],"approval_gates":["generation_approval"]},
+    {"agent_id":"creative.video","version":"0.1.0","role":"video_generation","status":"registered","capabilities":["BUILD"],"outputs":["video_shot"],"approval_gates":["generation_approval"]},
+    {"agent_id":"creative.audio","version":"0.1.0","role":"audio_production","status":"registered","capabilities":["BUILD"],"outputs":["audio_asset"],"approval_gates":["generation_approval","voice_rights_review"]},
+    {"agent_id":"creative.editor","version":"0.1.0","role":"timeline_editing","status":"registered","capabilities":["EDIT","BUILD"],"outputs":["edit_decision_list","render_job"],"approval_gates":["edit_approval"]},
+    {"agent_id":"creative.continuity","version":"0.1.0","role":"visual_continuity_review","status":"registered","capabilities":["INSPECT","VIEW"],"outputs":["continuity_report"],"approval_gates":[]},
+    {"agent_id":"creative.quality","version":"0.1.0","role":"media_quality_assurance","status":"registered","capabilities":["INSPECT","TEST"],"outputs":["qa_report"],"approval_gates":[]},
+    {"agent_id":"creative.rights","version":"0.1.0","role":"rights_and_license_review","status":"registered","capabilities":["INSPECT"],"outputs":["rights_report"],"approval_gates":["rights_clearance"]},
+    {"agent_id":"creative.publisher","version":"0.1.0","role":"delivery_and_publishing","status":"registered","capabilities":["EXPORT","PUBLISH"],"outputs":["delivery_manifest","publication_receipt"],"approval_gates":["human_publish_approval"]}
+  ]
+}

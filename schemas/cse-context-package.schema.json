@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/cse-context-package.schema.json",
+  "title": "EKTA-CSE Revision-Bound Context Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "package_id", "repository", "task", "authorities", "context", "evidence", "execution", "output"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "package_id": {"type": "string", "pattern": "^EKTA-CTXPK-[A-Z0-9-]{3,80}$"},
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "default_branch", "revision"],
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "default_branch": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "inventory_ref": {"type": "string"},
+        "inventory_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "objective", "scope"],
+      "properties": {
+        "task_id": {"type": "string", "minLength": 3},
+        "objective": {"type": "string", "minLength": 5, "maxLength": 2000},
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["include", "exclude"],
+          "properties": {
+            "include": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "exclude": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+          }
+        },
+        "acceptance_criteria": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "authorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authority_id", "kind", "reference", "status"],
+        "properties": {
+          "authority_id": {"type": "string", "minLength": 3},
+          "kind": {"enum": ["governance", "architecture", "schema", "implementation", "test", "workflow", "source"]},
+          "reference": {"type": "string", "minLength": 1},
+          "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "status": {"enum": ["CANONICAL", "APPROVED", "PROPOSED", "DERIVED", "UNKNOWN"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames", "assumptions", "constraints", "conflicts"],
+      "properties": {
+        "frames": {"type": "array", "items": {"type": "string"}},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "constraints": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}},
+        "excluded_information": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claims", "sources", "test_results"],
+      "properties": {
+        "claims": {"type": "array", "items": {"type": "string"}},
+        "sources": {"type": "array", "items": {"type": "string"}},
+        "test_results": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["permitted_capabilities", "approval_required"],
+      "properties": {
+        "permitted_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["DISCOVER", "INSPECT", "VIEW", "TEST_READ_ONLY", "SCORE"]}
+        },
+        "approval_required": {"const": true},
+        "prohibited_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["WRITE", "MERGE", "DEPLOY", "PUBLISH", "PURCHASE", "CREDENTIAL_ACCESS", "DEVICE_CONTROL", "UNTRUSTED_CODE_EXECUTION"]}
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_artifacts", "acceptance_criteria"],
+      "properties": {
+        "expected_artifacts": {"type": "array", "items": {"type": "string"}},
+        "acceptance_criteria": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    }
+  }
+}

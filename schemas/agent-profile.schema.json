@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/agent-profile.schema.json",
+  "title": "EKTA Agent Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent_id", "version", "name", "role", "status", "purpose", "autonomy_mode", "capabilities", "plugin_dependencies", "input_contract", "output_contract", "approval_gates", "max_steps", "timeout_seconds"],
+  "properties": {
+    "agent_id": {"type": "string", "pattern": "^ekta\\.[a-z][a-z0-9._-]{1,60}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "role": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,60}$"},
+    "status": {"enum": ["proposed", "registered", "available", "disabled", "blocked", "deprecated"]},
+    "purpose": {"type": "string", "minLength": 20, "maxLength": 1000},
+    "autonomy_mode": {"enum": ["advisory", "plan_only", "approval_gated"]},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"enum": ["DISCOVER", "INSPECT", "VIEW", "IMPORT", "EXPORT", "EDIT", "BUILD", "SIMULATE", "TEST", "FLASH", "DEVICE_CONTROL", "MEASURE", "PUBLISH"]}},
+    "plugin_dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{2,79}$"}},
+    "input_contract": {"type": "string", "pattern": "^schemas/[a-z0-9._/-]+\\.schema\\.json$"},
+    "output_contract": {"type": "string", "pattern": "^schemas/[a-z0-9._/-]+\\.schema\\.json$"},
+    "approval_gates": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,80}$"}},
+    "max_steps": {"type": "integer", "minimum": 1, "maximum": 200},
+    "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600}
+  }
+}

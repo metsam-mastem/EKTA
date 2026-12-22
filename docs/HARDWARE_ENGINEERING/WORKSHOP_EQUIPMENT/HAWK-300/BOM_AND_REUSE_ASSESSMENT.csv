@@ -1,0 +1,21 @@
+Item,Module,Component,Qty,Source,Reuse decision,Required evidence,Status
+1,Air path,Donor blower wheel,1,Hair dryer,Reuse candidate,Visual condition and balanced free rotation,NOT INSPECTED
+2,Air path,Donor AC-reported motor,1,Hair dryer,Reuse only after identification,Exact markings topology voltage speed insulation and datasheet,NOT IDENTIFIED
+3,Air path,Intake grille/filter,1,Hair dryer,Reuse if clean and undamaged,Mesh condition and secure retention,NOT INSPECTED
+4,Air path,Transition duct,1,New or reclaimed metal,Prefer new metal,Dimensions airflow compatibility and secure joints,TBD
+5,Thermal system,Enclosed heater cartridge,1,New rated assembly,Do not assume donor coil is reusable,Manufacturer power temperature insulation and mounting ratings,NOT SELECTED
+6,Thermal system,Ceramic/mica insulation,1 set,New rated material,New only,Temperature and dielectric ratings plus traceable datasheet,NOT SELECTED
+7,Thermal system,High-temperature wire and terminals,As required,New,New only,Temperature voltage current and insulation ratings,NOT SELECTED
+8,Thermal protection,Independent thermal fuse/cutout,At least 1,New,New only,Trip temperature current voltage and mounting datasheet,NOT SELECTED
+9,Thermal protection,Airflow proving interlock,1,New,New only,Operating threshold and fail-safe behavior,NOT SELECTED
+10,Sensing,Type-K thermocouple,1,New,New only,Probe temperature range response and insulation rating,NOT SELECTED
+11,Sensing,Temperature signal conditioner,1,New,New only,Sensor compatibility isolation and accuracy data,NOT SELECTED
+12,Control,Controller/UI module,1,New or verified donor electronics,No unverified mains control,Fail-safe output state and fault behavior,NOT SELECTED
+13,Power protection,Overcurrent protection,1 set,New,New only,Coordination with final load and conductor ratings,NOT SELECTED
+14,Enclosure,Metal chassis and guards,1 set,New or reclaimed metal,Reuse only after corrosion/edge review,Mechanical strength clearances and protective bonding,NOT SELECTED
+15,Enclosure,Cable glands and strain relief,1 set,New,New only,Compatible cable diameter and ratings,NOT SELECTED
+16,Handpiece,Nozzle coupling and nozzle set,1 set,New or reclaimed metal,Reuse only if clean and mechanically sound,Retention geometry and temperature suitability,TBD
+17,Mechanical,Stand and fasteners,1 set,Reclaimed/new,Reuse if stable and secure,Tip resistance and hot-surface clearance,TBD
+18,Controls,Emergency stop / main isolator,1,New,New only,Correct ratings and positive mechanical action,NOT SELECTED
+19,Verification,External calibrated temperature reference,1,Acquire/borrow,Not a donor part,Calibration status and suitable range,BLOCKED
+20,Verification,Electrical safety tester (insulation/leakage/earth),1,Qualified lab/person,Not a donor part,Applicable test method and calibration,BLOCKED

@@ -1,0 +1,11 @@
+{
+  "catalog_version":"0.1.0",
+  "status":"PROPOSED",
+  "profiles":[
+    {"profile_id":"P0_SINGLE_DEVICE","name":"Single-device portable lab","network_required":false,"cloud_enabled_by_default":false,"device_actuation_default":"DENY","target":"Existing laptop or workstation"},
+    {"profile_id":"P1_PERSONAL_LAN","name":"Personal LAN lab","network_required":true,"cloud_enabled_by_default":false,"device_actuation_default":"DENY","target":"Workstation plus edge/instrument nodes"},
+    {"profile_id":"P2_DISTRIBUTED","name":"Distributed multi-node lab","network_required":true,"cloud_enabled_by_default":false,"device_actuation_default":"DENY","target":"Compute, storage, workstation and edge nodes"},
+    {"profile_id":"P3_HYBRID_CLOUD","name":"Hybrid cloud lab","network_required":true,"cloud_enabled_by_default":false,"device_actuation_default":"DENY","target":"Local control plus approved remote workers"},
+    {"profile_id":"P4_AIR_GAPPED","name":"Air-gapped restricted lab","network_required":false,"cloud_enabled_by_default":false,"device_actuation_default":"DENY","target":"Restricted offline deployment"}
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/engineering-fabric-participant.schema.json",
+  "title": "EKTA Engineering Fabric Participant",
+  "description": "Integration-boundary descriptor for an EKTA subsystem or external participant. It references subsystem-owned contracts and does not replace their manifests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "participant_id",
+    "name",
+    "kind",
+    "owner",
+    "lifecycle_status",
+    "implementation_status",
+    "authority",
+    "canonical_sources",
+    "provides",
+    "consumes",
+    "interfaces",
+    "dependencies",
+    "permissions",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "participant_id": {
+      "type": "string",
+      "pattern": "^EEF-[A-Z0-9][A-Z0-9._-]{1,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "kind": {
+      "enum": [
+        "subsystem",
+        "runtime",
+        "interface",
+        "data_store",
+        "toolchain",
+        "agent",
+        "external_system",
+        "delivery_target"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "lifecycle_status": {
+      "enum": [
+        "PROPOSED",
+        "REGISTERED",
+        "CONTRACTED",
+        "DEPRECATED",
+        "BLOCKED"
+      ]
+    },
+    "implementation_status": {
+      "enum": [
+        "NOT_IMPLEMENTED",
+        "PARTIAL",
+        "IMPLEMENTED",
+        "UNKNOWN"
+      ]
+    },
+    "authority": {
+      "enum": [
+        "CANONICAL",
+        "DERIVED",
+        "EXTERNAL",
+        "MIXED"
+      ]
+    },
+    "canonical_sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "provides": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "consumes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interface"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$"
+      }
+    },
+    "execution_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "metadata_only",
+          "read_only",
+          "in_process_trusted",
+          "subprocess_sandbox",
+          "container",
+          "remote_worker",
+          "manual_handoff"
+        ]
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceReference"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "description"],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "input_schema": {
+          "type": "string"
+        },
+        "output_schema": {
+          "type": "string"
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interface_id", "direction", "protocol", "version", "contract_ref"],
+      "properties": {
+        "interface_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$"
+        },
+        "direction": {
+          "enum": ["PROVIDED", "CONSUMED", "BIDIRECTIONAL"]
+        },
+        "protocol": {
+          "enum": ["HTTP", "CLI", "PYTHON", "FILE", "EVENT", "MCP", "MANUAL", "OTHER"]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+        },
+        "contract_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["participant_id", "requirement"],
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "pattern": "^EEF-[A-Z0-9][A-Z0-9._-]{1,63}$"
+        },
+        "requirement": {
+          "enum": ["REQUIRED", "OPTIONAL", "CONDITIONAL"]
+        },
+        "version_constraint": {
+          "type": "string"
+        }
+      }
+    },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "status"],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED", "INFORMATIONAL"]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

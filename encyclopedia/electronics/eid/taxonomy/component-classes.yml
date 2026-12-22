@@ -1,0 +1,83 @@
+schema_version: 1
+title: EKTA EID Component Class Taxonomy
+status: PROPOSED
+principles:
+  - Classes describe functional/device identity, not manufacturer or package.
+  - A physical item may have multiple roles; use multiple class links where justified.
+  - Unknown class is a valid disposition; do not force classification.
+  - This taxonomy is an EID sub-taxonomy and does not replace EKTA domains or territories.
+classes:
+  - {id: electronic-component, label: Electronic Component, parent_id: null, kind: root}
+  - {id: passive-component, label: Passive Component, parent_id: electronic-component, kind: family}
+  - {id: resistor, label: Resistor, parent_id: passive-component, kind: class}
+  - {id: capacitor, label: Capacitor, parent_id: passive-component, kind: class}
+  - {id: inductor, label: Inductor, parent_id: passive-component, kind: class}
+  - {id: transformer, label: Transformer, parent_id: passive-component, kind: class}
+  - {id: resonator-crystal, label: Crystal / Resonator, parent_id: passive-component, kind: class}
+  - {id: fuse-protection, label: Fuse / Circuit Protection Element, parent_id: passive-component, kind: class}
+  - {id: thermistor-varistor, label: Thermistor / Varistor, parent_id: passive-component, kind: class}
+  - {id: semiconductor-device, label: Semiconductor Device, parent_id: electronic-component, kind: family}
+  - {id: discrete-semiconductor, label: Discrete Semiconductor, parent_id: semiconductor-device, kind: family}
+  - {id: diode, label: Diode, parent_id: discrete-semiconductor, kind: class}
+  - {id: rectifier-diode, label: Rectifier Diode, parent_id: diode, kind: subtype}
+  - {id: schottky-diode, label: Schottky Diode, parent_id: diode, kind: subtype}
+  - {id: zener-diode, label: Zener Diode, parent_id: diode, kind: subtype}
+  - {id: tvs-diode, label: TVS Diode, parent_id: diode, kind: subtype}
+  - {id: led, label: Light-Emitting Diode, parent_id: diode, kind: subtype}
+  - {id: photodiode, label: Photodiode, parent_id: diode, kind: subtype}
+  - {id: transistor, label: Transistor, parent_id: discrete-semiconductor, kind: family}
+  - {id: bjt, label: Bipolar Junction Transistor, parent_id: transistor, kind: class}
+  - {id: jfet, label: Junction FET, parent_id: transistor, kind: class}
+  - {id: mosfet, label: MOSFET, parent_id: transistor, kind: class}
+  - {id: igbt, label: Insulated-Gate Bipolar Transistor, parent_id: transistor, kind: class}
+  - {id: gan-hemt, label: GaN HEMT, parent_id: transistor, kind: class}
+  - {id: sic-power-device, label: SiC Power Semiconductor, parent_id: discrete-semiconductor, kind: family}
+  - {id: thyristor-family, label: Thyristor Family, parent_id: discrete-semiconductor, kind: family}
+  - {id: scr, label: SCR, parent_id: thyristor-family, kind: class}
+  - {id: triac, label: TRIAC, parent_id: thyristor-family, kind: class}
+  - {id: integrated-circuit, label: Integrated Circuit, parent_id: semiconductor-device, kind: family}
+  - {id: analog-ic, label: Analog IC, parent_id: integrated-circuit, kind: family}
+  - {id: operational-amplifier, label: Operational Amplifier, parent_id: analog-ic, kind: class}
+  - {id: comparator, label: Comparator, parent_id: analog-ic, kind: class}
+  - {id: voltage-regulator-ic, label: Voltage Regulator IC, parent_id: analog-ic, kind: class}
+  - {id: power-management-ic, label: Power Management IC, parent_id: analog-ic, kind: class}
+  - {id: gate-driver-ic, label: Gate Driver IC, parent_id: analog-ic, kind: class}
+  - {id: adc-ic, label: ADC, parent_id: analog-ic, kind: class}
+  - {id: dac-ic, label: DAC, parent_id: analog-ic, kind: class}
+  - {id: digital-ic, label: Digital IC, parent_id: integrated-circuit, kind: family}
+  - {id: logic-ic, label: Logic IC, parent_id: digital-ic, kind: class}
+  - {id: memory-ic, label: Memory IC, parent_id: digital-ic, kind: class}
+  - {id: microcontroller, label: Microcontroller, parent_id: digital-ic, kind: class}
+  - {id: microprocessor-soc, label: Microprocessor / SoC, parent_id: digital-ic, kind: class}
+  - {id: fpga-cpld, label: FPGA / CPLD, parent_id: digital-ic, kind: class}
+  - {id: clock-timing-ic, label: Clock / Timing IC, parent_id: digital-ic, kind: class}
+  - {id: mixed-signal-ic, label: Mixed-Signal IC, parent_id: integrated-circuit, kind: family}
+  - {id: rf-microwave-ic, label: RF / Microwave IC, parent_id: integrated-circuit, kind: family}
+  - {id: optoelectronic-component, label: Optoelectronic Component, parent_id: electronic-component, kind: family}
+  - {id: optocoupler, label: Optocoupler / Optoisolator, parent_id: optoelectronic-component, kind: class}
+  - {id: display-device, label: Display Device, parent_id: optoelectronic-component, kind: class}
+  - {id: laser-diode, label: Laser Diode, parent_id: optoelectronic-component, kind: class}
+  - {id: sensor-transducer, label: Sensor / Transducer, parent_id: electronic-component, kind: family}
+  - {id: temperature-sensor, label: Temperature Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: pressure-sensor, label: Pressure Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: motion-sensor, label: Motion Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: magnetic-sensor, label: Magnetic Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: optical-sensor, label: Optical Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: current-voltage-sensor, label: Current / Voltage Sensor, parent_id: sensor-transducer, kind: class}
+  - {id: electromechanical-component, label: Electromechanical Component, parent_id: electronic-component, kind: family}
+  - {id: relay, label: Relay, parent_id: electromechanical-component, kind: class}
+  - {id: switch, label: Switch, parent_id: electromechanical-component, kind: class}
+  - {id: connector, label: Connector, parent_id: electromechanical-component, kind: class}
+  - {id: motor, label: Motor, parent_id: electromechanical-component, kind: class}
+  - {id: solenoid, label: Solenoid, parent_id: electromechanical-component, kind: class}
+  - {id: speaker-microphone, label: Speaker / Microphone, parent_id: electromechanical-component, kind: class}
+  - {id: fan, label: Fan, parent_id: electromechanical-component, kind: class}
+  - {id: module-assembly, label: Module / Assembly, parent_id: electronic-component, kind: family}
+  - {id: power-converter-module, label: Power Converter Module, parent_id: module-assembly, kind: class}
+  - {id: inverter-module, label: Inverter Module, parent_id: module-assembly, kind: class}
+  - {id: battery-management-module, label: Battery Management Module, parent_id: module-assembly, kind: class}
+  - {id: wireless-module, label: Wireless / Radio Module, parent_id: module-assembly, kind: class}
+  - {id: sensor-module, label: Sensor Module, parent_id: module-assembly, kind: class}
+  - {id: display-module, label: Display Module, parent_id: module-assembly, kind: class}
+  - {id: development-board, label: Development Board, parent_id: module-assembly, kind: class}
+  - {id: pcb-assembly, label: PCB Assembly, parent_id: module-assembly, kind: class}

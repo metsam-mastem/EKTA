@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "presets": [
+    {
+      "id": "executive-minimal",
+      "label": "Executive Minimal",
+      "tokens": {
+        "color.canvas": "#F7F8FA",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#17191C",
+        "color.text.muted": "#59616B",
+        "color.status.success": "#16794A",
+        "color.status.warning": "#9A5B00",
+        "color.status.danger": "#B42318",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Inter, sans-serif",
+        "density": "spacious",
+        "radius": "10px",
+        "motion": "low",
+        "layout": "single-column-grid"
+      },
+      "copy_tone": "precise, calm, executive"
+    },
+    {
+      "id": "swiss-editorial",
+      "label": "Swiss / Editorial",
+      "tokens": {
+        "color.canvas": "#FAFAF8",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#111111",
+        "color.text.muted": "#565656",
+        "color.status.success": "#176B45",
+        "color.status.warning": "#8A5200",
+        "color.status.danger": "#B42318",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Helvetica Neue, sans-serif",
+        "density": "spacious",
+        "radius": "2px",
+        "motion": "low",
+        "layout": "strict-grid"
+      },
+      "copy_tone": "structured, articulate, editorial"
+    },
+    {
+      "id": "modern-product",
+      "label": "Modern Product / SaaS",
+      "tokens": {
+        "color.canvas": "#F5F7FB",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#151A23",
+        "color.text.muted": "#5B6472",
+        "color.status.success": "#16794A",
+        "color.status.warning": "#925B00",
+        "color.status.danger": "#B42318",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Inter, sans-serif",
+        "density": "comfortable",
+        "radius": "12px",
+        "motion": "medium",
+        "layout": "responsive-app-shell"
+      },
+      "copy_tone": "direct, helpful, product-led"
+    },
+    {
+      "id": "data-command",
+      "label": "Data / Command Center",
+      "tokens": {
+        "color.canvas": "#111820",
+        "color.surface": "#1B2631",
+        "color.text.primary": "#F5F7FA",
+        "color.text.muted": "#B6C0CA",
+        "color.status.success": "#65D6A4",
+        "color.status.warning": "#FFC46B",
+        "color.status.danger": "#FF7777",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Inter, sans-serif",
+        "density": "compact",
+        "radius": "6px",
+        "motion": "low",
+        "layout": "dense-analytics-grid"
+      },
+      "copy_tone": "signal-first, factual, concise"
+    },
+    {
+      "id": "technical-industrial",
+      "label": "Technical / Industrial",
+      "tokens": {
+        "color.canvas": "#F1F3F4",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#171B1F",
+        "color.text.muted": "#4D5963",
+        "color.status.success": "#176B45",
+        "color.status.warning": "#8A5200",
+        "color.status.danger": "#B42318",
+        "type.body": "IBM Plex Sans, sans-serif",
+        "type.display": "IBM Plex Sans, sans-serif",
+        "density": "compact",
+        "radius": "4px",
+        "motion": "low",
+        "layout": "specification-grid"
+      },
+      "copy_tone": "exact, traceable, engineering-led"
+    },
+    {
+      "id": "creative-portfolio",
+      "label": "Creative / Portfolio",
+      "tokens": {
+        "color.canvas": "#FBF8F3",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#211E1B",
+        "color.text.muted": "#625A53",
+        "color.status.success": "#176B45",
+        "color.status.warning": "#8A5200",
+        "color.status.danger": "#B42318",
+        "type.body": "DM Sans, sans-serif",
+        "type.display": "Space Grotesk, sans-serif",
+        "density": "spacious",
+        "radius": "16px",
+        "motion": "medium",
+        "layout": "editorial-masonry"
+      },
+      "copy_tone": "expressive, visual, confident"
+    },
+    {
+      "id": "ai-native",
+      "label": "AI-native / Agentic",
+      "tokens": {
+        "color.canvas": "#10151C",
+        "color.surface": "#1A222D",
+        "color.text.primary": "#F4F7FA",
+        "color.text.muted": "#B8C2CE",
+        "color.status.success": "#6BD6A5",
+        "color.status.warning": "#FFD07A",
+        "color.status.danger": "#FF8585",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Inter, sans-serif",
+        "density": "comfortable",
+        "radius": "10px",
+        "motion": "low",
+        "layout": "conversation-workspace"
+      },
+      "copy_tone": "transparent, calm, provenance-aware"
+    },
+    {
+      "id": "adaptive-persona",
+      "label": "Adaptive Persona",
+      "tokens": {
+        "color.canvas": "#F6F6F5",
+        "color.surface": "#FFFFFF",
+        "color.text.primary": "#171717",
+        "color.text.muted": "#5E6267",
+        "color.status.success": "#176B45",
+        "color.status.warning": "#8A5200",
+        "color.status.danger": "#B42318",
+        "type.body": "Inter, sans-serif",
+        "type.display": "Inter, sans-serif",
+        "density": "comfortable",
+        "radius": "10px",
+        "motion": "low",
+        "layout": "context-responsive"
+      },
+      "copy_tone": "context-aware, identity-consistent"
+    }
+  ]
+}

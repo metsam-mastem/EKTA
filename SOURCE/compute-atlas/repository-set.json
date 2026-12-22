@@ -1,0 +1,1320 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Allowlisted public GitHub source candidates; inventory is not license or security approval.",
+  "limits": {
+    "max_repositories_per_run": 20,
+    "default_repositories_per_run": 10,
+    "default_total_mb": 2048,
+    "default_per_repo_mb": 500,
+    "parallel_downloads": 1
+  },
+  "profiles": {
+    "core": [
+      "blender",
+      "ffmpeg",
+      "freecad",
+      "godot",
+      "gstreamer",
+      "kicad-source-mirror",
+      "llama.cpp",
+      "onnxruntime",
+      "opencv",
+      "opentimelineio",
+      "openusd",
+      "pytorch"
+    ],
+    "creative": [
+      "ardour",
+      "audacity",
+      "blender",
+      "carla",
+      "comfyui",
+      "diffusers",
+      "embree",
+      "faust",
+      "ffmpeg",
+      "gimp",
+      "godot",
+      "gstreamer",
+      "imagemagick",
+      "kdenlive",
+      "krita",
+      "librosa",
+      "libvips",
+      "luxcorerender",
+      "mlt",
+      "natron",
+      "olive",
+      "opencolorio",
+      "openexr",
+      "openimageio",
+      "opentimelineio",
+      "opentoonz",
+      "pbrt-v4",
+      "shotcut",
+      "supercollider",
+      "synfig",
+      "whisper.cpp"
+    ],
+    "engineering": [
+      "alicevision",
+      "arrow",
+      "box2d",
+      "bullet3",
+      "cadquery",
+      "chrono",
+      "fenicsx",
+      "freecad",
+      "freerouting",
+      "gmsh",
+      "horizon-eda",
+      "jax",
+      "kicad-source-mirror",
+      "librepcb",
+      "meshroom",
+      "mujoco",
+      "nextpnr",
+      "ngspice",
+      "numpy",
+      "open3d",
+      "opencascade",
+      "openfoam",
+      "openmdao",
+      "openroad",
+      "openroad-flow",
+      "openscad",
+      "paraview",
+      "petsc",
+      "polars",
+      "scipy",
+      "sofa",
+      "solvespace",
+      "sympy",
+      "verilator",
+      "yosys"
+    ],
+    "ai": [
+      "aider",
+      "autogen",
+      "comfyui",
+      "crewai",
+      "diffusers",
+      "duckdb",
+      "dvc",
+      "executorch",
+      "faster-whisper",
+      "haystack",
+      "huggingface-hub",
+      "instant-ngp",
+      "invokeai",
+      "kokoro",
+      "langchain",
+      "langgraph",
+      "litellm",
+      "llama-index",
+      "llama.cpp",
+      "ltx-video",
+      "mcp-python-sdk",
+      "mcp-servers",
+      "milvus",
+      "n8n",
+      "ollama",
+      "onnxruntime",
+      "open-sora",
+      "openhands",
+      "oras",
+      "paddleocr",
+      "piper",
+      "pydantic-ai",
+      "pytorch",
+      "qdrant",
+      "semantic-kernel",
+      "sentence-transformers",
+      "stable-diffusion-webui",
+      "tesseract",
+      "transformers",
+      "tripo-sr",
+      "vllm",
+      "wan",
+      "whisper",
+      "whisper.cpp"
+    ],
+    "simulation": [
+      "box2d",
+      "bullet3",
+      "chrono",
+      "fenicsx",
+      "gmsh",
+      "mujoco",
+      "open3d",
+      "openfoam",
+      "openmdao",
+      "paraview",
+      "petsc",
+      "sofa"
+    ],
+    "hardware": [
+      "buildroot",
+      "freerouting",
+      "horizon-eda",
+      "kicad-source-mirror",
+      "librepcb",
+      "nextpnr",
+      "ngspice",
+      "openroad",
+      "openroad-flow",
+      "verilator",
+      "yocto-poky",
+      "yosys"
+    ],
+    "all": [
+      "aider",
+      "alicevision",
+      "ardour",
+      "arrow",
+      "audacity",
+      "autogen",
+      "blender",
+      "box2d",
+      "buildroot",
+      "bullet3",
+      "cadquery",
+      "carla",
+      "chrono",
+      "comfyui",
+      "crewai",
+      "diffusers",
+      "duckdb",
+      "dvc",
+      "embree",
+      "executorch",
+      "faster-whisper",
+      "faust",
+      "fenicsx",
+      "ffmpeg",
+      "freecad",
+      "freerouting",
+      "gimp",
+      "gmsh",
+      "godot",
+      "gstreamer",
+      "haystack",
+      "horizon-eda",
+      "huggingface-hub",
+      "imagemagick",
+      "instant-ngp",
+      "invokeai",
+      "jax",
+      "kdenlive",
+      "kicad-source-mirror",
+      "kokoro",
+      "krita",
+      "langchain",
+      "langgraph",
+      "librepcb",
+      "librosa",
+      "libvips",
+      "litellm",
+      "llama-index",
+      "llama.cpp",
+      "ltx-video",
+      "luxcorerender",
+      "mcp-python-sdk",
+      "mcp-servers",
+      "meshroom",
+      "milvus",
+      "mlt",
+      "mujoco",
+      "n8n",
+      "natron",
+      "nextpnr",
+      "ngspice",
+      "numpy",
+      "olive",
+      "ollama",
+      "onnxruntime",
+      "open-sora",
+      "open3d",
+      "opencascade",
+      "opencolorio",
+      "opencv",
+      "openexr",
+      "openfoam",
+      "openhands",
+      "openimageio",
+      "openmdao",
+      "openroad",
+      "openroad-flow",
+      "openscad",
+      "opentimelineio",
+      "opentoonz",
+      "openusd",
+      "oras",
+      "paddleocr",
+      "paraview",
+      "pbrt-v4",
+      "petsc",
+      "piper",
+      "polars",
+      "pydantic-ai",
+      "pytorch",
+      "qdrant",
+      "scipy",
+      "semantic-kernel",
+      "sentence-transformers",
+      "shotcut",
+      "sofa",
+      "solvespace",
+      "stable-diffusion-webui",
+      "supercollider",
+      "sympy",
+      "synfig",
+      "tesseract",
+      "transformers",
+      "tripo-sr",
+      "verilator",
+      "vllm",
+      "wan",
+      "whisper",
+      "whisper.cpp",
+      "yocto-poky",
+      "yosys"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "opencolorio",
+      "repo": "AcademySoftwareFoundation/OpenColorIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openexr",
+      "repo": "AcademySoftwareFoundation/openexr",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openimageio",
+      "repo": "AcademySoftwareFoundation/OpenImageIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "opentimelineio",
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "aider",
+      "repo": "Aider-AI/aider",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "alicevision",
+      "repo": "alicevision/AliceVision",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "meshroom",
+      "repo": "alicevision/Meshroom",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openhands",
+      "repo": "All-Hands-AI/OpenHands",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "arrow",
+      "repo": "apache/arrow",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "ardour",
+      "repo": "Ardour/ardour",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "audacity",
+      "repo": "audacity/audacity",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "stable-diffusion-webui",
+      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "litellm",
+      "repo": "BerriAI/litellm",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "buildroot",
+      "repo": "buildroot/buildroot",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "bullet3",
+      "repo": "bulletphysics/bullet3",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "cadquery",
+      "repo": "CadQuery/cadquery",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "comfyui",
+      "repo": "Comfy-Org/ComfyUI",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "crewai",
+      "repo": "crewAIInc/crewAI",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "haystack",
+      "repo": "deepset-ai/haystack",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "duckdb",
+      "repo": "duckdb/duckdb",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "box2d",
+      "repo": "erincatto/box2d",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "carla",
+      "repo": "falkTX/Carla",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "fenicsx",
+      "repo": "FEniCS/dolfinx",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "freecad",
+      "repo": "FreeCAD/FreeCAD",
+      "profiles": [
+        "core",
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "freerouting",
+      "repo": "freerouting/freerouting",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "gimp",
+      "repo": "GNOME/gimp",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "godot",
+      "repo": "godotengine/godot",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mujoco",
+      "repo": "google-deepmind/mujoco",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "faust",
+      "repo": "grame-cncm/faust",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "gstreamer",
+      "repo": "GStreamer/gstreamer",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "kokoro",
+      "repo": "hexgrad/kokoro",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "horizon-eda",
+      "repo": "horizon-eda/horizon",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "open-sora",
+      "repo": "hpcaitech/Open-Sora",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "diffusers",
+      "repo": "huggingface/diffusers",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "huggingface-hub",
+      "repo": "huggingface/huggingface_hub",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "transformers",
+      "repo": "huggingface/transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "imagemagick",
+      "repo": "ImageMagick/ImageMagick",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "invokeai",
+      "repo": "invoke-ai/InvokeAI",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "open3d",
+      "repo": "isl-org/Open3D",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "dvc",
+      "repo": "iterative/dvc",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "jax",
+      "repo": "jax-ml/jax",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "kdenlive",
+      "repo": "KDE/kdenlive",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "krita",
+      "repo": "KDE/krita",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "kicad-source-mirror",
+      "repo": "KiCad/kicad-source-mirror",
+      "profiles": [
+        "core",
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "paraview",
+      "repo": "Kitware/ParaView",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "langchain",
+      "repo": "langchain-ai/langchain",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "langgraph",
+      "repo": "langchain-ai/langgraph",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "librepcb",
+      "repo": "LibrePCB/LibrePCB",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "librosa",
+      "repo": "librosa/librosa",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "libvips",
+      "repo": "libvips/libvips",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "ltx-video",
+      "repo": "Lightricks/LTX-Video",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "gmsh",
+      "repo": "live-clones/gmsh",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "luxcorerender",
+      "repo": "LuxCoreRender/LuxCore",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "autogen",
+      "repo": "microsoft/autogen",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "semantic-kernel",
+      "repo": "microsoft/semantic-kernel",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "milvus",
+      "repo": "milvus-io/milvus",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mlt",
+      "repo": "mltframework/mlt",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "shotcut",
+      "repo": "mltframework/shotcut",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "pbrt-v4",
+      "repo": "mmp/pbrt-v4",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "repo": "modelcontextprotocol/python-sdk",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mcp-servers",
+      "repo": "modelcontextprotocol/servers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "n8n",
+      "repo": "n8n-io/n8n",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "natron",
+      "repo": "NatronGitHub/Natron",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "ngspice",
+      "repo": "ngspice/ngspice",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "numpy",
+      "repo": "numpy/numpy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "instant-ngp",
+      "repo": "NVlabs/instant-ngp",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "olive",
+      "repo": "olive-editor/olive",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "ollama",
+      "repo": "ollama/ollama",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "opencascade",
+      "repo": "Open-Cascade-SAS/OCCT",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "whisper",
+      "repo": "openai/whisper",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "opencv",
+      "repo": "opencv/opencv",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openfoam",
+      "repo": "OpenFOAM/OpenFOAM-dev",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openmdao",
+      "repo": "OpenMDAO/OpenMDAO",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openscad",
+      "repo": "openscad/openscad",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "opentoonz",
+      "repo": "opentoonz/opentoonz",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "oras",
+      "repo": "oras-project/oras",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "paddleocr",
+      "repo": "PaddlePaddle/PaddleOCR",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "petsc",
+      "repo": "petsc/petsc",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openusd",
+      "repo": "PixarAnimationStudios/OpenUSD",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "polars",
+      "repo": "pola-rs/polars",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "chrono",
+      "repo": "projectchrono/chrono",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "pydantic-ai",
+      "repo": "pydantic/pydantic-ai",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "executorch",
+      "repo": "pytorch/executorch",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "pytorch",
+      "repo": "pytorch/pytorch",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "qdrant",
+      "repo": "qdrant/qdrant",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "embree",
+      "repo": "RenderKit/embree",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "piper",
+      "repo": "rhasspy/piper",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "llama-index",
+      "repo": "run-llama/llama_index",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "scipy",
+      "repo": "scipy/scipy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "sofa",
+      "repo": "sofa-framework/sofa",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "solvespace",
+      "repo": "solvespace/solvespace",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "supercollider",
+      "repo": "supercollider/supercollider",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "sympy",
+      "repo": "sympy/sympy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "synfig",
+      "repo": "synfig/synfig",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "faster-whisper",
+      "repo": "SYSTRAN/faster-whisper",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "tesseract",
+      "repo": "tesseract-ocr/tesseract",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openroad",
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openroad-flow",
+      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "sentence-transformers",
+      "repo": "UKPLab/sentence-transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "tripo-sr",
+      "repo": "VAST-AI-Research/TripoSR",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "verilator",
+      "repo": "verilator/verilator",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "vllm",
+      "repo": "vllm-project/vllm",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "wan",
+      "repo": "Wan-Video/Wan2.1",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "nextpnr",
+      "repo": "YosysHQ/nextpnr",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "yosys",
+      "repo": "YosysHQ/yosys",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    }
+  ]
+}

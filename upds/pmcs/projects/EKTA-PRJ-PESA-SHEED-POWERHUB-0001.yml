@@ -1,0 +1,154 @@
+schema_version: "0.1.0"
+project_id: EKTA-PRJ-PESA-SHEED-POWERHUB-0001
+title: SHEED PowerHub — Modular AC/DC Workshop Power Distribution
+lifecycle_state: PROPOSED
+priority: P1
+owner: project-owner
+approval_authority: "Project owner for scope and budget; qualified electrician for AC design, protection, installation and commissioning"
+objective: Establish a safe, modular, evidence-gated AC/DC power distribution design baseline without authorizing mains installation, procurement or energization.
+scope:
+  included:
+    - Site and AC/DC load inventory
+    - Functional AC/DC architecture
+    - Qualified electrical design boundary and protection coordination
+    - Low-voltage branch architecture
+    - Budgetary BOM and source register
+    - Verification and acceptance planning
+  excluded:
+    - DIY mains wiring or live electrical work
+    - Construction-ready single-line or wiring drawings
+    - Procurement or hardware assembly
+    - Energization, commissioning or certification
+    - Remote switching or software-controlled safety functions
+baseline:
+  revision: null
+  status: NOT_BASELINED
+  approval_evidence: null
+work_packages:
+  - id: WP-PH-001
+    title: Verify site topology and AC/DC load schedules
+    status: BLOCKED
+    dependencies: []
+    acceptance_criteria:
+      - Exact device nameplates and measured operating loads are recorded
+      - AC and DC loads are separated and simultaneous-use assumptions are reviewed
+      - Existing building circuits and site constraints are documented by an authorized survey
+  - id: WP-PH-002
+    title: Complete qualified AC topology and protection design
+    status: BLOCKED
+    dependencies: [WP-PH-001]
+    acceptance_criteria:
+      - Qualified electrician reviews the actual supply topology
+      - Applicable protection coordination and conductor schedules are documented
+      - Professional single-line design and commissioning boundary are recorded
+  - id: WP-PH-003
+    title: Complete DC rail and branch engineering
+    status: BLOCKED
+    dependencies: [WP-PH-001]
+    acceptance_criteria:
+      - Each DC load has verified voltage, continuous and peak current, polarity and connector data
+      - Conductors, connectors and branch protection are coordinated
+      - Isolation, thermal and fault behavior are reviewed
+  - id: WP-PH-004
+    title: Finalize procurement BOM and supplier quotations
+    status: BACKLOG
+    dependencies: [WP-PH-002, WP-PH-003]
+    acceptance_criteria:
+      - Exact part numbers and current manufacturer documentation are recorded
+      - Supplier prices, availability, warranty and delivery are rechecked
+      - No item is marked procurement-ready before design gates pass
+  - id: WP-PH-005
+    title: Verify isolated low-voltage prototype
+    status: BLOCKED
+    dependencies: [WP-PH-003]
+    acceptance_criteria:
+      - Approved low-voltage test plan and current-limited setup are documented
+      - Regulation, branch protection, voltage drop and thermal tests are recorded
+      - Raw measurements and exact hardware revision are preserved
+  - id: WP-PH-006
+    title: Complete professional installation and acceptance
+    status: BLOCKED
+    dependencies: [WP-PH-002, WP-PH-004, WP-PH-005]
+    acceptance_criteria:
+      - Qualified electrician completes applicable inspection and commissioning
+      - As-built diagrams, circuit schedule and test evidence are recorded
+      - Operational handover and maintenance plan are approved
+milestones: []
+acceptance_gates:
+  - id: G-PH-IDENTITY
+    dimension: IDENTITY
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-BASELINE
+    dimension: BASELINE
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-SCOPE
+    dimension: SCOPE
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-OWNERSHIP
+    dimension: OWNERSHIP
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-DEPENDENCIES
+    dimension: DEPENDENCIES
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-DELIVERY
+    dimension: DELIVERY
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-QUALITY
+    dimension: QUALITY
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-RISK
+    dimension: RISK
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-GOVERNANCE
+    dimension: GOVERNANCE
+    required: true
+    status: NOT RUN
+    evidence: []
+  - id: G-PH-CONFIGURATION
+    dimension: CONFIGURATION
+    required: true
+    status: NOT RUN
+    evidence: []
+risks:
+  - id: R-PH-001
+    description: Actual building circuit topology and site constraints are not verified.
+    owner: repository-owner
+    status: OPEN
+    treatment: Require site survey and qualified electrician review before AC design approval.
+  - id: R-PH-002
+    description: The 1260 W AC inventory is provisional and no verified DC load schedule exists.
+    owner: repository-owner
+    status: OPEN
+    treatment: Record nameplate and measured loads separately before supply sizing.
+  - id: R-PH-003
+    description: Mains protection, earthing and French installation compliance are not designed or approved.
+    owner: qualified-electrician
+    status: OPEN
+    treatment: Keep all mains design, installation and commissioning under qualified professional ownership.
+  - id: R-PH-004
+    description: BOM ranges are budgetary and may omit supplier, installation and compliance costs.
+    owner: repository-owner
+    status: OPEN
+    treatment: Recheck exact part numbers, quotations, VAT, availability and professional labor after design gates.
+  - id: R-PH-005
+    description: UPS critical loads and runtime requirements are not defined.
+    owner: repository-owner
+    status: OPEN
+    treatment: Select UPS only after measuring the named critical-load group and runtime target.
+review_date: "2026-12-15"

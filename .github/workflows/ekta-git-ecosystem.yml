@@ -1,0 +1,59 @@
+name: EKTA Git Ecosystem Tooling
+on:
+  pull_request:
+    paths:
+      - "tools/git-ecosystem/**"
+      - "tests/git_ecosystem/**"
+      - "tools/git-remote/**"
+      - "tests/git_remote/**"
+      - "docs/GIT_REMOTE_CONNECTIVITY.md"
+      - "docs/EKTA_GIT_ECOSYSTEM/**"
+      - ".github/workflows/ekta-git-ecosystem.yml"
+  push:
+    branches:
+      - main
+      - "feat/git-ecosystem-repository-control-v0.1"
+      - "feat/git-remote-connectivity-v0.1"
+    paths:
+      - "tools/git-ecosystem/**"
+      - "tests/git_ecosystem/**"
+      - "tools/git-remote/**"
+      - "tests/git_remote/**"
+      - "docs/GIT_REMOTE_CONNECTIVITY.md"
+      - "docs/EKTA_GIT_ECOSYSTEM/**"
+      - ".github/workflows/ekta-git-ecosystem.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell syntax
+        run: |
+          bash -n tools/git-ecosystem/backup_repositories.sh
+          bash -n tools/git-ecosystem/verify_backup.sh
+      - name: Run repository lifecycle controller tests
+        run: python -m unittest discover -s tests/git_ecosystem -v
+      - name: Run Git remote connectivity tests
+        run: python -m unittest discover -s tests/git_remote -v
+      - name: Validate JSON Schema syntax
+        run: python -m json.tool docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_MANIFEST.schema.json >/dev/null
+      - name: Validate YAML files
+        run: |
+          python - <<'PY'
+          import importlib.util
+          import pathlib
+          import sys
+          if importlib.util.find_spec("yaml") is None:
+              print("PyYAML unavailable; YAML syntax validation skipped.")
+              sys.exit(0)
+          import yaml
+          for path in [
+              pathlib.Path("docs/EKTA_GIT_ECOSYSTEM/REGISTRY.yml"),
+              pathlib.Path("docs/EKTA_GIT_ECOSYSTEM/REPOSITORY_INVENTORY.yml"),
+          ]:
+              with path.open(encoding="utf-8") as stream:
+                  yaml.safe_load(stream)
+              print(f"VALID: {path}")
+          PY

@@ -1,0 +1,20 @@
+{
+  "name": "ekta-repository-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EKTA offline-first repository PWA and Android shell",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "android:prepare": "npm run prepare:web && cap add android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  },
+  "type": "module"
+}

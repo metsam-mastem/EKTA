@@ -1,0 +1,112 @@
+name: EKTA curated acquisition to Dropbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: Curated source profile
+        required: true
+        default: core
+        options: [core, creative, engineering, ai, simulation, hardware, large, all]
+      max_repos:
+        type: choice
+        description: Maximum repositories in this batch
+        required: true
+        default: "5"
+        options: ["5", "10", "15", "20"]
+      start_index:
+        type: choice
+        description: Zero-based batch offset; use 0, 10, 20, 30, 40, 50 with max_repos=10 for all
+        required: true
+        default: "0"
+        options: ["0", "10", "20", "30", "40", "50"]
+      max_total_mb:
+        type: choice
+        description: Total source archive budget in MiB
+        required: true
+        default: "1024"
+        options: ["256", "512", "1024", "2048", "4096", "8192"]
+      max_repo_mb:
+        type: choice
+        description: Per-repository size cap in MiB
+        required: true
+        default: "300"
+        options: ["100", "200", "300", "500", "1024", "2048", "4096", "8192"]
+      dry_run:
+        type: boolean
+        description: Resolve metadata only; no source archive downloads
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-dropbox-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install archive compressor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd
+
+      - name: Validate registries and tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: |
+          python SOURCE/scripts/validate_compute_catalog.py
+          python -m unittest discover -s SOURCE/scripts/tests -v
+
+      - name: Acquire curated source snapshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args=(--registry SOURCE/compute-atlas/curated-repository-set.json --profile "${{ inputs.profile }}" --max-repos "${{ inputs.max_repos }}" --start-index "${{ inputs.start_index }}" --max-total-mb "${{ inputs.max_total_mb }}" --max-repo-mb "${{ inputs.max_repo_mb }}" --output SOURCE_ACQUISITION)
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then args+=(--dry-run); fi
+          python SOURCE/scripts/source_fetcher.py "${args[@]}"
+
+      - name: Build immutable archive
+        run: |
+          test -f SOURCE_ACQUISITION/manifest.json
+          tar -cf - SOURCE_ACQUISITION | zstd -19 -T0 -o "ekta-source-${{ github.run_id }}.tar.zst"
+          sha256sum "ekta-source-${{ github.run_id }}.tar.zst" > "ekta-source-${{ github.run_id }}.tar.zst.sha256"
+
+      - name: Upload archive to Dropbox and verify remote content hash
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          python SOURCE/scripts/dropbox_uploader.py \
+            --file "ekta-source-${{ github.run_id }}.tar.zst" \
+            --dropbox-path "/EKTA/source-acquisitions/${{ github.run_id }}/ekta-source-${{ github.run_id }}.tar.zst" \
+            --receipt "dropbox-upload-receipt.json"
+
+      - name: Preserve run evidence in Actions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-dropbox-acquisition-evidence-${{ github.run_id }}
+          path: |
+            SOURCE_ACQUISITION/manifest.json
+            SOURCE_ACQUISITION/LICENSE-REVIEW.md
+            ekta-source-${{ github.run_id }}.tar.zst.sha256
+            dropbox-upload-receipt.json
+          if-no-files-found: warn
+          retention-days: 30

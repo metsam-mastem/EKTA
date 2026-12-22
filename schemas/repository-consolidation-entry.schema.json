@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/repository-consolidation-entry.schema.json",
+  "title": "EKTA Repository Consolidation Entry",
+  "description": "A non-destructive, provenance-preserving inventory record for a source repository considered for migration into EKTA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "visibility", "default_branch", "audit_status"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "visibility": {"enum": ["public", "private", "internal", "unknown"]},
+    "size_kb": {"type": "integer", "minimum": 0},
+    "default_branch": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{7,64}$"},
+    "audit_status": {
+      "enum": [
+        "CANONICAL_TARGET",
+        "DISCOVERED",
+        "AUDIT_PENDING",
+        "AUDITED",
+        "CLASSIFIED",
+        "MIGRATION_APPROVED",
+        "MIGRATED",
+        "INTEGRATION_VALIDATED",
+        "BLOCKED",
+        "LICENSE_BLOCKED",
+        "DUPLICATE_REVIEW",
+        "DEFERRED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "license_status": {"enum": ["UNKNOWN", "REVIEW_PENDING", "COMPATIBLE", "INCOMPATIBLE", "NO_LICENSE_DECLARED", "NOT_APPLICABLE"]},
+    "module_id": {"type": "string"},
+    "migration_batch": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="t d">
+<title id="t">PowerBox P30 proposed top layout</title><desc id="d">Top-view block layout within 286 by 206 millimetre proposed tray envelope.</desc>
+<defs><style>.bg{fill:#101820}.outer{fill:#1a2934;stroke:#f4f6f7;stroke-width:4}.zone{fill:#273d4c;stroke:#f2b84b;stroke-width:3}.zone2{fill:#4a3035;stroke:#ff9da5;stroke-width:3}.txt{fill:#fff;font-family:Arial,sans-serif}.muted{fill:#b8c5cc;font-family:Arial,sans-serif}</style></defs>
+<rect class="bg" width="1200" height="850"/>
+<text class="txt" x="55" y="65" font-size="34" font-weight="bold">EKTA PowerBox P30 — Proposed Top Layout</text>
+<text class="muted" x="55" y="100" font-size="19">Tray envelope: 286 × 206 mm · conceptual blocks · verify actual tub and modules before fabrication</text>
+<rect class="outer" x="160" y="170" width="858" height="618" rx="24"/>
+<rect class="zone" x="184" y="194" width="330" height="330" rx="18"/>
+<circle cx="349" cy="359" r="95" fill="none" stroke="#f2b84b" stroke-width="8"/>
+<circle cx="349" cy="359" r="65" fill="none" stroke="#f2b84b" stroke-width="4"/>
+<text class="txt" x="282" y="480" font-size="23">A · Qi coil zone</text>
+<rect class="zone" x="664" y="194" width="330" height="330" rx="18"/>
+<text class="txt" x="738" y="330" font-size="25">B · Cable storage</text>
+<text class="muted" x="720" y="368" font-size="17">cables / adapters / tools</text>
+<rect class="zone2" x="184" y="560" width="810" height="204" rx="18"/>
+<text class="txt" x="460" y="630" font-size="27">C · Electronics bay</text>
+<text class="muted" x="350" y="675" font-size="18">PD converter · USB-A · metering · controller · branch protection</text>
+<rect x="260" y="710" width="650" height="40" rx="8" fill="#b72c35"/>
+<text class="txt" x="455" y="738" font-size="19">D · Front I/O panel (vertical wall, not tray floor)</text>
+<text class="muted" x="160" y="820" font-size="16">Coordinates referenced in MECHANICAL_DESIGN.fa.md. Drawing is not dimensionally scaled for cutting.</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "event_id": "50699570366-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T03:44:57+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50699570366-1",
+    "workflow_run_id": "50699570366",
+    "ref": "refs/heads/feat/resource-storage-release-pipeline-2026-12-21",
+    "commit_sha": "8638590881faa4aa39b98c154fcaa83eb97f1163",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "ci(source): validate resource registry snapshot and search",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50699570366"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

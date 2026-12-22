@@ -1,0 +1,14 @@
+flowchart TD
+  EKTA["EKTA repository"] --> GH["GitHub presentation and source tree"]
+  EKTA --> LOCAL["Local repository intelligence"]
+  LOCAL --> MANIFEST["Revision-bound manifest and hashes"]
+  LOCAL --> BUNDLES["Bounded text bundles"]
+  LOCAL --> MERMAID["Local Mermaid maps"]
+  BUNDLES --> GI["GitIngest"]
+  GH --> GD["GitDiagram"]
+  MERMAID --> GHMERMAID["GitHub Mermaid renderer"]
+  GI --> REVIEW["Evidence review"]
+  GD --> REVIEW
+  GHMERMAID --> REVIEW
+  MANIFEST --> REVIEW
+  REVIEW --> DOCS["Reviewed EKTA docs, tests and ADRs"]

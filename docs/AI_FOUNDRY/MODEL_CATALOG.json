@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "EKTA-AIF-MODEL-CATALOG",
+  "updated": "2026-12-16",
+  "policy": {
+    "default_state": "research_candidate",
+    "automatic_download": false,
+    "automatic_install": false,
+    "automatic_execution": false,
+    "require_immutable_revision": true,
+    "require_sha256": true,
+    "require_model_card_and_license_review": true,
+    "weights_in_public_git": false
+  },
+  "models": [
+    {
+      "model_id": "qwen3-4b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "tasks": [
+        "text-generation",
+        "reasoning",
+        "coding"
+      ],
+      "upstream": "https://huggingface.co/Qwen/Qwen3-4B",
+      "ollama": "https://ollama.com/library/qwen3",
+      "artifact_format": [
+        "safetensors",
+        "GGUF via separately verified conversion"
+      ],
+      "hardware_profile": "screen-by-local-probe",
+      "license": "verify-upstream-model-card-at-pinned-revision",
+      "state": "research_candidate",
+      "notes": "Confirm exact model card, context, quantization and license before use."
+    },
+    {
+      "model_id": "gemma-3-4b",
+      "family": "Gemma 3",
+      "provider": "Google",
+      "tasks": [
+        "text-generation",
+        "vision"
+      ],
+      "upstream": "https://huggingface.co/google/gemma-3-4b-it",
+      "ollama": "https://ollama.com/library/gemma3",
+      "artifact_format": [
+        "safetensors",
+        "runtime-specific quantized formats"
+      ],
+      "hardware_profile": "screen-by-local-probe",
+      "license": "Gemma terms; review exact revision",
+      "state": "research_candidate",
+      "notes": "Access and use subject to applicable Gemma terms."
+    },
+    {
+      "model_id": "deepseek-r1",
+      "family": "DeepSeek-R1",
+      "provider": "DeepSeek",
+      "tasks": [
+        "reasoning",
+        "math",
+        "coding"
+      ],
+      "upstream": "https://huggingface.co/deepseek-ai",
+      "ollama": "https://ollama.com/library/deepseek-r1",
+      "artifact_format": [
+        "safetensors",
+        "GGUF variants"
+      ],
+      "hardware_profile": "multiple distill sizes; choose after hardware inventory",
+      "license": "verify per checkpoint",
+      "state": "research_candidate",
+      "notes": "Distilled checkpoints have distinct sizes and potentially distinct notices."
+    },
+    {
+      "model_id": "whisper-large-v3-turbo",
+      "family": "Whisper",
+      "provider": "OpenAI",
+      "tasks": [
+        "speech-recognition",
+        "transcription",
+        "translation"
+      ],
+      "upstream": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "source_code": "https://github.com/ggml-org/whisper.cpp",
+      "hardware_profile": "CPU/GPU dependent; benchmark locally",
+      "license": "MIT for code; verify weights and dataset notices",
+      "state": "research_candidate",
+      "notes": "Use whisper.cpp for a native local inference route."
+    },
+    {
+      "model_id": "sdxl-base-1.0",
+      "family": "Stable Diffusion XL",
+      "provider": "Stability AI",
+      "tasks": [
+        "text-to-image",
+        "image-to-image"
+      ],
+      "upstream": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "source_code": "https://github.com/huggingface/diffusers",
+      "hardware_profile": "GPU strongly recommended; memory optimization required",
+      "license": "CreativeML Open RAIL++-M; review use restrictions",
+      "state": "research_candidate",
+      "notes": "Model components and VAE/encoders may be separate artifacts."
+    },
+    {
+      "model_id": "flux.1-schnell",
+      "family": "FLUX.1 Schnell",
+      "provider": "Black Forest Labs",
+      "tasks": [
+        "text-to-image"
+      ],
+      "upstream": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "hardware_profile": "GPU and memory dependent",
+      "license": "Apache-2.0 stated by upstream for Schnell; verify exact files",
+      "state": "research_candidate",
+      "notes": "Do not infer license of other FLUX variants from Schnell."
+    },
+    {
+      "model_id": "wan2.2",
+      "family": "Wan 2.2",
+      "provider": "Wan Video",
+      "tasks": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "upstream": "https://huggingface.co/Wan-AI",
+      "source_code": "https://github.com/Wan-Video/Wan2.2",
+      "hardware_profile": "variant-dependent; large GPU memory and storage",
+      "license": "verify each checkpoint and repository license",
+      "state": "research_candidate",
+      "notes": "Choose a specific variant after hardware profiling; no universal VRAM promise."
+    },
+    {
+      "model_id": "ltx-video",
+      "family": "LTX Video",
+      "provider": "Lightricks",
+      "tasks": [
+        "text-to-video",
+        "image-to-video",
+        "audio-video-workflows"
+      ],
+      "upstream": "https://huggingface.co/Lightricks",
+      "source_code": "https://github.com/Lightricks/LTX-Video",
+      "hardware_profile": "variant and resolution dependent",
+      "license": "verify model-specific terms",
+      "state": "research_candidate",
+      "notes": "Check current release family and inference recipes."
+    },
+    {
+      "model_id": "hunyuan-video",
+      "family": "HunyuanVideo",
+      "provider": "Tencent",
+      "tasks": [
+        "text-to-video"
+      ],
+      "upstream": "https://huggingface.co/tencent",
+      "source_code": "https://github.com/Tencent-Hunyuan",
+      "hardware_profile": "high-memory GPU class; exact variant dependent",
+      "license": "verify model-specific license and terms",
+      "state": "research_candidate",
+      "notes": "Large downloads; acquire only after storage and hardware check."
+    },
+    {
+      "model_id": "kokoro-tts",
+      "family": "Kokoro",
+      "provider": "Hexgrad",
+      "tasks": [
+        "text-to-speech"
+      ],
+      "upstream": "https://huggingface.co/hexgrad",
+      "source_code": "https://github.com/hexgrad/kokoro",
+      "hardware_profile": "CPU-capable deployment options; benchmark",
+      "license": "verify exact model and voice assets",
+      "state": "research_candidate",
+      "notes": "Voice/locale coverage must be tested for target languages."
+    },
+    {
+      "model_id": "musicgen",
+      "family": "MusicGen",
+      "provider": "Meta AudioCraft",
+      "tasks": [
+        "text-to-music",
+        "audio-generation"
+      ],
+      "upstream": "https://huggingface.co/facebook/musicgen-small",
+      "source_code": "https://github.com/facebookresearch/audiocraft",
+      "hardware_profile": "GPU preferred; model size dependent",
+      "license": "code and model terms differ; research-use restrictions may apply",
+      "state": "research_candidate",
+      "notes": "Do not treat code availability as commercial model-weight permission."
+    }
+  ],
+  "runtime_candidates": [
+    {
+      "id": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "role": "local LLM runtime"
+    },
+    {
+      "id": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "role": "CPU/GPU quantized inference"
+    },
+    {
+      "id": "comfyui",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "role": "node-based local image/video workflows"
+    },
+    {
+      "id": "diffusers",
+      "url": "https://github.com/huggingface/diffusers",
+      "role": "diffusion model library"
+    },
+    {
+      "id": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "role": "native offline speech recognition"
+    },
+    {
+      "id": "pytorch",
+      "url": "https://github.com/pytorch/pytorch",
+      "role": "tensor and model execution framework"
+    },
+    {
+      "id": "onnxruntime",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "role": "cross-platform inference runtime"
+    },
+    {
+      "id": "vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "role": "high-throughput model serving; GPU/server class"
+    }
+  ]
+}

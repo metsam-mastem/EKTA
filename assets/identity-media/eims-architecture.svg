@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">EKTA EIMS — Identity, Security and Media Architecture</title>
+<desc id="desc">An editable architecture diagram showing the EKTA identity registry, security and verification layers, and NFC, USB, optical, tape and research media families.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111d"/><stop offset=".55" stop-color="#101b2c"/><stop offset="1" stop-color="#090e18"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8f6a31"/><stop offset=".5" stop-color="#f2d18a"/><stop offset="1" stop-color="#8f6a31"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e5269"/><stop offset="1" stop-color="#102b48"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#692c39"/><stop offset="1" stop-color="#271b2a"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#24415a" stroke-width="1" opacity=".22"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+<path d="M0 125H1600M0 835H1600" stroke="url(#gold)" stroke-width="2" opacity=".75"/>
+<g fill="#f3d99e" font-family="Georgia,serif"><text x="800" y="68" text-anchor="middle" font-size="48" letter-spacing="8">EKTA</text><text x="800" y="108" text-anchor="middle" font-size="24">SOVEREIGN IDENTITY &amp; SECURE MEDIA SYSTEM</text></g>
+<g fill="#9cc8d7" font-family="Arial,sans-serif"><text x="800" y="155" text-anchor="middle" font-size="17">EIMS · Identity Registry · Cryptographic Proof · Offline Verification · Physical Media</text></g>
+<g stroke="#d6b46d" stroke-width="2" fill="none" opacity=".9"><path d="M800 180V215M800 370V410M800 580V620"/></g>
+<g>
+  <rect x="110" y="210" width="1380" height="150" rx="22" fill="#111e30" stroke="url(#gold)" stroke-width="2"/>
+  <text x="150" y="250" fill="#f0d18a" font-family="Arial,sans-serif" font-size="24" font-weight="bold">01 / IDENTITY REGISTRY</text>
+  <g font-family="Arial,sans-serif" font-size="18" fill="#e4edf4">
+    <rect x="150" y="275" width="245" height="58" rx="10" fill="#172b40" stroke="#547b93"/><text x="272" y="310" text-anchor="middle">UUID + EKTA-ID</text>
+    <rect x="425" y="275" width="245" height="58" rx="10" fill="#172b40" stroke="#547b93"/><text x="547" y="310" text-anchor="middle">Claims + Issuer</text>
+    <rect x="700" y="275" width="245" height="58" rx="10" fill="#172b40" stroke="#547b93"/><text x="822" y="310" text-anchor="middle">Manifest + Version</text>
+    <rect x="975" y="275" width="245" height="58" rx="10" fill="#172b40" stroke="#547b93"/><text x="1097" y="310" text-anchor="middle">Lifecycle + Events</text>
+    <rect x="1250" y="275" width="200" height="58" rx="10" fill="#172b40" stroke="#547b93"/><text x="1350" y="310" text-anchor="middle">Revocation</text>
+  </g>
+</g>
+<g>
+  <rect x="110" y="410" width="1380" height="165" rx="22" fill="#101d2c" stroke="#4db7ca" stroke-width="2"/>
+  <text x="150" y="450" fill="#78d8e6" font-family="Arial,sans-serif" font-size="24" font-weight="bold">02 / SECURITY &amp; VERIFICATION</text>
+  <g font-family="Arial,sans-serif" font-size="18" fill="#e4edf4">
+    <rect x="150" y="475" width="245" height="65" rx="10" fill="url(#cyan)" stroke="#42b6c8"/><text x="272" y="514" text-anchor="middle">SHA-256 Integrity</text>
+    <rect x="425" y="475" width="245" height="65" rx="10" fill="url(#cyan)" stroke="#42b6c8"/><text x="547" y="514" text-anchor="middle">Ed25519 Signature</text>
+    <rect x="700" y="475" width="245" height="65" rx="10" fill="url(#cyan)" stroke="#42b6c8"/><text x="822" y="514" text-anchor="middle">Secure Element / NFC</text>
+    <rect x="975" y="475" width="245" height="65" rx="10" fill="url(#cyan)" stroke="#42b6c8"/><text x="1097" y="514" text-anchor="middle">FIDO2 / Operator</text>
+    <rect x="1250" y="475" width="200" height="65" rx="10" fill="url(#cyan)" stroke="#42b6c8"/><text x="1350" y="514" text-anchor="middle">Offline Verify</text>
+  </g>
+</g>
+<g>
+  <rect x="110" y="620" width="1380" height="185" rx="22" fill="#171724" stroke="#c27c72" stroke-width="2"/>
+  <text x="150" y="660" fill="#f0a28e" font-family="Arial,sans-serif" font-size="24" font-weight="bold">03 / PHYSICAL &amp; DIGITAL MEDIA</text>
+  <g font-family="Arial,sans-serif" font-size="17" fill="#f1edf0">
+    <rect x="150" y="690" width="205" height="75" rx="12" fill="url(#red)" stroke="#d28c80"/><text x="252" y="720" text-anchor="middle">NFC / RFID</text><text x="252" y="745" text-anchor="middle" fill="#e8c3b9" font-size="14">Identity + tracking</text>
+    <rect x="375" y="690" width="205" height="75" rx="12" fill="url(#red)" stroke="#d28c80"/><text x="477" y="720" text-anchor="middle">USB Vault / SSD</text><text x="477" y="745" text-anchor="middle" fill="#e8c3b9" font-size="14">Portable offline</text>
+    <rect x="600" y="690" width="205" height="75" rx="12" fill="url(#red)" stroke="#d28c80"/><text x="702" y="720" text-anchor="middle">DVD / Blu-ray</text><text x="702" y="745" text-anchor="middle" fill="#e8c3b9" font-size="14">Optical archive</text>
+    <rect x="825" y="690" width="205" height="75" rx="12" fill="url(#red)" stroke="#d28c80"/><text x="927" y="720" text-anchor="middle">BDXL / M-DISC</text><text x="927" y="745" text-anchor="middle" fill="#e8c3b9" font-size="14">Cold storage</text>
+    <rect x="1050" y="690" width="205" height="75" rx="12" fill="url(#red)" stroke="#d28c80"/><text x="1152" y="720" text-anchor="middle">LTO Tape</text><text x="1152" y="745" text-anchor="middle" fill="#e8c3b9" font-size="14">Deep archive</text>
+    <rect x="1275" y="690" width="175" height="75" rx="12" fill="#25233a" stroke="#9e8bc5"/><text x="1362" y="720" text-anchor="middle">Holo / PUF</text><text x="1362" y="745" text-anchor="middle" fill="#c7b9df" font-size="14">Research track</text>
+  </g>
+</g>
+<g fill="#d4c08d" font-family="Arial,sans-serif" font-size="16"><text x="800" y="865" text-anchor="middle">ONE IDENTITY · MANY MEDIA · OFFLINE-FIRST · CRYPTOGRAPHICALLY VERIFIABLE</text></g>
+</svg>

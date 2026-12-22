@@ -1,0 +1,185 @@
+schema_version: "1.0"
+id: "EKTA-MEDIA-MODEL-ENGINE-REGISTRY-0001"
+updated: "2026-12-16"
+status: "RESEARCHED"
+policy:
+  default_execution: local
+  network_default: disabled
+  candidates_are_installed: false
+  candidates_are_validated: false
+  activation_requires:
+    - pinned_release_or_commit
+    - license_and_weight_terms_review
+    - sha256
+    - platform_and_runtime_matrix
+    - hardware_profile
+    - offline_test
+    - security_review
+    - acceptance_test
+  private_media_public_git: prohibited_by_default
+  cloud_upload: explicit_user_opt_in
+engines:
+  - id: ffmpeg
+    family: media_io_render
+    project: https://ffmpeg.org/
+    role: probe_transcode_filter_sequence_encode
+    status: implemented_bounded
+    license: build_dependent_lgpl_gpl
+    notes: "Existing MVP renderer supports sequential still/video silent rough cuts; inspect local build and codec licensing."
+  - id: blender
+    family: 3d_animation_vfx
+    project: https://www.blender.org/
+    role: model_rig_animate_simulate_composite_render
+    status: candidate
+    license: GPL-3.0-or-later
+    recommended_track: "Blender 5.2 LTS for production stability; confirm platform build before pinning."
+  - id: kdenlive
+    family: non_linear_editing
+    project: https://kdenlive.org/
+    role: multitrack_edit_titles_transitions_subtitles
+    status: candidate
+    license: GPL-3.0-or-later
+  - id: krita
+    family: digital_art_2d
+    project: https://krita.org/
+    role: illustration_painting_frame_animation
+    status: candidate
+    license: GPL-3.0-or-later
+  - id: opentoonz
+    family: 2d_animation
+    project: https://opentoonz.github.io/
+    role: xsheet_frame_animation_compositing
+    status: candidate
+    license: BSD-3-Clause
+    notes: "Verify exact distribution and bundled component notices."
+  - id: synfig
+    family: 2d_vector_animation
+    project: https://www.synfig.org/
+    role: cutout_vector_tweening
+    status: candidate
+    license: GPL-3.0-or-later
+  - id: natron
+    family: compositing
+    project: https://natrongithub.github.io/
+    role: node_compositing_keying_roto_tracking
+    status: candidate
+    license: GPL-2.0-or-later
+    notes: "Maintenance and platform support must be checked before production adoption."
+  - id: inkscape
+    family: vector_graphics
+    project: https://inkscape.org/
+    role: svg_design_titles_assets
+    status: candidate
+    license: GPL-2.0-or-later
+  - id: audacity
+    family: audio_editing
+    project: https://www.audacityteam.org/
+    role: cleanup_edit_record
+    status: candidate
+    license: GPL-3.0-or-later
+  - id: ardour
+    family: digital_audio_workstation
+    project: https://ardour.org/
+    role: multitrack_record_mix_master
+    status: candidate
+    license: GPL-2.0-or-later
+  - id: opentimelineio
+    family: timeline_interchange
+    project: https://opentimeline.io/
+    role: editorial_timeline_exchange
+    status: candidate
+    license: Apache-2.0
+    notes: "Timeline metadata references external media; does not embed audio/video essence."
+  - id: comfyui
+    family: generative_workflow_runtime
+    project: https://github.com/Comfy-Org/ComfyUI
+    role: local_node_graph_image_video_audio_and_3d_workflows
+    status: candidate
+    license: GPL-3.0
+    notes: "Core supports offline mode; custom nodes and model weights require separate review."
+  - id: ollama
+    family: local_llm_runtime
+    project: https://ollama.com/
+    role: local_text_and_multimodal_model_serving
+    status: candidate
+    license: source_and_model_terms_separate
+  - id: llama_cpp
+    family: local_llm_runtime
+    project: https://github.com/ggml-org/llama.cpp
+    role: quantized_cpu_gpu_llm_inference
+    status: candidate
+    license: MIT
+  - id: whisper_cpp
+    family: speech_recognition
+    project: https://github.com/ggml-org/whisper.cpp
+    role: offline_asr
+    status: candidate
+    license: MIT
+  - id: piper
+    family: speech_synthesis
+    project: https://github.com/OHF-Voice/piper1-gpl
+    role: local_tts
+    status: candidate
+    license: GPL-3.0
+    notes: "Voice model licenses and voice data provenance are separate; require consent."
+models:
+  - id: wan2_2
+    family: video_generation
+    project: https://github.com/Wan-Video/Wan2.2
+    tasks: [text_to_video, image_to_video]
+    code_license: Apache-2.0
+    weights_license: "Repository states Apache-2.0; verify exact checkpoint and any bundled assets."
+    status: researched_candidate
+    hardware: "Do not prescribe until exact checkpoint, quantization, resolution and VRAM benchmark are pinned."
+  - id: ltx_2_5
+    family: audio_video_generation
+    project: https://github.com/Lightricks/LTX-2
+    docs: https://docs.ltx.io/models/ltx-2-5
+    tasks: [text_to_video, image_to_video, synchronized_audio_video]
+    code_license: "Review repository LICENSE"
+    weights_license: "Review exact model card and checkpoint terms"
+    status: researched_candidate
+    notes: "LTX-2.5 is identified by the upstream LTX-Video repository as the current recommended generation; legacy LTX-Video repository is no longer actively developed."
+  - id: ltx_video_legacy
+    family: video_generation
+    project: https://github.com/Lightricks/LTX-Video
+    tasks: [text_to_video, image_to_video, keyframe_conditioning, video_extension]
+    code_license: Apache-2.0
+    weights_license: "Checkpoint-specific terms differ; older releases include OpenRail variants."
+    status: legacy_reference
+    notes: "Keep for reproducibility and existing workflows, not default for new deployments."
+  - id: animatediff
+    family: image_animation
+    project: https://github.com/guoyww/AnimateDiff
+    tasks: [text_to_video, image_animation]
+    code_license: "Review upstream"
+    weights_license: "Review each motion module and base checkpoint"
+    status: researched_candidate
+  - id: liveportrait
+    family: portrait_animation
+    project: https://github.com/KwaiVGI/LivePortrait
+    tasks: [portrait_animation, expression_motion_transfer]
+    code_license: "Review upstream"
+    weights_license: "Review upstream and source image/driver video rights"
+    status: researched_candidate
+  - id: rife
+    family: frame_interpolation
+    project: https://github.com/hzwer/ECCV2022-RIFE
+    tasks: [frame_interpolation]
+    code_license: "Review upstream"
+    weights_license: "Review checkpoint terms"
+    status: researched_candidate
+  - id: realesrgan
+    family: image_video_upscaling
+    project: https://github.com/xinntao/Real-ESRGAN
+    tasks: [image_restoration, upscaling]
+    code_license: "Review upstream"
+    weights_license: "Review exact weights"
+    status: researched_candidate
+  - id: whisper_models
+    family: speech_recognition
+    project: https://github.com/ggerganov/whisper.cpp
+    tasks: [speech_to_text, subtitle_draft]
+    code_license: MIT
+    weights_license: "Verify model terms and source provenance"
+    status: researched_candidate

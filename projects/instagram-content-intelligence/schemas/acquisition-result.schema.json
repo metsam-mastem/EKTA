@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/instagram-acquisition-result.schema.json",
+  "title": "EKTA Instagram Acquisition Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "source_url", "adapter", "acquired_at", "status", "assets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "record_id": {"type": "string", "pattern": "^ICI-[A-F0-9]{16}$"},
+    "source_url": {"type": "string", "format": "uri"},
+    "adapter": {"enum": ["yt-dlp", "gallery-dl", "user-upload"]},
+    "acquired_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "relative_path", "sha256", "mime_type", "rights_status"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "relative_path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "mime_type": {"type": "string", "pattern": "^(image|video)/"},
+          "byte_size": {"type": "integer", "minimum": 0},
+          "rights_status": {"enum": ["REVIEW_REQUIRED", "USER_SUPPLIED", "AUTHORIZED", "BLOCKED"]}
+        }
+      }
+    }
+  }
+}

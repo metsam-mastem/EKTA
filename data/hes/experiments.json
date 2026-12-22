@@ -1,0 +1,462 @@
+[
+  {
+    "experiment_id": "HES-LAB-001",
+    "title": "GPIO LED",
+    "category": "digital",
+    "objective": "Drive an LED through a current-limiting resistor using a digital output.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "LED",
+      "resistor",
+      "breadboard"
+    ],
+    "code": "pinMode(18, OUTPUT); digitalWrite(18, HIGH);",
+    "safety_notes": [
+      "Use a series resistor. Never connect an LED directly without current limiting."
+    ],
+    "concepts": [
+      "GPIO",
+      "digital logic",
+      "current limiting"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-002",
+    "title": "Button input",
+    "category": "digital",
+    "objective": "Read a pushbutton with a defined pull-up or pull-down state.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Pushbutton",
+      "resistor"
+    ],
+    "code": "pinMode(4, INPUT_PULLUP); int pressed = digitalRead(4) == LOW;",
+    "safety_notes": [
+      "Avoid floating inputs; confirm board support for internal pulls."
+    ],
+    "concepts": [
+      "GPIO",
+      "pull-up",
+      "debouncing"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-003",
+    "title": "PWM dimmer",
+    "category": "signal",
+    "objective": "Vary LED brightness using pulse-width modulation.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "LED",
+      "resistor"
+    ],
+    "code": "ledcAttach(18, 5000, 8); ledcWrite(18, 128);",
+    "safety_notes": [
+      "PWM is a logic signal, not a power driver for high-current loads."
+    ],
+    "concepts": [
+      "PWM",
+      "duty cycle",
+      "timers"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-004",
+    "title": "ADC light sensor",
+    "category": "sensing",
+    "objective": "Sample a voltage from a light-dependent sensor divider.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "LDR",
+      "fixed resistor"
+    ],
+    "code": "int raw = analogRead(34);",
+    "safety_notes": [
+      "Keep the ADC input within the board's documented range; ESP32 ADC is not 5V tolerant."
+    ],
+    "concepts": [
+      "ADC",
+      "voltage divider",
+      "sampling"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-005",
+    "title": "Touch input",
+    "category": "sensing",
+    "objective": "Explore capacitive touch sensing on supported ESP32 pins.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Touch electrode"
+    ],
+    "code": "int value = touchRead(4);",
+    "safety_notes": [
+      "Touch-capable pins vary across ESP32 family variants."
+    ],
+    "concepts": [
+      "capacitive sensing",
+      "noise"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-006",
+    "title": "Ultrasonic ranging",
+    "category": "sensing",
+    "objective": "Measure echo pulse width and estimate distance.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "HC-SR04 or compatible sensor"
+    ],
+    "code": "unsigned long us = pulseIn(ECHO_PIN, HIGH);",
+    "safety_notes": [
+      "Many HC-SR04 modules output 5V echo; use a suitable level shifter/divider for ESP32."
+    ],
+    "concepts": [
+      "time of flight",
+      "pulse measurement"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-007",
+    "title": "I2C sensor",
+    "category": "communications",
+    "objective": "Read a sensor register over I2C.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "I2C sensor"
+    ],
+    "code": "Wire.begin(SDA_PIN, SCL_PIN);",
+    "safety_notes": [
+      "Check voltage compatibility and pull-up rail before connecting modules."
+    ],
+    "concepts": [
+      "I2C",
+      "bus addressing"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-008",
+    "title": "SPI display",
+    "category": "communications",
+    "objective": "Transfer commands and pixels to an SPI peripheral.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "SPI display"
+    ],
+    "code": "SPI.begin(SCK_PIN, MISO_PIN, MOSI_PIN, CS_PIN);",
+    "safety_notes": [
+      "Verify logic levels, pin mapping and bus sharing constraints."
+    ],
+    "concepts": [
+      "SPI",
+      "chip select"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-009",
+    "title": "UART link",
+    "category": "communications",
+    "objective": "Exchange framed serial data with another controller.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "USB-UART or second MCU"
+    ],
+    "code": "Serial1.begin(115200, SERIAL_8N1, RX_PIN, TX_PIN);",
+    "safety_notes": [
+      "Cross TX/RX and share ground; confirm voltage levels."
+    ],
+    "concepts": [
+      "UART",
+      "baud rate"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-010",
+    "title": "Wi-Fi telemetry",
+    "category": "wireless",
+    "objective": "Publish sensor readings over a local Wi-Fi network.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Wi-Fi access point"
+    ],
+    "code": "WiFi.begin(ssid, password);",
+    "safety_notes": [
+      "Do not hard-code credentials in canonical files; use local secrets."
+    ],
+    "concepts": [
+      "Wi-Fi",
+      "networking"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-011",
+    "title": "BLE service",
+    "category": "wireless",
+    "objective": "Expose a small BLE GATT service.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "BLE-capable ESP32"
+    ],
+    "code": "// Define a GATT service and characteristic",
+    "safety_notes": [
+      "BLE support and memory use differ by ESP32 variant and framework."
+    ],
+    "concepts": [
+      "Bluetooth LE",
+      "GATT"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-012",
+    "title": "ESP-NOW peer",
+    "category": "wireless",
+    "objective": "Exchange small datagrams between ESP-NOW peers.",
+    "difficulty": "advanced",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Two ESP32 boards"
+    ],
+    "code": "// Configure peer MAC and send callback",
+    "safety_notes": [
+      "Peer configuration, channel and encryption must be explicit."
+    ],
+    "concepts": [
+      "ESP-NOW",
+      "datagrams"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-013",
+    "title": "Servo control",
+    "category": "motion",
+    "objective": "Generate a servo control pulse using a timer/PWM peripheral.",
+    "difficulty": "beginner",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Servo",
+      "external supply"
+    ],
+    "code": "// Generate a calibrated servo pulse on a supported output",
+    "safety_notes": [
+      "Power the servo from an appropriate supply; join grounds; do not power it from a GPIO."
+    ],
+    "concepts": [
+      "PWM",
+      "servo",
+      "timing"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-014",
+    "title": "DC motor driver",
+    "category": "motion",
+    "objective": "Control a DC motor through a protected H-bridge driver.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "H-bridge",
+      "DC motor"
+    ],
+    "code": "// Set direction inputs and PWM enable on the driver",
+    "safety_notes": [
+      "Never drive a motor directly from an MCU pin; include flyback/transient protection as required."
+    ],
+    "concepts": [
+      "H-bridge",
+      "motor control"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-015",
+    "title": "Stepper motor",
+    "category": "motion",
+    "objective": "Sequence a stepper driver and control step rate.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Stepper driver",
+      "motor"
+    ],
+    "code": "// Configure STEP and DIR signals for the driver",
+    "safety_notes": [
+      "Use a current-limited motor driver and a separate rated supply."
+    ],
+    "concepts": [
+      "stepper",
+      "motion profile"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-016",
+    "title": "Debounce state machine",
+    "category": "firmware",
+    "objective": "Implement non-blocking button debounce with elapsed-time logic.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Pushbutton"
+    ],
+    "code": "// Update a debounce state machine from millis()",
+    "safety_notes": [
+      "Avoid long blocking delays in time-sensitive control loops."
+    ],
+    "concepts": [
+      "state machine",
+      "millis",
+      "debounce"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-017",
+    "title": "FreeRTOS task",
+    "category": "firmware",
+    "objective": "Separate acquisition and reporting tasks with bounded queues.",
+    "difficulty": "advanced",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "ESP32 FreeRTOS runtime"
+    ],
+    "code": "// Create tasks with explicit stack sizes and priorities",
+    "safety_notes": [
+      "Task stack, priority inversion and watchdog behavior require measurement on target."
+    ],
+    "concepts": [
+      "RTOS",
+      "concurrency"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-018",
+    "title": "MQTT sensor node",
+    "category": "wireless",
+    "objective": "Send measurements to a broker with reconnect/backoff behavior.",
+    "difficulty": "intermediate",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Wi-Fi",
+      "MQTT broker"
+    ],
+    "code": "// Publish a versioned telemetry payload to an MQTT topic",
+    "safety_notes": [
+      "Use TLS and managed credentials; define offline buffering and retry limits."
+    ],
+    "concepts": [
+      "MQTT",
+      "IoT"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-019",
+    "title": "Closed-loop temperature",
+    "category": "control",
+    "objective": "Build a temperature control loop with sensor feedback and hysteresis.",
+    "difficulty": "advanced",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Temperature sensor",
+      "driver",
+      "actuator"
+    ],
+    "code": "// Compare measured temperature with setpoint and hysteresis band",
+    "safety_notes": [
+      "Actuator power stage needs independent thermal and electrical protection."
+    ],
+    "concepts": [
+      "feedback control",
+      "hysteresis"
+    ]
+  },
+  {
+    "experiment_id": "HES-LAB-020",
+    "title": "Pick-and-place cell",
+    "category": "robotics",
+    "objective": "Decompose a small pick-and-place sequence into sensing, motion and interlocks.",
+    "difficulty": "advanced",
+    "status": "REFERENCE_ONLY",
+    "board_ids": [
+      "esp32-devkit-v1-wroom32"
+    ],
+    "components": [
+      "Robot arm",
+      "end effector",
+      "sensors"
+    ],
+    "code": "// Define a finite-state sequence with guarded transitions",
+    "safety_notes": [
+      "Requires mechanical guarding, emergency stop, safe torque/power design and validated motion limits."
+    ],
+    "concepts": [
+      "robotics",
+      "state machine",
+      "interlocks"
+    ]
+  }
+]

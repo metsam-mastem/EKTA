@@ -1,0 +1,1 @@
+journal_id,transaction_id,journal_date,period_id,currency,line_number,account_code,debit_minor_units,credit_minor_units,tax_code,project_key,job_id,cost_center,memo,source_document_id,approval_ref,status

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/bus-interface.schema.json",
+  "title": "EKTA Bus Interface Record",
+  "description": "Initial metadata contract for a bus or interconnect interface. It does not certify electrical compatibility or safety.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "interface_id", "name", "status", "classification", "endpoints", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "interface_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PROPOSED", "RESEARCHED", "IMPLEMENTED", "VERIFIED", "VALIDATED", "NOT_RUN", "BLOCKED"]},
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "topology", "transfer", "timing"],
+      "properties": {
+        "scope": {"enum": ["on_die", "package", "board", "backplane", "cable", "rack", "system"]},
+        "topology": {"enum": ["shared_multidrop", "point_to_point", "daisy_chain", "star", "tree", "ring", "mesh", "crossbar", "switched_fabric", "other"]},
+        "signaling": {"enum": ["single_ended", "differential", "optical", "wireless", "mixed", "unknown"]},
+        "transfer": {"enum": ["parallel", "serial", "packetized", "streaming", "mixed"]},
+        "direction": {"enum": ["simplex", "half_duplex", "full_duplex", "mixed", "unknown"]},
+        "timing": {"enum": ["synchronous", "source_synchronous", "asynchronous", "mesochronous", "plesiochronous", "mixed", "unknown"]},
+        "access": {"type": "string"},
+        "coherency": {"enum": ["non_coherent", "io_coherent", "cache_coherent", "not_applicable", "unknown"]}
+      }
+    },
+    "protocol": {"type": "object", "additionalProperties": false, "properties": {
+      "name": {"type": "string"},
+      "revision": {"type": "string"},
+      "role_model": {"type": "string"},
+      "transaction_model": {"type": "string"}
+    }},
+    "endpoints": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["role", "name"], "additionalProperties": false, "properties": {
+      "role": {"enum": ["initiator", "target", "bridge", "switch", "controller", "phy", "power_source", "power_load", "other"]},
+      "name": {"type": "string", "minLength": 1},
+      "component_ref": {"type": "string"}
+    }}},
+    "data_path": {"type": "object", "additionalProperties": false, "properties": {
+      "width_bits": {"type": "integer", "minimum": 1},
+      "lane_count": {"type": "integer", "minimum": 1},
+      "raw_rate_bps": {"type": "number", "exclusiveMinimum": 0},
+      "payload_rate_bps": {"type": "number", "exclusiveMinimum": 0},
+      "encoding": {"type": "string"},
+      "endianness": {"enum": ["little", "big", "mixed", "not_applicable", "unknown"]}
+    }},
+    "addressing": {"type": "object", "additionalProperties": false, "properties": {
+      "address_width_bits": {"type": "integer", "minimum": 1},
+      "address_unit_bytes": {"type": "integer", "minimum": 1},
+      "addressing_model": {"enum": ["memory_mapped", "port_mapped", "message_based", "stream", "none", "mixed", "unknown"]},
+      "translation": {"type": "string"}
+    }},
+    "control_timing": {"type": "object", "additionalProperties": false, "properties": {
+      "clock_hz": {"type": "number", "exclusiveMinimum": 0},
+      "clock_domains": {"type": "array", "items": {"type": "string"}},
+      "reset_behavior": {"type": "string"},
+      "arbitration": {"type": "string"},
+      "flow_control": {"type": "string"}
+    }},
+    "power": {"type": "object", "additionalProperties": false, "properties": {
+      "power_path_type": {"enum": ["independent", "shared_rail", "bus_powered", "separate_connector", "not_applicable", "unknown"]},
+      "voltage_min_v": {"type": "number"},
+      "voltage_nominal_v": {"type": "number"},
+      "voltage_max_v": {"type": "number"},
+      "current_continuous_a": {"type": "number", "minimum": 0},
+      "current_peak_a": {"type": "number", "minimum": 0},
+      "protection": {"type": "array", "items": {"type": "string"}},
+      "sequencing": {"type": "string"}
+    }},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "verification": {"type": "object", "additionalProperties": false, "properties": {
+      "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "BLOCKED"]},
+      "methods": {"type": "array", "items": {"type": "string"}},
+      "evidence_refs": {"type": "array", "items": {"type": "string"}},
+      "limitations": {"type": "array", "items": {"type": "string"}}
+    }},
+    "provenance": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["source_type", "uri"], "additionalProperties": false, "properties": {
+      "source_type": {"type": "string"},
+      "title": {"type": "string"},
+      "publisher": {"type": "string"},
+      "revision": {"type": "string"},
+      "uri": {"type": "string", "format": "uri"},
+      "accessed": {"type": "string", "format": "date"},
+      "section": {"type": "string"}
+    }}}
+  }
+}

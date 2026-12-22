@@ -1,0 +1,8 @@
+schema_version: "1.0"
+workflows:
+  - {id: still-image-to-film, stages: [brief, source_intake, rights_review, storyboard, image_sequence, timeline, render, quality_check, delivery], offline: true, initial_engine: "Media Foundry + FFmpeg", status: implemented, limitation: "Sequential silent clips only in v0.1"}
+  - {id: short-film-production, stages: [brief, research, script, breakdown, storyboard, shot_list, production, ingest, edit, sound, color, captions, master, archive], offline: true, initial_engine: "Kdenlive / Blender candidates", status: proposed}
+  - {id: 2d-animation, stages: [concept, character_design, storyboard, animatic, assets, rig_or_frames, animation, compositing, sound, render, review], offline: true, initial_engine: "OpenToonz / Krita / Blender candidates", status: proposed}
+  - {id: motion-graphics, stages: [brief, design_system, typography, vector_assets, keyframes, compositing, sound_sync, render, delivery], offline: true, initial_engine: "Blender / Inkscape candidates", status: proposed}
+  - {id: audio-production, stages: [brief, record_or_generate, cleanup, edit, sound_design, mix, master, loudness_check, delivery], offline: true, initial_engine: "Audacity / Ardour candidates", status: proposed}
+  - {id: ai-assisted-production, stages: [brief, rights_review, prompt_design, model_selection, local_inference, candidate_review, edit, render, provenance, delivery], offline: true, initial_engine: "ComfyUI / local models", status: proposed}

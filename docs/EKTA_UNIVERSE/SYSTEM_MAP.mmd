@@ -1,0 +1,60 @@
+flowchart TB
+  U["People: researcher · engineer · maintainer · operator"]
+  subgraph EXPERIENCE["Experience plane"]
+    WEB["Web / RTL workbench"]
+    DESK["Desktop / CLI"]
+    MOB["Mobile / field interface"]
+    SEARCH["Search · Tree · Forest · Graph · Maps · Timeline"]
+  end
+  subgraph EKTA["EKTA knowledge core"]
+    TAX["Taxonomy · stable identities"]
+    KNOW["Canonical concepts · methods · systems"]
+    EVID["Sources · claims · evidence · provenance"]
+    REL["Typed relations · knowledge graph"]
+    DEC["Decisions · ADRs · comparisons"]
+  end
+  subgraph WORK["Workflow and intelligence"]
+    AG["AI / agents · retrieval · planning"]
+    ORCH["Orchestration · DAG · policy"]
+    APPROVE["Human approval · audit"]
+    JOB["Durable jobs · events · status"]
+  end
+  subgraph PLATFORMS["Federated platforms"]
+    HES["HES · EID · Semiconductor"]
+    PAPER["PAPERFORGE"]
+    JAF["JARYAN Android Forge"]
+    STUDIO["EKTA Studio"]
+    HTH["HTH ecosystem"]
+    LAB["Research · creative · hardware labs"]
+  end
+  subgraph INFRA["Infrastructure and execution"]
+    LOCAL["Local-first runtime"]
+    GIT["Git canonical source"]
+    DB["Rebuildable indexes / operational DB"]
+    ADAPTERS["Replaceable adapters"]
+    WORKERS["Isolated workers / CI / tests"]
+    DEVICES["Hardware / edge / IoT"]
+  end
+  U --> EXPERIENCE
+  WEB --> SEARCH
+  DESK --> SEARCH
+  MOB --> SEARCH
+  SEARCH <--> EKTA
+  TAX --> KNOW
+  KNOW --> REL
+  EVID --> REL
+  REL --> DEC
+  DEC --> ORCH
+  AG --> ORCH
+  ORCH --> APPROVE
+  APPROVE --> JOB
+  JOB --> ADAPTERS
+  PLATFORMS <--> EKTA
+  PLATFORMS <--> ADAPTERS
+  GIT --> EKTA
+  EKTA --> DB
+  LOCAL --> EXPERIENCE
+  ADAPTERS --> WORKERS
+  WORKERS --> DEVICES
+  WORKERS --> EVID
+  EVID --> KNOW

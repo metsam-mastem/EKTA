@@ -1,0 +1,854 @@
+{
+  "schema_version": "1.3.0",
+  "purpose": "Audited reuse-first source allowlist. Source snapshots only; package dependencies, binaries, model weights, datasets and documentation use separate acquisition manifests.",
+  "source_inventory": "SOURCE/compute-atlas/repository-set.json",
+  "audit_report": "SOURCE/compute-atlas/REPOSITORY_AUDIT_2026-12-17.md",
+  "review_date": "2026-12-17",
+  "limits": {
+    "max_repositories_per_run": 10,
+    "default_repositories_per_run": 5,
+    "default_total_mb": 1024,
+    "default_per_repo_mb": 300,
+    "parallel_downloads": 1,
+    "max_per_repository_mb": 8192
+  },
+  "profiles": {
+    "core": [
+      "blender",
+      "ffmpeg",
+      "freecad",
+      "godot",
+      "gstreamer",
+      "kicad-source-mirror",
+      "llama.cpp",
+      "onnxruntime",
+      "opencv",
+      "opentimelineio",
+      "openusd",
+      "pytorch"
+    ],
+    "creative": [
+      "ardour",
+      "blender",
+      "comfyui",
+      "diffusers",
+      "faust",
+      "ffmpeg",
+      "godot",
+      "gstreamer",
+      "mlt",
+      "opencolorio",
+      "openexr",
+      "openimageio",
+      "opentimelineio",
+      "whisper.cpp"
+    ],
+    "engineering": [
+      "cadquery",
+      "freecad",
+      "gmsh",
+      "kicad-source-mirror",
+      "mujoco",
+      "nextpnr",
+      "ngspice",
+      "numpy",
+      "opencascade",
+      "openfoam",
+      "openroad",
+      "openroad-flow",
+      "paraview",
+      "polars",
+      "scipy",
+      "sympy",
+      "verilator",
+      "yosys"
+    ],
+    "ai": [
+      "aider",
+      "comfyui",
+      "diffusers",
+      "duckdb",
+      "executorch",
+      "huggingface-hub",
+      "langgraph",
+      "llama.cpp",
+      "mcp-python-sdk",
+      "onnxruntime",
+      "pydantic-ai",
+      "pytorch",
+      "qdrant",
+      "sentence-transformers",
+      "tesseract",
+      "transformers",
+      "whisper.cpp",
+      "piper1-gpl"
+    ],
+    "simulation": [
+      "gmsh",
+      "mujoco",
+      "openfoam",
+      "paraview"
+    ],
+    "hardware": [
+      "kicad-source-mirror",
+      "nextpnr",
+      "ngspice",
+      "openroad",
+      "openroad-flow",
+      "verilator",
+      "yocto-poky",
+      "yosys"
+    ],
+    "large": [
+      "freecad",
+      "kicad-source-mirror"
+    ],
+    "special": [
+      "ardour"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "opencolorio",
+      "repo": "AcademySoftwareFoundation/OpenColorIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "رنگ‌مدیریت و تبدیل فضای رنگ برای DCC/VFX",
+      "commit": "056325d88424627381572baa039c297ec9411de3",
+      "github_size_kb": 69421,
+      "license_spdx": "BSD-3-Clause",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openexr",
+      "repo": "AcademySoftwareFoundation/openexr",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "فرمت HDR چندلایه برای رندر و VFX",
+      "commit": "9e0383ccfff51451c6b7521ca20758830c11a1c2",
+      "github_size_kb": 68420,
+      "license_spdx": "BSD-3-Clause",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openimageio",
+      "repo": "AcademySoftwareFoundation/OpenImageIO",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "خواندن و نوشتن فرمت‌های تصویر و texture",
+      "commit": "3c394c7000368a5ca7bf89bb4219fff11d5f500d",
+      "github_size_kb": 203549,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "opentimelineio",
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "مدل و تبادل timeline بین ابزارهای تدوین",
+      "commit": "fc952d1749909d79824249453f9e65fa505562af",
+      "github_size_kb": 25468,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "aider",
+      "repo": "Aider-AI/aider",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "عامل کدنویسی ترمینالی متصل به Git و مدل محلی",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "github_size_kb": 140356,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "ardour",
+      "repo": "Ardour/ardour",
+      "profiles": [
+        "creative",
+        "special"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "DAW ضبط، ویرایش و میکس چندترکه",
+      "commit": "2bc002fd6aa57359b237d73250e69802fdb7dd3c",
+      "github_size_kb": 309010,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED",
+      "acquisition_mode": "GIT_WORKTREE",
+      "required_paths": [
+        "libs/ardour",
+        "gtk2_ardour",
+        "wscript"
+      ]
+    },
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور DCC مدل‌سازی، انیمیشن و رندر",
+      "commit": "d34ae7860937c2958562cdfce2c59f4b8bcec823",
+      "github_size_kb": 1490474,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "cadquery",
+      "repo": "CadQuery/cadquery",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "CAD پارامتریک script-first با Python",
+      "commit": "037c089c891b346ef7522dafad7cbea5d933f960",
+      "github_size_kb": 14763,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "comfyui",
+      "repo": "Comfy-Org/ComfyUI",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور node-graph برای workflowهای generative",
+      "commit": "d54bc8caa78b93b53f1c04a6e807331fa6d2922d",
+      "github_size_kb": 111573,
+      "license_spdx": "GPL-3.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "duckdb",
+      "repo": "duckdb/duckdb",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "دیتابیس تحلیلی embedded و SQL روی فایل",
+      "commit": "a47980f04f9219d8a885452b7ba9008e2ad5f1f8",
+      "github_size_kb": 623102,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور codec، demux/mux و filter رسانه",
+      "commit": "56e11dfd4ee14ee9984f8bce58006dc173835445",
+      "github_size_kb": 526590,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "freecad",
+      "repo": "FreeCAD/FreeCAD",
+      "profiles": [
+        "core",
+        "engineering",
+        "large"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "CAD پارامتریک و مدل‌سازی مهندسی",
+      "commit": "d011841625b1fee4ef1034a41b7004ec08a8b0ad",
+      "github_size_kb": 3084469,
+      "license_spdx": "LGPL-2.1",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "اجرای محلی مدل GGUF روی CPU/GPU و ARM",
+      "commit": "da7482f889fa0ea9aa5a9141c0554707703456f7",
+      "github_size_kb": 551320,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "پیاده‌سازی C/C++ برای ASR محلی",
+      "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "github_size_kb": 57002,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "godot",
+      "repo": "godotengine/godot",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور بازی دوبعدی/سه‌بعدی",
+      "commit": "d7d1032fc6fa5c47be38441704dcbcc6fbad22fc",
+      "github_size_kb": 2028549,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "mujoco",
+      "repo": "google-deepmind/mujoco",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز فیزیک و رباتیک",
+      "commit": "8d0fe0def1c9a2b65ea73e368585a6a5c22612ad",
+      "github_size_kb": 165249,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "faust",
+      "repo": "grame-cncm/faust",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "زبان و compiler برای DSP real-time",
+      "commit": "bbf112ac0969f133802934785e5a712d369ef887",
+      "github_size_kb": 393802,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "gstreamer",
+      "repo": "GStreamer/gstreamer",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب pipeline رسانه و streaming",
+      "commit": "80da7ddf15eab4d8cf01c8a706931dc0cd3b97fc",
+      "github_size_kb": 394939,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "diffusers",
+      "repo": "huggingface/diffusers",
+      "profiles": [
+        "creative",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه pipelineهای diffusion",
+      "commit": "40992e4044186e292c46c3e4a4c9350d51e1b99e",
+      "github_size_kb": 121370,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "huggingface-hub",
+      "repo": "huggingface/huggingface_hub",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کلاینت دریافت و مدیریت مدل/dataset",
+      "commit": "26eb3445efc739fb3e1131d390b3134065e497d9",
+      "github_size_kb": 48097,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "transformers",
+      "repo": "huggingface/transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه مدل‌های زبانی و tokenizerها",
+      "commit": "6426e34ef5d9b9e31cc349a0c57b8b94699df651",
+      "github_size_kb": 600616,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "kicad-source-mirror",
+      "repo": "KiCad/kicad-source-mirror",
+      "profiles": [
+        "core",
+        "engineering",
+        "hardware",
+        "large"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سورس EDA شماتیک و PCB",
+      "commit": "920f5f72e656fd99b261e68480d79827396de0e4",
+      "github_size_kb": 4608023,
+      "license_spdx": "GPL-3.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "paraview",
+      "repo": "Kitware/ParaView",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "تحلیل و visualization داده‌های علمی و mesh",
+      "commit": "43cc01ce4aa51ee40a08e8968f7a000b7f8d25e3",
+      "github_size_kb": 268212,
+      "license_spdx": "BSD-3-Clause",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "langgraph",
+      "repo": "langchain-ai/langgraph",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "ارکستراسیون stateful و graph-based برای agent",
+      "commit": "4748a0f968a89d49985f1a5fdada93897e687afe",
+      "github_size_kb": 537209,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "gmsh",
+      "repo": "gmsh-project/gmsh",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "مولد هندسه و mesh برای FEM/CFD",
+      "commit": "28a0beedd3d3083d1130a7bed6e53ecdb931c66e",
+      "github_size_kb": 293620,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "runtime اجرای مدل ONNX",
+      "commit": "f7ebc1fa7a9b22b195c11893a0ab523d6c6eeaff",
+      "github_size_kb": 1607958,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "mlt",
+      "repo": "mltframework/mlt",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب multimedia/timeline و backend تدوین",
+      "commit": "9307c764a876fb3277e758c17b8cdfd84aecdc9e",
+      "github_size_kb": 19692,
+      "license_spdx": "LGPL-2.1",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "repo": "modelcontextprotocol/python-sdk",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "SDK رسمی Python برای MCP server/client",
+      "commit": "ef34c57c9cf1f517ec48cab55b097bf805b10bbb",
+      "github_size_kb": 20867,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "ngspice",
+      "repo": "ngspice/ngspice",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز SPICE مدار آنالوگ/مختلط",
+      "commit": "a80f6e3e95d51534905b1f23410a951802666656",
+      "github_size_kb": 50768,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "numpy",
+      "repo": "numpy/numpy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "آرایه و محاسبات عددی Python",
+      "commit": "8513ce02d9e786fc14273f37b3ca67c6d4032d01",
+      "github_size_kb": 189935,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "opencascade",
+      "repo": "Open-Cascade-SAS/OCCT",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "هسته هندسه BREP/CAD",
+      "commit": "e9852726ce12451b667fa3f35cd72380b108970e",
+      "github_size_kb": 228778,
+      "license_spdx": "LGPL-2.1",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "opencv",
+      "repo": "opencv/opencv",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "کتابخانه بینایی ماشین و پردازش تصویر",
+      "commit": "4964a8b699b0ed0037a31b3c9eda621d2d55680c",
+      "github_size_kb": 578386,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openfoam",
+      "repo": "OpenFOAM/OpenFOAM-dev",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب CFD و مکانیک سیالات محاسباتی",
+      "commit": "63b9132341f29a087aa8cc20513631e17f9203e4",
+      "github_size_kb": 159662,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openusd",
+      "repo": "PixarAnimationStudios/OpenUSD",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "استاندارد و ابزار scene interchange سه‌بعدی",
+      "commit": "114ff24e4917c914f4d7d9eb413f597e39eb33dd",
+      "github_size_kb": 316241,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "polars",
+      "repo": "pola-rs/polars",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "DataFrame engine سریع و lazy",
+      "commit": "ea8fc58af90ede77ea05ebc08c53286e30b213da",
+      "github_size_kb": 254537,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "pydantic-ai",
+      "repo": "pydantic/pydantic-ai",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب type-safe برای agentها و ابزار مدل",
+      "commit": "0b39513fdc7aac79dccbc73fe5eec19a634810b6",
+      "github_size_kb": 573555,
+      "license_spdx": "MIT",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "executorch",
+      "repo": "pytorch/executorch",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "runtime استقرار PyTorch روی edge/mobile",
+      "commit": "4cad285ff127f45a78dd9a90f2804e63c1eeb9fe",
+      "github_size_kb": 449892,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "pytorch",
+      "repo": "pytorch/pytorch",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "چارچوب tensor، آموزش و اجرای مدل",
+      "commit": "d2496a1799d5903640c33f6003d54a90bc85cf62",
+      "github_size_kb": 1793377,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "qdrant",
+      "repo": "qdrant/qdrant",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "پایگاه داده برداری قابل اجرای محلی",
+      "commit": "f3b7a4fba9f7876d436d11018c106e1f2f14e926",
+      "github_size_kb": 81323,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "scipy",
+      "repo": "scipy/scipy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "الگوریتم‌های علمی، optimization و sparse compute",
+      "commit": "af57b4eae68f75d06d4d1eb7287b29101374ccfa",
+      "github_size_kb": 213523,
+      "license_spdx": "BSD-3-Clause",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "sympy",
+      "repo": "sympy/sympy",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "محاسبات نمادین و جبر در Python",
+      "commit": "5a5360a0e55913935aaa93d9a3cbf4272b40b51f",
+      "github_size_kb": 198733,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "tesseract",
+      "repo": "tesseract-ocr/tesseract",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "OCR متن‌باز مبتنی بر LSTM",
+      "commit": "a58c27828704192ed08b57bb4bec13bddde730e1",
+      "github_size_kb": 55948,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openroad",
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور طراحی فیزیکی RTL-to-GDS",
+      "commit": "6cfc71caed308df93d29c6af5e515e9d832be047",
+      "github_size_kb": 1060519,
+      "license_spdx": "BSD-3-Clause",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "openroad-flow",
+      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "اسکریپت‌ها و flowهای مرجع OpenROAD",
+      "commit": "eeab674a2d536987651b9409ca5a5002d3c259bf",
+      "github_size_kb": 905677,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "sentence-transformers",
+      "repo": "UKPLab/sentence-transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "ساخت embedding و semantic similarity",
+      "commit": "5e5b2d01e73c167d042d1beeda8f7e246f174b51",
+      "github_size_kb": 48499,
+      "license_spdx": "Apache-2.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "verilator",
+      "repo": "verilator/verilator",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "شبیه‌ساز و lint سطح بالا برای RTL",
+      "commit": "33beccb5bea872ba69c64f065dec3ca0eddf3228",
+      "github_size_kb": 95437,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سیستم ساخت توزیع Linux سفارشی embedded",
+      "commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
+      "github_size_kb": 249785,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "nextpnr",
+      "repo": "YosysHQ/nextpnr",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "Place-and-route برای FPGAهای پشتیبانی‌شده",
+      "commit": "276a2f5019a4523576ff3d98b064c1a7cc0fc57c",
+      "github_size_kb": 15578,
+      "license_spdx": "ISC",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "yosys",
+      "repo": "YosysHQ/yosys",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "سنتز RTL و logic synthesis",
+      "commit": "dd5e7d1e456fc3565803d09a295ff62febb1c0d0",
+      "github_size_kb": 45565,
+      "license_spdx": "ISC",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "piper1-gpl",
+      "repo": "OHF-Voice/piper1-gpl",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP",
+      "description": "موتور TTS محلی؛ شاخهٔ فعال جایگزین rhasspy/piper آرشیوشده",
+      "commit": "d38c23a6bfcd8f35341a01f44136883a622402bd",
+      "github_size_kb": 25745,
+      "license_spdx": "GPL-3.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    }
+  ],
+  "preflight": {
+    "date": "2026-12-17",
+    "status": "PASS",
+    "repositories": 50,
+    "all_commits_resolved": true,
+    "downloaded": false,
+    "github_reported_total_gib": 24.771864891052246,
+    "manifest": "preflight-manifest-2026-12-17.json"
+  }
+}

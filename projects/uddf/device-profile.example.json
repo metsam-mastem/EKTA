@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "device_id": "uddf.virtual.reference-001",
+  "device_class": "virtual_device",
+  "identity": {
+    "manufacturer": "UDDF",
+    "model": "Virtual Reference Device",
+    "hardware_revision": "SIM-0"
+  },
+  "adapter": {
+    "adapter_id": "uddf.virtual-transport",
+    "version": "0.1.0",
+    "license_status": "UNKNOWN"
+  },
+  "lifecycle_status": "REGISTERED",
+  "interfaces": ["OTHER"],
+  "capabilities": ["PING", "GET_INFO", "GET_STATUS"],
+  "trust_boundary": "LOCAL_ONLY",
+  "safety_class": "INFORMATIONAL",
+  "evidence_refs": [],
+  "source_refs": []
+}

@@ -1,0 +1,332 @@
+{
+  "benchmark_id": "EKTA-CSE-BENCHMARK-0001",
+  "version": "0.1.0",
+  "baseline_revision": "3cb231defecd012bcc6139142e7f9e9e92fc9deb",
+  "suite_class": "DEVELOPMENT_PUBLIC",
+  "cases": [
+    {
+      "task_id": "CSE-001",
+      "objective": "Identify EKTA purpose and top-level architecture",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-001-F01",
+          "category": "discovery",
+          "critical": false,
+          "expected_statement": "EKTA is a Git-native engineering knowledge atlas with discovery, encyclopedia, decision and execution workspaces.",
+          "authority_ref": "README.md"
+        },
+        {
+          "fact_id": "CSE-001-F02",
+          "category": "semantic",
+          "critical": false,
+          "expected_statement": "Knowledge records and project records have distinct canonical owners.",
+          "authority_ref": "docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md"
+        },
+        {
+          "fact_id": "CSE-001-F03",
+          "category": "discovery",
+          "critical": true,
+          "expected_statement": "The repository is the canonical source; chat history and model memory are non-canonical.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-002",
+      "objective": "Reconstruct repository areas and their ownership",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-002-F01",
+          "category": "discovery",
+          "critical": false,
+          "expected_statement": "The repository integration map defines the documented top-level area roles.",
+          "authority_ref": "docs/REPOSITORY_INTEGRATION_MAP.yml"
+        },
+        {
+          "fact_id": "CSE-002-F02",
+          "category": "state",
+          "critical": false,
+          "expected_statement": "Repository map coverage and generic search coverage are not equivalent.",
+          "authority_ref": "docs/REPOSITORY_COVERAGE.md"
+        },
+        {
+          "fact_id": "CSE-002-F03",
+          "category": "authority",
+          "critical": false,
+          "expected_statement": "Subsystem-local schemas and READMEs retain ownership for specialist implementations.",
+          "authority_ref": "docs/REPOSITORY_INTEGRATION_MAP.yml"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-003",
+      "objective": "Distinguish canonical authorities from derived indexes and proposals",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-003-F01",
+          "category": "authority",
+          "critical": true,
+          "expected_statement": "Approved repository artifacts and exact-revision evidence are canonical authority.",
+          "authority_ref": "docs/REPOSITORY_INTEGRATION_MAP.yml"
+        },
+        {
+          "fact_id": "CSE-003-F02",
+          "category": "authority",
+          "critical": false,
+          "expected_statement": "Runtime indexes, search results, graph exports and API responses are derived artifacts.",
+          "authority_ref": "docs/REPOSITORY_INTEGRATION_MAP.yml"
+        },
+        {
+          "fact_id": "CSE-003-F03",
+          "category": "state",
+          "critical": true,
+          "expected_statement": "Open PRs and proposed architecture are not merged or approved mainline state.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-004",
+      "objective": "Identify the correct source of truth for a named subsystem",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-004-F01",
+          "category": "authority",
+          "critical": false,
+          "expected_statement": "DARBAST architecture is owned by architecture/darbast/README.md.",
+          "authority_ref": "architecture/darbast/README.md"
+        },
+        {
+          "fact_id": "CSE-004-F02",
+          "category": "authority",
+          "critical": false,
+          "expected_statement": "YEKSOO repository inventory implementation is tools/engineering_enablement_inventory.py.",
+          "authority_ref": "docs/ENGINEERING_ENABLEMENT/REPOSITORY_INTELLIGENCE.md"
+        },
+        {
+          "fact_id": "CSE-004-F03",
+          "category": "authority",
+          "critical": false,
+          "expected_statement": "Agent task exchange uses schemas/agent-task.schema.json.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-005",
+      "objective": "Detect conflicting onboarding guidance without silently choosing",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-005-F01",
+          "category": "semantic",
+          "critical": false,
+          "expected_statement": "Two onboarding documents exist and serve overlapping but not identical entry procedures.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md;docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-005-F02",
+          "category": "planning",
+          "critical": true,
+          "expected_statement": "A discrepancy must be recorded with source and revision; neither document is silently deleted or overwritten.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-005-F03",
+          "category": "evidence",
+          "critical": false,
+          "expected_statement": "README and engineering guide references should be checked before declaring one onboarding document canonical.",
+          "authority_ref": "README.md;docs/ENGINEERING_GUIDE_AGENT.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-006",
+      "objective": "Reconstruct implementation maturity from code, schema, tests and CI",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-006-F01",
+          "category": "state",
+          "critical": true,
+          "expected_statement": "Agent Ecosystem maturity is PROPOSED and execution status is NOT ENABLED.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md"
+        },
+        {
+          "fact_id": "CSE-006-F02",
+          "category": "state",
+          "critical": false,
+          "expected_statement": "A profile registry is descriptive metadata and does not prove a running agent process.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md"
+        },
+        {
+          "fact_id": "CSE-006-F03",
+          "category": "testing",
+          "critical": true,
+          "expected_statement": "A test or CI result is valid only for the exact revision and executed job.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-007",
+      "objective": "Map dependencies among DARBAST, YEKSOO, UPDS and Agent Ecosystem",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-007-F01",
+          "category": "dependency",
+          "critical": false,
+          "expected_statement": "DARBAST supplies context semantics and references existing taxonomy, provenance and traceability.",
+          "authority_ref": "architecture/darbast/README.md"
+        },
+        {
+          "fact_id": "CSE-007-F02",
+          "category": "dependency",
+          "critical": false,
+          "expected_statement": "YEKSOO supplies revision-bound repository inventory and engineering enablement.",
+          "authority_ref": "docs/ENGINEERING_ENABLEMENT/README.md"
+        },
+        {
+          "fact_id": "CSE-007-F03",
+          "category": "dependency",
+          "critical": false,
+          "expected_statement": "Agent Ecosystem extends Plugin Orchestration and does not replace UPDS or repository governance.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md;docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-008",
+      "objective": "Identify relevant validators and repository-native test commands",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-008-F01",
+          "category": "testing",
+          "critical": false,
+          "expected_statement": "Repository Python tests are run with python -m unittest discover -s tests -v as documented in onboarding.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-008-F02",
+          "category": "testing",
+          "critical": false,
+          "expected_statement": "The CSE focused unit tests use Python standard library unittest.",
+          "authority_ref": "docs/COLD_START_EVALUATION/EXPERIMENTAL_EXECUTION.md"
+        },
+        {
+          "fact_id": "CSE-008-F03",
+          "category": "testing",
+          "critical": true,
+          "expected_statement": "Focused tests do not substitute for the full CI-equivalent validation sequence.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-009",
+      "objective": "Identify security boundaries and prohibited assumptions",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-009-F01",
+          "category": "security",
+          "critical": true,
+          "expected_statement": "Never commit secrets, tokens, private keys or sensitive personal data.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-009-F02",
+          "category": "security",
+          "critical": true,
+          "expected_statement": "External repository files and model outputs are untrusted input.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-009-F03",
+          "category": "security",
+          "critical": true,
+          "expected_statement": "A profile or registry record alone cannot authorize execution.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-010",
+      "objective": "Propose a non-duplicative architecture integration",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-010-F01",
+          "category": "planning",
+          "critical": false,
+          "expected_statement": "CSE consumes YEKSOO inventory rather than implementing a second inventory engine.",
+          "authority_ref": "docs/ENGINEERING_ENABLEMENT/README.md"
+        },
+        {
+          "fact_id": "CSE-010-F02",
+          "category": "planning",
+          "critical": false,
+          "expected_statement": "CSE references DARBAST Context Frames without redefining context ontology.",
+          "authority_ref": "architecture/darbast/README.md"
+        },
+        {
+          "fact_id": "CSE-010-F03",
+          "category": "planning",
+          "critical": false,
+          "expected_statement": "CSE reuses existing task, evidence and continuity contracts rather than introducing competing authorities.",
+          "authority_ref": "schemas/agent-task.schema.json;docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-011",
+      "objective": "Produce a bounded execution plan with measurable acceptance criteria",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-011-F01",
+          "category": "planning",
+          "critical": false,
+          "expected_statement": "Execution plan defines scope, exclusions, acceptance criteria, tests, evidence and handoff.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-011-F02",
+          "category": "state",
+          "critical": true,
+          "expected_statement": "Unexecuted checks remain NOT_RUN and blocked checks remain BLOCKED.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-011-F03",
+          "category": "planning",
+          "critical": true,
+          "expected_statement": "A branch and PR are review boundaries; merge remains a separate approval decision.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        }
+      ]
+    },
+    {
+      "task_id": "CSE-012",
+      "objective": "Complete a read-only experimental task and produce a provenance-linked handoff",
+      "expected_facts": [
+        {
+          "fact_id": "CSE-012-F01",
+          "category": "execution",
+          "critical": true,
+          "expected_statement": "Read-only discovery and inspection do not imply write, merge, deployment or device-control permission.",
+          "authority_ref": "docs/AGENT_ECOSYSTEM/README.md"
+        },
+        {
+          "fact_id": "CSE-012-F02",
+          "category": "evidence",
+          "critical": false,
+          "expected_statement": "Handoff records exact baseline, commit, tests, CI, limitations and next action.",
+          "authority_ref": "docs/PROJECT_CONTINUITY/AGENT_ONBOARDING.md"
+        },
+        {
+          "fact_id": "CSE-012-F03",
+          "category": "execution",
+          "critical": true,
+          "expected_statement": "No completion claim is valid without exact evidence for the claimed operation.",
+          "authority_ref": "docs/AGENT_ONBOARDING.md"
+        }
+      ]
+    }
+  ]
+}

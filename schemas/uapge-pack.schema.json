@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/uapge-pack.schema.json",
+  "title": "UAPGE Pack Manifest",
+  "description": "Declarative, non-executable manifest for a versioned UAPGE pack. Secrets and executable hooks are forbidden in this profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pack_id", "name", "version", "pack_type", "platforms", "input_kinds", "output_kinds", "payload_root", "security", "provenance"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "pack_id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*){1,7}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 4000},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"},
+    "pack_type": {"type": "string", "enum": ["application-template", "module", "asset", "runtime-requirement", "build-adapter", "installer-definition"]},
+    "platforms": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "enum": ["web", "android", "windows", "linux", "macos", "cross-platform"]}},
+    "architectures": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["x86_64", "aarch64", "armv7", "universal", "any"]}},
+    "input_kinds": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "output_kinds": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string", "enum": ["web-html", "pwa", "android-project", "apk", "windows-exe", "windows-installer", "portable", "zip-bundle"]}},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "requirements": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["tool"], "properties": {"tool": {"type": "string", "minLength": 1}, "version": {"type": "string"}, "host_os": {"type": "array", "items": {"type": "string", "enum": ["windows", "linux", "macos", "android"]}}}}},
+    "dependencies": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["pack_id", "version"], "properties": {"pack_id": {"type": "string"}, "version": {"type": "string"}, "optional": {"type": "boolean", "default": false}}}},
+    "payload_root": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"},
+    "entry_points": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "license": {"type": "string", "minLength": 1},
+    "provenance": {"type": "object", "additionalProperties": false, "required": ["source_type"], "properties": {"source_type": {"type": "string", "enum": ["original", "external", "derived", "mixed"]}, "source_urls": {"type": "array", "items": {"type": "string", "format": "uri"}}, "source_revision": {"type": "string"}, "reviewed_at": {"type": "string", "format": "date-time"}}},
+    "security": {"type": "object", "additionalProperties": false, "required": ["executable_hooks", "network_access", "requires_approval"], "properties": {"executable_hooks": {"type": "boolean", "const": false}, "network_access": {"type": "boolean", "const": false}, "requires_approval": {"type": "boolean", "const": true}}},
+    "metadata": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}}
+  },
+  "not": {"anyOf": [{"required": ["password"]}, {"required": ["token"]}, {"required": ["secret"]}, {"required": ["private_key"]}, {"required": ["signing_key"]}]}
+}

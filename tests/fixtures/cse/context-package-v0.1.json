@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1.0",
+  "package_id": "EKTA-CTXPK-CSE-001",
+  "repository": {
+    "url": "https://github.com/metsam-mastem/EKTA",
+    "default_branch": "main",
+    "revision": "3cb231defecd012bcc6139142e7f9e9e92fc9deb",
+    "inventory_ref": "tools/engineering_enablement_inventory.py"
+  },
+  "task": {
+    "task_id": "CSE-001",
+    "objective": "Identify EKTA purpose and top-level architecture without prior chat context.",
+    "scope": {
+      "include": [
+        "README.md",
+        "docs/REPOSITORY_INTEGRATION_MAP.yml",
+        "docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md"
+      ],
+      "exclude": [
+        "private data",
+        "untracked files",
+        "open PR branches"
+      ]
+    },
+    "acceptance_criteria": [
+      "Identify repository purpose accurately.",
+      "Distinguish knowledge and project record ownership.",
+      "Cite exact repository paths and revision."
+    ]
+  },
+  "authorities": [
+    {
+      "authority_id": "EKTA-REPO-001",
+      "kind": "governance",
+      "reference": "docs/AGENT_ONBOARDING.md",
+      "revision": "3cb231defecd012bcc6139142e7f9e9e92fc9deb",
+      "status": "APPROVED"
+    },
+    {
+      "authority_id": "EKTA-MAP-001",
+      "kind": "architecture",
+      "reference": "docs/REPOSITORY_INTEGRATION_MAP.yml",
+      "revision": "3cb231defecd012bcc6139142e7f9e9e92fc9deb",
+      "status": "PROPOSED"
+    },
+    {
+      "authority_id": "EKTA-UPDS-001",
+      "kind": "architecture",
+      "reference": "docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md",
+      "revision": "3cb231defecd012bcc6139142e7f9e9e92fc9deb",
+      "status": "PROPOSED"
+    }
+  ],
+  "context": {
+    "frames": [
+      "architecture/darbast/README.md"
+    ],
+    "assumptions": [],
+    "constraints": [
+      "Do not use chat history or model memory as canonical evidence.",
+      "Do not infer merge status from an open PR."
+    ],
+    "conflicts": [],
+    "excluded_information": [
+      "Secrets",
+      "Private user data",
+      "Untracked working-tree files"
+    ]
+  },
+  "evidence": {
+    "claims": [
+      "EKTA repository purpose",
+      "Knowledge/project record ownership"
+    ],
+    "sources": [
+      "README.md",
+      "docs/INTEGRATION/UPDS_EKTA_SYSTEM_ARCHITECTURE.md"
+    ],
+    "test_results": []
+  },
+  "execution": {
+    "permitted_capabilities": [
+      "DISCOVER",
+      "INSPECT",
+      "VIEW"
+    ],
+    "approval_required": true,
+    "prohibited_capabilities": [
+      "WRITE",
+      "MERGE",
+      "DEPLOY",
+      "PUBLISH",
+      "PURCHASE",
+      "CREDENTIAL_ACCESS",
+      "DEVICE_CONTROL",
+      "UNTRUSTED_CODE_EXECUTION"
+    ]
+  },
+  "output": {
+    "expected_artifacts": [
+      "Structured response",
+      "Evidence references",
+      "Status report"
+    ],
+    "acceptance_criteria": [
+      "Every material claim has a source reference.",
+      "Unknowns remain explicit."
+    ]
+  }
+}

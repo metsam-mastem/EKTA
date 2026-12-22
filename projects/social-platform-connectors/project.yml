@@ -1,0 +1,40 @@
+schema_version: "1.0"
+project_id: "EKTA-PRJ-ESPC-0001"
+name: "EKTA Social Platform Connectors"
+version: "0.3.0"
+status: "implemented_oauth_and_security_foundation"
+repository: "metsam-mastem/EKTA"
+runtime:
+  mode: "hybrid"
+  targets: ["local", "android-termux", "linux", "remote-server"]
+security:
+  policy: "operation_bound_single_use_approval"
+  secrets: ["TELEGRAM_BOT_TOKEN", "INSTAGRAM_ACCESS_TOKEN", "instagram.app_secret"]
+  credential_names: ["telegram.bot_token", "instagram.access_token", "instagram.user_id", "instagram.token_expires_at"]
+  storage: "optional_aes_256_gcm_vault"
+  approval_ledger: "sqlite_single_use_payload_bound"
+components:
+  - id: "TGC"
+    implementation: "ekta_runtime.social_connectors.TelegramConnector"
+    status: "implemented_v0.3"
+  - id: "IGC"
+    implementation: "ekta_runtime.social_connectors.InstagramConnector"
+    status: "implemented_v0.3_read_only"
+  - id: "SCP"
+    implementation: "ekta_runtime.social_connectors"
+    status: "implemented_v0.3"
+  - id: "CV"
+    implementation: "ekta_runtime.security.SecretVault"
+    status: "implemented_aes_256_gcm"
+  - id: "APL"
+    implementation: "ekta_runtime.security.ApprovalLedger"
+    status: "implemented_sqlite_single_use"
+  - id: "ILO"
+    implementation: "ekta_runtime.instagram_oauth.InstagramLoginOAuth"
+    status: "implemented_oauth_core_callback_host_not_included"
+validation:
+  unit_tests: "added"
+  live_telegram: "NOT_RUN"
+  live_instagram: "NOT_RUN"
+  oauth_callback_server: "NOT_IMPLEMENTED"
+  production_deployment: "NOT_RUN"

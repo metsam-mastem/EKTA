@@ -1,0 +1,39 @@
+{
+  "event_id": "50700688036-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T03:54:59+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50700688036-1",
+    "workflow_run_id": "50700688036",
+    "ref": "refs/heads/feat/aeds-atlas-mainline",
+    "commit_sha": "f540855c2bf91ee554b73d253cb8307e0a33989f",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(aeds): add artifact atlas taxonomy and architecture",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50700688036"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

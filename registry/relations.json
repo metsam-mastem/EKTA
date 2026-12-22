@@ -1,0 +1,149 @@
+{
+  "registry_version": "0.1.0",
+  "relation_types": [
+    "DEPENDS_ON",
+    "USES_TAXONOMY",
+    "MAPS_TO_FIELD",
+    "OVERLAPS_WITH",
+    "COMPLEMENTS",
+    "CONTRIBUTES_TO",
+    "INTEGRATES_WITH",
+    "SUPERSEDES",
+    "REFERENCES"
+  ],
+  "relations": [
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "DOCUMENTED",
+      "rationale": "The existing engineering knowledge foundation is extended by the universal navigation layer.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "EKTA-ATL-000001",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "CESA specializes computational and spatial engineering capabilities within the wider EKTA environment.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "EID reuses EKTA taxonomy, evidence and governance.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "HES uses the shared EKTA knowledge and evidence core.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "PAPERFORGE is an additive specialist domain under EKTA governance.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "EKTA-ATL-000001",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EKTA Studio is a workbench layer for the wider knowledge and engineering environment.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "EKTA-ATL-000007",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "Android Forge is a specialist application factory within the broader creation/workbench ecosystem.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas contributes business, customer and service-operation concepts to universal knowledge navigation.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "EKTA-ATL-000007",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "The atlas is intended to be navigated and operated through existing EKTA Studio workbench composition, without creating a parallel workbench.",
+      "evidence": [
+        "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_ATLAS.md",
+        "docs/CONTENT_OPERATIONS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA reuses EKTA canonical taxonomy, identifiers, provenance and governance.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/DATA_MODEL.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000003",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA uses CESA for canonical computational, mathematical and spatial engineering knowledge.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000005",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA composes hardware and embedded systems while HES retains detailed hardware-domain ownership.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/APPLICATION_DOMAINS.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "EKTA-ATL-000007",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "ASEA provides system-case and engineering decision methods that can be consumed by EKTA Studio.",
+      "evidence": [
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
+        "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+registry_version: "1.7.0"
+repository: "metsam-mastem/EKTA"
+canonical_branch: "main"
+updated_at: "2026-12-11"
+policy:
+  canonical_writes: "single-writer; isolated branches; exact-head CI and review evidence required"
+  merge_policy: "Merge only after exact-head CI, scope and security review; owner gate applies to canonical taxonomy, licensing, and governance changes."
+  status_vocabulary: [PROPOSED, IMPLEMENTED, CI_PASS, CI_PENDING, CI_REVALIDATION_REQUIRED, REVIEW_PENDING, INTEGRATION_PENDING, REBASE_REQUIRED, MERGED, BLOCKED, INTAKE_INCOMPLETE]
+  evidence_rule: "PASS applies only to the exact commit and checks observed; merged status identifies the merge commit."
+integrations:
+  - id: INT-GTC
+    name: "Gadget Time Capsule hardware knowledge atlas"
+    path: "integrations/gtc"
+    upstream: "https://github.com/metsam-mastem/GTC"
+    pinned_commit: "2f0229bd622de4e9ce22196e57fb986659dc7934"
+    status: PINNED
+    evidence: "GTC is a commit-pinned submodule on main; source remains upstream and is not copied into EKTA."
+    next: "Verify recursive clean clone, exact gitlink pin and source-license boundary."
+    risk: "Submodule content is independently governed; no bulk ingestion or relicensing is implied."
+workstreams:
+  - id: WS-UMSF
+    name: "Universal Multidimensional System Framework"
+    pr: 11
+    source_prs: [11]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: foundations
+    owner_gate: true
+    dependencies: []
+    outputs: [coordinate_semantics, data_contract, schema, python_validator, tests, ADR, safe_round_trip]
+    next: "Maintain semantic-coordinate and relation boundaries; add domain examples only through reviewed records."
+    evidence: "Merged into main as commit 29fe4f9b57c4642f3a3a66cc61c9e36f5efc3201; source PR exact head passed CI."
+    risk: "No renderer, database, editor, ontology reasoner, or time-series engine is claimed."
+  - id: WS-USDO
+    name: "Universal Structural and Dimensional Ontology"
+    pr: 28
+    source_prs: [13]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: foundations
+    owner_gate: true
+    dependencies: []
+    outputs: [facet_registry, entity_schema, relation_matrix, validator, tests]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "Proposed descriptive foundation only; must not replace canonical EKTA taxonomy."
+  - id: WS-MUA
+    name: "Mathematical Universe Architecture"
+    pr: 28
+    source_prs: [19]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: foundations
+    owner_gate: true
+    dependencies: [WS-USDO, WS-UMSF]
+    outputs: [UMO_schema, coordinate_frame_schema, structural_validator, quadratic_example, tests]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "Structural validation does not prove mathematical truth; no computation engine, proof system, transforms, renderer, or UI."
+  - id: WS-VEL
+    name: "Visual Engineering Language"
+    pr: 28
+    source_prs: [10]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: visual-engineering
+    owner_gate: true
+    dependencies: [WS-USDO, WS-UMSF]
+    outputs: [model_spec, card_catalog, JSON_schema, validator, DOT_exporter, example, tests]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "No editor UI, OCR/QR, external adapters, database, or code generation is claimed."
+  - id: WS-VES
+    name: "Universal Visual Engineering Studio"
+    pr: 20
+    source_prs: [20]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: visual-engineering
+    owner_gate: true
+    dependencies: [WS-VEL, WS-MUA, WS-UMSF]
+    outputs: [product_spec, architecture, typed_card_model, JSON_schemas, python_core, browser_prototype, tests]
+    next: "Run browser runtime QA and define the VES-versus-VEL boundary in a dedicated ADR."
+    evidence: "Merged into main as commit 4e19f76f63c0ebcd2e609b452c14943c61274654; source PR exact-head CI passed."
+    risk: "Browser runtime QA, Android/Windows packaging, adapters, collaboration, and plugin sandbox remain NOT_RUN or unimplemented."
+  - id: WS-ECPS
+    name: "Engineering Coordinate and Projection System"
+    pr: 24
+    source_prs: [24]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: federation
+    owner_gate: true
+    dependencies: [WS-UMSF, WS-MUA, WS-VEL, WS-VES]
+    outputs: [projection_spec, source_authority_matrix, JSON_schema, reference_compiler, tests]
+    next: "Add adapters only through separately versioned contracts; preserve read-only source authority."
+    evidence: "Merged into main as commit abb2d7d9c277f0a3183ed19324a588619946c759; source PR exact-head CI passed."
+    risk: "No live synchronization, CAD/PCB integration, renderer or round-trip editing is claimed."
+  - id: WS-COLLAB
+    name: "Collaboration and Organizational Engineering Atlas"
+    pr: 28
+    source_prs: [9]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: governance-practice
+    owner_gate: true
+    dependencies: []
+    outputs: [collaboration_method_record, source_register, charter_template, RACI_template, meeting_template, due_diligence_template]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "Not legal advice, certification, or proof of runtime multi-user collaboration."
+  - id: WS-GITHUB-DOCS
+    name: "GitHub Docs Curated Source"
+    pr: 28
+    source_prs: [8]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: knowledge-ingestion
+    owner_gate: true
+    dependencies: []
+    outputs: [source_record, taxonomy_crosswalk, intake_workflow, source_registry_entry]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "Full offline corpus is not built; linked third-party assets may have separate licenses."
+  - id: WS-ORG-MAP
+    name: "Engineering Knowledge Organization Crosswalk"
+    pr: 28
+    source_prs: [22]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: taxonomy-views
+    owner_gate: true
+    dependencies: []
+    outputs: [handwritten_note_analysis, 14_area_crosswalk, terminology_boundaries, documentation_lifecycle_crosswalk, validator, tests]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "The macro-areas must not replace the canonical 26 territories, 25 domains, 10 layers or 30 knowledge types."
+  - id: WS-UPDS
+    name: "Universal Project Documentation System"
+    pr: 28
+    source_prs: [23]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: governance-practice
+    owner_gate: true
+    dependencies: []
+    outputs: [document_schema, document_template_standard, project_state_records, continuity_protocol, read_only_registry_api, validator, tests, context_archive]
+    next: "Maintain the merged foundation; future changes require a scoped issue, tests and a reviewed PR."
+    evidence: "Merged into main as part of PR #28, merge commit 1f15ae4911a5dde98f934a4b071af18f0137a07c; consolidated exact-head push and pull-request CI runs 46811213582 and 46811219683 passed."
+    risk: "UPDS remains proposed; registry is read-only and clean-clone recovery/backup restore are NOT_RUN."
+  - id: WS-SEMICONDUCTOR
+    name: "Semiconductor, Processor and Microcontroller Atlas"
+    pr: 27
+    source_prs: [27]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: []
+    outputs: [device_family_taxonomy, unknown_ic_protocol, evidence_model, source_register, acceptance_plan]
+    next: "Continue manufacturer-backed, variant-specific records; verify datasheet revisions, lifecycle status and source provenance; add tested identification cases."
+    evidence: "PR #27 merged as commit c35f6ee18d8c8ebc28de602ea03cdc6e214c34cc. Follow-on catalog expansions in main commits fcb69bf59adc6c5172bbe3289cf5ebc78ec9d35f and d0083ca8834653668d10606cd52afe8f7608a7a6 extend the catalog through EKTA-CON-000035; 16 specialist atlas documents and 35 canonical concept records are indexed. Main CI run 46812590414 passed after YAML scalar corrections."
+    risk: "Atlas is a documentation baseline; it does not claim exhaustive part-number coverage or laboratory validation."
+  - id: WS-EID
+    name: "Electronics Identification and Intelligence"
+    pr: 35
+    source_prs: [26, 35]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR]
+    outputs: [identification_charter, safety_SOP, five_JSON_schemas, component_and_package_taxonomies, candidate_matrix, case_record, read_only_API, browser_workbench, CLI_validator, CI_tests, source_register]
+    next: "Acquire discriminating primary evidence for EID-CASE-0001; retain AMBIGUOUS until marking, package and manufacturer datasheet evidence converge; add source-backed cases."
+    evidence: "Baseline PR #26 merged as commit 695f6370f096cf0fb08d9eb3e77315fa71f06211. Runtime/workbench v0.2.0 merged in PR #35 as commit 7b98e50ee6f57e59af9e7e310f7dee73c3802aa9; main CI run 46812590414 passed. Exact part identity remains unresolved."
+    risk: "The 7N60C sample remains AMBIGUOUS; no exact part identity, pinout or electrical ratings are verified, and no electrical lab validation is claimed. API is read-only."
+  - id: WS-3DCAP
+    name: "3DCAP Guided 3D Capture integration"
+    pr: 25
+    source_prs: [25]
+    branch: "integration/3dcap-capture-reconstruction-v0.1"
+    status: BLOCKED
+    priority: P1
+    lane: external-integration
+    owner_gate: true
+    dependencies: []
+    outputs: [submodule_pin, integration_docs, source_inventory, knowledge_crosswalk, license_review]
+    next: "Complete explicit upstream license and supply-chain review before integrating the submodule into EKTA."
+    evidence: "Source PR #25 exact head 86fc6bf36bed219e8c3f83fcdcaae71f2333cfb7 passed CI; upstream repository has no declared license in the reviewed snapshot."
+    risk: "Do not copy, vendor, execute or redistribute upstream source/assets until license and security boundaries are approved."
+  - id: WS-ARCHIVE
+    name: "EKTA Concept-Series Archive Intake"
+    pr: 7
+    source_prs: [7]
+    branch: "archive-intake/ekta-concepts-2026-11-23"
+    status: BLOCKED
+    priority: P1
+    lane: knowledge-ingestion
+    owner_gate: true
+    dependencies: []
+    outputs: [source_manifest, SHA256_inventory, staged_operating_system_record]
+    next: "Recover all 15 source records and verify original hashes first. The source IDs EKTA-CON-000008–000022 collide with canonical IDs; after owner review, propose the next 15 unused canonical IDs after the current allocated range. Transfer and validate the 14 missing records before any promotion."
+    evidence: "Main contains canonical IDs EKTA-CON-000001–000035. PR #7 stages only the Operating System record (1 of 15); its source ID EKTA-CON-000008 collides with Hardware Knowledge Atlas. The manifest lists hashes for 15 source records, but the other 14 files are absent from the branch and source provenance is incomplete. Only the #000008 collision is confirmed; the remaining source IDs require individual reconciliation."
+    risk: "Do not promote records until ID allocation, source provenance, licensing and hashes are reconciled."
+
+  - id: WS-GTCSA
+    name: "Global Technology and Computing Systems Atlas"
+    pr: 40
+    source_prs: [40]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR, WS-UMSF, WS-MUA]
+    outputs: [company_ecosystem_atlas, cross_vendor_comparison, heterogeneous_compute_reference, source_register]
+    next: "Maintain the existing technology-systems atlas; extend through dedicated vendor dossiers and claim-level evidence without duplicating NCEA."
+    evidence: "PR #40 merged; main contains encyclopedia/technology-systems with README, COMPANY_ECOSYSTEMS, CROSS_VENDOR_COMPARISON, HETEROGENEOUS_COMPUTING_ARCHITECTURE and RESEARCH_REGISTER."
+    risk: "Company-level descriptions are not exhaustive SKU coverage or independent hardware validation."
+  - id: WS-NCEA
+    name: "NVIDIA Computing and Engineering Atlas"
+    pr: 41
+    source_prs: [41]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-SEMICONDUCTOR, WS-MUA]
+    outputs: [gpu_architecture, cuda_stack, numerical_computing, geometry_graphics, simulation, ai_hpc, verification_protocol]
+    next: "Reconcile NCEA with GTCSA; deepen architecture-generation and software-version-specific records, then add reproducible tests."
+    evidence: "PR #41 merged; main contains encyclopedia/nvidia-engineering with ten specialist documents and integration crosswalk."
+    risk: "Documentation baseline only; GPU experiments and independent benchmarks remain NOT RUN."
+  - id: WS-VENDOR-PLATFORMS
+    name: "Apple Intel Microsoft and Google Platform Engineering Atlas"
+    pr: 45
+    source_prs: [45]
+    branch: "orchestration/ekta-canonical-artifact-governance-2026-12-09"
+    status: PROPOSED
+    priority: P0
+    lane: vendor-ecosystems
+    owner_gate: true
+    dependencies: [WS-GTCSA, WS-NCEA, WS-SEMICONDUCTOR, WS-UMSF, WS-MUA]
+    outputs: [apple_platform_dossier, intel_platform_dossier, microsoft_platform_dossier, google_platform_dossier, vendor_source_register, canonical_artifact_policy, execution_orchestration, run_templates, handoff_templates]
+    next: "Expand each vendor draft into generation/version-specific claims, structured evidence and exact product compatibility matrices; apply canonical artifact policy to every run."
+    evidence: "PR #45 adds four vendor dossiers, vendor source register, canonical artifact policy, orchestration protocol, run/handoff templates and roadmap."
+    risk: "Current dossiers are research drafts; exact SKU coverage, full source review, hardware experiments and independent benchmarks remain NOT RUN."
+  - id: WS-SBHAE
+    name: "Smart Home and Building Automation Engineering"
+    pr: 97
+    source_prs: [97]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR, WS-EID]
+    outputs: [domain_taxonomy, system_architecture, module_catalog, protocol_matrix, safety_verification_requirements, implementation_roadmap, primary_source_register]
+    next: "Maintain the merged SBHAE atlas; define a read-only local device inventory pilot and select exact low-voltage hardware only after datasheet and safety review."
+    evidence: "PR #97 merged as commit 159f518cba1f0b425b64333eef5992cdbe8899cc on 2026-12-11. The SBHAE domain and seven specialist documents are in main; this does not verify physical devices, firmware, protocol adapters or installation."
+    risk: "No physical devices, firmware, protocol adapters, installation, certification or product-market validation are implemented or verified."
+
+  - id: WS-EDPA
+    name: "Electronics, Digital Logic and Processor Engineering Atlas"
+    pr: 108
+    source_prs: [108]
+    branch: "main"
+    status: MERGED
+    priority: P0
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-SEMICONDUCTOR, WS-EID]
+    outputs: [scientific_foundations, electronic_systems, digital_logic, processor_engineering, system_design, verification, standards_register]
+    next: "Maintain the merged EDPA atlas; deepen variant-specific engineering records with primary datasheets and reproducible validation."
+    evidence: "PR #108 merged; EDPA specialist documents and HES/repository-map cross-links are integrated."
+    risk: "Documentation baseline only; physical circuit, processor, timing, power and EMC validation remain NOT_RUN."
+  - id: WS-BAIE
+    name: "Bus Architecture and Interconnect Engineering"
+    pr: 130
+    source_prs: [130]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: hardware-knowledge
+    owner_gate: true
+    dependencies: [WS-EDPA, WS-SEMICONDUCTOR, WS-EID]
+    outputs: [bus_interface_schema, system_bus_model, data_address_power_control_bus, interconnect_topologies, verification_safety, source_register]
+    next: "Maintain the bus architecture extension; add protocol-specific implementations only with revision-pinned sources and executable conformance tests."
+    evidence: "PR #130 merged as commit 16b201f1ac620f8a640941e67b36b3ef0a179642; exact-head CI run 48710027930 passed."
+    risk: "Atlas and schema only; no physical bus implementation, electrical validation, protocol interoperability test or hardware safety certification is claimed."
+  - id: WS-DGI
+    name: "Data Graph Integrity and Repository Analytics"
+    pr: 121
+    source_prs: [121]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: knowledge-integrity
+    owner_gate: true
+    dependencies: []
+    outputs: [alias_collision_resolution, graph_integrity_metrics, repository_analytics_engine, domain_territory_coverage, corpus_inventory, audit_report, regression_tests, shared_unicode_normalizer]
+    next: "Maintain the shared normalizer and graph/analytics projections; extend coverage only with explicit denominators and exact-head regression evidence."
+    evidence: "PR #121 merged as commit d5adeb33827c0ab6c6743cc051ab96aac697c31b. Exact-head CI passed after alias-collision handling, independent predicate/target states, quoted-target parsing, domain-territory completeness, deterministic analytics and shared NFKC/Persian-Arabic normalization across search, graph and analytics."
+    risk: "Analytics covers canonical concepts and the selective document index, not every tracked file or artifact. Graph edge provenance is not yet evidence-grade; no complete repository graph or semantic corpus coverage is claimed."
+  - id: WS-SII
+    name: "Semantic Integration and Relationship Integrity"
+    pr: 127
+    source_prs: [127]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: semantic-validation
+    owner_gate: true
+    dependencies: [WS-DGI]
+    outputs: [semantic_integrity_validator, relation_audit, identity_collision_report, regression_tests, semantic_integration_spec]
+    next: "Maintain the semantic validator and shared-normalizer contract; expand relationship coverage only with typed predicates and evidence-backed records."
+    evidence: "PR #127 merged as commit 3a8d8b87d139030144079f8ff8316d96c68c44f8. Exact-head CI passed after the validator reused the shared Unicode/Persian normalizer and the invalid-predicate fixture was corrected."
+    risk: "Validator scope is encyclopedia/concepts plus relation registry only. Unresolved/ambiguous targets remain warnings; no repository-wide semantic completeness is claimed."
+  - id: WS-PAR
+    name: "Processing Adapter Runtime"
+    pr: 125
+    source_prs: [125]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: []
+    outputs: [adapter_registry, processing_result_envelope, provenance_event, result_schema, adapter_tests, execution_boundary]
+    next: "Merge PR #140 after exact-head tests confirm explicit side_effects declarations, schema acceptance of true/false, and rejection of undeclared custom adapters; preserve the trusted in-process/no-sandbox boundary."
+    evidence: "PR #125 merged into main as commit d8afbe9e24dfe2331b96972dc4a1971870e06c65. Exact-head CI passed after engine-ID validation, adapter-version matching, source-reference typing, detached output snapshot serialization and side-effect declaration reporting."
+    risk: "Bundled adapters are pure in-process transformations. Custom adapters are trusted Python code, not sandboxed; side_effects is descriptive, not enforcement. PR #140 corrects schema/runtime consistency; provenance events are returned, not durably persisted."
+  - id: WS-REF-COV
+    name: "Cross-Domain Reference Coverage"
+    pr: 128
+    source_prs: [128]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: reference-governance
+    owner_gate: true
+    dependencies: []
+    outputs: [reference_coverage_model, discovery_matrix, source_class_coverage_audit, regression_tests]
+    next: "Maintain the discovery matrix; validate candidate URLs, editions, licenses and claim-level support before promoting any candidate into the canonical source registry."
+    evidence: "PR #128 merged as commit 8ec094f772fb07f48e6480a51e684e9b04350509. The class-D security coverage gap was corrected before merge; the matrix remains discovery-only."
+    risk: "Candidates are not verified source records; URL reachability, current editions, license rights and claim-level support are not validated."
+  - id: WS-REA
+    name: "Reference and Engineering Assurance"
+    pr: 138
+    source_prs: [138]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: assurance-governance
+    owner_gate: true
+    dependencies: [WS-DGI, WS-SII]
+    outputs: [assurance_protocol, assessment_schema, source_authority_model, engineering_correctness_model, regression_tests]
+    next: "Maintain the assurance protocol; apply it to source and engineering records only through separately scoped assessments with claim-level evidence."
+    evidence: "PR #138 merged as commit ca08c9706fed59d6544fea37bf795a115fdfb979. Exact-head CI passed, including NOT_ASSESSED/null-score and ASSESSED/integer-score schema tests."
+    risk: "Specification and schema only; no existing source, claim, dataset or engineering record has been assessed or promoted by this PR."
+  - id: WS-PMCS
+    name: "Project Management, Control and Evaluation System"
+    pr: 131
+    source_prs: [131]
+    branch: "feat/pmcs-project-control-evaluation-0.1.0"
+    status: REBASE_REQUIRED
+    priority: P1
+    lane: project-governance
+    owner_gate: true
+    dependencies: [WS-UPDS, WS-DGI, WS-SII]
+    outputs: [project_record_schema, decision_log, risk_register, evaluation_engine, governance_validator, tests]
+    next: "Rebase onto current main after PR #140; remove stale registry/README edits, add required-gate completeness and mixed-evidence precedence tests, and pass exact-head CI."
+    evidence: "PR #131 remains a draft based on d8afbe9e24dfe2331b96972dc4a1971870e06c65, behind current main. Review identified missing required-gate completeness and mixed PASS/FAIL evidence precedence; registry ownership is now in main via PR #141."
+    risk: "Project-control specification and validator only; no automatic task execution, budgets or external integrations are enabled."
+  - id: WS-DARBAST
+    name: "Context and Meta-Context Architecture"
+    pr: 136
+    source_prs: [136]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: context-architecture
+    owner_gate: true
+    dependencies: [WS-UPDS, WS-SII]
+    outputs: [context_model, meta_context_schema, provenance_contract, scope_resolution, contradiction_resolution]
+    next: "Maintain the architecture specification; define read/write permissions, retention and deletion semantics before any runtime implementation."
+    evidence: "PR #136 merged as commit 784edd0623346b6c6a3f810e89f8208500905aaf. Exact-head CI passed; the deliverable remains an architecture specification."
+    risk: "Specification only; no persistent memory engine or automatic context mutation is claimed."
+  - id: WS-EXEC
+    name: "Executable Knowledge Capability Catalog"
+    pr: 137
+    source_prs: [137]
+    branch: "main"
+    status: MERGED
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: [WS-PAR, WS-DGI, WS-SII]
+    outputs: [capability_catalog, catalog_schema, validator, tests]
+    next: "Maintain the catalog; add canonical taxonomy crosswalks, schema-backed validation and fail-closed approval rules for file-writing capabilities before extending the catalog."
+    evidence: "PR #137 merged as commit fc7025f512fdd4a4fdaf7747694cf4368289ef45. Exact-head CI passed; registration does not grant execution permission."
+    risk: "Catalog and validation only; current free-form domain labels and graph-export file-write approval semantics require remediation. No arbitrary code execution, external provider, deployment, device I/O or actuation is enabled."
+
+  - id: WS-PROC-SIDEFX
+    name: "Processing Adapter Side-Effect Contract Correction"
+    pr: 140
+    source_prs: [140]
+    branch: "fix/processing-adapter-side-effects-contract-2026-12-11"
+    status: CI_REVALIDATION_REQUIRED
+    priority: P1
+    lane: processing-runtime
+    owner_gate: true
+    dependencies: [WS-PAR]
+    outputs: [explicit_side_effects_protocol, result_schema_boolean, adapter_registration_guard, custom_adapter_schema_tests, runtime_documentation]
+    next: "Pass exact-head and full EKTA CI; verify built-in adapters declare false, custom true envelopes validate, and missing/non-boolean declarations fail closed."
+    evidence: "PR #140 adds test-first regressions for undeclared adapters and schema/runtime mismatch. The initial exact-head test run failed on both expected cases; the implementation and schema correction are now pushed and exact-head CI is running."
+    risk: "side_effects remains declarative metadata, not sandbox enforcement. Custom adapters are trusted in-process Python code and must not be described as isolated."

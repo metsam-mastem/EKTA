@@ -1,0 +1,36 @@
+{
+  "subsystem_id": "EKTA-JARYAN-CS",
+  "name": "JARYAN Creative Studio",
+  "version": "0.1.0",
+  "status": "IMPLEMENTED",
+  "runtime_topology": "HYBRID",
+  "delivery_scope": "FULL",
+  "repository": "metsam-mastem/EKTA",
+  "autonomy_mode": "PLAN_ONLY",
+  "default_capabilities": ["DISCOVER", "INSPECT", "VIEW"],
+  "approval_required_for": ["IMPORT", "EDIT", "BUILD", "EXPORT", "PUBLISH"],
+  "prohibited_without_separate_authorization": [
+    "INSTALL",
+    "MODEL_DOWNLOAD",
+    "WEIGHT_DOWNLOAD",
+    "ACCOUNT_CREATE",
+    "PAYMENT",
+    "SUBSCRIPTION",
+    "DEPLOY",
+    "PUBLISH"
+  ],
+  "integration_authorities": {
+    "agent_ecosystem": "docs/AGENT_ECOSYSTEM/README.md",
+    "plugin_orchestration": "docs/PLUGIN_ORCHESTRATION/README.md",
+    "tool_adapters": "docs/EKTA_STUDIO/TOOL_ADAPTERS.md",
+    "creative_arts_atlas": "docs/CREATIVE_ARTS_ATLAS/README.md",
+    "instagram_intake": "projects/instagram-content-intelligence/README.md"
+  },
+  "implementation_boundary": {
+    "model_execution": "NOT_ENABLED",
+    "media_editing": "NOT_ENABLED",
+    "provider_calls": "NOT_ENABLED",
+    "publishing": "NOT_ENABLED",
+    "schema_validation_library": "jsonschema"
+  }
+}

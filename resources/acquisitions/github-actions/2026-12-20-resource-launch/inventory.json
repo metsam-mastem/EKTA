@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.1.0",
+  "acquisition_id": "github-actions-resource-launch-2026-12-20",
+  "repository": "metsam-mastem/EKTA",
+  "source": {
+    "workflow": "resource-launch.yml",
+    "workflow_name": "EKTA Office + Design Resource Launch",
+    "run_id": 50707616536,
+    "run_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50707616536",
+    "source_commit": "94625345c44e4d8d47bb5e3b60a8fd9a2a2208df",
+    "artifact_id": 17399231353,
+    "artifact_name": "ekta-resource-launch",
+    "artifact_size_bytes": 95216613,
+    "artifact_sha256": "a56bcb5be3baca45bcd03f57e6dc15298bdee833544ef3671f75893f725fb241",
+    "artifact_expires_at": "2027-01-04T01:27:53Z",
+    "downloaded_and_inspected": true
+  },
+  "result": {
+    "status": "PASS",
+    "downloaded_design_assets": 6,
+    "failed_downloads": 0,
+    "office_downloaded_assets": 0,
+    "office_catalog_only_items": 30,
+    "design_payload_bytes": 49244032,
+    "design_bundle_bytes": 47584208,
+    "combined_bundle_bytes": 95185337,
+    "note": "A successful acquisition run directly published its immutable GitHub Release after artifact upload. Six design archives were acquired; Office remains catalog-only."
+  },
+  "assets": [
+    {
+      "id": "shadcn-admin",
+      "file": "shadcn-admin.zip",
+      "repository": "satnaing/shadcn-admin",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 1326868,
+      "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
+      "entries": 266,
+      "uncompressed_bytes": 2063234
+    },
+    {
+      "id": "shadcnstore-dashboard",
+      "file": "shadcnstore-dashboard.zip",
+      "repository": "shadcnstore/shadcn-dashboard-landing-template",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 563663,
+      "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
+      "entries": 335,
+      "uncompressed_bytes": 1396982
+    },
+    {
+      "id": "gentelella",
+      "file": "gentelella.zip",
+      "repository": "ColorlibHQ/gentelella",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 18648527,
+      "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
+      "entries": 240,
+      "uncompressed_bytes": 20713166
+    },
+    {
+      "id": "shadcn-ui",
+      "file": "shadcn-ui.zip",
+      "repository": "shadcn-ui/ui",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 25879525,
+      "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
+      "entries": 6580,
+      "uncompressed_bytes": 52610249
+    },
+    {
+      "id": "tremor",
+      "file": "tremor.zip",
+      "repository": "tremorlabs/tremor",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 1204589,
+      "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
+      "entries": 198,
+      "uncompressed_bytes": 1850926
+    },
+    {
+      "id": "radix-primitives",
+      "file": "radix-primitives.zip",
+      "repository": "radix-ui/primitives",
+      "license": "MIT",
+      "license_file_present": true,
+      "bytes": 1620860,
+      "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
+      "entries": 808,
+      "uncompressed_bytes": 4663365
+    }
+  ],
+  "integrity": {
+    "downloaded_archive_sha256": "a56bcb5be3baca45bcd03f57e6dc15298bdee833544ef3671f75893f725fb241",
+    "downloaded_archive_size_bytes": 95216613,
+    "verification": "GitHub Actions artifact digest verified from the artifact API; source archive report confirms six design archives with SHA-256 values and license files; release ZIP integrity test passed in the publishing workflow.",
+    "execution": "not-executed",
+    "extraction": "not-performed"
+  },
+  "storage_policy": {
+    "repository_manifest": "resources/design/manifest.json",
+    "configured_store_binary_in_git": false,
+    "repository_binary_copy": "not-added",
+    "reason": "Preserve the explicit policy against storing downloaded binaries in ordinary Git history. Metadata, provenance and hashes remain in Git; the measured bundle is retained as a versioned GitHub Release.",
+    "durable_release_copy": "published"
+  },
+  "durable_storage": {
+    "provider": "github_releases",
+    "state": "PUBLISHED",
+    "release_id": 490580629,
+    "tag": "resources-run-50707616536",
+    "title": "EKTA Resource Bundle — Run 50707616536",
+    "release_url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707616536",
+    "published_at": "2026-12-21T01:28:02Z",
+    "assets": [
+      {
+        "name": "ekta-resource-launch-50707616536.zip",
+        "asset_id": 913400873,
+        "size_bytes": 95189118,
+        "sha256": "0858013a3d6ba4507464ad9cde83dd69b626ff6b30c1b36f38038651f2fe01aa",
+        "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/ekta-resource-launch-50707616536.zip"
+      },
+      {
+        "name": "resource-release-manifest.json",
+        "asset_id": 913400877,
+        "size_bytes": 581,
+        "sha256": "5e48ba7657eddc3c18596e703a581bfba44a4bdf507a3e44a5b327fa8e8be54a",
+        "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/resource-release-manifest.json"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "asset_id": 913400874,
+        "size_bytes": 103,
+        "sha256": "6a93192e4a96042a4fda34558296a2dd9388144cc0de2d451681ff03a42787ad",
+        "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/SHA256SUMS.txt"
+      }
+    ],
+    "package_sha256": "0858013a3d6ba4507464ad9cde83dd69b626ff6b30c1b36f38038651f2fe01aa",
+    "package_size_bytes": 95189118,
+    "verification": {
+      "release_published": "PASS",
+      "release_asset_metadata": "PASS",
+      "package_zip_integrity": "PASS",
+      "package_sha256_source": "GitHub Release asset API digest",
+      "package_archive_download_and_local_rehash": "NOT_RUN",
+      "source_archive_execution": "NOT_PERFORMED"
+    }
+  },
+  "acquisition_runs": [
+    {
+      "source": {
+        "workflow": "resource-launch.yml",
+        "run_id": 50685076443,
+        "run_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50685076443",
+        "artifact_id": 17389927388,
+        "artifact_name": "ekta-resource-launch",
+        "artifact_size_bytes": 95216616,
+        "artifact_sha256": "c6952e70b38fa4b25eb6c813ee415bf1013792dcf1fbb70e7af35c4b434a420f",
+        "artifact_expires_at": "2027-01-03T23:22:18Z",
+        "downloaded_and_inspected": true
+      },
+      "result": {
+        "status": "PASS",
+        "downloaded_design_assets": 6,
+        "failed_downloads": 0,
+        "office_downloaded_assets": 0,
+        "office_catalog_only_items": 30,
+        "design_payload_bytes": 49244032,
+        "design_bundle_bytes": 47584208,
+        "combined_bundle_bytes": 95185335,
+        "note": "The Actions artifact ZIP contains the design archive bundle and acquisition reports. The bundle was downloaded and inspected; source archives were not extracted or executed."
+      },
+      "assets": [
+        {
+          "id": "shadcn-admin",
+          "file": "shadcn-admin.zip",
+          "repository": "satnaing/shadcn-admin",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1326868,
+          "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
+          "entries": 266,
+          "uncompressed_bytes": 2063234
+        },
+        {
+          "id": "shadcnstore-dashboard",
+          "file": "shadcnstore-dashboard.zip",
+          "repository": "shadcnstore/shadcn-dashboard-landing-template",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 563663,
+          "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
+          "entries": 335,
+          "uncompressed_bytes": 1396982
+        },
+        {
+          "id": "gentelella",
+          "file": "gentelella.zip",
+          "repository": "ColorlibHQ/gentelella",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 18648527,
+          "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
+          "entries": 240,
+          "uncompressed_bytes": 20713166
+        },
+        {
+          "id": "shadcn-ui",
+          "file": "shadcn-ui.zip",
+          "repository": "shadcn-ui/ui",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 25879525,
+          "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
+          "entries": 6580,
+          "uncompressed_bytes": 52610249
+        },
+        {
+          "id": "tremor",
+          "file": "tremor.zip",
+          "repository": "tremorlabs/tremor",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1204589,
+          "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
+          "entries": 198,
+          "uncompressed_bytes": 1850926
+        },
+        {
+          "id": "radix-primitives",
+          "file": "radix-primitives.zip",
+          "repository": "radix-ui/primitives",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1620860,
+          "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
+          "entries": 808,
+          "uncompressed_bytes": 4663365
+        }
+      ],
+      "integrity": {
+        "downloaded_archive_sha256": "c6952e70b38fa4b25eb6c813ee415bf1013792dcf1fbb70e7af35c4b434a420f",
+        "downloaded_archive_size_bytes": 95216616,
+        "verification": "ZIP listing and nested ZIP listing completed; all six design archives report license files and SHA-256 digests in the workflow report.",
+        "execution": "not-executed",
+        "extraction": "not-performed"
+      },
+      "durable_storage": null
+    },
+    {
+      "source": {
+        "workflow": "resource-launch.yml",
+        "workflow_name": "EKTA Office + Design Resource Launch",
+        "run_id": 50707119898,
+        "run_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50707119898",
+        "source_commit": "209b555fda570a532a49de3ee7b757cca6d80c1d",
+        "artifact_id": 17398791742,
+        "artifact_name": "ekta-resource-launch",
+        "artifact_size_bytes": 95216619,
+        "artifact_sha256": "fc4127dfd99fe930fc66b7707e6830366e822b03cc5af0ba60662721212cab19",
+        "artifact_expires_at": "2027-01-04T01:23:29Z",
+        "downloaded_and_inspected": true
+      },
+      "result": {
+        "status": "PASS",
+        "downloaded_design_assets": 6,
+        "failed_downloads": 0,
+        "office_downloaded_assets": 0,
+        "office_catalog_only_items": 30,
+        "design_payload_bytes": 49244032,
+        "design_bundle_bytes": 47584208,
+        "combined_bundle_bytes": 95185337,
+        "note": "A fresh successful resource-launch run was downloaded and inspected. Six design archives were acquired; Office remains catalog-only. The release package is published separately in GitHub Releases."
+      },
+      "assets": [
+        {
+          "id": "shadcn-admin",
+          "file": "shadcn-admin.zip",
+          "repository": "satnaing/shadcn-admin",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1326868,
+          "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
+          "entries": 266,
+          "uncompressed_bytes": 2063234
+        },
+        {
+          "id": "shadcnstore-dashboard",
+          "file": "shadcnstore-dashboard.zip",
+          "repository": "shadcnstore/shadcn-dashboard-landing-template",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 563663,
+          "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
+          "entries": 335,
+          "uncompressed_bytes": 1396982
+        },
+        {
+          "id": "gentelella",
+          "file": "gentelella.zip",
+          "repository": "ColorlibHQ/gentelella",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 18648527,
+          "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
+          "entries": 240,
+          "uncompressed_bytes": 20713166
+        },
+        {
+          "id": "shadcn-ui",
+          "file": "shadcn-ui.zip",
+          "repository": "shadcn-ui/ui",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 25879525,
+          "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
+          "entries": 6580,
+          "uncompressed_bytes": 52610249
+        },
+        {
+          "id": "tremor",
+          "file": "tremor.zip",
+          "repository": "tremorlabs/tremor",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1204589,
+          "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
+          "entries": 198,
+          "uncompressed_bytes": 1850926
+        },
+        {
+          "id": "radix-primitives",
+          "file": "radix-primitives.zip",
+          "repository": "radix-ui/primitives",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1620860,
+          "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
+          "entries": 808,
+          "uncompressed_bytes": 4663365
+        }
+      ],
+      "integrity": {
+        "downloaded_archive_sha256": "fc4127dfd99fe930fc66b7707e6830366e822b03cc5af0ba60662721212cab19",
+        "downloaded_archive_size_bytes": 95216619,
+        "verification": "GitHub Actions artifact digest verified from the artifact API; artifact contents inspected and launch-report.json confirms six design archives with SHA-256 values and license files.",
+        "execution": "not-executed",
+        "extraction": "not-performed"
+      },
+      "durable_storage": {
+        "provider": "github_releases",
+        "state": "PUBLISHED",
+        "release_id": 490578563,
+        "tag": "resources-run-50707119898",
+        "title": "EKTA Resource Bundle — Run 50707119898",
+        "release_url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707119898",
+        "published_at": "2026-12-21T01:24:42Z",
+        "assets": [
+          {
+            "name": "ekta-resource-launch-50707119898.zip",
+            "asset_id": 913388542,
+            "size_bytes": 95189120,
+            "sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/ekta-resource-launch-50707119898.zip"
+          },
+          {
+            "name": "resource-release-manifest.json",
+            "asset_id": 913388548,
+            "size_bytes": 581,
+            "sha256": "6e4f1de90157547f2a8363567ab3fe5275144679d47e7f01da03b37fca008643",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/resource-release-manifest.json"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "asset_id": 913388551,
+            "size_bytes": 103,
+            "sha256": "0f4c3512cff41ec8cfdd160546884a18f2971d2ca05871a63fe962210c6d033a",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707119898/SHA256SUMS.txt"
+          }
+        ],
+        "package_sha256": "3e883cb53ab89fd7ad34cbf9a8b8350440723ce5ca2f0fa34fcd6156e0d1b5c1",
+        "package_size_bytes": 95189120,
+        "verification": {
+          "release_published": "PASS",
+          "release_asset_metadata": "PASS",
+          "package_sha256_source": "GitHub Release asset API digest",
+          "package_archive_download_and_local_rehash": "NOT_RUN",
+          "source_archive_execution": "NOT_PERFORMED"
+        }
+      }
+    },
+    {
+      "source": {
+        "workflow": "resource-launch.yml",
+        "workflow_name": "EKTA Office + Design Resource Launch",
+        "run_id": 50707616536,
+        "run_url": "https://github.com/metsam-mastem/EKTA/actions/runs/50707616536",
+        "source_commit": "94625345c44e4d8d47bb5e3b60a8fd9a2a2208df",
+        "artifact_id": 17399231353,
+        "artifact_name": "ekta-resource-launch",
+        "artifact_size_bytes": 95216613,
+        "artifact_sha256": "a56bcb5be3baca45bcd03f57e6dc15298bdee833544ef3671f75893f725fb241",
+        "artifact_expires_at": "2027-01-04T01:27:53Z",
+        "downloaded_and_inspected": true
+      },
+      "result": {
+        "status": "PASS",
+        "downloaded_design_assets": 6,
+        "failed_downloads": 0,
+        "office_downloaded_assets": 0,
+        "office_catalog_only_items": 30,
+        "design_payload_bytes": 49244032,
+        "design_bundle_bytes": 47584208,
+        "combined_bundle_bytes": 95185337,
+        "note": "A successful acquisition run directly published its immutable GitHub Release after artifact upload. Six design archives were acquired; Office remains catalog-only."
+      },
+      "assets": [
+        {
+          "id": "shadcn-admin",
+          "file": "shadcn-admin.zip",
+          "repository": "satnaing/shadcn-admin",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1326868,
+          "sha256": "4a7eae0d5fd51f25b150a0d2e59570e9de1d2e6c75ca46e9c3268db41d0e40cd",
+          "entries": 266,
+          "uncompressed_bytes": 2063234
+        },
+        {
+          "id": "shadcnstore-dashboard",
+          "file": "shadcnstore-dashboard.zip",
+          "repository": "shadcnstore/shadcn-dashboard-landing-template",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 563663,
+          "sha256": "921fc4dea7bc1a7dd7aa66011dd3024eb69f07a6093af341bffd29ec91fdf669",
+          "entries": 335,
+          "uncompressed_bytes": 1396982
+        },
+        {
+          "id": "gentelella",
+          "file": "gentelella.zip",
+          "repository": "ColorlibHQ/gentelella",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 18648527,
+          "sha256": "de08dfe13137b1bf94f7217122d2e8e62a722baf1a69b6196168fe743fad1867",
+          "entries": 240,
+          "uncompressed_bytes": 20713166
+        },
+        {
+          "id": "shadcn-ui",
+          "file": "shadcn-ui.zip",
+          "repository": "shadcn-ui/ui",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 25879525,
+          "sha256": "aecb44c541b00080c800a43c4422d72d4afc64356612b3784d368f0ea95c571d",
+          "entries": 6580,
+          "uncompressed_bytes": 52610249
+        },
+        {
+          "id": "tremor",
+          "file": "tremor.zip",
+          "repository": "tremorlabs/tremor",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1204589,
+          "sha256": "35a18e7786a019547519679d55cd16d50299aa13d479cbd5d13c107a15c645cc",
+          "entries": 198,
+          "uncompressed_bytes": 1850926
+        },
+        {
+          "id": "radix-primitives",
+          "file": "radix-primitives.zip",
+          "repository": "radix-ui/primitives",
+          "license": "MIT",
+          "license_file_present": true,
+          "bytes": 1620860,
+          "sha256": "0a35c8a6e2e4cb46ed60fae2347c965baf1ca05214af64ea00a024f3472768a9",
+          "entries": 808,
+          "uncompressed_bytes": 4663365
+        }
+      ],
+      "integrity": {
+        "downloaded_archive_sha256": "a56bcb5be3baca45bcd03f57e6dc15298bdee833544ef3671f75893f725fb241",
+        "downloaded_archive_size_bytes": 95216613,
+        "verification": "GitHub Actions artifact digest verified from the artifact API; source archive report confirms six design archives with SHA-256 values and license files; release ZIP integrity test passed in the publishing workflow.",
+        "execution": "not-executed",
+        "extraction": "not-performed"
+      },
+      "durable_storage": {
+        "provider": "github_releases",
+        "state": "PUBLISHED",
+        "release_id": 490580629,
+        "tag": "resources-run-50707616536",
+        "title": "EKTA Resource Bundle — Run 50707616536",
+        "release_url": "https://github.com/metsam-mastem/EKTA/releases/tag/resources-run-50707616536",
+        "published_at": "2026-12-21T01:28:02Z",
+        "assets": [
+          {
+            "name": "ekta-resource-launch-50707616536.zip",
+            "asset_id": 913400873,
+            "size_bytes": 95189118,
+            "sha256": "0858013a3d6ba4507464ad9cde83dd69b626ff6b30c1b36f38038651f2fe01aa",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/ekta-resource-launch-50707616536.zip"
+          },
+          {
+            "name": "resource-release-manifest.json",
+            "asset_id": 913400877,
+            "size_bytes": 581,
+            "sha256": "5e48ba7657eddc3c18596e703a581bfba44a4bdf507a3e44a5b327fa8e8be54a",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/resource-release-manifest.json"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "asset_id": 913400874,
+            "size_bytes": 103,
+            "sha256": "6a93192e4a96042a4fda34558296a2dd9388144cc0de2d451681ff03a42787ad",
+            "download_url": "https://github.com/metsam-mastem/EKTA/releases/download/resources-run-50707616536/SHA256SUMS.txt"
+          }
+        ],
+        "package_sha256": "0858013a3d6ba4507464ad9cde83dd69b626ff6b30c1b36f38038651f2fe01aa",
+        "package_size_bytes": 95189118,
+        "verification": {
+          "release_published": "PASS",
+          "release_asset_metadata": "PASS",
+          "package_zip_integrity": "PASS",
+          "package_sha256_source": "GitHub Release asset API digest",
+          "package_archive_download_and_local_rehash": "NOT_RUN",
+          "source_archive_execution": "NOT_PERFORMED"
+        }
+      }
+    }
+  ]
+}

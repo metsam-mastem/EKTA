@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/projects/vision-intelligence-agent/schemas/analysis-report.schema.json",
+  "title": "VIA Analysis Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_id", "asset_ids", "findings", "limitations", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_id": {"type": "string", "minLength": 1},
+    "asset_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "claim_type", "statement", "status", "evidence", "confidence"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "claim_type": {"enum": ["OBSERVATION", "INFERENCE", "HYPOTHESIS", "EXTERNALLY_VERIFIED"]},
+          "statement": {"type": "string", "minLength": 1},
+          "status": {"enum": ["PROPOSED", "REVIEWED", "VERIFIED", "REJECTED", "UNKNOWN"]},
+          "evidence": {"type": "array", "items": {"type": "object"}},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "model": {"type": ["object", "null"]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

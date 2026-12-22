@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "repositories": [
+    {
+      "name": "REPLACE_WITH_SAFE_DIRECTORY_NAME",
+      "url": "https://github.com/OWNER/REPOSITORY.git",
+      "commit": "0000000000000000000000000000000000000000",
+      "license": "REVIEW_REQUIRED",
+      "review_status": "NOT_APPROVED"
+    }
+  ]
+}

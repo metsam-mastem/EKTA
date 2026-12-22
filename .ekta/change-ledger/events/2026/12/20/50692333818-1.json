@@ -1,0 +1,39 @@
+{
+  "event_id": "50692333818-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-21T02:34:23+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "50692333818-1",
+    "workflow_run_id": "50692333818",
+    "ref": "refs/heads/feat/omnimind-role-charter-v0.1",
+    "commit_sha": "fadc347456c2e70452e9842803312839a5ef336a",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(omnimind): define memory graph and database crosswalk",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50692333818"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+manifest_version: "1.0.0"
+task_id: "TASK-20261220-EAIR-001"
+created_at: "2026-12-20T00:00:00Z"
+actor:
+  actor_type: "ai_model"
+  display_name: "ChatGPT"
+  model: "GPT-6"
+  provider: "OpenAI"
+  agent_version: null
+  toolchain:
+    - "GitHub MCP"
+  session_or_run_id: null
+intent: "Establish a canonical repository-wide asset registry, model contribution protocol, and supported GitHub change-event ledger."
+change_scope:
+  - "registry/asset-intelligence/"
+  - ".github/workflows/ekta-change-ledger.yml"
+  - "governance/change-manifests/2026/12/"
+operations:
+  - operation: "create"
+    path: "registry/asset-intelligence/README.md"
+    summary: "Document EAIR purpose, asset classes, identity, evidence rules, and governance."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/registry.json"
+    summary: "Define canonical registry identity, classes, lifecycle, classification axes, query parameters, and change-capture model."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/schemas/"
+    summary: "Add JSON schemas for asset records, repository change events, and AI/automation change manifests."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/AGENT_REGISTRATION_PROTOCOL.md"
+    summary: "Define mandatory model and automation contribution, evidence, and handoff requirements."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/CHANGE_LEDGER_PROTOCOL.md"
+    summary: "Define repository event capture, privacy limits, retention, and verification."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/CHANGE_MANIFEST_TEMPLATE.yml"
+    summary: "Provide a reusable model/agent change declaration template."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: "registry/asset-intelligence/COVERAGE_BASELINE.md"
+    summary: "Record the initial asset inventory snapshot and known data-quality deviations."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+  - operation: "create"
+    path: ".github/workflows/ekta-change-ledger.yml"
+    summary: "Add event-driven GitHub Actions workflow for supported repository events."
+    asset_ids:
+      - "EKTA-REG-EAIR-0001"
+decisions:
+  - "Use one canonical cross-domain registry with immutable IDs and normalized metadata."
+  - "Keep domain taxonomies authoritative; EAIR adds identity and cross-domain indexing."
+  - "Separate platform-observed events from agent-declared activity."
+  - "Do not claim visibility into repository reads, visits, clones, or fetches."
+  - "Keep changes on a feature branch; do not merge or publish."
+alternatives_rejected:
+  - "Treating folder names or README files as stable asset identity."
+  - "Claiming GitHub can audit every repository visitor or reader."
+  - "Treating source metadata discovery as proof of download or execution."
+verification:
+  status: "PARTIAL"
+  commands:
+    - "GitHub fetch_file for all four JSON documents and the workflow file on the feature branch"
+  results:
+    - "All four JSON documents parsed successfully as JSON."
+    - "Workflow expected sections were present; YAML parser, Actions execution, and end-to-end event capture were not run."
+  evidence_refs:
+    - "https://github.com/metsam-mastem/EKTA/tree/feat/asset-intelligence-registry-v1/registry/asset-intelligence"
+    - "https://github.com/metsam-mastem/EKTA/blob/feat/asset-intelligence-registry-v1/.github/workflows/ekta-change-ledger.yml"
+security_and_privacy:
+  - "Workflow does not checkout or execute pull request code."
+  - "Ledger stores platform actor login and event metadata only; no secrets or IP addresses."
+  - "External PR event uses pull_request_target and must remain metadata-only."
+limitations:
+  - "Workflow is not active on main until reviewed and merged."
+  - "Workflow runtime and branch-protection compatibility have not been tested."
+  - "Model identity is declared by the agent and is not cryptographic proof."
+  - "GitHub does not expose a complete repository read/visitor/clone/fetch audit stream."
+  - "A complete per-file asset catalog has not yet been generated."
+follow_up:
+  - "Review workflow security and run a controlled workflow_dispatch after merge."
+  - "Generate reproducible inventory from a pinned main commit."
+  - "Create and validate individual asset records for all logical assets."
+  - "Reconcile SOURCE registry declared count 56 with its 139 resource records."
+commit_sha: "6379fb349a121caa190f25ae6724f58164155a34"
+pull_request: null

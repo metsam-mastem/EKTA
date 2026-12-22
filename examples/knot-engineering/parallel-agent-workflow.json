@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "graph_id": "KNOT-GRAPH-PARALLEL-AGENT-001",
+  "name": "Plan-only parallel engineering workflow",
+  "description": "A declarative example of fan-out, independent work branches and a gated join. No agents are executed.",
+  "maturity": "PROPOSED",
+  "execution_mode": "PLAN_ONLY",
+  "nodes": [
+    {"id": "INPUT", "type": "source", "label": "Task input", "outputs": ["task"]},
+    {"id": "DISPATCH", "type": "junction", "label": "Explicit fan-out", "inputs": ["task"], "outputs": ["design", "test", "research"]},
+    {"id": "DESIGN", "type": "processor", "label": "Design work package", "inputs": ["design"], "outputs": ["design_result"]},
+    {"id": "TEST", "type": "processor", "label": "Test work package", "inputs": ["test"], "outputs": ["test_result"]},
+    {"id": "RESEARCH", "type": "processor", "label": "Research work package", "inputs": ["research"], "outputs": ["research_result"]},
+    {"id": "REVIEW", "type": "gate", "label": "Evidence and contract review", "inputs": ["design_result", "test_result", "research_result"], "outputs": ["approved_package"]},
+    {"id": "OUTPUT", "type": "sink", "label": "Reviewed artifact"}
+  ],
+  "edges": [
+    {"id": "E-001", "type": "data_flow", "from": "INPUT", "to": "DISPATCH", "from_port": "task", "to_port": "task"},
+    {"id": "E-002", "type": "control_flow", "from": "DISPATCH", "to": "DESIGN", "from_port": "design", "to_port": "design"},
+    {"id": "E-003", "type": "control_flow", "from": "DISPATCH", "to": "TEST", "from_port": "test", "to_port": "test"},
+    {"id": "E-004", "type": "control_flow", "from": "DISPATCH", "to": "RESEARCH", "from_port": "research", "to_port": "research"},
+    {"id": "E-005", "type": "data_flow", "from": "DESIGN", "to": "REVIEW", "from_port": "design_result", "to_port": "design_result"},
+    {"id": "E-006", "type": "data_flow", "from": "TEST", "to": "REVIEW", "from_port": "test_result", "to_port": "test_result"},
+    {"id": "E-007", "type": "data_flow", "from": "RESEARCH", "to": "REVIEW", "from_port": "research_result", "to_port": "research_result"},
+    {"id": "E-008", "type": "control_flow", "from": "REVIEW", "to": "OUTPUT", "from_port": "approved_package", "to_port": "reviewed"}
+  ],
+  "constraints": ["PLAN_ONLY", "No external side effects", "All branches required before review"],
+  "evidence": []
+}

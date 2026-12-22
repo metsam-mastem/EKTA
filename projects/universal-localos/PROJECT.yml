@@ -1,0 +1,28 @@
+project_id: ULOS
+name: Universal LocalOS
+version: 0.1.0
+status: MVP_IMPLEMENTED_DEVICE_VALIDATION_NOT_RUN
+product_type: local_first_modular_workbench
+product_mode: hybrid_evolution_local_execution
+scope: universal
+execution_mode: local
+extensibility_priority: high
+canonical_host: metsam-mastem/EKTA
+repository_path: projects/universal-localos
+runtime: browser_pwa
+persistence: localStorage
+plugin_execution: disabled_manifest_only
+external_services_required: false
+acceptance:
+  automated_tests: 6
+  passed: 6
+  failed: 0
+  browser_smoke: NOT_RUN
+  target_device_validation: NOT_RUN
+non_goals:
+  - bootable_operating_system
+  - custom_kernel
+  - production_multi_tenant_saas
+  - arbitrary_plugin_code_execution
+  - encrypted_storage_claim
+  - cross_device_sync

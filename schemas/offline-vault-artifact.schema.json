@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/offline-vault-artifact.schema.json",
+  "title": "EKTA Offline Vault Artifact Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "kind", "object_hash", "files", "total_bytes", "source", "license", "lifecycle", "created_utc"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "artifact_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "kind": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$"},
+    "object_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"], "properties": {"path": {"type": "string", "minLength": 1}, "size": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "total_bytes": {"type": "integer", "minimum": 0},
+    "source": {"type": "object", "additionalProperties": false, "required": ["provider", "locator", "revision"], "properties": {"provider": {"type": "string", "minLength": 1}, "locator": {"type": "string", "minLength": 1}, "revision": {"type": "string", "minLength": 1}}},
+    "license": {"type": "object", "additionalProperties": false, "required": ["identifier", "review_status", "distribution", "review_note"], "properties": {"identifier": {"type": "string", "minLength": 1}, "review_status": {"const": "REVIEW_REQUIRED"}, "distribution": {"const": "LOCAL_ONLY"}, "review_note": {"const": ""}}},
+    "lifecycle": {"const": "VERIFIED_LOCAL_ONLY"},
+    "created_utc": {"type": "string", "minLength": 1}
+  }
+}

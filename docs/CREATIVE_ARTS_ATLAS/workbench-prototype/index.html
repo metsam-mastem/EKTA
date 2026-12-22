@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>آزمایشگاه هنر مولد | EKTA CAEA</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1a1e26;--line:#343b49;--text:#edf0f5;--muted:#aab3c2;--accent:#a8d7c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,30px);margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}
+.preview,.controls{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.preview{padding:12px;display:flex;flex-direction:column;gap:10px}
+.canvas-wrap{background:#0b0d12;border-radius:10px;overflow:hidden;min-height:320px;display:grid;place-items:center}
+canvas{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain}
+.controls{padding:18px;display:flex;flex-direction:column;gap:16px}
+.field{display:grid;gap:5px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+input,select,button{font:inherit}input[type=number],select{width:100%;background:#10141b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:1px solid var(--line);border-radius:9px;background:#252d38;color:var(--text);padding:10px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:#101916;border-color:var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.meta{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+h2{font-size:16px;margin:0 0 4px}.section{border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}.controls{grid-row:1}.canvas-wrap{min-height:240px}header{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>آزمایشگاه هنر مولد</h1><p>CAEA · نمونه اولیه مستقل و آفلاین · تولید هندسه پارامتریک</p></div>
+ <div class="meta">EKTA / Creative Engineering</div>
+</header>
+<main>
+ <section class="preview" aria-label="پیش‌نمایش اثر">
+  <div class="canvas-wrap"><canvas id="art" width="1000" height="1000" aria-label="ترکیب هندسی تولیدشده"></canvas></div>
+  <div class="meta" id="status" role="status" aria-live="polite">آماده تولید</div>
+  <div class="actions">
+   <button id="exportPng">خروجی PNG</button>
+   <button id="exportSvg">خروجی SVG</button>
+  </div>
+  <button id="copyParams">کپی پارامترها و بذر تولید</button>
+ </section>
+ <aside class="controls">
+  <h2>پارامترهای تولید</h2>
+  <div class="field"><label for="seed">بذر تصادفی (Seed)</label><input id="seed" type="number" value="20261215" min="1" max="2147483647" step="1"></div>
+  <div class="field"><label for="symmetry">تقارن <output id="symmetryValue">8</output></label><input id="symmetry" type="range" min="1" max="24" value="8"></div>
+  <div class="field"><label for="density">تراکم عناصر <output id="densityValue">64</output></label><input id="density" type="range" min="12" max="180" value="64"></div>
+  <div class="field"><label for="scale">مقیاس <output id="scaleValue">0.75</output></label><input id="scale" type="range" min="25" max="100" value="75"></div>
+  <div class="field"><label for="palette">سامانه رنگ</label>
+   <select id="palette">
+    <option value="mineral">معدنی</option><option value="ember">حرارتی</option><option value="ocean">اقیانوسی</option><option value="mono">تک‌رنگ</option>
+   </select>
+  </div>
+  <button class="primary" id="generate">تولید ترکیب</button>
+  <div class="section"><h2>روش استفاده</h2><p class="meta">با ثابت نگه‌داشتن Seed و پارامترها، هندسه یکسان تولید می‌شود. برای ساخت نسخه جدید، بذر را تغییر دهید. فایل SVG برای ویرایش برداری و PNG برای پیش‌نمایش و انتشار مناسب است.</p></div>
+  <div class="section"><h2>محدوده نمونه</h2><p class="meta">این ابزار فقط یک مولد هندسه دوبعدی است؛ ابزار نقاشی، CAD، ویرایشگر لایه‌ای یا سامانه تولید صنعتی نیست.</p></div>
+ </aside>
+</main>
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById("art"),ctx=canvas.getContext("2d"),shapes=[],settings={};
+var palettes={
+ mineral:["#d7c5a1","#8fae9e","#54766e","#c26f4c","#e9e3d6"],
+ ember:["#f2a65a","#d95d39","#7b2d26","#f4e3b2","#552b35"],
+ ocean:["#a8dadc","#457b9d","#1d3557","#e0fbfc","#76c7c0"],
+ mono:["#f1f3f5","#aab3c2","#687386","#3f4a5b","#d8dde5"]
+};
+function randomFactory(seed){
+ var state=(seed>>>0)||1;
+ return function(){state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;};
+}
+function readSettings(){
+ return {seed:Math.max(1,Math.min(2147483647,Math.floor(Number(document.getElementById("seed").value)||1))),
+ symmetry:Number(document.getElementById("symmetry").value),
+ density:Number(document.getElementById("density").value),
+ scale:Number(document.getElementById("scale").value)/100,
+ palette:document.getElementById("palette").value};
+}
+function build(){
+ settings=readSettings();var rnd=randomFactory(settings.seed),colors=palettes[settings.palette];shapes=[];
+ for(var i=0;i<settings.density;i++){
+  var angle=rnd()*Math.PI*2,dist=70+rnd()*330,size=(8+rnd()*48)*settings.scale;
+  shapes.push({angle:angle,dist:dist,size:size,sides:3+Math.floor(rnd()*6),color:colors[Math.floor(rnd()*colors.length)],rotation:rnd()*Math.PI*2,opacity:.38+rnd()*.5});
+ }
+ render();
+}
+function polygon(c,sides,r){
+ c.beginPath();
+ for(var j=0;j<sides;j++){var a=(Math.PI*2*j/sides)-Math.PI/2,x=Math.cos(a)*r,y=Math.sin(a)*r;if(j===0)c.moveTo(x,y);else c.lineTo(x,y);}
+ c.closePath();
+}
+function drawShape(c,s,copyAngle){
+ c.save();c.rotate(copyAngle);c.translate(Math.cos(s.angle)*s.dist,Math.sin(s.angle)*s.dist);c.rotate(s.rotation);
+ c.globalAlpha=s.opacity;c.fillStyle=s.color;c.strokeStyle=s.color;c.lineWidth=1.5;
+ if(s.sides===3){polygon(c,3,s.size);c.fill();}else if(s.sides===4){polygon(c,4,s.size);c.stroke();}else{polygon(c,s.sides,s.size);c.fill();}
+ c.restore();
+}
+function render(){
+ var w=canvas.width,h=canvas.height,cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b0d12";ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.translate(cx,cy);
+ ctx.strokeStyle="rgba(220,230,240,.10)";ctx.lineWidth=1;
+ for(var ring=1;ring<=4;ring++){ctx.beginPath();ctx.arc(0,0,ring*95,0,Math.PI*2);ctx.stroke();}
+ for(var i=0;i<shapes.length;i++){
+  for(var k=0;k<settings.symmetry;k++)drawShape(ctx,shapes[i],k*Math.PI*2/settings.symmetry);
+ }
+ ctx.globalAlpha=.85;ctx.strokeStyle=palettes[settings.palette][0];ctx.lineWidth=3;
+ ctx.beginPath();ctx.arc(0,0,12+settings.scale*13,0,Math.PI*2);ctx.stroke();
+ ctx.restore();
+ document.getElementById("status").textContent="تولید شد · Seed: "+settings.seed+" · عناصر پایه: "+settings.density+" · تقارن: "+settings.symmetry;
+}
+function svgText(){
+ var parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">','<rect width="1000" height="1000" fill="#0b0d12"/>'];
+ for(var ring=1;ring<=4;ring++)parts.push('<circle cx="500" cy="500" r="'+(ring*95)+'" fill="none" stroke="#dce6f0" stroke-opacity=".10"/>');
+ for(var i=0;i<shapes.length;i++){
+  var s=shapes[i],x=Math.cos(s.angle)*s.dist,y=Math.sin(s.angle)*s.dist,points=[];
+  for(var j=0;j<s.sides;j++){var a=(Math.PI*2*j/s.sides)-Math.PI/2+s.rotation;points.push((Math.cos(a)*s.size).toFixed(2)+","+(Math.sin(a)*s.size).toFixed(2));}
+  for(var k=0;k<settings.symmetry;k++){
+   var deg=(k*360/settings.symmetry).toFixed(4);
+   var fillColor=s.sides===4?"none":s.color;
+   parts.push('<polygon points="'+points.join(" ")+'" transform="translate(500 500) rotate('+deg+') translate('+x.toFixed(2)+' '+y.toFixed(2)+')" fill="'+fillColor+'" fill-opacity="'+s.opacity.toFixed(3)+'" stroke="'+s.color+'" stroke-width="1.5"/>');
+  }
+ }
+ parts.push('<circle cx="500" cy="500" r="'+(12+settings.scale*13)+'" fill="none" stroke="'+palettes[settings.palette][0]+'" stroke-width="3"/>');
+ parts.push('</svg>');return parts.join("");
+}
+function downloadBlob(name,blob){
+ if(!blob){document.getElementById("status").textContent="خروجی قابل تولید نیست.";return;}
+ var url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();
+ window.setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+function download(name,type,data){
+ downloadBlob(name,new Blob([data],{type:type}));
+}
+function updateLabels(){
+ ["symmetry","density","scale"].forEach(function(id){var v=document.getElementById(id).value;document.getElementById(id+"Value").textContent=id==="scale"?(Number(v)/100).toFixed(2):v;});
+}
+["symmetry","density","scale"].forEach(function(id){document.getElementById(id).addEventListener("input",updateLabels);});
+document.getElementById("generate").addEventListener("click",build);
+document.getElementById("exportPng").addEventListener("click",function(){canvas.toBlob(function(blob){downloadBlob("ekta-caea-"+settings.seed+".png",blob);},"image/png");});
+document.getElementById("exportSvg").addEventListener("click",function(){download("ekta-caea-"+settings.seed+".svg","image/svg+xml;charset=utf-8",svgText());});
+document.getElementById("copyParams").addEventListener("click",function(){
+ var payload=JSON.stringify({generator:"ekta-caea-radial-geometry",version:"0.1.0",parameters:settings},null,2);
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(function(){document.getElementById("status").textContent="پارامترها کپی شدند.";}).catch(function(){document.getElementById("status").textContent=payload;});}
+ else{document.getElementById("status").textContent=payload;}
+});
+updateLabels();build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/repository-inventory.schema.json",
+  "title": "EKTA Repository Inventory Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_id", "generator_version", "requested_revision", "revision", "scope", "content_scanned", "summary", "sensitive_path_candidates", "files", "limitations"],
+  "properties": {
+    "report_id": { "const": "YEE-REPOSITORY-INVENTORY-0001" },
+    "generator_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "requested_revision": { "type": "string", "minLength": 1 },
+    "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "scope": { "const": "committed_git_tree_path_and_metadata_only" },
+    "content_scanned": { "const": false },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_tracked_paths", "blob_count", "submodule_count", "file_categories", "top_level_roots", "search_coverage", "graph_coverage", "sensitive_path_candidate_count"],
+      "properties": {
+        "total_tracked_paths": { "type": "integer", "minimum": 0 },
+        "blob_count": { "type": "integer", "minimum": 0 },
+        "submodule_count": { "type": "integer", "minimum": 0 },
+        "file_categories": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "top_level_roots": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "search_coverage": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "graph_coverage": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "sensitive_path_candidate_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sensitive_path_candidates": { "type": "array", "items": { "type": "string" } },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "mode", "object_type", "object_sha", "size_bytes", "top_level", "category", "search_status", "graph_status", "sensitive_path_candidate"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "mode": { "type": "string", "pattern": "^(100644|100755|120000|160000)$" },
+          "object_type": { "enum": ["blob", "commit"] },
+          "object_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+          "top_level": { "type": "string", "minLength": 1 },
+          "category": { "enum": ["submodule", "symlink", "test", "workflow", "binary_asset", "documentation", "structured_data", "source_code", "configuration", "other"] },
+          "search_status": { "enum": ["indexed", "separate_concept_index", "not_indexed"] },
+          "graph_status": { "enum": ["concept_graph_source", "outside_current_graph"] },
+          "sensitive_path_candidate": { "type": "boolean" }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

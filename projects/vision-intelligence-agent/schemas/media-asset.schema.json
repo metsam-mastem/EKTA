@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/projects/vision-intelligence-agent/schemas/media-asset.schema.json",
+  "title": "VIA Media Asset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "asset_id", "media_type", "sha256", "source", "privacy_class", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "asset_id": {"type": "string", "minLength": 1},
+    "media_type": {"enum": ["image", "video", "document", "frame", "audio_visual"]},
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "authorization_status"],
+      "properties": {
+        "kind": {"enum": ["mobile_picker", "share_intent", "local_path", "authorized_connector", "generated_derivative"]},
+        "reference": {"type": ["string", "null"]},
+        "authorization_status": {"enum": ["USER_SELECTED", "AUTHORIZED", "DERIVED", "UNKNOWN"]},
+        "captured_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "privacy_class": {"enum": ["PUBLIC", "PERSONAL", "SENSITIVE", "RESTRICTED"]},
+    "rights": {"type": "object"},
+    "metadata": {"type": "object"},
+    "parent_asset_id": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

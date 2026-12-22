@@ -1,0 +1,57 @@
+schema_version: "1.0"
+profile_id: "ekta.repository-intelligence"
+updated_at: "2026-12-19"
+repository:
+  canonical_url: "https://github.com/metsam-mastem/EKTA"
+  default_branch_observed: "main"
+  visibility_observed: "public"
+  source_revision_policy: "record_full_commit_sha_for_each_analysis"
+tools:
+  local:
+    id: "ekta-local-repo-intelligence"
+    command: "python tools/repo_intelligence.py"
+    profiles: ["quick", "architecture", "full"]
+    output_root: "build/repo-intelligence"
+    network_access: false
+    writes_tracked_source: false
+  gitingest:
+    website: "https://gitingest.com/"
+    docs: "https://gitingest.com/docs"
+    source: "https://github.com/coderamp-labs/gitingest"
+    source_license_observed: "MIT"
+    access_modes: ["hosted", "cli", "python", "self_hosted_api"]
+    default_submodules: false
+    default_include_gitignored: false
+  gitdiagram:
+    website: "https://gitdiagram.com/"
+    markdown_endpoint: "https://gitdiagram.com/metsam-mastem/EKTA.md"
+    mcp_endpoint: "https://gitdiagram.com/mcp"
+    source: "https://github.com/ahmedkhaleel2004/gitdiagram"
+    source_license_observed: "MIT"
+    access_modes: ["hosted_web", "markdown", "mcp", "self_hosted"]
+security:
+  never_ingest:
+    - ".env"
+    - ".env.*"
+    - "**/*secret*"
+    - "**/*credential*"
+    - "**/*token*"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/id_rsa*"
+  hosted_processing_requires_review: true
+  private_repository_requires_least_privilege: true
+  never_commit_raw_digests_by_default: true
+evidence:
+  required_fields:
+    - "tool"
+    - "source_url"
+    - "source_revision"
+    - "accessed_at_utc"
+    - "scope"
+    - "filters"
+    - "limits"
+    - "output_sha256"
+    - "omissions_reviewed"
+    - "status"
+  status_values: ["PASS", "FAIL", "NOT RUN", "BLOCKED"]

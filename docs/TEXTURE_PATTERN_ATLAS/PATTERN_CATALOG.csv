@@ -1,0 +1,9 @@
+asset_id,name,family,geometry,periodicity,dimensions,evidence_level,asset_path,notes
+TSPA-PAT-001,Wood grain schematic,natural-inspired,directional flowing curves,quasi-periodic,2D,illustrative,assets/texture-patterns/01-wood-grain.svg,Not a species identification or measured wood sample
+TSPA-PAT-002,Plain weave schematic,textile,orthogonal over-under interlacement,periodic,2D,illustrative,assets/texture-patterns/02-plain-weave.svg,Generic plain weave diagram
+TSPA-PAT-003,Contour field,topographic,contour isolines,quasi-periodic,2D,illustrative,assets/texture-patterns/03-topographic-contours.svg,Not geographic survey data
+TSPA-PAT-004,Voronoi cellular,mathematical,irregular polygon partition,aperiodic,2D,illustrative,assets/texture-patterns/04-voronoi-cellular.svg,Stylized geometry not biological micrograph
+TSPA-PAT-005,Radial rosette,ornamental,12-fold rotational motif,periodic,2D,illustrative,assets/texture-patterns/05-radial-rosette.svg,Original generic geometric ornament
+TSPA-PAT-006,Dot field,graphic,regular point lattice with density modulation,periodic with gradient,2D,illustrative,assets/texture-patterns/06-dot-grid.svg,Demonstrates spacing and density
+TSPA-PAT-007,Running bond,masonry,staggered rectangular units,periodic,2D,illustrative,assets/texture-patterns/07-brick-running-bond.svg,Diagram only not construction specification
+TSPA-PAT-008,Wave stripe,graphic,periodic sinusoidal bands,periodic,2D,illustrative,assets/texture-patterns/08-wave-stripe.svg,Abstract wave stripe

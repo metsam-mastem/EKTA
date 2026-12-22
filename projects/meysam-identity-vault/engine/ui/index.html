@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <title>ELPE · Local Processing Engine</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ELPE home"><span class="mark">E</span><span>EKTA <b>LOCAL ENGINE</b></span></a>
+      <span class="offline"><i></i> LOCAL MODE · NO API REQUIRED</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">MEYSAM IDENTITY VAULT / PROCESSING WORKBENCH</p>
+      <h1>Local Processing <em>Engine</em></h1>
+      <p class="lead">Deterministic first. Private by default. AI when it adds real value.</p>
+    </section>
+
+    <section class="workspace">
+      <article class="panel input-panel">
+        <div class="panel-head"><div><p class="eyebrow">01 / INPUT</p><h2>Run a local task</h2></div><span class="chip">OFFLINE</span></div>
+        <label for="sourceText">Text or resume excerpt</label>
+        <textarea id="sourceText" rows="9" spellcheck="false">Meysam Heydari
+Product systems, software architecture, electronics, AI and offline-first engineering.
+Projects: EKTA, AERIS, HTH.
+Skills: systems thinking, prototyping, research, embedded systems.</textarea>
+        <div class="actions">
+          <button id="runBtn" class="primary">Run processing pipeline <span>↗</span></button>
+          <button id="clearBtn" class="quiet">Clear</button>
+        </div>
+        <p class="hint">This demo performs local text analysis only. It does not upload the input or call an AI model.</p><p class="hint" id="journalStatus" role="status">Checking local journal…</p><p class="hint" id="deviceStatus">Checking device budget…</p>
+      </article>
+
+      <article class="panel runtime-panel">
+        <div class="panel-head"><div><p class="eyebrow">02 / RUNTIME</p><h2>Execution monitor</h2></div><span id="stateChip" class="chip">IDLE</span></div>
+        <div class="progress-meta"><span id="stageLabel">Ready for a job</span><strong id="percent">0%</strong></div>
+        <div class="track" role="progressbar" aria-label="Workflow progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div>
+        <div class="metrics">
+          <div><small>JOB ID</small><strong id="jobId">—</strong></div>
+          <div><small>STEPS</small><strong id="stepCount">0 / 4</strong></div>
+          <div><small>MODE</small><strong>LOCAL</strong></div>
+        </div>
+        <div class="log-head"><span>EVENT STREAM</span><span>LIVE</span></div>
+        <ol id="eventLog" class="events" aria-live="polite"><li class="muted">No execution yet.</li></ol>
+      </article>
+    </section>
+
+    <section class="panel results">
+      <div class="panel-head"><div><p class="eyebrow">03 / OUTPUT</p><h2>Structured result</h2></div><button id="copyBtn" class="quiet" disabled>Copy JSON</button></div>
+      <pre id="result">{ "status": "waiting", "engine": "ELPE" }</pre>
+    </section>
+
+    <footer><span>ELPE / 0.1.0 · EXPERIMENTAL LOCAL CORE</span><span>No telemetry · No external requests</span></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

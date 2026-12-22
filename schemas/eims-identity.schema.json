@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/eims-identity.schema.json",
+  "title": "EKTA EIMS Identity Record",
+  "description": "Proposed v0.1 identity and media-binding record. No secrets or private keys belong in this document.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ekta_id",
+    "entity_type",
+    "issuer",
+    "created_at",
+    "status",
+    "integrity"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ekta_id": {
+      "type": "string",
+      "pattern": "^EKTA\\.[A-Z0-9-]+\\.[A-Z0-9-]+\\.[0-9]{6,}\\.[Vv][0-9]+$"
+    },
+    "entity_type": {
+      "enum": [
+        "card",
+        "person-role",
+        "agent",
+        "device",
+        "component",
+        "document",
+        "dataset",
+        "media"
+      ]
+    },
+    "class": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issuer_id",
+        "key_id"
+      ],
+      "properties": {
+        "issuer_id": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "suspended",
+        "revoked",
+        "expired"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "value",
+          "issued_at"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "value": {},
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "media_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "public_ref"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "qr",
+              "datamatrix",
+              "code128",
+              "nfc",
+              "rfid",
+              "usb",
+              "dvd",
+              "blu-ray",
+              "bdxl",
+              "m-disc",
+              "lto",
+              "other"
+            ]
+          },
+          "public_ref": {
+            "type": "string"
+          },
+          "profile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "serial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "manifest_digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "manifest_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "signature": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "signed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "signature_base64": {
+          "type": "string",
+          "description": "Base64-encoded Ed25519 signature bytes."
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event",
+          "at"
+        ],
+        "properties": {
+          "event": {
+            "enum": [
+              "created",
+              "issued",
+              "bound",
+              "verified",
+              "transferred",
+              "suspended",
+              "revoked",
+              "renewed"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

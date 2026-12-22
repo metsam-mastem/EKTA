@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/ucm/memory-record.schema.json",
+  "title": "EKTA UCM Memory Record",
+  "description": "Portable UCM v0.1 memory envelope. Draft contract; validate compatibility before production use.",
+  "type": "object",
+  "required": ["ucm_version", "id", "record_type", "content", "provenance", "epistemics", "integrity", "lifecycle"],
+  "properties": {
+    "ucm_version": {"type": "string", "minLength": 1},
+    "id": {"type": "string", "pattern": "^urn:ekta:ucm:"},
+    "record_type": {"type": "string", "minLength": 1},
+    "memory_class": {"type": ["string", "null"]},
+    "domain_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "identity": {
+      "type": "object",
+      "properties": {
+        "canonical_name": {"type": ["string", "null"]},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "identity_status": {"enum": ["resolved", "candidate", "unresolved", "not_applicable"]}
+      },
+      "additionalProperties": true
+    },
+    "content": {
+      "type": "object",
+      "required": ["media_type"],
+      "properties": {
+        "media_type": {"type": "string"},
+        "language": {"type": "array", "items": {"type": "string"}},
+        "text": {"type": ["string", "null"]},
+        "payload_ref": {"type": ["string", "null"]},
+        "attributes": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "occurred_at": {"type": ["string", "null"], "format": "date-time"},
+        "recorded_at": {"type": ["string", "null"], "format": "date-time"},
+        "valid_from": {"type": ["string", "null"], "format": "date-time"},
+        "valid_until": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_ids", "transformation_ids"],
+      "properties": {
+        "source_ids": {"type": "array", "items": {"type": "string"}},
+        "transformation_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "relations": {"type": "array", "items": {"type": "object"}},
+    "epistemics": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["observed", "reported", "inferred", "hypothesized", "verified", "disputed", "refuted", "unknown"]},
+        "confidence": {"type": ["object", "null"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["algorithm"],
+      "properties": {
+        "algorithm": {"const": "sha256"},
+        "digest": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["active", "superseded", "deprecated", "archived", "quarantined", "deleted"]},
+        "supersedes": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": false
+}

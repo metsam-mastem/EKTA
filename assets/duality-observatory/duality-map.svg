@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">EKTA Duality Observatory — Order, disorder and knowledge tree</title>
+<desc id="desc">A balanced yin-yang-inspired central symbol connects a green ordered knowledge path and a red warning path, with a branching knowledge tree below.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111b16"/><stop offset="1" stop-color="#25202a"/></linearGradient><linearGradient id="gold" x2="1"><stop stop-color="#b58a43"/><stop offset="1" stop-color="#f0d58b"/></linearGradient></defs>
+<rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+<g font-family="system-ui,sans-serif" fill="#f3f1e8">
+<text x="600" y="62" text-anchor="middle" font-size="30" font-weight="700">EKTA · DUALITY OBSERVATORY</text>
+<text x="600" y="98" text-anchor="middle" font-size="16" fill="#c6c7bd">A reflective model — not a scientific or moral binary</text>
+<rect x="55" y="145" width="420" height="275" rx="22" fill="#172b21" stroke="#83c99a" stroke-width="2"/>
+<text x="265" y="190" text-anchor="middle" font-size="24" fill="#a5e0b3" font-weight="700">ORDER · NOOR</text>
+<text x="265" y="230" text-anchor="middle" font-size="17">Truth · justice · mercy · wisdom</text>
+<text x="265" y="260" text-anchor="middle" font-size="17">Cooperation · care · responsibility</text>
+<text x="265" y="350" text-anchor="middle" font-size="15" fill="#b9c9bc">Constructive principles</text>
+<rect x="725" y="145" width="420" height="275" rx="22" fill="#2c1b20" stroke="#e36d70" stroke-width="2"/>
+<text x="935" y="190" text-anchor="middle" font-size="24" fill="#ff9696" font-weight="700">DISORDER · WARNING</text>
+<text x="935" y="230" text-anchor="middle" font-size="17">Deception · hatred · violence</text>
+<text x="935" y="260" text-anchor="middle" font-size="17">Discrimination · harm · broken trust</text>
+<text x="935" y="350" text-anchor="middle" font-size="15" fill="#d9b8b8">Patterns to prevent and repair</text>
+<circle cx="600" cy="275" r="118" fill="#111" stroke="url(#gold)" stroke-width="4"/>
+<path d="M600 157 A118 118 0 0 1 600 393 A59 59 0 0 0 600 275 A59 59 0 0 1 600 157" fill="#f0d58b"/>
+<circle cx="600" cy="216" r="17" fill="#101511"/><circle cx="600" cy="334" r="17" fill="#f0d58b"/>
+<path d="M475 275H490M710 275H725" stroke="#d7bb79" stroke-width="3"/>
+<path d="M600 398V470M600 470L250 535M600 470L470 535M600 470L730 535M600 470L950 535" stroke="#d9bd7a" stroke-width="4" fill="none"/>
+<g fill="#20362a" stroke="#91cda0" stroke-width="2">
+<rect x="150" y="535" width="200" height="70" rx="14"/><rect x="370" y="535" width="200" height="70" rx="14"/>
+</g><g fill="#263047" stroke="#9cb6df" stroke-width="2"><rect x="630" y="535" width="200" height="70" rx="14"/></g><g fill="#392a25" stroke="#e4aa80" stroke-width="2"><rect x="850" y="535" width="200" height="70" rx="14"/></g>
+<g text-anchor="middle" font-size="18"><text x="250" y="578">علوم و طبیعت</text><text x="470" y="578">منطق و ریاضی</text><text x="730" y="578">فناوری و مهندسی</text><text x="950" y="578">اخلاق و جامعه</text></g>
+<text x="600" y="665" text-anchor="middle" font-size="15" fill="#c9c6b8">Observe → Model → Test → Interpret → Repair</text>
+</g></svg>

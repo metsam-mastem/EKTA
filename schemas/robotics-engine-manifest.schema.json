@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/robotics-engine-manifest.schema.json",
+  "title": "EKTA Robotics Processing Engine Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engine_id", "version", "name", "status", "modalities", "execution_class", "capabilities", "permissions", "backend_adapters", "network", "outputs", "evidence_required"],
+  "properties": {
+    "engine_id": {"type": "string", "pattern": "^rimf\\.ai\\.[a-z0-9.-]+$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "status": {"enum": ["proposed", "research_only", "registered", "available", "blocked", "deprecated", "reuse_existing"]},
+    "modalities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "execution_class": {"enum": ["policy_controlled", "advisory", "numerical_worker", "deterministic_numerical", "advisory_planner", "model_worker", "deterministic_optimizer", "ekta_shared_service"]},
+    "capabilities": {"type": "array", "items": {"enum": ["INSPECT", "PLAN", "ANALYZE", "TEST", "SEARCH"]}, "uniqueItems": true},
+    "permissions": {"type": "array", "items": {"enum": ["filesystem.read", "filesystem.write", "network.access", "process.spawn", "device.control", "device.flash", "gpio.access", "usb.access", "serial.access"]}, "uniqueItems": true},
+    "backend_adapters": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "network": {"enum": ["deny_by_default", "explicit_grant"]},
+    "outputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_required": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"EKTA Media Engine Adapter","type":"object",
+ "required":["adapter_id","name","version","license","execution","capabilities","network_policy","status"],
+ "properties":{
+  "adapter_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]+$"},
+  "name":{"type":"string"},"version":{"type":"string"},"license":{"type":"string"},
+  "execution":{"enum":["embedded","local_process","container","remote_worker"]},
+  "capabilities":{"type":"array","items":{"enum":["IMPORT","INSPECT","EDIT","GENERATE","ANIMATE","COMPOSITE","RENDER","TRANSCODE","TRANSCRIBE","SYNTHESIZE","EXPORT"]},"uniqueItems":true},
+  "network_policy":{"enum":["disabled","loopback_only","explicit_opt_in"]},
+  "permissions":{"type":"array","items":{"enum":["read_project","write_project","read_external_files","write_external_files","gpu","network","shell"]},"uniqueItems":true},
+  "status":{"enum":["candidate","researched","verified","implemented","validated","blocked","deprecated"]},
+  "notes":{"type":"string"}
+ },"additionalProperties":false
+}

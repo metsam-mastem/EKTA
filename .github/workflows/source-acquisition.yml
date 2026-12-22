@@ -1,0 +1,78 @@
+name: EKTA SOURCE controlled acquisition
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: Source portfolio profile
+        required: true
+        default: core
+        options: [core, creative, engineering, ai, simulation, hardware, large, all]
+      max_repos:
+        type: choice
+        description: Maximum repositories per bounded batch
+        required: true
+        default: "5"
+        options: ["5", "10", "15", "20"]
+      start_index:
+        type: choice
+        description: Zero-based batch offset in curated source set (use 0, 10, 20, 30, 40, 50 with max_repos=10)
+        required: true
+        default: "0"
+        options: ["0", "10", "20", "30", "40", "50"]
+      max_total_mb:
+        type: choice
+        description: Total archive budget in MiB
+        required: true
+        default: "1024"
+        options: ["256", "512", "1024", "2048", "4096", "8192"]
+      max_repo_mb:
+        type: choice
+        description: Per-repository cap in MiB
+        required: true
+        default: "300"
+        options: ["100", "200", "300", "500", "1024", "2048", "4096", "8192"]
+      dry_run:
+        type: boolean
+        description: Resolve metadata and commit SHAs without downloading
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ekta-source-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout EKTA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Validate registries
+        run: python SOURCE/scripts/validate_compute_catalog.py
+      - name: Run downloader unit tests
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: python -m unittest discover -s SOURCE/scripts/tests -v
+      - name: Acquire allowlisted source archives
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args=(--registry SOURCE/compute-atlas/curated-repository-set.json --profile "${{ inputs.profile }}" --max-repos "${{ inputs.max_repos }}" --start-index "${{ inputs.start_index }}" --max-total-mb "${{ inputs.max_total_mb }}" --max-repo-mb "${{ inputs.max_repo_mb }}" --output SOURCE_ACQUISITION)
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then args+=(--dry-run); fi
+          python SOURCE/scripts/source_fetcher.py "${args[@]}"
+      - name: Upload source archives and manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-source-${{ inputs.profile }}-${{ github.run_id }}
+          path: SOURCE_ACQUISITION/
+          if-no-files-found: warn
+          retention-days: 7

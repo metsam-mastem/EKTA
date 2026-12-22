@@ -1,0 +1,546 @@
+[
+  {
+    "board_id": "esp32-devkit-v1-wroom32",
+    "name": "ESP32 DevKit V1 · ESP-WROOM-32 (reference profile)",
+    "family": "ESP32",
+    "mcu": {
+      "manufacturer": "Espressif Systems",
+      "part_number": "ESP32-D0WDQ6 (module-dependent)",
+      "architecture": "Xtensa LX6",
+      "cores": 2
+    },
+    "logic_voltage_v": 3.3,
+    "pinout_scope": "Generic 30/38-pin ESP32-WROOM-32 DevKit reference. Clone layouts and exposed pins vary; verify the exact board silkscreen and schematic.",
+    "pins": [
+      {
+        "name": "GPIO0",
+        "role": "digital / strapping",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true,
+        "notes": "Boot strapping; external level can affect boot."
+      },
+      {
+        "name": "GPIO1",
+        "role": "UART0 TX",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true,
+        "notes": "Often used for serial logging/programming."
+      },
+      {
+        "name": "GPIO2",
+        "role": "digital / strapping",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true,
+        "notes": "Strapping pin; onboard LED wiring varies by board."
+      },
+      {
+        "name": "GPIO3",
+        "role": "UART0 RX",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true,
+        "notes": "Often used for serial programming."
+      },
+      {
+        "name": "GPIO4",
+        "role": "digital / ADC2 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO5",
+        "role": "digital / strapping",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true,
+        "notes": "Strapping pin."
+      },
+      {
+        "name": "GPIO12",
+        "role": "digital / ADC2 / strapping",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true,
+        "notes": "MTDI strapping pin; high level at reset can select an unsafe flash voltage on some modules."
+      },
+      {
+        "name": "GPIO13",
+        "role": "digital / ADC2 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO14",
+        "role": "digital / ADC2 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO15",
+        "role": "digital / ADC2 / touch / strapping",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true,
+        "notes": "Strapping pin."
+      },
+      {
+        "name": "GPIO16",
+        "role": "digital",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO17",
+        "role": "digital",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO18",
+        "role": "digital / SPI",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO19",
+        "role": "digital / SPI",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO21",
+        "role": "digital / I2C SDA common default",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO22",
+        "role": "digital / I2C SCL common default",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO23",
+        "role": "digital / SPI MOSI common default",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "GPIO25",
+        "role": "digital / ADC2 / DAC1",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO26",
+        "role": "digital / ADC2 / DAC2",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO27",
+        "role": "digital / ADC2 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO32",
+        "role": "digital / ADC1 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO33",
+        "role": "digital / ADC1 / touch",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": true
+      },
+      {
+        "name": "GPIO34",
+        "role": "input-only / ADC1",
+        "input_only": true,
+        "digital_output": false,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "GPIO35",
+        "role": "input-only / ADC1",
+        "input_only": true,
+        "digital_output": false,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "GPIO36",
+        "role": "input-only / ADC1 / SENSOR_VP",
+        "input_only": true,
+        "digital_output": false,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "GPIO39",
+        "role": "input-only / ADC1 / SENSOR_VN",
+        "input_only": true,
+        "digital_output": false,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "GND",
+        "role": "ground",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "3V3",
+        "role": "regulated 3.3V rail",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "VIN",
+        "role": "board input rail (board-dependent)",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      }
+    ],
+    "limitations": [
+      "GPIO6–GPIO11 are normally connected to module flash and must not be treated as general-purpose pins.",
+      "GPIO34–GPIO39 are input-only and have no internal output driver.",
+      "ESP32 GPIO is 3.3V logic and is not 5V tolerant.",
+      "ADC2 availability is constrained while Wi-Fi is active; exact ADC behavior depends on chip revision and core.",
+      "Strapping, flash, UART and board-specific LED/reset wiring must be checked against the exact board schematic.",
+      "This profile is a reference, not a verified pinout for every clone."
+    ],
+    "source_ids": [
+      "HES-SRC-027",
+      "HES-SRC-028",
+      "HES-SRC-029"
+    ]
+  },
+  {
+    "board_id": "atmega8a-dip28-reference",
+    "name": "ATmega8A · DIP-28 reference MCU",
+    "family": "AVR 8-bit",
+    "mcu": {
+      "manufacturer": "Microchip Technology",
+      "part_number": "ATmega8A",
+      "architecture": "AVR 8-bit",
+      "cores": 1
+    },
+    "logic_voltage_v": 5,
+    "pinout_scope": "DIP-28 package reference pin mapping. Operating voltage and clock limits depend on speed grade and datasheet conditions.",
+    "pins": [
+      {
+        "name": "PC6/RESET",
+        "number": 1,
+        "role": "reset / GPIO when fuse-configured",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD0/RXD",
+        "number": 2,
+        "role": "USART RX",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD1/TXD",
+        "number": 3,
+        "role": "USART TX",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD2/INT0",
+        "number": 4,
+        "role": "digital / external interrupt",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD3/INT1/OC2",
+        "number": 5,
+        "role": "digital / external interrupt",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD4/T0",
+        "number": 6,
+        "role": "digital / Timer0 external clock",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "VCC",
+        "number": 7,
+        "role": "supply",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "GND",
+        "number": 8,
+        "role": "ground",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB6/XTAL1",
+        "number": 9,
+        "role": "crystal input / clock",
+        "input_only": true,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB7/XTAL2",
+        "number": 10,
+        "role": "crystal output / clock",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD5/T1",
+        "number": 11,
+        "role": "digital / Timer1 external clock",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD6/AIN0",
+        "number": 12,
+        "role": "digital / analog comparator input",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PD7/AIN1",
+        "number": 13,
+        "role": "digital / analog comparator input",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB0/ICP1",
+        "number": 14,
+        "role": "digital / Timer1 input capture",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB1/OC1A",
+        "number": 15,
+        "role": "digital / Timer1 PWM",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "PB2/SS/OC1B",
+        "number": 16,
+        "role": "digital / SPI SS / Timer1 PWM",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "PB3/MOSI/OC2",
+        "number": 17,
+        "role": "digital / SPI MOSI / Timer2 PWM",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": true
+      },
+      {
+        "name": "PB4/MISO",
+        "number": 18,
+        "role": "digital / SPI MISO",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PB5/SCK",
+        "number": 19,
+        "role": "digital / SPI SCK",
+        "input_only": false,
+        "digital_output": true,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "AVCC",
+        "number": 20,
+        "role": "analog supply",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "AREF",
+        "number": 21,
+        "role": "ADC reference",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "GND",
+        "number": 22,
+        "role": "ground",
+        "input_only": false,
+        "digital_output": false,
+        "adc": false,
+        "pwm": false
+      },
+      {
+        "name": "PC0/ADC0",
+        "number": 23,
+        "role": "GPIO / ADC0",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "PC1/ADC1",
+        "number": 24,
+        "role": "GPIO / ADC1",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "PC2/ADC2",
+        "number": 25,
+        "role": "GPIO / ADC2",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "PC3/ADC3",
+        "number": 26,
+        "role": "GPIO / ADC3",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "PC4/ADC4/SDA",
+        "number": 27,
+        "role": "GPIO / ADC4 / TWI SDA",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      },
+      {
+        "name": "PC5/ADC5/SCL",
+        "number": 28,
+        "role": "GPIO / ADC5 / TWI SCL",
+        "input_only": false,
+        "digital_output": true,
+        "adc": true,
+        "pwm": false
+      }
+    ],
+    "limitations": [
+      "DIP pin numbering only; do not apply this map to TQFP or other packages without the matching datasheet.",
+      "PB6/PB7 are oscillator pins under common fuse configurations; PC6 is RESET unless fuse settings change it.",
+      "PWM availability is tied to timer output-compare pins, not arbitrary GPIOs.",
+      "The device has limited RAM/Flash compared with modern ESP32-class MCUs.",
+      "This reference profile does not encode fuse bytes, clock source, bootloader or board-level circuitry."
+    ],
+    "source_ids": [
+      "HES-SRC-030"
+    ]
+  }
+]

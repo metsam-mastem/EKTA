@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/creative-studio-project.schema.json",
+  "title": "EKTA JARYAN Creative Studio Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subsystem_id", "project_id", "version", "title", "status", "runtime_topology", "autonomy_mode", "created_at"],
+  "properties": {
+    "subsystem_id": {"const": "EKTA-JARYAN-CS"},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 200},
+    "description": {"type": "string", "maxLength": 4000},
+    "status": {"enum": ["DRAFT", "ACTIVE", "PAUSED", "ARCHIVED"]},
+    "runtime_topology": {"enum": ["LOCAL", "HYBRID", "REMOTE"]},
+    "autonomy_mode": {"enum": ["PLAN_ONLY", "APPROVAL_GATED", "BOUNDED_AUTONOMY"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "max_amount": {"type": "number", "minimum": 0},
+        "max_remote_jobs": {"type": "integer", "minimum": 0}
+      }
+    },
+    "target_profiles": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "storage_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media_root", "allow_remote_storage"],
+      "properties": {
+        "media_root": {"type": "string", "minLength": 1},
+        "allow_remote_storage": {"type": "boolean"}
+      }
+    }
+  }
+}

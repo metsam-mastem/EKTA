@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/instagram-content-intake-record.schema.json",
+  "title": "EKTA Instagram Content Intake Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "platform",
+    "content_type",
+    "source_url",
+    "source_identifier",
+    "captured_at",
+    "intake_status",
+    "acquisition_status",
+    "analysis_status",
+    "media_status",
+    "rights_review",
+    "provenance",
+    "assets",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^ICI-[A-F0-9]{16}$"
+    },
+    "platform": {
+      "const": "instagram"
+    },
+    "content_type": {
+      "enum": [
+        "post",
+        "reel",
+        "story",
+        "profile",
+        "shared_link",
+        "unknown"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://www\\.instagram\\.com/"
+    },
+    "source_identifier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "intake_status": {
+      "enum": [
+        "QUEUED",
+        "REVIEW_REQUIRED",
+        "REJECTED"
+      ]
+    },
+    "acquisition_status": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "analysis_status": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "media_status": {
+      "enum": [
+        "NOT_PRESENT",
+        "PARTIAL",
+        "PRESENT",
+        "UNAVAILABLE"
+      ]
+    },
+    "rights_review": {
+      "enum": [
+        "REQUIRED",
+        "APPROVED_FOR_PERSONAL_ANALYSIS",
+        "BLOCKED"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "submitted_url",
+        "canonicalization",
+        "capture_method"
+      ],
+      "properties": {
+        "submitted_url": {
+          "type": "string"
+        },
+        "canonicalization": {
+          "type": "string"
+        },
+        "capture_method": {
+          "type": "string"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "relative_path",
+          "sha256",
+          "mime_type",
+          "rights_status"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "byte_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rights_status": {
+            "enum": [
+              "REVIEW_REQUIRED",
+              "USER_SUPPLIED",
+              "AUTHORIZED",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

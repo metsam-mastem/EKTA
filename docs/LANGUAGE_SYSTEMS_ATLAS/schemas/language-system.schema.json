@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/docs/LANGUAGE_SYSTEMS_ATLAS/schemas/language-system.schema.json",
+  "title": "EKTA Language System Record",
+  "description": "Provenance-aware record for a human, signed, animal, formal or computational communication system. Initial contract; does not replace external registries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "system_kind",
+    "labels",
+    "status",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EKTA-LSA-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+    },
+    "system_kind": {
+      "enum": [
+        "human_natural",
+        "human_signed",
+        "human_constructed",
+        "animal_communication",
+        "formal_language",
+        "programming_language",
+        "markup_language",
+        "protocol_language",
+        "symbolic_notation",
+        "multimodal_communication"
+      ]
+    },
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "language_tag"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language_tag": {
+            "type": "string",
+            "pattern": "^([A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*|[iI](-[A-Za-z0-9]{1,8})+|[xX](-[A-Za-z0-9]{1,8})+)$",
+            "description": "BCP 47 syntax-level validation only; use a registry-aware validator for canonical validity and deprecated-tag handling."
+          },
+          "label_type": {
+            "enum": [
+              "preferred",
+              "alternate",
+              "historical",
+              "endonym",
+              "exonym"
+            ]
+          }
+        }
+      }
+    },
+    "external_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "namespace",
+          "value"
+        ],
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variety_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "family_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "script_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "spoken_auditory",
+          "written_visual",
+          "signed_visual_spatial",
+          "tactile",
+          "whistled",
+          "drummed_acoustic",
+          "chemical_olfactory",
+          "visual_display",
+          "electrical",
+          "multimodal",
+          "other"
+        ]
+      },
+      "minItems": 1
+    },
+    "geographic_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "community_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "vitality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "framework": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "string"
+        }
+      }
+    },
+    "animal_taxon": {
+      "type": "string"
+    },
+    "formal_specification": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "RESEARCHED",
+        "VERIFIED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "NOT_RUN",
+        "BLOCKED",
+        "DEPRECATED"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "research_lead_ref",
+          "claim",
+          "accessed_at"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "disputed",
+              "unknown"
+            ]
+          },
+          "research_lead_ref": {
+            "type": "string",
+            "pattern": "^LSA-SRC-[0-9]{3}$"
+          },
+          "canonical_source_id": {
+            "type": "string",
+            "pattern": "^EKTA-SRC-[0-9]{6}$",
+            "description": "Canonical EKTA SOURCE identifier, required when the research lead is promoted to an approved source record."
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "string"
+    },
+    "access_level": {
+      "enum": [
+        "public",
+        "registered",
+        "restricted",
+        "community_governed",
+        "private"
+      ]
+    },
+    "consent_basis": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "system_kind": {
+            "const": "animal_communication"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "animal_taxon"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "system_kind": {
+            "enum": [
+              "formal_language",
+              "programming_language",
+              "markup_language",
+              "protocol_language"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "formal_specification"
+        ]
+      }
+    }
+  ]
+}

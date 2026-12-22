@@ -1,0 +1,12 @@
+{
+  "name": "Meysam Identity Vault — Owner Console",
+  "short_name": "Identity Vault",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101d2b",
+  "theme_color": "#101d2b",
+  "description": "Offline-capable owner console shell; authentication requires online backend."
+}

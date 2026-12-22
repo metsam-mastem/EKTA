@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "EKTA-PRJ-DUALITY-0001",
+  "status": "curated-navigation-crosswalk",
+  "authority_note": "This file maps observatory navigation branches to existing EKTA taxonomy identifiers. It does not mint concept identities or assert exhaustive coverage. Canonical concept records remain under encyclopedia/concepts/.",
+  "taxonomy_sources": {
+    "territories": "taxonomy/territories.yml",
+    "domains": "taxonomy/domains.yml",
+    "layers": "taxonomy/layers.yml",
+    "knowledge_types": "taxonomy/knowledge-types.yml",
+    "relations": "taxonomy/relations.yml"
+  },
+  "branches": [
+    {
+      "tree_node_id": "science",
+      "label_fa": "علوم و طبیعت",
+      "territory_ids": [
+        "engineering-sciences-mathematics"
+      ],
+      "domain_ids": [],
+      "layer_ids": [
+        "physical-implementation"
+      ],
+      "knowledge_type_ids": [
+        "concept",
+        "principle",
+        "model",
+        "research"
+      ],
+      "mapping_status": "partial"
+    },
+    {
+      "tree_node_id": "logic",
+      "label_fa": "منطق و ریاضیات",
+      "territory_ids": [
+        "engineering-sciences-mathematics"
+      ],
+      "domain_ids": [
+        "systems-engineering"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "application-agent"
+      ],
+      "knowledge_type_ids": [
+        "concept",
+        "principle",
+        "algorithm",
+        "model"
+      ],
+      "mapping_status": "partial"
+    },
+    {
+      "tree_node_id": "technology",
+      "label_fa": "فناوری و مهندسی",
+      "territory_ids": [
+        "systems-engineering",
+        "software-engineering",
+        "electronics-semiconductors",
+        "robotics-control-mechatronics"
+      ],
+      "domain_ids": [
+        "software-engineering",
+        "electrical-electronic",
+        "embedded-firmware",
+        "robotics-mechatronics",
+        "ai-ml-systems"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "workflow-orchestration",
+        "service-data",
+        "platform-runtime",
+        "firmware-control",
+        "hardware-architecture"
+      ],
+      "knowledge_type_ids": [
+        "architecture",
+        "component",
+        "interface",
+        "pattern",
+        "technique",
+        "method",
+        "tool",
+        "implementation"
+      ],
+      "mapping_status": "curated"
+    },
+    {
+      "tree_node_id": "ethics",
+      "label_fa": "اخلاق و جامعه",
+      "territory_ids": [
+        "engineering-sciences-mathematics",
+        "applied-interdisciplinary-engineering"
+      ],
+      "domain_ids": [
+        "systems-engineering",
+        "human-factors-ux",
+        "safety-reliability",
+        "documentation-standards-governance"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "human-experience",
+        "workflow-orchestration"
+      ],
+      "knowledge_type_ids": [
+        "principle",
+        "method",
+        "standard",
+        "metric",
+        "research"
+      ],
+      "mapping_status": "partial"
+    }
+  ],
+  "allowed_relation_predicates": [
+    "IS_A",
+    "PART_OF",
+    "USES",
+    "DEPENDS_ON",
+    "IMPLEMENTS",
+    "EXTENDS",
+    "CONTROLS",
+    "EXECUTES",
+    "SCHEDULES",
+    "OBSERVES",
+    "CONNECTS_TO",
+    "CONSUMES",
+    "PRODUCES",
+    "VERIFIED_BY",
+    "DEFINED_BY",
+    "ALTERNATIVE_TO",
+    "COMPETES_WITH",
+    "RELATED_TO",
+    "SUPERSEDES",
+    "DERIVED_FROM"
+  ],
+  "rules": [
+    "Do not create concept IDs from display labels.",
+    "Resolve concept IDs only from existing canonical encyclopedia records.",
+    "Do not infer semantic edges from tree parent-child placement; hierarchy is navigation only.",
+    "Use only registered predicates from taxonomy/relations.yml.",
+    "Keep unresolved or ambiguous mappings explicit.",
+    "Do not interpret geometric symmetry as moral or scientific evidence.",
+    "Every concept ID in concept_bindings must resolve to a file under encyclopedia/concepts/; bindings are curated references, not semantic graph edges."
+  ],
+  "concept_bindings": [
+    {
+      "tree_node_id": "technology",
+      "concept_ids": [
+        "EKTA-CON-000001",
+        "EKTA-CON-000002",
+        "EKTA-CON-000003",
+        "EKTA-CON-000004",
+        "EKTA-CON-000005",
+        "EKTA-CON-000006",
+        "EKTA-CON-000007"
+      ],
+      "status": "curated",
+      "scope_note": "Runtime, platform runtime, workflow runtime, scheduler, engine, controller and manager are relevant systems/software concepts."
+    },
+    {
+      "tree_node_id": "software",
+      "concept_ids": [
+        "EKTA-CON-000054",
+        "EKTA-CON-000055",
+        "EKTA-CON-000056",
+        "EKTA-CON-000057",
+        "EKTA-CON-000058",
+        "EKTA-CON-000059",
+        "EKTA-CON-000060",
+        "EKTA-CON-000061",
+        "EKTA-CON-000062",
+        "EKTA-CON-000063",
+        "EKTA-CON-000065",
+        "EKTA-CON-000066",
+        "EKTA-CON-000067",
+        "EKTA-CON-000068"
+      ],
+      "status": "curated",
+      "scope_note": "Existing software and platform records; not an exhaustive software concept inventory."
+    },
+    {
+      "tree_node_id": "hardware",
+      "concept_ids": [
+        "EKTA-CON-000008",
+        "EKTA-CON-000009",
+        "EKTA-CON-000010",
+        "EKTA-CON-000011",
+        "EKTA-CON-000012",
+        "EKTA-CON-000013",
+        "EKTA-CON-000014",
+        "EKTA-CON-000015",
+        "EKTA-CON-000016",
+        "EKTA-CON-000017",
+        "EKTA-CON-000018",
+        "EKTA-CON-000019",
+        "EKTA-CON-000020",
+        "EKTA-CON-000021",
+        "EKTA-CON-000022",
+        "EKTA-CON-000023",
+        "EKTA-CON-000024",
+        "EKTA-CON-000025",
+        "EKTA-CON-000026",
+        "EKTA-CON-000027",
+        "EKTA-CON-000028",
+        "EKTA-CON-000029",
+        "EKTA-CON-000030",
+        "EKTA-CON-000031",
+        "EKTA-CON-000032",
+        "EKTA-CON-000033",
+        "EKTA-CON-000034",
+        "EKTA-CON-000035"
+      ],
+      "status": "curated",
+      "scope_note": "Existing hardware atlas, IC, processor, microcontroller, logic, memory and device records."
+    },
+    {
+      "tree_node_id": "science",
+      "concept_ids": [
+        "EKTA-CON-000037",
+        "EKTA-CON-000038",
+        "EKTA-CON-000039",
+        "EKTA-CON-000040",
+        "EKTA-CON-000041",
+        "EKTA-CON-000042",
+        "EKTA-CON-000043",
+        "EKTA-CON-000044",
+        "EKTA-CON-000045",
+        "EKTA-CON-000046",
+        "EKTA-CON-000047",
+        "EKTA-CON-000048",
+        "EKTA-CON-000049",
+        "EKTA-CON-000050",
+        "EKTA-CON-000051",
+        "EKTA-CON-000052",
+        "EKTA-CON-000053"
+      ],
+      "status": "partial",
+      "scope_note": "Current canonical records cover human movement and exercise science, not the full physics, biology or ecology branches."
+    },
+    {
+      "tree_node_id": "logic",
+      "concept_ids": [],
+      "status": "unresolved",
+      "scope_note": "No verified canonical records for logic, geometry or statistics were identified in the current concept inventory."
+    },
+    {
+      "tree_node_id": "ai-systems",
+      "concept_ids": [],
+      "status": "unresolved",
+      "scope_note": "No dedicated canonical concept IDs were confirmed for the AI-systems node."
+    },
+    {
+      "tree_node_id": "ethics",
+      "concept_ids": [],
+      "status": "unresolved",
+      "scope_note": "No dedicated canonical ethics, philosophy or governance concept IDs were confirmed; taxonomy domains are not substitutes for concept records."
+    }
+  ]
+}
