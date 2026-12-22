@@ -10,7 +10,8 @@
 - Reset movement, jump-buffer, coyote, attack and invulnerability timers when loading a stage.
 - Bounded drone/wraith chase movement to each enemy's patrol interval.
 - Cleared remaining boss projectiles when the boss is defeated.
-- Guarded optional Gamepad axes/buttons and clear held/buffered input when the window loses focus.
+- Guarded optional Gamepad axes/buttons, added Start-to-start/pause/resume behavior and clear held/buffered input when the window loses focus.
+- Added a dedicated touch pause control and layered overlays above gameplay controls.
 - Validate LocalStorage checkpoint version and shape; clamp score/health and reject invalid stage/save records.
 
 ### Tests added
