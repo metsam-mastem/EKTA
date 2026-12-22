@@ -85,7 +85,7 @@ for(const e of enemies)if(e.alive){const ec=e.type==='drone'?'#ff8b67':e.type===
 for(const q of projectiles){rect(q.x-cam-2,q.y-2,5,5,'#ff648b');rect(q.x-cam-1,q.y-1,2,2,'#fff1c2')}
 if(boss){rect(boss.x-cam,boss.y,boss.w,boss.h,boss.flash?'#fff': '#a64b9b');rect(boss.x-cam+5,boss.y+9,22,7,'#ffcb71');rect(boss.x-cam+10,boss.y+11,4,3,'#1b102d');rect(205,12,100,6,'#28334d');rect(205,12,100*boss.hp/boss.max,6,'#ff648b');g.fillStyle='#fff';g.font='7px monospace';g.fillText('NULL ARCHITECT',205,9);rect(205,21,100,2,'#26324b');rect(205,21,100*(boss.shotClock/95),2,'#8bd5ff')}
 // Original EKO sprite
-let px=player.x-cam,py=player.y;if(!(player.inv&&frame%8<4)){rect(px+2,py+3,8,11,'#26c6c8');rect(px+3,py,7,6,'#d7f7ed');rect(px+7,py+2,2,2,'#16263a');rect(px+1,py+13,4,4,'#e9b65e');rect(px+7,py+13,4,4,'#e9b65e');rect(px+(player.face>0?10:-3),py+7,4,3,'#f4d36d')}
+let px=player.x-cam,py=player.y;if(!(player.inv&&frame%8<4)){const step=player.ground&&Math.abs(player.vx)>.25&&Math.floor(frame/6)%2===0;const bodyY=player.ground&&Math.abs(player.vx)>.25&&frame%12<6?py-1:py;rect(px+2,bodyY+3,8,11,'#26c6c8');rect(px+3,bodyY,7,6,'#d7f7ed');rect(px+7,bodyY+2,2,2,'#16263a');rect(px+(step?0:1),py+13+(step?1:0),4,4,'#e9b65e');rect(px+(step?8:7),py+13+(step?0:1),4,4,'#e9b65e');rect(px+(player.face>0?10:-3),bodyY+7,4,3,'#f4d36d')}
 if(player.attack){rect(px+(player.face>0?12:-9),py+5,8,5,'#fff1a0')}
 rect(295-cam,172,13,18,'#8ee0a4');rect(299-cam,166,5,6,'#d7fff1');g.restore();
 }
