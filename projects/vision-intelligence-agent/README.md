@@ -77,3 +77,17 @@ A scoped Dropbox metadata-intake adapter is implemented as an additive VIA sourc
 - Runtime: `runtime/ekta_runtime/dropbox_intake.py`.
 
 **Current boundary:** metadata worker and fixture tests implemented; live account scan NOT RUN; binary acquisition, modality extraction, indexing and human-reviewed knowledge promotion NOT IMPLEMENTED / NOT RUN. Private inventories and media remain outside public Git.
+
+
+## AIVID — Visual Identity and Knowledge Dossier
+
+AIVID is the local-first ZIP image inventory and text identity capability under VIA. It adds deterministic asset IDs, SHA-256 integrity records, filename-sequence relation candidates, a SQLite index and Markdown group dossiers. OCR/VLM semantic analysis remains a separately gated adapter phase.
+
+- [AIVID architecture and workflow](aivid/README.md)
+- [Illustrative Persian identity dossier](aivid/SAMPLE_IDENTITY_FA.md)
+- [Manifest schema](schemas/aivid-manifest.schema.json)
+- Runtime: runtime/ekta_runtime/visual_identity.py
+- CLI: python tools/aivid.py input.zip --output ./aivid-output
+- Tests: tests/test_visual_identity.py
+
+Current status: deterministic inventory and structural dossier generation implemented; semantic analysis, perceptual grouping and reviewer UI NOT RUN / NOT IMPLEMENTED.
