@@ -1,0 +1,45 @@
+# EKTA GameFoundry
+**Subsystem ID:** EKTA-GAMEFOUNDRY-0001  
+**Version:** 0.1.0  
+**Status:** FOUNDATION IMPLEMENTED; external engine adapters NOT INSTALLED / NOT VALIDATED  
+**Parent:** EKTA Media & Motion Foundry; shared EKTA runtime, registry, artifact store and orchestration.
+
+## Mission
+GameFoundry is EKTA's game-production subsystem: an engine/tool atlas, project workbench, adapter contract, safe toolchain doctor, playable-runtime launcher, build/test pipeline and delivery/evidence registry. It complements (does not replace) the existing `apps/ekta-world-retro/` game and `docs/EKTA_WORLD/RETRO_GAME/` production package.
+
+## Current repository delivery
+- `registry/gamefoundry/engines.json`: curated engine/framework/tool catalog with roles, source links, target profiles and local executable probes.
+- `runtime/ekta_runtime/gamefoundry.py`: read-only catalog and local executable discovery CLI. It does not install, launch or execute an engine.
+- `tests/test_gamefoundry.py`: registry contract and discovery safety tests.
+- `apps/gamefoundry/index.html`: offline-capable launcher/catalog view with a link to the existing playable EKTA World Retro game.
+- `docs/GAMEFOUNDRY/`: architecture, engine selection, workflow, runtime and delivery documentation.
+- `.github/workflows/gamefoundry.yml`: static validation on relevant changes.
+
+## Start here
+1. Open `apps/gamefoundry/index.html` in a browser for the local launcher.
+2. Run `PYTHONPATH=runtime python -m ekta_runtime.gamefoundry list` to list catalog entries.
+3. Run `PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor` to detect known local executables. Detection is not a version check or a proof that a toolchain can build.
+4. Open `../ekta-world-retro/index.html` through the launcher to play the already committed offline browser game.
+
+## Design rules
+- **Catalog != installation.** Upstream source links and executable probes do not mean the engine is installed, downloaded, licensed for every use, or validated.
+- **No bulk downloads.** Provision only the chosen engine and target toolchain, pin versions, record size/checksum/license and keep optional engines separate.
+- **One project, one primary engine.** Cross-engine conversion is an explicit import/export operation, never implicit.
+- **Existing EKTA services are reused.** Project identity, asset provenance, job orchestration, artifact storage, access policy and knowledge links remain shared platform services.
+- **Safe by default.** Intake never runs project scripts. Future adapters must use argument arrays, allowlisted binaries, bounded environment, timeouts, resource limits and isolated working/output directories.
+- **Offline-first.** Keep docs, catalog, launcher, tests and browser-native sample usable without a remote service. External engine binaries are provisioned separately.
+- **Evidence before status.** Mark adapters DETECTED, INSTALLED, BUILD_VERIFIED or RUNTIME_VERIFIED only with corresponding evidence.
+
+## Status vocabulary
+| Status | Meaning |
+|---|---|
+| CATALOGED | Metadata and upstream references recorded |
+| NOT_INSTALLED | No known executable found on PATH |
+| DETECTED | Executable name found; version/build not verified |
+| INSTALLED | Version and installation location verified |
+| BUILD_VERIFIED | Pinned sample project built successfully |
+| RUNTIME_VERIFIED | Target launch and smoke tests passed |
+| BLOCKED | Required platform, license, toolchain or permission is missing |
+
+## Scope boundary
+This foundation does not download all engines, bundle proprietary SDKs, provide console SDK access, or claim Unity/Unreal/Godot/Bevy/Defold builds. Those require individual adapters, toolchain decisions and device-specific validation. It does provide a usable launcher, curated catalog, safe discovery and a real existing browser game to launch today.
