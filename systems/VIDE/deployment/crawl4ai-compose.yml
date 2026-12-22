@@ -1,7 +1,7 @@
 # Optional local Crawl4AI service. Pin the image tag before production rollout.
 services:
   crawl4ai:
-    image: unclecode/crawl4ai:0.9.2
+    image: unclecode/crawl4ai:0.9.6
     container_name: vide-crawl4ai
     restart: unless-stopped
     ports:
