@@ -78,8 +78,7 @@
 ## Current evidence
 
 - Draft PR: https://github.com/metsam-mastem/EKTA/pull/427
-- PR head SHA: 5db39f15fab04e56608d5f44d6f88acdd3ede086
-- PR diff: 22 files changed, 2,248 additions, 0 deletions.
+- PR diff at creation: 22 files changed, 2,248 additions, 0 deletions.
 
 - Linter Git blob SHA: ebd041a87b97dec6307e59cb4ca5724a12e4adf6.
 - Test Git blob SHA: 000213b9ef475d553889e0db1fe4356538f19016.
