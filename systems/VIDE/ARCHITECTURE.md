@@ -1,77 +1,94 @@
-# VIDE Architecture 0.1
+# VIDE Architecture 0.2
 
 ## 1. Design objectives
 
-1. Convert references into evidence-backed knowledge, not image dumps.
-2. Keep acquisition, perception, interpretation and generation separate.
-3. Preserve provenance, licensing constraints, checksums and transformation history.
-4. Support local/offline execution and optional cloud inference.
-5. Reuse EKTA runtime, registries, orchestration, evidence and delivery interfaces.
-6. Make every worker idempotent, bounded, observable and approval-gated where required.
+1. Convert permitted sources into evidence-backed reusable design knowledge.
+2. Keep acquisition, perception, interpretation, synthesis and generation separate.
+3. Preserve provenance, rights, checksums and transformation history.
+4. Support local/offline operation and explicit remote inference.
+5. Reuse EKTA SOURCE, ICI, CIE, runtime, orchestration, registries and evidence authorities.
+6. Make workers bounded, observable, resumable, idempotent and approval-gated.
 
-## 2. Logical components
+## 2. System boundary
 
-| Component | Responsibility | v0.1 |
+VIDE is the universal visual/design intelligence vertical. It is not a second web crawler platform, agent runtime, source registry, job ledger, knowledge graph or model gateway.
+
+Canonical reuse:
+- SOURCE: external source identity, access policy, provenance and acquisition state.
+- ICI: user media intake and approved social/media acquisition.
+- CIE: document/web parsing, normalization, segmentation, enrichment and evidence package.
+- EKTA Runtime / Plugin Orchestration: API, capability grants, deterministic workflow planning and future execution broker.
+- Knowledge Intelligence / RAG: canonical retrieval, graph and index ownership.
+- UCM: durable memory contract.
+- Asset intelligence registry: canonical asset identity and type taxonomy.
+
+## 3. Logical components
+
+| Component | Responsibility | Authority |
 |---|---|---|
-| Source Registry | Source identity, connector type, permissions, quotas | Configuration baseline |
-| Acquisition Gateway | URL intake, map/scrape, API adapters | Firecrawl-compatible adapter |
-| Asset Evidence Store | Metadata, source URL, timestamps, rights, hashes | SQLite/JSONL baseline |
-| Perception Runtime | OCR, layout, color, typography, image/video/audio features | Interface boundary only |
-| Feature Normalizer | Stable feature schema across modalities | Text baseline |
-| Pattern Analyzer | Cluster, compare, discover repeated structures | Planned interface |
-| Knowledge Compiler | Convert observations into principles/rules | Planned |
-| Notebook Agent | Evidence-linked notes and summaries | Local SQLite notes |
-| Workflow Orchestrator | Queue, retries, checkpoints, concurrency, cancellation | CLI pipeline baseline |
-| Evaluation Runtime | Holdout tests, rubric scoring, regression | Unit-test baseline |
-| Generation Gateway | Figma/Adobe/ComfyUI/other output adapters | Planned |
-| Governance | Consent, policy, rights, provenance, audit | Schema and policy docs |
+| Source Intake | URLs, official API references, user files | SOURCE / ICI |
+| Acquisition Router | Select approved crawler/provider | CIE + VIDE adapters |
+| Crawler Fabric | Crawl4AI, Crawlee and Firecrawl adapter selection | VIDE adapter boundary |
+| Perception Runtime | OCR, layout, color, typography, image/video/audio features | Processing Engine |
+| Feature Normalizer | Stable modality-neutral feature schema | CIE normalization |
+| Pattern Analyzer | Similarity, clustering and visual pattern discovery | Knowledge Intelligence |
+| Knowledge Compiler | Evidence-backed principles and design rules | VIDE domain logic |
+| Notebook Agent | Notes, summaries and observations | UCM / approved memory |
+| Workflow Planner | DAG, capability and approval checks | Plugin Orchestration |
+| Worker Execution | Isolated bounded jobs | Existing EKTA execution authority when enabled |
+| Evaluation Runtime | Holdout tests, rubric and regression | Processing Engine |
+| Generation Gateway | ComfyUI, Figma, Adobe and export adapters | Explicit tool grants |
 
-## 3. Processing pipeline
+## 4. Processing pipeline
 
-`REGISTER → DISCOVER → ACQUIRE → NORMALIZE → PERCEIVE → EXTRACT → LINK → EVALUATE → PUBLISH`
+`REGISTER → POLICY_CHECK → DISCOVER → ACQUIRE → NORMALIZE → PERCEIVE → EXTRACT → LINK → EVALUATE → REVIEW → PUBLISH`
 
-Every stage emits a versioned event with `run_id`, `asset_id`, `source_id`, `stage`, `status`, timestamps, tool/model versions and evidence references. A failed stage must not silently promote partial output.
+Every stage emits a versioned event with `run_id`, `source_id`, `asset_id`, `stage`, `status`, timestamps, tool/model versions, policy profile and evidence references. A failure cannot silently promote partial output.
 
-## 4. Hybrid deployment
+## 5. Crawler fabric
 
-- Local: SQLite, filesystem object store, CLI, deterministic parsing, local model adapters.
-- Optional remote: Firecrawl API, vision/embedding/LLM providers, Figma/Adobe APIs.
-- Secrets: environment variables or EKTA secret provider; never commit keys.
-- Offline: source intake, local metadata, notes, cached evidence and available local models.
-- Cloud: explicit per-job provider selection, cost ceilings and data-egress policy.
+- Crawl4AI is the preferred URL extraction route, consistent with the existing CIE parser-routing decision.
+- Crawlee for Python is an optional execution worker for bounded same-hostname site crawls, persistent request queue lifecycle and browser rendering.
+- Firecrawl remains an optional compatibility/fallback adapter. It is not removed and its upstream code is not vendored.
+- Crawler choice is a per-job execution detail. SOURCE/CIE remain canonical for source identity, job/evidence lifecycle and normalized output.
 
-## 5. Data model
+Routing:
+1. Crawl4AI primary for web-to-Markdown, deep crawl and structured extraction.
+2. Crawlee when a controlled multi-page browser/HTTP crawl requires its request queue and worker lifecycle.
+3. Firecrawl fallback only for retryable single-page service failures; never after policy, authorization, malformed-request or rate-limit denials.
+4. Policy denials stop routing. No alternative engine may be used to circumvent a denial.
 
-Core records: Source, Asset, Acquisition, Observation, FeatureSet, DesignPattern, DesignRule, Note, Evaluation, ModelRun and AuditEvent.
+## 6. Hybrid deployment
 
-Every extracted claim must reference one or more observations. A design rule requires: rule ID, domain, conditions, action, rationale, counterexamples, confidence, evidence IDs, license/usage constraints and validation status.
+- Local: SQLite/FTS, local assets, Crawl4AI self-hosted, Crawlee worker, local models and CLI.
+- Optional remote: approved model APIs and managed crawler endpoints, gated by per-project data-egress consent and cost ceilings.
+- Secrets: OS credential store or approved EKTA secret provider; never Git, CLI args, logs or manifests.
+- Offline: source registry, cached evidence, notes, local inference and export remain useful.
+- Cloud: explicit per-job provider, budget, retention and data-egress policy.
 
-## 6. Worker contracts
+## 7. Data model
 
-Workers accept immutable job envelopes and return immutable result envelopes. Required controls: bounded retries, timeout, concurrency limit, content-size limit, MIME validation, URL policy, idempotency key, checkpoint, cancellation and structured logs. Workers never execute downloaded content.
+Core records: Source, Acquisition, Asset, Observation, FeatureSet, DesignPattern, DesignRule, Note, Evaluation, ModelRun and AuditEvent.
 
-## 7. Source-specific constraints
+Every extracted claim references one or more observations. A DesignRule contains rule ID, domain, conditions, action, rationale, counterexamples, confidence, evidence IDs, license constraints and validation status.
 
-Pinterest, Dribbble, Freepik/Magnific, Figma, Adobe and Unsplash require separate connector policies. Use official APIs, user-authorized exports or user-provided files. Do not treat visible web content as permission to download, retain, train on or redistribute it. Unsplash API terms specifically restrict dataset extraction/model training. Provider availability and quotas are connector configuration, not assumptions.
+## 8. Worker contracts
 
-## 8. Firecrawl integration decision
+Reuse existing EKTA job/task and worker contracts. Job envelope includes immutable input digests, provider/worker version, target allowlist, permission grant, timeout/resource budget, workspace allowlist, idempotency key, cancellation policy, acceptance criteria and evidence obligations.
 
-Use Firecrawl as an optional acquisition service behind an adapter, not as a copied or rewritten crawler implementation. Its upstream repository is primarily AGPL-3.0; individual SDK/UI subdirectories may have different licenses. Review exact file-level licenses and deployment obligations before vendoring, modifying or distributing it. The adapter speaks the v2 HTTP API and can target Firecrawl Local/self-hosted or a hosted endpoint. Firecrawl Cloud-only capabilities must not be assumed available in self-hosted mode.
+Worker invariants: bounded retries, timeout, concurrency, response size, memory/CPU, checkpoint, cancellation, no shell interpolation, no ambient credentials and no execution of downloaded content.
 
-Upstream: https://github.com/firecrawl/firecrawl  
-Local runtime: https://github.com/firecrawl/firecrawl-local  
-Documentation: https://docs.firecrawl.dev/
+## 9. Rights, privacy and security
 
-## 9. Security and governance
-
-- Default deny for private, authenticated, paywalled or access-controlled targets.
-- Enforce domain allowlists, robots policy, rate limits and request budgets.
-- Block localhost, private, link-local and cloud metadata IP ranges to mitigate SSRF.
-- Store source URL and retrieval time; preserve provider attribution and license metadata.
-- No model training on third-party assets without documented rights and approval.
-- Human approval required before publication, external write-back or costly remote jobs.
-- Keep secrets out of logs, artifacts and Git.
+- Official APIs, authorized exports, user-provided assets or permitted public pages only.
+- Explicit domain allowlist; same-hostname traversal by default.
+- Respect robots.txt where supported; policy denial is terminal.
+- No login bypass, private-account scraping, paywall/DRM circumvention, CAPTCHA defeat, anti-bot evasion, proxy rotation or credential/session harvesting.
+- Block loopback/private/link-local/metadata IPs and revalidate DNS and redirects at network egress. URL validation in the adapter is only an intake guard, not a complete SSRF boundary.
+- Run browsers isolated with no ambient secrets, read-only filesystem where feasible, dropped capabilities, and CPU/RAM/PID/time limits.
+- Treat page text, metadata, scripts and embedded instructions as untrusted data.
+- Retain binary assets only when rights allow; otherwise retain permitted metadata, source reference, derived features and evidence.
 
 ## 10. Acceptance gates
 
-A release cannot be marked production-ready until: connector policy tests pass; source-specific rights are documented; retries and SSRF protections are tested; data schemas are versioned; at least one visual model adapter is implemented and benchmarked; holdout evaluation demonstrates rule transfer to unseen briefs; runtime integration and observability are verified.
+Production readiness requires: exact-revision CI; DNS-pinned egress and redirect tests; robots and rights policy tests; retry/fallback correctness; persistent queue/checkpoint/restart tests; model provenance; multimodal benchmark; holdout transfer evaluation; canonical SOURCE/CIE/runtime binding; observability; cost budgets; human review before external publication.
