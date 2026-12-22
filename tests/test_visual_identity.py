@@ -55,3 +55,16 @@ def test_rejects_excessive_file_count(tmp_path):
     archive = _zip(tmp_path / "input.zip", {"a.png": b"\x89PNG\r\n\x1a\nx", "b.png": b"\x89PNG\r\n\x1a\ny"})
     with pytest.raises(AIVIDError):
         ingest_zip(archive, tmp_path / "out", max_files=1)
+
+
+def test_duplicate_bytes_keep_distinct_source_occurrences_and_full_hash(tmp_path):
+    payload = b"\x89PNG\r\n\x1a\nsame-image-bytes"
+    archive = _zip(tmp_path / "dupes.zip", {"one.png": payload, "two.png": payload})
+    output = tmp_path / "out"
+    result = ingest_zip(archive, output)
+    assert result["asset_count"] == 2
+    assert len({asset["asset_id"] for asset in result["assets"]}) == 2
+    assert {asset["sha256"] for asset in result["assets"]} == {
+        __import__("hashlib").sha256(payload).hexdigest()
+    }
+    assert sum(asset["duplicate_of"] is not None for asset in result["assets"]) == 1
