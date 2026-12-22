@@ -164,6 +164,16 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                                    encoding="utf-8")
+            report = verify_manifest(args.root, args.output)
+            data["validation"] = [{
+                "check": "manifest-inventory",
+                "status": "PASS",
+                "evidence": f"verify_manifest: {report['files']} files, {report['bytes']} bytes",
+            }]
+            args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n",
+                                   encoding="utf-8")
+            # Verify the exact final manifest after recording the evidence.
+            verify_manifest(args.root, args.output)
             print(json.dumps({"created": str(args.output), "files": len(data["artifacts"])}, indent=2))
         else:
             print(json.dumps(verify_manifest(args.root, args.manifest), indent=2))
