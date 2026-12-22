@@ -1,0 +1,39 @@
+{
+  "event_id": "51096640390-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T19:01:06+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096640390-1",
+    "workflow_run_id": "51096640390",
+    "ref": "refs/heads/feat/ekta-world-gameplay-engine-v0.2",
+    "commit_sha": "e44175fd7161d216607d872c8f0037ba05a69cac",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(ekta-world): clean v0.2 release records and evidence",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096640390"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
