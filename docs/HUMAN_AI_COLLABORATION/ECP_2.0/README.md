@@ -34,6 +34,8 @@ ECP 2.0 پروتکل عملیاتی همکاری انسان و هوش مصنوع
 - [قرارداد درخواست](REQUEST_CONTRACT.schema.json)
 - [چک‌لیست پذیرش و تحویل](ACCEPTANCE_AND_DELIVERY.md)
 - [راهنمای اتصال به EKTA](EKTA_INTEGRATION_MAP.md)
+- [اتصال قرارداد درخواست به Agent Task](WORK_PACKAGE_INTEGRATION.md)
+- [پروتکل Benchmark تعامل](BENCHMARK_PROTOCOL.md)
 - [Agent Skill](../../../.agents/skills/ekta-collaboration-protocol/SKILL.md)
 
 ## مراجع canonical موجود که باید reuse شوند
