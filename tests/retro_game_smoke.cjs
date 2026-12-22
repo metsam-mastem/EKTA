@@ -6,7 +6,7 @@ const elements = new Map();
 function element(id) {
   if (!elements.has(id)) elements.set(id, {
     id, textContent: "", onclick: null, dataset: {},
-    listeners: {}, classList: { add(){}, remove(){}, toggle(){}, contains(){return false;} },
+    listeners: {}, classList: (()=>{const classes=new Set();return {add(...names){names.forEach(n=>classes.add(n))},remove(...names){names.forEach(n=>classes.delete(n))},toggle(name,force){if(force===undefined)force=!classes.has(name);if(force)classes.add(name);else classes.delete(name);return force},contains(name){return classes.has(name)}}})(),
     addEventListener(type, fn){ (this.listeners[type] ||= []).push(fn); },
     setPointerCapture(){},
     getContext(){ return context; }
@@ -143,7 +143,7 @@ hooks.setMode("pause");
 gamepads[0].buttons[9].pressed=true;
 hooks.pollGamepad();
 assert.equal(hooks.getMode(),"play");
-assert.equal(element("pause").classList.contains("hidden"),false);
+assert.equal(element("pause").classList.contains("hidden"),true);
 gamepads[0].buttons[9].pressed=false;
 hooks.pollGamepad();
 hooks.setMode("title");
