@@ -1,6 +1,5 @@
 """Validate an EKTA What-Why-How working-case JSON file using stdlib only."""
 from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path
@@ -13,6 +12,8 @@ SECTIONS = {
     "delivery": ("artifacts", "owner", "milestone", "handover", "maintenance"),
 }
 STATUSES = {"DRAFT", "IN_REVIEW", "ACCEPTED", "REJECTED", "ARCHIVED"}
+REFERENCE_TYPES = {"source", "evidence", "repository_resource"}
+REFERENCE_RELATIONS = {"supports", "contradicts", "context"}
 
 
 def validate_case(value: object) -> list[str]:
@@ -37,9 +38,33 @@ def validate_case(value: object) -> list[str]:
         for field in fields:
             if not isinstance(record.get(field), str):
                 errors.append(f"{section}.{field} must be a string")
-    unknown = set(value) - {
-        "case_id", "title", "version", "status", "created_at", "updated_at", *SECTIONS
-    }
+    references = value.get("authority_references", [])
+    if not isinstance(references, list):
+        errors.append("authority_references must be an array")
+    else:
+        seen: set[str] = set()
+        for index, reference in enumerate(references):
+            prefix = f"authority_references[{index}]"
+            if not isinstance(reference, dict):
+                errors.append(f"{prefix} must be an object")
+                continue
+            for field in ("reference_id", "canonical_id", "purpose"):
+                if not isinstance(reference.get(field), str) or not reference[field].strip():
+                    errors.append(f"{prefix}.{field} must be a non-empty string")
+            ref_id = reference.get("reference_id")
+            if isinstance(ref_id, str) and ref_id.strip():
+                if ref_id in seen:
+                    errors.append(f"{prefix}.reference_id is duplicated: {ref_id}")
+                seen.add(ref_id)
+            if reference.get("record_type") not in REFERENCE_TYPES:
+                errors.append(f"{prefix}.record_type is unsupported")
+            if reference.get("relation") not in REFERENCE_RELATIONS:
+                errors.append(f"{prefix}.relation is unsupported")
+            unknown_ref = set(reference) - {"reference_id", "record_type", "canonical_id", "purpose", "relation"}
+            if unknown_ref:
+                errors.append(f"{prefix} has unknown fields: " + ", ".join(sorted(unknown_ref)))
+    allowed = {"case_id", "title", "version", "status", "created_at", "updated_at", *SECTIONS, "authority_references"}
+    unknown = set(value) - allowed
     if unknown:
         errors.append("unknown root fields: " + ", ".join(sorted(unknown)))
     return errors

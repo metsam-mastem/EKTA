@@ -86,6 +86,43 @@ class ReviewPacketTests(unittest.TestCase):
             self.assertEqual(packet["reference_resolution"]["status"], "BLOCKED")
             self.assertEqual(packet["authority_resolutions"][0]["status"], "AMBIGUOUS")
 
+    def test_case_declared_reference_is_resolved_without_cli_flags(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            case_path = Path(tmp) / "case.json"
+            value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+            value["authority_references"] = [{
+                "reference_id": "claim-evidence-1",
+                "record_type": "evidence",
+                "canonical_id": "ev-1",
+                "purpose": "Supports the main claim",
+                "relation": "supports",
+            }]
+            case_path.write_text(json.dumps(value), encoding="utf-8")
+            packet = build_review_packet(case_path, "abc123", root=root)
+            self.assertEqual(packet["reference_resolution"]["status"], "PASS")
+            resolution = packet["authority_resolutions"][0]
+            self.assertEqual(resolution["reference_id"], "claim-evidence-1")
+            self.assertEqual(resolution["purpose"], "Supports the main claim")
+            self.assertEqual(resolution["relation"], "supports")
+
+    def test_unresolved_case_reference_blocks_review_packet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            case_path = Path(tmp) / "case.json"
+            value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+            value["authority_references"] = [{
+                "reference_id": "missing-evidence",
+                "record_type": "evidence",
+                "canonical_id": "not-there",
+                "purpose": "Must be resolved before review",
+                "relation": "supports",
+            }]
+            case_path.write_text(json.dumps(value), encoding="utf-8")
+            packet = build_review_packet(case_path, root=root)
+            self.assertEqual(packet["reference_resolution"]["status"], "BLOCKED")
+            self.assertEqual(packet["disposition"], "REVIEW_BLOCKED")
+
     def test_unknown_reference_type_is_rejected(self):
         with self.assertRaises(ValueError):
             build_review_packet(
