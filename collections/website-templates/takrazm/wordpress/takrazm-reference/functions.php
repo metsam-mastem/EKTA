@@ -24,3 +24,22 @@ add_filter('loop_shop_columns', 'tr_product_columns');
 
 function tr_excerpt_length(int $length): int { return 24; }
 add_filter('excerpt_length', 'tr_excerpt_length', 999);
+
+function tr_product_card_link_text(): string {
+    return __('مشاهده محصول', 'takrazm-reference');
+}
+add_filter('woocommerce_product_add_to_cart_text', 'tr_product_card_link_text');
+add_filter('woocommerce_product_single_add_to_cart_text', static function (): string {
+    return __('افزودن به سبد خرید', 'takrazm-reference');
+});
+
+function tr_product_search_form(): void {
+    if (!class_exists('WooCommerce')) { return; }
+    ?>
+    <form class="tr-search" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+      <input type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php esc_attr_e('جستجو در محصولات...', 'takrazm-reference'); ?>">
+      <input type="hidden" name="post_type" value="product">
+      <button class="tr-search-submit" type="submit"><?php esc_html_e('جستجو', 'takrazm-reference'); ?></button>
+    </form>
+    <?php
+}
