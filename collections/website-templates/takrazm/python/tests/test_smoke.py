@@ -30,6 +30,7 @@ def test_category_archive():
     assert response.status_code == 200
     assert "تجهیزات ایمنی" in response.text
     assert "دستکش تمرین رزمی" in response.text
+    assert "278 محصول" in response.text
 
 def test_product_detail_contains_gallery_and_attributes():
     response = client.get("/product/foam-roller")
