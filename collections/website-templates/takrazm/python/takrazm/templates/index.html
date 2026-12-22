@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="topbar">فروشگاه تخصصی تجهیزات ورزشی، بدنسازی و رزمی</div>
+<header class="header wrap">
+  <a class="brand" href="/">تک‌فروشگاه <small>SPORTS EQUIPMENT</small></a>
+  <form action="/" method="get" class="search"><input name="q" placeholder="جستجوی محصولات و تجهیزات"></form>
+  <a class="cart" href="#products">سبد خرید</a>
+</header>
+<nav class="nav"><div class="wrap"><a href="#categories">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#about">درباره فروشگاه</a></div></nav>
+<main class="wrap">
+  <section class="hero"><div><span class="eyebrow">تجهیزات تمرین و عملکرد</span><h1>برای هر تمرین،<br>تجهیزات مناسب را انتخاب کنید.</h1><p>مرجع دسته‌بندی تجهیزات ورزشی، رزمی و تناسب اندام.</p><a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a></div><div class="hero-art" aria-hidden="true"><span>TRAIN<br>SMARTER</span></div></section>
+  <section id="categories"><h2>دسته‌بندی محصولات</h2><div class="categories">{% for c in categories %}<a class="category" href="#products"><span>{{ loop.index|string|zfill(2) if false else loop.index }}</span><strong>{{ c.name }}</strong><small>مشاهده محصولات ←</small></a>{% endfor %}</div></section>
+  <section id="products"><h2>منتخب محصولات</h2><div class="products">{% for p in products %}<article class="product"><div class="product-image"><span>{{ p.tag }}</span><b>تصویر محصول</b></div><div class="product-info"><small>{{ p.category }}</small><h3>{{ p.name }}</h3><strong>{{ p.price }}</strong></div></article>{% endfor %}</div></section>
+  <section id="about" class="about"><h2>راهنمای انتخاب تجهیزات</h2><p>اطلاعات محصول، مشخصات فنی، شرایط ارسال و موجودی باید از داده‌های واقعی فروشگاه تأمین شوند.</p></section>
+</main>
+<footer><div class="wrap">نسخه مرجع EKTA · محتوای نمایشی و قابل جایگزینی</div></footer>
+</body></html>
