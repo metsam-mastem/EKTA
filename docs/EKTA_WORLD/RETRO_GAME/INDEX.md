@@ -16,8 +16,8 @@
 - Documentation pack: committed in this feature branch.
 - Static contract tests and CI workflow: committed in this feature branch.
 - Browser/device tests: NOT RUN.
-- Gamepad API: NOT IMPLEMENTED in v0.1.
-- Save write exists; validated load/continue behavior: NOT IMPLEMENTED in v0.1.
+- Gamepad API: first-controller support implemented; physical controller compatibility NOT RUN.
+- Stage checkpoint save/continue is implemented; browser persistence QA NOT RUN.
 - Authentic Genesis ROM: separate SGDK workstream; NOT part of this browser build.
 
 This index is intentionally evidence-aware. The existence of a source file does not imply full product readiness.
