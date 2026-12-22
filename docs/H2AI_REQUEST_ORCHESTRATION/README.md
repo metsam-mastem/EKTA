@@ -15,8 +15,6 @@ The system is not a prompt template collection and is not a replacement for EKTA
 
 ## Reuse-first integration
 
-H2AI reuses the following existing authorities:
-
 | Existing EKTA subsystem | H2AI responsibility |
 |---|---|
 | Universal Workbench Integration Architecture (UWIA) | Workspace, context, profile, toolbox and adapter composition |
@@ -31,7 +29,7 @@ No parallel plugin registry, permission system, project registry, taxonomy or ex
 
 ## Core operating principle
 
-**Any origin → intent resolution → destination selection → bounded plan → authorized execution → evidence verification → delivery → durable record.**
+Any origin → intent resolution → destination selection → bounded plan → authorized execution → evidence verification → delivery → durable record.
 
 The system should preserve the user's natural language. The user is not required to fill a long form. The orchestrator extracts known fields, records assumptions, and asks one concise question only when a missing fact changes the implementation or risk materially.
 
@@ -104,6 +102,7 @@ A request can exit early after any stage when the requested outcome is already s
 - Request-envelope JSON Schema.
 - Deterministic request linter and unit tests.
 - Current chat session record and implementation plan.
+- Plugin release record and validation report.
 
 ## Current maturity boundary
 
@@ -118,5 +117,7 @@ This branch establishes the request-routing operating model, skill, private plug
 - Quality and evidence: QUALITY_AND_EVIDENCE.md
 - Operations and metrics: OPERATIONS_AND_METRICS.md
 - Discovery evaluation: DISCOVERY_AND_EVALUATION.md
+- Plugin release record: PLUGIN_RELEASE_RECORD.md
+- Validation report: VALIDATION_REPORT.md
 - Current conversation record: CHAT_SESSION_RECORD.md
 - Implementation plan: ../superpowers/plans/2026-12-23-h2ai-request-orchestrator.md
