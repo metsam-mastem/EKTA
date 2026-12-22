@@ -547,6 +547,81 @@
         "mega-drive-genesis-rom"
       ],
       "priority": "specialist"
+    },
+    {
+      "id": "tic80",
+      "name": "TIC-80",
+      "family": "fantasy-console",
+      "role": "Open-source fantasy console",
+      "license": "MIT",
+      "url": "https://tic80.com/",
+      "docs": "https://github.com/nesbox/TIC-80",
+      "executables": [
+        "tic80"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "priority": "retro"
+    },
+    {
+      "id": "pico8",
+      "name": "PICO-8",
+      "family": "fantasy-console",
+      "role": "Commercial fantasy console",
+      "license": "Proprietary",
+      "url": "https://www.lexaloffle.com/pico-8.php",
+      "docs": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
+      "executables": [
+        "pico8"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "raspberry-pi"
+      ],
+      "priority": "retro"
+    },
+    {
+      "id": "rpgmaker",
+      "name": "RPG Maker",
+      "family": "narrative-rpg-engine",
+      "role": "RPG-focused visual authoring",
+      "license": "Proprietary",
+      "url": "https://www.rpgmakerweb.com/",
+      "docs": "https://www.rpgmakerweb.com/support",
+      "executables": [
+        "RPGMZ"
+      ],
+      "targets": [
+        "windows",
+        "macos",
+        "web"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "family": "no-low-code-engine",
+      "role": "Visual 2D game authoring",
+      "license": "Proprietary",
+      "url": "https://www.construct.net/",
+      "docs": "https://www.construct.net/en/make-games/manuals",
+      "executables": [
+        "Construct"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
     }
   ]
 }
