@@ -1,0 +1,627 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "EKTA-GAMEFOUNDRY-ENGINE-REGISTRY",
+  "policy": {
+    "catalog_is_not_installation": true,
+    "auto_download": false,
+    "auto_execute": false,
+    "network_default": "deny",
+    "license_review_required": true
+  },
+  "engines": [
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "family": "full-engine",
+      "role": "general-purpose 2D/3D",
+      "license": "MIT",
+      "url": "https://godotengine.org/",
+      "docs": "https://docs.godotengine.org/",
+      "executables": [
+        "godot",
+        "godot4"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "primary-candidate"
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "family": "full-engine",
+      "role": "commercial 2D/3D engine",
+      "license": "proprietary",
+      "url": "https://unity.com/",
+      "docs": "https://docs.unity3d.com/",
+      "executables": [
+        "Unity"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios",
+        "webgl",
+        "consoles"
+      ],
+      "priority": "conditional"
+    },
+    {
+      "id": "unreal",
+      "name": "Unreal Engine",
+      "family": "full-engine",
+      "role": "high-end 3D engine",
+      "license": "proprietary-source-available",
+      "url": "https://www.unrealengine.com/",
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine",
+      "executables": [
+        "UnrealEditor",
+        "UnrealEditor-Cmd"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios",
+        "consoles"
+      ],
+      "priority": "conditional"
+    },
+    {
+      "id": "defold",
+      "name": "Defold",
+      "family": "full-engine",
+      "role": "lightweight cross-platform 2D/3D",
+      "license": "Defold-license",
+      "url": "https://defold.com/",
+      "docs": "https://defold.com/manuals/",
+      "executables": [
+        "Defold"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "cocos",
+      "name": "Cocos Creator",
+      "family": "full-engine",
+      "role": "2D/3D mobile and web",
+      "license": "varies-by-component",
+      "url": "https://www.cocos.com/en",
+      "docs": "https://docs.cocos.com/creator/manual/en/",
+      "executables": [
+        "CocosCreator"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "family": "code-first-engine",
+      "role": "Rust ECS game engine",
+      "license": "MIT OR Apache-2.0",
+      "url": "https://bevy.org/",
+      "docs": "https://docs.rs/bevy/latest/bevy/",
+      "executables": [
+        "bevy"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "web"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine",
+      "family": "full-engine",
+      "role": "open-source 3D engine",
+      "license": "Apache-2.0",
+      "url": "https://o3de.org/",
+      "docs": "https://docs.o3de.org/",
+      "executables": [
+        "o3de",
+        "Editor"
+      ],
+      "targets": [
+        "windows",
+        "linux"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "stride",
+      "name": "Stride",
+      "family": "full-engine",
+      "role": "C# 2D/3D engine",
+      "license": "MIT",
+      "url": "https://www.stride3d.net/",
+      "docs": "https://doc.stride3d.net/",
+      "executables": [
+        "Stride.GameStudio"
+      ],
+      "targets": [
+        "windows"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "family": "web-2d-framework",
+      "role": "HTML5 2D game framework",
+      "license": "MIT",
+      "url": "https://phaser.io/",
+      "docs": "https://docs.phaser.io/",
+      "executables": [
+        "node",
+        "npm"
+      ],
+      "targets": [
+        "web",
+        "pwa",
+        "mobile-web"
+      ],
+      "priority": "primary-web-2d"
+    },
+    {
+      "id": "pixijs",
+      "name": "PixiJS",
+      "family": "web-2d-renderer",
+      "role": "2D renderer for custom game runtimes",
+      "license": "MIT",
+      "url": "https://pixijs.com/",
+      "docs": "https://pixijs.com/8.x/guides",
+      "executables": [
+        "node",
+        "npm"
+      ],
+      "targets": [
+        "web",
+        "pwa"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "babylonjs",
+      "name": "Babylon.js",
+      "family": "web-3d-engine",
+      "role": "web 3D engine and tooling",
+      "license": "Apache-2.0",
+      "url": "https://www.babylonjs.com/",
+      "docs": "https://doc.babylonjs.com/",
+      "executables": [
+        "node",
+        "npm"
+      ],
+      "targets": [
+        "web",
+        "pwa"
+      ],
+      "priority": "primary-web-3d"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "family": "web-3d-library",
+      "role": "3D rendering library",
+      "license": "MIT",
+      "url": "https://threejs.org/",
+      "docs": "https://threejs.org/docs/",
+      "executables": [
+        "node",
+        "npm"
+      ],
+      "targets": [
+        "web",
+        "pwa"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas",
+      "family": "web-3d-engine",
+      "role": "web 3D engine and editor",
+      "license": "MIT-engine-commercial-services",
+      "url": "https://playcanvas.com/",
+      "docs": "https://developer.playcanvas.com/",
+      "executables": [
+        "node",
+        "npm"
+      ],
+      "targets": [
+        "web"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "raylib",
+      "name": "raylib",
+      "family": "code-first-library",
+      "role": "simple cross-platform game programming",
+      "license": "zlib",
+      "url": "https://www.raylib.com/",
+      "docs": "https://www.raylib.com/cheatsheet/cheatsheet.html",
+      "executables": [
+        "raylib"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "web",
+        "android"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "sdl",
+      "name": "SDL",
+      "family": "multimedia-library",
+      "role": "low-level input/audio/window/rendering",
+      "license": "zlib",
+      "url": "https://www.libsdl.org/",
+      "docs": "https://wiki.libsdl.org/",
+      "executables": [
+        "sdl2-config",
+        "sdl3-config"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "infrastructure"
+    },
+    {
+      "id": "monogame",
+      "name": "MonoGame",
+      "family": "code-first-framework",
+      "role": "C# cross-platform game framework",
+      "license": "Microsoft-Public-License",
+      "url": "https://monogame.net/",
+      "docs": "https://docs.monogame.net/",
+      "executables": [
+        "dotnet"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "love2d",
+      "name": "LÖVE",
+      "family": "code-first-engine",
+      "role": "Lua 2D game engine",
+      "license": "zlib",
+      "url": "https://love2d.org/",
+      "docs": "https://love2d.org/wiki/Main_Page",
+      "executables": [
+        "love"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "libgdx",
+      "name": "libGDX",
+      "family": "code-first-framework",
+      "role": "Java cross-platform game framework",
+      "license": "Apache-2.0",
+      "url": "https://libgdx.com/",
+      "docs": "https://libgdx.com/wiki/",
+      "executables": [
+        "gradle"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios",
+        "web"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "gdevelop",
+      "name": "GDevelop",
+      "family": "no-low-code-engine",
+      "role": "event-driven game authoring",
+      "license": "MIT-core-commercial-services",
+      "url": "https://gdevelop.io/",
+      "docs": "https://wiki.gdevelop.io/",
+      "executables": [
+        "gdevelop"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
+    },
+    {
+      "id": "renpy",
+      "name": "Ren'Py",
+      "family": "narrative-engine",
+      "role": "visual novels and narrative games",
+      "license": "MIT-engine",
+      "url": "https://www.renpy.org/",
+      "docs": "https://www.renpy.org/doc/html/",
+      "executables": [
+        "renpy"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "family": "content-creation",
+      "role": "3D modeling rigging animation and rendering",
+      "license": "GPL-3.0-or-later",
+      "url": "https://www.blender.org/",
+      "docs": "https://docs.blender.org/",
+      "executables": [
+        "blender"
+      ],
+      "targets": [
+        "asset-pipeline",
+        "offline-render"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "tiled",
+      "name": "Tiled",
+      "family": "level-editor",
+      "role": "2D tilemap and level authoring",
+      "license": "GPL-2.0-or-later",
+      "url": "https://www.mapeditor.org/",
+      "docs": "https://doc.mapeditor.org/",
+      "executables": [
+        "tiled"
+      ],
+      "targets": [
+        "asset-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "ldtk",
+      "name": "LDtk",
+      "family": "level-editor",
+      "role": "2D level design",
+      "license": "MIT",
+      "url": "https://ldtk.io/",
+      "docs": "https://ldtk.io/docs/",
+      "executables": [
+        "ldtk"
+      ],
+      "targets": [
+        "asset-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "aseprite",
+      "name": "Aseprite",
+      "family": "pixel-art-tool",
+      "role": "pixel art and sprite animation",
+      "license": "source-available-commercial",
+      "url": "https://www.aseprite.org/",
+      "docs": "https://www.aseprite.org/docs/",
+      "executables": [
+        "aseprite"
+      ],
+      "targets": [
+        "asset-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "libresprite",
+      "name": "LibreSprite",
+      "family": "pixel-art-tool",
+      "role": "open-source pixel art and animation",
+      "license": "GPL-2.0-or-later",
+      "url": "https://libresprite.github.io/",
+      "docs": "https://github.com/LibreSprite/LibreSprite",
+      "executables": [
+        "libresprite"
+      ],
+      "targets": [
+        "asset-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "family": "art-tool",
+      "role": "digital painting and texture authoring",
+      "license": "GPL-3.0-or-later",
+      "url": "https://krita.org/",
+      "docs": "https://docs.krita.org/",
+      "executables": [
+        "krita"
+      ],
+      "targets": [
+        "asset-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "family": "audio-tool",
+      "role": "audio recording and editing",
+      "license": "GPL-3.0-or-later",
+      "url": "https://www.audacityteam.org/",
+      "docs": "https://manual.audacityteam.org/",
+      "executables": [
+        "audacity"
+      ],
+      "targets": [
+        "audio-pipeline"
+      ],
+      "priority": "content-tool"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "family": "media-tool",
+      "role": "audio video encode decode and transcode",
+      "license": "LGPL-or-GPL-build-dependent",
+      "url": "https://ffmpeg.org/",
+      "docs": "https://ffmpeg.org/documentation.html",
+      "executables": [
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "targets": [
+        "media-pipeline"
+      ],
+      "priority": "infrastructure"
+    },
+    {
+      "id": "sgdk",
+      "name": "SGDK",
+      "family": "retro-console-sdk",
+      "role": "Sega Mega Drive/Genesis ROM development",
+      "license": "MIT-SGDK-toolchain-check-components",
+      "url": "https://github.com/Stephane-D/SGDK",
+      "docs": "https://stephane-d.github.io/SGDK/",
+      "executables": [
+        "make",
+        "m68k-elf-gcc"
+      ],
+      "targets": [
+        "mega-drive-genesis-rom"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "tic80",
+      "name": "TIC-80",
+      "family": "fantasy-console",
+      "role": "Open-source fantasy console",
+      "license": "MIT",
+      "url": "https://tic80.com/",
+      "docs": "https://github.com/nesbox/TIC-80",
+      "executables": [
+        "tic80"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "priority": "retro"
+    },
+    {
+      "id": "pico8",
+      "name": "PICO-8",
+      "family": "fantasy-console",
+      "role": "Commercial fantasy console",
+      "license": "Proprietary",
+      "url": "https://www.lexaloffle.com/pico-8.php",
+      "docs": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
+      "executables": [
+        "pico8"
+      ],
+      "targets": [
+        "windows",
+        "linux",
+        "macos",
+        "raspberry-pi"
+      ],
+      "priority": "retro"
+    },
+    {
+      "id": "rpgmaker",
+      "name": "RPG Maker",
+      "family": "narrative-rpg-engine",
+      "role": "RPG-focused visual authoring",
+      "license": "Proprietary",
+      "url": "https://www.rpgmakerweb.com/",
+      "docs": "https://www.rpgmakerweb.com/support",
+      "executables": [
+        "RPGMZ"
+      ],
+      "targets": [
+        "windows",
+        "macos",
+        "web"
+      ],
+      "priority": "specialist"
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "family": "no-low-code-engine",
+      "role": "Visual 2D game authoring",
+      "license": "Proprietary",
+      "url": "https://www.construct.net/",
+      "docs": "https://www.construct.net/en/make-games/manuals",
+      "executables": [
+        "Construct"
+      ],
+      "targets": [
+        "web",
+        "windows",
+        "android",
+        "ios"
+      ],
+      "priority": "candidate"
+    }
+  ]
+}

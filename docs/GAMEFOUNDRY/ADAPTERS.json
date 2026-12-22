@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "adapters": [
+    {
+      "id": "browser-canvas",
+      "engine": "Browser Canvas",
+      "state": "STATIC_PACKAGE_IMPLEMENTED",
+      "operations": ["validate", "inspect", "package"],
+      "targets": ["web"],
+      "network": "deny",
+      "execution": "never",
+      "sample": "apps/gamefoundry/samples/canvas-starter",
+      "evidence": ["tests/test_browser_canvas.py"]
+    },
+    {
+      "id": "phaser",
+      "engine": "Phaser",
+      "state": "CATALOGED",
+      "operations": [],
+      "targets": ["web", "pwa"],
+      "network": "not-enabled"
+    },
+    {
+      "id": "godot",
+      "engine": "Godot",
+      "state": "CATALOGED",
+      "operations": [],
+      "targets": ["web", "windows", "linux", "macos", "android"],
+      "network": "not-enabled"
+    },
+    {
+      "id": "unity",
+      "engine": "Unity",
+      "state": "CATALOGED",
+      "operations": [],
+      "targets": ["windows", "linux", "macos", "android", "ios"],
+      "network": "not-enabled"
+    },
+    {
+      "id": "unreal",
+      "engine": "Unreal Engine",
+      "state": "CATALOGED",
+      "operations": [],
+      "targets": ["windows", "linux", "macos", "android", "ios"],
+      "network": "not-enabled"
+    }
+  ]
+}
