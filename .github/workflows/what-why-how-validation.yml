@@ -41,3 +41,5 @@ jobs:
         run: python tools/validate_what_why_how_case.py examples/what-why-how/ekta-platform.case.json
       - name: Run WWH unit tests
         run: python -m unittest discover -s tests -p "test_what_why_how*.py" -v
+      - name: Audit existing EKTA authorities (read-only)
+        run: python -m tools.what_why_how.audit_existing_authorities --root . --source-revision "$GITHUB_SHA"
