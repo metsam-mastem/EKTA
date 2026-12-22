@@ -137,3 +137,21 @@ The available build container reports Node.js `v22.16.0`, while the supplied FLU
 | EKTA adapter integration test | NOT RUN |
 
 **Conclusion:** suitable for staged integration as an external, private-by-default execution subsystem. Not accepted as a production-safe, multi-user or publicly exposed runtime.
+
+
+## 10. Upstream release freshness and runtime compatibility (2026-12-23)
+
+The current upstream GitHub release endpoint returned **v3.51.3**, published 2026-12-22. The release tag resolves directly to commit `a6c057dd3beb56169df1c88d88d5576fa9aab1d1`. The current upstream `main` head observed separately is `32d197ca3efb1c0589344ad91146e0363d97e7ac`; neither value proves the uploaded ZIP was generated from that tag.
+
+The upstream `package.json` and lockfile both report `3.51.3` and declare Node `^22.23.4 || ^24.22.1`. The earlier environment observation `v22.16.0` is therefore incompatible. Current official Node releases observed are 22.24.0 and 24.24.0 (both satisfy the declared range), and 26.15.1 (LTS but excluded by the current FLUJO engine range). Node 26.15.1 contains the fix for CVE-2026-143945; Node 22/24 are not affected by that issue. For this FLUJO release, Node 24.24.0 is the preferred runtime and Node 22.24.0 is the secondary lane.
+
+The upstream landing page displayed 3.50.3 while the release and package metadata showed 3.51.3. This is a public documentation freshness mismatch. It is not evidence that the source package is stale.
+
+## 11. Version catalogue and artifact acquisition
+
+- GitHub Releases API snapshot: 53 published releases indexed in `RELEASE_CATALOG.json`.
+- `VERSION_COMPATIBILITY.md` records supported runtime lines, OS artifact choices, rollback and exact-version acquisition.
+- `scripts/acquire-release.mjs` selects an exact version/platform asset, requires a published SHA-256 digest, streams the download to a temporary file, verifies the digest and atomically renames the verified artifact.
+- `tests/acquire-release.test.mjs` adds deterministic version parsing and artifact-selection tests.
+
+**Execution status:** downloader implementation is committed to the feature branch, but its real network download and test suite have **NOT RUN** in this environment. No desktop installer or runtime binary is claimed as downloaded or installed. Historical binaries are intentionally acquired on demand; mirroring all versions/platforms would duplicate many gigabytes and is not required for reproducible compatibility testing.
