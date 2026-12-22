@@ -29,3 +29,5 @@ Submitted code is untrusted. It may attempt filesystem access, network access, p
 ## Known limitations
 
 This initial adapter executes synchronously in the API request and uses Docker as the isolation boundary. It does not yet implement distributed scheduling, cancellation, multi-tenant identity, artifact download authorization, Jupyter sessions, GPU scheduling, or remote worker enrollment. Do not expose it as a public multi-tenant service until these controls are implemented and independently tested.
+
+The Docker invocation maps the container process to the API worker's host UID/GID so that the dedicated output mount is writable without making it world-writable. The API refuses to launch jobs when running as host root.
