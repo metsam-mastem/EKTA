@@ -2,7 +2,7 @@
 
 **Subsystem ID:** EKTA-TTCPE  
 **Version:** 0.1.0  
-**Status:** IMPLEMENTED — deterministic package generator and documentation added; Telegram-client compatibility validation NOT RUN.  
+**Status:** IMPLEMENTED — reproducible package generator with normalized ZIP metadata; Telegram-client compatibility validation NOT RUN.  
 **Primary example:** GitHaaa Industrial  
 **Ownership:** Uses the existing Telegram Connector / Social Platform Connectors for Bot API transport. TTCPE owns theme assets, post-format assets, generation and package validation only.
 
@@ -28,7 +28,7 @@ No second Telegram Bot API client, credential store, publishing daemon, canonica
 - `../../../../tools/telegram_theme/build_package.py`: standard-library generator.
 - `../../../../tools/telegram_theme/examples/githaaa-industrial.json`: sample palette and channel identity.
 - `../../../../tools/telegram_theme/templates/channel-post.md`: reusable post template.
-- `../../../../tests/test_telegram_theme_engine.py`: deterministic unit tests.
+- `../../../../tests/test_telegram_theme_engine.py`: unit tests including byte-for-byte archive reproducibility.
 - `../../../../.agents/skills/telegram-theme-publisher/SKILL.md`: Agent Skill.
 
 ## Quick start
@@ -49,11 +49,11 @@ An app theme changes the Telegram client appearance only for users who install t
 
 | Capability | State |
 |---|---|
-| Deterministic local package generation | IMPLEMENTED |
+| Byte-for-byte reproducible local package generation | IMPLEMENTED — fixed default epoch; configurable `SOURCE_DATE_EPOCH` |
 | Manifest and color validation | IMPLEMENTED |
 | ZIP package and SHA-256 manifest | IMPLEMENTED |
 | Markdown post starter and HTML preview | IMPLEMENTED |
-| Unit tests authored | IMPLEMENTED — execution pending |
+| Reproducibility and validation unit tests | IMPLEMENTED — CI execution pending |
 | Telegram Android import on physical device | NOT RUN |
 | Telegram cloud theme publication/link | NOT IMPLEMENTED |
 | Bot API channel publishing through existing connector | NOT IMPLEMENTED in TTCPE; reuse ESPC with approval |
