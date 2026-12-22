@@ -33,6 +33,65 @@ class ReviewPacketTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build_review_packet(path)
 
+    def _authority_root(self, tmp):
+        root = Path(tmp)
+        (root / "SOURCE/registry").mkdir(parents=True)
+        (root / "docs/APP_ATLAS/catalog").mkdir(parents=True)
+        (root / "SOURCE/registry/catalog.json").write_text(
+            json.dumps({"resources": [{"id": "src-1", "name": "Source One"}]}),
+            encoding="utf-8",
+        )
+        (root / "docs/APP_ATLAS/catalog/evidence.jsonl").write_text(
+            '{"evidence_id":"ev-1","claim":"Claim"}\n', encoding="utf-8"
+        )
+        (root / "docs/APP_ATLAS/catalog/repository-resources.jsonl").write_text(
+            '{"resource_id":"repo-1","evidence_ids":["ev-1"]}\n', encoding="utf-8"
+        )
+        return root
+
+    def test_resolved_reference_is_attached_with_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            packet = build_review_packet(
+                EXAMPLE, "abc123", [("evidence", "ev-1")], root
+            )
+            self.assertEqual(packet["reference_resolution"]["status"], "PASS")
+            self.assertEqual(packet["reference_resolution"]["resolved"], 1)
+            resolution = packet["authority_resolutions"][0]
+            self.assertEqual(resolution["status"], "RESOLVED")
+            self.assertEqual(resolution["source_revision"], "abc123")
+            self.assertEqual(resolution["provenance"]["locator"], {"line": 1})
+            self.assertFalse(resolution["canonical_write_performed"])
+
+    def test_not_found_reference_blocks_review_packet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            packet = build_review_packet(
+                EXAMPLE, authority_references=[("evidence", "missing")], root=root
+            )
+            self.assertEqual(packet["reference_resolution"]["status"], "BLOCKED")
+            self.assertEqual(packet["disposition"], "REVIEW_BLOCKED")
+            self.assertEqual(packet["authority_resolutions"][0]["status"], "NOT_FOUND")
+
+    def test_ambiguous_reference_blocks_review_packet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            path = root / "docs/APP_ATLAS/catalog/evidence.jsonl"
+            path.write_text(
+                '{"evidence_id":"ev-1"}\n{"evidence_id":"ev-1"}\n', encoding="utf-8"
+            )
+            packet = build_review_packet(
+                EXAMPLE, authority_references=[("evidence", "ev-1")], root=root
+            )
+            self.assertEqual(packet["reference_resolution"]["status"], "BLOCKED")
+            self.assertEqual(packet["authority_resolutions"][0]["status"], "AMBIGUOUS")
+
+    def test_unknown_reference_type_is_rejected(self):
+        with self.assertRaises(ValueError):
+            build_review_packet(
+                EXAMPLE, authority_references=[("claim", "cl-1")], root=ROOT
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,16 +7,22 @@ import json
 from pathlib import Path
 
 from tools.validate_what_why_how_case import validate_case
+from tools.what_why_how.resolve_authority import AUTHORITY_PATHS, resolve_authority
 
 
-def build_review_packet(case_path: Path, source_revision: str | None = None) -> dict:
+def build_review_packet(
+    case_path: Path,
+    source_revision: str | None = None,
+    authority_references: list[tuple[str, str]] | None = None,
+    root: Path | None = None,
+) -> dict:
     raw = case_path.read_bytes()
     value = json.loads(raw.decode("utf-8"))
     errors = validate_case(value)
     if errors:
         raise ValueError("; ".join(errors))
     digest = hashlib.sha256(raw).hexdigest()
-    return {
+    packet = {
         "schema_version": "1.0.0",
         "packet_id": f"WWH-REVIEW-{digest[:12]}",
         "packet_type": "WHAT_WHY_HOW_REVIEW",
@@ -48,24 +54,72 @@ def build_review_packet(case_path: Path, source_revision: str | None = None) -> 
         },
     }
 
+    if authority_references:
+        resolution_root = root or Path(".")
+        resolutions = []
+        for record_type, canonical_id in authority_references:
+            if record_type not in AUTHORITY_PATHS:
+                raise ValueError(f"unsupported authority type: {record_type}")
+            if not canonical_id or not canonical_id.strip():
+                raise ValueError("authority reference ID must be non-empty")
+            resolutions.append(
+                resolve_authority(
+                    resolution_root, record_type, canonical_id, source_revision
+                )
+            )
+        all_resolved = all(item["status"] == "RESOLVED" for item in resolutions)
+        packet["authority_resolutions"] = resolutions
+        packet["reference_resolution"] = {
+            "status": "PASS" if all_resolved else "BLOCKED",
+            "requested": len(resolutions),
+            "resolved": sum(item["status"] == "RESOLVED" for item in resolutions),
+            "unresolved": sum(item["status"] != "RESOLVED" for item in resolutions),
+            "policy": "Every supplied reference must resolve to exactly one record.",
+        }
+        if not all_resolved:
+            packet["disposition"] = "REVIEW_BLOCKED"
+
+    return packet
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--source-revision")
+    parser.add_argument("--root", type=Path, default=Path("."),
+                        help="Repository root containing the existing EKTA authorities.")
+    parser.add_argument(
+        "--resolve-reference", action="append", default=[], metavar="TYPE:ID",
+        help="Resolve an existing source, evidence, or repository_resource ID. Repeatable.",
+    )
     args = parser.parse_args()
     output = args.output or args.case.with_suffix(".review-packet.json")
     if args.case.resolve() == output.resolve():
         parser.error("output must not overwrite the source case")
+
+    references = []
+    for raw_reference in args.resolve_reference:
+        if ":" not in raw_reference:
+            parser.error("--resolve-reference must use TYPE:ID")
+        record_type, canonical_id = raw_reference.split(":", 1)
+        if not canonical_id.strip():
+            parser.error("--resolve-reference ID must be non-empty")
+        references.append((record_type, canonical_id))
+
     try:
-        packet = build_review_packet(args.case, args.source_revision)
+        packet = build_review_packet(
+            args.case, args.source_revision, references, args.root
+        )
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         print(f"FAIL: {exc}")
         return 1
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK: {packet['packet_id']} -> {output}")
+    if packet.get("reference_resolution", {}).get("status") == "BLOCKED":
+        print("BLOCKED: one or more authority references did not resolve uniquely")
+        return 2
     return 0
 
 
