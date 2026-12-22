@@ -1,10 +1,10 @@
 # H2AI Request Orchestrator Implementation Plan
 
-> **For agentic workers:** Implement each task independently where possible. Follow EKTA AGENTS.md, test-first rules and evidence policy.
+> **For agentic workers:** Follow EKTA AGENTS.md, test-first rules and evidence policy.
 
 **Goal:** Add a reusable intent-routing workflow, callable Skill, private skills-only ChatGPT Plugin package, request contract and deterministic linter to EKTA without duplicating UWIA or Plugin Orchestration.
 
-**Architecture:** H2AI is an intent and delivery-control layer. It routes into UWIA, Plugin Orchestration, workstream orchestration and specialist systems. The canonical skill is stored under .agents/skills; the private plugin package carries a synchronized copy and host-workspace helper skills.
+**Architecture:** H2AI is an intent and delivery-control layer. It routes into UWIA, Plugin Orchestration, workstream orchestration and specialist systems. The canonical skill is stored under .agents/skills; the private plugin package carries a synchronized host-oriented copy and workspace/Python helper skills.
 
 **Tech Stack:** Markdown, JSON Schema Draft 2020-12, Python 3 standard library, Agent Plugins 1.0 package format.
 
@@ -19,7 +19,7 @@
 - No claim of plugin installation, test PASS or runtime deployment without evidence.
 - Merge, public listing, publishing and deployment require separate approval.
 
-## Review Focus
+## Review focus
 
 - Simple questions must not trigger project scaffolding.
 - Broad or universal requests must be decomposed into bounded increments.
@@ -30,43 +30,58 @@
 ## Task 1: Documentation and architecture
 
 - [x] Add architecture, lifecycle, routing, governance, quality, operations, evaluation and conversation record.
-- [ ] Verify cross-links and repository naming conventions.
-- [ ] Review for duplicate ownership and contradictory policy.
+- [x] Verify cross-links and repository naming conventions by static inspection.
+- [x] Review ownership against UWIA and Plugin Orchestration; no duplicate registry or scheduler introduced.
 
 ## Task 2: Request envelope
 
-- [ ] Add JSON Schema for the H2AI request envelope.
-- [ ] Validate JSON parsing and positive/negative fixtures.
+- [x] Add JSON Schema for the H2AI request envelope.
+- [x] Validate Draft 2020-12 schema and representative positive/negative policy metadata fixtures.
 
 ## Task 3: Deterministic linter
 
-- [ ] Add dependency-free Python linter for request envelopes.
-- [ ] Test missing objectives, empty deliverables, unapproved high-impact operations, and broad unbounded scope.
-- [ ] Run unit tests and record exact output.
+- [x] Add dependency-free Python linter for request envelopes.
+- [x] Test missing objectives, empty deliverables, high-impact actions, target-bound approval metadata and broad unbounded scope.
+- [x] Run unit tests: 7 passed, 0 failed.
+- [x] Apply TDD correction: a matching approval reference does not bypass external policy verification.
 
 ## Task 4: Canonical agent Skill
 
-- [ ] Add .agents/skills/h2ai-request-orchestrator/SKILL.md.
-- [ ] Ensure natural-language intake, routing, context recovery, approval gates, evidence and delivery behavior are explicit.
-- [ ] Add portable examples and failure handling.
+- [x] Add .agents/skills/h2ai-request-orchestrator/SKILL.md.
+- [x] Define natural-language intake, routing, context recovery, approval gates, evidence and delivery behavior.
+- [x] Include examples, failure handling and user-specific operating defaults.
 
 ## Task 5: Private ChatGPT Plugin package
 
-- [ ] Add portable plugin.json, agents/openai.yaml and three skills.
-- [ ] Synchronize the canonical H2AI skill into the plugin package.
-- [ ] Validate manifest, skill metadata and archive contents.
-- [ ] Create a private plugin through Plugin Creator; do not publish publicly.
+- [x] Add portable plugin.json, agents/openai.yaml and three skills.
+- [x] Create a private Plugin Creator release, version 0.1.0.
+- [x] Verify Plugin Creator file inventory; missing_paths is empty.
+- [x] Record plugin and release IDs, archive hash and private discoverability.
+- [ ] Verify implicit discovery and invocation in a fresh ChatGPT conversation.
 
 ## Task 6: Verification and review
 
-- [ ] Run request-linter unit tests.
-- [ ] Validate JSON Schema with available validator.
-- [ ] Inspect archive and package manifest.
-- [ ] Run skill safety review and scenario evaluation where tools are available.
-- [ ] Record all unrun or blocked checks honestly.
+- [x] Run request-linter unit tests against source copies with Git blob hashes matching branch files.
+- [x] Validate JSON Schema with jsonschema 4.26.0.
+- [x] Inspect archive and package manifest.
+- [ ] Run SkillGuard CLI scan; command/runtime unavailable in this environment.
+- [ ] Run exact-branch GitHub Actions CI.
+- [ ] Run fresh-context scenario suite and host-client compatibility tests.
+- [ ] Verify live UWIA / Plugin Orchestration integration.
 
 ## Task 7: Repository handoff
 
 - [ ] Create a draft pull request targeting main.
-- [ ] Include commit, changed paths, validation evidence and limitations.
+- [ ] Include commit, changed paths, validation evidence and remaining blockers.
 - [ ] Do not merge or publish without separate approval.
+
+## Current evidence
+
+- Linter Git blob SHA: ebd041a87b97dec6307e59cb4ca5724a12e4adf6.
+- Test Git blob SHA: 000213b9ef475d553889e0db1fe4356538f19016.
+- Schema Git blob SHA: 8b949f14ded09cbff32371d5366e68986d05c062.
+- Unit tests: 7 passed, 0 failed.
+- Plugin ID: plugins_6b2afe9392a881918eb5c480d7d46fbe.
+- Release ID: splugrel_6b2afe94e9f88191961ccf854b54f531.
+- Plugin visibility: PRIVATE.
+- Exact-branch CI and fresh-session invocation: NOT RUN.
