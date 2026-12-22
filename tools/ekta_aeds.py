@@ -161,7 +161,7 @@ def verify_delivery(root: Path, manifest: Path) -> dict[str, Any]:
                 "archive": archive.name,
                 **ekta_hypercompress.verify(archive),
             })
-        except (OSError, ValueError, Exception) as exc:
+        except Exception as exc:
             raise ValueError(f"archive verification failed: {archive.name}: {exc}") from exc
     return {
         "verified": True,
