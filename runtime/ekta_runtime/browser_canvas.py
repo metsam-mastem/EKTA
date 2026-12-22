@@ -79,7 +79,7 @@ def package_project(project_dir: Path, output_zip: Path) -> dict[str, Any]:
             rel = path.relative_to(root).as_posix()
             data = path.read_bytes()
             total += len(data)
-            digest.update(rel.encode("utf-8") + b"\\0" + data)
+            digest.update(rel.encode("utf-8") + b"\0" + data)
             info = zipfile.ZipInfo(rel, date_time=ZIP_EPOCH)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (stat.S_IFREG | 0o644) << 16
