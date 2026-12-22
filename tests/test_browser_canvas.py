@@ -1,3 +1,4 @@
+import shutil
 import tempfile
 import unittest
 import zipfile
@@ -26,9 +27,33 @@ class BrowserCanvasAdapterTests(unittest.TestCase):
                 self.assertIn("index.html", archive.namelist())
                 self.assertIn("game.project.json", archive.namelist())
 
+    def test_packaging_is_byte_deterministic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first = Path(tmp) / "first.zip"
+            second = Path(tmp) / "second.zip"
+            first_report = package_project(SAMPLE, first)
+            second_report = package_project(SAMPLE, second)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            self.assertEqual(first_report["content_sha256"], second_report["content_sha256"])
+            self.assertEqual(first_report["file_count"], second_report["file_count"])
+
     def test_rejects_output_inside_project(self):
         with self.assertRaisesRegex(ValueError, "outside the project"):
             package_project(SAMPLE, SAMPLE / "build.zip")
+
+    def test_rejects_symlink_in_project(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "project"
+            shutil.copytree(SAMPLE, root)
+            outside = Path(tmp) / "outside.txt"
+            outside.write_text("not part of the project", encoding="utf-8")
+            link = root / "linked.txt"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks are not supported in this environment")
+            with self.assertRaisesRegex(ValueError, "Symlinks are not allowed"):
+                package_project(root, Path(tmp) / "project.zip")
 
 
 if __name__ == "__main__":
