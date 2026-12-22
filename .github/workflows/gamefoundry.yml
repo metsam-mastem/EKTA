@@ -1,0 +1,35 @@
+name: EKTA GameFoundry Foundation
+on:
+  pull_request:
+    paths:
+      - "registry/gamefoundry/**"
+      - "runtime/ekta_runtime/gamefoundry.py"
+      - "tests/test_gamefoundry.py"
+      - "apps/gamefoundry/**"
+      - "docs/GAMEFOUNDRY/**"
+      - ".github/workflows/gamefoundry.yml"
+  push:
+    branches: [main]
+    paths:
+      - "registry/gamefoundry/**"
+      - "runtime/ekta_runtime/gamefoundry.py"
+      - "tests/test_gamefoundry.py"
+      - "apps/gamefoundry/**"
+      - "docs/GAMEFOUNDRY/**"
+      - ".github/workflows/gamefoundry.yml"
+jobs:
+  registry-and-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry and safe discovery
+        run: |
+          PYTHONPATH=runtime python -m ekta_runtime.gamefoundry list --json
+          PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor --json
+          PYTHONPATH=runtime python -m unittest tests/test_gamefoundry.py -v
+      - name: Check launcher for remote script dependencies
+        run: |
+          ! grep -E '<script[^>]+src="https?://' apps/gamefoundry/index.html
