@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "EKTA-PROJ-FLUJO-RUNTIME",
+  "source": {
+    "name": "FLUJO",
+    "upstream_repository": "https://github.com/mario-andreschak/FLUJO",
+    "package_name": "flujo-ai",
+    "package_version": "3.51.3",
+    "declared_license": "MIT",
+    "license_file": "LICENSE",
+    "required_node": "^22.23.4 || ^24.22.1",
+    "archive_file": "FLUJO-main.zip",
+    "archive_sha256": "5dac6c891f910ef047de2bd636539b6c99e45a89e092e0541228f37eef070b0f",
+    "archive_bytes": 169715670,
+    "file_count": 5656,
+    "entry_count": 6496,
+    "uncompressed_bytes": 209688512,
+    "ordered_content_digest": "8eb2d89546aef1d5e6e434b9e8dfa41548000c5fed2ec768fef7c8f1fa899d40",
+    "upstream_head_observed": "32d197ca3efb1c0589344ad91146e0363d97e7ac",
+    "upstream_head_is_archive_revision": false
+  },
+  "acquisition": {
+    "policy": "external-pinned-source",
+    "vendored_into_ekta": false,
+    "archive_retained_in_git": false,
+    "reason": "Large source archive; preserve upstream history and avoid bloating EKTA Git objects.",
+    "required_before_reuse": [
+      "verify_archive_sha256",
+      "verify_license_and_notices",
+      "record_exact_upstream_commit_or_release",
+      "run_source_acceptance_suite"
+    ]
+  },
+  "assessment": {
+    "zip_crc": "PASS",
+    "member_path_safety": "PASS",
+    "duplicate_entries": "PASS",
+    "symlink_entries": "PASS",
+    "runtime_validation": "NOT_RUN",
+    "independent_security_review": "NOT_RUN"
+  }
+}
