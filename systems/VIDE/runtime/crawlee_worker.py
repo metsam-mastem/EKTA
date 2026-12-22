@@ -13,7 +13,10 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from crawler_fabric import CrawlPolicyError, validate_target_url
+try:
+    from .crawler_fabric import CrawlPolicyError, validate_target_url
+except ImportError:  # Direct script execution from this directory.
+    from crawler_fabric import CrawlPolicyError, validate_target_url
 
 
 async def run_crawl(url: str, output: Path, max_pages: int, max_depth: int) -> int:
