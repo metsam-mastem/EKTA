@@ -3,7 +3,7 @@
 **Identifier:** `EKTA-AEDS`  
 **Atlas identifier:** `EKTA-ARTIFACT-ATLAS`  
 **Version:** `0.1.0`  
-**Maturity:** architecture and delivery-control-plane foundation; packaging adapters are staged by evidence.  
+**Maturity:** documented atlas plus a partial source-delivery implementation candidate; all adapter availability remains evidence-gated.  
 **Language:** Persian-first documentation may be added alongside this canonical technical index.
 
 ## Purpose
@@ -33,7 +33,7 @@ AEDS coordinates and records delivery. It is not a universal compiler, runtime, 
 ## Existing EKTA systems to reuse
 
 - **EKTA Delivery Control Plane** — manifest, SHA-256 inventory, lifecycle and policy.
-- **HyperCompress** — local multi-engine lossless packaging workstream; integrate only after its PR is reviewed and merged or explicitly pinned.
+- **HyperCompress** — merged local multi-engine lossless packaging engine (PR #375); AEDS source-bundle integration is under exact-head validation.
 - **Artifact Workbench** — browser-based artifact intake, editing, preview and project export.
 - **UAPGE** — installer and portable package generation target.
 - **Universal Workbench / WBR** — workspace and build-task orchestration.
@@ -50,11 +50,13 @@ No duplicate global registry, execution engine, source index, graph database or 
 - [Artifact format and delivery profile atlas](02-FORMATS-AND-PROFILES.md)
 - [Build, package, verify and delivery pipeline](03-PIPELINE-AND-INTEGRATION.md)
 - [Implementation plan and acceptance matrix](04-IMPLEMENTATION-PLAN.md)
+- [Runtime implementation: source delivery](05-RUNTIME-IMPLEMENTATION.md)
 - [Delivery Control Plane](../DELIVERY/README.md)
 
 ## Current evidence state
 
 - Delivery manifest creation and verification CLI: implemented on the parent delivery-control-plane workstream; exact-head CI currently requires re-evaluation.
 - Artifact format taxonomy and target profile mapping: documented in this atlas.
+- AEDS source-bundle pipeline: implementation candidate in `tools/ekta_aeds.py`; exact-head tests pending.
 - Native installers, portable launchers, single-file HTML generation, APK/EXE compilation, signing, durable publication and offline cold-install: not established by this atlas; each remains NOT IMPLEMENTED until adapter code and target tests exist.
 - No release or merge is implied by documentation or registry presence.
