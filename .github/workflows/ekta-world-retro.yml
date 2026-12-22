@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: "22"
       - name: Run offline and gameplay contract tests
-        run: python -m unittest tests.test_ekta_world_retro -v
+        run: python tests/test_ekta_world_retro.py -v
