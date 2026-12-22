@@ -1,7 +1,7 @@
 # FLUJO Runtime Integration
 
 **Project ID:** `EKTA-PROJ-FLUJO-RUNTIME`  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** source audited at archive-structure level; integration implementation is an initial, testable foundation.
 
 ## Purpose
@@ -21,13 +21,26 @@ Integrate [FLUJO](https://github.com/mario-andreschak/FLUJO) as an external, rep
 
 The archive's exact upstream Git commit was not embedded in the ZIP metadata and is therefore **not inferred** from the current upstream branch. The current upstream branch head observed during this assessment was `32d197ca3efb1c0589344ad91146e0363d97e7ac`; this is a reference observation, not a proven archive revision.
 
+## Latest upstream release and version management
+
+- Latest published release observed on 2026-12-23: `v3.51.3` (2026-12-22).
+- Exact release tag commit: `a6c057dd3beb56169df1c88d88d5576fa9aab1d1`.
+- `RELEASE_CATALOG.json` indexes all 53 releases returned by the GitHub Releases API snapshot.
+- `VERSION_COMPATIBILITY.md` defines supported Node.js lanes, platform artifacts, rollback and acquisition rules.
+- `scripts/acquire-release.mjs` downloads one selected release/platform artifact and verifies the GitHub-published SHA-256 digest before finalizing it; it never runs the installer.
+- Preferred runtime: Node.js 24.24.0; secondary compatibility lane: Node.js 22.24.0. Node 26.15.1 is current LTS but excluded by FLUJO's declared engine range.
+- The supplied ZIP's package version matches 3.51.3, but its exact Git tag commit is not proven. The archive's original hash remains authoritative for that uploaded file.
+
 ## Included implementation
 
 - `tools/audit_archive.py`: standard-library ZIP integrity, path safety, duplicate-entry, symlink, size and SHA-256 auditor.
 - `adapter/client.py`: loopback-first, read-only Python client for health, flow listing/detail, active runs, human tasks, approval inbox and flow model scope.
 - `ROUTE_COMPATIBILITY.md`: route-to-adapter mapping grounded in the upstream API inventory and handlers.
 - `tests/test_audit_archive.py` and `tests/test_client.py`: 12 synthetic tests for archive safety, URL restrictions, read-only requests, query encoding and JSON handling.
-- `SOURCE_MANIFEST.json`: source identity, license, archive measurements and known provenance limitations.
+- `SOURCE_MANIFEST.json`: source identity, license, archive measurements, latest release pin and provenance limitations.
+- `RELEASE_CATALOG.json` and `VERSION_COMPATIBILITY.md`: historical release index and platform/runtime compatibility.
+- `scripts/acquire-release.mjs`: exact-version, SHA-256-verified artifact downloader; no implicit install or execution.
+- `tests/acquire-release.test.mjs`: version parsing and artifact-selection tests.
 - `AUDIT_REPORT.md`: source-grounded assessment and explicit verification boundaries.
 - `ARCHITECTURE.md`: subsystem boundaries and adapter architecture.
 - `SECURITY_ASSESSMENT.md`: documented trust boundaries and deployment constraints.
@@ -61,12 +74,26 @@ The auditor never extracts files. It reads every ZIP member, verifies CRC, hashe
 | Full member inventory and SHA-256 pass | PASS |
 | Unsafe archive paths / duplicate entries / symlinks in supplied ZIP | PASS (none found) |
 | Package metadata inspected | PASS |
-| Available Node.js v22.16.0 satisfies upstream engine requirement | FAIL (below v22.23.4) |
+| Previously observed Node.js v22.16.0 satisfies upstream engine requirement | FAIL (below v22.23.4) |
+| Current supported Node.js lanes | PASS (22.24.0 and 24.24.0 meet engine range) |
+| Latest upstream FLUJO release | PASS (`v3.51.3`, tag commit pinned) |
+| Historical release catalogue | PASS (53 releases indexed) |
+| Release downloader tests | NOT RUN in this environment |
 | Full dependency installation | NOT RUN |
 | Typecheck / lint / build / Jest / E2E | NOT RUN |
 | Independent security review | NOT RUN |
 | Read-only adapter unit tests (12 synthetic cases) | PASS |
 | EKTA-to-FLUJO live API contract test | NOT RUN |
 | Production deployment acceptance | BLOCKED |
+
+## Version acquisition
+
+See [version compatibility](VERSION_COMPATIBILITY.md) and [release catalogue](RELEASE_CATALOG.json). Example:
+
+```bash
+node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version 3.51.3 --platform linux --arch x64 --format appimage
+```
+
+The downloader is implemented but has not been executed here. Historical installers are fetched on demand; the repository does not mirror every multi-hundred-megabyte binary.
 
 See [audit report](AUDIT_REPORT.md), [architecture](ARCHITECTURE.md), [security assessment](SECURITY_ASSESSMENT.md) and [implementation plan](IMPLEMENTATION_PLAN.md).
