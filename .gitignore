@@ -16,3 +16,6 @@ Thumbs.db
 
 # Local EKTA workspace staging and backups
 .ekta/
+
+# WPEA downloaded binaries and acquisition metadata stay out of Git
+artifacts/cache/wordpress/
