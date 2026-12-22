@@ -40,7 +40,7 @@ def _validation_errors(instance: Any, schema: dict[str, Any]) -> list[str]:
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     return [
         f"{'/'.join(str(part) for part in error.absolute_path) or '$'}: {error.message}"
-        for error in sorted(validator.iter_errors(instance), key=lambda item: list(item.absolute_path))
+        for error in sorted(validator.iter_errors(instance), key=lambda item: "/".join(str(part) for part in item.absolute_path))
     ]
 
 
