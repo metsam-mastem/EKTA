@@ -12,7 +12,6 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 
 GIT_URL_RE = re.compile(r"^(?:git@github\.com:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git|https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:\.git)?)$")
 
@@ -60,9 +59,21 @@ def list_remotes(repo: Path) -> list[dict[str, str]]:
             for (name, direction), url in sorted(entries.items())]
 
 
-def configure_remote(repo: Path, name: str, url: str, apply: bool) -> str:
-    if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
+def validate_remote_name(name: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name):
         raise RemoteError("Remote name contains unsupported characters.")
+    return name
+
+
+def require_remote(repo: Path, name: str) -> None:
+    validate_remote_name(name)
+    result = run_git(repo, "remote", "get-url", name, check=False)
+    if result.returncode:
+        raise RemoteError(f"Remote does not exist: {name}")
+
+
+def configure_remote(repo: Path, name: str, url: str, apply: bool) -> str:
+    validate_remote_name(name)
     validate_remote_url(url)
     existing = run_git(repo, "remote", "get-url", name, check=False)
     if existing.returncode == 0:
@@ -113,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
             print(configure_remote(repo, args.name, args.url, args.apply))
             return 0
         if args.command == "fetch":
+            require_remote(repo, args.remote)
             if not args.apply:
                 print(f"DRY-RUN: would fetch {args.remote}" + (" with prune" if args.prune else ""))
                 return 0
@@ -124,11 +136,15 @@ def main(argv: list[str] | None = None) -> int:
             print(result.stderr.strip() or f"FETCHED: {args.remote}")
             return 0
         if args.command == "push":
+            require_remote(repo, args.remote)
             if not args.apply:
                 raise RemoteError("Push is disabled without explicit --apply.")
             branch = args.branch or run_git(repo, "branch", "--show-current").stdout.strip()
             if not branch:
                 raise RemoteError("Detached HEAD: specify --branch explicitly.")
+            checked_branch = run_git(repo, "check-ref-format", "--branch", branch, check=False)
+            if checked_branch.returncode:
+                raise RemoteError(f"Invalid branch name: {branch}")
             cmd = ["push"]
             if args.set_upstream:
                 cmd.append("--set-upstream")
