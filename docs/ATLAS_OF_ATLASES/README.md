@@ -87,6 +87,10 @@ The [Applied Systems Engineering Atlas](../APPLIED_SYSTEMS_ENGINEERING_ATLAS/REA
 
 The [Poetic Engineering Atlas](../POETIC_ENGINEERING/README.md) is registered as EKTA-ATL-000012. It provides creator-aware, evidence-first mappings between canonical engineering knowledge and literary/artistic works; it reuses rather than duplicates the concept graph and source corpus.
 
+## Registered atlas: Business Systems Atlas
+
+The [Business Systems, Enterprise, Profession & Trade Atlas](../BUSINESS_SYSTEMS_ATLAS/README.md) is registered as EKTA-ATL-000013. It defines shared business-system architecture, lifecycle, organization, roles, process controls, document logic, financial models and scenario-based learning. It extends existing commerce and commercialization domains rather than duplicating their systems.
+
 ## How to add an atlas
 
 1. Check for an existing atlas before creating a new identity.
