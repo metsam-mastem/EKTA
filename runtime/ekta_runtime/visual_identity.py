@@ -49,7 +49,7 @@ def _safe_member(info: zipfile.ZipInfo) -> str:
     raw = info.filename.replace("\\", "/")
     path = PurePosixPath(raw)
     mode = (info.external_attr >> 16) & 0xFFFF
-    if path.is_absolute() or any(part in {"..", ""} for part in path.parts):
+    if path.is_absolute() or raw.startswith("/") or re.match(r"^[A-Za-z]:", raw) or "\x00" in raw or any(part in {"..", ""} for part in path.parts):
         raise AIVIDError(f"Unsafe archive path: {info.filename}")
     if stat.S_ISLNK(mode):
         raise AIVIDError(f"Symlink archive member is not allowed: {info.filename}")
@@ -195,7 +195,7 @@ def ingest_zip(
                         raise AIVIDError(f"Size mismatch while reading: {member}")
                 sha = digest.hexdigest()
                 asset = {
-                    "asset_id": f"AIVID-IMG-{sha[:16]}-{hashlib.sha256(member.encode('utf-8')).hexdigest()[:8]}",
+                    "asset_id": f"AIVID-IMG-{sha[:16]}-{hashlib.sha256((member + ':' + str(info.header_offset)).encode('utf-8')).hexdigest()[:8]}",
                     "sha256": sha,
                     "archive_member": member,
                     "byte_size": size,
