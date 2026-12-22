@@ -34,3 +34,7 @@ The first slice uses procedural geometric sprites rather than an imported sprite
 
 ## Phase 0.2 — World Intelligence
 A read-only `GET /api/v1/world/state` endpoint now projects live metrics from the existing AtlasRepository, graph builder, EID repository, HES Embedded workbench, and UPDS document registry. It does not create a second source of truth. The world UI displays concept/document/territory/graph counts and subsystem health indicators. A degraded UPDS registry is surfaced as degraded instead of blocking the entire world snapshot. The response explicitly declares that canonical writes, agent execution, and physical I/O are not exposed by the world layer.
+
+
+## Retro Game sibling application — 2026-12-22
+The standalone game `apps/ekta-world-retro/index.html` is served at `/retro-game/` through a dedicated static mount in the existing FastAPI runtime. The Knowledge World navigation links to it. This is a separate entertainment application, not an isometric-map mode and not a canonical data editor. Its score/checkpoint data remains browser-local. The game has no API client or write access to EKTA data. See `docs/EKTA_WORLD/RETRO_GAME/README.md` and `INDEX.md` for scope and evidence-aware status.
