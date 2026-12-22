@@ -73,5 +73,47 @@ class CrawlerFabricTests(unittest.TestCase):
         with self.assertRaises(CrawlPolicyError):
             FirecrawlAdapter().crawl(CrawlRequest("https://example.com", max_pages=5))
 
+    def test_crawl4ai_advanced_endpoints_are_explicit(self):
+        adapter = Crawl4AIAdapter("http://127.0.0.1:11235", token="secret")
+        request = CrawlRequest("https://example.com", max_pages=1)
+        for path, method, expected in [
+            ("/md", "markdown", {"url":"https://example.com"}),
+            ("/html", "html", {"url":"https://example.com"}),
+            ("/screenshot", "screenshot", {"url":"https://example.com"}),
+            ("/pdf", "pdf", {"url":"https://example.com"}),
+        ]:
+            with patch.object(adapter, "_post", return_value={"success":True}) as post:
+                getattr(adapter, method)(request)
+            self.assertEqual(post.call_args.args[0], path)
+            self.assertEqual(post.call_args.args[1]["url"], expected["url"])
+
+    def test_crawl4ai_job_lifecycle(self):
+        adapter = Crawl4AIAdapter("http://127.0.0.1:11235", token="secret")
+        with patch.object(adapter, "_post", return_value={"task_id":"crawl_123"}) as post:
+            job = adapter.submit_crawl_job("https://example.com", max_pages=5, max_depth=2)
+        self.assertEqual(job["task_id"], "crawl_123")
+        self.assertEqual(post.call_args.args[0], "/crawl/job")
+        with patch.object(adapter, "_get", return_value={"status":"completed"}) as get:
+            status = adapter.job_status("crawl_123")
+        self.assertEqual(status["status"], "completed")
+        self.assertEqual(get.call_args.args[0], "/job/crawl_123")
+
+    def test_firecrawl_map_and_async_crawl(self):
+        adapter = FirecrawlAdapter("http://127.0.0.1:3002", api_key="secret")
+        with patch.object(adapter, "_post", return_value={"links":["https://example.com/a"]}) as post:
+            result = adapter.map("https://example.com", allowed_domains=["example.com"], limit=12)
+        self.assertEqual(result["links"][0], "https://example.com/a")
+        self.assertEqual(post.call_args.args[0], "/v2/map")
+        with patch.object(adapter, "_post", return_value={"id":"job_123"}) as post:
+            job = adapter.start_crawl("https://example.com", allowed_domains=["example.com"], limit=15, max_depth=2)
+        self.assertEqual(job["id"], "job_123")
+        self.assertEqual(post.call_args.args[0], "/v2/crawl")
+        self.assertFalse(post.call_args.args[1]["allowExternalLinks"])
+
+    def test_job_id_path_injection_is_rejected(self):
+        adapter = Crawl4AIAdapter()
+        with self.assertRaises(CrawlPolicyError):
+            adapter.job_status("../secret")
+
 if __name__ == "__main__":
     unittest.main()
