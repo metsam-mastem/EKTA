@@ -14,7 +14,7 @@
 
 ## Delivery state
 - v0.1: merged into main through PR #405.
-- v0.2: gameplay-engine candidate in PR #407; not yet merged.
+- v0.2: gameplay-engine candidate in PR #407; all three exact-head GitHub Actions workflows passed before documentation cleanup.
 - v0.2 adds stage-specific layouts, enemy AI variants, boss projectile combat and checkpoint transition fix.
 - Node VM headless smoke test is part of the automated contract suite.
 - Browser/device tests: NOT RUN.
