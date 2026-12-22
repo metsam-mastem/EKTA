@@ -25,7 +25,7 @@ class RetroGameContractTests(unittest.TestCase):
     def test_gameplay_content(self):
         for token in ("VERDANT RUINS", "NEON FOUNDRY", "ABYSS CORE", "NULL ARCHITECT"):
             self.assertIn(token, self.script)
-        for token in ("coyote", "buffer", "boss", "score", "localStorage", "AudioContext"):
+        for token in ("coyote", "buffer", "boss", "score", "localStorage", "AudioContext", "const step=player.ground"):
             self.assertIn(token, self.script)
 
     def test_controls_and_game_states(self):
