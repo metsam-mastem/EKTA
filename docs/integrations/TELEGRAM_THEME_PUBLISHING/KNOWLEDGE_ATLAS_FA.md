@@ -1,6 +1,6 @@
 # اطلس دانش مهندسی پوسته و انتشار محتوای تلگرام
 
-**شناسه:** EKTA-KA-TTCPE-0001  
+**Document ID:** EKTA-KA-TTCPE-0001  \n**شناسه:** EKTA-KA-TTCPE-0001  
 **دامنه:** Telegram client themes، channel content formatting، asset generation، package delivery و publication boundaries  
 **وضعیت:** RESEARCHED / IMPLEMENTED در سطح مستندات و مولد محلی؛ آزمون کلاینت واقعی NOT RUN
 
