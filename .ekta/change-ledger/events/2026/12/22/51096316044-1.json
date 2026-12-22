@@ -1,0 +1,39 @@
+{
+  "event_id": "51096316044-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T18:59:45+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51096316044-1",
+    "workflow_run_id": "51096316044",
+    "ref": "refs/heads/main",
+    "commit_sha": "5d4fcd5c741eb8832074e02ac94f92d2c0b421c0",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(ci): harden repository assessment and runtime test reliability\n\n* test(assessment): cover transient GitHub API retries\n\n* chore(audit): record push event 51093976330-1\n\n* feat(ekta-world): add standalone retro game and production atlas\n\nAdd EKTA WORLD: The Lost Core as an offline browser game, connect it to the EKTA World runtime, and include design, architecture, prompts, knowledge atlas, QA, tests and chat handoff.\n\n* fix(assessment): retry transient GitHub API and network errors\n\n* chore(audit): record push event 51094058062-1\n\n* docs(ekta-world): record merged delivery and CI evidence\n\n* docs(ekta-world): record merged delivery and CI evidence\n\n* docs(ekta-world): record merged delivery and CI evidence\n\n* docs(ekta-world): record merged delivery and CI evidence\n\n* chore(audit): record push event 51094109072-1\n\n* docs(ekta-world): mark retro game delivery merged\n\n* chore(audit): record push event 51094181938-1\n\n* chore(audit): record push event 51094133163-1\n\n* test(runtime): inspect full hashtag document result window\n\n* chore(audit): record push event 51094491796-1\n\n* chore(audit): record push event 51094943219-1\n\n* chore(audit): record push event 51094982939-1\n\n* chore(audit): record push event 51095041413-1\n\n* chore(audit): record push event 51095080427-1\n\n* chore(audit): record push event 51095072294-1\n\n* chore(audit): record push event 51095130003-1\n\n* chore(audit): record push event 51095196674-1\n\n* chore(audit): record push event 51095206010-1\n\n* chore(audit): record push event 51095231226-1\n\n* chore(audit): record push event 51095184379-1\n\n* chore(audit): record push event 51095244427-1\n\n* chore(audit): record push event 51095219769-1\n\n* chore(audit): record push event 51095288221-1\n\n* chore(audit): record push event 51095539727-1\n\n* chore(audit): record push event 51095606003-1\n\n* chore(audit): record push event 51095620720-1\n\n---------\n\nCo-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51096316044"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
