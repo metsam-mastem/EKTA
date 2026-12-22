@@ -150,6 +150,17 @@ class AtlasRepository:
         return " ".join(collected)[:420]
 
     def _document_fields(self, document: Any) -> dict[str, Any]:
+        # Derive token-level tags from normalized title, headings, and path too.
+        # This keeps hashtags stable for filenames such as RUNTIME_ARCHITECTURE.md,
+        # where underscores otherwise make the filename look like one token.
+        tags = set(document.tags)
+        tag_sources = (document.title, document.source_file, *document.headings)
+        for source in tag_sources:
+            normalized_source = normalize(source).replace("_", " ")
+            tags.update(
+                slug(word) for word in WORD_PATTERN.findall(normalized_source)
+                if len(word) > 2
+            )
         return {
             "id": document.id,
             "kind": document.kind,
@@ -162,7 +173,7 @@ class AtlasRepository:
             "layer_labels": [],
             "knowledge_types": [],
             "aliases": [],
-            "tags": list(document.tags),
+            "tags": sorted(tags),
             "headings": list(document.headings),
             "content": document.content,
             "source_file": document.source_file,
