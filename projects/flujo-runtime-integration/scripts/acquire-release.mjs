@@ -141,32 +141,21 @@ async function main() {
     });
     const ready = plan.filter(item => item.asset);
     const totalBytes = ready.reduce((sum, item) => sum + (Number(item.asset.size) || 0), 0);
-    process.stdout.write(JSON.stringify({ status: 'PLAN', platform: options.platform, arch: options.arch, format: options.format, releases: releases.length, available_artifacts: ready.length, unavailable: plan.length - ready.length, estimated_bytes: totalBytes, estimated_gib: Number((totalBytes / (1024 ** 3)).toFixed(2)) }, null, 2) + '\\n');
+    process.stdout.write(JSON.stringify({ status: 'PLAN', platform: options.platform, arch: options.arch, format: options.format, releases: releases.length, available_artifacts: ready.length, unavailable: plan.length - ready.length, estimated_bytes: totalBytes, estimated_gib: Number((totalBytes / (1024 ** 3)).toFixed(2)) }, null, 2) + '\n');
     const results = [];
     for (const item of ready) {
       try { results.push(await downloadOne(item.release, item.asset, options)); }
       catch (error) { results.push({ status: 'BLOCKED', version: item.release.tag_name, asset: item.asset.name, error: error.message }); }
     }
-    process.stdout.write(JSON.stringify({ status: results.every(item => item.status === 'PASS') ? 'PASS' : 'PARTIAL', results }, null, 2) + '\\n');
+    process.stdout.write(JSON.stringify({ status: results.every(item => item.status === 'PASS') ? 'PASS' : 'PARTIAL', results }, null, 2) + '\n');
     if (results.some(item => item.status !== 'PASS')) process.exitCode = 2;
     return;
   }
   const release = await getRelease(options.version);
   if (!release) throw new Error(`release not found: ${options.version}`);
   const asset = selectAsset(release, options);
-  const outputDir = path.resolve(options.out, release.tag_name, `${options.platform}-${options.arch}`);
-  await mkdir(outputDir, { recursive: true });
-  const destination = path.join(outputDir, asset.name);
-  for (const candidate of [destination, `${destination}.verified.json`]) {
-    try {
-      await access(candidate);
-      throw new Error(`refusing to overwrite existing artifact or receipt: ${candidate}; choose a new --out directory`);
-    } catch (error) {
-      if (error?.code !== 'ENOENT') throw error;
-    }
-  }
-  const digest = await downloadVerified(asset, destination, release.tag_name);
-  process.stdout.write(JSON.stringify({ status: 'PASS', version: release.tag_name, asset: asset.name, destination, sha256: digest }, null, 2) + '\n');
+  const result = await downloadOne(release, asset, options);
+  process.stdout.write(JSON.stringify(result, null, 2) + '\n');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
