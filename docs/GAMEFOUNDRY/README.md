@@ -10,7 +10,9 @@ GameFoundry is EKTA's game-production subsystem: an engine/tool atlas, project w
 ## Current repository delivery
 - `registry/gamefoundry/engines.json`: curated engine/framework/tool catalog with roles, source links, target profiles and local executable probes.
 - `runtime/ekta_runtime/gamefoundry.py`: read-only catalog and local executable discovery CLI. It does not install, launch or execute an engine.
+- `runtime/ekta_runtime/game_project.py`: static project-manifest and entry-point validator; it does not execute project code.
 - `tests/test_gamefoundry.py`: registry contract and discovery safety tests.
+- `tests/test_game_project.py`: project-manifest validation and path-traversal rejection tests.
 - `apps/gamefoundry/index.html`: offline-capable launcher/catalog view with a link to the existing playable EKTA World Retro game.
 - `docs/GAMEFOUNDRY/`: architecture, engine selection, workflow, runtime and delivery documentation.
 - `.github/workflows/gamefoundry.yml`: static validation on relevant changes.
@@ -19,6 +21,7 @@ GameFoundry is EKTA's game-production subsystem: an engine/tool atlas, project w
 1. Open `apps/gamefoundry/index.html` in a browser for the local launcher.
 2. Run `PYTHONPATH=runtime python -m ekta_runtime.gamefoundry list` to list catalog entries.
 3. Run `PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor` to detect known local executables. Detection is not a version check or a proof that a toolchain can build.
+4. Validate the Canvas sample without running it: `PYTHONPATH=runtime python -m ekta_runtime.game_project apps/gamefoundry/samples/canvas-starter`.
 4. Open `../ekta-world-retro/index.html` through the launcher to play the already committed offline browser game.
 
 ## Design rules
