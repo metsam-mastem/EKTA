@@ -32,9 +32,17 @@ class RetroGameContractTests(unittest.TestCase):
         for token in ("ArrowLeft", "ArrowRight", "KeyX", "KeyZ", "KeyP", "PRESS START", "PAUSED", "GAME OVER", "CONTINUE SAVED RUN", "HOW TO PLAY", "getGamepads"):
             self.assertIn(token, self.html)
 
+    def test_stage_specific_combat_and_boss_projectiles(self):
+        for token in ("const layouts=[", "const enemySets=[", "baseY:e.y", "boss.shotClock", "projectiles.push", "boss.hp<=0"):
+            self.assertIn(token, self.script)
+
     def test_javascript_syntax(self):
         result = subprocess.run(["node", "--check", "-"], input=self.script, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_headless_runtime_smoke(self):
+        result = subprocess.run(["node", "tests/retro_game_smoke.cjs"], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 if __name__ == "__main__":
     unittest.main()
