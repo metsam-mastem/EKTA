@@ -13,6 +13,7 @@
 | Invalid/unsupported save rejection | Node VM test hooks | Added; rerun required on v0.3 head |
 | Stage transient-state reset | Node VM test hooks | Added; rerun required on v0.3 head |
 | Gamepad Start start/pause/resume edges | Node VM simulated controller | Added; rerun required on current head |
+| Touch pause control and overlay precedence | Static contract check; physical touch NOT RUN | Control added; real-device check pending |
 | Full EKTA repository CI | GitHub Actions | Pending for current head |
 | Browser title-to-ending playthrough | Chromium/Firefox/WebKit | NOT RUN |
 | Mobile touch/audio on real device | Android/iOS browser | NOT RUN |
