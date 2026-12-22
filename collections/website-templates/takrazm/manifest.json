@@ -12,7 +12,7 @@
   },
   "evidence_status": "PARTIAL_CAPTURED",
   "visual_parity_status": "NOT RUN — screenshots captured; pixel comparison pending",
-  "functional_test_status": "PASS — Python smoke suite 5/5; WordPress runtime not run",
+  "functional_test_status": "PASS — Python smoke suite 6/6; WordPress runtime not run",
   "rights_policy": "clean-room implementation; third-party assets and copy excluded",
   "created": "2026-12-22",
   "last_updated": "2026-12-22",
