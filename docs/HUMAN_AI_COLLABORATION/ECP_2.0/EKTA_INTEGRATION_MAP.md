@@ -18,6 +18,11 @@ ECP 2.0 یک لایه هماهنگ‌کننده روش کار است؛ مالک 
 | استمرار پروژه | `docs/PROJECT_CONTINUITY/`, `docs/CONTEXT_CONTINUITY.md` | session handoff |
 | تجاری‌سازی | `docs/COMMERCIALIZATION/` | product/business assessment |
 
+
+## اصطلاح‌شناسی و جلوگیری از تداخل شناسه
+
+ECP در این بسته به معنی Engineering Collaboration Protocol است. زیرپروژه موجود ECPS به معنی Engineering Coordinate & Projection System است و مسئول فدراسیون مدل‌های UMSF/MUA/VEL/VES و projection manifest است. این دو از نظر دامنه، مالکیت و قرارداد مستقل‌اند؛ ECPS موتور همکاری یا permission runtime نیست و نباید به‌عنوان زیرساخت اجرای ECP معرفی شود.
+
 ## مسیر ادغام
 
 1. این بسته به‌صورت additive در کنار اسناد HAIC اضافه می‌شود.
