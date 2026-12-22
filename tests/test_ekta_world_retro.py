@@ -19,7 +19,7 @@ class RetroGameContractTests(unittest.TestCase):
         self.assertIn('width="320" height="224"', self.html)
         self.assertIn("image-rendering:pixelated", self.html)
         self.assertNotRegex(self.html, r"<(?:script|link)[^>]+(?:src|href)=['\"]https?://")
-        self.assertNotRegex(self.html, r"fetch\\s*\\(")
+        self.assertNotRegex(self.html, r"fetch\s*\(")
         self.assertNotRegex(self.html, r"XMLHttpRequest")
 
     def test_gameplay_content(self):
