@@ -21,7 +21,10 @@ Movement tuning: horizontal acceleration and friction, capped horizontal velocit
 | 2 | Neon Foundry | violet, magenta, amber | drones, guards | cross industrial platforms |
 | 3 | Abyss Core | deep blue, violet, ice | wraiths, guards, Null Architect | defeat boss and exit |
 
-## Stage layouts and enemy behaviors\nEach region now uses a different platform arrangement and encounter placement. Scouts patrol horizontally; hoppers oscillate vertically; drones and wraiths hover with a bounded vertical path and gently track EKO; guards require two successful hits and briefly recoil/stun. The third stage boss patrols, periodically aims projectiles toward EKO, and must be defeated before the exit can complete the game.\n\n## Combat and progression
+## Stage layouts and enemy behaviors
+Each region now uses a different platform arrangement and encounter placement. Scouts patrol horizontally; hoppers oscillate vertically; drones and wraiths hover with a bounded vertical path and gently track EKO; guards require two successful hits and briefly recoil/stun. The third stage boss patrols, periodically aims projectiles toward EKO, and must be defeated before the exit can complete the game.
+
+## Combat and progression
 - Contact with enemies or boss damages EKO, with a temporary invulnerability window.
 - Attack uses a short active window and checks nearby targets.
 - Memory shards add score. Enemy defeats and boss damage also add score. Defeating a tougher guard awards more points.
