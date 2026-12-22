@@ -30,7 +30,10 @@ def _safe_slug(value: str) -> str:
 
 
 def _preflight_source(source: Path) -> Path:
-    source = source.expanduser().resolve(strict=True)
+    source = source.expanduser()
+    if source.is_symlink():
+        raise ValueError("source root must not be a symbolic link")
+    source = source.resolve(strict=True)
     if not source.is_dir():
         raise ValueError("source must be a directory")
     regular_files = 0
@@ -74,7 +77,10 @@ def build_source_delivery(
         raise ValueError("version must be a non-empty path-safe value")
 
     source_path = _preflight_source(Path(source))
-    output_path = Path(output).expanduser().resolve()
+    raw_output_path = Path(output).expanduser()
+    if raw_output_path.is_symlink():
+        raise ValueError("output path must not be a symbolic link")
+    output_path = raw_output_path.resolve()
     if output_path == source_path or output_path in source_path.parents or source_path in output_path.parents:
         raise ValueError("source and output directories must not overlap")
     if output_path.exists():
@@ -150,6 +156,10 @@ def verify_delivery(root: Path, manifest: Path) -> dict[str, Any]:
     """Verify the delivery inventory and every HyperCompress archive in the package."""
     root_path = Path(root).expanduser().resolve(strict=True)
     manifest_path = Path(manifest).expanduser().resolve(strict=True)
+    try:
+        manifest_path.relative_to(root_path)
+    except ValueError as exc:
+        raise ValueError("delivery manifest must be inside the delivery root") from exc
     outer_report = ekta_delivery.verify_manifest(root_path, manifest_path)
     archives = sorted(root_path.glob("*.ekpak"))
     if not archives:
