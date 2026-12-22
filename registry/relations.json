@@ -144,6 +144,27 @@
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md",
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "EKTA-ATL-000002",
+      "type": "CONTRIBUTES_TO",
+      "status": "PROPOSED",
+      "rationale": "The specialist cross-domain meaning engine contributes curated mappings and navigation links to the Universal Knowledge Atlas without duplicating its universal taxonomy.",
+      "evidence": [
+        "docs/POETIC_ENGINEERING/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "PROPOSED",
+      "rationale": "Poetic Engineering reuses EKTA canonical concepts, source/evidence identities, taxonomy, semantic relations and governance.",
+      "evidence": [
+        "docs/POETIC_ENGINEERING/README.md",
+        "docs/SEMANTIC_INTEGRATION/README.md"
+      ]
     }
   ]
 }
