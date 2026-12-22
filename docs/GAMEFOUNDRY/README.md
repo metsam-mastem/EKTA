@@ -43,3 +43,8 @@ GameFoundry is EKTA's game-production subsystem: an engine/tool atlas, project w
 
 ## Scope boundary
 This foundation does not download all engines, bundle proprietary SDKs, provide console SDK access, or claim Unity/Unreal/Godot/Bevy/Defold builds. Those require individual adapters, toolchain decisions and device-specific validation. It does provide a usable launcher, curated catalog, safe discovery and a real existing browser game to launch today.
+
+
+## Executable starter
+
+A zero-dependency browser-native Canvas starter is available at [apps/gamefoundry/samples/canvas-starter](../../apps/gamefoundry/samples/canvas-starter/index.html). It is an actual offline-playable sample, not a native engine adapter. Its manifest, input controls and smoke-test expectations are included alongside the sample.
