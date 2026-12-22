@@ -14,6 +14,10 @@ test('parses explicit platform and output options', () => {
     version: '3.51.3', platform: 'linux', arch: 'x64', format: 'deb', out: '/tmp/releases'
   });
   assert.throws(() => parseArgs(['--unknown', 'x']));
+  const bulk = parseArgs(['--all-versions', '--confirm-multi-gigabyte', '--platform', 'linux', '--arch', 'x64']);
+  assert.equal(bulk.allVersions, true);
+  assert.equal(bulk.confirmMultiGigabyte, true);
+  assert.equal(bulk.format, 'appimage');
 });
 
 test('selects only the requested published platform asset with a digest', () => {
