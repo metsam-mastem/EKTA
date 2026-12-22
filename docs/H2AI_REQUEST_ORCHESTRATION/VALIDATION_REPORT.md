@@ -12,6 +12,7 @@
 | Check | Result | Evidence |
 |---|---|---|
 | Request linter unit tests | PASS | 7 tests passed |
+| Request linter CLI smoke test | PASS | Valid bounded D3 request returned PASS and exit code 0 |
 | Exact source identity: linter | PASS | Git blob SHA ebd041a87b97dec6307e59cb4ca5724a12e4adf6 |
 | Exact source identity: tests | PASS | Git blob SHA 000213b9ef475d553889e0db1fe4356538f19016 |
 | JSON Schema syntax and Draft 2020-12 meta-schema check | PASS | jsonschema 4.26.0 |
