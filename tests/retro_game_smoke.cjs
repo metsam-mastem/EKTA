@@ -91,6 +91,16 @@ store.set("ekta-world-retro-save-v1", JSON.stringify({version:1,stage:9,score:12
 assert.equal(hooks.readSave(),null);
 store.set("ekta-world-retro-save-v1", JSON.stringify({version:1,stage:1,score:1200,hp:2}));
 assert.deepEqual(JSON.parse(JSON.stringify(hooks.readSave())),{version:1,stage:1,score:1200,hp:2});
+// A stage transition clears stale movement/combat timers but preserves health.
+Object.assign(p,{ground:true,face:-1,inv:12,attack:8,coyote:5,buffer:4,hp:2});
+hooks.loadLevel(1);
+assert.equal(p.ground,false);
+assert.equal(p.face,1);
+assert.equal(p.inv,0);
+assert.equal(p.attack,0);
+assert.equal(p.coyote,0);
+assert.equal(p.buffer,0);
+assert.equal(p.hp,2);
 hooks.loadLevel(0);
 element("start").onclick();
 let t=0;
