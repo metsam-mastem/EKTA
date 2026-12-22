@@ -10,18 +10,32 @@ g.imageSmoothingEnabled=false;
 const keys=new Set(),pressed=new Set(),padKeys=new Set(),padPrev=new Set();let audio=true,ac=null,mode='title',last=0,acc=0,shake=0,score=0,stage=0,frame=0,worldTick=0,cores=0;
 const saveKey='ekta-world-retro-save-v1';
 const player={x:22,y:150,vx:0,vy:0,w:12,h:17,ground:false,face:1,hp:3,inv:0,attack:0,coyote:0,buffer:0};
-let platforms=[],enemies=[],items=[],boss=null,exitX=304,cam=0;
+let platforms=[],enemies=[],items=[],projectiles=[],boss=null,exitX=304,cam=0;
 const worlds=[{name:'VERDANT RUINS',sky:'#142b3c',far:'#1b5960',near:'#244b42',ground:'#41634b',accent:'#8ee0a4',enemy:['scout','hopper']},{name:'NEON FOUNDRY',sky:'#1c1636',far:'#50305e',near:'#7b3b55',ground:'#44334e',accent:'#ffb45c',enemy:['drone','guard']},{name:'ABYSS CORE',sky:'#090e28',far:'#242d59',near:'#3d315e',ground:'#34314c',accent:'#8bdbff',enemy:['wraith','guard']}];
 function tone(f,d=.08,type='square',vol=.035){if(!audio)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function music(){if(frame%36===0)tone([110,165,220,165,130,196,262,196][Math.floor(frame/36)%8],.12,'triangle',.012)}
 function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
-function loadLevel(n){stage=n;let base=worlds[n];platforms=[{x:0,y:190,w:370,h:34},{x:65,y:153,w:48,h:9},{x:137,y:130,w:54,h:9},{x:220,y:154,w:48,h:9},{x:286,y:126,w:40,h:9}];if(n===1)platforms.push({x:105,y:95,w:45,h:8},{x:190,y:83,w:42,h:8});if(n===2)platforms.push({x:44,y:108,w:38,h:8},{x:170,y:105,w:40,h:8},{x:260,y:90,w:38,h:8});enemies=Array.from({length:5},(_,i)=>({x:75+i*48,y:170,vx:(i%2?-.55:.55),w:12,h:13,hp:1,type:base.enemy[i%2],alive:true}));items=[{x:91,y:133},{x:163,y:110},{x:244,y:134},{x:300,y:107}].map(o=>({...o,taken:false}));boss=n===2?{x:270,y:110,w:32,h:36,hp:8,max:8,dir:-1,flash:0}:null;player.x=22;player.y=150;player.vx=player.vy=0;cam=0;exitX=304;$('stage').textContent='WORLD '+(n+1)+'-1';}
+function loadLevel(n){stage=n;const base=worlds[n];
+const layouts=[
+[{x:0,y:190,w:370,h:34},{x:54,y:155,w:44,h:9},{x:120,y:132,w:48,h:9},{x:192,y:155,w:42,h:9},{x:260,y:126,w:48,h:9}],
+[{x:0,y:190,w:370,h:34},{x:42,y:158,w:40,h:9},{x:100,y:118,w:48,h:9},{x:164,y:150,w:42,h:9},{x:214,y:98,w:48,h:9},{x:278,y:142,w:38,h:9}],
+[{x:0,y:190,w:370,h:34},{x:35,y:142,w:38,h:9},{x:92,y:105,w:42,h:9},{x:154,y:145,w:42,h:9},{x:215,y:105,w:44,h:9},{x:278,y:135,w:38,h:9}]
+];
+const enemySets=[
+[{x:80,y:172,type:'scout',min:62,max:112},{x:150,y:114,type:'hopper',min:124,max:164},{x:218,y:172,type:'scout',min:190,max:245},{x:284,y:108,type:'hopper',min:265,max:308}],
+[{x:66,y:140,type:'drone',min:42,max:95},{x:128,y:100,type:'guard',min:100,max:150},{x:185,y:172,type:'guard',min:160,max:215},{x:246,y:80,type:'drone',min:220,max:280}],
+[{x:58,y:124,type:'wraith',min:35,max:90},{x:115,y:88,type:'guard',min:92,max:140},{x:178,y:128,type:'wraith',min:155,max:205},{x:244,y:88,type:'guard',min:220,max:275}]
+];
+platforms=layouts[n].map(p=>({...p}));enemies=enemySets[n].map((e,i)=>({...e,w:e.type==='drone'||e.type==='wraith'?13:12,h:13,hp:e.type==='guard'?2:1,alive:true,vx:i%2?-.55:.55,phase:i*1.7,stun:0}));
+items=[{x:78,y:n===0?135:138},{x:144,y:n===1?98:115},{x:232,y:n===2?85:130},{x:295,y:n===0?110:125}].map(o=>({...o,taken:false}));
+projectiles=[];boss=n===2?{x:270,y:110,w:32,h:36,hp:10,max:10,dir:-1,flash:0,shotClock:0,phase:0}:null;
+player.x=22;player.y=150;player.vx=player.vy=0;cam=0;exitX=304;$('stage').textContent='WORLD '+(n+1)+'-1';}
 function syncContinue(){try{const s=JSON.parse(localStorage.getItem(saveKey));if(s&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=2)$('continue').classList.remove('hidden')}catch(e){}}
 function start(resume=false){let s=null;if(resume){try{s=JSON.parse(localStorage.getItem(saveKey))}catch(e){}}score=s&&Number.isFinite(s.score)?Math.max(0,s.score):0;cores=0;player.hp=s&&Number.isInteger(s.hp)?Math.max(1,Math.min(3,s.hp)):3;loadLevel(s&&Number.isInteger(s.stage)?Math.max(0,Math.min(2,s.stage)):0);mode='play';$('menu').classList.add('hidden');$('end').classList.add('hidden');$('pause').classList.add('hidden');}
 function save(){try{localStorage.setItem(saveKey,JSON.stringify({version:1,stage,score,hp:player.hp}));syncContinue();toast('STAGE CHECKPOINT SAVED')}catch(e){toast('SAVE UNAVAILABLE')}}
 function toast(s){$('stage').textContent=s;setTimeout(()=>$('stage').textContent='WORLD '+(stage+1)+'-1',900)}
 function jump(){if(player.ground||player.coyote>0){player.vy=-4.25;player.ground=false;player.coyote=0;tone(420,.07)}}
-function hit(){if(player.attack>0)return;player.attack=11;tone(180,.07,'sawtooth');for(const e of enemies)if(e.alive&&Math.abs((e.x+6)-(player.x+player.face*13))<20&&Math.abs(e.y-player.y)<20){e.alive=false;score+=100;tone(620,.09)}if(boss&&Math.abs(boss.x-player.x)<43&&Math.abs(boss.y-player.y)<36){boss.hp--;boss.flash=7;score+=50;shake=4;tone(90,.12,'square');if(boss.hp<=0){boss=null;cores=3;score+=1000}}}
+function hit(){if(player.attack>0)return;player.attack=12;tone(180,.07,'sawtooth');let landed=false;for(const e of enemies){if(e.alive&&Math.abs((e.x+6)-(player.x+player.face*13))<22&&Math.abs((e.y+6)-(player.y+8))<21){e.hp--;e.stun=12;e.vx=player.face*1.1;if(e.hp<=0){e.alive=false;score+=e.type==='guard'?180:120}else score+=40;landed=true}}if(boss&&Math.abs((boss.x+boss.w/2)-(player.x+player.face*18))<48&&Math.abs((boss.y+boss.h/2)-(player.y+8))<42){boss.hp--;boss.flash=8;score+=75;shake=4;tone(90,.12,'square');landed=true;if(boss.hp<=0){boss=null;cores=3;score+=1500}}if(landed)tone(620,.07,'triangle');}
 function damage(){if(player.inv>0)return;player.hp--;player.inv=75;player.vy=-2.2;shake=7;tone(75,.2,'sawtooth');if(player.hp<=0)finish(false)}
 function finish(win){mode='end';$('endtitle').textContent=win?'WORLD RESTORED':'GAME OVER';$('endtext').textContent=win?'The Lost Core is whole again. Score: '+score:'The signal is fading. Score: '+score;$('end').classList.remove('hidden')}
 function update(){frame++;worldTick++;music();if(pressed.has('KeyP')||pressed.has('Escape')){mode='pause';$('pause').classList.remove('hidden');return}if(pressed.has('KeyX'))player.buffer=8;if(player.buffer>0)player.buffer--;if(player.coyote>0)player.coyote--;if(player.inv>0)player.inv--;if(player.attack>0)player.attack--;
@@ -29,17 +43,19 @@ const left=keys.has('ArrowLeft')||keys.has('KeyA')||padKeys.has('ArrowLeft'),rig
 if(player.buffer>0&&(player.ground||player.coyote>0)){jump();player.buffer=0}player.vy=Math.min(5,player.vy+.22);player.x+=player.vx;player.y+=player.vy;player.x=Math.max(0,Math.min(308,player.x));player.ground=false;
 for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&player.y+player.h>=p.y&&player.y+player.h-player.vy<=p.y+3&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.ground=true;player.coyote=6}}
 if(!player.ground&&player.y+player.h>=190){player.y=173;player.vy=0;player.ground=true;player.coyote=6}if(pressed.has('KeyZ'))hit();
-for(const e of enemies){if(!e.alive)continue;e.x+=e.vx;if(e.x<10||e.x>300)e.vx*=-1;if(Math.abs(e.x-player.x)<11&&Math.abs(e.y-player.y)<15)damage()}
-if(boss){boss.x+=boss.dir*(.7+stage*.1);if(boss.x<210||boss.x>280)boss.dir*=-1;if(frame%100<40&&Math.abs(boss.x-player.x)<38&&Math.abs(boss.y-player.y)<38)damage()}
+for(const e of enemies){if(!e.alive)continue;if(e.stun>0)e.stun--;else{e.x+=e.vx;if(e.x<e.min||e.x>e.max)e.vx*=-1;if(e.type==='hopper'){e.phase+=.075;e.y=(stage===0?172:stage===1?96:88)+Math.max(0,Math.sin(e.phase))*-12}else if(e.type==='drone'||e.type==='wraith'){e.phase+=.045;e.y+=(Math.sin(e.phase)*.65);e.x+=Math.sign(player.x-e.x)*.18}}if(Math.abs(e.x-player.x)<12&&Math.abs(e.y-player.y)<15)damage()}
+if(boss){boss.phase++;boss.x+=boss.dir*(.65+Math.sin(boss.phase*.035)*.35);if(boss.x<205||boss.x>280)boss.dir*=-1;if(boss.flash>0)boss.flash--;boss.shotClock++;if(boss.shotClock>95){boss.shotClock=0;const dx=player.x-boss.x,dy=player.y-boss.y,len=Math.max(1,Math.hypot(dx,dy));projectiles.push({x:boss.x+boss.w/2,y:boss.y+boss.h/2,vx:dx/len*1.35,vy:dy/len*1.1,life:110})}if(Math.abs(boss.x-player.x)<34&&Math.abs(boss.y-player.y)<38)damage()}
+for(let i=projectiles.length-1;i>=0;i--){const q=projectiles[i];q.x+=q.vx;q.y+=q.vy;q.life--;if(q.life<=0||q.x<0||q.x>W+cam||q.y<0||q.y>H){projectiles.splice(i,1);continue}if(Math.abs(q.x-player.x-6)<9&&Math.abs(q.y-player.y-8)<10){projectiles.splice(i,1);damage()}}
 for(const it of items)if(!it.taken&&Math.abs(it.x-player.x)<13&&Math.abs(it.y-player.y)<18){it.taken=true;score+=250;tone(780,.1,'triangle')}
-if(player.x>exitX-10){if(stage<2){loadLevel(stage+1);toast('CORE GATE OPEN')}else if(!boss){finish(true)}else player.x=exitX-15}
+if(player.x>exitX-10){if(stage<2){score+=500;save();loadLevel(stage+1);toast('CORE GATE OPEN')}else if(!boss){finish(true)}else player.x=exitX-15}
 cam=Math.max(0,Math.min(90,player.x-130));if(shake>0)shake--;$('score').textContent='SCORE '+String(score).padStart(6,'0');$('life').textContent='♥ '.repeat(player.hp).trim()}
 function draw(){const b=worlds[stage];g.save();if(shake)g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);rect(0,0,W,H,b.sky);
 for(let layer=0;layer<3;layer++){let speed=[.12,.28,.52][layer],col=[b.far,b.near,'#192a38'][layer];g.fillStyle=col;for(let i=0;i<8;i++){let x=((i*65-cam*speed)%390+390)%390-30,h=30+((i*17+layer*11)%55);g.fillRect(x,190-h,38,h);if(layer===0){rect(x+8,190-h-7,22,7,b.accent)}}}
 for(const p of platforms){rect(p.x-cam,p.y,p.w,p.h,b.ground);rect(p.x-cam,p.y,p.w,2,b.accent);for(let x=8;x<p.w;x+=13)rect(p.x-cam+x,p.y+5,2,2,'#152c38')}
 for(const it of items)if(!it.taken){let yy=it.y+Math.sin(frame*.09)*2;rect(it.x-cam-3,yy-3,7,7,'#f9d66b');rect(it.x-cam-1,yy-1,3,3,'#fff5b0')}
-for(const e of enemies)if(e.alive){rect(e.x-cam,e.y,e.w,e.h,e.type==='drone'?'#ff8b67':e.type==='wraith'?'#a48bff':'#e2a35d');rect(e.x-cam+2,e.y+3,3,3,'#17243a');rect(e.x-cam+8,e.y+3,2,3,'#17243a')}
-if(boss){rect(boss.x-cam,boss.y,boss.w,boss.h,boss.flash?'#fff': '#a64b9b');rect(boss.x-cam+5,boss.y+9,22,7,'#ffcb71');rect(boss.x-cam+10,boss.y+11,4,3,'#1b102d');rect(205,12,100,6,'#28334d');rect(205,12,100*boss.hp/boss.max,6,'#ff648b');g.fillStyle='#fff';g.font='7px monospace';g.fillText('NULL ARCHITECT',205,9)}
+for(const e of enemies)if(e.alive){const ec=e.type==='drone'?'#ff8b67':e.type==='wraith'?'#a48bff':e.type==='guard'?'#d86f78':'#e2a35d';rect(e.x-cam,e.y,e.w,e.h,e.stun?'#fff':ec);rect(e.x-cam+2,e.y+3,3,3,'#17243a');rect(e.x-cam+8,e.y+3,2,3,'#17243a');if(e.hp>1){rect(e.x-cam,e.y-4,12,2,'#26324b');rect(e.x-cam,e.y-4,12*e.hp/2,2,'#f5c96b')}}
+for(const q of projectiles){rect(q.x-cam-2,q.y-2,5,5,'#ff648b');rect(q.x-cam-1,q.y-1,2,2,'#fff1c2')}
+if(boss){rect(boss.x-cam,boss.y,boss.w,boss.h,boss.flash?'#fff': '#a64b9b');rect(boss.x-cam+5,boss.y+9,22,7,'#ffcb71');rect(boss.x-cam+10,boss.y+11,4,3,'#1b102d');rect(205,12,100,6,'#28334d');rect(205,12,100*boss.hp/boss.max,6,'#ff648b');g.fillStyle='#fff';g.font='7px monospace';g.fillText('NULL ARCHITECT',205,9);rect(205,21,100,2,'#26324b');rect(205,21,100*(boss.shotClock/95),2,'#8bd5ff')}
 // Original EKO sprite
 let px=player.x-cam,py=player.y;if(!(player.inv&&frame%8<4)){rect(px+2,py+3,8,11,'#26c6c8');rect(px+3,py,7,6,'#d7f7ed');rect(px+7,py+2,2,2,'#16263a');rect(px+1,py+13,4,4,'#e9b65e');rect(px+7,py+13,4,4,'#e9b65e');rect(px+(player.face>0?10:-3),py+7,4,3,'#f4d36d')}
 if(player.attack){rect(px+(player.face>0?12:-9),py+5,8,5,'#fff1a0')}
