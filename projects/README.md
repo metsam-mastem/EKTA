@@ -11,6 +11,7 @@
 | [VIA](vision-intelligence-agent/README.md) | Vision Intelligence Agent | Universal multimodal visual analysis, video intelligence, visual retrieval, dataset engineering and controlled learning | v0.1.0 architecture/contracts; runtime NOT IMPLEMENTED |
 | [UDDF](uddf/README.md) | Universal Device Driver Framework | Cross-platform device profiles, protocol runtime, Android/Windows adapters and virtual-device validation | v0.1.0 architecture + simulator prototype; platform adapters NOT IMPLEMENTED |
 | [ULOS](universal-localos/README.md) | Universal LocalOS | Local-first modular personal workbench with optional hybrid SaaS evolution | v0.1.0 MVP staged; browser/device validation NOT RUN |
+| [EBEGP](ebegp/README.md) | Business Engineering & Growth Platform | Iran-first online acquisition, productized business services and validated vertical SaaS for repair/technical service workflows | Documentation baseline + incomplete UI prototype; validation and production runtime NOT RUN |
 
 هر پروژه چرخه نسخه، معماری، اسناد، کد و شواهد مستقل دارد. اتصال به EKTA از طریق رجیستری، crosswalk و فرآیند بازبینی انجام می‌شود.
 
