@@ -52,8 +52,12 @@ ECP approval references do not themselves authorize execution. Approval must be 
 
 A task handoff must carry both: (1) the canonical Agent Task envelope; and (2) a reference to the complete ECP request envelope and its revision. If the execution adapter cannot preserve ECP-only fields, it must retain the ECP request as a linked input/context reference. No silent lossy conversion is permitted.
 
-## 7. Verification
+## 7. Runtime projection adapter
 
-The CI validator checks both JSON Schemas and verifies that every ECP status maps to a status supported by the canonical Agent Task schema. Unit tests cover valid/invalid request contracts, status projection and Skill cold-start metadata/reference resolution.
+The pure adapter is implemented in runtime/ekta_runtime/ecp_adapter.py as project_request(). It validates the ECP envelope, requires an explicit allow_actions-to-capabilities map, rejects unmapped actions and multiple approval references, projects status values, and validates the resulting task against schemas/agent-task.schema.json. It always carries the complete ECP envelope as a linked input reference so risk class, denied actions, scope and commercial metadata are not silently discarded.
 
-Runtime task projection remains NOT IMPLEMENTED until a separately reviewed adapter, permission enforcement and runtime tests exist.
+The adapter only creates a typed Agent Task envelope. It does not validate approval authority, grant capabilities, invoke tools, execute tasks, or mutate repository state. Existing Agent System and Plugin Orchestration controls remain authoritative.
+
+## 8. Verification
+
+The CI validator checks both JSON Schemas and verifies that every ECP status maps to a status supported by the canonical Agent Task schema. Unit tests cover valid/invalid request contracts, status projection, Skill metadata/reference resolution, fail-closed capability mapping, approval cardinality and non-lossy ECP context linkage.
