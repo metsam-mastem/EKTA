@@ -6,7 +6,7 @@ Single self-contained HTML document. Canvas 2D renders a 320×224 logical frameb
 
 ## Subsystems
 - **Loop:** requestAnimationFrame presentation; fixed 1/60-second simulation accumulator; elapsed-time clamp on tab resume.
-- **Input:** keyboard, pointer/touch and first connected Gamepad API controller. Start begins from title, toggles pause during play and resumes from pause; blur clears held and buffered input.
+- **Input:** keyboard, pointer/touch (including a dedicated pause button) and first connected Gamepad API controller. Start begins from title, toggles pause during play and resumes from pause; blur clears held and buffered input.
 - **Player physics:** acceleration/friction, gravity, capped vertical velocity, axis-separated horizontal and vertical platform resolution, top landing, underside collision, side blocking, world-edge clamps, six-frame coyote window and eight-frame jump buffer.
 - **Combat:** directional melee hitboxes, enemy/boss AABB checks, invulnerability cooldown, enemy stun/recoil, boss health and aimed projectile hitboxes.
 - **World:** three stage layouts, stage-specific enemies, collectibles, exit gate, boss encounter and bounded enemy movement.
