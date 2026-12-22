@@ -38,6 +38,7 @@ The target is measurable complementarity—not maximum automation, conversationa
 7. [Evaluation and benchmark](07_EVALUATION_AND_BENCHMARK.md)
 8. [Research register](08_RESEARCH_REGISTER.md)
 9. [Implementation roadmap](09_IMPLEMENTATION_ROADMAP.md)
+10. [ECP 2.0 — Engineering Collaboration Protocol](ECP_2.0/README.md)
 
 ## Principles
 
