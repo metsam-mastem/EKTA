@@ -1,0 +1,39 @@
+{
+  "event_id": "51199519069-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:07:36+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51199519069-1",
+    "workflow_run_id": "51199519069",
+    "ref": "refs/heads/feat/ecp-2.0-clean-integration",
+    "commit_sha": "41b966108fdb0fede7decb8c133d1f22ece1a550",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(ecp): add tools path before validator test import",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51199519069"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
