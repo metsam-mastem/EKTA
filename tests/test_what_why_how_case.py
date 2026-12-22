@@ -50,6 +50,31 @@ class WhatWhyHowCaseTests(unittest.TestCase):
         }]
         self.assertTrue(any("record_type is unsupported" in item for item in validate_case(value)))
 
+    def test_structured_claim_and_linked_reference_are_accepted(self):
+        value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+        value["proof"]["claim_records"] = [{"claim_id": "CL-1", "statement": "A testable claim."}]
+        value["authority_references"] = [{
+            "reference_id": "ref-1", "record_type": "evidence", "canonical_id": "EV-1",
+            "purpose": "Evidence", "relation": "supports", "claim_id": "CL-1"
+        }]
+        self.assertEqual(validate_case(value), [])
+
+    def test_reference_to_unknown_claim_is_rejected(self):
+        value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+        value["authority_references"] = [{
+            "reference_id": "ref-1", "record_type": "evidence", "canonical_id": "EV-1",
+            "purpose": "Evidence", "relation": "supports", "claim_id": "MISSING"
+        }]
+        self.assertTrue(any("does not match" in item for item in validate_case(value)))
+
+    def test_duplicate_claim_ids_are_rejected(self):
+        value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+        value["proof"]["claim_records"] = [
+            {"claim_id": "CL-1", "statement": "First."},
+            {"claim_id": "CL-1", "statement": "Second."}
+        ]
+        self.assertTrue(any("claim_id is duplicated" in item for item in validate_case(value)))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,9 +60,37 @@ def validate_case(value: object) -> list[str]:
                 errors.append(f"{prefix}.record_type is unsupported")
             if reference.get("relation") not in REFERENCE_RELATIONS:
                 errors.append(f"{prefix}.relation is unsupported")
-            unknown_ref = set(reference) - {"reference_id", "record_type", "canonical_id", "purpose", "relation"}
+            if "claim_id" in reference and (not isinstance(reference["claim_id"], str) or not reference["claim_id"].strip()):
+                errors.append(f"{prefix}.claim_id must be a non-empty string")
+            unknown_ref = set(reference) - {"reference_id", "record_type", "canonical_id", "purpose", "relation", "claim_id"}
             if unknown_ref:
                 errors.append(f"{prefix} has unknown fields: " + ", ".join(sorted(unknown_ref)))
+    claim_records = value.get("proof", {}).get("claim_records", []) if isinstance(value.get("proof"), dict) else []
+    if not isinstance(claim_records, list):
+        errors.append("proof.claim_records must be an array")
+    else:
+        seen_claims: set[str] = set()
+        for index, claim in enumerate(claim_records):
+            prefix = f"proof.claim_records[{index}]"
+            if not isinstance(claim, dict):
+                errors.append(f"{prefix} must be an object")
+                continue
+            for field in ("claim_id", "statement"):
+                if not isinstance(claim.get(field), str) or not claim[field].strip():
+                    errors.append(f"{prefix}.{field} must be a non-empty string")
+            claim_id = claim.get("claim_id")
+            if isinstance(claim_id, str) and claim_id.strip():
+                if claim_id in seen_claims:
+                    errors.append(f"{prefix}.claim_id is duplicated: {claim_id}")
+                seen_claims.add(claim_id)
+            if set(claim) - {"claim_id", "statement"}:
+                errors.append(f"{prefix} has unknown fields")
+    if isinstance(references, list) and isinstance(claim_records, list):
+        known_claim_ids = {c.get("claim_id") for c in claim_records if isinstance(c, dict)}
+        for index, reference in enumerate(references):
+            if isinstance(reference, dict) and reference.get("claim_id") and reference["claim_id"] not in known_claim_ids:
+                errors.append(f"authority_references[{index}].claim_id does not match a proof.claim_records entry")
+
     allowed = {"case_id", "title", "version", "status", "created_at", "updated_at", *SECTIONS, "authority_references"}
     unknown = set(value) - allowed
     if unknown:

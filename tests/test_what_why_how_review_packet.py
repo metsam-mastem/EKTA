@@ -129,6 +129,20 @@ class ReviewPacketTests(unittest.TestCase):
                 EXAMPLE, authority_references=[("claim", "cl-1")], root=ROOT
             )
 
+    def test_case_claim_id_is_preserved_in_resolution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._authority_root(tmp)
+            case_path = Path(tmp) / "case.json"
+            value = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+            value["proof"]["claim_records"] = [{"claim_id": "CL-1", "statement": "Claim."}]
+            value["authority_references"] = [{
+                "reference_id": "ref-1", "record_type": "evidence", "canonical_id": "ev-1",
+                "purpose": "Supports claim", "relation": "supports", "claim_id": "CL-1"
+            }]
+            case_path.write_text(json.dumps(value), encoding="utf-8")
+            packet = build_review_packet(case_path, root=root)
+            self.assertEqual(packet["authority_resolutions"][0]["claim_id"], "CL-1")
+
 
 if __name__ == "__main__":
     unittest.main()

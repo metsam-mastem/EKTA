@@ -28,7 +28,7 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
     "status": {
       "enum": [
@@ -85,6 +85,10 @@
               "contradicts",
               "context"
             ]
+          },
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false
@@ -198,6 +202,28 @@
         },
         "limitations": {
           "type": "string"
+        },
+        "claim_records": {
+          "type": "array",
+          "description": "Optional structured claims for claim-level review reporting.",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "statement"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false

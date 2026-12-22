@@ -41,18 +41,20 @@ def build_review_packet(case_path: Path, source_revision: str | None = None,
             "note": "This packet is a review handoff, not a canonical record or evidence verification.",
         },
     }
-    declared = [(x["record_type"], x["canonical_id"], x["reference_id"], x["purpose"], x["relation"])
+    declared = [(x["record_type"], x["canonical_id"], x["reference_id"], x["purpose"], x["relation"], x.get("claim_id"))
                 for x in value.get("authority_references", [])]
-    supplied = [(t, cid, f"cli-{i+1}", "CLI supplied reference", "context")
+    supplied = [(t, cid, f"cli-{i+1}", "CLI supplied reference", "context", None)
                 for i, (t, cid) in enumerate(authority_references or [])]
     references = declared + supplied
     if references:
         resolutions = []
-        for record_type, canonical_id, reference_id, purpose, relation in references:
+        for record_type, canonical_id, reference_id, purpose, relation, claim_id in references:
             if record_type not in AUTHORITY_PATHS:
                 raise ValueError(f"unsupported authority type: {record_type}")
             result = resolve_authority(root or Path("."), record_type, canonical_id, source_revision)
             result.update({"reference_id": reference_id, "purpose": purpose, "relation": relation})
+            if claim_id is not None:
+                result["claim_id"] = claim_id
             resolutions.append(result)
         all_resolved = all(x["status"] == "RESOLVED" for x in resolutions)
         packet["authority_resolutions"] = resolutions
