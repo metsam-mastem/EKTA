@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -10,6 +12,7 @@ TOOLS = Path(__file__).parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
 from ekta_aeds import build_source_delivery, verify_delivery
+from delivery import ekta_delivery
 
 
 class AEDSDeliveryTests(unittest.TestCase):
@@ -91,6 +94,46 @@ class AEDSDeliveryTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "inside"):
             verify_delivery(output, external_manifest)
+
+    def test_manifest_generation_does_not_claim_verification(self) -> None:
+        root = self.root / "payload"
+        root.mkdir()
+        (root / "artifact.txt").write_text("data", encoding="utf-8")
+        manifest = ekta_delivery.create_manifest(
+            root,
+            self.root / "manifest.json",
+            "EKTA-AEDS-TEST-007",
+            "Manifest status test",
+            "SOURCE",
+            "0.1.0",
+            "abcdef0123456789",
+            "source-portable",
+            "any",
+            "any",
+            "UNKNOWN",
+            "UNKNOWN",
+        )
+        self.assertEqual(manifest["validation"][0]["status"], "NOT_RUN")
+
+    def test_manifest_cli_marks_pass_after_inventory_verification(self) -> None:
+        root = self.root / "payload-cli"
+        root.mkdir()
+        (root / "artifact.txt").write_text("data", encoding="utf-8")
+        manifest_path = self.root / "cli-manifest.json"
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = ekta_delivery.main([
+                "manifest",
+                "--root", str(root),
+                "--output", str(manifest_path),
+                "--delivery-id", "EKTA-AEDS-TEST-008",
+                "--name", "CLI manifest test",
+                "--kind", "SOURCE",
+                "--version", "0.1.0",
+                "--source-revision", "abcdef0123456789",
+            ])
+        self.assertEqual(result, 0)
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(data["validation"][0]["status"], "PASS")
 
     def test_verify_delivery_detects_archive_tampering(self) -> None:
         output = self.root / "delivery"
