@@ -165,6 +165,47 @@
         "docs/POETIC_ENGINEERING/README.md",
         "docs/SEMANTIC_INTEGRATION/README.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000011",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "USEF applies ASEA system modeling, lifecycle and verification methods to organizational, enterprise, venture and ecosystem cases; ASEA retains canonical system-engineering ownership.",
+      "evidence": [
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/README.md",
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000010",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "USEF references customer, user, commerce and service-operation records owned by CCOA.",
+      "evidence": [
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/BUSINESS_OPERATING_MODEL.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000007",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "USEF case design and implementation packages can be navigated and managed through EKTA Studio without creating a parallel workbench.",
+      "evidence": [
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "USEF reuses canonical EKTA taxonomy, stable identifiers, provenance and evidence governance.",
+      "evidence": [
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/README.md"
+      ]
     }
   ]
 }
