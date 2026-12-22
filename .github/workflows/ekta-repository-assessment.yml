@@ -27,7 +27,7 @@ jobs:
         run: python tools/repository_harvester/assess.py --delay 0.15
       - name: Upload immutable assessment snapshot
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-repository-assessment-${{ github.run_id }}
           path: artifacts/repository-assessment/

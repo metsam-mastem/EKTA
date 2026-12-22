@@ -39,7 +39,7 @@ jobs:
         run: |
           python tools/resource_launch.py --root build/resource-launch --max-mb "${{ inputs.max_archive_mb || '100' }}"
       - name: Upload measured bundle and reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-resource-launch
           path: |

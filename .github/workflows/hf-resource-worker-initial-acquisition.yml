@@ -33,7 +33,7 @@ jobs:
           --output-dir build/huggingface-resource-bundle
       - name: Upload source snapshots and acquisition report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-huggingface-tool-sources-initial-${{ github.run_number }}
           path: build/huggingface-resource-bundle/

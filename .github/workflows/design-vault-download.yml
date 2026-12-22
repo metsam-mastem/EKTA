@@ -20,7 +20,7 @@ jobs:
       - name: Download approved source archives in parallel
         run: python tools/design_resources.py --output build/design-vault --max-mb "${{ inputs.max_mb }}" --workers 4
       - name: Upload bundle and report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-design-vault
           path: |
