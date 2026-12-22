@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero"><div><span class="eyebrow">تجهیزات تمرین و عملکرد</span><h1>برای هر تمرین،<br>تجهیزات مناسب را انتخاب کنید.</h1><p>مرجع دسته‌بندی تجهیزات ورزشی، رزمی و تناسب اندام.</p><a class="button" href="/shop">مشاهده فروشگاه</a></div><div class="hero-art" aria-hidden="true"><span>TRAIN<br>SMARTER</span></div></section>
-<section id="categories"><h2>دسته‌بندی محصولات</h2><div class="categories">{% for c in categories %}<a class="category" href="/category/{{ c.slug }}"><span>{{ loop.index }}</span><strong>{{ c.name }}</strong><small>{{ c.count }} محصول · مشاهده ←</small></a>{% endfor %}</div></section>
+<section id="categories"><h2>دسته‌بندی محصولات</h2><div class="categories">{% for c in categories %}<a class="category" href="/category/{{ c.slug }}"><span>{{ loop.index }}</span><strong>{{ c.name }}</strong><small>مشاهده دسته‌بندی ←</small></a>{% endfor %}</div></section>
 <section id="products"><h2>منتخب محصولات</h2><div class="products">{% for p in products %}<article class="product"><a href="/product/{{ p.slug }}"><div class="product-image"><span>{{ p.tag }}</span><b>تصویر محصول</b></div></a><div class="product-info"><small>{{ p.category }}</small><h3><a href="/product/{{ p.slug }}">{{ p.name }}</a></h3><strong>{{ p.price }}</strong><a class="product-action" href="/product/{{ p.slug }}">مشاهده محصول</a></div></article>{% endfor %}</div></section>
 <section id="about" class="about"><h2>راهنمای انتخاب تجهیزات</h2><p>این نسخه مرجع از داده‌های نمونه استفاده می‌کند. مشخصات، قیمت و موجودی واقعی باید از منبع فروشگاه یا سامانه مدیریت کالا تأمین شوند.</p></section>
 {% endblock %}
