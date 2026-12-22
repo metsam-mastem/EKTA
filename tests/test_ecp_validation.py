@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import json
 import unittest
+import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from tools.validate_ecp import map_status, validate_skill
+from validate_ecp import map_status, validate_skill
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 ECP_DIR = ROOT / "docs" / "HUMAN_AI_COLLABORATION" / "ECP_2.0"
 
 class ECPContractTests(unittest.TestCase):
