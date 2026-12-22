@@ -1,0 +1,39 @@
+{
+  "event_id": "51198475499-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:01:53+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51198475499-1",
+    "workflow_run_id": "51198475499",
+    "ref": "refs/heads/feat/flujo-runtime-integration-v0-1-0",
+    "commit_sha": "801c7ac59829e47c1fb86eb6c776c39a974b2e9d",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(flujo): support explicit multi-version artifact acquisition",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51198475499"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
