@@ -29,6 +29,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
 
+## Business Systems Atlas (BSA)
+
+برای طراحی و راهبری انواع کسب‌وکار، استارتاپ، شرکت، برند، حرفه، صنف، کارگاه، کارخانه و سازمان اقتصادی، به [Business Systems Atlas](docs/BUSINESS_SYSTEMS_ATLAS/README.md) و [قالب‌های طراحی سیستم کسب‌وکار](templates/business-systems/README.md) مراجعه کنید. این اطلس چرخه عمر، معماری سازمانی، نقش‌ها، فرایندها، اسناد، منطق مالی و سناریوهای آموزشی را پوشش می‌دهد و با اطلس تجارت و سامانه تجاری‌سازی موجود هم‌پوشانی اجرایی ایجاد نمی‌کند.
+
 ## Software Intelligence Atlas (ESIA)
 
 برای کشف، طبقه‌بندی، ارزیابی، مقایسه و ترکیب نرم‌افزارهای موجود و طراحی محصولات نرم‌افزاری پیشنهادی، به [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md)، [کاتالوگ نرم‌افزارها](data/software-catalog.json)، [قرارداد رکورد](schemas/software-record.schema.json) و [پروتکل کشف و شواهد](docs/SOFTWARE_INTELLIGENCE_ATLAS/DISCOVERY_PROTOCOL.md) مراجعه کنید. کاتالوگ اولیه، فهرست گزینش‌شده است و به معنی نصب، آزمون یا تأیید همه قابلیت‌ها نیست.
