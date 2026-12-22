@@ -29,24 +29,29 @@ class ArchiveAuditTests(unittest.TestCase):
         self.assertEqual(result["file_count"], 1)
         self.assertEqual(len(result["members"][0]["sha256"]), 64)
 
-    def test_parent_traversal_is_flagged(self):
+    def test_parent_traversal_fails(self):
         path = self.make_zip([("../escape.txt", b"x", None)])
         result = audit_archive(path)
+        self.assertEqual(result["status"], "FAIL")
         self.assertIn("UNSAFE_PATH", {f["code"] for f in result["findings"]})
 
-    def test_absolute_path_is_flagged(self):
+    def test_absolute_path_fails(self):
         path = self.make_zip([("/absolute.txt", b"x", None)])
         result = audit_archive(path)
+        self.assertEqual(result["status"], "FAIL")
         self.assertIn("UNSAFE_PATH", {f["code"] for f in result["findings"]})
 
-    def test_duplicate_member_is_flagged(self):
+    def test_duplicate_member_fails(self):
         path = self.make_zip([("safe.txt", b"first", None)], duplicate=True)
         result = audit_archive(path)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(result["duplicate_count"], 1)
         self.assertIn("DUPLICATE_MEMBER", {f["code"] for f in result["findings"]})
 
-    def test_symlink_member_is_flagged(self):
+    def test_symlink_member_fails(self):
         path = self.make_zip([("link", b"target", stat.S_IFLNK | 0o777)])
         result = audit_archive(path)
+        self.assertEqual(result["status"], "FAIL")
         self.assertIn("SYMLINK_MEMBER", {f["code"] for f in result["findings"]})
 
 
