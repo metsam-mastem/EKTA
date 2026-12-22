@@ -57,8 +57,10 @@ class GameProjectValidationTests(unittest.TestCase):
 
     def test_rejects_missing_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "empty"
+            project.mkdir()
             with self.assertRaisesRegex(ValueError, "Missing game.project.json"):
-                validate_project(Path(tmp) / "empty")
+                validate_project(project)
 
 
 if __name__ == "__main__":
