@@ -61,6 +61,7 @@ The auditor never extracts files. It reads every ZIP member, verifies CRC, hashe
 | Full member inventory and SHA-256 pass | PASS |
 | Unsafe archive paths / duplicate entries / symlinks in supplied ZIP | PASS (none found) |
 | Package metadata inspected | PASS |
+| Available Node.js v22.16.0 satisfies upstream engine requirement | FAIL (below v22.23.4) |
 | Full dependency installation | NOT RUN |
 | Typecheck / lint / build / Jest / E2E | NOT RUN |
 | Independent security review | NOT RUN |
