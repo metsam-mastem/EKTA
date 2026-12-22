@@ -110,6 +110,71 @@
           "name": "mcp",
           "constraint": ">=1.0,<2.0"
         }
+      ],
+      "analysis": [
+        {
+          "name": "numpy",
+          "constraint": ">=2.2,<3.0",
+          "class": "numerical_computing",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "pandas",
+          "constraint": ">=2.2,<3.0",
+          "class": "tabular_data_analysis",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "matplotlib",
+          "constraint": ">=3.9,<4.0",
+          "class": "data_visualization",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "scipy",
+          "constraint": ">=1.14,<2.0",
+          "class": "scientific_computing",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "openpyxl",
+          "constraint": ">=3.1,<4.0",
+          "class": "spreadsheet_io",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "pyarrow",
+          "constraint": ">=18,<25",
+          "class": "columnar_data_io",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        },
+        {
+          "name": "jupyterlab",
+          "constraint": ">=4.2,<5.0",
+          "class": "interactive_analysis_environment",
+          "required_for_runtime": false,
+          "local_fallback": "optional analysis component; core runtime remains available",
+          "artifact_hashes": "pending",
+          "license_review": "pending"
+        }
       ]
     }
   },
