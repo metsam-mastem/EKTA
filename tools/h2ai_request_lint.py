@@ -98,22 +98,40 @@ def lint_request(data: Any) -> dict[str, Any]:
         authority = {}
     if authority.get("max_level") not in AUTHORITY:
         errors.append("authority.max_level is missing or unsupported")
+
     requested = authority.get("requested_actions", [])
-    granted = set(authority.get("granted_actions", [])) if isinstance(authority.get("granted_actions", []), list) else set()
-    approvals = authority.get("approval_references", [])
+    approvals = authority.get("approvals", [])
     if not isinstance(requested, list) or not all(_is_text(x) for x in requested):
         errors.append("authority.requested_actions must be an array of non-empty strings")
         requested = []
-    if not isinstance(approvals, list):
-        errors.append("authority.approval_references must be an array")
+    if not isinstance(approvals, list) or not all(isinstance(x, dict) for x in approvals):
+        errors.append("authority.approvals must be an array of approval objects")
         approvals = []
+
+    target = ""
+    if isinstance(destination, dict):
+        target = destination.get("target_reference") or destination.get("target_system") or ""
 
     for action in requested:
         normalized = action.upper()
-        if normalized in HIGH_IMPACT and normalized not in granted and not approvals:
-            blockers.append(f"{normalized} requires a target-bound approval reference before execution")
+        if normalized in HIGH_IMPACT:
+            matching = any(
+                item.get("action", "").upper() == normalized
+                and item.get("target") == target
+                and item.get("status") == "approved"
+                and _is_text(item.get("reference"))
+                for item in approvals
+            )
+            if not matching:
+                blockers.append(
+                    f"{normalized} requires a matching target-bound approval reference for target '{target or 'UNSPECIFIED'}'"
+                )
+            else:
+                blockers.append(
+                    f"{normalized} approval reference is recorded but external policy verification is not integrated; execution remains blocked"
+                )
 
-    if destination_level in {"D4", "D5", "D6"} and not _is_text(destination.get("target_system", "")):
+    if destination_level in {"D4", "D5", "D6"} and isinstance(destination, dict) and not _is_text(destination.get("target_system", "")):
         warnings.append("destination.target_system is not specified; the delivery target may need resolution")
 
     objective = data.get("objective", "")
