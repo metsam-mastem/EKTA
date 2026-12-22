@@ -20,6 +20,7 @@ EKTA/
 │   ├── AGENT_ONBOARDING.md
 │   ├── QR_FAST_RESPONSE/ # Offline-first QR decoding adapters, signed actions, security and benchmarks (initial runtime slice)\n│   ├── semiconductor-atlas/ # Semiconductor, IC, processor and MCU engineering atlas
 │   ├── HARDWARE_ENGINEERING/DOMAIN_RESEARCH_2026-12-15/ # Page-reviewed electronics, electrical, robotics and mechatronics source atlas
+│   ├── WHAT_WHY_HOW_STUDIO/ # Guided working-case method: WHAT, WHY, HOW, PROOF and DELIVERY
 │   └── architecture, governance, continuity, roadmap, handoff
 ├── taxonomy/             # 26 territories, 28 operational domains, 10 layers, 30 knowledge types, relations
 ├── encyclopedia/         # canonical concepts and engineering knowledge
@@ -33,6 +34,8 @@ EKTA/
 ├── projects/             # project implementations and subsystem specifications
 │   ├── instagram-content-intelligence/ # Instagram URL intake, evidence archive and analysis handoff
 │   └── sheed-forge/      # Manifest-driven multi-engine geometry build, QA and artifact delivery
+├── apps/                 # standalone browser workspaces and product interfaces
+│   └── what-why-how-studio/ # Local-first guided engineering case workspace
 ├── runtime/
 │   ├── ekta_runtime/      # Python services, search, API, EID and repository facade
 │   └── web/               # Persian RTL browser workbench, including /eid
@@ -336,3 +339,16 @@ The initial coordinator does not execute models, adapters, external processes or
 - `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
 
 The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
+
+
+## What-Why-How Studio
+
+- `docs/WHAT_WHY_HOW_STUDIO/` — method, schema and review handoff for structured engineering cases.
+- `apps/what-why-how-studio/index.html` — local-first browser workspace; case drafts remain in browser storage and JSON export/import.
+- `schemas/what-why-how-case.schema.json` — versioned case record contract.
+- `examples/what-why-how/` — reference case records.
+- `tools/what_why_how/` and `tools/validate_what_why_how_case.py` — review-packet preparation and schema validation.
+- `tests/test_what_why_how_*.py` — schema and review-packet contract tests.
+- `.github/workflows/what-why-how-validation.yml` — focused validation workflow.
+
+The studio creates local drafts and review packets. It does not replace canonical EKTA records, evidence approval or the Delivery Control Plane.
