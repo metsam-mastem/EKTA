@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<glyph name="A" format="2"><advance width="650"/><unicode hex="0041"/><outline>
-<contour><point x="325" y="720" type="line"/><point x="620" y="0" type="line"/><point x="520" y="0" type="line"/><point x="450" y="180" type="line"/><point x="200" y="180" type="line"/><point x="130" y="0" type="line"/><point x="30" y="0" type="line"/></contour>
-<contour><point x="235" y="270" type="line"/><point x="415" y="270" type="line"/><point x="325" y="520" type="line"/></contour>
-</outline></glyph>

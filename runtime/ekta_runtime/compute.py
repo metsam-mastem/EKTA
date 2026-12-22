@@ -55,7 +55,7 @@ def build_docker_command(input_dir: Path, output_dir: Path, *, timeout: int,
         docker_bin, "run", "--rm", "--network=none", "--read-only",
         "--memory", MEMORY_LIMIT, "--cpus", CPU_LIMIT, "--pids-limit", "64",
         "--cap-drop=ALL", "--security-opt=no-new-privileges",
-        "--user", "10001:10001", "--env", "PYTHONUNBUFFERED=1",
+        "--user", f"{os.getuid()}:{os.getgid()}", "--env", "PYTHONUNBUFFERED=1",
         "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
         "--mount", f"type=bind,src={input_dir.resolve()},dst=/workspace/input,readonly",
         "--mount", f"type=bind,src={output_dir.resolve()},dst=/workspace/output",
@@ -99,6 +99,8 @@ def _artifact_inventory(output_dir: Path) -> list[dict[str, Any]]:
     return items
 
 def run_compute_job(payload: ComputeRequest, *, job_root: Path = JOB_ROOT) -> dict[str, Any]:
+    if hasattr(os, "getuid") and os.getuid() == 0:
+        raise ComputeError("Run the EKTA API as an unprivileged host user; root execution is refused.")
     docker_path = shutil.which(DOCKER)
     if docker_path is None:
         raise ComputeError("Docker CLI is unavailable. Install Docker or select a configured remote/local worker.")

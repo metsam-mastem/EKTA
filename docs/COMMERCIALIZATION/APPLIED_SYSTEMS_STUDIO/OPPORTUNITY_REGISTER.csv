@@ -1,9 +1,0 @@
-opportunity_id,segment,market_language,problem_hypothesis,buyer_role,baseline_metric,validation_state,evidence_reference,next_action,owner
-ASS-OPP-001,small fabrication workshop,French,order status and delivery visibility,owner,overdue_work_orders,NOT_STARTED,,discovery interview,
-ASS-OPP-002,maker production workshop,Persian,material and time cost tracking,owner,estimate_actual_variance,NOT_STARTED,,discovery interview,
-ASS-OPP-003,mobile repair centre,French,repair intake and customer status updates,manager,intake_to_triage_time,NOT_STARTED,,discovery interview,
-ASS-OPP-004,computer electronics repair centre,Persian,parts waiting and repair history,owner,waiting_parts_duration,NOT_STARTED,,discovery interview,
-ASS-OPP-005,technical maintenance firm,English,job scheduling and field-service handoff,operations_manager,missed_visit_rate,NOT_STARTED,,discovery interview,
-ASS-OPP-006,installation service provider,French,job evidence and completion records,owner,job_closeout_completeness,NOT_STARTED,,discovery interview,
-ASS-OPP-007,small business fulfilment,English,order fulfilment and follow-up,operations_owner,on_time_fulfilment_rate,NOT_STARTED,,discovery interview,
-ASS-OPP-008,small business administration,Persian,duplicate entry and fragmented records,owner,admin_hours_per_week,NOT_STARTED,,discovery interview
