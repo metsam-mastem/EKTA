@@ -76,6 +76,21 @@ Object.assign(p,{x:307,y:40,vx:5,vy:0,ground:false});
 hooks.movePlayer();
 assert.equal(p.x,308);
 assert.equal(p.vx,0);
+// Coyote-time jump is accepted, but a jump without ground/grace is rejected.
+Object.assign(p,{ground:false,coyote:4,vy:0});
+hooks.jump();
+assert.equal(p.vy,-4.25);
+assert.equal(p.coyote,0);
+Object.assign(p,{ground:false,coyote:0,vy:0});
+hooks.jump();
+assert.equal(p.vy,0);
+// Corrupt or unsupported checkpoint records are ignored safely.
+store.set("ekta-world-retro-save-v1", JSON.stringify({version:99,stage:2,score:12,hp:3}));
+assert.equal(hooks.readSave(),null);
+store.set("ekta-world-retro-save-v1", JSON.stringify({version:1,stage:9,score:12,hp:3}));
+assert.equal(hooks.readSave(),null);
+store.set("ekta-world-retro-save-v1", JSON.stringify({version:1,stage:1,score:1200,hp:2}));
+assert.deepEqual(JSON.parse(JSON.stringify(hooks.readSave())),{version:1,stage:1,score:1200,hp:2});
 hooks.loadLevel(0);
 element("start").onclick();
 let t=0;
