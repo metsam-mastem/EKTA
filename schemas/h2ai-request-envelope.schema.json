@@ -280,7 +280,8 @@
             "A4",
             "A5",
             "A6"
-          ]
+          ],
+          "description": "Requested ceiling, not proof of permission."
         },
         "requested_actions": {
           "type": "array",
@@ -290,20 +291,50 @@
             "maxLength": 64
           }
         },
-        "granted_actions": {
+        "approvals": {
           "type": "array",
-          "uniqueItems": true,
           "items": {
-            "type": "string",
-            "maxLength": 64
-          }
-        },
-        "approval_references": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "maxLength": 512
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action",
+              "target",
+              "reference",
+              "status"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected",
+                  "expired",
+                  "revoked"
+                ]
+              },
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
           }
         }
       }
