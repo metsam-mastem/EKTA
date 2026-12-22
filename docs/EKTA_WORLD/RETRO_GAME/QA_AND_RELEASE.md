@@ -6,11 +6,13 @@
 |---|---|---|
 | Single-file source and 320×224 logical canvas | static contract test | PASS (v0.1 baseline) |
 | External network/CDN references absent | static source contract test | PASS (v0.1 baseline) |
-| JavaScript syntax | Node.js `node --check` | CI pending for v0.2 head |
-| Required UI, three stages and boss | Python contract assertions | CI pending for v0.2 head |
-| Stage-specific layouts and enemy behaviors | Python source contract assertions | CI pending for v0.2 head |
-| Headless boot/frame/HUD/save/continue smoke | Node VM browser API stubs | CI pending for v0.2 head |
-| Runtime route and existing World API tests | EKTA validation workflow | not part of this focused PR |
+| JavaScript syntax | Node.js `node --check` | PASS — exact v0.2 head |
+| Required UI, three stages and boss | Python contract assertions | PASS — exact v0.2 head |
+| Stage-specific layouts and enemy behaviors | Python source contract assertions | PASS — exact v0.2 head |
+| Headless boot/frame/HUD/save/continue smoke | Node VM browser API stubs | PASS — exact v0.2 head |
+| Repository-wide validation | EKTA validation workflow | PASS — run 51095647783 |
+| Retro-game focused workflow | EKTA World Retro Game workflow | PASS — run 51095647583 |
+| Repository intelligence assessment | EKTA Repository Intelligence Assessment | PASS — run 51095647687 |
 | Browser title-to-ending playthrough | Chromium/Firefox/WebKit | NOT RUN |
 | Mobile touch and audio | physical Android/iOS browser | NOT RUN |
 | Physical gamepad matrix | supported controller/browser combinations | NOT RUN |
