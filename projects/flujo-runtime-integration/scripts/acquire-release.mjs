@@ -140,6 +140,7 @@ async function main() {
       catch (error) { return { release, unavailable: error.message }; }
     });
     const ready = plan.filter(item => item.asset);
+    if (ready.length === 0) throw new Error(`no published assets match ${options.platform}/${options.arch}/${options.format}`);
     const totalBytes = ready.reduce((sum, item) => sum + (Number(item.asset.size) || 0), 0);
     process.stdout.write(JSON.stringify({ status: 'PLAN', platform: options.platform, arch: options.arch, format: options.format, releases: releases.length, available_artifacts: ready.length, unavailable: plan.length - ready.length, estimated_bytes: totalBytes, estimated_gib: Number((totalBytes / (1024 ** 3)).toFixed(2)) }, null, 2) + '\n');
     const results = [];
@@ -147,8 +148,9 @@ async function main() {
       try { results.push(await downloadOne(item.release, item.asset, options)); }
       catch (error) { results.push({ status: 'BLOCKED', version: item.release.tag_name, asset: item.asset.name, error: error.message }); }
     }
-    process.stdout.write(JSON.stringify({ status: results.every(item => item.status === 'PASS') ? 'PASS' : 'PARTIAL', results }, null, 2) + '\n');
-    if (results.some(item => item.status !== 'PASS')) process.exitCode = 2;
+    const complete = results.every(item => item.status === 'PASS') && plan.length === ready.length;
+    process.stdout.write(JSON.stringify({ status: complete ? 'PASS' : 'PARTIAL', unavailable_releases: plan.filter(item => !item.asset).map(item => ({ version: item.release.tag_name, reason: item.unavailable })), results }, null, 2) + '\n');
+    if (!complete) process.exitCode = 2;
     return;
   }
   const release = await getRelease(options.version);
