@@ -4,26 +4,20 @@
     {
       "id": "browser-canvas",
       "engine": "Browser Canvas",
-      "state": "SAMPLE_AVAILABLE",
-      "operations": [
-        "validate",
-        "preview"
-      ],
-      "targets": [
-        "web"
-      ],
+      "state": "STATIC_PACKAGE_IMPLEMENTED",
+      "operations": ["validate", "inspect", "package"],
+      "targets": ["web"],
       "network": "deny",
-      "sample": "apps/gamefoundry/samples/canvas-starter"
+      "execution": "never",
+      "sample": "apps/gamefoundry/samples/canvas-starter",
+      "evidence": ["tests/test_browser_canvas.py"]
     },
     {
       "id": "phaser",
       "engine": "Phaser",
       "state": "CATALOGED",
       "operations": [],
-      "targets": [
-        "web",
-        "pwa"
-      ],
+      "targets": ["web", "pwa"],
       "network": "not-enabled"
     },
     {
@@ -31,13 +25,7 @@
       "engine": "Godot",
       "state": "CATALOGED",
       "operations": [],
-      "targets": [
-        "web",
-        "windows",
-        "linux",
-        "macos",
-        "android"
-      ],
+      "targets": ["web", "windows", "linux", "macos", "android"],
       "network": "not-enabled"
     },
     {
@@ -45,13 +33,7 @@
       "engine": "Unity",
       "state": "CATALOGED",
       "operations": [],
-      "targets": [
-        "windows",
-        "linux",
-        "macos",
-        "android",
-        "ios"
-      ],
+      "targets": ["windows", "linux", "macos", "android", "ios"],
       "network": "not-enabled"
     },
     {
@@ -59,13 +41,7 @@
       "engine": "Unreal Engine",
       "state": "CATALOGED",
       "operations": [],
-      "targets": [
-        "windows",
-        "linux",
-        "macos",
-        "android",
-        "ios"
-      ],
+      "targets": ["windows", "linux", "macos", "android", "ios"],
       "network": "not-enabled"
     }
   ]
