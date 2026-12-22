@@ -76,6 +76,10 @@ Object.assign(p,{x:307,y:40,vx:5,vy:0,ground:false});
 hooks.movePlayer();
 assert.equal(p.x,308);
 assert.equal(p.vx,0);
+Object.assign(p,{x:1,y:40,vx:-5,vy:0,ground:false});
+hooks.movePlayer();
+assert.equal(p.x,0);
+assert.equal(p.vx,0);
 // Coyote-time jump is accepted, but a jump without ground/grace is rejected.
 Object.assign(p,{ground:false,coyote:4,vy:0});
 hooks.jump();
