@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-23",
+  "upstream_repository": "https://github.com/mario-andreschak/FLUJO",
+  "latest_release": "v3.51.3",
+  "release_count_returned": 53,
+  "coverage": "All published releases returned by GitHub API page 1 (per_page=100); downloader resolves exact release metadata live and verifies asset digest before finalizing.",
+  "releases": [
+    {
+      "tag": "v3.51.3",
+      "version": "3.51.3",
+      "published_at": "2026-12-22T16:23:19Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.51.3",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.51.2",
+      "version": "3.51.2",
+      "published_at": "2026-12-22T09:04:59Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.51.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.51.1",
+      "version": "3.51.1",
+      "published_at": "2026-12-21T23:57:06Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.51.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.51.0",
+      "version": "3.51.0",
+      "published_at": "2026-12-21T16:37:34Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.51.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.5",
+      "version": "3.50.5",
+      "published_at": "2026-12-21T13:09:00Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.5",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.4",
+      "version": "3.50.4",
+      "published_at": "2026-12-21T12:01:11Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.4",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.3",
+      "version": "3.50.3",
+      "published_at": "2026-12-20T15:37:39Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.3",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.2",
+      "version": "3.50.2",
+      "published_at": "2026-12-20T13:37:43Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.1",
+      "version": "3.50.1",
+      "published_at": "2026-12-19T20:26:06Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.50.0",
+      "version": "3.50.0",
+      "published_at": "2026-12-16T00:59:30Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.50.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.14",
+      "version": "3.49.14",
+      "published_at": "2026-12-15T04:41:21Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.14",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.12",
+      "version": "3.49.12",
+      "published_at": "2026-12-14T16:19:52Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.12",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.8",
+      "version": "3.49.8",
+      "published_at": "2026-12-13T02:14:39Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.8",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.7",
+      "version": "3.49.7",
+      "published_at": "2026-12-12T22:46:40Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.7",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.6",
+      "version": "3.49.6",
+      "published_at": "2026-12-09T21:56:37Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.6",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.5",
+      "version": "3.49.5",
+      "published_at": "2026-12-09T19:56:03Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.5",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.4",
+      "version": "3.49.4",
+      "published_at": "2026-12-09T16:33:25Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.4",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.3",
+      "version": "3.49.3",
+      "published_at": "2026-12-09T10:25:48Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.3",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.2",
+      "version": "3.49.2",
+      "published_at": "2026-12-09T03:46:34Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.1",
+      "version": "3.49.1",
+      "published_at": "2026-12-09T01:46:23Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.49.0",
+      "version": "3.49.0",
+      "published_at": "2026-12-08T20:43:21Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.49.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.13",
+      "version": "3.48.13",
+      "published_at": "2026-12-05T14:22:42Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.13",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.12",
+      "version": "3.48.12",
+      "published_at": "2026-12-05T00:59:18Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.12",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.11",
+      "version": "3.48.11",
+      "published_at": "2026-11-29T21:23:43Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.11",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.10",
+      "version": "3.48.10",
+      "published_at": "2026-11-21T05:59:15Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.10",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.9",
+      "version": "3.48.9",
+      "published_at": "2026-11-11T02:56:00Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.9",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.8",
+      "version": "3.48.8",
+      "published_at": "2026-11-11T01:51:18Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.8",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.7",
+      "version": "3.48.7",
+      "published_at": "2026-11-05T05:12:37Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.7",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.6",
+      "version": "3.48.6",
+      "published_at": "2026-11-05T01:28:29Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.6",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.5",
+      "version": "3.48.5",
+      "published_at": "2026-11-04T22:43:04Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.5",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.4",
+      "version": "3.48.4",
+      "published_at": "2026-11-04T07:03:56Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.4",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.3",
+      "version": "3.48.3",
+      "published_at": "2026-10-26T12:02:32Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.3",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.2",
+      "version": "3.48.2",
+      "published_at": "2026-10-23T23:22:27Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.48.0",
+      "version": "3.48.0",
+      "published_at": "2026-10-22T08:41:17Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.48.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.46.2",
+      "version": "3.46.2",
+      "published_at": "2026-10-02T16:02:37Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.46.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.46.1",
+      "version": "3.46.1",
+      "published_at": "2026-09-28T20:44:10Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.46.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.46.0",
+      "version": "3.46.0",
+      "published_at": "2026-09-16T21:57:11Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.46.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.45.2",
+      "version": "3.45.2",
+      "published_at": "2026-09-06T03:07:23Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.45.2",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.45.1",
+      "version": "3.45.1",
+      "published_at": "2026-09-06T02:02:22Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.45.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.45.0",
+      "version": "3.45.0",
+      "published_at": "2026-08-11T03:18:58Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.45.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.44.0",
+      "version": "3.44.0",
+      "published_at": "2026-08-10T23:56:38Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.44.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.43.0",
+      "version": "3.43.0",
+      "published_at": "2026-08-08T10:30:35Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.43.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.42.1",
+      "version": "3.42.1",
+      "published_at": "2026-08-03T21:44:16Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.42.1",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.42.0",
+      "version": "3.42.0",
+      "published_at": "2026-08-03T21:29:21Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.42.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.41.0",
+      "version": "3.41.0",
+      "published_at": "2026-08-02T01:30:51Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.41.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.40.0",
+      "version": "3.40.0",
+      "published_at": "2026-08-01T00:30:20Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.40.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.39.0",
+      "version": "3.39.0",
+      "published_at": "2026-07-31T23:52:31Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.39.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.38.0",
+      "version": "3.38.0",
+      "published_at": "2026-07-30T11:50:53Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.38.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.37.0",
+      "version": "3.37.0",
+      "published_at": "2026-07-30T11:14:57Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.37.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.35.0",
+      "version": "3.35.0",
+      "published_at": "2026-07-30T10:25:50Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.35.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.34.0",
+      "version": "3.34.0",
+      "published_at": "2026-07-30T02:51:58Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.34.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.33.0",
+      "version": "3.33.0",
+      "published_at": "2026-07-29T21:43:01Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.33.0",
+      "prerelease": false,
+      "draft": false
+    },
+    {
+      "tag": "v3.32.0",
+      "version": "3.32.0",
+      "published_at": "2026-07-29T21:43:00Z",
+      "url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.32.0",
+      "prerelease": false,
+      "draft": false
+    }
+  ]
+}
