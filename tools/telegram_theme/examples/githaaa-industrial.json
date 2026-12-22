@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "theme_name": "GitHaaa Industrial",
+  "channel_name": "GitHaaa",
+  "version": "0.1.0",
+  "description": "Graphite, industrial steel and signal amber presentation system.",
+  "colors": {
+    "graphite": "#101519",
+    "steel": "#29343C",
+    "amber": "#E6A23C",
+    "green": "#62B88A",
+    "text": "#E8EDF0",
+    "muted": "#9AA6AF"
+  },
+  "theme_keys": {
+    "windowBackgroundWhite": "graphite",
+    "windowBackgroundWhiteBlackText": "text",
+    "windowBackgroundWhiteGrayText": "muted",
+    "windowBackgroundWhiteBlueText": "amber",
+    "actionBarDefault": "graphite",
+    "actionBarDefaultTitle": "text",
+    "actionBarDefaultIcon": "amber",
+    "chats_name": "amber",
+    "chats_message": "muted",
+    "chat_wallpaper": "graphite",
+    "chat_inBubble": "steel",
+    "chat_outBubble": "steel",
+    "chat_messageTextIn": "text",
+    "chat_messageTextOut": "text"
+  },
+  "post_title": "GITHAAA // SYSTEM UPDATE",
+  "post_body": "در این انتشار، {شرح تغییر} ارائه شده است.\n\nوضعیت آزمون: NOT RUN\nشواهد: {پیوند گزارش}",
+  "tags": ["GitHaaa", "EKTA", "Release"]
+}
