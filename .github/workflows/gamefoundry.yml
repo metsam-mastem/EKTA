@@ -5,6 +5,7 @@ on:
       - "registry/gamefoundry/**"
       - "runtime/ekta_runtime/gamefoundry.py"
       - "tests/test_gamefoundry.py"
+      - "tests/test_gamefoundry_sample.py"
       - "apps/gamefoundry/**"
       - "docs/GAMEFOUNDRY/**"
       - ".github/workflows/gamefoundry.yml"
@@ -14,6 +15,7 @@ on:
       - "registry/gamefoundry/**"
       - "runtime/ekta_runtime/gamefoundry.py"
       - "tests/test_gamefoundry.py"
+      - "tests/test_gamefoundry_sample.py"
       - "apps/gamefoundry/**"
       - "docs/GAMEFOUNDRY/**"
       - ".github/workflows/gamefoundry.yml"
@@ -30,6 +32,7 @@ jobs:
           PYTHONPATH=runtime python -m ekta_runtime.gamefoundry list --json
           PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor --json
           PYTHONPATH=runtime python tests/test_gamefoundry.py -v
+          PYTHONPATH=runtime python tests/test_gamefoundry_sample.py -v
       - name: Check launcher for remote script dependencies
         run: |
           ! grep -E '<script[^>]+src="https?://' apps/gamefoundry/index.html
