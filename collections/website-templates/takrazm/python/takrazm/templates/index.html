@@ -14,7 +14,7 @@
 <nav class="nav"><div class="wrap"><a href="#categories">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#about">درباره فروشگاه</a></div></nav>
 <main class="wrap">
   <section class="hero"><div><span class="eyebrow">تجهیزات تمرین و عملکرد</span><h1>برای هر تمرین،<br>تجهیزات مناسب را انتخاب کنید.</h1><p>مرجع دسته‌بندی تجهیزات ورزشی، رزمی و تناسب اندام.</p><a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a></div><div class="hero-art" aria-hidden="true"><span>TRAIN<br>SMARTER</span></div></section>
-  <section id="categories"><h2>دسته‌بندی محصولات</h2><div class="categories">{% for c in categories %}<a class="category" href="#products"><span>{{ loop.index|string|zfill(2) if false else loop.index }}</span><strong>{{ c.name }}</strong><small>مشاهده محصولات ←</small></a>{% endfor %}</div></section>
+  <section id="categories"><h2>دسته‌بندی محصولات</h2><div class="categories">{% for c in categories %}<a class="category" href="#products"><span>{{ loop.index }}</span><strong>{{ c.name }}</strong><small>مشاهده محصولات ←</small></a>{% endfor %}</div></section>
   <section id="products"><h2>منتخب محصولات</h2><div class="products">{% for p in products %}<article class="product"><div class="product-image"><span>{{ p.tag }}</span><b>تصویر محصول</b></div><div class="product-info"><small>{{ p.category }}</small><h3>{{ p.name }}</h3><strong>{{ p.price }}</strong></div></article>{% endfor %}</div></section>
   <section id="about" class="about"><h2>راهنمای انتخاب تجهیزات</h2><p>اطلاعات محصول، مشخصات فنی، شرایط ارسال و موجودی باید از داده‌های واقعی فروشگاه تأمین شوند.</p></section>
 </main>
