@@ -1,4 +1,5 @@
 name: Validate EKTA design resource vault
+
 on:
   push:
     paths:
@@ -7,17 +8,33 @@ on:
       - "tools/validate_design_manifest.py"
       - "tools/render_style_gallery.py"
       - "tools/contextual_style_resolver.py"
-      - "tests/**"
+      - "tools/build_web_adapter.py"
+      - "tests/test_contextual_style_resolver.py"
+      - "tests/test_web_adapter.py"
       - ".github/workflows/design-vault-validate.yml"
   pull_request:
     paths:
       - "resources/design/**"
       - "tools/design_resources.py"
       - "tools/validate_design_manifest.py"
+      - "tools/render_style_gallery.py"
+      - "tools/contextual_style_resolver.py"
+      - "tools/build_web_adapter.py"
+      - "tests/test_contextual_style_resolver.py"
+      - "tests/test_web_adapter.py"
       - ".github/workflows/design-vault-validate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-vault-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,10 +42,12 @@ jobs:
           python-version: "3.12"
       - name: Validate manifest policy
         run: python tools/validate_design_manifest.py
-      - name: Validate downloader syntax
-        run: python -m py_compile tools/design_resources.py tools/contextual_style_resolver.py tools/validate_design_manifest.py tools/resource_launch.py
-      - name: Run contextual style resolver tests
-        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: Validate downloader and adapter syntax
+        run: python -m py_compile tools/design_resources.py tools/contextual_style_resolver.py tools/validate_design_manifest.py tools/resource_launch.py tools/build_web_adapter.py tools/render_style_gallery.py
+      - name: Test contextual style resolver
+        run: python -m unittest discover -s tests -p "test_contextual_style_resolver.py"
+      - name: Test profile-driven web adapter
+        run: python -m unittest discover -s tests -p "test_web_adapter.py"
       - name: Generate example style profile
         run: python tools/contextual_style_resolver.py --output build/style-profile.json
       - name: Build profile-driven web adapter
