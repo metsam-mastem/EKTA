@@ -273,3 +273,13 @@ AEDS specifies output forms such as singleton HTML, static web, PWA, source bund
 - [Mobile AI application ecosystem audit](APP_ATLAS/MOBILE_AI_APP_ECOSYSTEM_AUDIT_2026-12-19.md)
 
 The Application Atlas owns app identity, evidence, technical dossiers and ecosystem audits. System-level AI architecture remains in the AI Systems Engineering Atlas.
+
+
+## علوم کامپیوتر و مهندسی نرم‌افزار
+
+- [اطلس علوم کامپیوتر و مهندسی نرم‌افزار](COMPUTER_SCIENCE_ENGINEERING_ATLAS/README.md) — نگاشت ۱۷ حوزه CS2023 به دانش و معماری EKTA.
+- [چک‌لیست ممیزی اکوسیستم محاسباتی](COMPUTER_SCIENCE_ENGINEERING_ATLAS/IMPLEMENTATION_AUDIT_CHECKLIST.md) — ممیزی دانش، ابزارها، پیاده‌سازی، امنیت، عملیات و کیفیت مخزن.
+- [کاتالوگ استخراج قابلیت](COMPUTER_SCIENCE_ENGINEERING_ATLAS/CAPABILITY_EXTRACTION_CATALOG.md) — تبدیل دانش به قابلیت، رابط، ابزار و محصول.
+- [برنامه اصلاح ساختار مخزن](COMPUTER_SCIENCE_ENGINEERING_ATLAS/REPOSITORY_REMEDIATION_PLAN.md) — اقدامات مرحله‌ای و غیرمخرب.
+
+- [نگاشت ۱۷ حوزه CS2023 به Taxonomy اکتا](COMPUTER_SCIENCE_ENGINEERING_ATLAS/CS2023_EKTA_CROSSWALK.md) — نگاشت موقت مبتنی بر شناسه‌های موجود؛ پوشش مفاهیم هنوز ممیزی نشده است.
