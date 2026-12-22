@@ -1,9 +1,4 @@
-"""Provider-neutral HTTP gateway for VIDE crawling engines.
-
-Crawl4AI is the preferred content extraction service. Firecrawl remains a
-compatible fallback. Crawlee is exposed as a separate bounded worker because
-it owns its own persistent request queue and browser lifecycle.
-"""
+"""Provider-neutral HTTP gateway for VIDE crawling engines."""
 from __future__ import annotations
 
 import ipaddress
@@ -21,6 +16,10 @@ class CrawlPolicyError(ValueError):
 
 class CrawlServiceError(RuntimeError):
     """A configured crawler service failed."""
+
+    def __init__(self, message: str, retryable: bool = False):
+        self.retryable = retryable
+        super().__init__(message)
 
 
 @dataclass(frozen=True)
@@ -41,10 +40,10 @@ class CrawlRequest:
 
 
 def validate_target_url(url: str, allowed_domains: list[str] | tuple[str, ...]) -> str:
-    """Validate a public HTTP(S) URL against an explicit host allowlist.
+    """Validate HTTP(S), reject embedded credentials/private IPs and enforce host scope.
 
-    Network-level egress controls and crawler-side DNS/IP revalidation are
-    still mandatory; this function is an intake guard, not an SSRF boundary.
+    This is an intake guard, not a complete SSRF boundary. Production workers
+    must also enforce DNS/IP validation and redirect checks at network egress.
     """
     parsed = urlsplit(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
@@ -58,10 +57,10 @@ def validate_target_url(url: str, allowed_domains: list[str] | tuple[str, ...]) 
         address = None
     if address is not None and not address.is_global:
         raise CrawlPolicyError("Non-public IP targets are blocked")
-    normalized_allowlist = {item.rstrip(".").lower() for item in allowed_domains if item.strip()}
-    if not normalized_allowlist:
+    normalized = {item.rstrip(".").lower() for item in allowed_domains if item.strip()}
+    if not normalized:
         raise CrawlPolicyError("An explicit allowed_domains policy is required")
-    if not any(host == item or host.endswith("." + item) for item in normalized_allowlist):
+    if not any(host == item or host.endswith("." + item) for item in normalized):
         raise CrawlPolicyError("Target host is outside the configured domain allowlist")
     return url
 
@@ -75,8 +74,14 @@ def _json_post(base_url: str, path: str, payload: dict, token: str | None, timeo
     try:
         with urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
-    except (HTTPError, URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-        raise CrawlServiceError(f"Crawler endpoint failed: {type(exc).__name__}") from None
+    except HTTPError as exc:
+        # Never route around authorization, policy, invalid-request or rate-limit responses.
+        raise CrawlServiceError(
+            f"Crawler endpoint returned HTTP {exc.code}",
+            retryable=exc.code in {500, 502, 503, 504},
+        ) from None
+    except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        raise CrawlServiceError(f"Crawler endpoint failed: {type(exc).__name__}", retryable=True) from None
 
 
 class Crawl4AIAdapter:
@@ -113,9 +118,11 @@ class Crawl4AIAdapter:
             "crawler_config": {"type": "CrawlerRunConfig", "params": params},
         }
 
+    def _post(self, path: str, payload: dict, timeout: int):
+        return _json_post(self.base_url, path, payload, self.token, timeout)
+
     def crawl(self, request: CrawlRequest) -> dict:
-        payload = self.build_payload(request)
-        result = _json_post(self.base_url, "/crawl", payload, self.token, request.timeout_seconds)
+        result = self._post("/crawl", self.build_payload(request), request.timeout_seconds)
         pages = result.get("results", result.get("data", [])) if isinstance(result, dict) else []
         if isinstance(pages, dict):
             pages = [pages]
@@ -135,7 +142,7 @@ class Crawl4AIAdapter:
                 "success": bool(page.get("success", True)),
                 "engine": self.engine,
             })
-        return {"engine": self.engine, "pages": normalized, "raw_status": result.get("status") if isinstance(result, dict) else None}
+        return {"engine": self.engine, "pages": normalized}
 
 
 class FirecrawlAdapter:
@@ -145,13 +152,19 @@ class FirecrawlAdapter:
         self.base_url = base_url or os.getenv("VIDE_FIRECRAWL_URL", os.getenv("FIRECRAWL_API_URL", "http://127.0.0.1:3002"))
         self.api_key = api_key if api_key is not None else os.getenv("FIRECRAWL_API_KEY")
 
+    def _post(self, path: str, payload: dict, timeout: int):
+        return _json_post(self.base_url, path, payload, self.api_key, timeout)
+
     def crawl(self, request: CrawlRequest) -> dict:
         if request.max_pages != 1:
             raise CrawlPolicyError("Firecrawl scrape fallback supports one page; use Crawl4AI or Crawlee for deep crawl")
-        payload = {"url": request.url, "formats": ["markdown", "links", "metadata"]}
-        result = _json_post(self.base_url, "/v2/scrape", payload, self.api_key, request.timeout_seconds)
+        result = self._post(
+            "/v2/scrape",
+            {"url": request.url, "formats": ["markdown", "links", "metadata"]},
+            request.timeout_seconds,
+        )
         data = result.get("data", result) if isinstance(result, dict) else {}
-        normalized = [{
+        return {"engine": self.engine, "pages": [{
             "url": request.url,
             "title": (data.get("metadata") or {}).get("title", ""),
             "markdown": data.get("markdown", ""),
@@ -159,12 +172,11 @@ class FirecrawlAdapter:
             "links": data.get("links") or [],
             "success": bool(result.get("success", True)) if isinstance(result, dict) else True,
             "engine": self.engine,
-        }]
-        return {"engine": self.engine, "pages": normalized}
+        }]}
 
 
 class CrawlerFabric:
-    """Primary + bounded fallback; policy errors never trigger fallback."""
+    """Crawl4AI primary; Firecrawl fallback only for retryable service failures."""
 
     def __init__(self, primary=None, fallback=None):
         self.primary = primary or Crawl4AIAdapter()
@@ -176,9 +188,12 @@ class CrawlerFabric:
             return self.primary.crawl(request)
         except CrawlPolicyError:
             raise
-        except (CrawlServiceError, ConnectionError, TimeoutError):
+        except CrawlServiceError as exc:
+            if not exc.retryable or request.max_pages != 1:
+                raise
+        except (ConnectionError, TimeoutError):
             if request.max_pages != 1:
                 raise
-            result = self.fallback.crawl(request)
-            result["fallback_from"] = getattr(self.primary, "engine", "primary")
-            return result
+        result = self.fallback.crawl(request)
+        result["fallback_from"] = getattr(self.primary, "engine", "primary")
+        return result
