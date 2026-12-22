@@ -1,0 +1,51 @@
+name: FLUJO integration validation
+
+on:
+  push:
+    paths:
+      - "projects/flujo-runtime-integration/**"
+      - ".github/workflows/flujo-integration.yml"
+  pull_request:
+    paths:
+      - "projects/flujo-runtime-integration/**"
+      - ".github/workflows/flujo-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flujo-integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate FLUJO integration foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check release acquisition script syntax
+        run: node --check projects/flujo-runtime-integration/scripts/acquire-release.mjs
+
+      - name: Test release version and asset selection
+        run: node --test projects/flujo-runtime-integration/tests/acquire-release.test.mjs
+
+      - name: Test archive auditor and read-only API adapter
+        run: python -m unittest discover -s projects/flujo-runtime-integration/tests -v
+
+      - name: Validate release catalogue and source manifest
+        run: |
+          node -e "const fs=require('node:fs'); const c=JSON.parse(fs.readFileSync('projects/flujo-runtime-integration/RELEASE_CATALOG.json')); const m=JSON.parse(fs.readFileSync('projects/flujo-runtime-integration/SOURCE_MANIFEST.json')); if(c.releases.length!==53 || c.latest_release!=='v3.51.3' || m.source.latest_release.tag!=='v3.51.3') process.exit(1); console.log('release catalogue and source manifest: PASS');"
