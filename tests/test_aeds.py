@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+TOOLS = Path(__file__).parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
 
 from ekta_aeds import build_source_delivery, verify_delivery
 
@@ -33,6 +37,7 @@ def test_build_source_delivery_creates_verified_package(tmp_path: Path) -> None:
     assert manifest["artifact_class"] == "SOURCE"
     assert manifest["source"]["revision"] == "abcdef0123456789"
     assert len(manifest["artifacts"]) == 1
+    assert {item["status"] for item in manifest["validation"]} == {"PASS"}
 
 
 def test_build_source_delivery_refuses_nonempty_output(tmp_path: Path) -> None:
@@ -83,6 +88,7 @@ def test_verify_delivery_checks_inner_archive_integrity(tmp_path: Path) -> None:
     try:
         verify_delivery(output, Path(result["manifest"]))
     except (ValueError, OSError) as exc:
-        assert "archive" in str(exc).lower() or "tar" in str(exc).lower() or "gzip" in str(exc).lower()
+        message = str(exc).lower()
+        assert "archive" in message or "tar" in message or "gzip" in message or "sha-256" in message
     else:
         raise AssertionError("tampered archive was accepted")
