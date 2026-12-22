@@ -64,7 +64,9 @@ The auditor never extracts files. It reads every ZIP member, verifies CRC, hashe
 3. Use a pinned release/commit and a verified source checksum for every acquired copy.
 4. Put all FLUJO calls behind a versioned EKTA adapter. Never let FLUJO become the canonical store for EKTA knowledge, provenance or approval records.
 5. Keep network exposure, credentials, MCP host execution and destructive actions disabled until explicit security and acceptance gates pass.
-6. No production integration, deployment or release is claimed by this 0.1.0 foundation.
+6. No production integration, deployment or release is claimed by this 0.2.0 foundation.
+
+A dedicated GitHub Actions workflow (`.github/workflows/flujo-integration.yml`) now validates the release-acquisition script, JavaScript tests, Python adapter/archive tests and release-manifest consistency on changes to this project.
 
 ## Evidence status
 
