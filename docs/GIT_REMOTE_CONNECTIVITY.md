@@ -162,7 +162,7 @@ Run the focused suite from the repository root:
 python -m unittest discover -s tests/git_remote -v
 ```
 
-The GitHub Actions workflow `.github/workflows/git-remote-connectivity.yml` runs this suite on changes to this module.
+The existing Git Ecosystem workflow `.github/workflows/ekta-git-ecosystem.yml` runs this suite on changes to this module.
 
 | Check | Current evidence |
 |---|---|
