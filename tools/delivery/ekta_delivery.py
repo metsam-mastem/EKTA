@@ -170,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
                 "status": "PASS",
                 "evidence": f"verify_manifest: {report['files']} files, {report['bytes']} bytes",
             }]
-            args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n",
+            args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                                    encoding="utf-8")
             # Verify the exact final manifest after recording the evidence.
             verify_manifest(args.root, args.output)
