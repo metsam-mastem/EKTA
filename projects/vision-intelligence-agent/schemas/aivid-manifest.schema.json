@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/aivid-manifest.schema.json",
+  "title": "AIVID Image Inventory Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system",
+    "created_at",
+    "source_archive",
+    "source_archive_sha256",
+    "inventory_status",
+    "semantic_analysis_status",
+    "asset_count",
+    "group_count",
+    "assets",
+    "groups",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "system": {
+      "type": "string",
+      "const": "AIVID"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_archive": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_archive_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "inventory_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_RUN",
+        "BLOCKED"
+      ]
+    },
+    "semantic_analysis_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_RUN",
+        "BLOCKED"
+      ]
+    },
+    "asset_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "group_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "sha256",
+          "archive_member",
+          "byte_size",
+          "mime",
+          "extension",
+          "analysis_status",
+          "duplicate_of",
+          "group_id"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^AIVID-IMG-[a-f0-9]{16}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "archive_member": {
+            "type": "string",
+            "minLength": 1
+          },
+          "byte_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mime": {
+            "type": "string"
+          },
+          "extension": {
+            "type": "string"
+          },
+          "analysis_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "duplicate_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "group_id": {
+            "type": "string",
+            "pattern": "^AIVID-GRP-[a-f0-9]{12}$"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group_id",
+          "title",
+          "relation_method",
+          "relation_confidence",
+          "asset_count",
+          "source_archive"
+        ],
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "pattern": "^AIVID-GRP-[a-f0-9]{12}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "relation_method": {
+            "type": "string",
+            "enum": [
+              "normalized_filename_sequence",
+              "singleton_default"
+            ]
+          },
+          "relation_confidence": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "asset_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_archive": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
