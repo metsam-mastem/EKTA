@@ -36,12 +36,18 @@ ECP 2.0 یک لایه هماهنگ‌کننده روش کار است؛ مالک 
 - فعال‌سازی deploy/merge/publish؛
 - تضمین کیفیت ۱۰۰ یا درآمد.
 
-## شکاف‌های پیگیری
+## وضعیت تکمیل شکاف‌ها
 
-| شناسه | کار | وضعیت اولیه |
-|---|---|---|
-| ECP-GAP-01 | اعتبارسنجی schema در CI | NOT RUN |
-| ECP-GAP-02 | تست cold-start برای Skill | NOT RUN |
-| ECP-GAP-03 | crosswalk فیلدهای قرارداد با work-package موجود | NOT RUN |
-| ECP-GAP-04 | بررسی لینک‌دهی از راهنمای onboarding | NOT RUN |
-| ECP-GAP-05 | پایلوت سنجش کیفیت و هزینه تعامل | NOT RUN |
+| شناسه | کار | وضعیت فعلی | شواهد/مسیر |
+|---|---|---|---|
+| ECP-GAP-01 | اعتبارسنجی schema در CI | IMPLEMENTED — awaiting exact-head workflow result | tools/validate_ecp.py و workflow validate.yml |
+| ECP-GAP-02 | تست cold-start برای Skill | IMPLEMENTED — awaiting exact-head workflow result | tests/test_ecp_validation.py |
+| ECP-GAP-03 | crosswalk قرارداد ECP با Agent Task | DOCUMENTED + automated status cross-check | WORK_PACKAGE_INTEGRATION.md و validator |
+| ECP-GAP-04 | اتصال به onboarding | IMPLEMENTED in documentation navigation | HAIC README، Agent Ecosystem README و AGENTS.md |
+| ECP-GAP-05 | پایلوت سنجش کیفیت و هزینه تعامل | BLOCKED — requires real task runs and independent scoring | BENCHMARK_PROTOCOL.md و benchmarks/ecp/scorecard.template.csv |
+
+## محدودیت اجرایی باقی‌مانده
+
+- Runtime adapter برای تبدیل envelope به Agent Task: NOT IMPLEMENTED؛ نیازمند ADR، capability crosswalk، approval enforcement و تست مستقل است.
+- Human-in-the-loop benchmark: NOT RUN؛ داده واقعی، evaluator مستقل و ثبت زمان/هزینه لازم است.
+- Skill auto-discovery/execution: NOT ENABLED؛ فرمت بسته‌بندی و cold-start validation به معنی فعال‌سازی runtime نیست.
