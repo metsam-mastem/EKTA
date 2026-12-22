@@ -1,0 +1,39 @@
+{
+  "event_id": "51090666051-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T18:35:07+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51090666051-1",
+    "workflow_run_id": "51090666051",
+    "ref": "refs/heads/feat/omnimind-v0.2.1-current-main",
+    "commit_sha": "ca33ce645adeb9405703069ed9031525fe99cc7c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "Merge latest main into PR #398; disjoint file replay",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51090666051"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
