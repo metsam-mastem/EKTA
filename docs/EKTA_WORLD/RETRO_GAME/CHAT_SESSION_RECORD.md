@@ -30,7 +30,7 @@ Mandatory product requirements: original intro/logo, press-start, menus, setting
 - Branch: feat/ekta-world-gameplay-engine-v0.2
 - Adds stage-specific layouts and enemy rosters, patrol/hop/hover-chase/two-hit guard behaviors, boss projectiles and a checkpoint ordering fix.
 - Adds Node VM headless smoke coverage for startup, frame scheduling, HUD, LocalStorage save and Continue.
-- The focused retro-game contract workflow passed at the time of this record; repository-wide validation was still running.
+- Exact gameplay candidate head passed all three workflows: focused game CI run 51095647583, repository validation run 51095647783 and repository intelligence run 51095647687.
 - Real browser rendering/playthrough, physical mobile audio/touch and gamepad compatibility remain unverified.
 
 ## Known technical boundaries
@@ -40,7 +40,8 @@ Mandatory product requirements: original intro/logo, press-start, menus, setting
 - The exact 61-colour hardware palette limit is not yet enforced by a runtime validator.
 
 ## Handoff
-1. Inspect PR #407 and exact-head CI.
-2. Merge only after all relevant required checks pass; keep unrelated PRs untouched.
-3. Run browser automation and physical mobile/controller checks before calling the game release-ready.
-4. Continue with collision/physics test coverage, deterministic input replay, sprite atlas tooling and a separate SGDK port.
+1. Fix remaining escaped-newline formatting in the production/design/architecture/atlas documentation.
+2. Re-run exact-head CI after documentation cleanup.
+3. Merge only after all relevant required checks pass; keep unrelated PRs untouched.
+4. Run browser automation and physical mobile/controller checks before calling the game release-ready.
+5. Continue with collision/physics test coverage, deterministic input replay, sprite atlas tooling and a separate SGDK port.
