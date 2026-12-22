@@ -42,7 +42,8 @@ class ThemeEngineTests(unittest.TestCase):
             output = root / "out"
             archive = builder.build(manifest, output)
             self.assertTrue(archive.is_file())
-            self.assertTrue((output / "theme" / f"{builder.safe_stem(self.sample()["theme_name"])}.attheme").is_file())
+            expected_theme_file = builder.safe_stem(self.sample()['theme_name']) + ".attheme"
+        self.assertTrue((output / "theme" / expected_theme_file).is_file())
             self.assertTrue((output / "channel" / "post.md").is_file())
             self.assertTrue((output / "preview" / "index.html").is_file())
             meta = json.loads((output / "package-manifest.json").read_text(encoding="utf-8"))
