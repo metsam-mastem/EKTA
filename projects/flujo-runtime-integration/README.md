@@ -39,7 +39,7 @@ The archive's exact upstream Git commit was not embedded in the ZIP metadata and
 - `tests/test_audit_archive.py` and `tests/test_client.py`: 12 synthetic tests for archive safety, URL restrictions, read-only requests, query encoding and JSON handling.
 - `SOURCE_MANIFEST.json`: source identity, license, archive measurements, latest release pin and provenance limitations.
 - `RELEASE_CATALOG.json` and `VERSION_COMPATIBILITY.md`: historical release index and platform/runtime compatibility.
-- `scripts/acquire-release.mjs`: exact-version, SHA-256-verified artifact downloader; no implicit install or execution.
+- `scripts/acquire-release.mjs`: exact-version or explicitly confirmed all-release artifact downloader with SHA-256 and size verification; no implicit install or execution.
 - `tests/acquire-release.test.mjs`: version parsing and artifact-selection tests.
 - `AUDIT_REPORT.md`: source-grounded assessment and explicit verification boundaries.
 - `ARCHITECTURE.md`: subsystem boundaries and adapter architecture.
@@ -94,6 +94,9 @@ See [version compatibility](VERSION_COMPATIBILITY.md) and [release catalogue](RE
 
 ```bash
 node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version 3.51.3 --platform linux --arch x64 --format appimage
+
+# Optional: acquire every published Linux x64 AppImage version (requires explicit multi-GB confirmation).
+node projects/flujo-runtime-integration/scripts/acquire-release.mjs --all-versions --confirm-multi-gigabyte --platform linux --arch x64 --format appimage
 ```
 
 The downloader is implemented but has not been executed here. Historical installers are fetched on demand; the repository does not mirror every multi-hundred-megabyte binary.
