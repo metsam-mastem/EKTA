@@ -21,7 +21,7 @@ Node.js 26.15.1 fixes CVE-2026-143945 in the 26.x line, but FLUJO's current `eng
 
 ## FLUJO release catalogue
 
-`RELEASE_CATALOG.json` records all 53 releases returned by the upstream GitHub Releases API on the assessment date. It is an index, not a mirror of every binary. The exact-version downloader fetches release metadata at execution time and refuses an artifact without a SHA-256 digest.
+`RELEASE_CATALOG.json` records all 53 releases returned by the upstream GitHub Releases API on the assessment date. It is an index, not a mirror of every binary. The exact-version downloader fetches release metadata at execution time and refuses an artifact without a SHA-256 digest. The guarded `--all-versions` mode plans the total size first, then downloads each available release sequentially into a version-isolated directory; it skips releases that do not publish the selected platform artifact.
 
 The supplied ZIP already reports package version 3.51.3, which matches the latest release version. However, the ZIP itself is not proven to have been built from the v3.51.3 tag commit. Its archive SHA-256 and ordered content digest remain the identity of that upload; do not relabel it as a tag archive.
 
@@ -46,6 +46,10 @@ node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version la
 node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version 3.51.2 --platform linux --arch x64 --format appimage
 node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version 3.51.3 --platform win32 --arch x64 --format exe
 node projects/flujo-runtime-integration/scripts/acquire-release.mjs --version 3.51.3 --platform darwin --arch arm64 --format dmg
+
+# Download every published release artifact available for one selected platform.
+# The explicit confirmation flag is mandatory because the total may be many gigabytes.
+node projects/flujo-runtime-integration/scripts/acquire-release.mjs --all-versions --confirm-multi-gigabyte --platform linux --arch x64 --format appimage
 ```
 
 For source/runtime installs, prefer the versioned npm package and lockfile rather than a desktop installer:
