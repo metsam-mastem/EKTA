@@ -48,6 +48,7 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 ## Media & Motion Foundry
 
 برای تولید آفلاین تصویر، صدا، انیمیشن، موشن‌گرافیک و ویدئو، راه‌اندازی موتورهای محلی و مسیر یکپارچه‌سازی ابزارهای خلاقه به [EKTA Media & Motion Foundry](docs/MEDIA_MOTION_FOUNDRY/README.md) مراجعه کنید.
+برای اطلس موتورهای بازی‌سازی، کاتالوگ ابزارها، محیط راه‌انداز بازی، کشف امن موتورهای نصب‌شده و معماری ساخت/اجرا/آزمایش بازی نیز [EKTA GameFoundry](docs/GAMEFOUNDRY/README.md) را ببینید.
 
 ## AI Systems Engineering Atlas\n\nبرای معماری کلان سامانه‌های هوش مصنوعی—از رابط و API تا context، inference، agent، ابزارها، حافظه، امنیت، ارزیابی و عملیات—به [AI Systems Engineering Atlas](docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md) مراجعه کنید. این اطلس لایهٔ مرجع است و رجیستری‌های موجود EKTA را جایگزین نمی‌کند.\n\n## RAG Engineering Atlas
 
