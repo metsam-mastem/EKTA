@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101820"><title>EKTA Canvas Starter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf4f5;font:14px system-ui;display:grid;min-height:100vh;place-items:center;padding:18px}.shell{width:min(920px,100%)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}h1{font-size:20px;margin:0}p{color:#a7bac2;margin:4px 0}canvas{display:block;width:100%;aspect-ratio:16/9;background:#152733;border:1px solid #42606d;border-radius:12px;touch-action:none}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}button{background:#75d8c6;color:#10221f;border:0;border-radius:8px;padding:9px 14px;font-weight:700}kbd{border:1px solid #4a6570;border-radius:5px;padding:2px 6px;color:#cfe4e8}.muted{font-size:12px;color:#9eb2bb}a{color:#75d8c6}
+</style></head><body><main class="shell"><header><div><h1>EKTA Canvas Starter</h1><p>Offline browser-native game template · no CDN · no dependencies</p></div><strong id="score">Score: 0</strong></header>
+<canvas id="game" width="960" height="540" aria-label="Move the ship and collect glowing orbs"></canvas>
+<div class="bar"><button id="start">Start / Restart</button><button id="pause">Pause</button><span class="muted">Move with <kbd>WASD</kbd> / <kbd>← ↑ ↓ →</kbd> or drag/touch the ship. Collect orbs and avoid red hazards.</span></div>
+<p class="muted" id="status" role="status">Ready. Start a run. This sample demonstrates the EKTA browser runtime contract.</p>
+<p class="muted"><a href="../../index.html">← Back to GameFoundry</a></p></main>
+<script>
+(()=>{"use strict";
+const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d"),scoreEl=document.querySelector("#score"),statusEl=document.querySelector("#status");
+const W=canvas.width,H=canvas.height,keys=new Set();let player={x:100,y:270,r:15},orb={x:600,y:250,r:10},hazards=[],score=0,running=false,paused=false,last=0,raf=0;
+function reset(){player={x:100,y:270,r:15};orb={x:600,y:250,r:10};hazards=[{x:430,y:150,r:19,vx:150,vy:110},{x:720,y:390,r:23,vx:-120,vy:135}];score=0;running=true;paused=false;scoreEl.textContent="Score: 0";statusEl.textContent="Collect the cyan orbs. Avoid the red hazards.";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function placeOrb(){orb.x=35+Math.random()*(W-70);orb.y=35+Math.random()*(H-70)}
+function draw(){ctx.clearRect(0,0,W,H);ctx.strokeStyle="#294553";ctx.lineWidth=1;for(let x=0;x<W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ctx.fillStyle="#75d8c6";ctx.shadowColor="#75d8c6";ctx.shadowBlur=22;ctx.beginPath();ctx.arc(orb.x,orb.y,orb.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+for(const h of hazards){ctx.fillStyle="#e76b65";ctx.beginPath();ctx.arc(h.x,h.y,h.r,0,Math.PI*2);ctx.fill()}
+ctx.fillStyle="#e8f4f4";ctx.beginPath();ctx.moveTo(player.x+player.r,player.y);ctx.lineTo(player.x-player.r,player.y-player.r*.8);ctx.lineTo(player.x-player.r*.55,player.y);ctx.lineTo(player.x-player.r,player.y+player.r*.8);ctx.closePath();ctx.fill()}
+function loop(now){if(!running)return;const dt=Math.min((now-last)/1000,.04);last=now;if(!paused){let dx=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0),dy=(keys.has("ArrowDown")||keys.has("s")?1:0)-(keys.has("ArrowUp")||keys.has("w")?1:0),len=Math.hypot(dx,dy)||1;player.x=Math.max(player.r,Math.min(W-player.r,player.x+dx/len*250*dt));player.y=Math.max(player.r,Math.min(H-player.r,player.y+dy/len*250*dt));for(const h of hazards){h.x+=h.vx*dt;h.y+=h.vy*dt;if(h.x<h.r||h.x>W-h.r)h.vx*=-1;if(h.y<h.r||h.y>H-h.r)h.vy*=-1;if(Math.hypot(player.x-h.x,player.y-h.y)<player.r+h.r){running=false;statusEl.textContent="Collision. Press Start / Restart to play again.";}}if(Math.hypot(player.x-orb.x,player.y-orb.y)<player.r+orb.r){score++;scoreEl.textContent="Score: "+score;placeOrb()}}draw();if(running)raf=requestAnimationFrame(loop)}
+document.querySelector("#start").addEventListener("click",reset);document.querySelector("#pause").addEventListener("click",()=>{if(!running)return;paused=!paused;statusEl.textContent=paused?"Paused. Press Pause to resume.":"Resumed.";last=performance.now()});
+addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k)});addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));canvas.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch"){const r=canvas.getBoundingClientRect();player.x=(e.clientX-r.left)/r.width*W;player.y=(e.clientY-r.top)/r.height*H}});draw();
+})();
+</script></body></html>
