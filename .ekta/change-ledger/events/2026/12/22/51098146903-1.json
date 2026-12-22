@@ -1,0 +1,39 @@
+{
+  "event_id": "51098146903-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T19:07:40+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51098146903-1",
+    "workflow_run_id": "51098146903",
+    "ref": "refs/heads/feature/gamefoundry-foundation",
+    "commit_sha": "310927a15a7e1781305d1d5b17615d8067667f95",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(gamefoundry): add INDEX.md",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51098146903"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
