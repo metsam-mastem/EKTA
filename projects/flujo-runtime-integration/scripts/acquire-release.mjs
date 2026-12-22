@@ -34,9 +34,11 @@ export function selectAsset(release, { platform, arch, format }) {
 }
 
 export function parseArgs(argv) {
-  const options = { version: 'latest', platform: process.platform, arch: process.arch, format: undefined, out: 'cache/flujo/releases' };
+  const options = { version: 'latest', platform: process.platform, arch: process.arch, format: undefined, out: 'cache/flujo/releases', allVersions: false, confirmMultiGigabyte: false };
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
+    if (key === '--all-versions') { options.allVersions = true; continue; }
+    if (key === '--confirm-multi-gigabyte') { options.confirmMultiGigabyte = true; continue; }
     if (!key.startsWith('--')) throw new Error(`unexpected argument: ${key}`);
     const value = argv[++i];
     if (!value || value.startsWith('--')) throw new Error(`missing value for ${key}`);
@@ -55,14 +57,19 @@ function assertSupportedNode() {
   if (!supported) throw new Error(`FLUJO acquisition requires Node 22.23.4+ or 24.22.1+; current runtime is ${process.versions.node}`);
 }
 
-async function getRelease(version) {
+async function listReleases() {
   const response = await fetch(RELEASES_API, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'EKTA-FLUJO-release-acquirer' } });
   if (!response.ok) throw new Error(`GitHub Releases API returned HTTP ${response.status}`);
   const releases = await response.json();
   if (!Array.isArray(releases)) throw new Error('GitHub Releases API response was not a release array');
-  if (version === 'latest') return releases.find(item => !item.draft && !item.prerelease);
+  return releases.filter(item => !item.draft && !item.prerelease);
+}
+
+async function getRelease(version) {
+  const releases = await listReleases();
+  if (version === 'latest') return releases[0];
   const tag = normalizeVersion(version);
-  return releases.find(item => item.tag_name === tag && !item.draft && !item.prerelease);
+  return releases.find(item => item.tag_name === tag);
 }
 
 async function downloadVerified(asset, destination, tag) {
@@ -106,9 +113,44 @@ async function downloadVerified(asset, destination, tag) {
   }
 }
 
+async function downloadOne(release, asset, options) {
+  const outputDir = path.resolve(options.out, release.tag_name, `${options.platform}-${options.arch}`);
+  await mkdir(outputDir, { recursive: true });
+  const destination = path.join(outputDir, asset.name);
+  for (const candidate of [destination, `${destination}.verified.json`]) {
+    try {
+      await access(candidate);
+      throw new Error(`refusing to overwrite existing artifact or receipt: ${candidate}; choose a new --out directory`);
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+  }
+  const digest = await downloadVerified(asset, destination, release.tag_name);
+  return { status: 'PASS', version: release.tag_name, asset: asset.name, destination, size: asset.size, sha256: digest };
+}
+
 async function main() {
   assertSupportedNode();
   const options = parseArgs(process.argv.slice(2));
+  if (options.allVersions) {
+    if (!options.confirmMultiGigabyte) throw new Error('--all-versions requires --confirm-multi-gigabyte; this may download many gigabytes');
+    const releases = await listReleases();
+    const plan = releases.map(release => {
+      try { return { release, asset: selectAsset(release, options) }; }
+      catch (error) { return { release, unavailable: error.message }; }
+    });
+    const ready = plan.filter(item => item.asset);
+    const totalBytes = ready.reduce((sum, item) => sum + (Number(item.asset.size) || 0), 0);
+    process.stdout.write(JSON.stringify({ status: 'PLAN', platform: options.platform, arch: options.arch, format: options.format, releases: releases.length, available_artifacts: ready.length, unavailable: plan.length - ready.length, estimated_bytes: totalBytes, estimated_gib: Number((totalBytes / (1024 ** 3)).toFixed(2)) }, null, 2) + '\\n');
+    const results = [];
+    for (const item of ready) {
+      try { results.push(await downloadOne(item.release, item.asset, options)); }
+      catch (error) { results.push({ status: 'BLOCKED', version: item.release.tag_name, asset: item.asset.name, error: error.message }); }
+    }
+    process.stdout.write(JSON.stringify({ status: results.every(item => item.status === 'PASS') ? 'PASS' : 'PARTIAL', results }, null, 2) + '\\n');
+    if (results.some(item => item.status !== 'PASS')) process.exitCode = 2;
+    return;
+  }
   const release = await getRelease(options.version);
   if (!release) throw new Error(`release not found: ${options.version}`);
   const asset = selectAsset(release, options);
