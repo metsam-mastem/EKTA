@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project_id": "EKTA-PROJ-FLUJO-RUNTIME",
   "source": {
     "name": "FLUJO",
@@ -17,7 +17,17 @@
     "uncompressed_bytes": 209688512,
     "ordered_content_digest": "8eb2d89546aef1d5e6e434b9e8dfa41548000c5fed2ec768fef7c8f1fa899d40",
     "upstream_head_observed": "32d197ca3efb1c0589344ad91146e0363d97e7ac",
-    "upstream_head_is_archive_revision": false
+    "upstream_head_is_archive_revision": false,
+    "latest_release": {
+      "tag": "v3.51.3",
+      "version": "3.51.3",
+      "published_at": "2026-12-22T16:23:19Z",
+      "tag_commit": "a6c057dd3beb56169df1c88d88d5576fa9aab1d1",
+      "tag_commit_verified": true,
+      "package_lock_blob_sha": "d90439122250c4bf3eaf5baf93225be929ebe389",
+      "package_json_blob_sha": "597b9c8f9c7bf1e9148b01edbb1cfccc5392d05a",
+      "release_url": "https://github.com/mario-andreschak/FLUJO/releases/tag/v3.51.3"
+    }
   },
   "acquisition": {
     "policy": "external-pinned-source",
@@ -37,6 +47,22 @@
     "duplicate_entries": "PASS",
     "symlink_entries": "PASS",
     "runtime_validation": "NOT_RUN",
-    "independent_security_review": "NOT_RUN"
+    "independent_security_review": "NOT_RUN",
+    "release_downloader": "IMPLEMENTED_NOT_EXECUTED"
+  },
+  "runtime_compatibility": {
+    "node_engine": "^22.23.4 || ^24.22.1",
+    "preferred_node": "24.24.0",
+    "secondary_node": "22.24.0",
+    "node_26_latest_observed": "26.15.1",
+    "node_26_compatible": false,
+    "note": "Node 26 is outside the upstream engines field; do not force it into this release."
+  },
+  "release_catalog": {
+    "path": "RELEASE_CATALOG.json",
+    "releases_indexed": 53,
+    "snapshot_date": "2026-12-23",
+    "downloader": "scripts/acquire-release.mjs",
+    "verification": "GitHub asset digest sha256 must match downloaded bytes before final rename"
   }
 }
