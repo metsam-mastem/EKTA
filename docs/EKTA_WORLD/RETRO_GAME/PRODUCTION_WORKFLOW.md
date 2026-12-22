@@ -1,5 +1,5 @@
 # Production Workflow and Role Prompt
-**ID:** EKTA-WORLD-RETRO-WORKFLOW-0001
+**ID:** EKTA-WORLD-RETRO-WORKFLOW-0001 · **Revision:** 0.2
 
 ## Studio roles
 The virtual studio combines creative director, game designer, level designer, gameplay engineer, pixel artist, animator, motion designer, chip-tune composer, sound designer, UI designer, QA engineer and release manager. One contributor may cover several roles, but each output still requires a named review gate.
@@ -10,7 +10,7 @@ The virtual studio combines creative director, game designer, level designer, ga
 3. **Vertical slice:** implement one complete stage, player controls, collision, one enemy, pickup, HUD and sound feedback.
 4. **Content production:** add remaining stages, enemy variants, boss, level pacing and original visual/audio motifs.
 5. **UX and packaging:** title, pause, settings, help, touch, keyboard/gamepad, save, game over and ending.
-6. **Verification:** syntax, static contract, offline dependency scan, browser smoke, mobile viewport, audio gesture, input, full playthrough and save/restore.
+6. **Verification:** syntax, static contract, headless runtime smoke, offline dependency scan, browser smoke, mobile viewport, audio gesture, input, full playthrough and save/restore.
 7. **Release:** version, changelog, source hashes, license/provenance record, known limitations and rollback instructions.
 8. **Maintenance:** triage defects, reproduce, patch, retest and preserve evidence.
 
@@ -30,5 +30,5 @@ The virtual studio combines creative director, game designer, level designer, ga
 - **UI/accessibility:** test touch target size, keyboard access, focus, contrast, status communication and reduced motion.
 - **QA:** use a reproducible test matrix, exact build hash, browser/device matrix and severity-ranked defect log.
 
-## Required delivery package
+## v0.2 production record\n- Stage-specific platform and enemy layouts implemented.\n- Enemy behaviors: patrol, hop, hover/chase, two-hit guard, stun/recoil.\n- Null Architect: health bar, patrol, aimed projectile pattern and final exit lock.\n- Stage transition checkpoint ordering corrected to save the newly unlocked stage.\n- Node VM headless smoke test exercises startup, frame scheduling, HUD, LocalStorage checkpoint and continue flow.\n- Real browser and physical-device tests remain separate release gates.\n\n## Required delivery package
 Playable source, GDD, architecture, workflow/prompt, encyclopedia, validation scripts, CI workflow, change record, release notes and evidence report.
