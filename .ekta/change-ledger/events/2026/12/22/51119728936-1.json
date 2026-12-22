@@ -1,0 +1,39 @@
+{
+  "event_id": "51119728936-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T20:42:40+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51119728936-1",
+    "workflow_run_id": "51119728936",
+    "ref": "refs/heads/feat/web-template-gallery-takrazm-v0.1.0",
+    "commit_sha": "4c0d36a3e1b7f663754f1fbeca61f9fdf2890627",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "test(web-gallery): verify evidence-backed nested category counts",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51119728936"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
