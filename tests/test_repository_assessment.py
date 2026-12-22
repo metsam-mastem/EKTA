@@ -1,6 +1,9 @@
 import datetime as dt
 import unittest
-from tools.repository_harvester.assess import assess, ecosystem_score, footprint_score, license_score, maintenance_score
+from tools.repository_harvester.assess import assess, ecosystem_score, footprint_score, license_score, maintenance_score, request_json
+from io import BytesIO
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 class RepositoryAssessmentTests(unittest.TestCase):
     def setUp(self):
@@ -40,6 +43,25 @@ class RepositoryAssessmentTests(unittest.TestCase):
         self.assertEqual(result["assessment_status"], "FETCH_FAILED")
         self.assertNotIn("triage_score", result)
         self.assertEqual(result["license_review"], "UNKNOWN")
+
+    def test_request_json_retries_transient_503(self):
+        error = HTTPError("https://api.github.com/repos/acme/example", 503, "Service Unavailable", {"Retry-After": "0"}, None)
+        response = BytesIO(b'{"ok": true}')
+        with patch("tools.repository_harvester.assess.urllib.request.urlopen", side_effect=[error, response]) as urlopen, \
+             patch("tools.repository_harvester.assess.time.sleep") as sleep:
+            result = request_json("https://api.github.com/repos/acme/example", None)
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once()
+
+    def test_request_json_does_not_retry_not_found(self):
+        error = HTTPError("https://api.github.com/repos/acme/example", 404, "Not Found", {}, None)
+        with patch("tools.repository_harvester.assess.urllib.request.urlopen", side_effect=error) as urlopen, \
+             patch("tools.repository_harvester.assess.time.sleep") as sleep:
+            with self.assertRaises(HTTPError):
+                request_json("https://api.github.com/repos/acme/example", None)
+        self.assertEqual(urlopen.call_count, 1)
+        sleep.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
