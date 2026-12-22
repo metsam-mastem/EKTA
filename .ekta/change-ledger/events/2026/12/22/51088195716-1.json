@@ -1,0 +1,39 @@
+{
+  "event_id": "51088195716-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T18:24:10+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51088195716-1",
+    "workflow_run_id": "51088195716",
+    "ref": "refs/heads/main",
+    "commit_sha": "2e91a448f71e17e98d6cf99416e599c466a6c413",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(ttcpe): add Telegram theme and channel package engine\n\n* feat(ttcpe): add Telegram theme and channel package engine\n\n* test(telegram-theme): derive artifact filename from manifest\n\n* docs(telegram-theme): declare atlas identifier in canonical format\n\n* fix(telegram-theme): make test syntax compatible with Python 3.11\n\n* fix(telegram-theme): correct test block indentation\n\n* fix(telegram-theme): normalize test indentation",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51088195716"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
