@@ -698,6 +698,6 @@ The GitHub-wide repository governance, inventory, backup/archive gates, Manifest
 The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md) provides a cross-domain method for system definition, architecture selection, lifecycle engineering, system composition, verification, validation and evidence-based application design. It reuses EKTA taxonomy and specialist atlases; it does not duplicate their canonical technical records. Its initial documentation baseline is registered as EKTA-ATL-000011. Runtime implementation and validation remain staged.
 
 
-## EKTA Poetic Engineering — Cross-Domain Meaning Engine
+## EMEW — Android Engineering Workstation
 
-The [Poetic Engineering Atlas](docs/POETIC_ENGINEERING/README.md) defines a creator-aware, evidence-first bridge between engineering concepts and literary/artistic works. It reuses canonical EKTA concepts, source identities and evidence; it does not create a duplicate corpus or global ontology. Registered as EKTA-ATL-000012.
+برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
