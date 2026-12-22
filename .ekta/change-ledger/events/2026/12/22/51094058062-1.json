@@ -1,0 +1,39 @@
+{
+  "event_id": "51094058062-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T18:49:57+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51094058062-1",
+    "workflow_run_id": "51094058062",
+    "ref": "refs/heads/fix/repository-assessment-transient-retries",
+    "commit_sha": "23f703ea25db958362a386ec26d3599ec8b035ef",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(assessment): retry transient GitHub API and network errors",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51094058062"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
