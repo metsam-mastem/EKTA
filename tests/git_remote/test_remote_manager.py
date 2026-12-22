@@ -76,10 +76,19 @@ class GitRemoteManagerTests(unittest.TestCase):
         self.assertIn("owner/new.git", [item["url"] for item in MODULE.list_remotes(self.repo)])
 
     def test_rejects_invalid_remote_names(self):
-        with self.assertRaises(MODULE.RemoteError):
-            MODULE.configure_remote(
-                self.repo, "bad/name", "git@github.com:owner/repo.git", apply=True
-            )
+        for name in ("bad/name", "-option", ""):
+            with self.subTest(name=name), self.assertRaises(MODULE.RemoteError):
+                MODULE.configure_remote(
+                    self.repo, name, "git@github.com:owner/repo.git", apply=True
+                )
+
+    def test_fetch_and_push_require_an_existing_remote(self):
+        with self.assertRaisesRegex(MODULE.RemoteError, "Remote does not exist"):
+            MODULE.require_remote(self.repo, "origin")
+        MODULE.configure_remote(
+            self.repo, "origin", "git@github.com:owner/repo.git", apply=True
+        )
+        MODULE.require_remote(self.repo, "origin")
 
 
 if __name__ == "__main__":
