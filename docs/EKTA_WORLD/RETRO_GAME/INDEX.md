@@ -12,9 +12,9 @@
 | [Chat Session Record](CHAT_SESSION_RECORD.md) | User brief, decisions and handoff |
 
 ## Delivery state
-- Browser source: committed in this feature branch.
-- Documentation pack: committed in this feature branch.
-- Static contract tests and CI workflow: committed in this feature branch.
+- Browser source: merged into main through PR #405.
+- Documentation pack: merged into main through PR #405.
+- Static contract tests and CI workflow: merged; exact-head contract workflow PASS.
 - Browser/device tests: NOT RUN.
 - Gamepad API: first-controller support implemented; physical controller compatibility NOT RUN.
 - Stage checkpoint save/continue is implemented; browser persistence QA NOT RUN.
