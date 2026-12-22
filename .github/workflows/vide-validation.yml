@@ -5,6 +5,8 @@ on:
     paths:
       - "systems/VIDE/**"
       - ".github/workflows/vide-validation.yml"
+      - "orchestration/plugins.yml"
+      - "orchestration/processing-engines.yml"
   push:
     branches: [main]
     paths:
