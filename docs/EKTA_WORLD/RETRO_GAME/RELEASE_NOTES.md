@@ -3,6 +3,9 @@
 ## 0.3.0 — Physics and Runtime Hardening
 **Status:** Candidate; current-head CI pending.
 
+### Added
+- Procedural EKO walk-cycle pose changes driven by movement and fixed simulation frames.
+
 ### Fixed and hardened
 - Replaced landing-only collision handling with axis-separated horizontal and vertical platform resolution.
 - Added side blocking, platform underside collision, landing from above and world-edge velocity clamps.
