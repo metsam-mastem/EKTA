@@ -2,7 +2,7 @@
   "registry_id": "EKTA-ARTIFACT-FORMAT-REGISTRY",
   "system_id": "EKTA-AEDS",
   "version": "0.1.0",
-  "maturity": "DOCUMENTED_CATALOG",
+  "maturity": "PARTIAL_IMPLEMENTATION_UNVALIDATED",
   "authority": "AEDS format taxonomy; delivery lifecycle and manifests remain owned by EKTA Delivery Control Plane",
   "artifact_classes": [
     "SOURCE",
@@ -208,15 +208,24 @@
   "adapters": [
     {
       "id": "aeds.manifest.sha256",
-      "status": "IMPLEMENTED_PARENT_BRANCH",
+      "status": "IMPLEMENTED_UNVALIDATED",
       "owner": "EKTA Delivery Control Plane",
-      "evidence": "tools/delivery/ekta_delivery.py"
+      "evidence": [
+        "tools/delivery/ekta_delivery.py",
+        "schemas/delivery-manifest.schema.json",
+        "tests/test_ekta_delivery.py"
+      ]
     },
     {
       "id": "aeds.archive.multi-engine",
-      "status": "DEPENDENCY_REVIEW_REQUIRED",
-      "owner": "HyperCompress",
-      "evidence": "PR #375"
+      "status": "INTEGRATED_UNVALIDATED",
+      "owner": "AEDS / HyperCompress",
+      "evidence": [
+        "tools/ekta_aeds.py",
+        "tools/ekta_hypercompress.py",
+        "tests/test_aeds.py",
+        "PR #375"
+      ]
     },
     {
       "id": "aeds.html.singleton",
@@ -252,6 +261,16 @@
       "id": "aeds.durable.publication",
       "status": "NOT_IMPLEMENTED",
       "owner": "Delivery Control Plane"
+    },
+    {
+      "id": "aeds.source.bundle",
+      "status": "IMPLEMENTED_UNVALIDATED",
+      "owner": "AEDS",
+      "evidence": [
+        "tools/ekta_aeds.py",
+        "tests/test_aeds.py",
+        "docs/ARTIFACT_ATLAS/05-RUNTIME-IMPLEMENTATION.md"
+      ]
     }
   ],
   "rules": {
