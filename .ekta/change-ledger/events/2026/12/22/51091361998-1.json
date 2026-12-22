@@ -1,0 +1,39 @@
+{
+  "event_id": "51091361998-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-22T18:38:10+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51091361998-1",
+    "workflow_run_id": "51091361998",
+    "ref": "refs/heads/main",
+    "commit_sha": "9a8be8cd6e970bdb2d9c84d80fa35865b4c7339c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "fix(ttcpe): make package archives byte-reproducible\n\n* test(ttcpe): reproduce deterministic archive requirements\n\n* fix(ttcpe): make package archives reproducible\n\n* docs(ttcpe): specify reproducible archive metadata\n\n* docs(ttcpe): correct deterministic package status\n\n* chore(audit): record push event 51089267895-1\n\n* chore(audit): record push event 51089329726-1\n\n---------\n\nCo-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51091361998"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
