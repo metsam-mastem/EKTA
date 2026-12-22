@@ -64,7 +64,7 @@ docker compose -f systems/VIDE/deployment/crawl4ai-compose.yml up -d
 Run the Crawlee worker:
 
 ```bash
-python systems/VIDE/runtime/crawlee_worker.py https://example.com --max-pages 20 --max-depth 1
+python systems/VIDE/runtime/crawlee_worker.py https://example.com --mode http --max-pages 20 --max-depth 1\n# Use a browser only for JavaScript-rendered pages:\npython systems/VIDE/runtime/crawlee_worker.py https://example.com --mode browser --max-pages 20 --max-depth 1
 ```
 
 ## Source access
