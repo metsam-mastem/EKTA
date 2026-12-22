@@ -37,5 +37,5 @@ package-dir = {"" = "runtime"}
 packages = ["ekta_runtime"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "systems/VIDE/tests"]
 pythonpath = ["runtime", "tools"]
