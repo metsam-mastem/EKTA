@@ -19,6 +19,7 @@ const context = {
 };
 const callbacks = [];
 const store = new Map();
+const gamepads = [];
 class AudioContextStub {
   constructor(){ this.currentTime=0; this.state="running"; this.destination={}; }
   resume(){ this.state="running"; }
@@ -37,7 +38,7 @@ const sandbox = {
     AudioContext: AudioContextStub,
     addEventListener(type, fn){ (listeners[type] ||= []).push(fn); }
   },
-  navigator: { getGamepads(){ return []; } },
+  navigator: { getGamepads(){ return gamepads; } },
   localStorage: {
     getItem(k){ return store.has(k) ? store.get(k) : null; },
     setItem(k,v){ store.set(k,String(v)); }
@@ -131,6 +132,21 @@ assert.equal(p.coyote,0);
 assert.equal(p.buffer,0);
 assert.equal(p.hp,2);
 hooks.loadLevel(0);
+// Standard gamepad Start starts from title and resumes from pause on edge.
+gamepads[0]={axes:[0],buttons:Array.from({length:16},()=>({pressed:false}))};
+gamepads[0].buttons[9].pressed=true;
+hooks.pollGamepad();
+assert.equal(hooks.getMode(),"play");
+gamepads[0].buttons[9].pressed=false;
+hooks.pollGamepad();
+hooks.setMode("pause");
+gamepads[0].buttons[9].pressed=true;
+hooks.pollGamepad();
+assert.equal(hooks.getMode(),"play");
+assert.equal(element("pause").classList.contains("hidden"),false);
+gamepads[0].buttons[9].pressed=false;
+hooks.pollGamepad();
+hooks.setMode("title");
 element("start").onclick();
 let t=0;
 for(let i=0;i<180;i++){
