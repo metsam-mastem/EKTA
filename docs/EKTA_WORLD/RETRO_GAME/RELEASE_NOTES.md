@@ -1,28 +1,31 @@
 # EKTA WORLD: The Lost Core — Release Notes
 
+## 0.3.0 — Physics and Runtime Hardening
+**Status:** Candidate; current-head CI pending.
+
+### Fixed and hardened
+- Replaced landing-only collision handling with axis-separated horizontal and vertical platform resolution.
+- Added side blocking, platform underside collision, landing from above and world-edge velocity clamps.
+- Replaced approximate enemy/boss/projectile contact checks with AABB hitboxes.
+- Reset movement, jump-buffer, coyote, attack and invulnerability timers when loading a stage.
+- Bounded drone/wraith chase movement to each enemy's patrol interval.
+- Cleared remaining boss projectiles when the boss is defeated.
+- Guarded optional Gamepad axes/buttons and clear held/buffered input when the window loses focus.
+- Validate LocalStorage checkpoint version and shape; clamp score/health and reject invalid stage/save records.
+
+### Tests added
+- Headless tests for landing, underside, side and world-boundary collision.
+- Coyote-time acceptance/rejection checks.
+- Valid, corrupt and unsupported checkpoint checks.
+- Stage transition transient-state reset check.
+- Test-only hooks are gated by window.__EKTA_TEST__.
+
+### Verification boundaries
+All tests added in this candidate must be rerun against the final candidate SHA. Headless VM checks do not replace browser rendering, full playthrough, physical mobile/audio or controller QA.
+
 ## 0.2.0 — Gameplay Engineering
-**Status:** Candidate; exact-head CI passed; awaiting documentation cleanup commit verification and merge.
-
-### Added
-- Three stage-specific platform layouts and enemy rosters.
-- Scout patrol, hopper bobbing, bounded drone/wraith hover-chase and two-hit guard behavior.
-- Enemy stun/recoil feedback.
-- Null Architect health increase, health/attack indicators and aimed projectile attacks.
-- Headless Node VM runtime smoke harness covering boot, frame loop, HUD, save and Continue.
-- Expanded automated contract checks and engineering documentation.
-
-### Fixed
-- Flying enemy movement is bounded around a stable base height rather than accumulating vertical drift.
-- Stage-gate checkpoint is written after the next stage is loaded, so Continue resumes the newly unlocked stage.
-
-### Verification
-- Retro-game focused workflow passed on exact gameplay candidate head: run 51095647583.
-- Repository-wide validation passed on exact gameplay candidate head: run 51095647783.
-- Repository intelligence assessment passed: run 51095647687.
-- Headless smoke is not a real browser rendering or full playthrough.
-- Physical mobile, audio and controller tests remain unrun.
-
-### Compatibility
-- Same standalone offline HTML file and /retro-game/ EKTA runtime route.
-- No external runtime assets or CDN.
-- Not a native Sega Mega Drive/Genesis ROM.
+- Stage-specific layouts and enemy rosters; scout, hopper, drone/wraith and guard behavior.
+- Null Architect health bar, aimed projectiles and final-exit lock.
+- Stage-gate checkpoint ordering fix.
+- Initial headless boot/frame/HUD/save/continue smoke test.
+- Focused and repository-wide CI passed on the earlier v0.2 candidate head; those results do not certify v0.3.
