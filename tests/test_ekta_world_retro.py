@@ -29,7 +29,7 @@ class RetroGameContractTests(unittest.TestCase):
             self.assertIn(token, self.script)
 
     def test_controls_and_game_states(self):
-        for token in ("ArrowLeft", "ArrowRight", "KeyX", "KeyZ", "KeyP", "PRESS START", "PAUSED", "GAME OVER", "CONTINUE SAVED RUN", "HOW TO PLAY", "getGamepads"):
+        for token in ("ArrowLeft", "ArrowRight", "KeyX", "KeyZ", "KeyP", "PRESS START", "PAUSED", "GAME OVER", "CONTINUE SAVED RUN", "HOW TO PLAY", "getGamepads", 'data-key="KeyP"'):
             self.assertIn(token, self.html)
 
     def test_stage_specific_combat_and_boss_projectiles(self):
