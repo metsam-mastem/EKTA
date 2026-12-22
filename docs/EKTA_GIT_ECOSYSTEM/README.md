@@ -27,6 +27,7 @@
 - [مشخصات داشبورد](DASHBOARD_SPEC.md)
 - [راهنمای عملیات](OPERATIONS_RUNBOOK.md)
 - [کنترل چرخه عمر Repository](REPOSITORY_CONTROL.md) — CLI محلی و Bridge فقط‌خواندنی برای فهرست و بازرسی مخازن؛ ایجاد و حذف مشروط از CLI
+- [Git Remote Connectivity](../GIT_REMOTE_CONNECTIVITY.md) — مدیریت Remoteهای SSH/HTTPS، احراز هویت واگذارشده به Git، عملیات Fetch/Push با تأیید صریح و راه‌اندازی Termux
 - [ثبت پیوستگی این جلسه](CHAT_SESSION_ARCHIVE_2026-12-19.md)
 
 ## واقعیت فعلی
