@@ -3,9 +3,13 @@ on:
   pull_request:
     paths:
       - "data/software-catalog.json"
+      - "data/software-reengineering-catalog.json"
       - "schemas/software-record.schema.json"
+      - "schemas/software-reengineering-record.schema.json"
       - "tools/validate_software_atlas.py"
+      - "tools/validate_software_reengineering.py"
       - "tests/test_software_atlas.py"
+      - "tests/test_software_reengineering.py"
       - "docs/SOFTWARE_INTELLIGENCE_ATLAS/**"
       - ".github/workflows/software-atlas.yml"
   push:
@@ -27,5 +31,9 @@ jobs:
           python-version: "3.12"
       - name: Validate catalog
         run: python tools/validate_software_atlas.py
+      - name: Validate reengineering catalog
+        run: python tools/validate_software_reengineering.py
       - name: Run focused tests
-        run: python -m unittest discover -s tests -p "test_software_atlas.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_software_atlas.py" -v
+          python -m unittest discover -s tests -p "test_software_reengineering.py" -v
