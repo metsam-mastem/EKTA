@@ -25,6 +25,18 @@ class AIVIDError(ValueError):
     """Raised when an input archive violates AIVID intake constraints."""
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _natural_sort_key(value: str) -> str:
+    return re.sub(r"\d+", lambda match: match.group().zfill(12), value.casefold())
+
+
 def _normalized_sequence_stem(path: str) -> str:
     stem = PurePosixPath(path).stem.lower()
     stem = re.sub(r"[\s._-]+", " ", stem).strip()
@@ -146,7 +158,7 @@ def ingest_zip(
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise AIVIDError("Output directory must be empty; existing data is preserved.")
-    archive_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+    archive_hash = _file_sha256(source)
     assets: list[dict[str, Any]] = []
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     total_size = 0
@@ -171,7 +183,8 @@ def ingest_zip(
                     if mime is None:
                         continue
                     digest = hashlib.sha256()
-                    size = 0
+                    digest.update(header)
+                    size = len(header)
                     while True:
                         chunk = stream.read(1024 * 1024)
                         if not chunk:
@@ -182,7 +195,7 @@ def ingest_zip(
                         raise AIVIDError(f"Size mismatch while reading: {member}")
                 sha = digest.hexdigest()
                 asset = {
-                    "asset_id": f"AIVID-IMG-{sha[:16]}",
+                    "asset_id": f"AIVID-IMG-{sha[:16]}-{hashlib.sha256(member.encode('utf-8')).hexdigest()[:8]}",
                     "sha256": sha,
                     "archive_member": member,
                     "byte_size": size,
@@ -202,6 +215,7 @@ def ingest_zip(
 
     groups: list[dict[str, Any]] = []
     for key, items in sorted(grouped.items()):
+        items.sort(key=lambda item: _natural_sort_key(item["archive_member"]))
         group_id = "AIVID-GRP-" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
         group = {
             "group_id": group_id,
