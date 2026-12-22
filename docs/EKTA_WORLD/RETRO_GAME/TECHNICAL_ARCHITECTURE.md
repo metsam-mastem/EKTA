@@ -29,7 +29,7 @@ The 320×224 canvas and constrained palette are design constraints. Canvas does 
 - Extract engine modules only when build/test tooling and packaging provide clear value.
 - Introduce deterministic seeded world data and replayable input traces.
 - Add an accessible input remapping/settings panel.
-- Add Gamepad API polling and browser/device integration tests.
+- Expand Gamepad API device coverage and add browser/device integration tests.
 - Add asset manifests, palette validation and sprite-sheet tooling.
 - Add optional integration launcher from the existing EKTA World interface without coupling game saves to canonical repositories.
 - Keep an independent SGDK target for authentic hardware builds.
