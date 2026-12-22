@@ -1,40 +1,43 @@
 # QA and Release Record
-**ID:** EKTA-WORLD-RETRO-QA-0001 · **Build:** 0.2.0
+**ID:** EKTA-WORLD-RETRO-QA-0001 · **Candidate:** 0.3.0
 
-## Verification matrix
+## Automated verification matrix
 | Check | Method | State |
 |---|---|---|
-| Single-file source and 320×224 logical canvas | static contract test | PASS (v0.1 baseline) |
-| External network/CDN references absent | static source contract test | PASS (v0.1 baseline) |
-| JavaScript syntax | Node.js `node --check` | PASS — exact v0.2 head |
-| Required UI, three stages and boss | Python contract assertions | PASS — exact v0.2 head |
-| Stage-specific layouts and enemy behaviors | Python source contract assertions | PASS — exact v0.2 head |
-| Headless boot/frame/HUD/save/continue smoke | Node VM browser API stubs | PASS — exact v0.2 head |
-| Repository-wide validation | EKTA validation workflow | PASS — run 51095647783 |
-| Retro-game focused workflow | EKTA World Retro Game workflow | PASS — run 51095647583 |
-| Repository intelligence assessment | EKTA Repository Intelligence Assessment | PASS — run 51095647687 |
+| Single-file/offline/320×224 contract | Python source assertions | Previously PASS; rerun required on v0.3 head |
+| JavaScript syntax | Node.js syntax check | Rerun required on v0.3 head |
+| Three stages, enemies, boss and input contracts | Python source assertions | Rerun required on v0.3 head |
+| Runtime boot/frame/HUD/save/continue | Node VM browser stubs | Rerun required on v0.3 head |
+| Platform landing/underside/side/bounds | Node VM test hooks | Added; rerun required on v0.3 head |
+| Coyote-time behavior | Node VM test hooks | Added; rerun required on v0.3 head |
+| Invalid/unsupported save rejection | Node VM test hooks | Added; rerun required on v0.3 head |
+| Stage transient-state reset | Node VM test hooks | Added; rerun required on v0.3 head |
+| Full EKTA repository CI | GitHub Actions | Pending for current head |
 | Browser title-to-ending playthrough | Chromium/Firefox/WebKit | NOT RUN |
-| Mobile touch and audio | physical Android/iOS browser | NOT RUN |
+| Mobile touch/audio on real device | Android/iOS browser | NOT RUN |
 | Physical gamepad matrix | supported controller/browser combinations | NOT RUN |
-| Authentic Genesis ROM build | SGDK toolchain | OUT OF SCOPE for browser build |
+| Native Genesis build | SGDK toolchain | Separate workstream |
 
-## v0.2 implementation evidence
-- Three different platform layouts and stage-specific enemy rosters are defined in source.
-- Enemy types include horizontal patrol, vertical hop, bounded hover/chase and two-hit guard behavior.
-- The Null Architect has a health bar, patrol movement and aimed projectile attacks.
-- Defeating the boss is required before the final exit can complete the game.
-- Stage transition now loads the newly unlocked stage before writing the checkpoint.
-- A Node VM smoke harness stubs browser APIs and exercises game startup, scheduled frames, HUD updates, LocalStorage save and Continue.
+## v0.3 changes under test
+- Axis-separated horizontal/vertical platform collision response.
+- Landing from above, collision with platform underside, side blocking and world bounds.
+- AABB melee/contact/projectile collision checks.
+- Safe handling of missing Gamepad axes/buttons and blur-time input clearing.
+- Versioned checkpoint validation, score/health clamping and invalid save rejection.
+- Reset of stale jump/combat/invulnerability state on stage transitions.
+- Bounded drone/wraith chase and projectile cleanup after boss defeat.
+- Automated tests for collision geometry, coyote time, save validation and stage reset.
 
 ## Release gates
-A release candidate requires static tests, browser smoke, a complete playthrough, save/restore verification, no console errors, mobile interaction and source/license review. Hardware compatibility requires a separate SGDK build and emulator/hardware evidence.
+Do not call this release-ready until current-head CI passes, a real browser smoke test and complete playthrough pass, save/restore is checked in browser, and mobile input/audio are tested. Gamepad compatibility requires controller/browser evidence. Native hardware compatibility requires SGDK build and emulator/hardware evidence.
 
-## Known gaps
-- Headless tests do not verify real Canvas rendering, browser event timing, audio output, touch ergonomics or gamepad hardware.
-- Checkpoint data restores stage, score and health at the start of a stage, not exact enemy/pickup/boss positions.
-- Reduced-motion, remappable controls, captions and a richer settings/help UI are not yet present.
-- The prototype is not a Genesis ROM and does not model exact VDP/FM/PSG hardware.
-- The simulation uses a fixed update step, but sustained 60 FPS performance has not been measured on target devices.
+## Known limitations
+- Headless tests do not validate actual Canvas pixels, browser scheduling, Web Audio output, touch ergonomics or physical controllers.
+- Checkpoint restores stage-start state only; it does not persist enemy/pickup/boss positions.
+- Settings are currently a sound toggle, not a full settings system.
+- Reduced-motion, remappable controls and captions are not implemented.
+- Browser simulation is Genesis-inspired, not Genesis hardware emulation.
+- Fixed 60 Hz simulation is implemented; sustained performance has not been measured on target devices.
 
 ## Defect policy
-Every defect needs severity, reproduction steps, expected/actual result, browser/device, source commit, fix commit and retest result. Do not close a defect based only on a code edit.
+Track severity, exact reproduction, expected/actual result, browser/device, candidate SHA, fix commit and retest evidence. Never close a defect based only on a code edit.
