@@ -23,7 +23,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile
-        run: python -m py_compile systems/VIDE/runtime/vide.py systems/VIDE/tests/test_vide.py
+        run: |
+          python -m py_compile systems/VIDE/runtime/vide.py
+          python -m py_compile systems/VIDE/runtime/crawler_fabric.py
+          python -m py_compile systems/VIDE/runtime/crawlee_worker.py
+          python -m py_compile systems/VIDE/tests/test_vide.py
+          python -m py_compile systems/VIDE/tests/test_crawler_fabric.py
       - name: Unit tests
         run: python -m unittest discover -s systems/VIDE/tests -v
       - name: CLI smoke test
