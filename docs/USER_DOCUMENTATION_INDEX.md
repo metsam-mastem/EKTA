@@ -261,6 +261,7 @@ CODE composes JARYAN Creative Studio, ESPC, ICI, EKTA Agent Ecosystem and Plugin
 - [Formats and delivery profiles](ARTIFACT_ATLAS/02-FORMATS-AND-PROFILES.md)
 - [Build, packaging and integration pipeline](ARTIFACT_ATLAS/03-PIPELINE-AND-INTEGRATION.md)
 - [Implementation plan and acceptance matrix](ARTIFACT_ATLAS/04-IMPLEMENTATION-PLAN.md)
+- [Runtime implementation: source delivery](ARTIFACT_ATLAS/05-RUNTIME-IMPLEMENTATION.md)
 - [Delivery Control Plane](DELIVERY/README.md)
 
 AEDS specifies output forms such as singleton HTML, static web, PWA, source bundle, portable directory/archive, platform installers, Android packages, containers, model packs, knowledge packs and engineering dossiers. Atlas entries are specifications, not proof of an implemented builder or installer. See the adapter status and evidence before using a delivery capability.
