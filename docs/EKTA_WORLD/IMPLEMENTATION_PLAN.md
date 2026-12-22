@@ -22,3 +22,12 @@ Acceptance for each phase requires exact-head tests, asset/license review, stabl
 - [ ] Add periodic refresh with backoff and visible stale-data timestamp.
 - [ ] Add deep links from every system indicator to its actual workbench/API view.
 - [ ] Add world-local quest definitions sourced from existing project/task registries only when a validated registry is available.
+
+
+## Retro Game sibling application — 2026-12-22
+- [x] Add an independent, single-file offline browser platformer under `apps/ekta-world-retro/`.
+- [x] Serve it through the existing Runtime at `/retro-game/` and link it from the Knowledge World navigation.
+- [x] Add GDD, architecture, studio prompts/workflow, knowledge atlas, QA record and chat handoff.
+- [x] Add static contract tests and a focused GitHub Actions workflow.
+- [ ] Complete exact-head CI and browser/device playthrough; do not mark production-ready before evidence exists.
+- [ ] Evaluate a native SGDK/68000 port independently; do not conflate browser runtime with Genesis hardware.

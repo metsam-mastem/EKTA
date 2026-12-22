@@ -19,6 +19,13 @@ class EKTAWorldTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("EKTA WORLD", response.text)
 
+    def test_retro_game_is_served_as_a_standalone_static_app(self):
+        response = self.client.get("/retro-game/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("EKTA WORLD", response.text)
+        self.assertIn("getGamepads", response.text)
+        self.assertNotIn("https://", response.text)
+
     def test_world_assets_are_served(self):
         for path, marker in (("/assets/world.css", ".scene-frame"),
                              ("/assets/world.js", "api/v1/world/manifest")):

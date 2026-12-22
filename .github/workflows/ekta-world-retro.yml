@@ -1,0 +1,28 @@
+name: EKTA World Retro Game
+on:
+  pull_request:
+    paths:
+      - "apps/ekta-world-retro/**"
+      - "docs/EKTA_WORLD/RETRO_GAME/**"
+      - "tests/test_ekta_world_retro.py"
+      - ".github/workflows/ekta-world-retro.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/ekta-world-retro/**"
+      - "docs/EKTA_WORLD/RETRO_GAME/**"
+      - "tests/test_ekta_world_retro.py"
+      - ".github/workflows/ekta-world-retro.yml"
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run offline and gameplay contract tests
+        run: python tests/test_ekta_world_retro.py -v
