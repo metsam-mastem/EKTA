@@ -30,5 +30,13 @@ The virtual studio combines creative director, game designer, level designer, ga
 - **UI/accessibility:** test touch target size, keyboard access, focus, contrast, status communication and reduced motion.
 - **QA:** use a reproducible test matrix, exact build hash, browser/device matrix and severity-ranked defect log.
 
-## v0.2 production record\n- Stage-specific platform and enemy layouts implemented.\n- Enemy behaviors: patrol, hop, hover/chase, two-hit guard, stun/recoil.\n- Null Architect: health bar, patrol, aimed projectile pattern and final exit lock.\n- Stage transition checkpoint ordering corrected to save the newly unlocked stage.\n- Node VM headless smoke test exercises startup, frame scheduling, HUD, LocalStorage checkpoint and continue flow.\n- Real browser and physical-device tests remain separate release gates.\n\n## Required delivery package
+## v0.2 production record
+- Stage-specific platform and enemy layouts implemented.
+- Enemy behaviors: patrol, hop, hover/chase, two-hit guard, stun/recoil.
+- Null Architect: health bar, patrol, aimed projectile pattern and final exit lock.
+- Stage transition checkpoint ordering corrected to save the newly unlocked stage.
+- Node VM headless smoke test exercises startup, frame scheduling, HUD, LocalStorage checkpoint and continue flow.
+- Real browser and physical-device tests remain separate release gates.
+
+## Required delivery package
 Playable source, GDD, architecture, workflow/prompt, encyclopedia, validation scripts, CI workflow, change record, release notes and evidence report.
