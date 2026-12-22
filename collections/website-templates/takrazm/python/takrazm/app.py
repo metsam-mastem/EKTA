@@ -10,7 +10,19 @@ app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
 
 CATEGORIES = [
-    {"name": "تجهیزات ایمنی", "slug": "safety"},
+    {"name": "تجهیزات ایمنی", "slug": "safety", "children": [
+        {"name": "دستکش‌ها", "slug": "gloves", "count": 278},
+        {"name": "محافظ پا", "slug": "shin-guards", "count": 60},
+        {"name": "کلاه‌های رزمی", "slug": "headgear", "count": 55},
+        {"name": "محافظ دندان", "slug": "mouth-guards", "count": 21},
+        {"name": "هوگوها", "slug": "hogu", "count": 9},
+        {"name": "کمربند آتل‌دار", "slug": "splint-belts", "count": 8},
+        {"name": "محافظ بینی", "slug": "nose-guards", "count": 10},
+        {"name": "بانداژها", "slug": "hand-wraps", "count": 40},
+        {"name": "محافظ ساعد", "slug": "forearm-guards", "count": 6},
+        {"name": "نانشیم", "slug": "nanshim", "count": 15},
+        {"name": "روغن و اسپری", "slug": "oils-sprays", "count": 9}
+    ]},
     {"name": "تجهیزات باشگاهی", "slug": "gym"},
     {"name": "پوشاک رزمی", "slug": "apparel"},
     {"name": "سلاح‌های ورزشی", "slug": "training-weapons"},
