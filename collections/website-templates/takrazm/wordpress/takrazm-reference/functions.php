@@ -1,0 +1,26 @@
+<?php
+if (!defined('ABSPATH')) { exit; }
+
+function tr_theme_setup(): void {
+    load_theme_textdomain('takrazm-reference', get_template_directory() . '/languages');
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('custom-logo', ['height' => 80, 'width' => 220, 'flex-height' => true, 'flex-width' => true]);
+    add_theme_support('woocommerce');
+    add_theme_support('wc-product-gallery-zoom');
+    add_theme_support('wc-product-gallery-lightbox');
+    add_theme_support('wc-product-gallery-slider');
+    register_nav_menus(['primary' => __('Primary Navigation', 'takrazm-reference')]);
+}
+add_action('after_setup_theme', 'tr_theme_setup');
+
+function tr_enqueue_assets(): void {
+    wp_enqueue_style('tr-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+}
+add_action('wp_enqueue_scripts', 'tr_enqueue_assets');
+
+function tr_product_columns(): int { return 4; }
+add_filter('loop_shop_columns', 'tr_product_columns');
+
+function tr_excerpt_length(int $length): int { return 24; }
+add_filter('excerpt_length', 'tr_excerpt_length', 999);
