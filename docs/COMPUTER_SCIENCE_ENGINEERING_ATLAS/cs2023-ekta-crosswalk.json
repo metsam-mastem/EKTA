@@ -1,0 +1,367 @@
+{
+  "schema_version": "0.1.0",
+  "atlas_id": "EKTA-ATL-CS-0001",
+  "source": "ACM/IEEE-CS/AAAI CS2023",
+  "repository_baseline": "44da6c166a5d5f64b859d9bc3ef9accdd8088098",
+  "status": "PROVISIONAL_TAXONOMY_CROSSWALK",
+  "rules": [
+    "All territory, domain and layer IDs are reused from the current EKTA taxonomy registries.",
+    "Domain records currently have status proposed; this crosswalk does not promote them.",
+    "Canonical concept-record coverage has not yet been audited.",
+    "An empty domain_ids array means no direct operational domain is assigned in this provisional mapping."
+  ],
+  "areas": [
+    {
+      "id": "AL",
+      "label": "Algorithmic Foundations",
+      "territory_ids": [
+        "computer-science"
+      ],
+      "domain_ids": [
+        "software-engineering",
+        "computer-engineering"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "hardware-architecture",
+        "platform-runtime"
+      ],
+      "scope": "Algorithm design, data structures, complexity analysis, optimization",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "AR",
+      "label": "Architecture and Organization",
+      "territory_ids": [
+        "computer-architecture-processors",
+        "computer-science"
+      ],
+      "domain_ids": [
+        "computer-engineering",
+        "semiconductor-ic",
+        "electrical-electronic"
+      ],
+      "layer_ids": [
+        "hardware-architecture",
+        "physical-implementation"
+      ],
+      "scope": "Logic, processor organization, memory hierarchy, accelerators",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "AI",
+      "label": "Artificial Intelligence",
+      "territory_ids": [
+        "ai-ml-agents"
+      ],
+      "domain_ids": [
+        "ai-ml-systems",
+        "data-engineering",
+        "software-engineering"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "service-data",
+        "platform-runtime"
+      ],
+      "scope": "Search, reasoning, learning, neural systems, model evaluation",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "DM",
+      "label": "Data Management",
+      "territory_ids": [
+        "data-engineering-databases"
+      ],
+      "domain_ids": [
+        "data-engineering",
+        "software-engineering"
+      ],
+      "layer_ids": [
+        "service-data",
+        "platform-runtime"
+      ],
+      "scope": "Data modeling, query processing, transactions, storage and governance",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "FPL",
+      "label": "Foundations of Programming Languages",
+      "territory_ids": [
+        "software-engineering",
+        "computer-science"
+      ],
+      "domain_ids": [
+        "software-engineering",
+        "computer-engineering"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "platform-runtime",
+        "operating-system"
+      ],
+      "scope": "Syntax, semantics, type systems, paradigms, compilation",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "GIT",
+      "label": "Graphics and Interactive Techniques",
+      "territory_ids": [
+        "applied-interdisciplinary-engineering",
+        "computer-science"
+      ],
+      "domain_ids": [
+        "media-graphics-simulation",
+        "human-factors-ux",
+        "computer-engineering"
+      ],
+      "layer_ids": [
+        "human-experience",
+        "application-agent",
+        "hardware-architecture"
+      ],
+      "scope": "Geometry, rendering, animation, visualization, interaction",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "HCI",
+      "label": "Human-Computer Interaction",
+      "territory_ids": [
+        "ux-ui-human-machine-interaction"
+      ],
+      "domain_ids": [
+        "human-factors-ux",
+        "software-engineering"
+      ],
+      "layer_ids": [
+        "human-experience",
+        "application-agent"
+      ],
+      "scope": "User research, interaction design, accessibility and usability",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "MSF",
+      "label": "Mathematical and Statistical Foundations",
+      "territory_ids": [
+        "engineering-sciences-mathematics"
+      ],
+      "domain_ids": [],
+      "layer_ids": [
+        "mission-requirements",
+        "application-agent",
+        "hardware-architecture"
+      ],
+      "scope": "Discrete mathematics, probability, statistics, linear algebra and optimization",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "NC",
+      "label": "Networking and Communication",
+      "territory_ids": [
+        "networking-telecommunications"
+      ],
+      "domain_ids": [
+        "networking-telecommunications",
+        "operating-systems-platforms"
+      ],
+      "layer_ids": [
+        "service-data",
+        "platform-runtime",
+        "operating-system"
+      ],
+      "scope": "Protocols, routing, transport, naming and communication",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "OS",
+      "label": "Operating Systems",
+      "territory_ids": [
+        "operating-systems-platform-engineering"
+      ],
+      "domain_ids": [
+        "operating-systems-platforms",
+        "computer-engineering"
+      ],
+      "layer_ids": [
+        "operating-system",
+        "platform-runtime",
+        "hardware-architecture"
+      ],
+      "scope": "Processes, threads, memory, filesystems, drivers and isolation",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "PDC",
+      "label": "Parallel and Distributed Computing",
+      "territory_ids": [
+        "distributed-systems-cloud-infrastructure"
+      ],
+      "domain_ids": [
+        "devops-sre",
+        "networking-telecommunications",
+        "computer-engineering"
+      ],
+      "layer_ids": [
+        "workflow-orchestration",
+        "service-data",
+        "platform-runtime",
+        "operating-system"
+      ],
+      "scope": "Concurrency, parallel execution, distributed coordination and consistency",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SEC",
+      "label": "Security",
+      "territory_ids": [
+        "security-safety-resilience"
+      ],
+      "domain_ids": [
+        "security-privacy",
+        "identity-biometrics-forensics",
+        "safety-reliability"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "application-agent",
+        "service-data",
+        "platform-runtime"
+      ],
+      "scope": "Threat modeling, cryptography, identity, authorization and assurance",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SEP",
+      "label": "Society, Ethics, and the Profession",
+      "territory_ids": [
+        "documentation-standards-engineering-governance",
+        "product-engineering"
+      ],
+      "domain_ids": [
+        "documentation-standards-governance",
+        "product-project-engineering",
+        "security-privacy"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "human-experience"
+      ],
+      "scope": "Privacy, safety, accessibility, legal context and professional practice",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SDF",
+      "label": "Software Development Fundamentals",
+      "territory_ids": [
+        "software-engineering",
+        "computer-science"
+      ],
+      "domain_ids": [
+        "software-engineering"
+      ],
+      "layer_ids": [
+        "application-agent",
+        "platform-runtime"
+      ],
+      "scope": "Programming fluency, debugging, version control and testing foundations",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SE",
+      "label": "Software Engineering",
+      "territory_ids": [
+        "software-engineering",
+        "project-engineering-development-management"
+      ],
+      "domain_ids": [
+        "software-engineering",
+        "product-project-engineering",
+        "testing-verification-validation-quality"
+      ],
+      "layer_ids": [
+        "mission-requirements",
+        "application-agent",
+        "workflow-orchestration",
+        "service-data"
+      ],
+      "scope": "Requirements, architecture, construction, verification, deployment and evolution",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SPD",
+      "label": "Specialized Platform Development",
+      "territory_ids": [
+        "operating-systems-platform-engineering",
+        "computer-science",
+        "firmware-embedded-systems"
+      ],
+      "domain_ids": [
+        "operating-systems-platforms",
+        "software-engineering",
+        "embedded-firmware"
+      ],
+      "layer_ids": [
+        "platform-runtime",
+        "operating-system",
+        "firmware-control",
+        "application-agent"
+      ],
+      "scope": "Web, mobile, desktop, embedded, cloud and domain-specific platforms",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    },
+    {
+      "id": "SF",
+      "label": "Systems Fundamentals",
+      "territory_ids": [
+        "computer-science",
+        "computer-architecture-processors"
+      ],
+      "domain_ids": [
+        "computer-engineering",
+        "operating-systems-platforms"
+      ],
+      "layer_ids": [
+        "hardware-architecture",
+        "operating-system",
+        "platform-runtime"
+      ],
+      "scope": "Data representation, digital logic, machine organization and systems foundations",
+      "domain_record_status": "proposed",
+      "concept_record_coverage": "NOT_AUDITED",
+      "mapping_status": "PROVISIONAL"
+    }
+  ]
+}
