@@ -59,7 +59,7 @@ jobs:
         run: test -f docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/README.md
       - name: Validate ECP 2.0 request and Agent Task contracts
         run: python tools/validate_ecp.py
-      - name: Test ECP 2.0 request contract and Agent Skill cold-start
+      - name: Test ECP request contract and Agent Skill metadata/reference validation
         run: python -m unittest tests.test_ecp_validation -v
       - name: Test ECP to Agent Task projection contract
         run: python -m unittest tests.test_ecp_adapter -v
