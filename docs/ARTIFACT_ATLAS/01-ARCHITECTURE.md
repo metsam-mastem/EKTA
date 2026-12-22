@@ -82,7 +82,7 @@ Adapter lifecycle: `PROPOSED → REGISTERED → VALIDATED → AVAILABLE → DEPR
 - Domain engines remain authoritative for native source projects (for example CAD, media, Android or model projects).
 - AEDS owns delivery contracts, target profiles, package recipes and delivery evidence.
 - UAPGE owns installer and portable deployment workflows.
-- Runtime / UCEF owns trusted capability execution and run/artifact linkage.
+- EKTA Runtime remains the trusted adapter invocation boundary. UCEF PR #376 is closed unmerged; its capability/run-ledger functions are a future integration option, not an available dependency for this AEDS slice.
 - HyperCompress owns compression-engine implementation and archive integrity behavior.
 - GitHub Releases, OCI registries and local stores own published bytes at their respective destinations.
 
