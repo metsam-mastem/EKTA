@@ -16,7 +16,9 @@ on:
     paths:
       - "registry/gamefoundry/**"
       - "runtime/ekta_runtime/gamefoundry.py"
+      - "runtime/ekta_runtime/game_project.py"
       - "tests/test_gamefoundry.py"
+      - "tests/test_game_project.py"
       - "tests/test_gamefoundry_sample.py"
       - "apps/gamefoundry/**"
       - "docs/GAMEFOUNDRY/**"
