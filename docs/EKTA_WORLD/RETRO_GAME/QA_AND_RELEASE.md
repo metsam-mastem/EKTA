@@ -12,14 +12,14 @@
 | Mobile touch interaction | physical Android/iOS browser | NOT RUN |
 | Audio gesture and mute | physical browser | NOT RUN |
 | Save/restore | browser LocalStorage test | NOT RUN |
-| Gamepad API | controller matrix | NOT IMPLEMENTED |
+| Gamepad API | first-controller stick/D-pad/buttons; controller matrix | IMPLEMENTED; DEVICE TEST NOT RUN |
 | Authentic Genesis ROM build | SGDK toolchain | OUT OF SCOPE for browser build |
 
 ## Release gates
 A release candidate requires static tests, browser smoke, a complete playthrough, save/restore verification, no console errors, mobile interaction and source/license review. Hardware compatibility requires a separate SGDK build and emulator/hardware evidence.
 
 ## Known v0.1 gaps
-- Gamepad API polling is not implemented; keyboard and touch are.
+- Gamepad API polling is implemented for the first connected controller; controller/device compatibility has NOT RUN.
 - Checkpoint data is written to LocalStorage; load/continue behavior needs an explicit verified implementation before save/restore can be marked passed.
 - Browser automation and device tests have not run.
 - Reduced-motion, remapping, captions and a richer settings/help UI are not yet present.
