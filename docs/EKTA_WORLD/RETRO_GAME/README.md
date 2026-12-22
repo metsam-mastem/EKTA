@@ -10,7 +10,7 @@ An original, offline-first 16-bit-inspired platform game. It is a sibling experi
 Open apps/ekta-world-retro/index.html in a modern browser. It has no network requests, CDN, imported font, external asset or build step. Audio is synthesized with Web Audio after a user gesture. Logical canvas is 320×224.
 
 - Keyboard: arrows/A-D move, X jump, Z attack, P/Escape pause, Enter start.
-- Touch: left/right, attack and jump buttons.
+- Touch: left/right, attack, jump and an on-screen pause button; modal overlays take precedence over gameplay controls.
 - Gamepad: first connected controller, left stick/D-pad, A jump, X attack, Start begins from title, pauses during play and resumes from pause; physical compatibility remains unverified.
 - Save: versioned LocalStorage checkpoint stores stage, score and health at the start of the current stage. Continue validates the record and restores that stage; enemy/pickup/boss positions are reinitialized.
 - Worlds: Verdant Ruins, Neon Foundry and Abyss Core. The third world includes the Null Architect boss and aimed projectiles.
