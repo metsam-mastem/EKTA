@@ -10,12 +10,12 @@ app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
 
 CATEGORIES = [
-    {"name": "تجهیزات ایمنی", "slug": "safety", "count": 501},
-    {"name": "تجهیزات باشگاهی", "slug": "gym", "count": 1200},
-    {"name": "پوشاک رزمی", "slug": "apparel", "count": 800},
-    {"name": "سلاح‌های ورزشی", "slug": "training-weapons", "count": 250},
-    {"name": "یوگا و پیلاتس", "slug": "yoga-pilates", "count": 320},
-    {"name": "تجهیزات هوازی", "slug": "cardio", "count": 450},
+    {"name": "تجهیزات ایمنی", "slug": "safety"},
+    {"name": "تجهیزات باشگاهی", "slug": "gym"},
+    {"name": "پوشاک رزمی", "slug": "apparel"},
+    {"name": "سلاح‌های ورزشی", "slug": "training-weapons"},
+    {"name": "یوگا و پیلاتس", "slug": "yoga-pilates"},
+    {"name": "تجهیزات هوازی", "slug": "cardio"},
 ]
 PRODUCTS = [
     {"name": "فوم رولر", "slug": "foam-roller", "category": "یوگا و پیلاتس", "category_slug": "yoga-pilates", "price": "استعلام قیمت", "tag": "ریکاوری", "description": "نمونه نمایشی محصول با ساختار گالری، مشخصات و متغیرهای قابل انتخاب.", "images": ["نمای تصویر ۱", "نمای تصویر ۲", "نمای تصویر ۳"], "attributes": {"طول": ["۳۰ سانتی‌متر", "۴۵ سانتی‌متر", "۶۰ سانتی‌متر", "۹۰ سانتی‌متر"], "رنگ": ["بنفش", "آبی"]}},
