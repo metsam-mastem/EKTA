@@ -42,16 +42,16 @@ FLUJO Runtime (separate process / deployment)
 
 ## 3. Adapter contract
 
-The adapter must expose a stable, transport-neutral contract. The following operations are proposed and must be mapped to verified FLUJO API routes before implementation:
+The Python adapter currently implements a read-only contract using source-confirmed routes:
 
-- `health()` → runtime identity, version and readiness;
-- `capabilities()` → supported flow, model, MCP and approval features;
-- `invoke(flowRef, input, policyContext)` → external run identifier;
-- `getRun(runId)` → state, outputs, errors and timestamps;
-- `cancelRun(runId)` → cancellation request;
-- `resumeHumanTask(taskId, decision)` → approved/rejected/answered continuation.
+- `health()` → `GET /api/operations/status`;
+- `list_flows()` / `get_flow(id)` → `GET /api/flow` and `GET /api/flow/{id}`;
+- `list_active_runs()` → `GET /api/runs/active`;
+- `list_human_tasks(include_finished)` → `GET /api/human-tasks`;
+- `list_approvals()` → `GET /api/approvals`;
+- `list_flow_models(id)` → `GET /api/flow/{id}/models`.
 
-Do not assume these exact route names exist in FLUJO. Contract mapping requires inspection of the shipped API reference and live OpenAPI/route inventory for the pinned release.
+The upstream route inventory contains 317 route files and explicitly states it is not a public stability guarantee or complete request schema. The selected handlers were inspected in the supplied archive. Write operations (flow creation/update, run invocation, approval decisions and human-task answers) are intentionally absent until request schemas, authorization and side effects are verified. See `ROUTE_COMPATIBILITY.md`.
 
 ## 4. Execution lifecycle
 
