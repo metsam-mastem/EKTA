@@ -11,7 +11,7 @@
 | [QA and Release](QA_AND_RELEASE.md) | Verification matrix and release gates |
 | [Chat Session Record](CHAT_SESSION_RECORD.md) | User brief, decisions and handoff |
 
-## Delivery state
+## Delivery state\n- Gameplay engine v0.2: stage-specific layouts, enemy AI variants, boss projectile combat and checkpoint transition fix merged through PR (see current release history).\n- Headless Node VM smoke test: added to automated contract suite.
 - Browser source: merged into main through PR #405.
 - Documentation pack: merged into main through PR #405.
 - Static contract tests and CI workflow: merged; exact-head contract workflow PASS.
