@@ -20,18 +20,18 @@ This package assigns candidate identities, canonical placement proposals, owners
 ## Candidate identities
 | ID | Identity | Proposed canonical location | UKA |
 |---|---|---|---|
-| CAND-010 | Engineering Systems & Reverse Engineering | `docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_SYSTEMS_REVERSE_ENGINEERING.md` | 01,02,03,07,18,19 |
-| CAND-011 | Interdisciplinary Integration & Conflict Analysis | `docs/DOMAIN_ATLAS_IDENTITIES/INTERDISCIPLINARY_INTEGRATION.md` | 01–20 |
-| CAND-012 | Industry & Production Systems | `docs/DOMAIN_ATLAS_IDENTITIES/INDUSTRY_PRODUCTION_SYSTEMS.md` | 07,08,09,10,13,14,16,18 |
-| CAND-013 | Multilingual Language & Linguistic Systems | `docs/DOMAIN_ATLAS_IDENTITIES/MULTILINGUAL_LANGUAGE_SYSTEMS.md` | 01,04,05,12,17,19 |
-| CAND-014 | World Literature & Poetry | `docs/DOMAIN_ATLAS_IDENTITIES/WORLD_LITERATURE_POETRY.md` | 05,06,17,19,20 |
-| CAND-015 | Financial Systems, Investment & Trading | `docs/DOMAIN_ATLAS_IDENTITIES/FINANCIAL_MARKETS_TRADING.md` | 01,04,10,11,17,18,19 |
-| CAND-016 | Blockchain & Crypto Systems | `docs/DOMAIN_ATLAS_IDENTITIES/BLOCKCHAIN_CRYPTO_SYSTEMS.md` | 01,07,10,11,17,18,19 |
-| CAND-017 | Islamic Textual & Intellectual Traditions | `docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_TEXTUAL_STUDIES.md` | 05,11,12,17,20 |
-| CAND-018 | Cognitive, Creative & Innovation Systems | `docs/DOMAIN_ATLAS_IDENTITIES/COGNITIVE_CREATIVITY_INNOVATION.md` | 04,05,06,07,12,19 |
-| CAND-019 | Entrepreneurship, Business & SaaS Systems | `docs/DOMAIN_ATLAS_IDENTITIES/ENTREPRENEURSHIP_BUSINESS_SAAS.md` | 04,09,10,11,13,17,19 |
-| CAND-020 | Occupations, Professions & Labor Market | `docs/DOMAIN_ATLAS_IDENTITIES/OCCUPATIONS_LABOR_MARKET.md` | 04,09,10,11,12,13,14 |
-| CAND-021 | Cross-Language Literary Corpus Integration | `docs/DOMAIN_ATLAS_IDENTITIES/LITERARY_CORPUS_INTEGRATION.md` | 05,17,19,20 |
+| CAND-010 | Engineering Systems & Reverse Engineering | `docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_AND_INDUSTRY.md` | 01,02,03,07,18,19 |
+| CAND-011 | Interdisciplinary Integration & Conflict Analysis | `docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_AND_INDUSTRY.md` | 01–20 |
+| CAND-012 | Industry & Production Systems | `docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_AND_INDUSTRY.md` | 07,08,09,10,13,14,16,18 |
+| CAND-013 | Multilingual Language & Linguistic Systems | `docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md` | 01,04,05,12,17,19 |
+| CAND-014 | World Literature & Poetry | `docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md` | 05,06,17,19,20 |
+| CAND-015 | Financial Systems, Investment & Trading | `docs/DOMAIN_ATLAS_IDENTITIES/FINANCE_AND_DIGITAL_SYSTEMS.md` | 01,04,10,11,17,18,19 |
+| CAND-016 | Blockchain & Crypto Systems | `docs/DOMAIN_ATLAS_IDENTITIES/FINANCE_AND_DIGITAL_SYSTEMS.md` | 01,07,10,11,17,18,19 |
+| CAND-017 | Islamic Textual & Intellectual Traditions | `docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md` | 05,11,12,17,20 |
+| CAND-018 | Cognitive, Creative & Innovation Systems | `docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md` | 04,05,06,07,12,19 |
+| CAND-019 | Entrepreneurship, Business & SaaS Systems | `docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md` | 04,09,10,11,13,17,19 |
+| CAND-020 | Occupations, Professions & Labor Market | `docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md` | 04,09,10,11,12,13,14 |
+| CAND-021 | Cross-Language Literary Corpus Integration | `docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md` | 05,17,19,20 |
 
 ## Existing-domain integration profiles (not new atlas identities)
 - Cinema, film, animation and content production: Creative Arts Atlas + Media & Motion Foundry; reuse CAND-006.
