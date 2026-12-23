@@ -1,64 +1,103 @@
-# EKTA AI Avatar Engineering Atlas
+# EKTA AI Avatar & Digital Human Engineering Atlas
 
 **Subsystem ID:** EKTA-AAVE-0001  
-**Version:** 0.1.0  
-**Status:** RESEARCH BASELINE / DESIGN SPECIFICATION  
-**Integration target:** JARYAN Creative Studio + ImageForge + Media & Motion Foundry + Vision Intelligence Agent  
+**Atlas ID:** EKTA-ATL-000013  
+**Version:** 0.2.0  
+**Status:** DOCUMENTED + CPU-ONLY PLANNING PROTOTYPE IMPLEMENTED; MODEL RUNTIMES NOT INTEGRATED  
+**Parent:** JARYAN Creative Studio / Media & Motion Foundry  
 **Execution default:** PLAN_ONLY; local-first; provider-neutral; approval-gated
 
-## Purpose
+## Purpose and system boundary
 
-This atlas reverse-engineers the observable behavior of the ChatGPT AI Avatar plugin and translates its capabilities into reusable EKTA engineering specifications. It also maps open-source image, portrait-animation, speech, lip-sync and workflow engines that can be integrated through existing EKTA adapter contracts.
+This atlas analyzes the observable capabilities of the ChatGPT AI Avatar plugin and specifies an extensible EKTA avatar production pipeline. The plugin's private source, model weights, training corpus and inference backend are not exposed. The analysis is therefore black-box: confirmed interface behavior is separated from architectural inference.
 
-This is an additive knowledge and architecture package. It does not duplicate the JARYAN Creative Studio runtime, agent system, orchestration planner, ImageForge raster engine, Media & Motion Foundry project store, or Vision Intelligence Agent.
+The observable service families are:
+1. Structured avatar prompt generation (subject, style, usage, mood, background, colors and bounded variations).
+2. Talking-avatar video planning (script, timing assumptions and subtitle-oriented output).
+3. Profile image size/crop guidance.
 
-## Findings summary
+These services do not establish that the plugin itself performs image or video inference. EKTA separates planning from downstream generation engines.
 
-The referenced AI Avatar plugin exposes three service families:
+## Delivered artifacts
 
-1. Avatar prompt generation: accepts subject description, style, usage, mood, background, colors and variation count; returns a main prompt, negative prompt, prompt variants, framing/aspect ratio and tips.
-2. Talking-avatar video planning: converts a script and delivery assumptions into a timed presentation plan and subtitle-oriented output.
-3. Profile image sizing: returns platform-specific upload dimensions and crop guidance.
-
-The plugin is a planning/prompting layer, not a disclosed image/video inference engine. Its outputs are intended for downstream image or video tools. It does not expose a documented model identifier, weights, training corpus, inference endpoint, image-generation implementation, or internal source code. Therefore this atlas describes observable contracts and architecture hypotheses, not proprietary internals.
+| Area | Canonical path | State |
+|---|---|---|
+| Functional reverse engineering | [REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md) | DOCUMENTED |
+| External reference implementations | [REFERENCE_IMPLEMENTATIONS.md](REFERENCE_IMPLEMENTATIONS.md) | DOCUMENTED |
+| Capability and maturity matrix | [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) | DOCUMENTED |
+| Security, identity consent and rights | [SECURITY_AND_RIGHTS.md](SECURITY_AND_RIGHTS.md) | DOCUMENTED |
+| Implementation roadmap | [ROADMAP.md](ROADMAP.md) | DOCUMENTED |
+| Data and asset lifecycle | [DATA_MODEL.md](DATA_MODEL.md) | DOCUMENTED |
+| Engine selection and licensing | [ENGINE_SELECTION.md](ENGINE_SELECTION.md) | DOCUMENTED |
+| Integration boundaries | [INTEGRATION_PLAN.md](INTEGRATION_PLAN.md) | DOCUMENTED |
+| Commercial use cases | [PRODUCTIZATION.md](PRODUCTIZATION.md) | DOCUMENTED |
+| Research sources | [RESEARCH_SOURCES.md](RESEARCH_SOURCES.md) | DOCUMENTED |
+| Validation evidence | [VALIDATION_REPORT.md](VALIDATION_REPORT.md) | DOCUMENTED; tests NOT RUN |
+| Prompt compiler | [prompt_compiler.py](../../tools/avatar_engineering/prompt_compiler.py) | IMPLEMENTED; local prototype |
+| Avatar brief schema | [avatar-brief.schema.json](../../schemas/avatar-brief.schema.json) | ADDED |
+| Prompt plan schema | [avatar-prompt-plan.schema.json](../../schemas/avatar-prompt-plan.schema.json) | ADDED |
+| Engine profile schema | [avatar-engine-profile.schema.json](../../schemas/avatar-engine-profile.schema.json) | ADDED |
+| Generic canvas profiles | [platform-profiles.json](../../data/avatar/platform-profiles.json) | ADDED |
+| Unit tests | [test_avatar_prompt_compiler.py](../../tests/test_avatar_prompt_compiler.py) | AUTHORED; NOT RUN |
 
 ## Existing EKTA integration points
 
-| Existing subsystem | Reuse boundary |
+| Subsystem | Authority |
 |---|---|
-| JARYAN Creative Studio | Project/task lifecycle, adapter contracts, permissions, approvals, asset metadata and evidence |
+| JARYAN Creative Studio | Project/task lifecycle, adapter contracts, permissions and approvals |
 | ImageForge | Deterministic raster normalization, effects, resizing and output verification |
-| Media & Motion Foundry | Media project, timeline, audio/video processing, FFmpeg and delivery |
-| Vision Intelligence Agent | Face/scene inspection, image quality and asset retrieval; not identity inference without consent |
-| Plugin Orchestration | Existing capability gate, approval policy, audit and execution routing |
+| Media & Motion Foundry | Media project, timeline, audio/video processing and delivery |
+| Vision Intelligence Agent | Visual understanding, retrieval and QA observations |
+| Plugin Orchestration | Capability gates, policy, approvals and audit |
 | CAEA | Creative knowledge, style taxonomy, composition and production methods |
+| SOURCE registry + RAKE | Canonical external source records and controlled acquisition |
 
-## Target capability pipeline
+Do not create a second project store, agent runtime, workflow planner, media registry or source catalog.
 
-`Brief → PromptPlan → AssetSpecification → EngineRoute → GenerationJob → QA → Review → Export`
+## CPU-only prototype
 
-The prompt planner must remain engine-independent. Engines are replaceable adapters and must declare supported modalities, input/output schemas, license, model revision, resource profile, privacy behavior and cost.
+From the repository root:
 
-## Proposed deliverables
+```bash
+python -m unittest tests.test_avatar_prompt_compiler -v
+python tools/avatar_engineering/prompt_compiler.py --help
+python tools/avatar_engineering/prompt_compiler.py profile --id square-master
+```
 
-- Observable behavior and contract analysis: [REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md)
-- Open-source reference implementations: [REFERENCE_IMPLEMENTATIONS.md](REFERENCE_IMPLEMENTATIONS.md)
-- Capability mapping: [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md)
-- Security, consent and licensing: [SECURITY_AND_RIGHTS.md](SECURITY_AND_RIGHTS.md)
-- Implementation sequence and acceptance gates: [ROADMAP.md](ROADMAP.md)
+The prototype provides:
+- typed input validation;
+- deterministic prompt and negative-prompt composition;
+- 1–6 controlled composition variants;
+- generic canvas profile lookup;
+- estimated subtitle cues in SRT and WebVTT.
 
-## Status semantics
+It does **not** generate images, clone voices, animate faces, execute models, upload media or call providers. Subtitle timing is estimated from word count and must be aligned to measured audio before export.
 
-- **CONFIRMED:** explicitly exposed by the plugin interface or repository evidence.
-- **INFERRED:** architectural interpretation from observable inputs/outputs.
-- **CANDIDATE:** external project or technology requiring verification.
-- **NOT IMPLEMENTED:** no EKTA implementation or runtime evidence is established by this document.
-- **NOT RUN:** validation has not been executed.
+## Source catalog
 
-## Non-goals
+Ten digital-human and portrait-animation repositories are registered in the canonical `SOURCE/registry/catalog.json`. Existing ComfyUI, Diffusers, FFmpeg, whisper.cpp, Piper and other resources are reused rather than duplicated. All new records begin as `DISCOVERED` / `METADATA_ONLY`; repository, model, data and third-party rights are separate review items.
 
-- Reconstructing private source code or proprietary model weights.
-- Circumventing partner APIs, access controls or licensing.
-- Uploading private face images, voice samples or media without explicit authorization.
-- Claiming generation, local inference or provider integration before an adapter is implemented and tested.
-- Copying entire external repositories into EKTA. Reference projects are registered with canonical URLs, licenses to verify, role and provenance; code reuse requires a separate license and dependency review.
+See [SOURCE registry](../../SOURCE/registry/RESOURCE_REGISTRY.md) and [research sources](RESEARCH_SOURCES.md).
+
+## Key licensing constraints
+
+- SadTalker: repository README reports Apache-2.0; inspect the exact LICENSE, model files and third-party components.
+- LivePortrait: repository code is MIT, but upstream license notes non-commercial research restrictions for bundled InsightFace detection models; replace or separately clear them before commercial use.
+- MuseTalk: MIT code does not automatically clear every bundled checkpoint, third-party model or dataset.
+- Wav2Lip: treat as non-commercial/research-only unless separate written rights explicitly permit the intended use.
+- LiveTalking and OpenAvatarChat: repository license does not automatically clear all selected model backends, voices, submodules or hosted services.
+
+No legal clearance is asserted by this atlas.
+
+## Execution and approval boundaries
+
+- Prompt planning and generic canvas calculations are CPU-only and local.
+- Model downloads and external repository acquisition require version pinning, checksum verification, license review and security review.
+- Local inference requires an approved adapter, resource limits and a tested worker.
+- Remote processing requires explicit per-job approval, provider/region/retention disclosure and cost ceiling.
+- Real-person face animation and voice cloning require documented consent and rights.
+- Publication always requires human approval.
+
+## Status vocabulary
+
+`CONFIRMED`, `INFERRED`, `CANDIDATE`, `IMPLEMENTED`, `VALIDATED`, `NOT_RUN`, `BLOCKED`, and `DEPRECATED` are distinct. A repository reference is not an integrated adapter; an authored test is not a passed test.
