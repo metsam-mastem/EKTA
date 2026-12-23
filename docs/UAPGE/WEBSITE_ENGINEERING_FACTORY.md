@@ -140,7 +140,7 @@ The output path must not already exist. The generator does not install dependenc
 
 Provider selection is a replaceable adapter decision:
 - local UAPGE generator: deterministic baseline, no external account required;
-- Website Maker / Emergent: optional hosted handoff, subject to provider terms and user consent;
+- [Website Maker provider dossier](../WEBSITE_MAKER_ATLAS/README.md): observed ChatGPT integration contract and Emergent handoff; optional hosted handoff subject to provider terms and user consent;
 - future static-site, CMS, full-stack or visual-builder adapters: only after source, license, compatibility, security and test review.
 
 No provider is canonical. The UAPGE Application Brief remains provider-neutral.
