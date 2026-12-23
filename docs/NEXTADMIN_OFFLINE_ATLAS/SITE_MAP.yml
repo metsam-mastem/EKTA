@@ -63,7 +63,26 @@ sections:
       - {path: "/learn/ai-engineering/cheatsheets", state: catalogued}
       - {path: "/learn/ai-engineering/manuals", state: catalogued}
       - {path: "/learn/ai-engineering/paths", state: catalogued}
-      - {path: "/learn/ai-engineering/{phase}", state: catalogued}
+      - {path: "/learn/ai-engineering/setup-and-tooling", state: observed}
+      - {path: "/learn/ai-engineering/math-foundations", state: observed}
+      - {path: "/learn/ai-engineering/ml-fundamentals", state: observed}
+      - {path: "/learn/ai-engineering/deep-learning-core", state: observed}
+      - {path: "/learn/ai-engineering/computer-vision", state: observed}
+      - {path: "/learn/ai-engineering/nlp-foundations-to-advanced", state: observed}
+      - {path: "/learn/ai-engineering/speech-and-audio", state: observed}
+      - {path: "/learn/ai-engineering/transformers-deep-dive", state: observed}
+      - {path: "/learn/ai-engineering/generative-ai", state: observed}
+      - {path: "/learn/ai-engineering/reinforcement-learning", state: observed}
+      - {path: "/learn/ai-engineering/llms-from-scratch", state: observed}
+      - {path: "/learn/ai-engineering/llm-engineering", state: observed}
+      - {path: "/learn/ai-engineering/multimodal-ai", state: observed}
+      - {path: "/learn/ai-engineering/tools-and-protocols", state: observed}
+      - {path: "/learn/ai-engineering/agent-engineering", state: observed}
+      - {path: "/learn/ai-engineering/autonomous-systems", state: observed}
+      - {path: "/learn/ai-engineering/multi-agent-and-swarms", state: observed}
+      - {path: "/learn/ai-engineering/infrastructure-and-production", state: observed}
+      - {path: "/learn/ai-engineering/ethics-safety-alignment", state: observed}
+      - {path: "/learn/ai-engineering/capstone-projects", state: observed}
       - {path: "/learn/ai-engineering/{phase}/{lesson}", state: catalogued}
     reported_inventory:
       phases: 20
@@ -73,7 +92,7 @@ sections:
       cheatsheets: 156
       manuals: 4
       manual_sections: 198
-      glossary_terms: "2500+"
+      glossary_terms: "2600+"
       interview_items: 542
   - id: localization
     title_fa: "زبان‌ها و نسخه‌های منطقه‌ای"
