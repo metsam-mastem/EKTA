@@ -53,3 +53,22 @@ A directory result proves discoverability at a point in time only. It does not p
 ## 8. Change safety
 
 This package is additive. Do not delete, rename, move or overwrite existing EKTA files. Do not replace existing Plugin Orchestration, UWIA, WBR, Runtime Modes, Android Forge or UCM contracts.
+
+
+## 9. EKTA Plugin Orchestrator — private ChatGPT plugin
+
+A private personal plugin was created and its release updated on 2026-12-23.
+
+- Display name: **EKTA Plugin Orchestrator**
+- Package name: `ekta-plugin-orchestration`
+- Plugin ID: `plugins_6b2b7f7ba1a48191b538b20c954e5665`
+- Version: `1.0.1`
+- Discoverability: `PRIVATE`
+- Scope: `USER`
+- Current release: `splugrel_6b2b7fc7efe881918b73bb68d27426a1`
+- Plugin URL: https://chatgpt.com/plugins/plugins_6b2b7f7ba1a48191b538b20c954e5665
+- Components: orchestration skill and EKTA architecture reference.
+
+The package is skill-only. It has no bundled MCP server, provider app, local Android bridge, or executable device-control code. Creation/update and file-list verification succeeded. This does not establish that the skill is automatically selected in every conversation or that hardware discovery/model installation is implemented.
+
+The plugin is private to the creator account. It is not a public directory submission and has not been shared with a workspace.
