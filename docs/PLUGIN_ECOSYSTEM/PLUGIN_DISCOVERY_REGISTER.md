@@ -1,26 +1,26 @@
 # Plugin Discovery Register — 2026-12-23
 
 **Status:** Directory discovery snapshot with subsequent connection confirmations.  
-**Source:** ChatGPT Plugin Directory search results in the current user session.  
+**Source:** ChatGPT Plugin Directory searches and connection-state events in the current user session.  
 **Rule:** Do not infer free tier, no-account use, API-key requirements, data residency, or security certification from a short listing description.
 
-## A. Confirmed connected plugins
+## A. Connection and installation state
 
-| Plugin | Capability family | Current state | EKTA use |
-|---|---|---|---|
-| Superpowers | Agentic software engineering skills | CONNECTED | Planning, TDD, debugging, collaboration |
-| Plugin Creator | Plugin authoring | CONNECTED | Build private EKTA-specific ChatGPT plugins; inspect/edit owned plugin packages |
-| VillageSQL Skills | Database extension engineering | CONNECTED | Database extension and PostgreSQL migration guidance |
-| Redis | Data infrastructure skills | CONNECTED | Modeling, search, caching, security, observability and agent memory |
-| GitHub | Source control / repository operations | CONNECTED | Canonical EKTA repository |
-| OpenAI Developers | AI platform engineering | CONNECTED | API and agent architecture references |
-| Dropbox | File storage | CONNECTED | Optional file transfer; not canonical over Git |
-| Gmail | Email | CONNECTED | Optional correspondence workflows |
-| Google Calendar | Scheduling | CONNECTED | Optional planning |
-| HeyGen | Video/avatar/voice | Connected tools available | Media production; provider terms apply |
-| Suno | Music generation | Connected tools available | Music production; provider terms apply |
+| Plugin | Capability family | Connection event | Current permission inspection | EKTA use |
+|---|---|---|---|---|
+| Superpowers | Agentic software engineering skills | Previously confirmed connected | Lookup by saved plugin reference returned not_installed; exact current state requires refresh | Planning, TDD, debugging, collaboration |
+| Plugin Creator | Plugin authoring | CONNECTED | Found; inherits global "Allow low-risk actions" | Build private EKTA-specific ChatGPT plugins; inspect/edit owned plugin packages |
+| VillageSQL Skills | Database extension engineering | Connection event confirmed | Lookup returned not_installed | Database extension and PostgreSQL migration guidance |
+| Redis | Data infrastructure skills | Connection event confirmed | Lookup returned not_installed | Modeling, search, caching, security, observability and agent memory |
+| GitHub | Source control / repository operations | Connected | Existing connected tool available | Canonical EKTA repository |
+| OpenAI Developers | AI platform engineering | Connected | Existing connected tool available | API and agent architecture references |
+| Dropbox | File storage | Connected | Existing connected tool available | Optional file transfer; not canonical over Git |
+| Gmail | Email | Connected | Existing connected tool available | Optional correspondence workflows |
+| Google Calendar | Scheduling | Connected | Existing connected tool available | Optional planning |
+| HeyGen | Video/avatar/voice | Connected tools available | Not inspected here | Media production; provider terms apply |
+| Suno | Music generation | Connected tools available | Not inspected here | Music production; provider terms apply |
 
-Connection means the plugin tools are exposed in this ChatGPT environment. It does not imply free usage, offline operation, unrestricted permissions, or absence of third-party processing.
+Connection event, installed state, tool availability, and permission grants are separate signals. When they disagree, preserve the discrepancy and do not claim operational readiness until a fresh tool invocation succeeds.
 
 ## B. Newly connected plugins — capability notes
 
@@ -28,17 +28,25 @@ Connection means the plugin tools are exposed in this ChatGPT environment. It do
 - Use: create, inspect and update private or eligible workspace plugins.
 - Relevance: high; may allow EKTA to own small reusable ChatGPT-native tool packages.
 - Guardrails: archive inputs and plugin sources are untrusted; inspect code and manifests before modifying; create private plugins unless explicit broader sharing is requested; preserve version and current release ID for updates.
+- Permission inspection: inherits global "Allow low-risk actions"; no plugin-specific override found.
 - No automatic public publishing or workspace sharing.
 
 ### VillageSQL Skills
 - Use: skill guidance for building VillageSQL extensions and porting PostgreSQL extensions.
 - Relevance: medium; specialized rather than an everyday EKTA core dependency.
 - Guardrails: treat output as engineering guidance; compile and test extensions against pinned server/runtime versions.
+- State discrepancy: connection event was received, but a permission lookup by plugin reference returned NOT_INSTALLED. No capability tool surfaced by the current tool inventory, so execution is not claimed.
 
 ### Redis
 - Use: database modeling, search, caching, connection management, clustering, security and observability.
 - Relevance: high for EKTA's optional derived indexes, local/remote cache and agent-memory architecture.
 - Guardrails: Redis advice is not a mandate to replace Git-native canonical records or existing graph/vector registries. Redis remains an adapter/derived runtime component, subject to local-first/offline constraints.
+- State discrepancy: connection event was received, but a permission lookup by plugin reference returned NOT_INSTALLED. No capability tool surfaced by the current tool inventory, so execution is not claimed.
+
+### Superpowers
+- Use: agentic software-development workflow skills.
+- Relevance: high for planned engineering workflows.
+- State discrepancy: a lookup using a previously saved plugin reference returned NOT_INSTALLED; tool availability/connection must be refreshed before declaring operational status.
 
 ## C. Additional approval candidates
 
@@ -46,6 +54,11 @@ The following candidates were discovered but are not yet connected. Their direct
 
 ### Skill-oriented / potentially lower-account-friction
 - Context7 — current library documentation and code examples; app/account requirements not confirmed.
+- Codex Security — recommended in official Plugins documentation; exact directory result and account/authorization requirements were not established in this search.
+- SVG & 3D Design — named in official Plugins documentation; exact directory result and account/authorization requirements were not established in this search.
+- dbt — dbt project inspection and semantic-layer workflows; provider account and project requirements likely for platform actions; verify before connection.
+- Azure Cosmos DB — skill-oriented NoSQL modeling/query/index/vector/security guidance; account requirement not established by listing.
+- Plugin Creator, VillageSQL Skills, Redis — already received connection events; do not suggest again.
 
 ### Software engineering and delivery
 - Replit — app build/change/publish; account requirement explicitly stated.
@@ -56,7 +69,6 @@ The following candidates were discovered but are not yet connected. Their direct
 - Supabase — hosted database/project administration.
 - Neon — managed Postgres/backend.
 - Railway — hosted app deployment.
-- Azure Cosmos DB — managed database services.
 - MongoDB Atlas — cloud cluster management.
 
 ### Knowledge, research and data
