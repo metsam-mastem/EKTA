@@ -14,7 +14,7 @@ on:
       - "registry/atlases.json"
       - ".github/workflows/ai-avatar-validation.yml"
   push:
-    branches: ["feat/ai-avatar-engineering-complete"]
+    branches: ["feat/ai-avatar-engineering-final"]
   workflow_dispatch:
 
 permissions:
