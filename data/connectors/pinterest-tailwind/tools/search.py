@@ -62,8 +62,8 @@ def main():
         print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
         for item in results:
-            title = (item.get("title") or item.get("description") or "").replace("\\n", " ").strip()
-            print("\\t".join([
+            title = (item.get("title") or item.get("description") or "").replace("\n", " ").strip()
+            print("\t".join([
                 str(item.get("pinId", "")),
                 item.get("boardName", ""),
                 item.get("pinUrl", ""),
