@@ -120,3 +120,10 @@ Do not activate subprocess/container execution until the execution-adapter ADR, 
 - API registration and repository CI: pending.
 - Real Python wheel build, Android APK build, general ZIP build: NOT RUN.
 - Offline/hybrid/online end-to-end: NOT RUN.
+
+
+## Persistent Project Execution integration
+
+[Persistent Project Execution (PPE)](../CONTINUOUS_EXECUTION/README.md) is a cross-session capability composed from existing EKTA owners. EWAR provides the governed discovery/operator integration surface; it does not own the PPE run ledger, workflow scheduler, agent registry, memory store or artifact repository.
+
+Ownership and overlap decisions are recorded in the [PPE repository coherence crosswalk](../CONTINUOUS_EXECUTION/REPOSITORY_COHERENCE_CROSSWALK.md). Runtime status remains PROPOSED until the WBR ledger, UCM context adapter, resume coordinator, recovery tests and exact-head CI are implemented and evidenced.
