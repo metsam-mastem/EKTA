@@ -97,6 +97,16 @@ class UCMContextRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_context(self.db, "x", project_id="alpha", max_chars=0)
 
+    def test_invalid_scope_types_and_unknown_fields_are_rejected(self):
+        for invalid_scope in (
+            {"visibility": "project", "project_id": 7},
+            {"visibility": "project", "project_id": "alpha", "tenant_id": ""},
+            {"visibility": "project", "project_id": "alpha", "unexpected": "value"},
+        ):
+            with self.subTest(scope=invalid_scope):
+                with self.assertRaises(ValueError):
+                    self.ingest("invalid scope", "file:///invalid-scope.txt", invalid_scope)
+
 
 if __name__ == "__main__":
     unittest.main()
