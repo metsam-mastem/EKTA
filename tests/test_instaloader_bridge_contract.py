@@ -13,7 +13,11 @@ class InstaloaderBridgeContractTests(unittest.TestCase):
     def test_plugin_manifest_declares_safe_authentication_lanes(self):
         manifest = json.loads((EXTENSION / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["plugin_id"], "ekta.ici.instaloader-bridge")
-        self.assertEqual(manifest["authentication"]["preferred"], "instagram_business_login_oauth")
+        self.assertEqual(manifest["authentication"]["preferred"], "instaloader_local_interactive_login")
+        self.assertFalse(manifest["authentication"]["password_cli_argument"])
+        self.assertFalse(manifest["authentication"]["password_chat_input"])
+        self.assertTrue(manifest["authentication"]["session_file_is_sensitive"])
+        self.assertFalse(manifest["authentication"]["oauth_required"])
         self.assertFalse(manifest["authentication"]["password_input"])
         self.assertFalse(manifest["authentication"]["browser_cookie_import"])
         self.assertFalse(manifest["authentication"]["session_file_import"])
@@ -31,7 +35,9 @@ class InstaloaderBridgeContractTests(unittest.TestCase):
 
     def test_skill_documents_oauth_integration_gap_and_stop_conditions(self):
         skill = (ROOT / "projects/instagram-content-intelligence/skills/instaloader-profile-intelligence/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("complete user-facing callback server", skill)
+        self.assertIn("local third-party Instaloader login", skill)
+        self.assertIn("hidden terminal input", skill)
+        self.assertIn("third-party login client", skill)
         self.assertIn("Never ask the user to paste an Instagram password", skill)
         self.assertIn("RATE_LIMITED", skill)
         self.assertIn("PRIVATE_CONTENT", skill)
