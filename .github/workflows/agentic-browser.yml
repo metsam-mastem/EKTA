@@ -1,0 +1,33 @@
+name: Agentic Browser Policy Kernel
+
+on:
+  pull_request:
+    paths:
+      - "runtime/ekta_runtime/agentic_browser.py"
+      - "tests/test_agentic_browser.py"
+      - "schemas/agentic-browser-action.schema.json"
+      - "docs/AGENTIC_BROWSER/**"
+      - ".github/workflows/agentic-browser.yml"
+  push:
+    branches: [main]
+    paths:
+      - "runtime/ekta_runtime/agentic_browser.py"
+      - "tests/test_agentic_browser.py"
+      - "schemas/agentic-browser-action.schema.json"
+      - "docs/AGENTIC_BROWSER/**"
+      - ".github/workflows/agentic-browser.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  policy-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest -q tests/test_agentic_browser.py
+      - run: python -c "import json; json.load(open('schemas/agentic-browser-action.schema.json', encoding='utf-8'))"
