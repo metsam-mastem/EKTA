@@ -1,0 +1,27 @@
+name: Validate EKTA Knowledge Foundation
+on:
+  pull_request:
+    paths:
+      - "registry/atlases.json"
+      - "registry/knowledge-map.json"
+      - "docs/GLOBAL_KNOWLEDGE_FOUNDATION/**"
+      - "tools/validate_knowledge_foundation.py"
+      - ".github/workflows/validate-knowledge-foundation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "registry/atlases.json"
+      - "registry/knowledge-map.json"
+      - "docs/GLOBAL_KNOWLEDGE_FOUNDATION/**"
+      - "tools/validate_knowledge_foundation.py"
+      - ".github/workflows/validate-knowledge-foundation.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate knowledge registry and graph
+        run: python tools/validate_knowledge_foundation.py
