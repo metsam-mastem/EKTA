@@ -20,7 +20,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -35,7 +35,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -50,7 +50,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -65,7 +65,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -80,7 +80,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -95,7 +95,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -110,7 +110,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -125,7 +125,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -140,7 +140,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -155,7 +155,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -170,7 +170,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
@@ -185,7 +185,7 @@
       "status": "PROPOSED",
       "version": "0.1.0",
       "created_at": "2026-12-23",
-      "reviewed_at": "2026-12-23",
+      "reviewed_at": null,
       "review_interval_days": 180,
       "validation": {
         "status": "NOT_RUN",
