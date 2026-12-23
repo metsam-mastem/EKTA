@@ -15,6 +15,7 @@ Writing System is the policy and quality layer for EKTA documentation. It is not
 | Spell/grammar adapters | Optional language-specific engines | PROPOSED |
 | Link/reference validator | Relative Markdown file links and heading fragments | INITIAL PYTHON TOOL; bounded scope |
 | Terminology checker | Explicit aliases from provisional JSON registry | INITIAL PYTHON TOOL; no semantic inference |
+| Document lifecycle validator | Scoped document index, status, owner, review date and validation evidence | INITIAL PYTHON TOOL; reuses canonical artifact policy |
 | Render test harness | Renderer-specific screenshots/fixtures | PROPOSED |
 | Review workflow | Human editorial and domain review | DOCUMENTED |
 
@@ -49,4 +50,4 @@ Language engines are adapters, not authorities. They must be optional, replaceab
 - Do not claim grammar correctness from regex or spelling checks.
 
 ## Integration boundaries
-Use EKTA's existing governance, taxonomy, source/evidence and knowledge registries. Before connecting to an existing registry, inspect its schema and owner. This package is a writing policy and tooling layer, not a second canonical knowledge graph.
+Use EKTA's existing governance, taxonomy, source/evidence and knowledge registries. The scoped document registry indexes Writing System documents only; lifecycle vocabulary and policy remain governed by `docs/CANONICAL_ARTIFACT_POLICY.md`. Do not clone the repository-wide asset registry or create a competing governance authority. Before connecting to any existing registry, inspect its schema and owner. This package is a writing policy and tooling layer, not a second canonical knowledge graph.
