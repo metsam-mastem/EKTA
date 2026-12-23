@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/chap-catalog-record.schema.json",
+  "title": "EKTA chap.sch.ir Catalogue Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_key", "source_id", "portal_record_id", "title_fa", "detail_url", "retrieved_at", "rights_status", "resources"],
+  "properties": {
+    "record_key": {"type": "string", "pattern": "^CHAP-[A-Za-z0-9._-]+$"},
+    "source_id": {"const": "EKTA-SRC-000010"},
+    "portal_record_id": {"type": "string", "minLength": 1},
+    "title_fa": {"type": "string", "minLength": 1},
+    "book_code": {"type": ["string", "null"]},
+    "academic_year": {"type": ["string", "null"]},
+    "educational_period": {"type": ["string", "null"]},
+    "grade": {"type": ["string", "null"]},
+    "track": {"type": ["string", "null"]},
+    "subject_group": {"type": ["string", "null"]},
+    "curriculum_path": {"type": ["string", "null"]},
+    "detail_url": {"type": "string", "format": "uri"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "rights_status": {
+      "enum": ["REFERENCE_ONLY", "REVIEW_REQUIRED", "PERMITTED_LOCAL_PROCESSING", "PERMITTED_DERIVATIVE", "PERMITTED_REDISTRIBUTION"]
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["representation", "declared_size_text", "download_url", "rights_status"],
+        "properties": {
+          "representation": {"enum": ["segmented_part", "complete_book"]},
+          "part_ordinal": {"type": ["integer", "null"], "minimum": 1},
+          "declared_size_text": {"type": "string"},
+          "exact_size_bytes": {"type": ["integer", "null"], "minimum": 0},
+          "download_url": {"type": ["string", "null"], "format": "uri"},
+          "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+          "rights_status": {
+            "enum": ["REFERENCE_ONLY", "REVIEW_REQUIRED", "PERMITTED_LOCAL_PROCESSING", "PERMITTED_DERIVATIVE", "PERMITTED_REDISTRIBUTION"]
+          }
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
