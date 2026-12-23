@@ -19,6 +19,16 @@ This provider adapter integrates the Upload-Post API into EKTA's existing Social
 - Bounded timeout and normalized provider/transport errors.
 - No credential persistence, logging, publishing, audio downloading, or account mutation.
 
+## Research and implementation package
+
+- [API capability atlas](API_CAPABILITY_ATLAS.md)
+- [Exact ChatGPT tool inventory](TOOL_INVENTORY.md)
+- [ESPC / ICI integration design](INTEGRATION_DESIGN.md)
+- [Audio metadata and rights policy](AUDIO_ASSET_POLICY.md)
+- [Social and open-source ecosystem atlas](ECOSYSTEM_ATLAS.md)
+- [Implementation gap register and roadmap](IMPLEMENTATION_ROADMAP.md)
+- [Source register](SOURCE_REGISTER.md)
+
 ## Boundaries
 
 Upload-Post is an orchestration/API provider. Its ChatGPT connector tools and its public REST API are not the same execution surface. Tool availability in ChatGPT does not imply that every operation is present in the Python adapter. The provider contract must be checked against the current official API reference and changelog before extending it.
