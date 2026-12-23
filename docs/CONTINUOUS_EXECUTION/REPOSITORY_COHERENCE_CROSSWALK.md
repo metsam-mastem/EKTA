@@ -113,7 +113,7 @@ These packages extend and consume the existing repository audit plan; they do no
 - Plugin Orchestration implements deterministic plan-only DAG validation; it does not execute jobs.
 - EWAR currently exposes a read-only inspection allowlist; it is not a persistent scheduler.
 - UCM runtime and full cross-session recovery remain separately staged; documentation does not establish production persistence.
-- PPE architecture, prompt protocol, execution control and run schema are specifications. Runtime execution, process-restart recovery, cross-session model renewal and end-to-end acceptance remain **NOT RUN**.
+- PPE architecture, prompt protocol, execution control and run schema are specifications. A SQLite run-ledger library and focused test cases have been added on this feature branch; test execution is **NOT RUN**. Runtime API integration, worker scheduling/execution, process-restart recovery, cross-session model renewal and end-to-end acceptance remain **NOT RUN**.
 
 ## 8. Required next implementation increments
 
