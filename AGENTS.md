@@ -49,3 +49,8 @@ A change is not complete until:
 - preservation checks show no unintended deletions or renames.
 
 Allowed evidence states: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. A successful documentation-only change does not establish product-wide or production readiness.
+
+
+## ECP 2.0 interaction and delivery protocol
+
+For substantial research, engineering, repository, product and delivery tasks, use docs/HUMAN_AI_COLLABORATION/ECP_2.0/README.md and its operating runbook. ECP is a procedure layer, not a permission authority or autonomous runtime. The canonical Agent Task schema, orchestration/agents.yml, Plugin Orchestration and this repository contract remain authoritative. Maximum autonomy applies only within actual tool permissions, exact task scope and applicable approval gates. Preserve the repository's explicit owner-authorization requirement for canonical writes, protected branches, merges, releases and external side effects. Run python tools/validate_ecp.py and python -m unittest tests.test_ecp_validation -v and python -m unittest tests.test_ecp_adapter -v when changing the ECP package.
