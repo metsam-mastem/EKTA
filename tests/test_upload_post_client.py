@@ -11,6 +11,7 @@ from ekta_runtime.upload_post import (
     UploadPostClient,
     UploadPostConfigurationError,
     UploadPostProviderError,
+    UploadPostTransportError,
 )
 
 
@@ -24,8 +25,9 @@ class FakeResponse:
     def __exit__(self, *args):
         return False
 
-    def read(self):
-        return json.dumps(self.payload).encode("utf-8")
+    def read(self, size=-1):
+        raw = json.dumps(self.payload).encode("utf-8")
+        return raw if size < 0 else raw[:size]
 
 
 def test_search_instagram_audio_returns_metadata_without_downloading_audio():
@@ -88,3 +90,13 @@ def test_provider_http_errors_do_not_leak_request_headers():
         client.list_instagram_media(profile="default")
 
     assert "secret-value" not in str(error.value)
+
+
+def test_provider_response_size_is_bounded():
+    client = UploadPostClient(
+        "test-api-key",
+        opener=lambda *_: FakeResponse({"success": True, "payload": "x" * (5 * 1024 * 1024)}),
+    )
+
+    with pytest.raises(UploadPostTransportError, match="exceeds"):
+        client.list_instagram_media(profile="default")
