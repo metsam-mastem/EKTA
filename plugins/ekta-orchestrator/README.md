@@ -12,7 +12,6 @@ A skills-only ChatGPT plugin for governed EKTA orchestration: capability discove
 - `plugin.json`: Agent Plugins 1.0 manifest.
 - `skills/ekta-orchestration/SKILL.md`: operating rules and workflow.
 - `package.sh`: creates a portable ZIP package.
-- `SHA256SUMS`: checksum of the initial 0.1.0 package created during authoring.
 
 ## Important boundaries
 - This is a private, account-scoped ChatGPT plugin; it is not a public directory listing.
@@ -38,11 +37,10 @@ From this directory, run:
 ```bash
 ./package.sh
 ```
-The script writes `dist/ekta-orchestrator-0.1.0.zip`. Verify with:
+The script writes `dist/ekta-orchestrator-0.1.0.zip` and a matching `.sha256` file. Verify from the dist directory:
 ```bash
-sha256sum -c SHA256SUMS
+cd dist && sha256sum -c ekta-orchestrator-0.1.0.zip.sha256
 ```
-The checksum file is for the initial package; regenerate it when the source/version changes.
 
 ## Updating
 - Bump `version` in `plugin.json` using strict SemVer.
