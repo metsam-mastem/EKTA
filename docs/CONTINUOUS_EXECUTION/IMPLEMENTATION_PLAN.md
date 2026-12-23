@@ -2,7 +2,7 @@
 
 **Plan ID:** EKTA-PPE-PLAN-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED — no runtime work claimed
+**Status:** IN PROGRESS — initial durable ledger library added; integration and verification remain open
 
 ## 1. Reuse-first implementation sequence
 
@@ -58,3 +58,12 @@ Do not enable arbitrary shell execution, autonomous repository publication or pr
 - **Commercial release:** approved release artifact, reproducible evidence, license and rights review, published documentation and support/incident process.
 
 Each level requires exact commit, test run and evidence links. No level is inferred from documentation completeness.
+
+
+## 5. Implementation checkpoint — feature branch
+
+- Added `runtime/ekta_runtime/wbr_ledger.py`: SQLite-backed run aggregate persistence, append-only event sequencing, idempotent submission, guarded state transitions and digest-verified checkpoints.
+- Added `tests/test_wbr_ledger.py`: creation, idempotency, state-transition, checkpoint restart/readback, digest-tamper and missing-record cases.
+- Implementation scope is intentionally limited to persistence primitives. It does not execute work packages, schedule workers, call models, expose a public API, or authorize side effects.
+- Test execution and exact-head CI: NOT RUN at the time of this checkpoint.
+- Next: run focused tests; add migration/lease/recovery coverage; connect the ledger through WBR API and the existing Plugin Orchestration planner; then add UCM/DARBAST context assembly.
