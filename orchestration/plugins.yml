@@ -310,3 +310,22 @@ plugins:
     timeout_seconds: 900
     evidence_required: true
     notes: "Research conclusions require claim-level source records; registry status is not evidence of execution."
+  - plugin_id: "uapge.website.generator"
+    version: "0.1.0"
+    name: "UAPGE Website Scaffold Generator"
+    description: "Manual-handoff registration for the deterministic UAPGE static Web/PWA scaffold generator."
+    kind: "service"
+    status: "registered"
+    owner: "EKTA UAPGE"
+    license: "Apache-2.0"
+    tool_versions: ["UAPGE CLI 0.2.0"]
+    platforms: []
+    capabilities: [BUILD]
+    permissions: [filesystem.read, filesystem.write]
+    dependencies: []
+    execution_mode: "manual_handoff"
+    input_schemas: ["schemas/uapge-app-brief.schema.json"]
+    output_schemas: []
+    timeout_seconds: 300
+    evidence_required: true
+    notes: "Registered metadata only. Plugin Orchestration has no execution adapter for this manifest; workflow planning must not execute it. The CLI writes only to a new output directory and does not overwrite existing output, execute generated code or access the network."
