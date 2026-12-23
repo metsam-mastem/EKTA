@@ -42,3 +42,16 @@
 - Inline code, fenced code and URL payloads are excluded from scanning.
 - Findings are advisory and never auto-corrected.
 - Registry scope is provisional; repository-wide glossary reconciliation remains NOT RUN.
+
+
+## Document lifecycle QA (initial)
+- Registry schema and scope are explicit.
+- Document IDs and paths must be unique.
+- Paths must remain inside the repository and resolve to files.
+- Lifecycle status must belong to the declared vocabulary.
+- Semantic version and ISO dates are checked.
+- Review overdue is a warning, not an automatic status change.
+- `VALIDATED` requires a PASS result and exact commit SHA.
+- `SUPERSEDED` requires a successor reference.
+- The validator is read-only and does not approve, promote or rewrite documents.
+- Coverage is limited to the Writing System registry; repository-wide documentation inventory is NOT RUN.
