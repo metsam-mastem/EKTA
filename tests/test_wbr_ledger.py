@@ -54,7 +54,7 @@ def test_create_run_persists_and_appends_creation_event(ledger: WBRRunLedger) ->
 
 def test_idempotent_submission_returns_existing_run(ledger: WBRRunLedger) -> None:
     first = ledger.create_run(make_record(), idempotency_key="same-request")
-    second = ledger.create_run(make_record(), idempotency_key="same-request")
+    second = ledger.create_run(make_record("run-test-0002"), idempotency_key="same-request")
 
     assert first["run_id"] == second["run_id"]
     assert ledger.get_run(first["run_id"])["event_sequence"] == 1
