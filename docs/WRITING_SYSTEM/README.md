@@ -56,3 +56,8 @@
 
 ## معیار پذیرش نسخه
 نسخه زمانی قابل انتشار است که: معنا و منابع قابل‌ردیابی باشند؛ ساختار قابل پیمایش باشد؛ متن فارسی و انگلیسی بدون آشفتگی خوانده شود؛ نمونه‌های ترکیبی در مقصد واقعی رندر شوند؛ و محدودیت‌های شناخته‌شده ثبت شده باشند.
+
+
+## Document lifecycle control
+
+The scoped document registry and read-only validator are described in [tools/README.md](tools/README.md). They reuse EKTA's canonical artifact lifecycle policy and do not replace repository-wide governance.
