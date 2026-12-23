@@ -53,7 +53,7 @@ An empty queue is not proof of completion. Missing handlers, exceptions, and blo
 
 ## 6. Repetition and continuation
 
-A closed ring is immutable for that cycle. A new source revision, newly discovered evidence, changed stage definition, or reopened blocker creates a new cycle with explicit lineage. The system must not claim permanent completeness for a mutable repository. Completeness is always scoped to a source snapshot, configured stage set, and declared exclusions.
+A closed ring is immutable for that cycle. A new source revision, newly discovered evidence, changed stage definition, or reopened blocker creates a new cycle with explicit lineage. The system must not claim permanent completeness for a mutable repository. Completeness is always scoped to a source snapshot, configured stage set, and declared exclusions. The current controller keeps task state in memory; durable checkpoint serialization and restoration are not yet implemented. The journal is durable event history, not a complete resumable checkpoint.
 
 ## 7. Knowledge outputs (planned stage interfaces)
 
@@ -83,7 +83,7 @@ The graph and tree are projections over one canonical node/edge/evidence model; 
 
 Implemented primitives: byte streaming and SHA-256, deterministic file walk, pluggable stage dispatch, dynamic task discovery, independent closure observer, bounded execution, and JSONL evidence journal.
 
-Not yet implemented: Git object adapter, archive recursion, format-specific parsers, semantic extraction, graph persistence/export, incremental diff engine, cross-repository federation, distributed workers, and user-defined stage catalog. These remain explicit work items, not claimed capabilities.
+Not yet implemented: Git object adapter, archive recursion, format-specific parsers, semantic extraction, graph persistence/export, incremental diff engine, cross-repository federation, distributed workers, user-defined stage catalog, and durable checkpoint restoration. These remain explicit work items, not claimed capabilities.
 
 ## 10. Acceptance
 
