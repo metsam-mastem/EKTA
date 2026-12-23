@@ -16,7 +16,7 @@ This register lists upstream discovery references. It does not certify current r
 | COLMAP | Photogrammetry/SfM | https://colmap.github.io/ |
 | Gmsh | Meshing | https://gmsh.info/ |
 | SALOME | CAD/CAE pre/post | https://www.salome-platform.org/ |
-| CalculiX | FEM | http://www.calculix.de/ |
+| CalculiX | FEM | https://www.calculix.de/ |
 | Elmer FEM | Multiphysics | https://www.elmerfem.org/ |
 | OpenFOAM | CFD | https://www.openfoam.com/ |
 | LinuxCNC | CNC control | https://linuxcnc.org/ |
