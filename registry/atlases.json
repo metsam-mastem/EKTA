@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,40 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "Engineering Toolchain Atlas",
+      "short_name": "EETA",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Engineering software discovery and orchestration across CAD, drafting, CAE, CAM, reverse engineering, metrology, fabrication, Linux CLI and authorized security assessment.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ENGINEERING_TOOLCHAIN_ATLAS",
+      "entry_document": "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-01",
+        "UKA-07",
+        "UKA-09",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/PIPELINE_CATALOG.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/ADAPTER_CONTRACT.md",
+        "data/engineering-toolchain-catalog.json",
+        "schemas/engineering-toolchain-entry.schema.json",
+        "tools/validate_engineering_toolchain.py",
+        "tests/test_engineering_toolchain.py"
+      ],
+      "notes": "Initial 36-record discovery catalog and pipeline specifications. No tool installation, adapter runtime, license verification or physical/security execution is claimed."
     }
   ]
 }
