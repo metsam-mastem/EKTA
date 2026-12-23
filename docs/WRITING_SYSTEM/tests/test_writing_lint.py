@@ -41,6 +41,12 @@ class WritingLintTests(unittest.TestCase):
     def test_clean_mixed_language_sentence(self):
         self.assertEqual(self.rules("برای اجرا از گزینه `--dry-run` استفاده کنید.\n"), set())
 
+    def test_inline_code_mask_does_not_create_false_repeated_spaces(self):
+        self.assertNotIn("W103", self.rules("متن `code` ادامه دارد.\n"))
+
+    def test_url_mask_does_not_create_false_repeated_spaces(self):
+        self.assertNotIn("W103", self.rules("متن https://example.com ادامه دارد.\n"))
+
 
 if __name__ == "__main__":
     unittest.main()
