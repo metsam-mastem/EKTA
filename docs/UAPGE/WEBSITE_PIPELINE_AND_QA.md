@@ -2,7 +2,7 @@
 
 **Profile:** `uapge.profile.website`  
 **Version:** 0.1.0  
-**Status:** DOCUMENTED — target pipeline; only the initial Web/PWA scaffold is implemented
+**Status:** DOCUMENTED — target pipeline; initial Web/PWA scaffold and read-only atlas context resolver are implemented
 
 ## 1. End-to-end workflow
 
@@ -11,16 +11,17 @@ flowchart TD
   A[Discover request and constraints] --> B[Resolve source evidence and canonical knowledge]
   B --> C[Compile UAPGE Application Brief]
   C --> D[Validate schema and unresolved fields]
-  D --> E[Resolve design and typography profile]
-  E --> F[Select architecture and target route]
-  F --> G[Check adapter, host and policy]
-  G --> H[Generate Web/PWA scaffold]
-  H --> I[Static and structural QA]
-  I --> J[Browser, accessibility and performance QA]
-  J --> K[Security and integration QA]
-  K --> L[Package through AEDS / Delivery]
-  L --> M[Approval and publication]
-  M --> N[Handover and maintenance]
+  D --> E[Resolve atlas context references — read-only]
+  E --> F[Resolve design and typography profile]
+  F --> G[Select architecture and target route]
+  G --> H[Check adapter, host and policy]
+  H --> I[Generate Web/PWA scaffold]
+  I --> J[Static and structural QA]
+  J --> K[Browser, accessibility and performance QA]
+  K --> L[Security and integration QA]
+  L --> M[Package through AEDS / Delivery]
+  M --> N[Approval and publication]
+  N --> O[Handover and maintenance]
 ```
 
 A failed or blocked gate stops promotion. A successful stage does not imply that later stages passed.
@@ -31,6 +32,7 @@ A failed or blocked gate stops promotion. A successful stage does not imply that
 |---|---|---|---|
 | Discover | User request, existing project context | Requirements candidate | UPDS / UAPGE |
 | Evidence | Topic, sources, canonical records | Evidence bundle | Source/evidence contracts, RAG |
+| Atlas context | Validated brief topic tags + atlas registry | Read-only context manifest with selected IDs and source paths | `runtime/ekta_runtime/website_context.py`, Atlas of Atlases |
 | Brief | Approved requirements | UAPGE Application Brief | `schemas/uapge-app-brief.schema.json` |
 | Design | Brand/context, audience, content direction | Design profile reference | Contextual Style Engine, Design Resource Atlas |
 | Architecture | Brief, target and constraints | Route plan | UAPGE, Software Intelligence |
@@ -100,7 +102,8 @@ Reference: [web.dev — Core Web Vitals](https://web.dev/articles/vitals).
 | Layer | Planned tools / method | State |
 |---|---|---|
 | Brief schema | Existing JSON Schema validator | Implemented in UAPGE |
-| Generator unit tests | pytest / unittest | Existing focused tests; exact-head run not performed in this work session |
+| Atlas context selection | `uapge context --brief ...` | Read-only resolver implemented; plugin execution adapter remains manual-handoff |
+| Generator and context unit tests | pytest / unittest | Focused tests added; exact-head GitHub Actions validation pending |
 | HTML validation | Nu HTML Checker or equivalent | Not integrated |
 | Accessibility | axe-core + manual keyboard/screen-reader review | Not integrated |
 | Browser E2E | Playwright or equivalent | Not integrated |
@@ -108,6 +111,16 @@ Reference: [web.dev — Core Web Vitals](https://web.dev/articles/vitals).
 | PWA/offline | Real browser install, cache update and offline reload | Not integrated |
 | Security | Dependency, headers, CSP, secret and form-abuse review | Not integrated |
 | Delivery integrity | Existing AEDS / Delivery Control Plane | Reuse; target website pipeline not verified end-to-end |
+
+## 6.1 Atlas context resolver
+
+The read-only context resolver is invoked from the UAPGE CLI:
+
+```bash
+uapge context --brief docs/UAPGE/examples/sheed-powerhub-brief.json --root .
+```
+
+It returns active atlas IDs, matched routing tags, bounded relation evidence and canonical entry-document references. It does not read/copy atlas content, modify registry files or access the network. The Plugin Orchestration adapter remains manual-handoff until its execution contract is implemented.
 
 ## 7. Failure and status semantics
 
