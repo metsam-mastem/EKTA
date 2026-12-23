@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/dao-manifest.schema.json",
+  "title": "EKTA DAO Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dao_id", "name", "purpose", "governance_model", "version"],
+  "properties": {
+    "dao_id": {"type": "string", "pattern": "^DAO-[A-Z0-9][A-Z0-9-]{2,63}$"},
+    "name": {"type": "string", "minLength": 1},
+    "purpose": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "governance_model": {"enum": ["one_member_one_vote", "token_weighted", "share_weighted", "reputation_weighted", "quadratic", "conviction", "hybrid"]},
+    "execution_profile": {"enum": ["local_first", "federated", "hybrid", "on_chain"]},
+    "chain_id": {"type": ["integer", "null"], "minimum": 1},
+    "treasury_adapter": {"type": ["string", "null"]},
+    "legal_wrapper": {"type": ["string", "null"]},
+    "policy_uri": {"type": ["string", "null"], "format": "uri"}
+  }
+}
