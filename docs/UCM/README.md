@@ -1,9 +1,9 @@
 # EKTA Universal Canonical Memory (UCM)
 
 **Document ID:** EKTA-UCM-README-0001  
-**Version:** 0.2.2  
-**Status:** SPECIFICATION + FIRST RUNTIME SLICE; verification pending  
-**Date:** 2026-12-20
+**Version:** 0.3.0  
+**Status:** SPECIFICATION + IMPLEMENTED LOCAL CONTEXT RUNTIME; commercial readiness pending  
+**Date:** 2026-12-23
 
 ## Purpose
 
@@ -15,6 +15,7 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 
 - [Integrated memory and context atlas](MEMORY_CONTEXT_ATLAS.md)
 - [Runtime v0.1](RUNTIME_V0.1.md)
+- [Scoped Context Runtime v0.3](CONTEXT_RUNTIME_V0.3.md)
 - [Specification](SPECIFICATION.md)
 - [Architecture](ARCHITECTURE.md)
 - [Canonical data model](DATA_MODEL.md)
@@ -37,6 +38,7 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 - [Reference memory JSON Schema](../../schemas/ucm/memory-record.schema.json)
 - [Narrative record JSON Schema](../../schemas/ucm/narrative-record.schema.json)
 - [Temporal event JSON Schema](../../schemas/ucm/event-record.schema.json)
+- [Context package JSON Schema](../../schemas/ucm/context-package.schema.json)
 - [Reference SQLite schema](reference/sqlite-schema.sql)
 
 ## Authority and maturity
@@ -71,7 +73,7 @@ The existing local runtime slice describes Markdown, TXT and JSON ingestion, raw
 
 ## v0.2 extension
 
-The v0.2 documentation adds narrative projections, temporal dimensions, memory/domain classification, context retrieval governance, consolidation/replay contracts, conversation coverage policy, project execution control and operational/commercial use cases. These are specifications on the feature branch; implementation and test status remain separate.
+The v0.2 documentation and schemas were merged in PR #342. Narrative projections, temporal event persistence, consolidation/replay and conversation import still require runtime implementation; specification presence is not runtime completion.
 
 ## Non-goals
 

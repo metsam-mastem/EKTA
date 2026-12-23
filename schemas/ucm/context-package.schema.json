@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/ucm/context-package.schema.json",
+  "title": "EKTA UCM Context Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "context_version",
+    "query",
+    "records",
+    "manifest"
+  ],
+  "properties": {
+    "context_version": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "memory_id",
+          "canonical_name",
+          "memory_class",
+          "domain_refs",
+          "content",
+          "scope",
+          "source_ids",
+          "epistemic_status",
+          "recorded_at"
+        ],
+        "properties": {
+          "memory_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonical_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "memory_class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "media_type",
+              "text"
+            ],
+            "properties": {
+              "media_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "visibility"
+            ],
+            "properties": {
+              "visibility": {
+                "enum": [
+                  "project",
+                  "global"
+                ]
+              },
+              "project_id": {
+                "type": "string"
+              },
+              "tenant_id": {
+                "type": "string"
+              }
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "epistemic_status": {
+            "type": "string"
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context_digest",
+        "scope",
+        "candidate_count",
+        "scope_eligible_count",
+        "excluded_scope_count",
+        "budget_skipped_count",
+        "included_count",
+        "included_chars",
+        "memory_ids",
+        "source_ids",
+        "global_included",
+        "content_trust",
+        "instructions"
+      ],
+      "properties": {
+        "context_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "project_id",
+            "tenant_id",
+            "include_global"
+          ],
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tenant_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "include_global": {
+              "type": "boolean"
+            }
+          }
+        },
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope_eligible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_scope_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget_skipped_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "included_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memory_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "global_included": {
+          "type": "boolean"
+        },
+        "content_trust": {
+          "const": "UNTRUSTED_SOURCE_DATA"
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
