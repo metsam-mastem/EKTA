@@ -34,7 +34,9 @@
     "session_file_is_sensitive": true,
     "oauth_required": false,
     "oauth_instaloader_interchange": false,
-    "notes": "Instaloader third-party interactive login is not an official Instagram authorization. Session files are bearer credentials. This mode may trigger account restrictions; stop on challenge, checkpoint or rate limit."
+    "notes": "Instaloader third-party interactive login is not an official Instagram authorization. Session files are bearer credentials. This mode may trigger account restrictions; stop on challenge, checkpoint or rate limit.",
+    "password_input": false,
+    "session_file_import": false
   },
   "operations": [
     {
