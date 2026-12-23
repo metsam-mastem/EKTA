@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/apparel-print/work-order.schema.json",
+  "title": "EKTA Apparel and Print Work Order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["work_order_id", "customer_order_id", "business_unit", "status", "deliverable_id", "revision"],
+  "properties": {
+    "work_order_id": {"type": "string", "minLength": 3},
+    "customer_order_id": {"type": "string", "minLength": 3},
+    "business_unit": {"enum": ["APPAREL", "PRINT"]},
+    "status": {"enum": ["DRAFT", "QUOTED", "APPROVED", "PLANNED", "IN_PROGRESS", "ON_HOLD", "QC", "COMPLETED", "CANCELLED"]},
+    "deliverable_id": {"type": "string", "minLength": 3},
+    "revision": {"type": "integer", "minimum": 1},
+    "parent_work_order_id": {"type": ["string", "null"]},
+    "product_family_id": {"type": ["string", "null"], "pattern": "^AP-[0-9]{4}$"},
+    "artwork_revision": {"type": ["string", "null"]},
+    "material_lot_ids": {"type": "array", "items": {"type": "string"}},
+    "routing": {"type": "array", "items": {"type": "object", "required": ["operation_id", "work_centre"], "properties": {"operation_id": {"type": "string"}, "work_centre": {"type": "string"}, "sequence": {"type": "integer", "minimum": 1}, "status": {"type": "string"}}}},
+    "quantity": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "unit": {"type": ["string", "null"]},
+    "due_date": {"type": ["string", "null"], "format": "date"},
+    "quality_plan_id": {"type": ["string", "null"]},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}
