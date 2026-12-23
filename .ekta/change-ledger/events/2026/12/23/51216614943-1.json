@@ -1,0 +1,39 @@
+{
+  "event_id": "51216614943-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T04:45:53+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51216614943-1",
+    "workflow_run_id": "51216614943",
+    "ref": "refs/heads/feat/aeris-assurance-baseline-2026-12-23",
+    "commit_sha": "50f54ebaa5cc73e6cdf11a7ef9a4abe1c4a81619",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(aeris): record change-ledger concurrency finding",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51216614943"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
