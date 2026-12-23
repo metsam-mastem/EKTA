@@ -41,7 +41,7 @@ The source repository is MIT-licensed. Preserve its `LICENSE` and copyright noti
 
 ## Operational runbook
 
-See [IMPORT_PIPELINE.md](./IMPORT_PIPELINE.md) for submodule acquisition, live MCP schema discovery, pagination strategy, normalized record contract and execution status.
+See [IMPORT_PIPELINE.md](./IMPORT_PIPELINE.md) for submodule acquisition, live MCP schema discovery, pagination strategy, normalized record contract and execution status. See [SITE_CONTENT_INVENTORY.md](./SITE_CONTENT_INVENTORY.md) for the extracted public page and content inventory.
 
 ## Repository placement
 
