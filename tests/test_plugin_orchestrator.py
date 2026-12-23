@@ -63,6 +63,10 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(manifest["status"], "registered")
         self.assertEqual(manifest["execution_mode"], "manual_handoff")
         self.assertIn("filesystem.write", manifest["permissions"])
+        context_manifest = plugins["uapge.website.context"]
+        self.assertEqual(context_manifest["status"], "registered")
+        self.assertEqual(context_manifest["execution_mode"], "manual_handoff")
+        self.assertIn("filesystem.read", context_manifest["permissions"])
 
         plan = WorkflowPlanner(plugins).plan(
             workflow["tasks"],
@@ -72,6 +76,8 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(plan["tasks"][0]["status"], "PLANNED")
         self.assertEqual(plan["tasks"][1]["status"], "BLOCKED")
         self.assertIn("plugin_status_registered", plan["tasks"][1]["block_reasons"])
+        self.assertEqual(plan["tasks"][2]["status"], "BLOCKED")
+        self.assertIn("plugin_status_registered", plan["tasks"][2]["block_reasons"])
 
     def test_planner_blocks_unavailable_plugin_and_ungranted_capability(self):
         planner = WorkflowPlanner({
