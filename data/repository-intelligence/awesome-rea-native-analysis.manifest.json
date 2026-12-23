@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ekta.repository_intelligence.awesome_rea.native_analysis",
+  "title": "Awesome-REA Native Analysis Repository Snapshot",
+  "source_url": "https://github.com/reacher-z/Awesome-REA/blob/main/docs/repositories/native-analysis.md",
+  "source_repository": "reacher-z/Awesome-REA",
+  "source_revision": "f333d7b65e425d5db485f702613c515c5abfa3f4",
+  "source_file": "docs/repositories/native-analysis.md",
+  "source_catalog_license": "MIT",
+  "item_license_policy": "Each referenced repository retains its own license; no source code is mirrored.",
+  "source_catalog_snapshot_date": "2026-10-20",
+  "retrieved_at_utc": "2026-12-23",
+  "parsed_line_count": 838,
+  "unique_repository_count": 838,
+  "curated_resource_reference_count": 147,
+  "paper_reference_repository_count": 7,
+  "source_line_count": 849,
+  "data_file": "data/repository-intelligence/awesome-rea-native-analysis.jsonl",
+  "review_policy": "Automatically discovered candidates remain DISCOVERED_NOT_REVIEWED until repository metadata, source license, maintenance, security, and EKTA fit are independently assessed.",
+  "limitations": [
+    "Star counts are collection-time snapshots, not current live values.",
+    "Descriptions are upstream metadata and may be stale or unverified.",
+    "Individual repository licenses are not inherited from the MIT catalog.",
+    "This dataset is a discovery index, not an endorsement or execution record."
+  ],
+  "source_blob_sha": "f295abd3f8bdabe6904479842d8ff6bf02359f8c"
+}

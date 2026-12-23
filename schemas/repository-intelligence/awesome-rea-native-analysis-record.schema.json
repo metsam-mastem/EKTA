@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/repository-intelligence/awesome-rea-native-analysis-record.schema.json",
+  "title": "Awesome-REA Native Analysis Candidate Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "category",
+    "repository",
+    "repository_url",
+    "description",
+    "stars_snapshot",
+    "curated_resources",
+    "papers",
+    "source_line_number",
+    "source_line",
+    "review_status",
+    "license_status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^AWESOME-REA-NATIVE-[0-9]{4}$"
+    },
+    "category": {
+      "const": "native-analysis"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 3
+    },
+    "repository_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/"
+    },
+    "description": {
+      "type": "string"
+    },
+    "stars_snapshot": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "curated_resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "source_line_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_line": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_status": {
+      "const": "DISCOVERED_NOT_REVIEWED"
+    },
+    "license_status": {
+      "const": "INDIVIDUAL_REPOSITORY_LICENSE_NOT_REVIEWED"
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "ekta.repository_intelligence.external_adapters",
+  "updated_at": "2026-12-23",
+  "status": "RESEARCHED",
+  "integration_parent": "docs/REPOSITORY_INTELLIGENCE/",
+  "policy": {
+    "read_only_default": true,
+    "execute_untrusted_source": false,
+    "hosted_processing_requires_privacy_review": true,
+    "raw_outputs_tracked_by_default": false,
+    "require_immutable_revision": true,
+    "require_output_sha256": true,
+    "github_write_requires_explicit_approval": true
+  },
+  "adapters": [
+    {
+      "id": "rka.gitnexus",
+      "name": "GitNexus",
+      "kind": "code-knowledge-graph",
+      "url": "https://github.com/abhigyanpatwari/GitNexus",
+      "capabilities": [
+        "symbol_graph",
+        "call_graph",
+        "dependency_graph",
+        "execution_flow",
+        "query",
+        "context",
+        "impact",
+        "trace",
+        "detect_changes",
+        "semantic_rename"
+      ],
+      "integration_modes": [
+        "cli",
+        "mcp",
+        "web_ui"
+      ],
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "license_status": "COMMERCIAL_USE_BLOCKED_PENDING_SEPARATE_LICENSE",
+      "disposition": "REFERENCE_ONLY",
+      "evidence_status": "RESEARCHED",
+      "notes": "Current upstream package version 1.6.12; MCP reference lists 19 tools (17 per-repo + 2 group); 18 registered language providers plus experimental R; Node.js 22.18+ or 24.11+. Tree-sitter + LadybugDB; local indexing. `analyze` writes AGENTS.md/CLAUDE.md and agent setup files by default; use --index-only for a non-mutating index-only pass. Commercial use blocked by PolyForm Noncommercial 1.0.0.",
+      "version_observed": "1.6.12",
+      "source_revision": "caa19309c3dc94d035ddaf097d7347a9c84f9bbd",
+      "mcp_tools": [
+        "list_repos",
+        "query",
+        "context",
+        "impact",
+        "trace",
+        "detect_changes",
+        "check",
+        "rename",
+        "cypher",
+        "route_map",
+        "tool_map",
+        "shape_check",
+        "api_impact",
+        "explain",
+        "pdg_query",
+        "read_file",
+        "grep",
+        "group_list",
+        "group_sync"
+      ],
+      "mutating_tools": [
+        "rename (only when dry_run=false and a valid plan_token is supplied)",
+        "group_sync"
+      ]
+    },
+    {
+      "id": "rka.deepwiki",
+      "name": "DeepWiki",
+      "kind": "generated-repository-wiki",
+      "url": "https://deepwiki.com/",
+      "mcp_url": "https://mcp.deepwiki.com/mcp",
+      "capabilities": [
+        "ask_question",
+        "read_wiki_structure",
+        "read_wiki_contents"
+      ],
+      "integration_modes": [
+        "hosted_web",
+        "remote_mcp"
+      ],
+      "license": "SERVICE_TERMS",
+      "license_status": "TERMS_REVIEW_REQUIRED",
+      "disposition": "OPTIONAL_PUBLIC_REPOSITORY_ADAPTER",
+      "evidence_status": "RESEARCHED",
+      "notes": "Private repository indexing requires a Devin account."
+    },
+    {
+      "id": "rka.zread",
+      "name": "Zread",
+      "kind": "generated-repository-wiki",
+      "url": "https://zread.ai/",
+      "source_url": "https://github.com/ZreadAI/zread_cli",
+      "capabilities": [
+        "repository_documentation",
+        "wiki_reader",
+        "local_repository_documentation"
+      ],
+      "integration_modes": [
+        "hosted_web",
+        "cli"
+      ],
+      "license": "UNVERIFIED_FOR_SERVICE_AND_SOURCE",
+      "license_status": "REVIEW_REQUIRED",
+      "disposition": "OPTIONAL_EVALUATION",
+      "evidence_status": "RESEARCHED"
+    },
+    {
+      "id": "rka.gitmcp",
+      "name": "GitMCP",
+      "kind": "repository-context-mcp",
+      "url": "https://gitmcp.io/docs",
+      "capabilities": [
+        "repository_specific_remote_mcp_endpoint",
+        "public_github_repository_documentation",
+        "repository_context_retrieval"
+      ],
+      "integration_modes": [
+        "remote_mcp"
+      ],
+      "license": "SERVICE_TERMS",
+      "license_status": "TERMS_REVIEW_REQUIRED",
+      "disposition": "OPTIONAL_PUBLIC_REPOSITORY_MCP_ADAPTER",
+      "evidence_status": "RESEARCHED",
+      "notes": "Remote MCP server. Generic docs endpoint: https://gitmcp.io/docs; repository-specific endpoint pattern: https://gitmcp.io/{owner}/{repo}. Public GitHub repository context; supports remote HTTP/SSE client configuration. Do not assume private-repository support or command execution."
+    },
+    {
+      "id": "rka.apify-gitmcp-actor",
+      "name": "Apify GitMCP Universal Repository Processor",
+      "kind": "repository-knowledge-pack-actor",
+      "url": "https://apify.com/theguide/gitmcp-universal-repository-processor",
+      "capabilities": [
+        "repository_clone_and_filter",
+        "code_docs_issues_scopes",
+        "zip_export",
+        "manifest_json",
+        "dataset_export",
+        "optional_git_history",
+        "mcp_json_output"
+      ],
+      "integration_modes": [
+        "apify_actor",
+        "api"
+      ],
+      "license": "COMMUNITY_ACTOR_TERMS",
+      "license_status": "ACTOR_CODE_AND_DATA_TERMS_REVIEW_REQUIRED",
+      "disposition": "OPTIONAL_PAID_ACQUISITION_BLOCKED_PENDING_REVIEW",
+      "evidence_status": "RESEARCHED",
+      "notes": "Community-maintained Actor by TheGuide; listing showed 0 users, 0.0 rating, last modified about 3 months earlier, and price from $500 per 1000 processed repositories at retrieval. Input supports repositoryUrl, optional accessToken, branch, scopes code/docs/issues, outputFormats mcp/json, maxFileSizeMb and optional last-100-commit history. Outputs dataset, REPOSITORY_ZIP and MANIFEST.json. Verify current pricing, implementation, token scope and terms before any paid run."
+    },
+    {
+      "id": "rka.gitpick",
+      "name": "GitPick",
+      "kind": "selective-source-acquisition",
+      "url": "https://www.npmjs.com/package/gitpick",
+      "source_url": "https://github.com/nrjdalal/gitpick",
+      "capabilities": [
+        "file_pick",
+        "folder_pick",
+        "branch_pick",
+        "commit_pick",
+        "dry_run",
+        "interactive_selection",
+        "recursive_submodules"
+      ],
+      "integration_modes": [
+        "npx",
+        "npm_cli"
+      ],
+      "license": "MIT",
+      "license_status": "SOURCE_LICENSE_OBSERVED",
+      "disposition": "OPTIONAL_ACQUISITION_TOOL",
+      "evidence_status": "RESEARCHED",
+      "version_observed": "6.1.1",
+      "notes": "MIT, zero dependencies, version 6.1.1. Supports GitHub/GitLab/Bitbucket/Codeberg and file/folder/branch/commit selection. Use --dry-run. Important: .gitpick.json/.jsonc multi-pick config applies overwrite (-o) to all entries by default; do not use that mode against canonical EKTA paths."
+    },
+    {
+      "id": "rka.codebase-memory-mcp",
+      "name": "Codebase Memory MCP",
+      "kind": "code-knowledge-graph",
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "capabilities": [
+        "persistent_code_graph",
+        "tree_sitter_analysis",
+        "mcp_tools",
+        "cli",
+        "change_aware_test_selection"
+      ],
+      "integration_modes": [
+        "local_binary",
+        "npm_wrapper",
+        "mcp"
+      ],
+      "license": "MIT",
+      "license_status": "SOURCE_LICENSE_OBSERVED",
+      "disposition": "PREFERRED_COMMERCIAL_COMPATIBLE_EVALUATION_CANDIDATE",
+      "evidence_status": "RESEARCHED",
+      "version_observed": "0.13.0",
+      "source_revision": "48e8877b3a681d162fc0bdc873e227b61653773a",
+      "notes": "Latest release v0.13.0 (2026-12-09); 17 MCP tools, 165 languages, 48 agent/client integration surfaces; native C backend, Tree-sitter, SQLite graph; single static binary with no language runtime. Linux ARM64 portable release asset ~50.2 MB; SLSA 3 provenance and SHA-256 checksums. Android/Termux ABI compatibility is NOT VERIFIED.",
+      "mcp_tools": [
+        "index_repository",
+        "list_projects",
+        "delete_project",
+        "index_status",
+        "check_index_coverage",
+        "search_graph",
+        "trace_path",
+        "detect_changes",
+        "query_graph",
+        "get_graph_schema",
+        "compare_graphs",
+        "get_code_snippet",
+        "get_file_outline",
+        "get_architecture",
+        "search_code",
+        "manage_adr",
+        "ingest_traces"
+      ],
+      "mutating_tools": [
+        "index_repository",
+        "delete_project",
+        "manage_adr (write modes)",
+        "ingest_traces"
+      ]
+    },
+    {
+      "id": "rka.chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "kind": "browser-runtime-inspection",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "capabilities": [
+        "browser_automation",
+        "network_inspection",
+        "console_inspection",
+        "screenshots",
+        "performance_traces"
+      ],
+      "integration_modes": [
+        "mcp",
+        "cli"
+      ],
+      "license": "BSD-3-Clause",
+      "license_status": "SOURCE_LICENSE_OBSERVED",
+      "disposition": "OPTIONAL_RUNTIME_EVIDENCE_ADAPTER",
+      "evidence_status": "RESEARCHED",
+      "version_observed": "1.17.0",
+      "source_revision": "4b0b9ebe621153e0ef7269ad2d8445d8133c467f",
+      "notes": "Upstream LICENSE and package.json specify BSD-3-Clause (landscape listing says Apache-2.0, which conflicts). package.json Node engine: ^20.19.0 || ^22.12.0 || >=23; Puppeteer-based browser control, network/console inspection and performance tracing. Android runtime compatibility is not verified."
+    },
+    {
+      "id": "rka.algolia-docsearch-mcp",
+      "name": "Algolia DocSearch MCP",
+      "kind": "external-documentation-search",
+      "url": "https://docsearch.algolia.com/docs/mcp/overview/",
+      "mcp_url": "https://mcp.algolia.com/1/docsearch/mcp",
+      "capabilities": [
+        "public_developer_documentation_search"
+      ],
+      "integration_modes": [
+        "remote_mcp"
+      ],
+      "license": "SERVICE_TERMS",
+      "license_status": "TERMS_REVIEW_REQUIRED",
+      "disposition": "OPTIONAL_DOCUMENTATION_ADAPTER",
+      "evidence_status": "RESEARCHED",
+      "mcp_tools": [
+        "algolia_docsearch_search_docs",
+        "algolia_docsearch_resolve_docset",
+        "algolia_docsearch_query_docs"
+      ],
+      "notes": "Remote HTTP MCP endpoint https://mcp.algolia.com/1/docsearch/mcp; no authentication; three tools for one-shot docs search and resolve/query workflows; public documentation only, no private repos or internal docs."
+    },
+    {
+      "id": "rka.git2txt",
+      "name": "git2txt",
+      "kind": "repository-text-concatenation",
+      "url": "https://github.com/addyosmani/git2txt",
+      "source_url": "https://www.npmjs.com/package/git2txt",
+      "capabilities": [
+        "public_github_repository_download",
+        "text_file_concatenation",
+        "binary_exclusion",
+        "file_size_threshold",
+        "node_cli"
+      ],
+      "integration_modes": [
+        "npm_cli"
+      ],
+      "license": "MIT",
+      "license_status": "SOURCE_LICENSE_OBSERVED",
+      "disposition": "LOW_PRIORITY_DIGEST_BENCHMARK",
+      "evidence_status": "RESEARCHED",
+      "version_observed": "1.0.6",
+      "source_revision": "e8db771b976d1f463d6b5492beb5ec1c9687328d",
+      "notes": "Node.js >=18; default 100 KB file threshold, binary files and node_modules/.git excluded. Last upstream commit observed 2024-11-22. Overlaps GitIngest and EKTA local digest; benchmark only, not a core dependency."
+    }
+  ],
+  "python_packages": [
+    {
+      "id": "rka.package.repowiki",
+      "distribution": "repowiki",
+      "requested_command": "pip install repowiki",
+      "version_observed": "0.32.0",
+      "license": "MIT",
+      "python_requires": ">=3.10",
+      "disposition": "ISOLATED_EVALUATION_CANDIDATE",
+      "evidence_status": "RESEARCHED",
+      "notes": "Alpha; local/GitHub scans, Markdown/JSON/HTML export, SQLite, optional web UI; pin version and verify artifacts."
+    },
+    {
+      "id": "rka.package.repomind-ai",
+      "distribution": "repomind-ai",
+      "requested_command": "pip install repomind-ai",
+      "version_observed": "0.1.1",
+      "license": "MIT",
+      "python_requires": ">=3.11",
+      "disposition": "ISOLATED_BENCHMARK_ONLY",
+      "evidence_status": "RESEARCHED",
+      "notes": "Overlaps local analysis and RAG; uses ChromaDB and optional external model providers."
+    },
+    {
+      "id": "rka.package.aga-ai-github-assistant",
+      "distribution": "aga-ai-github-assistant",
+      "requested_command": "pip install aga-ai-github-assistant==1.3.3",
+      "version_observed": "1.3.3",
+      "license": "MIT",
+      "python_requires": ">=3.9",
+      "disposition": "SANDBOX_ONLY_NO_WRITE_CREDENTIALS",
+      "evidence_status": "RESEARCHED",
+      "notes": "Includes GitHub file deployment and repository creation; do not grant unattended write credentials."
+    },
+    {
+      "id": "rka.package.ghdigest",
+      "distribution": "ghdigest",
+      "requested_command": "pip install ghdigest==1.1.0",
+      "version_observed": "1.1.0",
+      "license": "MIT",
+      "python_requires": ">=3.10",
+      "disposition": "READ_ONLY_INGESTION_BENCHMARK",
+      "evidence_status": "RESEARCHED",
+      "notes": "1.1.0 release files reported without PyPI provenance; verify artifacts and inspect filters before execution."
+    }
+  ],
+  "acceptance_gates": [
+    "identity_pinned",
+    "license_reviewed",
+    "privacy_reviewed",
+    "dependency_and_artifact_reviewed",
+    "read_only_mode_verified",
+    "output_hash_recorded",
+    "evidence_locators_resolved",
+    "tests_executed"
+  ],
+  "evidence_states": [
+    "PASS",
+    "FAIL",
+    "NOT RUN",
+    "BLOCKED"
+  ]
+}
