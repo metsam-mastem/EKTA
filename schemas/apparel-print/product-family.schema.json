@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/apparel-print/product-family.schema.json",
+  "title": "EKTA Apparel and Print Product Family",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "business_unit", "family", "status", "description"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^AP-[0-9]{4}$"},
+    "name": {"type": "string", "minLength": 2},
+    "business_unit": {"enum": ["APPAREL", "PRINT", "CROSS_UNIT"]},
+    "family": {"type": "string", "minLength": 2},
+    "status": {"enum": ["PROPOSED", "RESEARCHED", "VERIFIED", "IMPLEMENTED", "DEPRECATED"]},
+    "description": {"type": "string", "minLength": 10},
+    "materials": {"type": "array", "items": {"type": "string"}},
+    "processes": {"type": "array", "items": {"type": "string"}},
+    "related_ids": {"type": "array", "items": {"type": "string", "pattern": "^AP-[0-9]{4}$"}},
+    "evidence": {"type": "array", "items": {"type": "string", "format": "uri"}}
+  }
+}
