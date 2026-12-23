@@ -223,3 +223,8 @@ The digital civilization package now includes a [Competency Graph Model](COMPETE
 - Put runtime components, APIs, schedulers, measurements, policies and other implementation dependencies under `## Contextual dependencies`.
 - Put mappings to atlas, taxonomy and external framework fields under `## Atlas mappings` or `## Cross-domain mappings`; these are not concept-to-concept graph edges.
 - The semantic integrity validator fails on unresolved, ambiguous or self-referential concept edges. Do not silence a warning by inventing a concept ID.
+
+
+## 17. Cross-disciplinary expansion and validation
+
+The additive [Cross-Disciplinary Expansion Model](CROSS_DISCIPLINARY_EXPANSION.md) maps adjacent, complementary, enabling and parallel disciplines across 15 candidate clusters without replacing the existing 20 UKA families. Its evidence and classification basis is recorded in the [Classification Source Register](CLASSIFICATION_SOURCE_REGISTER.md). The [Validation and Coverage Plan](VALIDATION_AND_COVERAGE_PLAN.md) defines structural, provenance, claim, graph, linguistic, safety, regression and coverage gates. These additions remain PROPOSED until the relevant repository checks and reviews pass; they do not imply exhaustive field population or runtime implementation.
