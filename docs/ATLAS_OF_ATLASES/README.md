@@ -125,7 +125,7 @@ Newly registered specialist atlases:
 - Electronics, Digital Logic and Processor Engineering Atlas
 - Persian Mathematical Geometry and Proportion Atlas
 
-All entries retain separate content, runtime, evidence and validation maturity dimensions. The candidate backlog is preserved; resolved overlaps carry explicit resolution references rather than being silently deleted.
+All entries retain separate content, runtime, evidence and validation maturity dimensions. Each active atlas now carries required `routing_tags` for machine selection; these are retrieval hints, not a replacement for the Universal Knowledge Atlas taxonomy. Website briefs may provide optional `topic_tags` to guide read-only selection. The candidate backlog is preserved; resolved overlaps carry explicit resolution references rather than being silently deleted.
 
 - [Repository Atlas Inventory and Consolidation Decisions](REPOSITORY_ATLAS_INVENTORY.md): active atlas set, embedded atlas documents, deprecated classifications and pruning policy.
 
