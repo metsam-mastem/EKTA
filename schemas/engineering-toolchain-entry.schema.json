@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EKTA Engineering Toolchain Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool_id",
+    "name",
+    "domain",
+    "primary_url",
+    "deployment_modes",
+    "discovery_status",
+    "license_state",
+    "integration_state",
+    "evidence_state",
+    "permission_class"
+  ],
+  "properties": {
+    "tool_id": {
+      "type": "string",
+      "pattern": "^ETK-[0-9]{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "repository_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "deployment_modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "desktop",
+          "cli",
+          "library",
+          "container",
+          "vm",
+          "browser",
+          "mobile",
+          "server"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "discovery_status": {
+      "enum": [
+        "DISCOVERED",
+        "RESEARCHED",
+        "VERIFIED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "BLOCKED"
+      ]
+    },
+    "license_state": {
+      "enum": [
+        "NOT_REVIEWED",
+        "REVIEWED_COMPATIBLE",
+        "REVIEWED_RESTRICTED",
+        "PROPRIETARY",
+        "UNKNOWN"
+      ]
+    },
+    "integration_state": {
+      "enum": [
+        "NOT_IMPLEMENTED",
+        "PROPOSED",
+        "IMPLEMENTED",
+        "TESTED",
+        "BLOCKED"
+      ]
+    },
+    "evidence_state": {
+      "enum": [
+        "SOURCE_LINKED",
+        "METADATA_CHECKED",
+        "CAPABILITY_REVIEWED",
+        "TESTED",
+        "FIELD_VALIDATED"
+      ]
+    },
+    "permission_class": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
