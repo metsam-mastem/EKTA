@@ -733,6 +733,50 @@
         "docs/GSA/README.md"
       ],
       "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000029",
+      "name": "Electronics, Digital Logic and Processor Engineering Atlas",
+      "short_name": "EDPA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Source-traceable knowledge of electronic systems, digital logic, information representation, computer organization, processor engineering, embedded integration, measurement and verification.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS",
+      "entry_document": "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
+      ],
+      "notes": "Specialist atlas under Hardware and Embedded Systems Engineering; complements but does not replace the Semiconductor Atlas, HES or EID."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000030",
+      "name": "Persian Mathematical Geometry and Proportion Atlas",
+      "short_name": "PAMGA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Specialist knowledge of mathematical proportion, geometric construction, Iranian and broader Islamic architectural geometry, ornament, historical methods, computational reconstruction, education and fabrication.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS",
+      "entry_document": "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md"
+      ],
+      "notes": "Specialist domain integrating CAEA, CESA and MUA; it does not create a parallel taxonomy or mathematical-object authority."
     }
   ]
 }
