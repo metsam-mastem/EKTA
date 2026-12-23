@@ -10,7 +10,7 @@ from pathlib import Path
 
 ARABIC_YEH = "\u064a"
 ARABIC_KAF = "\u0643"
-PERSIAN_CONTEXT = re.compile(r"[\u0600-\u06ff]")
+ARABIC_SCRIPT_CONTEXT = re.compile(r"[\u0600-\u06ff]")
 TRAILING_SPACE = re.compile(r"[ \t]+$")
 MULTI_SPACE = re.compile(r" {3,}")
 LATIN_PUNCT = re.compile(r"[A-Za-z0-9][ \t]*[,;?][ \t]*[\u0600-\u06ff]")
