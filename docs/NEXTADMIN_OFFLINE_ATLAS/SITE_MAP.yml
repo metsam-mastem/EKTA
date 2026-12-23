@@ -75,6 +75,24 @@ sections:
       manual_sections: 198
       glossary_terms: "2500+"
       interview_items: 542
+  - id: localization
+    title_fa: "زبان‌ها و نسخه‌های منطقه‌ای"
+    routes:
+      - {path: "/en", source: "https://nextadmin.net/en", state: catalogued}
+      - {path: "/de", source: "https://nextadmin.net/de", state: catalogued}
+      - {path: "/tr", source: "https://nextadmin.net/tr", state: catalogued}
+      - {path: "/nl", source: "https://nextadmin.net/nl", state: catalogued}
+      - {path: "/it", source: "https://nextadmin.net/it", state: catalogued}
+      - {path: "/es", source: "https://nextadmin.net/es", state: catalogued}
+      - {path: "/ar", source: "https://nextadmin.net/ar", state: catalogued}
+      - {path: "/fr", source: "https://nextadmin.net/fr", state: catalogued}
+  - id: discovery
+    title_fa: "جست‌وجو و خوراک محتوا"
+    routes:
+      - {path: "/search?q=", source: "https://nextadmin.net/search?q=", state: observed}
+      - {path: "/blog/rss.xml", source: "https://nextadmin.net/blog/rss.xml", state: observed}
+      - {path: "/learn/ai-engineering/rss.xml", source: "https://nextadmin.net/learn/ai-engineering/rss.xml", state: observed}
+      - {path: "/learn/ai-engineering/changelog", source: "https://nextadmin.net/learn/ai-engineering/changelog", state: observed}
   - id: mcp
     title_fa: "سرور MCP"
     routes:
