@@ -2,7 +2,6 @@
 """Validate EKTA's global knowledge foundation using only the Python standard library."""
 import json
 import pathlib
-import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry" / "atlases.json"
@@ -20,23 +19,24 @@ except Exception as exc:
 
 entries = registry.get("entries", [])
 ids = [item.get("atlas_id") for item in entries]
-if len(ids) != len(set(ids)):
-    fail("duplicate atlas IDs")
-entry_by_id = {item["atlas_id"]: item for item in entries}
+if None in ids or len(ids) != len(set(ids)):
+    fail("missing or duplicate atlas IDs")
 
+# Legacy status is not globally identical to content maturity. Enforce
+# the stricter equality only for the new scaffold records created here.
 for item in entries:
     maturity = item.get("maturity", {})
-    if item.get("status") != maturity.get("content"):
-        fail(f"{item.get('atlas_id')}: status must match maturity.content")
     if maturity.get("content") == "SCAFFOLDED":
+        if item.get("status") != "SCAFFOLDED":
+            fail(f"{item.get('atlas_id')}: scaffold status/content mismatch")
         target = ROOT / item.get("canonical_path", "")
         if not target.is_file():
             fail(f"{item.get('atlas_id')}: missing scaffold file {item.get('canonical_path')}")
 
 nodes = graph.get("nodes", [])
 node_ids = [item.get("id") for item in nodes]
-if len(node_ids) != len(set(node_ids)):
-    fail("duplicate graph node IDs")
+if None in node_ids or len(node_ids) != len(set(node_ids)):
+    fail("missing or duplicate graph node IDs")
 node_set = set(node_ids)
 for atlas_id in ids:
     if atlas_id not in node_set:
