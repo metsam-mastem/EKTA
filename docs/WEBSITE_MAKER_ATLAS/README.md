@@ -1,9 +1,13 @@
-# Website Maker Engineering Atlas
+# Website Maker Provider Integration Dossier
 
-**شناسه دامنه:** EKTA-WMA  
+**شناسه سند:** EKTA-WMA  
 **نسخه مستندات:** 0.1.0  
-**نوع بررسی:** Black-box / contract-driven analysis  
+**نوع بررسی:** Black-box / contract-driven provider integration analysis  
 **موضوع:** ChatGPT Website Maker plugin and its Emergent handoff
+
+## Classification and ownership
+
+این سند یک اطلس دامنه‌ای مستقل نیست و در `registry/atlases.json` شناسه اطلس دریافت نمی‌کند. این مسیر برای حفظ پیوندهای قبلی باقی مانده و اکنون به‌عنوان پرونده یکپارچه‌سازی Provider خارجی Website Maker نگهداری می‌شود. مالک Factory محلی و تولید Web/PWA در EKTA، زیرسیستم UAPGE است. مرجع ترکیب آن [Website Engineering Factory Profile](../UAPGE/WEBSITE_ENGINEERING_FACTORY.md) است.
 
 ## 1. هدف و دامنه
 
