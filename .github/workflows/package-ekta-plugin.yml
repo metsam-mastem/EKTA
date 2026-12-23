@@ -1,0 +1,32 @@
+name: Package EKTA Orchestrator
+
+on:
+  push:
+    paths:
+      - "plugins/ekta-orchestrator/**"
+      - ".github/workflows/package-ekta-plugin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build package
+        run: |
+          cd plugins/ekta-orchestrator
+          chmod +x package.sh
+          ./package.sh
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-orchestrator-package
+          path: |
+            plugins/ekta-orchestrator/dist/*.zip
+            plugins/ekta-orchestrator/dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30
