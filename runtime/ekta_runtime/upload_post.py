@@ -32,6 +32,7 @@ class UploadPostTransportError(UploadPostError):
 class UploadPostClient:
     BASE_URL = "https://api.upload-post.com/api"
     ALLOWED_AUDIO_TYPES = {"music", "original_sound"}
+    MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 
     def __init__(
         self,
@@ -72,13 +73,17 @@ class UploadPostClient:
         )
         try:
             with self._opener(request, timeout=self._timeout_seconds) as response:
-                raw = response.read()
+                raw = response.read(self.MAX_RESPONSE_BYTES + 1)
         except urllib.error.HTTPError as exc:
             raise UploadPostProviderError(
                 f"Upload-Post returned HTTP {exc.code}"
             ) from None
         except (urllib.error.URLError, TimeoutError, OSError):
             raise UploadPostTransportError("Upload-Post request failed") from None
+        if len(raw) > self.MAX_RESPONSE_BYTES:
+            raise UploadPostTransportError(
+                f"Upload-Post response exceeds {self.MAX_RESPONSE_BYTES} bytes"
+            )
         try:
             payload = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
