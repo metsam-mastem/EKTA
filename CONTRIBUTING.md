@@ -19,6 +19,9 @@ Follow [the Knowledge Operating Workflow](docs/KNOWLEDGE_OPERATING_WORKFLOW.md) 
 Use `.github/PULL_REQUEST_TEMPLATE.md` for changes.
 
 ## Writing rules
+
+Follow the [EKTA Writing System](docs/WRITING_SYSTEM/README.md), including its Persian/English style guide, bidi guide, templates, glossary, Do/Don't rules and QA workflow. For mixed RTL/LTR text, verify the rendered output in the target application; do not rely on source Markdown appearance alone.
+
 One canonical concept per record. Define acronyms. Preserve standard/API names. Include aliases and disambiguation. State assumptions, version scope, and limitations. Avoid promotional claims. Never say complete, verified, or validated without criteria and evidence.
 
 ## Code reuse
@@ -32,6 +35,7 @@ Inspect upstream license, dependency tree, maintenance, security advisories, and
 - [ ] Relationships use controlled predicates.
 - [ ] Status is accurate.
 - [ ] Local links work.
+- [ ] Writing System checks completed for user-facing or documentation changes.
 - [ ] Tests run or are marked NOT_RUN.
 - [ ] No secrets/private data included.
 - [ ] Changelog/maps updated where needed.
