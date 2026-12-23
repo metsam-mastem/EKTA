@@ -191,6 +191,7 @@
 - [Website Engineering Factory Profile](UAPGE/WEBSITE_ENGINEERING_FACTORY.md): website domain profile composed on UAPGE and canonical EKTA atlases.
 - [Website Pipeline and QA](UAPGE/WEBSITE_PIPELINE_AND_QA.md): generation lifecycle, test layers and release gates.
 - [Atlas Integration and Deduplication Audit](UAPGE/ATLAS_INTEGRATION_AND_DEDUPLICATION.md): ownership, federation and consolidation decisions.
+- [Website Factory Implementation Roadmap](UAPGE/WEBSITE_IMPLEMENTATION_ROADMAP.md): phased implementation, test requirements and promotion criteria.
 
 
 ## دریافت و تحلیل محتوای Instagram از Android
