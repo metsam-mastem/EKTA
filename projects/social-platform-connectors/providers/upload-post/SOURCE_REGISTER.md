@@ -31,3 +31,14 @@ Assessment date: 2026-12-23. Prefer primary vendor documentation and repository 
 - Meta's Insights API requires appropriate access levels and permissions; connector presence does not guarantee every metric is available.
 - TikTok's Content Posting API distinguishes direct publishing from draft upload; music support is scoped to the Commercial Music Library and direct posting requirements.
 - Open-source project names and repository URLs are discovery leads. Check each repository's current license, maintenance status, release, supported networks and security advisories before adopting code.
+
+| https://github.com/jfpx/cc0-media-library | CC0 audio collection | Versioned 118-track original music pack, catalog, per-file hashes and license notices |
+| https://github.com/Losera/soundfetch | Open-source acquisition tooling | License-aware CLI, Python API and MCP for Openverse, Freesound and Internet Archive; beta status requires pinning and review |
+| https://api.openverse.org/v1/ | Open media API | Audio search/detail, license and source metadata; per-item rights must be verified |
+| https://openverse.org/about | Open media catalog | Aggregated open-license discovery; Openverse disclaims per-item license verification |
+| https://freesound.org/docs/api/overview.html | Audio API | Search, metadata and original-download authentication model |
+| https://freesound.org/help/tos_api/ | API terms | API use restrictions; no full database copying |
+| https://freesound.org/help/faq/ | License guidance | CC0, CC BY and CC BY-NC reuse conditions |
+| https://commons.wikimedia.org/wiki/Commons:Free_media_resources/Music/en | Open music directory | Track-level license verification and source discovery |
+| https://commons.wikimedia.org/wiki/Commons:Free_media_resources/Sound | Open sound directory | Sound-effect sources and license warnings |
+| https://freemusicarchive.org/FAQ/ | Music licensing guidance | Free download is distinct from unrestricted reuse |
