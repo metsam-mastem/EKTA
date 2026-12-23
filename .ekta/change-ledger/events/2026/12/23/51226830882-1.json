@@ -1,0 +1,39 @@
+{
+  "event_id": "51226830882-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T05:48:57+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51226830882-1",
+    "workflow_run_id": "51226830882",
+    "ref": "refs/heads/feat/via-visual-resource-catalog-v0.1-rebased",
+    "commit_sha": "c61ac47a1db0d6e65418045d8911f5be79d1fd37",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(via): catalog visual source repositories models and datasets",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51226830882"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
