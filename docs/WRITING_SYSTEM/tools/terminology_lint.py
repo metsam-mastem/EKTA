@@ -6,8 +6,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-URL = re.compile(r"https?://\\S+|www\\.\\S+", re.IGNORECASE)
-FENCE = re.compile(r"^\\s{0,3}(`{3,}|~{3,})")
+URL = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
+FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 
 @dataclass(frozen=True)
 class Finding:
@@ -32,7 +32,7 @@ def visible_lines(source: str):
             continue
         if fence_char:
             continue
-        line = re.sub(r"(`+).*?\\1", "", line)
+        line = re.sub(r"(`+).*?\1", "", line)
         line = URL.sub("", line)
         yield number, line
 
@@ -65,7 +65,7 @@ def scan_file(path: Path, entries: list[dict]) -> list[Finding]:
     for line_no, line in visible_lines(source):
         for entry in entries:
             alias = entry["alias"]
-            pattern = re.compile(r"(?<![\\w-])" + re.escape(alias) + r"(?![\\w-])", re.IGNORECASE)
+            pattern = re.compile(r"(?<![\w-])" + re.escape(alias) + r"(?![\w-])", re.IGNORECASE)
             for match in pattern.finditer(line):
                 findings.append(Finding(path, line_no, entry["canonical"], match.group(0),
                     f"Prefer '{entry['canonical']}' over alias '{match.group(0)}'."))
