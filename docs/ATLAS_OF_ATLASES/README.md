@@ -103,7 +103,7 @@ This commit establishes the registry contract, initial catalogue and federation 
 
 ## Federation inventory expansion — 2026-12-23
 
-The canonical registry has been expanded from 12 to 28 repository-backed atlas entries. This adds 16 verified specialist atlas entry documents and 31 evidence-linked relations. The registry remains metadata-only: registration does not assert complete corpus coverage, an operational runtime or validation.
+The canonical registry has been expanded from 12 to 28 repository-backed atlas entries. This adds 16 verified specialist atlas entry documents and 31 new evidence-linked relations, bringing the registry total to 46 typed relations. The registry remains metadata-only: registration does not assert complete corpus coverage, an operational runtime or validation.
 
 Newly registered specialist atlases:
 - AI Systems Engineering Atlas
