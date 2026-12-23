@@ -1,54 +1,46 @@
 # Plugin Discovery Register — 2026-12-23
 
-**Status:** Directory discovery snapshot with subsequent connection confirmations.  
+**Status:** Directory-search snapshot; not exhaustive.  
 **Source:** ChatGPT Plugin Directory search results in the current user session.  
-**Rule:** Do not infer free tier, no-account use, API-key requirements, data residency, or security certification from a short listing description.
+**Rule:** Do not infer free tier, no-account use, API-key requirements, data residency, or security certification from short directory descriptions.
 
-## A. Confirmed connected plugins
+## A. Existing connected integrations
 
 | Plugin | Capability family | Current state | EKTA use |
 |---|---|---|---|
 | Superpowers | Agentic software engineering skills | CONNECTED | Planning, TDD, debugging, collaboration |
-| Plugin Creator | Plugin authoring | CONNECTED | Build private EKTA-specific ChatGPT plugins; inspect/edit owned plugin packages |
-| VillageSQL Skills | Database extension engineering | CONNECTED | Database extension and PostgreSQL migration guidance |
-| Redis | Data infrastructure skills | CONNECTED | Modeling, search, caching, security, observability and agent memory |
 | GitHub | Source control / repository operations | CONNECTED | Canonical EKTA repository |
-| OpenAI Developers | AI platform engineering | CONNECTED | API and agent architecture references |
-| Dropbox | File storage | CONNECTED | Optional file transfer; not canonical over Git |
+| OpenAI Developers | AI platform engineering | CONNECTED | AI platform and agent design |
+| Plugin Creator | Plugin authoring | CONNECTED / ENABLED | Create and improve private EKTA workflow plugins |
+| VillageSQL Skills | Database extension engineering | CONNECTED / ENABLED | Database extension design and PostgreSQL porting skills |
+| Redis | Data, cache, search and agent memory engineering | CONNECTED / ENABLED | Architecture and implementation guidance |
+| Dropbox | File storage | CONNECTED | Optional file transfer; Git remains canonical |
 | Gmail | Email | CONNECTED | Optional correspondence workflows |
 | Google Calendar | Scheduling | CONNECTED | Optional planning |
 | HeyGen | Video/avatar/voice | Connected tools available | Media production; provider terms apply |
 | Suno | Music generation | Connected tools available | Music production; provider terms apply |
 
-Connection means the plugin tools are exposed in this ChatGPT environment. It does not imply free usage, offline operation, unrestricted permissions, or absence of third-party processing.
+Permission inspection:
+- Plugin Creator inherits the global permission mode **Allow low-risk actions**; sensitive actions may be denied or require additional review.
+- VillageSQL and Redis are confirmed installed/enabled by the dependency resolver. The permission inspection endpoint returned a stale/not-installed status for these skill plugins, which conflicts with the confirmed installed state; permission override details require a new check if they become actionable.
+- No unresolved app dependencies were returned for these three newly connected plugins.
+- No new third-party identity or service account was connected as part of this discovery.
 
-## B. Newly connected plugins — capability notes
+## B. First approval batch — now connected
 
-### Plugin Creator
-- Use: create, inspect and update private or eligible workspace plugins.
-- Relevance: high; may allow EKTA to own small reusable ChatGPT-native tool packages.
-- Guardrails: archive inputs and plugin sources are untrusted; inspect code and manifests before modifying; create private plugins unless explicit broader sharing is requested; preserve version and current release ID for updates.
-- No automatic public publishing or workspace sharing.
+| Plugin | Directory ID | Description-derived function | Current state |
+|---|---|---|---|
+| Plugin Creator | `plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e` | Create and improve plugins from ideas, instructions and workflows | CONNECTED |
+| VillageSQL Skills | `plugins_6a70fadd8f4881919c12bf1c3c81753b` | Build database extensions and port PostgreSQL extensions | CONNECTED |
+| Redis | `plugins_6a85b91f8aa081918a9daf1444559586` | Data modeling, search, caching, clustering, security, observability and agent memory | CONNECTED |
 
-### VillageSQL Skills
-- Use: skill guidance for building VillageSQL extensions and porting PostgreSQL extensions.
-- Relevance: medium; specialized rather than an everyday EKTA core dependency.
-- Guardrails: treat output as engineering guidance; compile and test extensions against pinned server/runtime versions.
+Connection does not prove that the underlying skill has been invoked or that every requested operation is supported. A current runtime tool surface for VillageSQL and Redis was not exposed as direct executable tools in this session; the connection state is still retained as confirmed.
 
-### Redis
-- Use: database modeling, search, caching, connection management, clustering, security and observability.
-- Relevance: high for EKTA's optional derived indexes, local/remote cache and agent-memory architecture.
-- Guardrails: Redis advice is not a mandate to replace Git-native canonical records or existing graph/vector registries. Redis remains an adapter/derived runtime component, subject to local-first/offline constraints.
-
-## C. Additional approval candidates
-
-The following candidates were discovered but are not yet connected. Their directory listings do not all establish account-free use. Review authentication, permissions, pricing and data flow before suggesting.
-
-### Skill-oriented / potentially lower-account-friction
-- Context7 — current library documentation and code examples; app/account requirements not confirmed.
+## C. Additional candidates — do not suggest until authentication/terms are reviewed
 
 ### Software engineering and delivery
-- Replit — app build/change/publish; account requirement explicitly stated.
+- Context7 — current library documentation and code examples; app/account requirements not confirmed.
+- Replit — app build/change/publish; account requirement explicitly stated in directory description.
 - Linear — issue/project/initiative management; workspace account expected.
 - Atlassian — Jira, Confluence, Bitbucket and Loom; workspace authorization expected.
 - Vercel — app and agent deployment; account/workspace expected.
@@ -58,14 +50,15 @@ The following candidates were discovered but are not yet connected. Their direct
 - Railway — hosted app deployment.
 - Azure Cosmos DB — managed database services.
 - MongoDB Atlas — cloud cluster management.
+- GitHub — already connected.
 
 ### Knowledge, research and data
 - Notion — workspace knowledge and task management.
 - Scite — scientific literature and citation context.
 - Firecrawl — web search and extraction.
-- Granola, Fireflies, Zoom, Plaud — meeting and recording context.
+- Granola, Fireflies, Zoom, Plaud, Otter.ai — meeting and recording context.
 - Airtable — operational data and records.
-- Data, MotherDuck, Snowflake, Power BI, AWS Data Analytics, BigQuery, Mixpanel, ThoughtSpot — analytics and data systems.
+- Data, MotherDuck, Snowflake, Power BI, AWS Data Analytics, BigQuery, Mixpanel, ThoughtSpot, ClickHouse, Databricks Genie, Deepnote, WisdomAI — analytics and data systems.
 - Google Drive, Box, SharePoint — external file repositories.
 
 ### Planning and operations
@@ -79,6 +72,12 @@ The following candidates were discovered but are not yet connected. Their direct
 - Magnific, fal, Runway, Higgsfield, Descript, Creative Claw — image/video/audio production.
 - Webflow, Wix, WordPress — web publishing.
 - Replit/Floot/Lovable — app generation and deployment.
+- HeyGen and Suno — already available/connected in this account.
+
+### Security and operations
+- Datadog — observability; directory returned a deprecated legacy listing, so do not suggest that legacy listing.
+- Redis — already connected.
+- Plugin Creator — already connected.
 
 ## D. Exclusion rules
 
@@ -103,3 +102,13 @@ Use a 0–5 scale for each dimension:
 - Offline/local relevance
 
 A candidate may be suggested for user review without being declared approved for production. Installation and connection must remain separate states.
+
+## F. Source and product references
+
+- [OpenAI Plugins documentation](https://learn.chatgpt.com/docs/plugins)
+- [Build plugins in ChatGPT](https://learn.chatgpt.com/docs/build-plugins)
+- [Plugin architecture](https://developers.openai.com/plugins/concepts/plugins)
+- [Build skills](https://developers.openai.com/plugins/build/skills)
+- [Plugin packaging](https://developers.openai.com/plugins/build/plugins)
+
+A directory result proves discoverability at a point in time only. It does not prove installation, connection, account-free operation, free pricing, privacy guarantees, or successful capability execution.
