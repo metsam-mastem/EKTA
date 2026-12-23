@@ -32,6 +32,13 @@ class NextAdminOfflineAssetsTests(unittest.TestCase):
         for route in ("home", "studio", "blog", "course", "glossary", "cheatsheets", "manuals", "paths", "interviews", "mcp", "sources", "offline"):
             self.assertIn(route + ":", js)
 
+    def test_mcp_probe_is_read_only_and_schema_first(self):
+        probe = (ROOT / "scripts" / "nextadmin_mcp_probe.py").read_text(encoding="utf-8")
+        self.assertIn("streamable_http_client", probe)
+        self.assertIn("session.list_tools", probe)
+        self.assertIn("READ_ONLY_TOOLS", probe)
+        self.assertIn("inventoryComplete", probe)
+
     def test_upstream_submodule_is_registered(self):
         modules = (ROOT / ".gitmodules").read_text(encoding="utf-8")
         self.assertIn("sources/repos/ai-engineering-from-scratch", modules)
