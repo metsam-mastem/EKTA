@@ -6,11 +6,15 @@ Run from the repository root:
 python docs/WRITING_SYSTEM/tools/writing_lint.py docs/WRITING_SYSTEM/*.md
 python docs/WRITING_SYSTEM/tools/markdown_integrity.py docs/WRITING_SYSTEM/*.md
 python docs/WRITING_SYSTEM/tools/terminology_lint.py docs/WRITING_SYSTEM/*.md
+python docs/WRITING_SYSTEM/tools/document_governance.py --root .
 python -m unittest discover -s docs/WRITING_SYSTEM/tests -v
 ```
 
-- `writing_lint.py` performs conservative language-script and whitespace checks.
-- `markdown_integrity.py` validates relative Markdown file links and heading fragments within the supplied files.
-- `terminology_lint.py` reads the provisional `terminology.json` registry and reports non-canonical aliases. The registry is explicitly scoped to the Writing System and is not yet EKTA's repository-wide canonical glossary.
+- `writing_lint.py`: conservative language-script and whitespace checks.
+- `markdown_integrity.py`: relative Markdown file links and heading fragments in supplied files.
+- `terminology_lint.py`: explicit aliases from a provisional Writing System registry; no semantic inference.
+- `document_governance.py`: validates document IDs, unique paths, repository containment, lifecycle status, semantic version, review dates, successor metadata and evidence required for `VALIDATED` status.
 
-All tools are read-only and offline. External URL availability, reference semantics, renderer-specific anchors, HTML links, and links outside supplied documents are not validated. Findings are never auto-fixed. The terminology checker does not infer synonyms or semantic equivalence, and its small initial registry is not authoritative. No tool validates grammar, factual accuracy, translation quality, or visual bidi rendering.
+The document registry is `tools/document-registry.json`; its schema is `schemas/document-registry.schema.json`. It is a scoped index for this subsystem, not a replacement for EKTA's asset registry or governance policy. `docs/CANONICAL_ARTIFACT_POLICY.md` remains the lifecycle policy authority.
+
+All tools are read-only and offline. Review-overdue findings are warnings; structural and lifecycle-integrity violations are errors. No automatic rewriting or status promotion occurs. The terminology registry is provisional. External URL availability, semantic citation validity, full CommonMark behavior, visual bidi rendering, grammar, factual accuracy and translation quality are not guaranteed by these tools.
