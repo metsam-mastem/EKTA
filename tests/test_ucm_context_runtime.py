@@ -78,6 +78,18 @@ class UCMContextRuntimeTests(unittest.TestCase):
         self.assertEqual(result["manifest"]["budget_skipped_count"], 1)
         self.assertTrue(all(len(item["content"]["text"]) <= 30 for item in result["records"]))
 
+    def test_context_package_conforms_to_published_schema(self):
+        import json
+        from jsonschema import Draft202012Validator, FormatChecker
+
+        self.ingest("schema searchterm content", "file:///schema.txt",
+                    {"visibility": "project", "project_id": "alpha"})
+        result = build_context(self.db, "searchterm", project_id="alpha")
+        schema_path = Path(__file__).resolve().parents[1] / "schemas" / "ucm" / "context-package.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(result)
+
     def test_context_manifest_is_deterministic_for_same_snapshot(self):
         self.ingest("stable searchterm content", "file:///stable.txt",
                     {"visibility": "project", "project_id": "alpha"})
