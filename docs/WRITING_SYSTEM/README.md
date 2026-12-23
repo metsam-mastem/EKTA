@@ -34,7 +34,8 @@
 - [GLOSSARY](GLOSSARY.md): واژه‌نامه اولیه دوزبانه و قواعد اصطلاحات canonical.
 - [TEMPLATES](TEMPLATES.md): الگوهای سند مهندسی، ADR و ممیزی.
 - [Bidi fixtures](fixtures/BIDI_FIXTURES.md): نمونه‌های ثابت برای آزمون رندر.
-- [Writing lint](tools/README.md): ابزار کنترل ایستای محافظه‌کار.
+- [Writing lint and governance tools](tools/README.md): ابزارهای کنترل ایستا، اصطلاحات و چرخه عمر اسناد.
+- [Document registry schema](schemas/document-registry.schema.json) و [registry](tools/document-registry.json): شناسه، وضعیت، مالکیت، بازبینی و شواهد اعتبارسنجی.
 - [ARCHITECTURE](ARCHITECTURE.md): معماری Writing Intelligence Stack و مرزبندی Adapterها.
 - [ROADMAP](ROADMAP.md): مراحل تکامل و معیارهای پذیرش.
 
