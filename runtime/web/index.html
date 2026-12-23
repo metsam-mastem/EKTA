@@ -31,6 +31,21 @@
     h1{font-size:clamp(22px,3vw,31px);margin:0 0 4px;letter-spacing:-.5px}
     .intro p{color:var(--muted);margin:0;font-size:13px}
     .version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:30px;white-space:nowrap}
+
+    .identity-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:16px;align-items:stretch;margin:4px 0 17px}
+    .identity-copy,.identity-aside{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#172832,#12212b);padding:19px}
+    .identity-kicker{font-size:10px;letter-spacing:.14em;color:var(--accent2);font-weight:750}
+    .identity-copy h2{font-size:clamp(20px,2.7vw,29px);line-height:1.45;margin:7px 0 5px}
+    .identity-copy p,.identity-aside p{color:var(--muted);font-size:12px;margin:6px 0}
+    .identity-journey{direction:ltr;text-align:center;color:var(--accent2);font:11px ui-monospace,monospace;margin-top:12px;overflow-wrap:anywhere}
+    .identity-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+    .identity-links a{border:1px solid var(--line2);border-radius:8px;padding:6px 9px;color:var(--soft);text-decoration:none;font-size:11px}
+    .identity-links a:hover{border-color:var(--accent);color:var(--accent2)}
+    .workspace-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 17px}
+    .workspace-card{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;min-width:0;transition:border-color .15s,transform .15s}
+    .workspace-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .workspace-card b{display:block;font-size:13px;margin-bottom:3px}
+    .workspace-card span{display:block;color:var(--muted);font-size:10px;line-height:1.6}
     .search-panel{background:linear-gradient(145deg,#172a35,#14232d);border:1px solid #304a57;border-radius:18px;padding:16px;box-shadow:var(--shadow)}
     .search-row{display:flex;gap:9px;align-items:stretch}
     .search-field{min-width:0;flex:1;position:relative}
@@ -112,6 +127,7 @@
     .load-more{margin:0 9px 10px;width:calc(100% - 18px);padding:9px;border:1px dashed var(--line2);background:transparent;color:var(--accent2);border-radius:9px}
     .footer-note{text-align:center;color:#738993;font-size:10px;margin-top:17px}
     .hidden{display:none!important}
+    @media(max-width:900px){.identity-hero{grid-template-columns:1fr}.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:1180px){.workspace{grid-template-columns:220px minmax(0,1fr)}.detail-panel{grid-column:1/-1}.detail-empty{min-height:280px}.result-list{max-height:520px}}
     @media(max-width:720px){
       .topbar-inner{padding:10px 13px}.brand{min-width:0}.brand-sub,.top-link{display:none}.top-status{font-size:10px}
@@ -138,6 +154,35 @@
   <section class="intro">
     <div><h1>جست‌وجو و کاوش دانش مهندسی</h1><p>از یک واژه یا مسئله شروع کن؛ مفاهیم، اسناد، طبقه‌بندی‌ها و روابط مرتبط را پیدا کن.</p></div>
     <span class="version" id="runtime-version">Runtime v0.2</span>
+  </section>
+
+
+  <section class="identity-hero" aria-label="هویت و معرفی EKTA">
+    <div class="identity-copy">
+      <div class="identity-kicker">ENGINEERING KNOWLEDGE &amp; TECHNIQUES ATLAS</div>
+      <h2>دانش مهندسی را پیدا کن؛ ارتباطش بده؛ به عمل تبدیلش کن.</h2>
+      <p>EKTA یک اکوسیستم دانش و مهندسیِ محلی‌محور و مبتنی بر شواهد است؛ مفاهیم، منابع، معماری‌ها، ابزارها، تصمیم‌ها و روش‌های اجرا را در یک مسیر قابل پیگیری به هم متصل می‌کند.</p>
+      <div class="identity-journey">DISCOVER → CONNECT → DECIDE → BUILD → VERIFY</div>
+      <div class="identity-links">
+        <a href="https://github.com/metsam-mastem/EKTA/blob/main/docs/PROJECT_PROFILE.md" target="_blank" rel="noopener">پروفایل پروژه</a>
+        <a href="https://github.com/metsam-mastem/EKTA/blob/main/docs/PRODUCT_CONSTITUTION.md" target="_blank" rel="noopener">هویت و مرزهای محصول</a>
+        <a href="https://github.com/metsam-mastem/EKTA/blob/main/docs/UNIFIED_ARCHITECTURE.md" target="_blank" rel="noopener">معماری یکپارچه</a>
+        <a href="https://github.com/metsam-mastem/EKTA/blob/main/docs/HUMAN_AGENT_ACCESS_MODEL.md" target="_blank" rel="noopener">دسترسی انسان و عامل</a>
+      </div>
+    </div>
+    <aside class="identity-aside">
+      <div class="identity-kicker">ONE ECOSYSTEM · CONNECTED WORKSPACES</div>
+      <p><b>یک هسته دانشی، چند مسیر کاری</b></p>
+      <p>مخزن Git منبع canonical است. رابط، API، ابزارهای محلی و عامل‌های هوشمند، مسیرهای دسترسی و نماهای مشتق‌شده‌اند؛ نه منابع حقیقت موازی.</p>
+      <p>وضعیت هر قابلیت باید از شواهد واقعی خوانده شود: پیشنهادی، پیاده‌سازی‌شده، آزموده‌شده یا اعتبارسنجی‌شده.</p>
+    </aside>
+  </section>
+
+  <section class="workspace-grid" aria-label="فضاهای کاری EKTA">
+    <a class="workspace-card" href="#query"><b>01 · DISCOVERY</b><span>شروع از سؤال، مسئله، منبع یا موضوع و کشف شواهد مرتبط.</span></a>
+    <a class="workspace-card" href="#query"><b>02 · ENCYCLOPEDIA</b><span>جست‌وجوی شناسنامه‌ها، مفاهیم، معماری‌ها و روابط دانش.</span></a>
+    <a class="workspace-card" href="https://github.com/metsam-mastem/EKTA/tree/main/decision-lab" target="_blank" rel="noopener"><b>03 · DECISION LAB</b><span>بررسی گزینه‌ها، محدودیت‌ها، ریسک‌ها و تصمیم‌های ثبت‌شده.</span></a>
+    <a class="workspace-card" href="https://github.com/metsam-mastem/EKTA/tree/main/execution-lab" target="_blank" rel="noopener"><b>04 · EXECUTION LAB</b><span>دسترسی به playbookها، گردش‌کارها و روش‌های اجرای قابل بازبینی.</span></a>
   </section>
 
   <section class="search-panel" aria-label="جست‌وجوی دانش">
