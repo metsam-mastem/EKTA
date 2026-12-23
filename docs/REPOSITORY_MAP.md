@@ -339,3 +339,10 @@ The initial coordinator does not execute models, adapters, external processes or
 - `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
 
 The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
+
+
+## Atlas federation and consolidation
+
+- `registry/atlases.json` and `registry/relations.json` — canonical atlas identities and typed federation relations.
+- `docs/ATLAS_OF_ATLASES/REPOSITORY_ATLAS_INVENTORY.md` — repository-wide active atlas inventory, embedded sub-atlas classification, deprecated misclassifications and pruning decisions.
+- `registry/candidate-atlases.json` — unresolved or resolved candidate provenance; candidate history is retained rather than silently deleted.
