@@ -17,9 +17,10 @@ class DocumentGovernanceTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "docs").mkdir()
         (self.root / "docs" / "a.md").write_text("# A\n", encoding="utf-8")
+        (self.root / "docs" / "policy.md").write_text("# Policy\n", encoding="utf-8")
         self.registry = self.root / "registry.json"
         self.record = {"id":"EKTA-DOC-A","path":"docs/a.md","owner":"maintainer","status":"PROPOSED","version":"0.1.0","created_at":"2026-01-01","reviewed_at":None,"review_interval_days":180,"validation":{"status":"NOT_RUN","commit_sha":None},"successor":None}
-        self.data = {"schema_version":1,"status_vocabulary":["DRAFT","PROPOSED","APPROVED","IMPLEMENTED","VALIDATED","SUPERSEDED","BLOCKED","RESEARCHED"],"documents":[self.record]}
+        self.data = {"schema_version":1,"policy_reference":"docs/policy.md","status_vocabulary":["DRAFT","PROPOSED","APPROVED","IMPLEMENTED","VALIDATED","SUPERSEDED","BLOCKED","RESEARCHED"],"documents":[self.record]}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -79,7 +80,7 @@ class DocumentGovernanceTests(unittest.TestCase):
         self.data["documents"][0]["reviewed_at"] = "2026-01-01"
         errors, warnings = self.run_check(date(2026, 9, 1))
         self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 2)
+        self.assertEqual(len(warnings), 1)
 
     def test_review_before_creation_fails(self):
         self.data["documents"][0]["reviewed_at"] = "2025-12-31"
