@@ -1,0 +1,39 @@
+{
+  "event_id": "51216868517-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T04:47:22+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51216868517-1",
+    "workflow_run_id": "51216868517",
+    "ref": "refs/heads/feat/persistent-project-execution-2026-12-23",
+    "commit_sha": "210ac23f68456b1acd4e074a359983b60abe2f60",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(ppe): add versioned persistent run record schema",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51216868517"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
