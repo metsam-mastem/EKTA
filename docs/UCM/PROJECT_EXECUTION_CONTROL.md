@@ -183,5 +183,5 @@ This section supersedes earlier baseline statements where they conflict with the
 | Authenticated user/role authorization | Caller-level authentication integration not implemented here | NOT IMPLEMENTED |
 | UI, sync, backup/restore and commercial packaging | Not implemented in this increment | NOT IMPLEMENTED |
 
-PR #439 is the current implementation increment. Do not mark it VERIFIED or merge it until exact-head CI and focused UCM tests pass. A green documentation/schema check does not substitute for runtime tests. The new runtime is a scoped lexical context assembler; it is not yet a complete production memory platform or a commercial release.
+PR #440 is the current implementation increment. Do not mark it VERIFIED or merge it until exact-head CI and focused UCM tests pass. A green documentation/schema check does not substitute for runtime tests. The new runtime is a scoped lexical context assembler; it is not yet a complete production memory platform or a commercial release.
 
