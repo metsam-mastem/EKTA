@@ -33,3 +33,12 @@
 
 ## پذیرش
 گزارش QA باید شامل نسخه ابزار، فرمان اجرا، محیط، تعداد خطا/هشدار، موارد مستثنا و نتیجه بازبینی باشد. اگر اجرا نشده، صریحاً «Not run» درج شود.
+
+
+## Terminology QA (initial)
+- Registry schema version is validated before scanning.
+- Duplicate aliases are rejected case-insensitively.
+- Alias matching is case-insensitive and token-boundary aware.
+- Inline code, fenced code and URL payloads are excluded from scanning.
+- Findings are advisory and never auto-corrected.
+- Registry scope is provisional; repository-wide glossary reconciliation remains NOT RUN.
