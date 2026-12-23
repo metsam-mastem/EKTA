@@ -214,6 +214,12 @@ class RingController:
                 self._record("task_failed", asdict(task))
                 continue
 
+            if outcome.status not in {TaskStatus.COMPLETED, TaskStatus.BLOCKED}:
+                task.status = TaskStatus.BLOCKED
+                task.blocker = f"INVALID_STAGE_TERMINAL_STATUS:{outcome.status}"
+                self._record("task_failed", asdict(task))
+                continue
+
             task.status = outcome.status
             task.result_ref = outcome.result_ref
             task.blocker = outcome.blocker
@@ -226,9 +232,12 @@ class RingController:
             })
             for discovered in outcome.discovered_tasks:
                 if any(existing.task_id == discovered.task_id for existing in state.tasks):
+                    task.status = TaskStatus.BLOCKED
+                    task.blocker = f"DUPLICATE_TASK_ID_DISCOVERED:{discovered.task_id}"
                     discovered.status = TaskStatus.BLOCKED
                     discovered.blocker = "DUPLICATE_TASK_ID"
                     self._record("task_rejected", asdict(discovered))
+                    self._record("task_blocked", asdict(task))
                 else:
                     state.tasks.append(discovered)
                     self._record("task_discovered", asdict(discovered))
