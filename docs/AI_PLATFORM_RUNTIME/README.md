@@ -9,7 +9,10 @@
 
 This package starts the executable AI Platform runtime without creating a second agent engine, tool registry, memory store, workflow planner or application shell. It composes existing EKTA authorities and adds a provider-neutral model gateway boundary.
 
-## Provider research\n\n- [Provider protocol matrix](PROVIDER_PROTOCOL_MATRIX.md)\n- [Official provider source register](PROVIDER_SOURCE_REGISTER.csv)\n\n## System decomposition
+## Provider research
+
+- [AI Provider Documentation Atlas](../AI_PROVIDER_DOCUMENTATION_ATLAS/README.md) — official provider documentation index, capability crosswalk and acquisition workflow.
+\n\n- [Provider protocol matrix](PROVIDER_PROTOCOL_MATRIX.md)\n- [Official provider source register](PROVIDER_SOURCE_REGISTER.csv)\n\n## System decomposition
 
 | Capability | Canonical EKTA owner | Integration rule |
 |---|---|---|
