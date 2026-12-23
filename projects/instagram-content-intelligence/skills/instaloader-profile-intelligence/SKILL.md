@@ -19,7 +19,7 @@ The operator has a Personal Instagram account. The selected authentication direc
 6. Keep the session file outside the repository, cloud-sync folders, chat and logs. Treat it as a bearer credential.
 7. Do not copy the session file into Git or any remote connector.
 
-The local login CLI and session persistence module are not yet implemented. The manifest/README describe the selected design only; do not claim login is operational.
+The local login CLI and session persistence module are implemented in runtime/ekta_runtime/instagram_session.py. The optional dependency and ici-instagram-login command are registered in pyproject.toml. Live login has not been run; profile discovery and collection remain pending.
 
 ## Platform warning
 
