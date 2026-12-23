@@ -1,0 +1,19 @@
+{
+  "registry_id": "EKTA-DAO-DOMAIN-REGISTRY",
+  "version": "0.1.0",
+  "status": "provisional",
+  "domains": [
+    {"id":"DAO-ORG","name":"Organization Design","path":"organization"},
+    {"id":"DAO-ID","name":"Identity and Membership","path":"identity-membership"},
+    {"id":"DAO-GOV","name":"Governance and Voting","path":"governance-voting"},
+    {"id":"DAO-REP","name":"Contribution and Reputation","path":"contribution-reputation"},
+    {"id":"DAO-EXEC","name":"Execution and Operations","path":"execution-operations"},
+    {"id":"DAO-TRE","name":"Treasury and Assets","path":"treasury-assets"},
+    {"id":"DAO-SC","name":"Smart Contracts","path":"smart-contracts"},
+    {"id":"DAO-SEC","name":"Security and Assurance","path":"security-assurance"},
+    {"id":"DAO-DATA","name":"Data and Evidence","path":"data-evidence"},
+    {"id":"DAO-LEGAL","name":"Legal and Compliance","path":"legal-compliance"},
+    {"id":"DAO-UX","name":"Member Experience","path":"member-experience"},
+    {"id":"DAO-ECON","name":"Mechanism Design and Economics","path":"mechanism-design-economics"}
+  ]
+}
