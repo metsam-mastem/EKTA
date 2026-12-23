@@ -37,7 +37,7 @@ The API should remain loopback-bound until a reverse proxy, TLS, rate limits, cr
 
 - `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.\n- `runtime/ekta_runtime/wbr_mcp.py`: local stdio MCP tools for artifact generation and inspection.
 - `schemas/wbr-task.schema.json`: machine-readable task contract.
-- `tests/test_wbr.py`: validation, path safety, digest and API tests.
+- `tests/test_wbr.py`: validation, path safety, digest and API tests.\n- `tests/test_wbr_ledger.py`: durable run persistence, idempotency, state transitions and checkpoint integrity/recovery tests (execution pending).
 - `docs/WBR/ARCHITECTURE.md`: component and data-flow design.
 - `docs/WBR/RUNTIME_PROFILES.md`: offline, hybrid and online requirements.
 - `docs/WBR/OPEN_SOURCE_COMPONENTS.md`: free/open-source implementation options.
@@ -46,3 +46,8 @@ The API should remain loopback-bound until a reverse proxy, TLS, rate limits, cr
 ## Status vocabulary
 
 A generated ZIP can receive `PASS` only for the implemented packaging operation. This does not imply that source code compiled, tests passed, or the requested product is functionally correct. Each later worker must report its own command, environment, exit status, artifacts and evidence.
+
+
+## Persistent run ledger increment
+
+The PPE feature branch adds `WBRRunLedger` as a local SQLite persistence primitive for project-run aggregates. It validates records against `schemas/ppe/run-record.schema.json`, stores append-only run events, enforces legal run-state transitions, deduplicates submissions by idempotency key and verifies checkpoint digests on recovery. The ledger is not yet mounted in the WBR/EWAR API and does not provide leases, worker scheduling, model calls or general-purpose execution. Its tests must pass on the exact PR head before this increment is considered validated.
