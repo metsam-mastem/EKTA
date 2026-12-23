@@ -3,6 +3,8 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -50,6 +52,36 @@ class WebsiteAtlasContextTests(unittest.TestCase):
         first = resolve_website_context(self.brief, ROOT)
         second = resolve_website_context(self.brief, ROOT)
         self.assertEqual(first, second)
+
+    def test_free_text_matching_uses_exact_tag_boundaries(self):
+        brief = dict(self.brief)
+        brief.pop("topic_tags", None)
+        brief["name"] = "Email capture landing page"
+        brief["description"] = "A simple email signup website."
+        brief["features"] = ["email form"]
+        context = resolve_website_context(brief, ROOT)
+        self.assertNotIn("EKTA-ATL-000013", context["selected_atlas_ids"])
+
+    def test_requested_atlas_records_are_excluded(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_root = Path(temp_dir)
+            (temp_root / "registry").mkdir()
+            shutil.copy(ROOT / "registry" / "atlases.json", temp_root / "registry" / "atlases.json")
+            shutil.copy(ROOT / "registry" / "relations.json", temp_root / "registry" / "relations.json")
+            registry_path = temp_root / "registry" / "atlases.json"
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            target = next(item for item in registry["entries"] if item["atlas_id"] == "EKTA-ATL-000029")
+            target["status"] = "REQUESTED"
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+            # Resolver requires canonical entry paths; mirror only the selected entry documents.
+            for item in registry["entries"]:
+                source = ROOT / item["entry_document"]
+                if source.is_file():
+                    destination = temp_root / item["entry_document"]
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(source, destination)
+            context = resolve_website_context(self.brief, temp_root)
+            self.assertNotIn("EKTA-ATL-000029", context["selected_atlas_ids"])
 
     def test_context_command_outputs_read_only_manifest(self):
         output = io.StringIO()
