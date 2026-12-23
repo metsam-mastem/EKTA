@@ -6,7 +6,7 @@ owned by Plugin Orchestration; bounded task execution remains owned by WBR.
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -110,7 +110,7 @@ class WBRRunLedger:
 
     def initialize(self) -> None:
         """Create the additive v1 ledger tables; reject unknown DB versions."""
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             version = int(connection.execute("PRAGMA user_version").fetchone()[0])
             if version not in {0, self.SCHEMA_VERSION}:
                 raise WBRLedgerError(f"Unsupported ledger schema version: {version}")
@@ -223,7 +223,11 @@ class WBRRunLedger:
         if normalized["state"] != "CREATED":
             raise WBRLedgerError("New runs must start in CREATED state")
         normalized["event_sequence"] = 0
-        request_digest = _sha256(_canonical_json(normalized))
+        request_identity = dict(normalized)
+        request_identity.pop("created_at", None)
+        request_identity.pop("updated_at", None)
+        request_identity.pop("event_sequence", None)
+        request_digest = _sha256(_canonical_json(request_identity))
         with self._transaction() as connection:
             if idempotency_key:
                 existing = connection.execute(
