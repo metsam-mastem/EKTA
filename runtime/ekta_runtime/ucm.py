@@ -136,19 +136,30 @@ def ingest_bytes(
         raise TypeError("data must be bytes")
     if not source_uri or not isinstance(source_uri, str):
         raise ValueError("source_uri is required")
-    scope = dict(scope or {"visibility": "unscoped"})
+    if scope is None:
+        scope = {"visibility": "unscoped"}
+    elif not isinstance(scope, dict):
+        raise ValueError("scope must be an object")
+    else:
+        scope = dict(scope)
     allowed_scope_keys = {"visibility", "project_id", "tenant_id"}
     if set(scope) - allowed_scope_keys:
         raise ValueError("scope contains unsupported fields")
     visibility = scope.get("visibility", "unscoped")
     if visibility not in {"project", "global", "unscoped"}:
         raise ValueError("scope.visibility must be project, global, or unscoped")
-    if visibility == "project" and not scope.get("project_id", "").strip():
-        raise ValueError("project scope requires project_id")
-    if visibility != "project" and scope.get("project_id"):
+    project_scope = scope.get("project_id")
+    if visibility == "project" and (
+        not isinstance(project_scope, str) or not project_scope.strip()
+    ):
+        raise ValueError("project scope requires a non-empty project_id")
+    if visibility != "project" and project_scope is not None:
         raise ValueError("project_id is only valid for project visibility")
-    if scope.get("tenant_id") is not None and not scope["tenant_id"].strip():
-        raise ValueError("tenant_id must be non-empty when supplied")
+    tenant_scope = scope.get("tenant_id")
+    if tenant_scope is not None and (
+        not isinstance(tenant_scope, str) or not tenant_scope.strip()
+    ):
+        raise ValueError("tenant_id must be a non-empty string when supplied")
     digest = hashlib.sha256(data).hexdigest()
     media_type = media_type or mimetypes.guess_type(source_uri)[0] or "application/octet-stream"
     raw_path = Path(raw_root) / digest[:2] / digest
