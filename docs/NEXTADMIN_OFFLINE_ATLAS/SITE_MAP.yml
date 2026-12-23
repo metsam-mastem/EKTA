@@ -1,0 +1,89 @@
+schema_version: "1.0.0"
+source:
+  origin: "https://nextadmin.net"
+  mcp: "https://nextadmin.net/mcp"
+  retrieved: "2026-12-23"
+  language: "fa-IR"
+  evidence:
+    - "https://nextadmin.net/llms.txt"
+    - "https://nextadmin.net/blog"
+    - "https://nextadmin.net/learn/ai-engineering"
+    - "https://nextadmin.net/mcp/docs"
+sections:
+  - id: studio
+    title_fa: "استودیو"
+    routes:
+      - {path: "/", source: "https://nextadmin.net/", state: observed}
+      - {path: "/services", source: "https://nextadmin.net/services", state: observed}
+      - {path: "/products", source: "https://nextadmin.net/products", state: observed}
+      - {path: "/clients", source: "https://nextadmin.net/clients", state: observed}
+      - {path: "/contact", source: "https://nextadmin.net/contact", state: catalogued}
+  - id: blog
+    title_fa: "بلاگ"
+    routes:
+      - {path: "/blog", source: "https://nextadmin.net/blog", state: observed}
+      - {path: "/blog/category/{slug}", state: catalogued}
+      - {path: "/blog/{slug}", state: catalogued}
+    categories:
+      - "31-days-before-your-ccna-exam"
+      - "ccna"
+      - "ccnp"
+      - "f5"
+      - "fortinet"
+      - "fortinet-nse-4"
+      - "fortiweb"
+      - "git"
+      - "http"
+      - "linux"
+      - "lpic-1"
+      - "microsoft"
+      - "mtcna"
+      - "netdevops"
+      - "optical-fiber"
+      - "python"
+      - "virtualization"
+      - "vmware"
+      - "collaboration"
+      - "network-plus"
+      - "network-training"
+      - "network-security"
+      - "programming"
+      - "advertising"
+      - "cisco"
+      - "network-design-ccde"
+      - "general"
+      - "mikrotik"
+      - "network-software"
+  - id: ai-engineering
+    title_fa: "مهندسی هوش مصنوعی"
+    routes:
+      - {path: "/learn/ai-engineering", state: observed}
+      - {path: "/learn/ai-engineering/glossary", state: catalogued}
+      - {path: "/learn/ai-engineering/interviews", state: catalogued}
+      - {path: "/learn/ai-engineering/cheatsheets", state: catalogued}
+      - {path: "/learn/ai-engineering/manuals", state: catalogued}
+      - {path: "/learn/ai-engineering/paths", state: catalogued}
+      - {path: "/learn/ai-engineering/{phase}", state: catalogued}
+      - {path: "/learn/ai-engineering/{phase}/{lesson}", state: catalogued}
+    reported_inventory:
+      phases: 20
+      lessons: 542
+      duration_hours: "686+"
+      learning_paths: 13
+      cheatsheets: 156
+      manuals: 4
+      manual_sections: 198
+      glossary_terms: "2500+"
+      interview_items: 542
+  - id: mcp
+    title_fa: "سرور MCP"
+    routes:
+      - {path: "/mcp/docs", source: "https://nextadmin.net/mcp/docs", state: observed}
+      - {path: "/mcp/server-card", state: linked_not_fetched}
+      - {path: "/.well-known/ai-catalog.json", state: linked_not_fetched}
+      - {path: "/llms.txt", source: "https://nextadmin.net/llms.txt", state: observed}
+content_counts:
+  blog_articles:
+    blog_page_claim: 302
+    mcp_docs_claim: 310
+    reconciliation: "BLOCKED_PENDING_MCP_ENUMERATION"
