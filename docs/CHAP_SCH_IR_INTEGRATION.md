@@ -56,3 +56,10 @@ Default policy: metadata and canonical links only; no PDF binaries, page images,
 - Full-text ingestion and local indexing: BLOCKED pending item-level rights review.
 - Canonical concept/skill extraction: NOT_RUN.
 - No taxonomy registry or runtime behavior changed.
+
+
+## Live audit update — 2026-12-23
+
+A new live inspection is recorded in [CHAP_SCH_IR_AUDIT_2026-12-23.md](CHAP_SCH_IR_AUDIT_2026-12-23.md). One representative record (Sociology 1, portal record 8159) was fetched successfully and exposed six segmented PDFs plus a complete-book alternative. Displayed part sizes sum to approximately 11.98 MB; the complete alternative is approximately 11 MB. These are one record's alternatives, not a site-wide total.
+
+The current site-map result is a bounded discovery sample; the sitemap-only query returned no URLs, and the full crawl did not complete. Consequently, full catalogue coverage, unique PDF count, and total PDF bytes remain NOT RUN. Do not substitute an estimate for the byte total.
