@@ -1,0 +1,39 @@
+{
+  "event_id": "51249380190-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T08:12:30+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51249380190-1",
+    "workflow_run_id": "51249380190",
+    "ref": "refs/heads/feat/uapge-website-factory-atlas-federation-v0.1.0",
+    "commit_sha": "7d4bb01ee3cc1e99399594f11d90fe3cb365458c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(orchestration): update website workflow stages",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51249380190"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
