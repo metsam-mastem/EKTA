@@ -79,3 +79,13 @@ For rights-cleared material or independently authored knowledge:
 - Complete catalogue crawl: NOT_RUN.
 - Metadata export and schema validator: NOT_RUN.
 - Full-text acquisition: BLOCKED pending rights authorization.
+
+
+## 9. Live audit checkpoint (2026-12-23)
+
+- Representative detail record fetched: PASS (record 8159).
+- PDF metadata model confirmed: PASS (segmented parts plus complete-book alternative; displayed sizes).
+- Site-map discovery: PARTIAL; bounded PDF-path sample returned, sitemap-only request empty.
+- Full crawl and exhaustive pagination reconciliation: NOT RUN to completion.
+- Exact unique-PDF byte accounting: NOT RUN.
+- See [live audit report](../docs/CHAP_SCH_IR_AUDIT_2026-12-23.md) for the evidence ledger and byte-accounting protocol.
