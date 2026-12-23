@@ -1,6 +1,6 @@
 # EKTA AI Avatar & Digital Human Engineering Atlas
 
-**Subsystem ID:** EKTA-AAVE-0001  
+**Project ID:** EKTA-AAVE-0001  
 **Atlas ID:** EKTA-ATL-000013  
 **Version:** 0.2.0  
 **Status:** DOCUMENTED + CPU-ONLY PLANNING PROTOTYPE IMPLEMENTED; MODEL RUNTIMES NOT INTEGRATED  
