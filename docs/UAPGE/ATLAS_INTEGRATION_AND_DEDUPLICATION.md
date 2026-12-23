@@ -27,6 +27,7 @@ The Atlas of Atlases is the discovery/federation authority. The Universal Knowle
 | Contextual styling | `docs/CONTEXTUAL_STYLE_ENGINE/` | Context-to-style resolution and visual invariants |
 | Knowledge retrieval | `docs/RAG/`, `docs/KNOWLEDGE_INTELLIGENCE/` | Source-grounded content and retrieval |
 | Orchestration | `docs/PLUGIN_ORCHESTRATION/`, `orchestration/plugins.yml` | Tool registry, capability policy and plan-only workflows |
+| Website generation workflow | `orchestration/workflows/uapge-website-generation.json` | Plan-only DAG: atlas context inspection then manual UAPGE build handoff; no automatic execution |
 | Capability projection | `tools/capability_genome.py` | Read-only graph over canonical declarations |
 | Artifact formats | `docs/ARTIFACT_ATLAS/` | Output profile and packaging constraints |
 | Delivery lifecycle | `docs/DELIVERY/` | Manifest, integrity, publication and acceptance |
