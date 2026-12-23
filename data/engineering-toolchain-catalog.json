@@ -220,7 +220,7 @@
       "tool_id": "ETK-0013",
       "name": "CalculiX",
       "domain": "fem-solver",
-      "primary_url": "http://www.calculix.de/",
+      "primary_url": "https://www.calculix.de/",
       "repository_url": null,
       "deployment_modes": [
         "cli"
