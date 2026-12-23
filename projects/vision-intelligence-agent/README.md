@@ -77,3 +77,8 @@ A scoped Dropbox metadata-intake adapter is implemented as an additive VIA sourc
 - Runtime: `runtime/ekta_runtime/dropbox_intake.py`.
 
 **Current boundary:** metadata worker and fixture tests implemented; live account scan NOT RUN; binary acquisition, modality extraction, indexing and human-reviewed knowledge promotion NOT IMPLEMENTED / NOT RUN. Private inventories and media remain outside public Git.
+
+
+## External visual resources and model selection
+
+The canonical external source index is maintained in `SOURCE/registry/catalog.json` and projected by the [Unified Resource Registry](../../SOURCE/registry/RESOURCE_REGISTRY.md). Vision-specific selection, dataset-rights notes, model candidates and acquisition gates are documented in [RESOURCE_ACQUISITION_PLAN.md](RESOURCE_ACQUISITION_PLAN.md). Model-weight candidates are listed in [AI Foundry MODEL_CATALOG.json](../../docs/AI_FOUNDRY/MODEL_CATALOG.json). No external repository, model weight or dataset payload is downloaded by this catalog change.
