@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "UAPGE-SHEED-POWERHUB-WEB",
+  "name": "SHEED PowerHub",
+  "description": "معرفی مفهومی سامانه ماژولار توزیع توان برای فضای کار، استودیو و کارگاه. اطلاعات فنی تأییدنشده، قیمت و ادعای ایمنی نباید ساخته شوند.",
+  "app_type": "website",
+  "targets": [
+    "web-html",
+    "pwa"
+  ],
+  "features": [
+    "صفحه معرفی محصول و مسئله طراحی",
+    "نمایش ساختار مفهومی و ماژول‌های محصول",
+    "بخش وضعیت توسعه و محدودیت‌های اعتبارسنجی",
+    "فرم محلی اعلام علاقه‌مندی بدون ارسال اطلاعات به سرور",
+    "پشتیبانی از زبان فارسی و چیدمان راست‌به‌چپ",
+    "طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ"
+  ],
+  "ui_locale": "fa-IR",
+  "direction": "rtl",
+  "design": {
+    "style": "industrial-dark",
+    "theme": "dark",
+    "responsive": true
+  },
+  "data_mode": "local-first",
+  "integrations": [],
+  "policy": {
+    "network_access": false,
+    "execute_generated_code": false,
+    "overwrite_existing": false,
+    "signing": "approval-required",
+    "install": "approval-required",
+    "publish": "approval-required"
+  }
+}
