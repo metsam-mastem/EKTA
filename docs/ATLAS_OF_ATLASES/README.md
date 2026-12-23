@@ -101,6 +101,30 @@ The [Poetic Engineering Atlas](../POETIC_ENGINEERING/README.md) is registered as
 
 This commit establishes the registry contract, initial catalogue and federation documentation. It does **not** claim that a visual explorer, graph database, semantic search, automated coverage engine or every listed specialist atlas is already implemented. Those are subsequent runtime milestones.
 
+## Federation inventory expansion — 2026-12-23
+
+The canonical registry has been expanded from 12 to 28 repository-backed atlas entries. This adds 16 verified specialist atlas entry documents and 31 evidence-linked relations. The registry remains metadata-only: registration does not assert complete corpus coverage, an operational runtime or validation.
+
+Newly registered specialist atlases:
+- AI Systems Engineering Atlas
+- Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas
+- Language Systems Atlas
+- Creative Arts and Engineering Atlas
+- Rust Engineering Atlas
+- Typography and Type Engineering Atlas
+- Semiconductor, Processor and Microcontroller Engineering Atlas
+- Scientific and Engineering Systems Atlas
+- Orchestration Engineering Atlas
+- Artifact Engineering and Delivery Atlas
+- Ganjoor Knowledge Integration Atlas
+- Neurocognitive and Brain-Body Systems Atlas
+- Human Performance, Physical Education, Sport and Nutrition Atlas
+- EKTA Application Atlas
+- RAG Engineering Atlas
+- Grand Systems Architecture and Engineering Atlas
+
+All entries retain separate content, runtime, evidence and validation maturity dimensions. The candidate backlog is preserved; resolved overlaps carry explicit resolution references rather than being silently deleted.
+
 ## Entry points
 
 - [Registry](../../registry/atlases.json)
