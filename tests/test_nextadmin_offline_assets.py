@@ -34,7 +34,7 @@ class NextAdminOfflineAssetsTests(unittest.TestCase):
 
     def test_course_catalog_has_twenty_phases(self):
         js = (APP / "app.js").read_text(encoding="utf-8")
-        match = __import__("re").search(r'phases:\\[(.*?)\\]', js)
+        match = __import__("re").search(r'phases:\[(.*?)\]', js)
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1).count('"'), 40)
 
