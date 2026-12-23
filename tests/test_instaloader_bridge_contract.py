@@ -41,7 +41,7 @@ class InstaloaderBridgeContractTests(unittest.TestCase):
         self.assertIn("CONFIRMED", dossier)
         self.assertIn("EKTA DESIGN", dossier)
         self.assertIn("NOT_IMPLEMENTED", dossier)
-        self.assertIn("OAuth is not a way to authenticate Instaloader", dossier)
+        self.assertIn("OAuth access is not a way to authenticate Instaloader", dossier)
 
 
 if __name__ == "__main__":
