@@ -115,3 +115,21 @@ Use a 0–5 scale for each dimension:
 - Offline/local relevance
 
 A candidate may be suggested for user review without being declared approved for production. Installation and connection must remain separate states.
+
+
+## F. EKTA Orchestrator — created private plugin
+
+- **Name:** EKTA Orchestrator
+- **Version:** 0.1.0
+- **Plugin ID:** `plugins_6b2b80545ad481918f55433eeb505e7a`
+- **Release ID:** `splugrel_6b2b8055aadc81919c44b34d1d1f1325`
+- **Scope:** USER / PRIVATE
+- **Creation status:** CREATED successfully through Plugin Creator.
+- **Composition:** skills-only; no MCP server, API key, provider account, or remote endpoint.
+- **Purpose:** governed discovery, planning, approvals, parallel workstreams, evidence, repository safety, and Android-local adaptation.
+- **Runtime activation:** not yet verified; plugin creation does not prove that the skill has appeared in the active runtime.
+- **Source:** `plugins/ekta-orchestrator/`
+- **User guide:** `docs/PLUGIN_ECOSYSTEM/PRIVATE_PLUGIN_HANDOFF.md`
+- **Private plugin URL:** https://chatgpt.com/plugins/plugins_6b2b80545ad481918f55433eeb505e7a
+
+Do not treat this private ChatGPT plugin as an Android package or as a replacement for the existing EKTA Plugin Orchestration engine. It is an instruction layer that uses separately available and authorized tools.
