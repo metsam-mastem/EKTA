@@ -37,6 +37,19 @@ The Atlas of Atlases is the discovery/federation authority. The Universal Knowle
 | Computational Engineering and Spatial Sciences | `docs/COMPUTATIONAL_ENGINEERING_ATLAS/` | Geometry, computation and spatial engineering |
 | Electronics, Digital Logic and Processor Engineering | `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` | Digital systems, processors and embedded interfaces |
 | Persian Mathematical Geometry and Proportion | `docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/` | Domain-specific geometry and proportion knowledge |
+| EKTA Engineering Knowledge Atlas | `taxonomy/MASTER_TAXONOMY.md` | Stable IDs, predicates, engineering taxonomy and provenance |
+| Electronics Identification and Intelligence | `encyclopedia/electronics/eid/` | Component identification and evidence-backed part intelligence |
+| PAPERFORGE Atlas | `docs/PAPERFORGE_ATLAS/` | Print, PDF, color and surface engineering for print-oriented sites |
+| Customer, User and Commerce Operations Atlas | `docs/CONTENT_OPERATIONS/` | Customer journeys, conversion, commerce and content operations |
+| Poetic Engineering and Cross-Domain Meaning Atlas | `docs/POETIC_ENGINEERING/` | Editorial and literary meaning; never substitutes for technical evidence |
+| Rust Engineering Atlas | `docs/RUST_ATLAS/` | Rust/WASM/native implementation options when justified |
+| Semiconductor Atlas | `docs/semiconductor-atlas/` | Semiconductor devices, processors and embedded platform context |
+| Scientific and Engineering Systems Atlas | `docs/SCIENTIFIC_ENGINEERING_ATLAS/` | Scientific/engineering content and laboratory workflow domains |
+| Ganjoor Knowledge Integration Atlas | `docs/GANJOOR_KNOWLEDGE_ATLAS/` | Persian literature, corpus provenance and search |
+| Neurocognitive and Brain-Body Systems Atlas | `docs/NEUROCOGNITIVE_ATLAS/` | Domain-specific educational content where relevant |
+| Human Performance, Sport and Nutrition Atlas | `docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/` | Sport, physical education and performance domains |
+| EKTA Application Atlas | `docs/APP_ATLAS/` | Application ecosystem comparison and technical dossiers |
+| Grand Systems Architecture Atlas | `docs/GSA/` | Institutional, infrastructure and jurisdiction-aware systems |
 | Media production | `docs/MEDIA_MOTION_FOUNDRY/` | Images, motion, audio and video assets |
 | Android application build | `docs/ANDROID_FORGE/` | Native Android adapter when requested |
 | AI model acquisition | `docs/AI_FOUNDRY/` | Optional local inference/model lifecycle |
