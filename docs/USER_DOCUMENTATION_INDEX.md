@@ -11,6 +11,16 @@
 
 این مجموعه اکنون ۱۶ سند تخصصی درباره دامنه و Taxonomy، شناسایی قطعه ناشناخته، خانواده‌های قطعات، تاریخچه و Lineage پردازنده‌ها، معماری ISA و Microarchitecture، Package و Marking، استخراج Datasheet، آزمون آزمایشگاهی، سازگاری و Obsolescence، ساخت نیمه‌رسانا، سنجش پوشش و کاتالوگ‌های قطعات دارد. همچنین ۳۵ شناسنامه canonical شامل مفاهیم IC/MPU/MCU/SoC، خانواده‌های حافظه، منطق، آنالوگ، چیپست و PLD و نمونه‌های مستند پردازنده، میکروکنترلر، حافظه، قطعات آنالوگ، منطقی و نیمه‌رساناهای گسسته به دانشنامه افزوده شده‌اند. پوشش کامل همه شماره‌قطعات یا تأیید آزمایشگاهی ادعا نمی‌شود.
 
+## هویت و تجربه محصول
+
+| هدف | سند |
+|---|---|
+| معرفی کوتاه و رسمی EKTA | [Project Profile](PROJECT_PROFILE.md) |
+| تعریف محصول، مرزها و اصول | [Product Constitution](PRODUCT_CONSTITUTION.md) |
+| ساختار صفحه اصلی، ناوبری و پروفایل‌ها | [Product Information Architecture](PRODUCT_INFORMATION_ARCHITECTURE.md) |
+| دسترسی و تعامل انسان و عامل هوشمند | [Human & Agent Access Model](HUMAN_AGENT_ACCESS_MODEL.md) |
+| چرخه کار، اجرا و کیفیت | [Product Operating Model](PRODUCT_OPERATING_MODEL.md) |
+
 ## معماری یکپارچه مخزن
 
 | هدف | سند |
