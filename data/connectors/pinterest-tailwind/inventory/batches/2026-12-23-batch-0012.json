@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "platform": "Pinterest",
+    "connector": "Tailwind",
+    "accountId": "1664148",
+    "username": "eemeysam",
+    "timezone": "Asia/Tehran"
+  },
+  "extraction": {
+    "startedAt": "2026-12-23",
+    "scope": "ALL Pinterest Pins",
+    "pinType": "ALL",
+    "pageSize": 250,
+    "firstPageNumber": 61,
+    "pagesFetched": 1,
+    "recordsFetched": 0,
+    "completed": true,
+    "completionRule": "Continue list_pins with nextCursor until cursor is absent; only then mark complete.",
+    "nextCursorEncoding": "none",
+    "nextCursorBase64": null,
+    "redactions": []
+  },
+  "pins": []
+}
