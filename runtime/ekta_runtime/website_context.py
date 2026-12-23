@@ -16,7 +16,7 @@ BASELINE_ATLAS_IDS = (
     "EKTA-ATL-000022",  # Artifact Engineering and Delivery
 )
 ALLOWED_RELATION_TYPES = {"COMPLEMENTS", "INTEGRATES_WITH"}
-EXCLUDED_STATUSES = {"DEPRECATED", "BLOCKED", "UNKNOWN"}
+EXCLUDED_STATUSES = {"DEPRECATED", "BLOCKED", "UNKNOWN", "REQUESTED"}
 
 
 def _normalize_tag(value: str) -> str:
@@ -49,8 +49,9 @@ def _brief_tags(brief: dict[str, Any], known_tags: set[str]) -> set[str]:
         " ".join(str(item) for item in brief.get("features", [])),
     ]).lower()
     normalized_text = _normalize_tag(text)
+    padded_text = f"-{normalized_text}-"
     for tag in known_tags:
-        if tag in normalized_text:
+        if f"-{tag}-" in padded_text:
             requested.add(tag)
     return requested
 
