@@ -129,12 +129,26 @@ def ingest_bytes(
     media_type: str | None = None,
     memory_class: str = "working",
     schema_path: Path | None = None,
+    scope: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Preserve bytes and idempotently create one source-linked memory record."""
     if not isinstance(data, bytes):
         raise TypeError("data must be bytes")
     if not source_uri or not isinstance(source_uri, str):
         raise ValueError("source_uri is required")
+    scope = dict(scope or {"visibility": "unscoped"})
+    allowed_scope_keys = {"visibility", "project_id", "tenant_id"}
+    if set(scope) - allowed_scope_keys:
+        raise ValueError("scope contains unsupported fields")
+    visibility = scope.get("visibility", "unscoped")
+    if visibility not in {"project", "global", "unscoped"}:
+        raise ValueError("scope.visibility must be project, global, or unscoped")
+    if visibility == "project" and not scope.get("project_id", "").strip():
+        raise ValueError("project scope requires project_id")
+    if visibility != "project" and scope.get("project_id"):
+        raise ValueError("project_id is only valid for project visibility")
+    if scope.get("tenant_id") is not None and not scope["tenant_id"].strip():
+        raise ValueError("tenant_id must be non-empty when supplied")
     digest = hashlib.sha256(data).hexdigest()
     media_type = media_type or mimetypes.guess_type(source_uri)[0] or "application/octet-stream"
     raw_path = Path(raw_root) / digest[:2] / digest
@@ -185,7 +199,10 @@ def ingest_bytes(
         "epistemics": {"status": "reported", "confidence": None, "evidence_ids": []},
         "integrity": {"algorithm": "sha256", "digest": digest},
         "lifecycle": {"status": "active", "supersedes": []},
-        "extensions": {"ekta": {"ingestion_mode": "deterministic-v0.1"}},
+        "extensions": {"ekta": {
+            "ingestion_mode": "deterministic-v0.1",
+            "scope": scope,
+        }},
     }
     if schema_path is not None:
         from jsonschema import Draft202012Validator, FormatChecker
@@ -299,6 +316,13 @@ def main() -> None:
     ingest.add_argument("--memory-class", default="working")
     search = sub.add_parser("search", help="search local full-text memory")
     search.add_argument("query")
+    context = sub.add_parser("context", help="build an auditable project-scoped context package")
+    context.add_argument("query")
+    context.add_argument("--project-id", required=True)
+    context.add_argument("--tenant-id")
+    context.add_argument("--include-global", action="store_true")
+    context.add_argument("--max-records", type=int, default=20)
+    context.add_argument("--max-chars", type=int, default=12000)
     cleanup = sub.add_parser("cleanup-plan", help="show a non-destructive cleanup plan")
     export = sub.add_parser("export", help="export canonical records as JSONL")
     export.add_argument("--output", type=Path, required=True)
@@ -316,6 +340,14 @@ def main() -> None:
                              ensure_ascii=False, indent=2))
         elif args.command == "search":
             print(json.dumps(search_memory(db, args.query), ensure_ascii=False, indent=2))
+        elif args.command == "context":
+            from .ucm_context import build_context
+            result = build_context(
+                db, args.query, project_id=args.project_id,
+                tenant_id=args.tenant_id, include_global=args.include_global,
+                max_records=args.max_records, max_chars=args.max_chars,
+            )
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.command == "cleanup-plan":
             print(json.dumps(cleanup_plan(db), ensure_ascii=False, indent=2))
         elif args.command == "export":
