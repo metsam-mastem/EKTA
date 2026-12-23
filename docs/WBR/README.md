@@ -35,7 +35,7 @@ The API should remain loopback-bound until a reverse proxy, TLS, rate limits, cr
 
 ## Repository map
 
-- `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.\n- `runtime/ekta_runtime/wbr_mcp.py`: local stdio MCP tools for artifact generation and inspection.
+- `runtime/ekta_runtime/wbr.py`: validation, bounded bundle generation and authenticated API router.\n- `runtime/ekta_runtime/wbr_ledger.py`: SQLite-backed PPE run aggregate, append-only events, idempotency and digest-verified checkpoints; no task execution or worker scheduler.\n- `runtime/ekta_runtime/wbr_mcp.py`: local stdio MCP tools for artifact generation and inspection.
 - `schemas/wbr-task.schema.json`: machine-readable task contract.
 - `tests/test_wbr.py`: validation, path safety, digest and API tests.\n- `tests/test_wbr_ledger.py`: durable run persistence, idempotency, state transitions and checkpoint integrity/recovery tests (execution pending).
 - `docs/WBR/ARCHITECTURE.md`: component and data-flow design.
