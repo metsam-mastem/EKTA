@@ -2,7 +2,7 @@
 
 **Document ID:** EKTA-UCM-RUNTIME-CTX-0001  
 **Version:** 0.3.0  
-**Status:** IMPLEMENTATION IN REVIEW — verification is bound to the PR head
+**Status:** IMPLEMENTED — exact-revision verification evidence is recorded in PR #440
 
 ## Scope
 
