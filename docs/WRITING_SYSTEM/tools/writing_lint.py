@@ -48,10 +48,10 @@ def lint_text(text: str) -> list[Finding]:
         if TRAILING_SPACE.search(raw):
             findings.append(Finding(number, "warning", "W001", "Trailing whitespace."))
         visible = strip_protected(raw)
-        if ARABIC_YEH in visible and PERSIAN_CONTEXT.search(visible):
-            findings.append(Finding(number, "warning", "W101", "Arabic yeh (ي) found in Persian-context text; verify whether Persian ی is intended."))
+        if ARABIC_YEH in visible and ARABIC_SCRIPT_CONTEXT.search(visible):
+            findings.append(Finding(number, "warning", "W101", "Arabic yeh (ي) found in Arabic-script text; verify language and intended character."))
         if ARABIC_KAF in visible and PERSIAN_CONTEXT.search(visible):
-            findings.append(Finding(number, "warning", "W102", "Arabic kaf (ك) found in Persian-context text; verify whether Persian ک is intended."))
+            findings.append(Finding(number, "warning", "W102", "Arabic kaf (ك) found in Arabic-script text; verify language and intended character."))
         if MULTI_SPACE.search(visible):
             findings.append(Finding(number, "warning", "W103", "Repeated spaces may be accidental; do not use spaces for layout."))
         if LATIN_PUNCT.search(visible):
