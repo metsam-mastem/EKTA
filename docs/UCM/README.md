@@ -38,6 +38,7 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 - [Reference memory JSON Schema](../../schemas/ucm/memory-record.schema.json)
 - [Narrative record JSON Schema](../../schemas/ucm/narrative-record.schema.json)
 - [Temporal event JSON Schema](../../schemas/ucm/event-record.schema.json)
+- [Context package JSON Schema](../../schemas/ucm/context-package.schema.json)
 - [Reference SQLite schema](reference/sqlite-schema.sql)
 
 ## Authority and maturity
