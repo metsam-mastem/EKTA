@@ -4,69 +4,72 @@
 **Parent execution system:** JARYAN Creative Studio  
 **Approach:** incremental, testable, local-first
 
-## Phase 0 — Baseline and contract alignment
+## Phase 0 — Baseline and integration boundary
 
-- [ ] Review existing JARYAN task, adapter and media-asset schemas.
-- [ ] Confirm ImageForge and Media & Motion Foundry integration boundaries.
-- [ ] Add source register entries and immutable revisions for selected upstream projects.
-- [ ] Define platform profile data schema and update policy.
-- [ ] Define consent and rights fields without duplicating existing governance schemas.
+- [x] Inspect repository governance and existing Creative Studio, ImageForge, Media Foundry and SOURCE registry authorities.
+- [x] Record exact observable AI Avatar tool contracts and one synthetic prompt-generation invocation.
+- [x] Register ten unique portrait-animation/digital-human source repositories.
+- [x] Register EKTA-ATL-000013 and regenerate the derived resource snapshot.
+- [x] Define additive schemas and consent/licensing boundaries.
 
-Exit criteria: no duplicate runtime or schema; traceable source register; reviewed boundaries.
+Exit: documentation and metadata are deposited on the feature branch. Runtime CI remains pending.
 
-## Phase 1 — Prompt and profile compiler (CPU-only MVP)
+## Phase 1 — CPU-only planning MVP
 
-- [ ] Implement typed avatar brief schema.
-- [ ] Implement style/use/mood/background normalization.
-- [ ] Generate main prompt, negative prompt and bounded variants.
-- [ ] Implement platform crop profiles and safe-area calculations.
-- [ ] Produce JSON evidence with source brief hash and compiler version.
-- [ ] Add Persian/English prompt templates and RTL/LTR QA.
+- [x] Typed avatar brief validation.
+- [x] Deterministic main prompt, negative prompt and 1–6 variations.
+- [x] Generic canvas profile resolver.
+- [x] Estimated SRT and WebVTT subtitle planner.
+- [x] Unit tests authored.
+- [ ] Execute unit tests and JSON Schema validation in CI.
+- [ ] Verify Persian/English mixed-script prompt rendering and RTL/LTR QA.
 
-Acceptance tests:
-- invalid enum and out-of-range variations are rejected.
-- deterministic input produces stable structured output.
-- platform profile version and checked date are present.
-- original source images are never overwritten.
-- generated prompt output contains no claim of model execution.
+Exit: tests pass in CI and output schemas are validated. Until then, tests remain NOT_RUN.
 
 ## Phase 2 — Still-image engine adapters
 
-- [ ] Define adapter health, capabilities, input/output and cancellation contracts.
+- [ ] Define adapter health, capabilities, input/output, timeout and cancellation contracts.
 - [ ] Prototype ComfyUI API integration and/or Diffusers worker.
-- [ ] Add model/license manifest and weight checksum verification.
+- [ ] Pin model revision and verify model license, checksum and dependency SBOM.
 - [ ] Benchmark quality, latency, memory and disk usage.
-- [ ] Add cost and cloud-egress approval gates.
+- [ ] Add offline and network-egress tests.
 
-Acceptance tests: offline mode, denied-network behavior, reproducible metadata, quota enforcement and output validation.
+Acceptance: no model inference without approved engine profile, model manifest and resource budget.
 
-## Phase 3 — Talking-avatar pipeline
+## Phase 3 — Portrait and talking-avatar pipeline
 
+- [ ] Compare LivePortrait and SadTalker on a fixed, consented/fictional benchmark.
 - [ ] Add TTS adapter with voice-rights declaration.
-- [ ] Add script segmentation and subtitle timing.
-- [ ] Integrate one portrait animation backend (LivePortrait or SadTalker).
-- [ ] Integrate one lip-sync backend (MuseTalk) only after resource/license review.
+- [ ] Align subtitle cues against measured audio.
+- [ ] Evaluate MuseTalk for lip-sync and VideoReTalking for existing-video editing.
 - [ ] Compose final media through Media & Motion Foundry / FFmpeg.
-- [ ] Compare estimated caption timing with actual audio duration.
 
-Acceptance tests: A/V duration consistency, subtitle cue bounds, cancellation, identity/consent gate and no silent remote fallback.
+Acceptance: A/V duration consistency, subtitle cue bounds, consent gate, provenance, cancellation and reproducible output metadata.
 
-## Phase 4 — Interactive avatar and productization
+## Phase 4 — Interactive digital human
 
-- [ ] Evaluate LiveTalking and OpenAvatarChat for real-time sessions.
-- [ ] Add streaming transport, latency monitoring and session lifecycle.
-- [ ] Add reusable templates for creator, educator, product demo and customer support.
-- [ ] Add export profiles for social platforms.
-- [ ] Add usage metering and cost caps.
-- [ ] Conduct security, accessibility and commercial-license review.
+- [ ] Evaluate OpenAvatarChat and LiveTalking as session/streaming runtimes.
+- [ ] Verify all selected submodules, model weights, voice assets and remote services.
+- [ ] Add streaming transport, latency monitoring, interruption and escalation.
+- [ ] Add privacy and retention controls.
 
-## Phase 5 — Release readiness
+Acceptance: measured end-to-end latency, bounded sessions, explicit remote processing approval and safe fallback.
+
+## Phase 5 — Commercial packaging
+
+- [ ] Implement customer/project intake and rights evidence.
+- [ ] Add reusable creator, educator, product-demo and support-avatar templates.
+- [ ] Add export profiles with dated official platform sources.
+- [ ] Measure inference cost, operator time, revision rate and gross margin.
+- [ ] Complete commercial license review and synthetic-media disclosure workflow.
+
+## Phase 6 — Release readiness
 
 - [ ] Complete TEIR: TEST → EVALUATE → IDENTIFY DEVIATION → CORRECT → RETEST → RE-EVALUATE.
-- [ ] Publish only after explicit approval.
-- [ ] Attach test evidence, model manifest, SBOM/license report and artifact checksums.
-- [ ] Keep all unexecuted tests marked NOT RUN; blocked integrations marked BLOCKED.
+- [ ] Attach CI evidence, SBOM/license report, model manifest and artifact checksums.
+- [ ] Human approval before merge, deployment or publication.
+- [ ] Keep all unexecuted tests NOT_RUN and unresolved rights BLOCKED.
 
-## First practical MVP recommendation
+## First practical MVP
 
-Build the CPU-only prompt compiler, profile-size resolver and subtitle planner first. These features are inexpensive, useful immediately and do not require model weights or GPU infrastructure. Then add one local image workflow and one talking-head backend after hardware benchmarks.
+The first usable release is the CPU-only planner. It offers immediate value for profile and creator workflows without model downloads, GPU allocation or provider fees. GPU-backed inference is a separate, optional expansion.
