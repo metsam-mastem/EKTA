@@ -50,7 +50,7 @@ def lint_text(text: str) -> list[Finding]:
         visible = strip_protected(raw)
         if ARABIC_YEH in visible and ARABIC_SCRIPT_CONTEXT.search(visible):
             findings.append(Finding(number, "warning", "W101", "Arabic yeh (ي) found in Arabic-script text; verify language and intended character."))
-        if ARABIC_KAF in visible and PERSIAN_CONTEXT.search(visible):
+        if ARABIC_KAF in visible and ARABIC_SCRIPT_CONTEXT.search(visible):
             findings.append(Finding(number, "warning", "W102", "Arabic kaf (ك) found in Arabic-script text; verify language and intended character."))
         if MULTI_SPACE.search(visible):
             findings.append(Finding(number, "warning", "W103", "Repeated spaces may be accidental; do not use spaces for layout."))
