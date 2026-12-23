@@ -544,6 +544,195 @@
         "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md"
       ],
       "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000021",
+      "name": "Orchestration Engineering Atlas",
+      "short_name": "ORCH",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Theory, architecture, implementation, operation, verification and governance of orchestration across software, AI, data, infrastructure, hardware and industry.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ORCHESTRATION_ATLAS",
+      "entry_document": "docs/ORCHESTRATION_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ORCHESTRATION_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000022",
+      "name": "Artifact Engineering and Delivery Atlas",
+      "short_name": "AEDS",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Artifact formats, capabilities, compatibility, packaging knowledge and delivery integration for digital and engineering outputs.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ARTIFACT_ATLAS",
+      "entry_document": "docs/ARTIFACT_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ARTIFACT_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000023",
+      "name": "Ganjoor Knowledge Integration Atlas",
+      "short_name": "GKI",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Provenance-preserving integration of the published Ganjoor Persian-literature corpus for offline search, research, NLP and graph exploration.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/GANJOOR_KNOWLEDGE_ATLAS",
+      "entry_document": "docs/GANJOOR_KNOWLEDGE_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GANJOOR_KNOWLEDGE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000024",
+      "name": "Neurocognitive and Brain-Body Systems Atlas",
+      "short_name": "NCBSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Multidisciplinary knowledge of nervous systems, brain-body physiology, cognition, emotion, behavior, consciousness and engineering applications.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/NEUROCOGNITIVE_ATLAS",
+      "entry_document": "docs/NEUROCOGNITIVE_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-03",
+        "UKA-04",
+        "UKA-05",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/NEUROCOGNITIVE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000025",
+      "name": "Human Performance, Physical Education, Sport and Nutrition Atlas",
+      "short_name": "SMPA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Scientific, educational, practical and technological knowledge of human movement, physical education, sport, nutrition, recovery and performance.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS",
+      "entry_document": "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-03",
+        "UKA-04",
+        "UKA-08",
+        "UKA-12",
+        "UKA-15",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000026",
+      "name": "EKTA Application Atlas",
+      "short_name": "EAA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Evidence-traceable inventory and technical dossiers for applications identified from supplied source material, with source and integration assessment.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/APP_ATLAS",
+      "entry_document": "docs/APP_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/APP_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000027",
+      "name": "RAG Engineering Atlas",
+      "short_name": "RAG",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Retrieval-augmented generation, multimodal retrieval, knowledge indexing, MCP access, evaluation and operations with provenance-preserving derived indexes.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/RAG",
+      "entry_document": "docs/RAG/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/RAG/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000028",
+      "name": "Grand Systems Architecture and Engineering Atlas",
+      "short_name": "GSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Evidence-backed knowledge and engineering maps for institutions, law, governance, infrastructure, public services and jurisdiction-aware systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/GSA",
+      "entry_document": "docs/GSA/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GSA/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
     }
   ]
 }
