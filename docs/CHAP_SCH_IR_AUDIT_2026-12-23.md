@@ -103,3 +103,16 @@ Free public access is not a redistribution license. The existing EKTA educationa
 - **G6 — EKTA integration:** validate schemas, IDs, taxonomy links, concept deduplication, and retrieval behavior.
 
 No gate beyond the checks explicitly marked PASS above is complete.
+
+## 9. EKTA machine-readable intake baseline (2026-12-23)
+
+The initial source-specific configuration is now recorded on the audit branch:
+
+- JSON Schema: `schemas/chap-catalog-record.schema.json`.
+- One-record JSONL fixture: `sources/educational/chap_sch_ir/catalog/records.jsonl`.
+- CIE source profile: `projects/content-intelligence-engine/sources/chap-sch-ir-profile.json`.
+- Workflow binding: `workflows/INGEST_CHAP_TEXTBOOKS.md`.
+
+The fixture contains one representative portal record and seven resource entries (six segmented parts plus one complete-book alternative). Exact download URLs, exact byte counts, SHA-256 digests, and item-level permissions remain unknown; null values are intentionally retained. The profile routes future eligible processing through the existing CIE and SOURCE authorities. It does not start a crawl, download PDFs, run OCR, or publish extracted content.
+
+**Validation evidence:** JSON Schema Draft 2020-12 meta-schema check: PASS; representative JSONL record validation with format checking: PASS (0 validation errors); GitHub read-back of all four new/updated artifacts: PASS. Full repository CI and CIE runtime tests: NOT RUN in this change session.
