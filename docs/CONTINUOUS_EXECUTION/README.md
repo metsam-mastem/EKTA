@@ -79,4 +79,9 @@ External publication, production deployment, purchases, destructive changes, sec
 - Cross-session recovery drill: NOT RUN.
 - Commercial release qualification: NOT RUN.
 
-See [Prompt Protocol](PROMPT_PROTOCOL.md), [Execution Control](EXECUTION_CONTROL.md), [Persistence Architecture](PERSISTENCE_ARCHITECTURE.md), [Implementation Plan](IMPLEMENTATION_PLAN.md) and [run schema](../../schemas/ppe/run-record.schema.json).
+See [Prompt Protocol](PROMPT_PROTOCOL.md), [Execution Control](EXECUTION_CONTROL.md), [Persistence Architecture](PERSISTENCE_ARCHITECTURE.md), [Implementation Plan](IMPLEMENTATION_PLAN.md), [run schema](../../schemas/ppe/run-record.schema.json) and the [Repository Integration & Coherence Crosswalk](REPOSITORY_COHERENCE_CROSSWALK.md).
+
+
+## 8. Repository integration
+
+PPE is integrated through existing canonical owners; it is not a standalone execution island. The [Repository Integration & Coherence Crosswalk](REPOSITORY_COHERENCE_CROSSWALK.md) records ownership, overlap decisions, canonical paths, data/control flow and the repository-consolidation work packages. Repository-wide inventory and duplicate adjudication reuse the existing [audit execution plan](../audits/EKTA_REPOSITORY_AUDIT_EXECUTION_PLAN_2026-12-20.md).
