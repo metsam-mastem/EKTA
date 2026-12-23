@@ -41,6 +41,9 @@ This package assigns candidate identities, canonical placement proposals, owners
 - Iranian guilds, occupations and job classifications: Occupations & Labor Market, using source-specific, dated national crosswalks.
 - Freelancing and online services: occupation/work-arrangement records linked to Business/SaaS and industry records.
 
+## Existing-domain integration profiles
+See [Existing Domain Integration Profiles](EXISTING_DOMAIN_INTEGRATION_PROFILES.md) for cinema/content production, knowledge and epistemology, technical documentation, TradingView, freelancing, remote work and online service delivery. These extend existing owners and do not create duplicate atlases.
+
 ## Identity rules
 1. Candidate IDs are backlog identities, not permanent atlas IDs or proof of implementation.
 2. Permanent `EKTA-ATL-xxxxxx` IDs are assigned only after AoA duplicate-owner review.
