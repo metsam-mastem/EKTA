@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "catalog_id": "EKTA-AIF-MODEL-CATALOG",
-  "updated": "2026-12-16",
+  "updated": "2026-12-23",
   "policy": {
     "default_state": "research_candidate",
     "automatic_download": false,
@@ -13,45 +13,6 @@
     "weights_in_public_git": false
   },
   "models": [
-    {
-      "model_id": "qwen3-4b",
-      "family": "Qwen3",
-      "provider": "Qwen",
-      "tasks": [
-        "text-generation",
-        "reasoning",
-        "coding"
-      ],
-      "upstream": "https://huggingface.co/Qwen/Qwen3-4B",
-      "ollama": "https://ollama.com/library/qwen3",
-      "artifact_format": [
-        "safetensors",
-        "GGUF via separately verified conversion"
-      ],
-      "hardware_profile": "screen-by-local-probe",
-      "license": "verify-upstream-model-card-at-pinned-revision",
-      "state": "research_candidate",
-      "notes": "Confirm exact model card, context, quantization and license before use."
-    },
-    {
-      "model_id": "gemma-3-4b",
-      "family": "Gemma 3",
-      "provider": "Google",
-      "tasks": [
-        "text-generation",
-        "vision"
-      ],
-      "upstream": "https://huggingface.co/google/gemma-3-4b-it",
-      "ollama": "https://ollama.com/library/gemma3",
-      "artifact_format": [
-        "safetensors",
-        "runtime-specific quantized formats"
-      ],
-      "hardware_profile": "screen-by-local-probe",
-      "license": "Gemma terms; review exact revision",
-      "state": "research_candidate",
-      "notes": "Access and use subject to applicable Gemma terms."
-    },
     {
       "model_id": "deepseek-r1",
       "family": "DeepSeek-R1",
@@ -73,35 +34,44 @@
       "notes": "Distilled checkpoints have distinct sizes and potentially distinct notices."
     },
     {
-      "model_id": "whisper-large-v3-turbo",
-      "family": "Whisper",
-      "provider": "OpenAI",
+      "model_id": "facebook-dinov2-base",
+      "family": "DINOv2",
+      "provider": "Meta",
       "tasks": [
-        "speech-recognition",
-        "transcription",
-        "translation"
+        "visual-feature-extraction",
+        "image-embedding",
+        "nearest-neighbor-retrieval",
+        "clustering"
       ],
-      "upstream": "https://huggingface.co/openai/whisper-large-v3-turbo",
-      "source_code": "https://github.com/ggml-org/whisper.cpp",
-      "hardware_profile": "CPU/GPU dependent; benchmark locally",
-      "license": "MIT for code; verify weights and dataset notices",
+      "upstream": "https://huggingface.co/facebook/dinov2-base",
+      "source_code": "https://github.com/facebookresearch/dinov2",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "Base ViT; workstation recommended for bulk indexing; benchmark CPU for small batches",
+      "license": "Verify exact model card and code license at pinned revision",
       "state": "research_candidate",
-      "notes": "Use whisper.cpp for a native local inference route."
+      "notes": "Self-supervised visual representation baseline; pair with FAISS or existing Qdrant only after retrieval benchmarks."
     },
     {
-      "model_id": "sdxl-base-1.0",
-      "family": "Stable Diffusion XL",
-      "provider": "Stability AI",
+      "model_id": "facebook-sam2.1-hiera-small",
+      "family": "SAM 2.1",
+      "provider": "Meta",
       "tasks": [
-        "text-to-image",
-        "image-to-image"
+        "promptable-image-segmentation",
+        "video-object-segmentation",
+        "mask-propagation"
       ],
-      "upstream": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-      "source_code": "https://github.com/huggingface/diffusers",
-      "hardware_profile": "GPU strongly recommended; memory optimization required",
-      "license": "CreativeML Open RAIL++-M; review use restrictions",
+      "upstream": "https://huggingface.co/facebook/sam2.1-hiera-small",
+      "source_code": "https://github.com/facebookresearch/sam2",
+      "artifact_format": [
+        "safetensors",
+        "official checkpoint format"
+      ],
+      "hardware_profile": "GPU recommended for video; test memory/latency on workstation before mobile consideration",
+      "license": "Apache-2.0 for SAM2 code/model release; SA-V and SA-1B dataset rights are separate",
       "state": "research_candidate",
-      "notes": "Model components and VAE/encoders may be separate artifacts."
+      "notes": "Promptable segmentation engine; not an object detector or image captioner."
     },
     {
       "model_id": "flux.1-schnell",
@@ -117,35 +87,83 @@
       "notes": "Do not infer license of other FLUX variants from Schnell."
     },
     {
-      "model_id": "wan2.2",
-      "family": "Wan 2.2",
-      "provider": "Wan Video",
+      "model_id": "gemma-3-4b",
+      "family": "Gemma 3",
+      "provider": "Google",
       "tasks": [
-        "text-to-video",
-        "image-to-video"
+        "text-generation",
+        "vision"
       ],
-      "upstream": "https://huggingface.co/Wan-AI",
-      "source_code": "https://github.com/Wan-Video/Wan2.2",
-      "hardware_profile": "variant-dependent; large GPU memory and storage",
-      "license": "verify each checkpoint and repository license",
+      "upstream": "https://huggingface.co/google/gemma-3-4b-it",
+      "ollama": "https://ollama.com/library/gemma3",
+      "artifact_format": [
+        "safetensors",
+        "runtime-specific quantized formats"
+      ],
+      "hardware_profile": "screen-by-local-probe",
+      "license": "Gemma terms; review exact revision",
       "state": "research_candidate",
-      "notes": "Choose a specific variant after hardware profiling; no universal VRAM promise."
+      "notes": "Access and use subject to applicable Gemma terms."
     },
     {
-      "model_id": "ltx-video",
-      "family": "LTX Video",
-      "provider": "Lightricks",
+      "model_id": "google-owlv2-base-patch16-ensemble",
+      "family": "OWLv2",
+      "provider": "Google",
       "tasks": [
-        "text-to-video",
-        "image-to-video",
-        "audio-video-workflows"
+        "zero-shot-object-detection",
+        "open-vocabulary-detection",
+        "text-conditioned-localization"
       ],
-      "upstream": "https://huggingface.co/Lightricks",
-      "source_code": "https://github.com/Lightricks/LTX-Video",
-      "hardware_profile": "variant and resolution dependent",
-      "license": "verify model-specific terms",
+      "upstream": "https://huggingface.co/google/owlv2-base-patch16-ensemble",
+      "source_code": "https://github.com/google-research/big_vision",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "Workstation CPU/GPU benchmark required; ensemble variant may increase latency",
+      "license": "Verify exact Hugging Face model card and revision before acquisition",
       "state": "research_candidate",
-      "notes": "Check current release family and inference recipes."
+      "notes": "Text-conditioned object detection; keep distinct from generic image classification and from Gemini's semantic reasoning."
+    },
+    {
+      "model_id": "google-paligemma2-3b-pt-224",
+      "family": "PaliGemma 2",
+      "provider": "Google",
+      "tasks": [
+        "image-understanding",
+        "visual-question-answering",
+        "image-captioning",
+        "object-detection-adaptation",
+        "segmentation-adaptation"
+      ],
+      "upstream": "https://huggingface.co/google/paligemma2-3b-pt-224",
+      "source_code": "https://github.com/google-research/big_vision",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "3B parameters; workstation GPU recommended; assess quantization and memory before acquisition",
+      "license": "Gemma Terms; review exact model card, acceptable-use policy and revision",
+      "state": "research_candidate",
+      "notes": "Google vision-language model built on SigLIP and Gemma 2; model weights are not covered by the Big Vision repository code license."
+    },
+    {
+      "model_id": "google-siglip2-base-patch16-224",
+      "family": "SigLIP 2",
+      "provider": "Google",
+      "tasks": [
+        "image-text-embedding",
+        "zero-shot-image-classification",
+        "visual-retrieval",
+        "vision-encoder"
+      ],
+      "upstream": "https://huggingface.co/google/siglip2-base-patch16-224",
+      "source_code": "https://github.com/google-research/big_vision",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "Base vision encoder; CPU inference may be possible but benchmark on target hardware",
+      "license": "Apache-2.0 declared in model card; verify pinned revision and upstream notices",
+      "state": "research_candidate",
+      "notes": "Preferred Google candidate for image/text embedding and retrieval baselines; not a generative VLM."
     },
     {
       "model_id": "hunyuan-video",
@@ -176,6 +194,43 @@
       "notes": "Voice/locale coverage must be tested for target languages."
     },
     {
+      "model_id": "ltx-video",
+      "family": "LTX Video",
+      "provider": "Lightricks",
+      "tasks": [
+        "text-to-video",
+        "image-to-video",
+        "audio-video-workflows"
+      ],
+      "upstream": "https://huggingface.co/Lightricks",
+      "source_code": "https://github.com/Lightricks/LTX-Video",
+      "hardware_profile": "variant and resolution dependent",
+      "license": "verify model-specific terms",
+      "state": "research_candidate",
+      "notes": "Check current release family and inference recipes."
+    },
+    {
+      "model_id": "microsoft-florence-2-base",
+      "family": "Florence-2",
+      "provider": "Microsoft",
+      "tasks": [
+        "image-captioning",
+        "object-detection",
+        "phrase-grounding",
+        "ocr",
+        "segmentation"
+      ],
+      "upstream": "https://huggingface.co/microsoft/Florence-2-base",
+      "source_code": "https://github.com/microsoft/Florence",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "0.23B parameter class; benchmark CPU and GPU inference and task-specific quality",
+      "license": "MIT declared on model card; verify exact revision and FLD-5B training-data terms separately",
+      "state": "research_candidate",
+      "notes": "Compact prompt-based vision foundation model; training-data rights do not follow automatically from model-code license."
+    },
+    {
       "model_id": "musicgen",
       "family": "MusicGen",
       "provider": "Meta AudioCraft",
@@ -189,6 +244,93 @@
       "license": "code and model terms differ; research-use restrictions may apply",
       "state": "research_candidate",
       "notes": "Do not treat code availability as commercial model-weight permission."
+    },
+    {
+      "model_id": "qwen2.5-vl-3b-instruct",
+      "family": "Qwen2.5-VL",
+      "provider": "Qwen",
+      "tasks": [
+        "image-understanding",
+        "visual-question-answering",
+        "ocr-assistance",
+        "visual-grounding",
+        "document-understanding"
+      ],
+      "upstream": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+      "source_code": "https://github.com/QwenLM/Qwen2.5-VL",
+      "artifact_format": [
+        "safetensors"
+      ],
+      "hardware_profile": "3B parameters; quantization and runtime compatibility must be benchmarked",
+      "license": "Verify exact repository LICENSE and model card at immutable revision",
+      "state": "research_candidate",
+      "notes": "Non-Google VLM comparator for cross-vendor evaluation; model card and source-code license are separate review items."
+    },
+    {
+      "model_id": "qwen3-4b",
+      "family": "Qwen3",
+      "provider": "Qwen",
+      "tasks": [
+        "text-generation",
+        "reasoning",
+        "coding"
+      ],
+      "upstream": "https://huggingface.co/Qwen/Qwen3-4B",
+      "ollama": "https://ollama.com/library/qwen3",
+      "artifact_format": [
+        "safetensors",
+        "GGUF via separately verified conversion"
+      ],
+      "hardware_profile": "screen-by-local-probe",
+      "license": "verify-upstream-model-card-at-pinned-revision",
+      "state": "research_candidate",
+      "notes": "Confirm exact model card, context, quantization and license before use."
+    },
+    {
+      "model_id": "sdxl-base-1.0",
+      "family": "Stable Diffusion XL",
+      "provider": "Stability AI",
+      "tasks": [
+        "text-to-image",
+        "image-to-image"
+      ],
+      "upstream": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "source_code": "https://github.com/huggingface/diffusers",
+      "hardware_profile": "GPU strongly recommended; memory optimization required",
+      "license": "CreativeML Open RAIL++-M; review use restrictions",
+      "state": "research_candidate",
+      "notes": "Model components and VAE/encoders may be separate artifacts."
+    },
+    {
+      "model_id": "wan2.2",
+      "family": "Wan 2.2",
+      "provider": "Wan Video",
+      "tasks": [
+        "text-to-video",
+        "image-to-video"
+      ],
+      "upstream": "https://huggingface.co/Wan-AI",
+      "source_code": "https://github.com/Wan-Video/Wan2.2",
+      "hardware_profile": "variant-dependent; large GPU memory and storage",
+      "license": "verify each checkpoint and repository license",
+      "state": "research_candidate",
+      "notes": "Choose a specific variant after hardware profiling; no universal VRAM promise."
+    },
+    {
+      "model_id": "whisper-large-v3-turbo",
+      "family": "Whisper",
+      "provider": "OpenAI",
+      "tasks": [
+        "speech-recognition",
+        "transcription",
+        "translation"
+      ],
+      "upstream": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "source_code": "https://github.com/ggml-org/whisper.cpp",
+      "hardware_profile": "CPU/GPU dependent; benchmark locally",
+      "license": "MIT for code; verify weights and dataset notices",
+      "state": "research_candidate",
+      "notes": "Use whisper.cpp for a native local inference route."
     }
   ],
   "runtime_candidates": [

@@ -11,17 +11,17 @@
     "acquisition_engine": "SOURCE/scripts/resource_engine.py"
   },
   "summary": {
-    "record_count": 199,
+    "record_count": 230,
     "unique_url_count": 170,
     "duplicate_url_group_count": 8,
-    "unreviewed_license_count": 187,
+    "unreviewed_license_count": 218,
     "authority_counts": {
       "DESIGN_MANIFEST": 24,
       "OFFICE_MANIFEST": 36,
-      "SOURCE_CATALOG": 139
+      "SOURCE_CATALOG": 170
     },
-    "source_catalog_declared_count": 139,
-    "source_catalog_actual_count": 139,
+    "source_catalog_declared_count": 170,
+    "source_catalog_actual_count": 170,
     "source_catalog_count_status": "PASS",
     "design_asset_count": 24,
     "office_software_count": 3,
@@ -2604,6 +2604,68 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:coco-2017",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Microsoft COCO 2017",
+      "category": "vision.dataset",
+      "url": "https://cocodataset.org/#download",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Images are sourced from third-party URLs with image-specific licenses; annotations and metadata have separate terms. Verify each asset before redistribution.",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "coco-2017",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:colmap",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "COLMAP Structure-from-Motion and Multi-View Stereo",
+      "category": "geometry.photogrammetry",
+      "url": "https://github.com/colmap/colmap",
+      "url_key": null,
+      "license": {
+        "declared": "BSD-3-Clause — verify current repository notices",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "NOT_APPLICABLE — software; input imagery retains original rights",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "BSD-3-Clause",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "colmap",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "CUDA optional"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:comfyui",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -2789,6 +2851,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:docvqa",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Document Visual Question Answering (DocVQA)",
+      "category": "vision.document_dataset",
+      "url": "https://www.docvqa.org/datasets",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Download portal requires account and terms acceptance; inspect source-document rights and challenge terms before use",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "docvqa",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:duckdb",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -2939,6 +3032,37 @@
         "Linux",
         "Windows",
         "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:faiss",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Meta FAISS",
+      "category": "data.vector_database",
+      "url": "https://github.com/facebookresearch/faiss",
+      "url_key": null,
+      "license": {
+        "declared": "MIT",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "NOT_APPLICABLE — vector similarity search library",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "MIT",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "faiss",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "CPU/GPU"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
@@ -3273,6 +3397,495 @@
         "Linux",
         "Windows",
         "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-big-vision",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Research Big Vision",
+      "category": "vision.research_code",
+      "url": "https://github.com/google-research/big_vision",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — training datasets and model checkpoints have separate terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-big-vision",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-cloud-vision-api",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Cloud Vision API",
+      "category": "vision.vendor_api",
+      "url": "https://cloud.google.com/vision/docs",
+      "url_key": null,
+      "license": {
+        "declared": "PROPRIETARY HOSTED SERVICE — API client samples are not the engine source",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Provider API terms and customer data-processing settings apply",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-cloud-vision-api",
+      "revision": null,
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Cloud API",
+        "REST",
+        "gcloud"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-conceptual-captions",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Conceptual Captions 3M",
+      "category": "vision.image_text_dataset",
+      "url": "https://ai.google.com/research/ConceptualCaptions/download",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset metadata and URL list",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Image bytes are hosted by third parties; rights and availability vary per source URL. Dataset access/use terms require review.",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-conceptual-captions",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-gemini-api",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Gemini API — hosted multimodal service",
+      "category": "vision.vendor_api",
+      "url": "https://ai.google.dev/gemini-api/docs/vision",
+      "url_key": null,
+      "license": {
+        "declared": "PROPRIETARY HOSTED SERVICE — no public model-engine source",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Provider API terms, data handling, retention and model-specific terms apply",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-gemini-api",
+      "revision": null,
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Cloud API",
+        "Python",
+        "JavaScript",
+        "REST"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-genai-python",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Gen AI Python SDK",
+      "category": "models.llm_vision_audio",
+      "url": "https://github.com/googleapis/python-genai",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "NOT_APPLICABLE — SDK; Gemini service/model terms apply separately",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-genai-python",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Android/Termux (Python compatibility review)"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-landmarks-v2",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Landmarks Dataset v2",
+      "category": "vision.dataset",
+      "url": "https://github.com/cvdfoundation/google-landmark",
+      "url_key": null,
+      "license": {
+        "declared": "Repository-specific; verify current LICENSE",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Images originate from Wikimedia Commons; rights and attribution vary by image. No blanket redistribution permission inferred.",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-landmarks-v2",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-lens-service",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Lens visual search service",
+      "category": "vision.visual_search_service",
+      "url": "https://lens.google/",
+      "url_key": null,
+      "license": {
+        "declared": "PROPRIETARY SERVICE — internal implementation not publicly released",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Google service terms and indexed-source rights apply",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-lens-service",
+      "revision": null,
+      "acquisition_mode": "METADATA_ONLY",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-litert",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google LiteRT",
+      "category": "inference.edge_mobile",
+      "url": "https://github.com/google-ai-edge/LiteRT",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — downloaded model weights have separate terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-litert",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "Linux",
+        "Windows",
+        "Web",
+        "IoT"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-mediapipe",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google MediaPipe",
+      "category": "vision.framework",
+      "url": "https://github.com/google-ai-edge/mediapipe",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — model assets and task bundles have separate terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-mediapipe",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Android",
+        "iOS",
+        "Linux",
+        "Windows",
+        "Web"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-mlkit-vision",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google ML Kit Vision SDK",
+      "category": "vision.edge_sdk",
+      "url": "https://developers.google.com/ml-kit/guides",
+      "url_key": null,
+      "license": {
+        "declared": "PROPRIETARY SDK COMPONENTS — public documentation and integration examples; no complete engine source",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Bundled model/runtime terms vary by API and distribution",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-mlkit-vision",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-objectron",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Objectron dataset and reference code",
+      "category": "vision.dataset",
+      "url": "https://github.com/google-research-datasets/objectron",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0 — verify exact repository revision",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — inspect dataset terms and per-asset restrictions before acquisition or redistribution",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-objectron",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Android (MediaPipe examples)"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-open-images-v7",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Open Images Dataset V7",
+      "category": "vision.dataset",
+      "url": "https://storage.googleapis.com/openimages/web/download_v7.html",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset download",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Upstream declares images CC BY 2.0 and annotations CC BY 4.0; retain image-level attribution/provenance and verify exact asset metadata",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-open-images-v7",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-openimages-code",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Open Images Dataset tooling and annotations repository",
+      "category": "data.vision_dataset_management",
+      "url": "https://github.com/openimages/dataset",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Open Images images declared CC BY 2.0; annotations CC BY 4.0; verify per-image source metadata and notices",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-openimages-code",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-vision-transformer",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Google Research Vision Transformer",
+      "category": "vision.research_code",
+      "url": "https://github.com/google-research/vision_transformer",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — pretrained checkpoints and training datasets require separate review",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-vision-transformer",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:google-wit",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Wikipedia-based Image Text (WIT) dataset",
+      "category": "vision.image_text_dataset",
+      "url": "https://github.com/google-research-datasets/wit",
+      "url_key": null,
+      "license": {
+        "declared": "Repository-specific; verify current LICENSE",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Image rights are inherited from Wikimedia Commons and vary by image; text and metadata terms must be checked separately",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "google-wit",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:groundingdino",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Grounding DINO",
+      "category": "vision.open_vocabulary_detection",
+      "url": "https://github.com/IDEA-Research/GroundingDINO",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0 — verify exact repository revision",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Pretrained checkpoints and training data require separate review",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "groundingdino",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
@@ -4036,6 +4649,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:lvis-v1",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "LVIS v1 instance segmentation dataset",
+      "category": "vision.dataset",
+      "url": "https://www.lvisdataset.org/dataset",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Uses COCO images; image rights inherit per-image source terms. Review annotation terms and COCO source notices.",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "lvis-v1",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:mcp-python",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4157,6 +4801,95 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:meta-sa-1b",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Segment Anything 1 Billion (SA-1B) dataset",
+      "category": "vision.dataset",
+      "url": "https://ai.meta.com/datasets/segment-anything/",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Custom SA-1B dataset license and use restrictions; do not infer commercial redistribution permission",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "meta-sa-1b",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:meta-sa-v",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Segment Anything Video (SA-V) dataset",
+      "category": "vision.video_dataset",
+      "url": "https://ai.meta.com/datasets/segment-anything-video/",
+      "url_key": null,
+      "license": {
+        "declared": "Evaluation code BSD-3-Clause; see SAM2 repository",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "CC BY 4.0 for SA-V videos and annotations per upstream dataset README; attribution required",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "meta-sa-v",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:meta-sam2",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Meta Segment Anything 2",
+      "category": "vision.segmentation",
+      "url": "https://github.com/facebookresearch/sam2",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "SA-V dataset is separately licensed CC BY 4.0; SA-1B has separate dataset terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "meta-sam2",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:milvus",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4249,6 +4982,64 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:mmdetection",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "OpenMMLab MMDetection",
+      "category": "vision.object_detection",
+      "url": "https://github.com/open-mmlab/mmdetection",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Model checkpoints and benchmark datasets have separate terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "mmdetection",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:mmsegmentation",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "OpenMMLab MMSegmentation",
+      "category": "vision.segmentation",
+      "url": "https://github.com/open-mmlab/mmsegmentation",
+      "url_key": null,
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Model checkpoints and benchmark datasets have separate terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "Apache-2.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "mmsegmentation",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "GPU workstation"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:moveit2",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4307,6 +5098,37 @@
         "Linux",
         "Windows",
         "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:mvtec-ad",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "MVTec Anomaly Detection dataset",
+      "category": "vision.industrial_inspection_dataset",
+      "url": "https://www.mvtec.com/company/research/datasets/mvtec-ad",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "CC BY-NC-SA 4.0 per upstream dataset terms; non-commercial restriction makes it unsuitable for unrestricted commercial product training",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "mvtec-ad",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
@@ -4459,6 +5281,37 @@
         "Linux",
         "Windows",
         "macOS"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:objects365",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Objects365 object detection dataset",
+      "category": "vision.dataset",
+      "url": "https://www.objects365.org/download.html",
+      "url_key": null,
+      "license": {
+        "declared": "NOT_APPLICABLE — dataset",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "UNVERIFIED — obtain and review current dataset terms, access conditions and redistribution restrictions",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "objects365",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
@@ -5372,6 +6225,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:publaynet",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "PubLayNet document layout dataset",
+      "category": "vision.document_dataset",
+      "url": "https://github.com/ibm-aur-nlp/PubLayNet",
+      "url_key": null,
+      "license": {
+        "declared": "Repository and dataset license must be checked at pinned revision",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "CC BY 4.0 is declared by upstream dataset documentation; verify image/source notices and current terms",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "publaynet",
+      "revision": null,
+      "acquisition_mode": "SOURCE_VENDOR",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Research cluster"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:pydantic-ai",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -5459,6 +6343,36 @@
         "Linux",
         "Windows",
         "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:roboflow-supervision",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Roboflow Supervision",
+      "category": "vision.annotation_utilities",
+      "url": "https://github.com/roboflow/supervision",
+      "url_key": null,
+      "license": {
+        "declared": "MIT",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "NOT_APPLICABLE — annotation and inference utility library",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "MIT",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "roboflow-supervision",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },
@@ -5976,6 +6890,37 @@
         "Linux",
         "Windows",
         "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:ultralytics-yolo",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Ultralytics YOLO",
+      "category": "vision.object_detection",
+      "url": "https://github.com/ultralytics/ultralytics",
+      "url_key": null,
+      "license": {
+        "declared": "AGPL-3.0 by default; commercial embedding may require a separate Enterprise License",
+        "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
+        "data": "Training data and trained weights require separate dataset/model rights review",
+        "documentation": "UNVERIFIED — verify upstream documentation terms",
+        "spdx_id": "AGPL-3.0",
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "ultralytics-yolo",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "Edge (export/runtime dependent)"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
     },

@@ -64,11 +64,11 @@ The projection is dependency-free and uses Python's standard library. Search is 
 
 ## Current reconciliation
 
-- SOURCE catalog: 139 records; the declared `count` field has been corrected to 139.
+- SOURCE catalog: 170 records; the declared `count` field has been corrected to 139.
 - Design manifest: 24 assets.
 - Office manifest: 3 software entries, 6 template catalogs and 27 template candidates.
 - Acquisition inventory: 3 workflow runs retained as history; latest run 50707616536, 6 inspected design archives and a published GitHub Release.
-- Expected projection record count: 199, before URL duplicate grouping.
+- Expected projection record count: 230, before URL duplicate grouping.
 - Acquired design archive payload: 49,244,032 bytes. This is not the outer Actions artifact size. The complete measured bundle is stored in the GitHub Release; its ZIP asset is 95,189,118 bytes.
 
 ## Validation and limitations
@@ -78,3 +78,8 @@ The validator checks projection schema version, unique record IDs, required iden
 A passing registry validation proves structural consistency of the projection only. It does not establish legal license clearance, upstream security, successful execution, runtime compatibility, commercial suitability, or offline readiness. Those require separate evidence and review.
 
 Do not store secrets in source URLs or manifests. Do not execute downloaded source archives. Do not add large binaries to ordinary Git history. Release publication and external object storage are separate lifecycle steps.
+
+
+## Visual intelligence catalog extension — 2026-12-23
+
+Added 31 visual source, service and dataset records to the canonical SOURCE catalog. The derived snapshot is regenerated in the same change. All new entries remain DISCOVERED / METADATA_ONLY; no source clone, model checkpoint or dataset payload was downloaded. See [VIA resource acquisition plan](../../projects/vision-intelligence-agent/RESOURCE_ACQUISITION_PLAN.md) for task mapping, license caveats and acquisition order.
