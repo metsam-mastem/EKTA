@@ -1,0 +1,39 @@
+{
+  "event_id": "51205409125-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:40:59+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51205409125-1",
+    "workflow_run_id": "51205409125",
+    "ref": "refs/heads/main",
+    "commit_sha": "e3864cd9c85e6473349b9785dd39b36ed072c710",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(ucm): scoped context runtime v0.3\n\nAdd scoped context resolution over UCM SQLite/FTS5 with fail-closed project and tenant filtering, explicit global opt-in, deterministic budgets, manifest, CLI, schema, tests and docs.",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51205409125"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
