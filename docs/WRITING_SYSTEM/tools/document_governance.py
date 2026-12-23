@@ -18,17 +18,27 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         data = json.loads(registry_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         return [f"cannot read registry: {exc}"], []
+    if not isinstance(data, dict):
+        return ["registry root must be a JSON object"], []
     if data.get("schema_version") != 1:
         errors.append("schema_version must equal 1")
+    policy_ref = data.get("policy_reference")
+    if not isinstance(policy_ref, str) or not policy_ref.strip():
+        errors.append("policy_reference must be a non-empty repository path")
+    elif not (repo_root / policy_ref).resolve().is_file():
+        errors.append(f"policy_reference does not exist: {policy_ref}")
     vocabulary = data.get("status_vocabulary")
     if not isinstance(vocabulary, list) or not vocabulary:
         errors.append("status_vocabulary must be a non-empty list")
         vocabulary = []
+    elif len(vocabulary) != len(set(vocabulary)):
+        errors.append("status_vocabulary contains duplicate values")
     docs = data.get("documents")
     if not isinstance(docs, list):
         return errors + ["documents must be a list"], warnings
     seen_ids = set()
     seen_paths = set()
+    successor_links = []
     for index, item in enumerate(docs):
         label = f"documents[{index}]"
         if not isinstance(item, dict):
@@ -42,6 +52,8 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         doc_id, relpath = item["id"], item["path"]
         if not isinstance(doc_id, str) or not doc_id.strip():
             errors.append(f"{label}.id must be a non-empty string")
+        elif not re.fullmatch(r"[A-Z0-9][A-Z0-9-]+", doc_id):
+            errors.append(f"{label}.id must use uppercase canonical ID syntax")
         elif doc_id in seen_ids:
             errors.append(f"duplicate document id: {doc_id}")
         else:
@@ -92,8 +104,14 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         elif item["status"] == "VALIDATED":
             if validation.get("status") != "PASS" or not isinstance(validation.get("commit_sha"), str) or not SHA.fullmatch(validation["commit_sha"]):
                 errors.append(f"{label} marked VALIDATED requires PASS and an exact 40-character commit_sha")
-        if item["status"] == "SUPERSEDED" and not (isinstance(item["successor"], str) and item["successor"].strip()):
-            errors.append(f"{label} marked SUPERSEDED requires successor")
+        if item["status"] == "SUPERSEDED":
+            if not (isinstance(item["successor"], str) and item["successor"].strip()):
+                errors.append(f"{label} marked SUPERSEDED requires successor")
+            else:
+                successor_links.append((label, item["successor"]))
+    for label, successor in successor_links:
+        if successor not in seen_ids:
+            errors.append(f"{label} successor does not reference a registered document: {successor}")
     return errors, warnings
 
 
