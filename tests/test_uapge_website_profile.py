@@ -38,7 +38,7 @@ class UAPGEWebsiteProfileTests(unittest.TestCase):
             for entry in registry["entries"]
             if entry["status"] not in {"DEPRECATED", "BLOCKED", "UNKNOWN"}
         }
-        profile_ids = set(re.findall(r"EKTA-ATL-\\d{6}", profile))
+        profile_ids = set(re.findall(r"EKTA-ATL-\d{6}", profile))
         self.assertEqual(active_ids, profile_ids)
 
     def test_sheed_powerhub_generation_does_not_overwrite_existing_output(self):
