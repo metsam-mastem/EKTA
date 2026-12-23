@@ -73,24 +73,24 @@ The optional provider edge is a handoff, not a local execution adapter. The curr
 
 The website profile consumes the following atlas authorities by reference. Their content remains in their canonical locations.
 
-| Atlas | Canonical location | Factory responsibility |
+| Atlas ID | Atlas | Canonical location | Factory responsibility |
 |---|---|---|
-| Universal Knowledge Atlas | `docs/UNIVERSAL_KNOWLEDGE_ATLAS/` | Subject and discipline classification |
-| Applied Systems Engineering Atlas | `docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/` | System requirements, lifecycle and verification |
-| AI Systems Engineering Atlas | `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` | AI system architecture and evaluation |
-| Systems Graph/Vector/Signal Atlas | `docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/` | Data visualization, graph and signal interfaces |
-| Software Intelligence Atlas | `docs/SOFTWARE_INTELLIGENCE_ATLAS/` | Framework, library, CMS and provider selection |
-| Language Systems Atlas | `docs/LANGUAGE_SYSTEMS_ATLAS/` | Language and communication requirements |
-| Creative Arts & Engineering Atlas | `docs/CREATIVE_ARTS_ATLAS/` | Visual, interaction and media principles |
-| Typography & Type Engineering Atlas | `docs/TYPE_ATLAS/` | Typography, scripts, shaping and bidi |
-| Artifact Engineering & Delivery | `docs/ARTIFACT_ATLAS/` | Output formats, packaging and constraints |
-| RAG Engineering Atlas | `docs/RAG/` | Retrieval architecture and evaluation |
-| Orchestration Atlas | `docs/ORCHESTRATION_ATLAS/` | Workflow theory and orchestration patterns |
-| Application Atlas | `docs/APP_ATLAS/` | Application ecosystem discovery and comparison |
-| Rust Atlas | `docs/RUST_ATLAS/` | Rust/WASM/native implementation options where justified |
-| Semiconductor Atlas | `docs/semiconductor-atlas/` | Device/platform knowledge for embedded or edge sites |
-| Scientific & Engineering Systems Atlas | `docs/SCIENTIFIC_ENGINEERING_ATLAS/` | Scientific/engineering content and lab workflows |
-| Grand Systems Architecture Atlas | `docs/GSA/` | Jurisdictional and institutional systems content when relevant |
+| EKTA-ATL-000002 | Universal Knowledge Atlas | `docs/UNIVERSAL_KNOWLEDGE_ATLAS/` | Subject and discipline classification |
+| EKTA-ATL-000011 | Applied Systems Engineering Atlas | `docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/` | System requirements, lifecycle and verification |
+| EKTA-ATL-000013 | AI Systems Engineering Atlas | `docs/AI_SYSTEMS_ENGINEERING_ATLAS/` | AI system architecture and evaluation |
+| EKTA-ATL-000014 | Systems Graph/Vector/Signal Atlas | `docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/` | Data visualization, graph and signal interfaces |
+| EKTA-ATL-000009 | Software Intelligence Atlas | `docs/SOFTWARE_INTELLIGENCE_ATLAS/` | Framework, library, CMS and provider selection |
+| EKTA-ATL-000015 | Language Systems Atlas | `docs/LANGUAGE_SYSTEMS_ATLAS/` | Language and communication requirements |
+| EKTA-ATL-000016 | Creative Arts & Engineering Atlas | `docs/CREATIVE_ARTS_ATLAS/` | Visual, interaction and media principles |
+| EKTA-ATL-000018 | Typography & Type Engineering Atlas | `docs/TYPE_ATLAS/` | Typography, scripts, shaping and bidi |
+| EKTA-ATL-000022 | Artifact Engineering & Delivery | `docs/ARTIFACT_ATLAS/` | Output formats, packaging and constraints |
+| EKTA-ATL-000027 | RAG Engineering Atlas | `docs/RAG/` | Retrieval architecture and evaluation |
+| EKTA-ATL-000021 | Orchestration Atlas | `docs/ORCHESTRATION_ATLAS/` | Workflow theory and orchestration patterns |
+| EKTA-ATL-000026 | Application Atlas | `docs/APP_ATLAS/` | Application ecosystem discovery and comparison |
+| EKTA-ATL-000017 | Rust Atlas | `docs/RUST_ATLAS/` | Rust/WASM/native implementation options where justified |
+| EKTA-ATL-000019 | Semiconductor Atlas | `docs/semiconductor-atlas/` | Device/platform knowledge for embedded or edge sites |
+| EKTA-ATL-000020 | Scientific & Engineering Systems Atlas | `docs/SCIENTIFIC_ENGINEERING_ATLAS/` | Scientific/engineering content and lab workflows |
+| EKTA-ATL-000028 | Grand Systems Architecture Atlas | `docs/GSA/` | Jurisdictional and institutional systems content when relevant |
 
 Other domain atlases are discoverable through `registry/atlases.json`; this table is the factory's primary integration set, not an exhaustive copy of the atlas registry.
 
