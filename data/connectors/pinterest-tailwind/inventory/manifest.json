@@ -122,6 +122,7 @@
       "isRepin",
       "createdAt"
     ],
-    "usage": "python data/connectors/pinterest-tailwind/tools/search.py --help"
+    "usage": "python data/connectors/pinterest-tailwind/tools/search.py --help",
+    "validation": "NOT RUN — CLI syntax and behavior have not been executed in this environment."
   }
 }
