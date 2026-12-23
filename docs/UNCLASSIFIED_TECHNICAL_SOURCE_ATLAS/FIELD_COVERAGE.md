@@ -38,3 +38,13 @@ This matrix maps source collections to existing UKA field IDs. It is a discovery
 5. For declassified collections, preserve the declassification authority/date and any redaction or release caveat at record level.
 6. For mixed repositories, never infer an individual record's status from the repository's general description.
 7. Unmapped fields and unsupported source claims remain explicit gaps, not inferred coverage.
+
+
+## Explicit declassification and historical-archive gateways
+
+- CIA FOIA Reading Room: declassified agency records and selected historical collections; classify individual records and preserve redactions. See https://www.cia.gov/readingroom/.
+- NSA Declassification & Transparency Initiatives: historical releases and formally released records; only explicitly released items are eligible. See https://www.nsa.gov/helpful-links/nsa-foia/declassification-transparency-initiatives/.
+- The National Archives (UK), Discovery: cross-archive catalogue with digitized and non-digitized record descriptions; catalogue presence does not mean full text is online. See https://discovery.nationalarchives.gov.uk/.
+- CERN Archives / CDS: scientific and institutional records; some catalog entries are accessible while many archival files remain on-site or restricted. See https://archives.cern/.
+
+These collections primarily improve coverage of scientific/technical history, communications, institutional research, engineering records, policy context and historical provenance. They do not replace current technical standards or contemporary scientific review.
