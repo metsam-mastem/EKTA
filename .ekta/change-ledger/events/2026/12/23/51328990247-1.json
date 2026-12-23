@@ -1,0 +1,39 @@
+{
+  "event_id": "51328990247-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T15:41:17+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51328990247-1",
+    "workflow_run_id": "51328990247",
+    "ref": "refs/heads/feat/ici-instaloader-intelligence-v0.1.0",
+    "commit_sha": "7f031d582cafe48304a257ea853cb8ccb4edbc99",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(ici): document local interactive login for Personal accounts",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51328990247"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
