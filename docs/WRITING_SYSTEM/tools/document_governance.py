@@ -66,11 +66,17 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         if not isinstance(item["version"], str) or not VERSION.fullmatch(item["version"]):
             errors.append(f"{label}.version must use MAJOR.MINOR.PATCH")
         parsed = {}
-        for key in ("created_at", "reviewed_at"):
+        try:
+            parsed["created_at"] = date.fromisoformat(item["created_at"])
+        except (TypeError, ValueError):
+            errors.append(f"{label}.created_at must be an ISO date")
+        if item["reviewed_at"] is None:
+            warnings.append(f"{label} has not been reviewed")
+        else:
             try:
-                parsed[key] = date.fromisoformat(item[key])
+                parsed["reviewed_at"] = date.fromisoformat(item["reviewed_at"])
             except (TypeError, ValueError):
-                errors.append(f"{label}.{key} must be an ISO date")
+                errors.append(f"{label}.reviewed_at must be an ISO date or null")
         interval = item["review_interval_days"]
         if not isinstance(interval, int) or isinstance(interval, bool) or interval < 1:
             errors.append(f"{label}.review_interval_days must be a positive integer")
