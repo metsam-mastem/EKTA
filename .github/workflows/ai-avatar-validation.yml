@@ -1,0 +1,39 @@
+name: EKTA AI Avatar validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/AI_AVATAR_ENGINEERING/**"
+      - "tools/avatar_engineering/**"
+      - "tests/test_avatar_*.py"
+      - "schemas/avatar-*.schema.json"
+      - "data/avatar/**"
+      - "examples/avatar/**"
+      - "SOURCE/registry/catalog.json"
+      - "SOURCE/registry/resource-registry.snapshot.json"
+      - "registry/atlases.json"
+      - ".github/workflows/ai-avatar-validation.yml"
+  push:
+    branches: ["feat/ai-avatar-engineering-complete"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avatar-planning-and-registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile planner and validator
+        run: python -m py_compile tools/avatar_engineering/prompt_compiler.py tools/avatar_engineering/validate.py
+      - name: Validate avatar schemas, source catalog and registry projection
+        run: python tools/avatar_engineering/validate.py
+      - name: Run avatar planning tests
+        run: python -m unittest tests.test_avatar_prompt_compiler tests.test_avatar_registry -v
