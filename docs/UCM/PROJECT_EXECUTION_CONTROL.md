@@ -41,7 +41,7 @@ The deliverable is not a single database. It is a governed memory capability com
 | Capability | Repository evidence | Current status |
 |---|---|---|
 | UCM specification and schema | `docs/UCM/`, `schemas/ucm/`; PR #302 merged | EXISTS |
-| Deterministic local runtime | `runtime/ekta_runtime/ucm.py`; PR #304 merged | IMPLEMENTED; current exact-head test rerun NOT RUN in this task |
+| Deterministic local runtime | `runtime/ekta_runtime/ucm.py`; PR #304 merged | IMPLEMENTED; regression suite PASS in PR #441 CI |
 | Runtime tests | `tests/test_ucm_runtime.py` | EXISTS; current execution NOT RUN |
 | SQLite + FTS5 | Runtime module and reference schema | IMPLEMENTED in v0.1 scope |
 | Narrative memory | `docs/UCM/NARRATIVE_MEMORY.md` on v0.2 branch | PROPOSED |
@@ -50,7 +50,7 @@ The deliverable is not a single database. It is a governed memory capability com
 | Context Firewall | `docs/UCM/CONTEXT_FIREWALL.md` on v0.2 branch | PROPOSED |
 | Consolidation and replay | `docs/UCM/CONSOLIDATION_REPLAY.md` on v0.2 branch | PROPOSED |
 | Conversation archive synthesis | `docs/UCM/CONVERSATION_ARCHIVE/` | PARTIAL; not account-wide export |
-| v0.2 review | PR #342 | OPEN DRAFT; runtime/schema/CI checks NOT RUN per PR record |
+| v0.2 specification increment | PR #342 | MERGED — specification/schema; runtime scope remains separate |
 
 This table is a repository inspection snapshot, not a claim that the complete product is ready.
 
@@ -144,16 +144,16 @@ UCM is operationally complete for a declared release scope only when:
 - Repository baseline inspection: PASS (GitHub file fetch and PR/branch inspection performed).
 - UCM v0.1 code presence: PASS (runtime module and test file fetched).
 - UCM v0.1 test execution in this task: NOT RUN.
-- UCM v0.2 documentation branch: EXISTS (feature branch and draft PR #342).
+- UCM v0.2 specification and schema increment: MERGED via PR #342; runtime implementation is tracked separately.
 - UCM v0.2 schema validation: NOT RUN.
 - UCM v0.2 runtime implementation: NOT IMPLEMENTED by the documentation/schema increment.
-- UCM v0.2 CI: NOT RUN / pending according to the PR description.
+- UCM v0.2 specification merge: CONFIRMED; no claim that all v0.2 runtime capabilities are implemented.
 - Full ChatGPT export/import: BLOCKED pending user-provided export and attachment scope.
 - Merge/publication: NOT AUTHORIZED in this execution.
 
 ## 11. Next executable sequence
 
-1. Review and resolve PR #342 documentation/schema findings.
+1. Implement migration-safe temporal event persistence and bitemporal queries.
 2. Run the existing `tests/test_ucm_runtime.py` and repository CI against the exact PR head.
 3. Add conformance tests for narrative and temporal schemas.
 4. Implement the temporal event vertical slice with migration-safe SQLite changes.
@@ -170,11 +170,11 @@ This section supersedes earlier baseline statements where they conflict with the
 |---|---|---|
 | UCM v0.1 deterministic runtime | `runtime/ekta_runtime/ucm.py`, PR #304 | MERGED |
 | UCM v0.2 narrative/temporal/context specifications | PR #342 and `docs/UCM/MEMORY_CONTEXT_ATLAS.md` | MERGED — specification only |
-| Scoped ingestion metadata | `ingest_bytes(..., scope=...)` on UCM v0.3 branch | IMPLEMENTED IN PR #439 |
-| Project/tenant context isolation | `runtime/ekta_runtime/ucm_context.py` | IMPLEMENTED IN PR #439; CI pending |
-| Context package contract | `schemas/ucm/context-package.schema.json` | IMPLEMENTED IN PR #439 |
-| Context CLI | `ekta-ucm context` | IMPLEMENTED IN PR #439 |
-| Context regression tests | `tests/test_ucm_context_runtime.py` | ADDED; exact-head execution pending |
+| Scoped ingestion metadata | `ingest_bytes(..., scope=...)` on UCM v0.3 branch | IMPLEMENTED; PR #441 merged |
+| Project/tenant context isolation | `runtime/ekta_runtime/ucm_context.py` | IMPLEMENTED; PR #441 merged; exact-head CI PASS |
+| Context package contract | `schemas/ucm/context-package.schema.json` | IMPLEMENTED; PR #441 merged |
+| Context CLI | `ekta-ucm context` | IMPLEMENTED; PR #441 merged |
+| Context regression tests | `tests/test_ucm_context_runtime.py` | PASS — 16 tests and 3 subtests on exact PR head |
 | Dedicated UCM runtime workflow | `.github/workflows/ucm-runtime.yml` | ADDED; first execution requires workflow to exist on default branch |
 | Temporal event persistence and bitemporal queries | No verified runtime implementation in this increment | NOT IMPLEMENTED |
 | Narrative projection generator | Schema/specification exists; no verified runtime generator | NOT IMPLEMENTED |
@@ -183,5 +183,14 @@ This section supersedes earlier baseline statements where they conflict with the
 | Authenticated user/role authorization | Caller-level authentication integration not implemented here | NOT IMPLEMENTED |
 | UI, sync, backup/restore and commercial packaging | Not implemented in this increment | NOT IMPLEMENTED |
 
-PR #440 is the current implementation increment. Do not mark it VERIFIED or merge it until exact-head CI and focused UCM tests pass. A green documentation/schema check does not substitute for runtime tests. The new runtime is a scoped lexical context assembler; it is not yet a complete production memory platform or a commercial release.
+
+| First-push CI impact baseline | `.github/workflows/validate.yml` | FIXED and merged via PR #442; first-push impact step PASS |
+
+Exact verification evidence:
+- UCM Runtime Verification: PASS, 16 tests + 3 subtests — [workflow run 51205092873](https://github.com/metsam-mastem/EKTA/actions/runs/51205092873).
+- Full repository validation: PASS — [workflow run 51205093137](https://github.com/metsam-mastem/EKTA/actions/runs/51205093137).
+- Repository Intelligence Assessment: PASS — [workflow run 51205092951](https://github.com/metsam-mastem/EKTA/actions/runs/51205092951).
+- First-push engineering impact baseline step after PR #442: PASS on push workflow run 51205473689; full push workflow completion is tracked separately.
+
+PR #441 is merged. Focused UCM verification and full repository validation passed on exact PR head `1791bd05293cee5123f678a78a988faa00078ae6`; the merge commit is `e3864cd9c85e6473349b9785dd39b36ed072c710`. PR #442 separately fixed first-push impact-baseline handling. The v0.3 runtime is a scoped lexical context assembler, not yet a complete production memory platform or commercial release.
 
