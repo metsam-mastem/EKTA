@@ -1,0 +1,36 @@
+name: Writing System QA
+
+on:
+  pull_request:
+    paths:
+      - "docs/WRITING_SYSTEM/**"
+      - ".github/workflows/writing-system.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/WRITING_SYSTEM/**"
+      - ".github/workflows/writing-system.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: writing-system-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Conservative writing lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest discover -s docs/WRITING_SYSTEM/tests -v
+      - name: Run writing lint
+        run: python docs/WRITING_SYSTEM/tools/writing_lint.py docs/WRITING_SYSTEM/*.md
