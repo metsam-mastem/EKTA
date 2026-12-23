@@ -1,0 +1,39 @@
+{
+  "event_id": "51275394288-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T10:53:24+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51275394288-1",
+    "workflow_run_id": "51275394288",
+    "ref": "refs/heads/docs/domain-atlas-identities-baseline-2026-12-23",
+    "commit_sha": "25901fd265d369ecaddff0027cb62f1089f4980d",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(atlas): align identity index paths with grouped definitions",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51275394288"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
