@@ -97,7 +97,29 @@ The website profile consumes the following atlas authorities by reference. Their
 | EKTA-ATL-000020 | Scientific & Engineering Systems Atlas | `docs/SCIENTIFIC_ENGINEERING_ATLAS/` | Scientific/engineering content and lab workflows |
 | EKTA-ATL-000028 | Grand Systems Architecture Atlas | `docs/GSA/` | Jurisdictional and institutional systems content when relevant |
 
+| EKTA-ATL-000001 | EKTA Engineering Knowledge Atlas | `taxonomy/MASTER_TAXONOMY.md` | Stable identifiers, predicates, provenance and engineering taxonomy |
+| EKTA-ATL-000006 | PAPERFORGE Atlas | `docs/PAPERFORGE_ATLAS/` | Print, PDF, color, surface and packaging requirements for print-oriented sites |
+| EKTA-ATL-000010 | Customer, User and Commerce Operations Atlas | `docs/CONTENT_OPERATIONS/` | Customer journeys, conversion, commerce and content operations |
+| EKTA-ATL-000012 | Poetic Engineering and Cross-Domain Meaning Atlas | `docs/POETIC_ENGINEERING/` | Editorial, literary and cross-domain meaning; not a source for technical claims |
+| EKTA-ATL-000023 | Ganjoor Knowledge Integration Atlas | `docs/GANJOOR_KNOWLEDGE_ATLAS/` | Persian literature corpus, search, rights and provenance |
+| EKTA-ATL-000024 | Neurocognitive and Brain-Body Systems Atlas | `docs/NEUROCOGNITIVE_ATLAS/` | Only for relevant educational or informational content with domain evidence |
+| EKTA-ATL-000025 | Human Performance, Physical Education, Sport and Nutrition Atlas | `docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/` | Sport, physical education, movement and nutrition-related website domains |
+
 Other domain atlases are discoverable through `registry/atlases.json`; this table is the factory's primary integration set, not an exhaustive copy of the atlas registry.
+
+## 4.1 Atlas selection policy
+
+All 28 active atlas identities are now available to the website profile through the canonical registry. The two deprecated records for EKTA Studio and JARYAN Android Forge are excluded from atlas selection; they remain discoverable as subsystems through the repository integration map.
+
+Selection policy:
+1. Read `registry/atlases.json` and `registry/relations.json`; never copy atlas content into a second website knowledge store.
+2. Use the UAPGE brief's subject, audience, site class, locale and requested features to select relevant active atlas IDs.
+3. Apply universal taxonomy and system-engineering authorities first; add specialist atlases only when the website domain requires them.
+4. Traverse only approved relation types and a bounded relation depth; record the atlas IDs and source paths used in the project evidence manifest.
+5. Exclude `DEPRECATED`, `BLOCKED` and `UNKNOWN` records from automatic context selection unless an explicit review permits them.
+6. Preserve provenance and distinguish sourced facts from generated copy and unverified placeholders.
+
+**Runtime status:** the selection policy is documented; an automated UAPGE atlas-context resolver is NOT IMPLEMENTED. The current workflow manifest plans a read-only atlas inspection step but does not execute it.
 
 ## 5. Factory data flow
 
