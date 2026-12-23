@@ -36,3 +36,5 @@ jobs:
         run: python docs/WRITING_SYSTEM/tools/writing_lint.py docs/WRITING_SYSTEM/*.md
       - name: Validate local Markdown links and fragments
         run: python docs/WRITING_SYSTEM/tools/markdown_integrity.py docs/WRITING_SYSTEM/*.md
+      - name: Check canonical terminology
+        run: python docs/WRITING_SYSTEM/tools/terminology_lint.py docs/WRITING_SYSTEM/*.md
