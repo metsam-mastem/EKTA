@@ -53,8 +53,6 @@ Registration is a discovery and governance declaration. It does not prove comple
 | EKTA-ATL-000028 | Grand Systems Architecture and Engineering Atlas | `docs/GSA/` |
 | EKTA-ATL-000029 | Electronics, Digital Logic and Processor Engineering Atlas | `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` |
 | EKTA-ATL-000030 | Persian Mathematical Geometry and Proportion Atlas | `docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/` |
-| EKTA-ATL-000029 | Electronics, Digital Logic and Processor Engineering Atlas | `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` |
-| EKTA-ATL-000030 | Persian Mathematical Geometry and Proportion Atlas | `docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/` |
 
 ## 3. Deprecated registry misclassifications
 
