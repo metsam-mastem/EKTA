@@ -138,6 +138,11 @@ areas:
     role: "Universal memory envelope, source-preserving canonicalization, provenance/versioning contracts and interchange; planned runtime adapters integrate with existing EKTA services."
     authority: "UCM memory representation and transformation contracts; subordinate to existing EKTA taxonomy, graph, search, evidence, Knowledge Intelligence and governance owners. Documentation/schema foundation only; runtime NOT IMPLEMENTED."
 
+  - id: "persistent-project-execution"
+    paths: ["docs/CONTINUOUS_EXECUTION/", "schemas/ppe/"]
+    role: "Cross-session project-run specification, checkpoint/resume protocol, context handoff and evidence-backed completion coordination."
+    authority: "PPE is a composed capability; WBR owns bounded execution, Plugin Orchestration owns DAG/capability planning, UCM owns durable memory/context, DARBAST owns context framing, EKTA Evidence owns verification provenance, and EWAR/Studio provide integration surfaces. No duplicate scheduler, agent registry, memory store or artifact vault. Specification only; runtime NOT IMPLEMENTED."
+
   - id: "poetic-engineering"
     paths: ["docs/POETIC_ENGINEERING/", "tools/poetic_engineering/", "tests/poetic_engineering/", "examples/poetic_engineering/"]
     role: "Creator-aware, evidence-first cross-domain mappings between engineering knowledge and literary/artistic works; owns method, mapping records, evaluator and experiments."
