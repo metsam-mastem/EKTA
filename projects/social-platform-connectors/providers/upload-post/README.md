@@ -16,7 +16,7 @@ This provider adapter integrates the Upload-Post API into EKTA's existing Social
 - Instagram licensed-music and original-sound metadata search.
 - Environment-based API key loading through `UPLOAD_POST_API_KEY`.
 - HTTPS-only fixed API origin; no arbitrary URL fetch or path construction.
-- Bounded timeout and normalized provider/transport errors.
+- Bounded timeout, 5 MiB response limit and normalized provider/transport errors.
 - No credential persistence, logging, publishing, audio downloading, or account mutation.
 
 ## Research and implementation package
