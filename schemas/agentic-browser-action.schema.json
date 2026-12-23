@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/agentic-browser-action.schema.json",
+  "title": "ABE Browser Action Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action_id", "session_id", "action", "target"],
+  "properties": {
+    "action_id": {"type": "string", "pattern": "^[a-zA-Z0-9._:-]{8,128}$"},
+    "session_id": {"type": "string", "pattern": "^[a-zA-Z0-9._:-]{8,128}$"},
+    "actor_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "action": {
+      "enum": ["snapshot", "screenshot", "read_text", "extract", "navigate", "search", "click", "type", "select", "scroll", "download", "upload", "submit", "edit", "delete", "purchase", "send_message", "evaluate_javascript"]
+    },
+    "target": {"type": "string", "minLength": 1, "maxLength": 2048},
+    "input_ref": {"type": "string", "maxLength": 512},
+    "expected_revision": {"type": "string", "maxLength": 128},
+    "approval_ref": {"type": "string", "maxLength": 128},
+    "timeout_ms": {"type": "integer", "minimum": 100, "maximum": 120000}
+  }
+}
