@@ -2,44 +2,95 @@
   "manifest_version": "1.0",
   "plugin_id": "ekta.ici.instaloader-bridge",
   "name": "EKTA Instagram Intelligence Bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "EKTA",
-  "status": "research_only",
+  "status": "local_interactive_login_design_pending_runtime",
   "source_url": "https://github.com/instaloader/instaloader",
   "source_license": "MIT",
   "integration_model": "local_first_adapter_bundle",
   "runtime": {
     "python": ">=3.11",
-    "operating_systems": ["linux", "windows", "macos", "android-termux"],
-    "optional_dependencies": ["instaloader"],
-    "existing_ekta_dependencies": ["ekta-runtime", "instagram-mcp"]
+    "operating_systems": [
+      "linux",
+      "windows",
+      "macos",
+      "android-termux"
+    ],
+    "optional_dependencies": [
+      "instaloader"
+    ],
+    "existing_ekta_dependencies": [
+      "ekta-runtime",
+      "instagram-mcp"
+    ]
   },
   "authentication": {
-    "preferred": "instagram_business_login_oauth",
-    "credential_storage": "EKTA local secret vault",
-    "password_input": false,
+    "preferred": "instaloader_local_interactive_login",
+    "credential_entry": "hidden_local_terminal_prompt",
+    "password_cli_argument": false,
+    "password_chat_input": false,
     "browser_cookie_import": false,
-    "session_file_import": false,
+    "session_file_storage": "local filesystem only; restrictive permissions",
+    "session_file_is_sensitive": true,
+    "oauth_required": false,
     "oauth_instaloader_interchange": false,
-    "scopes": [],
-    "notes": "Scopes must be selected from the exact Meta app product and reviewed before activation. OAuth is not an Instaloader session."
+    "notes": "Instaloader third-party interactive login is not an official Instagram authorization. Session files are bearer credentials. This mode may trigger account restrictions; stop on challenge, checkpoint or rate limit."
   },
   "operations": [
-    {"operation_id": "instagram.oauth.begin", "status": "existing_core_not_user_exposed", "implementation": "ekta_runtime.instagram_oauth.InstagramLoginOAuth.begin", "permissions": ["network.access", "secrets.write"]},
-    {"operation_id": "instagram.oauth.callback", "status": "existing_core_not_user_exposed", "implementation": "ekta_runtime.instagram_oauth.InstagramLoginOAuth.complete_callback", "permissions": ["network.access", "secrets.write"]},
-    {"operation_id": "instagram.oauth.refresh", "status": "existing_core_not_user_exposed", "implementation": "ekta_runtime.instagram_oauth.InstagramLoginOAuth.refresh_stored_token", "permissions": ["network.access", "secrets.read", "secrets.write"]},
-    {"operation_id": "instagram.account.inspect", "status": "planned", "side_effect": "read_only_network", "permissions": ["network.access", "secrets.read"]},
-    {"operation_id": "instagram.profile.discover", "status": "planned", "side_effect": "read_only_network", "permissions": ["network.access"]},
-    {"operation_id": "instagram.media.collect", "status": "existing_ici_single_post_reel_only", "side_effect": "local_filesystem_write", "permissions": ["network.access", "filesystem.write"], "approval_gates": ["rights_approved", "unofficial_extractor_opt_in"]},
-    {"operation_id": "instagram.collection.resume", "status": "planned", "side_effect": "local_filesystem_write", "permissions": ["filesystem.read", "filesystem.write"]}
+    {
+      "operation_id": "instagram.session.login",
+      "status": "planned",
+      "side_effect": "third_party_login_and_local_session_write",
+      "permissions": [
+        "network.access",
+        "filesystem.write"
+      ],
+      "approval_gates": [
+        "operator_present",
+        "local_terminal_only"
+      ]
+    },
+    {
+      "operation_id": "instagram.profile.discover",
+      "status": "planned",
+      "side_effect": "read_only_network",
+      "permissions": [
+        "network.access",
+        "local_session.read"
+      ]
+    },
+    {
+      "operation_id": "instagram.media.collect",
+      "status": "planned",
+      "side_effect": "local_filesystem_write",
+      "permissions": [
+        "network.access",
+        "filesystem.write"
+      ],
+      "approval_gates": [
+        "rights_approved",
+        "explicit_collection_scope"
+      ]
+    }
   ],
   "network": {
-    "allowed_hosts": ["api.instagram.com", "graph.instagram.com", "www.instagram.com", "instagram.com"],
+    "allowed_hosts": [
+      "api.instagram.com",
+      "graph.instagram.com",
+      "www.instagram.com",
+      "instagram.com"
+    ],
     "proxy_rotation": false,
     "stealth_mode": false,
     "rate_limit_bypass": false
   },
-  "data_classes": ["public_profile_metadata", "operator_authorized_professional_account_metadata", "public_post_metadata", "operator_authorized_media", "downloaded_media"],
+  "data_classes": [
+    "public_profile_metadata",
+    "operator_authorized_professional_account_metadata",
+    "public_post_metadata",
+    "operator_authorized_media",
+    "downloaded_media"
+  ],
   "storage": {
     "metadata": ".ekta/archive/instagram/",
     "media": ".ekta/archive/instagram/",
@@ -57,8 +108,8 @@
   },
   "test_evidence": {
     "unit_tests": "NOT_RUN",
-    "live_instagram_test": "NOT_RUN",
-    "oauth_callback_acceptance": "NOT_RUN",
+    "live_instagram_login": "NOT_RUN",
+    "live_profile_collection": "NOT_RUN",
     "last_verified_at": null
   },
   "deprecation": {
