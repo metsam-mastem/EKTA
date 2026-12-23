@@ -64,11 +64,11 @@ The projection is dependency-free and uses Python's standard library. Search is 
 
 ## Current reconciliation
 
-- SOURCE catalog: 139 records; the declared `count` field has been corrected to 139.
+- SOURCE catalog: 149 records; 10 AI-avatar and digital-human source references were added additively.
 - Design manifest: 24 assets.
 - Office manifest: 3 software entries, 6 template catalogs and 27 template candidates.
 - Acquisition inventory: 3 workflow runs retained as history; latest run 50707616536, 6 inspected design archives and a published GitHub Release.
-- Expected projection record count: 199, before URL duplicate grouping.
+- Expected projection record count: 209, before URL duplicate grouping.
 - Acquired design archive payload: 49,244,032 bytes. This is not the outer Actions artifact size. The complete measured bundle is stored in the GitHub Release; its ZIP asset is 95,189,118 bytes.
 
 ## Validation and limitations
