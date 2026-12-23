@@ -38,3 +38,5 @@ jobs:
         run: python docs/WRITING_SYSTEM/tools/markdown_integrity.py docs/WRITING_SYSTEM/*.md
       - name: Check canonical terminology
         run: python docs/WRITING_SYSTEM/tools/terminology_lint.py docs/WRITING_SYSTEM/*.md
+      - name: Validate document lifecycle registry
+        run: python docs/WRITING_SYSTEM/tools/document_governance.py --root .
