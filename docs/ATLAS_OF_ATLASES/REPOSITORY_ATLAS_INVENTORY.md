@@ -16,7 +16,7 @@
 | Typed atlas relations | 51 |
 | Deprecated historical relations | 2 |
 | Candidate atlas records | 9 |
-| Candidates with explicit scope resolution | 4 |
+| Candidates with explicit disposition | 4 (3 resolved; 1 retained pending scope review) |
 | Physical files deleted in this review | 0 |
 
 Registration is a discovery and governance declaration. It does not prove complete content coverage, operational runtime, source freshness or validation.
