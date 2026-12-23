@@ -21,6 +21,12 @@ UAPGE is EKTA's local-first, format-aware application intake, generation, packag
 10. [Application Brief Schema](../../schemas/uapge-app-brief.schema.json)
 11. [Pack Manifest Schema](../../schemas/uapge-pack.schema.json)
 12. [Project Manifest Schema](../../schemas/uapge-project.schema.json)
+13. [Website Engineering Factory Profile](WEBSITE_ENGINEERING_FACTORY.md)
+14. [Website Pipeline and QA](WEBSITE_PIPELINE_AND_QA.md)
+15. [Atlas Integration and Deduplication Audit](ATLAS_INTEGRATION_AND_DEDUPLICATION.md)
+16. [SHEED PowerHub website brief](examples/sheed-powerhub-brief.json)
+17. [Plan-only website generation workflow](../../orchestration/workflows/uapge-website-generation.json)
+18. [SHEED PowerHub concept sample](../../samples/website-maker/sheed-powerhub/README.md)
 
 ## Scope and adapter boundaries
 
@@ -38,7 +44,7 @@ uapge validate --brief ./application-brief.json
 uapge generate --brief ./application-brief.json --output ./output/my-app
 ```
 
-The current generator creates a deterministic static Web/PWA starter from the canonical brief. It refuses an existing output path, does not execute generated code, and does not install dependencies or access the network. The PWA scaffold includes a manifest and service-worker registration.
+The current generator creates a deterministic static Web/PWA starter from the canonical brief. The Website Engineering Factory is a domain profile within UAPGE; it reuses the existing application brief, processing-engine catalog, plugin policy, atlas federation, design authorities and delivery control plane rather than creating a parallel generator. It refuses an existing output path, does not execute generated code, and does not install dependencies or access the network. The PWA scaffold includes a manifest and service-worker registration.
 
 ## Capability status
 

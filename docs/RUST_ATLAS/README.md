@@ -1,6 +1,6 @@
 # EKTA Rust Atlas
 
-**ID:** EKTA-ATL-0000XX (registry allocation pending)  
+**Atlas of Atlases ID:** `EKTA-ATL-000017`  
 **Status:** DOCUMENTED — research baseline; not a claim of exhaustive crate validation  
 **Scope:** Rust language, compiler, toolchain, package ecosystem, standard library, application domains, engineering integration.
 
