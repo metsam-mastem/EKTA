@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,68 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "Apparel & Sportswear Manufacturing Atlas",
+      "short_name": "Apparel Manufacturing",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Evidence-led engineering atlas for apparel, sportswear, martial-arts clothing, textile materials, garment construction, manufacturing, quality and factory operations.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/APPAREL_MANUFACTURING_ATLAS",
+      "entry_document": "docs/APPAREL_MANUFACTURING_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-17"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/APPAREL_MANUFACTURING_ATLAS/README.md",
+        "docs/APPAREL_MANUFACTURING_ATLAS/PROCESS_ARCHITECTURE.md",
+        "docs/APPAREL_MANUFACTURING_ATLAS/QUALITY_ENGINEERING.md",
+        "data/apparel-print/product-family-catalog.json"
+      ],
+      "notes": "Foundation documentation and initial product taxonomy only; no physical factory capability or industrial validation is claimed."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000014",
+      "name": "Printing & Graphics Manufacturing Atlas",
+      "short_name": "Printing Manufacturing",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Evidence-led atlas for textile decoration, commercial and large-format printing, signage, print machinery, prepress, finishing, shop operations and job costing.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/PRINTING_MANUFACTURING_ATLAS",
+      "entry_document": "docs/PRINTING_MANUFACTURING_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-17"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/PRINTING_MANUFACTURING_ATLAS/README.md",
+        "docs/PRINTING_MANUFACTURING_ATLAS/METHOD_SELECTION.md",
+        "docs/PRINTING_MANUFACTURING_ATLAS/MACHINERY_AND_CAPABILITY.md",
+        "data/apparel-print/product-family-catalog.json"
+      ],
+      "notes": "Foundation documentation and method taxonomy only; no print equipment ownership, supplier qualification or physical process validation is claimed."
     }
   ]
 }
