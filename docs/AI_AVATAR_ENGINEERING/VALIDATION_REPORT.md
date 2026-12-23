@@ -6,33 +6,40 @@
 
 | Check | Status | Evidence |
 |---|---|---|
-| Repository governance inspected | PASS | `AGENTS.md` read |
-| Existing Creative Studio/ImageForge/Media Foundry boundaries inspected | PASS | Current subsystem READMEs and schemas inspected |
+| Repository governance inspected | PASS | `AGENTS.md` and subsystem authorities inspected |
 | AI Avatar tool schemas inspected | PASS | Availability checker, prompt generator and partner-link tool descriptions/schemas |
 | Prompt generation behavior sampled | PASS | Synthetic fictional-subject request returned structured prompt, negative prompt, three variations and tips |
 | Video planner / size guide callable schemas | BLOCKED | Availability flags exposed; callable schemas absent from current tool inventory |
-| SOURCE duplicate IDs checked before insertion | PASS | Ten new unique IDs added; canonical catalog count 149 |
-| Derived resource projection reconciled | PASS | Snapshot contains 209 records and 149 SOURCE_CATALOG records |
-| Atlas ID collision checked | PASS | New EKTA-ATL-000013 follows existing EKTA-ATL-000012 |
-| CPU-only prompt/profile/subtitle utilities | IMPLEMENTED | Python standard-library prototype added |
-| Unit tests | NOT RUN | Tests authored; targeted CI pending |
-| Metadata validator | IMPLEMENTED | `tools/avatar_engineering/validate.py` added; not yet executed |
-| Targeted GitHub Actions workflow | ADDED | `.github/workflows/ai-avatar-validation.yml`; run pending PR |
-| JSON Schema semantic validation | NOT RUN | Schemas are JSON syntax files; formal JSON Schema validator not executed |
+| SOURCE duplicate IDs checked before insertion | PASS | Ten unique source IDs; canonical catalog count 149 |
+| Derived resource projection reconciled | PASS | 209 records; 149 SOURCE_CATALOG records |
+| Atlas registry | PASS | EKTA-ATL-000013 resolves to its entry document |
+| Python compilation | PASS | Targeted Actions run 51246956993 |
+| Metadata validator | PASS | Five validator checks passed in run 51246956993 |
+| CPU planning unit tests | PASS | 9 tests passed in run 51246956993 |
+| SOURCE acquisition validation | PASS | Actions run 51246956855 |
+| Atlas registry validation | PASS | Actions run 51246956891 |
+| Resource registry validation | PASS | Actions run 51246957044 |
+| Full repository validation | NOT RUN / IN PROGRESS | Run 51246957026 and subsequent PR-head run must be checked |
+| JSON Schema semantic validation | NOT RUN | Schemas parse as JSON; no formal JSON Schema validator invoked |
 | Model inference | NOT RUN | No model weights acquired or runtime connected |
 | GPU benchmark | NOT RUN | No target GPU worker executed |
 | Commercial license review | BLOCKED | Third-party model/data terms remain unresolved for several candidates |
-| Merge | NOT PERFORMED | Requires successful CI, conflict review and explicit owner approval |
+| Merge | NOT PERFORMED | PR review and explicit owner approval remain required |
 
 ## Reproduction commands
 
 ```bash
 python -m py_compile tools/avatar_engineering/prompt_compiler.py tools/avatar_engineering/validate.py
 python tools/avatar_engineering/validate.py
-python -m unittest tests.test_avatar_prompt_compiler tests.test_avatar_registry -v
+python -m unittest discover -s tests -p 'test_avatar_*.py' -v
 ```
 
-The targeted workflow executes these checks on GitHub Actions. Its result must be inspected before any PASS status is recorded.
+## CI evidence
+
+- [AI Avatar validation — run 51246956993](https://github.com/metsam-mastem/EKTA/actions/runs/51246956993)
+- [SOURCE acquisition validation — run 51246956855](https://github.com/metsam-mastem/EKTA/actions/runs/51246956855)
+- [Atlas Registry Validation — run 51246956891](https://github.com/metsam-mastem/EKTA/actions/runs/51246956891)
+- [Resource Registry Validation — run 51246957044](https://github.com/metsam-mastem/EKTA/actions/runs/51246957044)
 
 ## Known limitations
 
