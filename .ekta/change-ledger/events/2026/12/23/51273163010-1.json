@@ -1,0 +1,39 @@
+{
+  "event_id": "51273163010-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T10:40:25+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51273163010-1",
+    "workflow_run_id": "51273163010",
+    "ref": "refs/heads/feat/rka-external-repository-adapters-2026-12-23",
+    "commit_sha": "2ee77a037a83b8a3f2dc8076bf083a935cead2d1",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "test(rka): assert immutable catalog commit identity",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51273163010"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
