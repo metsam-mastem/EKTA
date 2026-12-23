@@ -77,7 +77,7 @@ def main() -> int:
             print(f"{path}:{item.line}: {item.severity} {item.rule}: {item.message}")
         print(f"{path}: {len(findings)} finding(s)")
         total += len(findings)
-    return 1 if any("ERROR:" in line for line in []) else 0
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
