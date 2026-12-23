@@ -144,6 +144,18 @@ areas:
     authority: "Specialist bridge only; reuses canonical EKTA concepts, source/evidence identities, taxonomy, Ganjoor integration, language systems and semantic integration. Does not own a duplicate corpus, global ontology or graph store."
     status: "DOCUMENTED; deterministic evaluator prototype added; semantic discovery and production runtime NOT IMPLEMENTED."
 
+  - id: "apparel-manufacturing-atlas"
+    paths: ["docs/APPAREL_MANUFACTURING_ATLAS/", "data/apparel-print/product-family-catalog.json", "schemas/apparel-print/"]
+    role: "Specialist atlas for apparel, sportswear, martial-arts clothing, textile materials, garment construction, factory processes and quality engineering."
+    authority: "Apparel product and manufacturing knowledge; print-process detail is owned by printing-manufacturing-atlas. Reuses EKTA taxonomy, evidence, Atlas of Atlases and shared work-order contracts. Documentation foundation; no physical factory capability is implied."
+  - id: "printing-manufacturing-atlas"
+    paths: ["docs/PRINTING_MANUFACTURING_ATLAS/"]
+    role: "Specialist atlas for textile decoration, commercial and large-format printing, signage, prepress, machinery, finishing and print-shop operations."
+    authority: "Print process and shop-operation knowledge; garment construction is owned by apparel-manufacturing-atlas. Cross-references PAPERFORGE for paper and packaging substrate science. Documentation foundation; no equipment qualification is implied."
+  - id: "apparel-print-industrial-group"
+    paths: ["docs/APPAREL_PRINT_INDUSTRIAL_GROUP/", "schemas/apparel-print/work-order.schema.json"]
+    role: "Business and integration architecture for commonly owned but operationally distinct apparel and print businesses."
+    authority: "Defines group-level business boundaries, shared order identity, separate work orders/cost centres, brand and web architecture. Reuses existing EKTA registries and runtime; no parallel ERP/MES, CRM, graph or workflow engine."
 integration_rules:
   - "No existing path is moved or renamed by this map."
   - "Stable IDs and taxonomy values are immutable; changes require a reviewed migration."
