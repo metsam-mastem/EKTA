@@ -62,7 +62,7 @@ High-impact capabilities (EDIT, FLASH, DEVICE_CONTROL, PUBLISH, unrestricted she
 
 ## UAPGE Website Generation Workflow
 
-The declarative workflow at `orchestration/workflows/uapge-website-generation.json` demonstrates the shared plan-only control plane. It resolves canonical atlas context through `ekta.knowledge.core`, then requests `BUILD` from `uapge.website.generator`. The UAPGE manifest is deliberately `registered` with `manual_handoff`, not `available`; the planner must block the generation task until a reviewed execution adapter and tests exist. No plugin code is executed by planning.
+The declarative workflow at `orchestration/workflows/uapge-website-generation.json` demonstrates the shared plan-only control plane. It first inspects canonical registry files through `ekta.knowledge.core`, then resolves a read-only atlas context through `uapge.website.context`, and finally requests `BUILD` from `uapge.website.generator`. Both UAPGE manifests are deliberately `registered` with `manual_handoff`, not `available`; the planner must block context and generation tasks until reviewed execution adapters exist. The resolver is independently callable through the UAPGE CLI. No plugin code is executed by planning.
 
 ## 5. Workflow model
 
