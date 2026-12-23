@@ -32,6 +32,12 @@ class NextAdminOfflineAssetsTests(unittest.TestCase):
         for route in ("home", "studio", "services", "products", "clients", "contact", "search", "changelog", "languages", "blog", "course", "glossary", "cheatsheets", "manuals", "paths", "interviews", "mcp", "sources", "offline"):
             self.assertIn(route + ":", js)
 
+    def test_course_catalog_has_twenty_phases(self):
+        js = (APP / "app.js").read_text(encoding="utf-8")
+        match = __import__("re").search(r'phases:\\[(.*?)\\]', js)
+        self.assertIsNotNone(match)
+        self.assertEqual(match.group(1).count('"'), 40)
+
     def test_mcp_probe_is_read_only_and_schema_first(self):
         probe = (ROOT / "scripts" / "nextadmin_mcp_probe.py").read_text(encoding="utf-8")
         self.assertIn("streamable_http_client", probe)
