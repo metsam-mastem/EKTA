@@ -764,6 +764,141 @@
         "Research reports may have reuse restrictions; treat as evidence sources, not normative standards."
       ],
       "source_class": "research_institute"
+    },
+    {
+      "seed_key": "CIA-FOIA-READINGROOM",
+      "name": "CIA FOIA Electronic Reading Room",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/",
+      "access_class": "OFFICIALLY_DECLASSIFIED",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-07",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "declassified-government-records",
+        "intelligence-history",
+        "science-history",
+        "technology-history",
+        "geopolitics"
+      ],
+      "discovery_interface": "FOIA Electronic Reading Room search and thematic historical document collections",
+      "api_state": "WEB_DISCOVERY",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only released records are in scope; redactions and release notices remain part of the record.",
+        "Historical reports are not automatically technically current or independently validated."
+      ],
+      "source_class": "official_declassification_portal"
+    },
+    {
+      "seed_key": "NSA-DECLASSIFICATION",
+      "name": "NSA Declassification and Transparency Initiatives",
+      "publisher": "National Security Agency",
+      "url": "https://www.nsa.gov/helpful-links/nsa-foia/declassification-transparency-initiatives/",
+      "access_class": "OFFICIALLY_DECLASSIFIED",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-07",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "cryptologic-history",
+        "declassified-records",
+        "communications-history",
+        "technical-history",
+        "national-security-history"
+      ],
+      "discovery_interface": "Historical releases, declassified records and FOIA release collections",
+      "api_state": "WEB_DISCOVERY",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only records explicitly released by NSA or transferred as public records are eligible.",
+        "The portal also contains policy material and historical narratives, which must be distinguished from original technical records."
+      ],
+      "source_class": "official_declassification_portal"
+    },
+    {
+      "seed_key": "UK-TNA-DISCOVERY",
+      "name": "The National Archives (UK) — Discovery",
+      "publisher": "The National Archives, United Kingdom",
+      "url": "https://discovery.nationalarchives.gov.uk/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-10",
+        "UKA-11",
+        "UKA-14",
+        "UKA-17",
+        "UKA-18",
+        "UKA-20"
+      ],
+      "domains": [
+        "government-records",
+        "technical-history",
+        "military-history",
+        "patents-history",
+        "public-administration",
+        "maps-and-drawings"
+      ],
+      "discovery_interface": "Discovery archival catalogue and digitized record download filters",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Discovery contains descriptions from many archives; not every record is digitized or viewable online.",
+        "Record descriptions do not imply the complete document text is searchable."
+      ],
+      "source_class": "national_archive"
+    },
+    {
+      "seed_key": "CERN-ARCHIVES",
+      "name": "CERN Archives and CERN Document Server",
+      "publisher": "European Organization for Nuclear Research (CERN)",
+      "url": "https://archives.cern/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-05",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "domains": [
+        "particle-physics",
+        "accelerator-engineering",
+        "scientific-instrumentation",
+        "research-history",
+        "scientific-organization"
+      ],
+      "discovery_interface": "CERN Archives catalogue and CERN Document Server (CDS)",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Many catalogue records are searchable but much archival material is not digitized or is subject to closure periods.",
+        "Publication permissions depend on copyright and intended use."
+      ],
+      "source_class": "research_institution_archive"
     }
   ]
 }
