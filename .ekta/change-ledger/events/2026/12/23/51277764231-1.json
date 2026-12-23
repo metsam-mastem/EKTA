@@ -1,0 +1,39 @@
+{
+  "event_id": "51277764231-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T11:07:21+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51277764231-1",
+    "workflow_run_id": "51277764231",
+    "ref": "refs/heads/research/chap-sch-ir-byte-audit-2026-12-23",
+    "commit_sha": "6e0ca66af73219d2ce098c2f3edcb693f04c5452",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "workflow(chap): record live crawl and byte audit status",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51277764231"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
