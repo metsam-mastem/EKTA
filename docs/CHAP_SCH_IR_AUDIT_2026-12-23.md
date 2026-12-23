@@ -17,7 +17,7 @@ A full crawl attempt did not complete within the available execution window. The
 
 - A representative record page, [Sociology 1, record 8159](http://chap.sch.ir/books/8159), was fetched successfully (HTTP 200).
 - The record exposes title, upload date, book code, curriculum path, academic year, segmented PDF links, and a complete-book PDF link.
-- The example lists six PDF parts with displayed sizes: 783.96 KB, 3.03 MB, 2.98 MB, 2.77 MB, 2.28 MB, and 2.13 MB. The sum of the displayed part sizes is approximately 11.98 MB.
+- The example lists six PDF parts with displayed sizes: 783.96 KB, 3.03 MB, 2.98 MB, 2.77 MB, 2.28 MB, and 2.13 MB. The sum of the displayed part sizes is approximately 13.97 MB.
 - The same page lists a complete-book PDF at approximately 11 MB. The parts and complete file are alternative representations of the same book and MUST NOT be added together.
 - The sampled PDF paths include historical editions and current 1405–1406 edition paths. The map sample also surfaced teacher guides and vocational titles.
 - A sitemap-only discovery request returned an empty URL list. `/robots.txt` returned HTTP 404. This does not prove that no sitemap exists at another path or is linked through another mechanism.
