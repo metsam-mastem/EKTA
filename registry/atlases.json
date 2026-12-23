@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
-  "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "registry_version": "0.2.0",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,251 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "Radar Atlas",
+      "short_name": "RADAR-ATLAS",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Radar theory, RF and antenna systems, waveform and signal processing, detection, tracking, imaging, sensing, simulation, test and hardware/software workbench.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000013.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000013.md",
+      "uka_fields": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-07",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000013.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000014",
+      "name": "Typography & Font Technology Atlas",
+      "short_name": "Font Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Type design, glyph engineering, font formats, shaping, rendering, variable fonts, scripts, typography systems, QA and tooling.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000014.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000014.md",
+      "uka_fields": [
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-17"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000014.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000015",
+      "name": "Lighting & Photonics Atlas",
+      "short_name": "LED Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Light sources, LED and emerging emitters, optics, photometry, color, shadow, drivers, controls, thermal design and fabrication.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000015.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000015.md",
+      "uka_fields": [
+        "UKA-02",
+        "UKA-06",
+        "UKA-07",
+        "UKA-09"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000015.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000016",
+      "name": "Papier-Mâché & Recycled Materials Atlas",
+      "short_name": "Papier Mache Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Fibers, pulp, binders, pigments, composites, molds, forming, drying, coatings, mechanical properties, repair and recycled workshop methods.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000016.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000016.md",
+      "uka_fields": [
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-16"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000016.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000017",
+      "name": "Canonical Memory & Knowledge Ingestion Atlas",
+      "short_name": "Memory-to-Knowledge Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Capture, parsing, normalization, canonicalization, deduplication, provenance, indexing, retention, privacy and safe deletion workflows.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000017.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000017.md",
+      "uka_fields": [
+        "UKA-01",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000017.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000018",
+      "name": "Creative Media Production Atlas",
+      "short_name": "Film Animation Motion VFX Audio AI Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Film, animation, motion graphics, VFX, audio, production pipelines, open-source tools, offline models and media asset management.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000018.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000018.md",
+      "uka_fields": [
+        "UKA-06",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000018.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000019",
+      "name": "Identity, Encoding & Security Media Atlas",
+      "short_name": "Card Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Identity artifacts, QR and barcodes, NFC, USB and optical media, holography, cryptography, steganography, verification and lifecycle security.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000019.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000019.md",
+      "uka_fields": [
+        "UKA-07",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000019.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000020",
+      "name": "Character & Digital Identity Atlas",
+      "short_name": "Character Design Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Character design, identity systems, profiles, character sheets, 2D/3D representation, animation/game pipelines and digital twins.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000020.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000020.md",
+      "uka_fields": [
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-17"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000020.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000021",
+      "name": "Universal Materials & Workshop Atlas",
+      "short_name": "Recycled Workshop Atlas",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Materials, components, fabrication, repair, testing, workshop systems, reclaimed parts and circular production.",
+      "repository": "metsam-mastem/ekta",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000021.md",
+      "entry_document": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000021.md",
+      "uka_fields": [
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-16"
+      ],
+      "maturity": {
+        "content": "SCAFFOLDED",
+        "runtime": "PROPOSED",
+        "evidence": "PARTIAL",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000021.md"
+      ],
+      "notes": "Concise foundation scaffold only; detailed content intentionally deferred."
     }
   ]
 }
