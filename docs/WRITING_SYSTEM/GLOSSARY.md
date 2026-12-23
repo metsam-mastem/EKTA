@@ -23,3 +23,8 @@
 3. معادل فارسی پیشنهادی را بدون منبع معتبر، «مصوب فرهنگستان» معرفی نکنید.
 4. شناسه‌ها و اصطلاحات فنی اصلی در کد و API دست‌نخورده می‌مانند.
 5. این فهرست اولیه است و هنوز با کل واژه‌نامه EKTA ممیزی نشده است.
+
+
+## Machine-readable provisional aliases
+
+The initial checker reads [`tools/terminology.json`](tools/terminology.json). This registry is intentionally small and scoped to Writing System examples. It is not a repository-wide authority and must not be expanded until existing EKTA terminology registries have been inventoried and reconciled. Alias findings are advisory; authors must review context before changing text.
