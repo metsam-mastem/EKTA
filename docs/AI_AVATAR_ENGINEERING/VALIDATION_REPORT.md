@@ -20,7 +20,7 @@
 | Atlas registry validation | PASS | [Run 51247110092](https://github.com/metsam-mastem/EKTA/actions/runs/51247110092) |
 | SOURCE acquisition validation | PASS | [Run 51247109999](https://github.com/metsam-mastem/EKTA/actions/runs/51247109999) |
 | Repository Intelligence Assessment | PASS | [Run 51247110012](https://github.com/metsam-mastem/EKTA/actions/runs/51247110012) |
-| Full repository validation | IN PROGRESS | [Run 51247110065](https://github.com/metsam-mastem/EKTA/actions/runs/51247110065); prior run identified an unresolved project ID, corrected in the latest branch revision |
+| Full repository validation | PASS | [Run 51247110065](https://github.com/metsam-mastem/EKTA/actions/runs/51247110065); all 52 workflow steps completed successfully |
 | JSON Schema semantic validation | NOT RUN | Schemas parse as JSON; no formal JSON Schema validator invoked |
 | Model inference | NOT RUN | No model weights acquired or runtime connected |
 | GPU benchmark | NOT RUN | No target GPU worker executed |
