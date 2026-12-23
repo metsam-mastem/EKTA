@@ -1,28 +1,28 @@
 # Validation and Evidence Report
 
-**Scope:** AI Avatar plugin black-box analysis, source registration, atlas registration, CPU-only planning utilities and CI definition.  
+**Scope:** AI Avatar plugin black-box analysis, source registration, atlas registration, CPU-only planning utilities and targeted CI definition.  
 **Date:** 2026-12-23  
 **Evidence policy:** no PASS without an executed command and recorded result.
 
 | Check | Status | Evidence |
 |---|---|---|
-| Repository governance inspected | PASS | `AGENTS.md` read from current main |
+| Repository governance inspected | PASS | `AGENTS.md` read |
 | Existing Creative Studio/ImageForge/Media Foundry boundaries inspected | PASS | Current subsystem READMEs and schemas inspected |
 | AI Avatar tool schemas inspected | PASS | Availability checker, prompt generator and partner-link tool descriptions/schemas |
 | Prompt generation behavior sampled | PASS | Synthetic fictional-subject request returned structured prompt, negative prompt, three variations and tips |
 | Video planner / size guide callable schemas | BLOCKED | Availability flags exposed; callable schemas absent from current tool inventory |
 | SOURCE duplicate IDs checked before insertion | PASS | Ten new unique IDs added; canonical catalog count 149 |
 | Derived resource projection reconciled | PASS | Snapshot contains 209 records and 149 SOURCE_CATALOG records |
-| Atlas ID collision checked | PASS | Existing maximum EKTA-ATL-000012; new EKTA-ATL-000013 |
+| Atlas ID collision checked | PASS | New EKTA-ATL-000013 follows existing EKTA-ATL-000012 |
 | CPU-only prompt/profile/subtitle utilities | IMPLEMENTED | Python standard-library prototype added |
-| Unit tests | NOT RUN | Tests authored; CI execution pending PR |
+| Unit tests | NOT RUN | Tests authored; targeted CI pending |
 | Metadata validator | IMPLEMENTED | `tools/avatar_engineering/validate.py` added; not yet executed |
 | Targeted GitHub Actions workflow | ADDED | `.github/workflows/ai-avatar-validation.yml`; run pending PR |
-| JSON Schema semantic validation | NOT RUN | Schemas parse as JSON by design; formal JSON Schema validator not executed |
+| JSON Schema semantic validation | NOT RUN | Schemas are JSON syntax files; formal JSON Schema validator not executed |
 | Model inference | NOT RUN | No model weights acquired or runtime connected |
 | GPU benchmark | NOT RUN | No target GPU worker executed |
 | Commercial license review | BLOCKED | Third-party model/data terms remain unresolved for several candidates |
-| Merge | NOT PERFORMED | Feature branch and PR review required; no protected/default branch changes |
+| Merge | NOT PERFORMED | Requires successful CI, conflict review and explicit owner approval |
 
 ## Reproduction commands
 
