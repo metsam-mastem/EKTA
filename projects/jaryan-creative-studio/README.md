@@ -39,6 +39,7 @@ JARYAN Creative Studio is EKTA's governed, multi-agent media-production subsyste
 - [Project schema](../../schemas/creative-studio-project.schema.json)
 - [Model schema](../../schemas/creative-studio-model.schema.json)
 - [Media asset schema](../../schemas/creative-studio-media-asset.schema.json)
+- [AI Avatar & Digital Human Engineering Atlas](../../docs/AI_AVATAR_ENGINEERING/README.md)
 
 ## Implementation boundary
 
