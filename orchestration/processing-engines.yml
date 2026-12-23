@@ -702,6 +702,43 @@
         "No generated code execution, dependency installation, network access or overwrite is performed by this generator.",
         "Capability declaration is not execution authorization; UAPGE and Plugin Orchestration approval boundaries remain authoritative."
       ]
+    },
+    {
+      "engine_id": "EKTA-ENG-WEB-CONTEXT",
+      "name": "UAPGE Website Atlas Context Resolution",
+      "version": "0.1.0",
+      "description": "Select active canonical atlas references from a validated UAPGE brief using registry routing tags and bounded typed relations.",
+      "domains": [
+        "software-engineering"
+      ],
+      "inputs": [
+        "uapge_application_brief",
+        "atlas_registry",
+        "atlas_relation_registry"
+      ],
+      "outputs": [
+        "website_context_manifest"
+      ],
+      "execution_mode": "deterministic",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "runtime/ekta_runtime/website_context.py"
+        ]
+      },
+      "risk_class": "LOW",
+      "dependencies": [
+        "EKTA-ENG-VALIDATE"
+      ],
+      "permissions": [
+        "filesystem.read"
+      ],
+      "notes": [
+        "Read-only resolver returns canonical atlas IDs, entry-document references, matched routing tags and relation evidence; it does not copy atlas content.",
+        "No network access or file writes. Excludes DEPRECATED, BLOCKED and UNKNOWN atlas records.",
+        "The Plugin Orchestration execution adapter remains manual-handoff; the CLI resolver is directly callable but is not automatically executed by the plan-only workflow."
+      ]
     }
   ]
 }
