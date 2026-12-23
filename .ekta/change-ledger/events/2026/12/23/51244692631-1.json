@@ -1,0 +1,39 @@
+{
+  "event_id": "51244692631-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T07:42:07+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51244692631-1",
+    "workflow_run_id": "51244692631",
+    "ref": "refs/heads/data/pinterest-tailwind-inventory-2026-12-23",
+    "commit_sha": "8af03710d7cef3ed37e7b386d23b76e1b720b2b2",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "data(pinterest): add continuation inventory batch 12",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51244692631"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
