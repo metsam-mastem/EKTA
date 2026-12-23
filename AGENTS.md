@@ -49,3 +49,11 @@ A change is not complete until:
 - preservation checks show no unintended deletions or renames.
 
 Allowed evidence states: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. A successful documentation-only change does not establish product-wide or production readiness.
+
+
+## Writing and bilingual document quality
+
+- Follow [EKTA Writing System](docs/WRITING_SYSTEM/README.md) for Persian, English, mixed RTL/LTR, terminology, evidence labels, templates and writing QA.
+- Apply both positive rules and explicit anti-patterns; preserve code, URLs, identifiers, quoted source text and machine-readable data during language edits.
+- Treat automated lint as advisory unless a rule is explicitly deterministic; visual bidi rendering and semantic review require separate evidence.
+- Keep proposed, researched, verified, implemented, validated and not-run states distinct.
