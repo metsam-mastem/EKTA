@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
-  "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "registry_version": "0.2.0",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,184 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "AI Systems Engineering Atlas",
+      "short_name": "AISE",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Engineering reference for AI products as socio-technical systems, covering models, inference, multimodal systems, agents, data, infrastructure, safety, evaluation and operations.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/AI_SYSTEMS_ENGINEERING_ATLAS",
+      "entry_document": "docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000014",
+      "name": "Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas",
+      "short_name": "SGVSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Interdisciplinary knowledge of graph theory, vector mathematics, visualization, signals, oscillators, waves, estimation, filtering and control bridges.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS",
+      "entry_document": "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000015",
+      "name": "Language Systems Atlas",
+      "short_name": "LSA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Knowledge and learning architecture for human, signed, animal, formal, computational and multimodal communication systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/LANGUAGE_SYSTEMS_ATLAS",
+      "entry_document": "docs/LANGUAGE_SYSTEMS_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/LANGUAGE_SYSTEMS_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000016",
+      "name": "Creative Arts and Engineering Atlas",
+      "short_name": "CAEA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Fine, applied, craft, digital and computational arts, design theory, materials, methods, practice, production and evaluation.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/CREATIVE_ARTS_ATLAS",
+      "entry_document": "docs/CREATIVE_ARTS_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-06"
+      ],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/CREATIVE_ARTS_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000017",
+      "name": "Rust Engineering Atlas",
+      "short_name": "RUST",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Source-backed, version-aware knowledge of Rust language, compiler, toolchain, package ecosystem, runtimes and application engineering.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/RUST_ATLAS",
+      "entry_document": "docs/RUST_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/RUST_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000018",
+      "name": "Typography and Type Engineering Atlas",
+      "short_name": "TYPE",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Typography as an engineered system: scripts, glyphs, fonts, shaping, rendering, accessibility, licensing, production and distribution.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/TYPE_ATLAS",
+      "entry_document": "docs/TYPE_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/TYPE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000019",
+      "name": "Semiconductor, Processor and Microcontroller Engineering Atlas",
+      "short_name": "SEMI",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Source-traceable identification, classification, architecture, testing and documentation of ICs, processors, MCUs, SoCs and programmable logic.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/semiconductor-atlas",
+      "entry_document": "docs/semiconductor-atlas/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/semiconductor-atlas/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000020",
+      "name": "Scientific and Engineering Systems Atlas",
+      "short_name": "SESA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Cross-disciplinary navigation connecting scientific knowledge, engineering practice, laboratories, tools, datasets, processing engines and production systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SCIENTIFIC_ENGINEERING_ATLAS",
+      "entry_document": "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
     }
   ]
 }
