@@ -1,0 +1,39 @@
+{
+  "event_id": "51248825358-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T08:08:49+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51248825358-1",
+    "workflow_run_id": "51248825358",
+    "ref": "refs/heads/feat/apparel-print-industrial-atlases",
+    "commit_sha": "65dd1ff5d45106e2a2b00502ec09fbd6c42a93b9",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "Register apparel and print manufacturing atlases",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51248825358"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
