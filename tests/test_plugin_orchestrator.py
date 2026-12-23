@@ -1,5 +1,8 @@
+import json
 import sys
 import unittest
+
+from jsonschema import validate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +51,27 @@ class PluginOrchestratorTests(unittest.TestCase):
         self.assertEqual(result["waves"], [["a", "b"], ["c"]])
         self.assertEqual(result["summary"], {"total": 3, "planned": 3, "blocked": 0})
         self.assertFalse(result["execution_enabled"])
+
+    def test_uapge_website_workflow_is_registered_but_remains_plan_only(self):
+        workflow_path = ROOT / "orchestration" / "workflows" / "uapge-website-generation.json"
+        workflow_schema = json.loads((ROOT / "schemas" / "plugin-workflow.schema.json").read_text(encoding="utf-8"))
+        workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
+        validate(instance=workflow, schema=workflow_schema)
+
+        plugins = PluginRegistry(ROOT).load()
+        manifest = plugins["uapge.website.generator"]
+        self.assertEqual(manifest["status"], "registered")
+        self.assertEqual(manifest["execution_mode"], "manual_handoff")
+        self.assertIn("filesystem.write", manifest["permissions"])
+
+        plan = WorkflowPlanner(plugins).plan(
+            workflow["tasks"],
+            granted_capabilities={"INSPECT", "BUILD"},
+        )
+        self.assertFalse(plan["execution_enabled"])
+        self.assertEqual(plan["tasks"][0]["status"], "PLANNED")
+        self.assertEqual(plan["tasks"][1]["status"], "BLOCKED")
+        self.assertIn("plugin_status_registered", plan["tasks"][1]["block_reasons"])
 
     def test_planner_blocks_unavailable_plugin_and_ungranted_capability(self):
         planner = WorkflowPlanner({
