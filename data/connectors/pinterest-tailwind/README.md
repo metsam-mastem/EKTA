@@ -37,3 +37,16 @@ Each batch is append-only. A Pin may appear more than once if Pinterest returns 
 
 ## Integrity
 Read-only source access. No Pins, boards, schedules, or posts were modified. No credentials or access tokens are stored.
+
+## Offline search CLI
+
+From the repository root, run:
+
+```bash
+python data/connectors/pinterest-tailwind/tools/search.py --pin-id 362610207522901324
+python data/connectors/pinterest-tailwind/tools/search.py --query "MIDI sequencer"
+python data/connectors/pinterest-tailwind/tools/search.py --board-id 362610276187576938 --limit 250
+python data/connectors/pinterest-tailwind/tools/search.py --url "example.com" --json
+```
+
+The CLI reads the checked-in JSON batches and board snapshot only; it does not call Tailwind or Pinterest. Validation status for this CLI in the current extraction run: **NOT RUN**.
