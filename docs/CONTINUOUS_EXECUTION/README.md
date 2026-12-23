@@ -2,7 +2,7 @@
 
 **Capability ID:** EKTA-CAP-PPE-0001  
 **Version:** 0.1.0  
-**Status:** PROPOSED — architecture and operating protocol; runtime integration NOT RUN  
+**Status:** PARTIAL IMPLEMENTATION — durable run-ledger library added; API/worker integration and end-to-end recovery NOT RUN  
 **Owner boundary:** WBR execution, UCM context/memory, Plugin Orchestration, EKTA Evidence and existing policy controls
 
 ## 1. Purpose
@@ -23,7 +23,7 @@ PPE is a capability assembled from existing EKTA owners. It is **not** a competi
 | Evidence and verification | Existing EKTA evidence conventions | Attach exact revisions, commands, results and digests |
 | Runtime deployment | [Runtime Modes](../RUNTIME_MODES/README.md) | Offline, hybrid and online profiles |
 
-The current WBR implementation is limited to bounded text-file packaging. The wider executor, durable distributed queue, autonomous model loop and production service described here are target capabilities, not implemented features.
+The current WBR executor is limited to bounded text-file packaging. A local SQLite run-ledger library now persists run aggregates, append-only events, idempotency keys and digest-verified checkpoints. API integration, leases/worker scheduling, general execution adapters, autonomous model loop and production service remain unimplemented.
 
 ## 3. Product boundaries
 
