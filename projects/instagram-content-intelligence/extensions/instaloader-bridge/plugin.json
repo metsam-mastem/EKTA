@@ -4,7 +4,7 @@
   "name": "EKTA Instagram Intelligence Bridge",
   "version": "0.1.1",
   "publisher": "EKTA",
-  "status": "local_interactive_login_design_pending_runtime",
+  "status": "local_interactive_login_cli_implemented_profile_adapter_pending",
   "source_url": "https://github.com/instaloader/instaloader",
   "source_license": "MIT",
   "integration_model": "local_first_adapter_bundle",
@@ -39,7 +39,7 @@
   "operations": [
     {
       "operation_id": "instagram.session.login",
-      "status": "planned",
+      "status": "implemented_local_cli",
       "side_effect": "third_party_login_and_local_session_write",
       "permissions": [
         "network.access",
@@ -48,7 +48,8 @@
       "approval_gates": [
         "operator_present",
         "local_terminal_only"
-      ]
+      ],
+      "implementation": "ekta_runtime.instagram_session.login_and_save_session"
     },
     {
       "operation_id": "instagram.profile.discover",
@@ -107,7 +108,7 @@
     "public_server": false
   },
   "test_evidence": {
-    "unit_tests": "NOT_RUN",
+    "unit_tests": "PENDING_GITHUB_ACTIONS",
     "live_instagram_login": "NOT_RUN",
     "live_profile_collection": "NOT_RUN",
     "last_verified_at": null
