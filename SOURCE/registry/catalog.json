@@ -3540,7 +3540,287 @@
         "Android/Termux (build verification required)"
       ],
       "last_reviewed": "2026-12-17"
+    },
+    {
+      "id": "liveportrait",
+      "name": "LivePortrait",
+      "category": "generative.portrait_animation",
+      "upstream_url": "https://github.com/KlingAIResearch/LivePortrait",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "MIT",
+        "model": "INSIGHTFACE_AND_MODEL_ASSETS_REQUIRES_SEPARATE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "sadtalker",
+      "name": "SadTalker",
+      "category": "generative.talking_head",
+      "upstream_url": "https://github.com/OpenTalker/SadTalker",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "Apache-2.0",
+        "model": "MODEL_AND_THIRD_PARTY_ASSETS_UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/OpenTalker/SadTalker/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "musetalk",
+      "name": "MuseTalk",
+      "category": "generative.lip_sync",
+      "upstream_url": "https://github.com/TMElyralab/MuseTalk",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "MIT",
+        "model": "WEIGHTS_AND_THIRD_PARTY_COMPONENTS_REQUIRE_SEPARATE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/TMElyralab/MuseTalk/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "wav2lip",
+      "name": "Wav2Lip",
+      "category": "generative.lip_sync",
+      "upstream_url": "https://github.com/Rudrabha/Wav2Lip",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "NON_COMMERCIAL_RESEARCH_ONLY",
+        "model": "NON_COMMERCIAL_RESEARCH_ONLY",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/Rudrabha/Wav2Lip/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "ani-portrait",
+      "name": "AniPortrait",
+      "category": "generative.portrait_animation",
+      "upstream_url": "https://github.com/Zejun-Yang/AniPortrait",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/Zejun-Yang/AniPortrait/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "livetalking",
+      "name": "LiveTalking",
+      "category": "agents.digital_human_realtime",
+      "upstream_url": "https://github.com/lipku/LiveTalking",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "Apache-2.0",
+        "model": "MODEL_AND_BACKEND_TERMS_UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/lipku/LiveTalking/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "open-avatar-chat",
+      "name": "OpenAvatarChat",
+      "category": "agents.conversational_digital_human",
+      "upstream_url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "Apache-2.0",
+        "model": "SUBMODULES_AND_MODEL_TERMS_REQUIRE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "echomimic",
+      "name": "EchoMimic",
+      "category": "generative.audio_driven_portrait",
+      "upstream_url": "https://github.com/antgroup/echomimic",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/antgroup/echomimic/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "echomimic-v2",
+      "name": "EchoMimicV2",
+      "category": "generative.audio_driven_human_animation",
+      "upstream_url": "https://github.com/antgroup/echomimic_v2",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "Apache-2.0",
+        "model": "MODEL_AND_DATA_TERMS_REQUIRE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/antgroup/echomimic_v2/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
+    },
+    {
+      "id": "video-retalking",
+      "name": "VideoReTalking",
+      "category": "generative.video_lip_sync",
+      "upstream_url": "https://github.com/OpenTalker/video-retalking",
+      "version": null,
+      "commit": null,
+      "license": {
+        "code": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "review_url": "https://github.com/OpenTalker/video-retalking/blob/main/LICENSE"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-23"
     }
   ],
-  "count": 139
+  "count": 149
 }
