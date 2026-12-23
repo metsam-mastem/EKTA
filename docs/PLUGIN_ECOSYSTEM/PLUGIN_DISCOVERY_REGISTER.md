@@ -1,14 +1,17 @@
 # Plugin Discovery Register — 2026-12-23
 
-**Status:** Snapshot of directory search results; not an exhaustive catalog.  
+**Status:** Directory discovery snapshot with subsequent connection confirmations.  
 **Source:** ChatGPT Plugin Directory search results in the current user session.  
 **Rule:** Do not infer free tier, no-account use, API-key requirements, data residency, or security certification from a short listing description.
 
-## A. Existing connected integrations
+## A. Confirmed connected plugins
 
-| Plugin | Capability family | Current state in this session | EKTA use |
+| Plugin | Capability family | Current state | EKTA use |
 |---|---|---|---|
 | Superpowers | Agentic software engineering skills | CONNECTED | Planning, TDD, debugging, collaboration |
+| Plugin Creator | Plugin authoring | CONNECTED | Build private EKTA-specific ChatGPT plugins; inspect/edit owned plugin packages |
+| VillageSQL Skills | Database extension engineering | CONNECTED | Database extension and PostgreSQL migration guidance |
+| Redis | Data infrastructure skills | CONNECTED | Modeling, search, caching, security, observability and agent memory |
 | GitHub | Source control / repository operations | CONNECTED | Canonical EKTA repository |
 | OpenAI Developers | AI platform engineering | CONNECTED | API and agent architecture references |
 | Dropbox | File storage | CONNECTED | Optional file transfer; not canonical over Git |
@@ -17,19 +20,35 @@
 | HeyGen | Video/avatar/voice | Connected tools available | Media production; provider terms apply |
 | Suno | Music generation | Connected tools available | Music production; provider terms apply |
 
-## B. First approval batch — skill-oriented candidates
+Connection means the plugin tools are exposed in this ChatGPT environment. It does not imply free usage, offline operation, unrestricted permissions, or absence of third-party processing.
 
-| Candidate | Directory ID | Description-derived function | Account status | Recommendation |
-|---|---|---|---|---|
-| Plugin Creator | `plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e` | Create and improve plugins from ideas, instructions and workflows | AUTH_UNKNOWN; no explicit provider login in listing | SUGGEST |
-| VillageSQL Skills | `plugins_6a70fadd8f4881919c12bf1c3c81753b` | Build database extensions and port PostgreSQL extensions | SKILL_ONLY_CANDIDATE | SUGGEST |
-| Redis | `plugins_6a85b91f8aa081918a9daf1444559586` | Data modeling, search, cache, connections, clustering, security, observability, agent memory | SKILL_ONLY_CANDIDATE | SUGGEST |
+## B. Newly connected plugins — capability notes
 
-## C. Additional candidates — do not suggest until authentication/terms are reviewed
+### Plugin Creator
+- Use: create, inspect and update private or eligible workspace plugins.
+- Relevance: high; may allow EKTA to own small reusable ChatGPT-native tool packages.
+- Guardrails: archive inputs and plugin sources are untrusted; inspect code and manifests before modifying; create private plugins unless explicit broader sharing is requested; preserve version and current release ID for updates.
+- No automatic public publishing or workspace sharing.
+
+### VillageSQL Skills
+- Use: skill guidance for building VillageSQL extensions and porting PostgreSQL extensions.
+- Relevance: medium; specialized rather than an everyday EKTA core dependency.
+- Guardrails: treat output as engineering guidance; compile and test extensions against pinned server/runtime versions.
+
+### Redis
+- Use: database modeling, search, caching, connection management, clustering, security and observability.
+- Relevance: high for EKTA's optional derived indexes, local/remote cache and agent-memory architecture.
+- Guardrails: Redis advice is not a mandate to replace Git-native canonical records or existing graph/vector registries. Redis remains an adapter/derived runtime component, subject to local-first/offline constraints.
+
+## C. Additional approval candidates
+
+The following candidates were discovered but are not yet connected. Their directory listings do not all establish account-free use. Review authentication, permissions, pricing and data flow before suggesting.
+
+### Skill-oriented / potentially lower-account-friction
+- Context7 — current library documentation and code examples; app/account requirements not confirmed.
 
 ### Software engineering and delivery
-- Context7 — current library documentation and code examples; app/account requirements not confirmed.
-- Replit — app build/change/publish; account requirement explicitly stated in directory description.
+- Replit — app build/change/publish; account requirement explicitly stated.
 - Linear — issue/project/initiative management; workspace account expected.
 - Atlassian — Jira, Confluence, Bitbucket and Loom; workspace authorization expected.
 - Vercel — app and agent deployment; account/workspace expected.
