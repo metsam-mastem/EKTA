@@ -41,7 +41,7 @@ The deliverable is not a single database. It is a governed memory capability com
 | Capability | Repository evidence | Current status |
 |---|---|---|
 | UCM specification and schema | `docs/UCM/`, `schemas/ucm/`; PR #302 merged | EXISTS |
-| Deterministic local runtime | `runtime/ekta_runtime/ucm.py`; PR #304 merged | IMPLEMENTED; current exact-head test rerun NOT RUN in this task |
+| Deterministic local runtime | `runtime/ekta_runtime/ucm.py`; PR #304 merged | IMPLEMENTED; regression suite PASS in PR #441 CI |
 | Runtime tests | `tests/test_ucm_runtime.py` | EXISTS; current execution NOT RUN |
 | SQLite + FTS5 | Runtime module and reference schema | IMPLEMENTED in v0.1 scope |
 | Narrative memory | `docs/UCM/NARRATIVE_MEMORY.md` on v0.2 branch | PROPOSED |
@@ -172,8 +172,8 @@ This section supersedes earlier baseline statements where they conflict with the
 | UCM v0.2 narrative/temporal/context specifications | PR #342 and `docs/UCM/MEMORY_CONTEXT_ATLAS.md` | MERGED — specification only |
 | Scoped ingestion metadata | `ingest_bytes(..., scope=...)` on UCM v0.3 branch | IMPLEMENTED; PR #441 merged |
 | Project/tenant context isolation | `runtime/ekta_runtime/ucm_context.py` | IMPLEMENTED; PR #441 merged; exact-head CI PASS |
-| Context package contract | `schemas/ucm/context-package.schema.json` | IMPLEMENTED IN PR #439 |
-| Context CLI | `ekta-ucm context` | IMPLEMENTED IN PR #439 |
+| Context package contract | `schemas/ucm/context-package.schema.json` | IMPLEMENTED; PR #441 merged |
+| Context CLI | `ekta-ucm context` | IMPLEMENTED; PR #441 merged |
 | Context regression tests | `tests/test_ucm_context_runtime.py` | PASS — 16 tests and 3 subtests on exact PR head |
 | Dedicated UCM runtime workflow | `.github/workflows/ucm-runtime.yml` | ADDED; first execution requires workflow to exist on default branch |
 | Temporal event persistence and bitemporal queries | No verified runtime implementation in this increment | NOT IMPLEMENTED |
