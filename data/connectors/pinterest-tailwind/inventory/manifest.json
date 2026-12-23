@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "platform": "Pinterest",
+    "connector": "Tailwind",
+    "accountId": "1664148",
+    "username": "eemeysam",
+    "timezone": "Asia/Tehran",
+    "authorization": "authorized at extraction time"
+  },
+  "completion": {
+    "status": "COMPLETE_FOR_LIST_PINS_API",
+    "completedAt": "2026-12-23",
+    "pinType": "ALL",
+    "apiPagesRead": 61,
+    "terminalPage": 61,
+    "terminalPageRecords": 0,
+    "terminalCursorPresent": false,
+    "recordsFetched": 14433,
+    "uniquePinIds": 14433,
+    "duplicatePinIdsObserved": 0,
+    "redactedRecords": 1,
+    "redactedFields": [
+      "destinationUrl"
+    ],
+    "redactionReason": "A destination URL contained a credential-like pattern flagged by GitHub secret scanning; the field was omitted from the repository record."
+  },
+  "batches": [
+    {
+      "file": "2026-12-23-batch-0001.json",
+      "pages": "1-3",
+      "records": 746
+    },
+    {
+      "file": "2026-12-23-batch-0002.json",
+      "pages": "4-6",
+      "records": 748
+    },
+    {
+      "file": "2026-12-23-batch-0003.json",
+      "pages": "7-12",
+      "records": 1486
+    },
+    {
+      "file": "2026-12-23-batch-0004.json",
+      "pages": "13-18",
+      "records": 1467
+    },
+    {
+      "file": "2026-12-23-batch-0005.json",
+      "pages": "19-24",
+      "records": 1471
+    },
+    {
+      "file": "2026-12-23-batch-0006.json",
+      "pages": "25-30",
+      "records": 1478
+    },
+    {
+      "file": "2026-12-23-batch-0007.json",
+      "pages": "31-36",
+      "records": 1384
+    },
+    {
+      "file": "2026-12-23-batch-0008.json",
+      "pages": "37-42",
+      "records": 1455
+    },
+    {
+      "file": "2026-12-23-batch-0009.json",
+      "pages": "43-48",
+      "records": 1431
+    },
+    {
+      "file": "2026-12-23-batch-0010.json",
+      "pages": "49-54",
+      "records": 1416
+    },
+    {
+      "file": "2026-12-23-batch-0011.json",
+      "pages": "55-60",
+      "records": 1351
+    },
+    {
+      "file": "2026-12-23-batch-0012.json",
+      "pages": "61",
+      "records": 0
+    }
+  ],
+  "boardInventory": {
+    "boardCount": 14,
+    "cachedPinCountSum": 14930,
+    "comparisonToFetchedRecords": "Cached board counter sum exceeds API records by 497. These counters are cached and must not be interpreted as exact unique-pin totals; the discrepancy is unresolved."
+  },
+  "tailwindManagedPosts": {
+    "statuses": {
+      "draft": 0,
+      "queued": 0,
+      "sent": 0,
+      "uploading": 0,
+      "failed": 0,
+      "missed": 0
+    },
+    "note": "Initial read returned no records for all six statuses. This is a separate Tailwind scheduler inventory and is not the Pinterest Pin inventory."
+  },
+  "scopeLimitations": [
+    "Completion is defined by the Tailwind list_pins API returning no continuation cursor.",
+    "No claim is made that Pinterest's internal inaccessible/deleted/hidden records outside this API response are included.",
+    "Video Pins are represented by their available metadata and image/cover URL; video media bytes were not downloaded.",
+    "No Pin images or destination pages were downloaded or content-analyzed in this extraction."
+  ],
+  "search": {
+    "tool": "tools/search.py",
+    "fields": [
+      "pinId",
+      "pinUrl",
+      "title",
+      "description",
+      "destinationUrl",
+      "boardId",
+      "creativeType",
+      "isRepin",
+      "createdAt"
+    ],
+    "usage": "python data/connectors/pinterest-tailwind/tools/search.py --help"
+  }
+}
