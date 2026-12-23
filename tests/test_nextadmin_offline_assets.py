@@ -29,7 +29,7 @@ class NextAdminOfflineAssetsTests(unittest.TestCase):
 
     def test_all_primary_routes_are_declared(self):
         js = (APP / "app.js").read_text(encoding="utf-8")
-        for route in ("home", "studio", "blog", "course", "glossary", "cheatsheets", "manuals", "paths", "interviews", "mcp", "sources", "offline"):
+        for route in ("home", "studio", "services", "products", "clients", "contact", "search", "changelog", "languages", "blog", "course", "glossary", "cheatsheets", "manuals", "paths", "interviews", "mcp", "sources", "offline"):
             self.assertIn(route + ":", js)
 
     def test_mcp_probe_is_read_only_and_schema_first(self):
