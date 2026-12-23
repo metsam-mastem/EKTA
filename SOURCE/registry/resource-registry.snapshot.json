@@ -11,17 +11,17 @@
     "acquisition_engine": "SOURCE/scripts/resource_engine.py"
   },
   "summary": {
-    "record_count": 199,
-    "unique_url_count": 170,
+    "record_count": 209,
+    "unique_url_count": 180,
     "duplicate_url_group_count": 8,
-    "unreviewed_license_count": 187,
+    "unreviewed_license_count": 197,
     "authority_counts": {
       "DESIGN_MANIFEST": 24,
       "OFFICE_MANIFEST": 36,
-      "SOURCE_CATALOG": 139
+      "SOURCE_CATALOG": 149
     },
-    "source_catalog_declared_count": 139,
-    "source_catalog_actual_count": 139,
+    "source_catalog_declared_count": 149,
+    "source_catalog_actual_count": 149,
     "source_catalog_count_status": "PASS",
     "design_asset_count": 24,
     "office_software_count": 3,
@@ -2120,6 +2120,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:ani-portrait",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "AniPortrait",
+      "category": "generative.portrait_animation",
+      "url": "https://github.com/Zejun-Yang/AniPortrait",
+      "url_key": "https://github.com/Zejun-Yang/AniPortrait",
+      "license": {
+        "declared": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "ani-portrait",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:ardour",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -2846,6 +2877,68 @@
         "Android/Termux",
         "Linux",
         "Windows",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:echomimic",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "EchoMimic",
+      "category": "generative.audio_driven_portrait",
+      "url": "https://github.com/antgroup/echomimic",
+      "url_key": "https://github.com/antgroup/echomimic",
+      "license": {
+        "declared": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "echomimic",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:echomimic-v2",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "EchoMimicV2",
+      "category": "generative.audio_driven_human_animation",
+      "url": "https://github.com/antgroup/echomimic_v2",
+      "url_key": "https://github.com/antgroup/echomimic_v2",
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "MODEL_AND_DATA_TERMS_REQUIRE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "echomimic-v2",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
         "Server"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
@@ -3914,6 +4007,68 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:liveportrait",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "LivePortrait",
+      "category": "generative.portrait_animation",
+      "url": "https://github.com/KlingAIResearch/LivePortrait",
+      "url_key": "https://github.com/KlingAIResearch/LivePortrait",
+      "license": {
+        "declared": "MIT",
+        "model": "INSIGHTFACE_AND_MODEL_ASSETS_REQUIRES_SEPARATE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "liveportrait",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:livetalking",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "LiveTalking",
+      "category": "agents.digital_human_realtime",
+      "url": "https://github.com/lipku/LiveTalking",
+      "url_key": "https://github.com/lipku/LiveTalking",
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "MODEL_AND_BACKEND_TERMS_UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "livetalking",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:llama-index",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4311,6 +4466,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:musetalk",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "MuseTalk",
+      "category": "generative.lip_sync",
+      "url": "https://github.com/TMElyralab/MuseTalk",
+      "url_key": "https://github.com/TMElyralab/MuseTalk",
+      "license": {
+        "declared": "MIT",
+        "model": "WEIGHTS_AND_THIRD_PARTY_COMPONENTS_REQUIRE_SEPARATE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "musetalk",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:n8n",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -4550,6 +4736,37 @@
         "Android/Termux",
         "Linux",
         "Windows",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:open-avatar-chat",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "OpenAvatarChat",
+      "category": "agents.conversational_digital_human",
+      "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat",
+      "url_key": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat",
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "SUBMODULES_AND_MODEL_TERMS_REQUIRE_REVIEW",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "open-avatar-chat",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
         "Server"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
@@ -5494,6 +5711,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:sadtalker",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "SadTalker",
+      "category": "generative.talking_head",
+      "url": "https://github.com/OpenTalker/SadTalker",
+      "url_key": "https://github.com/OpenTalker/SadTalker",
+      "license": {
+        "declared": "Apache-2.0",
+        "model": "MODEL_AND_THIRD_PARTY_ASSETS_UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "sadtalker",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:scipy",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -6041,6 +6289,37 @@
       "manifest_path": "SOURCE/registry/catalog.json"
     },
     {
+      "record_id": "source:video-retalking",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "VideoReTalking",
+      "category": "generative.video_lip_sync",
+      "url": "https://github.com/OpenTalker/video-retalking",
+      "url_key": "https://github.com/OpenTalker/video-retalking",
+      "license": {
+        "declared": "UNVERIFIED",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "UNVERIFIED"
+      },
+      "source_id": "video-retalking",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
       "record_id": "source:vllm",
       "authority": "SOURCE_CATALOG",
       "kind": "external-source",
@@ -6098,6 +6377,37 @@
         "Android/Termux",
         "Linux",
         "Windows",
+        "Server"
+      ],
+      "manifest_path": "SOURCE/registry/catalog.json"
+    },
+    {
+      "record_id": "source:wav2lip",
+      "authority": "SOURCE_CATALOG",
+      "kind": "external-source",
+      "name": "Wav2Lip",
+      "category": "generative.lip_sync",
+      "url": "https://github.com/Rudrabha/Wav2Lip",
+      "url_key": "https://github.com/Rudrabha/Wav2Lip",
+      "license": {
+        "declared": "NON_COMMERCIAL_RESEARCH_ONLY",
+        "model": "NON_COMMERCIAL_RESEARCH_ONLY",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED",
+        "spdx_id": null,
+        "declaration_status": "DECLARED"
+      },
+      "source_id": "wav2lip",
+      "revision": null,
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "DISCOVERED",
+      "license_reviewed": false,
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "GPU workstation",
         "Server"
       ],
       "manifest_path": "SOURCE/registry/catalog.json"
