@@ -79,7 +79,7 @@ The exact edge vocabulary and confidence semantics must be taken from the pinned
 The current MCP reference lists 19 tools:
 
 - Repository/query: list_repos, query, context, impact, trace, detect_changes, check, cypher, route_map, tool_map, shape_check, api_impact, explain, pdg_query, read_file, grep.
-- Potentially mutating/group: rename, group_list, group_sync.
+- Group and mutating tools: group_list is READ-only; rename is a conditional write; group_sync is a WRITE operation.
 
 rename previews changes by default but can apply a refactor when dry_run=false and a plan token is supplied. group_sync updates group contract state. The CLI analyze command writes local graph data and by default may also generate AGENTS.md / CLAUDE.md context and agent integration assets. setup modifies client MCP configuration.
 
