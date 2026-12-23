@@ -25,8 +25,10 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
     policy_ref = data.get("policy_reference")
     if not isinstance(policy_ref, str) or not policy_ref.strip():
         errors.append("policy_reference must be a non-empty repository path")
-    elif not (repo_root / policy_ref).resolve().is_file():
-        errors.append(f"policy_reference does not exist: {policy_ref}")
+    else:
+        policy_path = (repo_root / policy_ref).resolve()
+        if repo_root.resolve() not in policy_path.parents or not policy_path.is_file():
+            errors.append(f"policy_reference is missing or outside repository: {policy_ref}")
     vocabulary = data.get("status_vocabulary")
     if not isinstance(vocabulary, list) or not vocabulary:
         errors.append("status_vocabulary must be a non-empty list")
@@ -102,7 +104,7 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         if "created_at" in parsed and "reviewed_at" in parsed and parsed["reviewed_at"] < parsed["created_at"]:
             errors.append(f"{label}.reviewed_at cannot precede created_at")
         validation = item["validation"]
-        if not isinstance(validation, dict) or validation.get("status") not in VALIDATION_STATES:
+        if not isinstance(validation, dict) or not isinstance(validation.get("status"), str) or validation.get("status") not in VALIDATION_STATES:
             errors.append(f"{label}.validation.status is invalid")
         elif item["status"] == "VALIDATED":
             if validation.get("status") != "PASS" or not isinstance(validation.get("commit_sha"), str) or not SHA.fullmatch(validation["commit_sha"]):
