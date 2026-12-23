@@ -35,6 +35,8 @@
 - [TEMPLATES](TEMPLATES.md): الگوهای سند مهندسی، ADR و ممیزی.
 - [Bidi fixtures](fixtures/BIDI_FIXTURES.md): نمونه‌های ثابت برای آزمون رندر.
 - [Writing lint](tools/README.md): ابزار کنترل ایستای محافظه‌کار.
+- [ARCHITECTURE](ARCHITECTURE.md): معماری Writing Intelligence Stack و مرزبندی Adapterها.
+- [ROADMAP](ROADMAP.md): مراحل تکامل و معیارهای پذیرش.
 
 ## دامنه
 این استاندارد برای README، راهنما، معماری، ADR، گزارش ممیزی، issue/PR، رابط کاربری، پیام، واژه‌نامه، API docs و محتوای دانش کاربرد دارد. متن‌های حقوقی، پزشکی، ایمنی‌حساس و استانداردهای رسمی باید علاوه بر این قواعد، بازبینی تخصصی حوزه خود را بگذرانند.
