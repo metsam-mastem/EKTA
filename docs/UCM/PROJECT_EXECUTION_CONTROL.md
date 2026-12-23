@@ -160,3 +160,28 @@ UCM is operationally complete for a declared release scope only when:
 5. Implement a bounded Context Firewall over existing UCM records and existing search services.
 6. Add ChatGPT export ingestion with source coverage manifest.
 7. Benchmark retrieval and cold-start recovery before claiming quality gains.
+
+
+## 12. Execution update — 2026-12-23
+
+This section supersedes earlier baseline statements where they conflict with the current repository state.
+
+| Work item | Current repository evidence | Status |
+|---|---|---|
+| UCM v0.1 deterministic runtime | `runtime/ekta_runtime/ucm.py`, PR #304 | MERGED |
+| UCM v0.2 narrative/temporal/context specifications | PR #342 and `docs/UCM/MEMORY_CONTEXT_ATLAS.md` | MERGED — specification only |
+| Scoped ingestion metadata | `ingest_bytes(..., scope=...)` on UCM v0.3 branch | IMPLEMENTED IN PR #439 |
+| Project/tenant context isolation | `runtime/ekta_runtime/ucm_context.py` | IMPLEMENTED IN PR #439; CI pending |
+| Context package contract | `schemas/ucm/context-package.schema.json` | IMPLEMENTED IN PR #439 |
+| Context CLI | `ekta-ucm context` | IMPLEMENTED IN PR #439 |
+| Context regression tests | `tests/test_ucm_context_runtime.py` | ADDED; exact-head execution pending |
+| Dedicated UCM runtime workflow | `.github/workflows/ucm-runtime.yml` | ADDED; first execution requires workflow to exist on default branch |
+| Temporal event persistence and bitemporal queries | No verified runtime implementation in this increment | NOT IMPLEMENTED |
+| Narrative projection generator | Schema/specification exists; no verified runtime generator | NOT IMPLEMENTED |
+| Conversation export importer and coverage ledger | User export not supplied; no verified importer in this increment | BLOCKED / NOT IMPLEMENTED |
+| Vector/hybrid retrieval and benchmark corpus | Not implemented in this increment | NOT IMPLEMENTED |
+| Authenticated user/role authorization | Caller-level authentication integration not implemented here | NOT IMPLEMENTED |
+| UI, sync, backup/restore and commercial packaging | Not implemented in this increment | NOT IMPLEMENTED |
+
+PR #439 is the current implementation increment. Do not mark it VERIFIED or merge it until exact-head CI and focused UCM tests pass. A green documentation/schema check does not substitute for runtime tests. The new runtime is a scoped lexical context assembler; it is not yet a complete production memory platform or a commercial release.
+
