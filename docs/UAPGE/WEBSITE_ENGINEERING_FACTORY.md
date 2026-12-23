@@ -119,7 +119,7 @@ Selection policy:
 5. Exclude `DEPRECATED`, `BLOCKED` and `UNKNOWN` records from automatic context selection unless an explicit review permits them.
 6. Preserve provenance and distinguish sourced facts from generated copy and unverified placeholders.
 
-**Runtime status:** the selection policy is documented; an automated UAPGE atlas-context resolver is NOT IMPLEMENTED. The current workflow manifest plans a read-only atlas inspection step but does not execute it.
+**Runtime status:** a deterministic read-only resolver is implemented. It selects active atlas IDs from brief topic tags and bounded typed relations, then emits a revision-linked reference manifest. It does not copy or retrieve atlas content. Plugin Orchestration remains plan-only because the context and generator plugin manifests are `registered` / `manual_handoff`, not `available`.
 
 ## 5. Factory data flow
 
@@ -139,7 +139,7 @@ Selection policy:
 | Capability | Current evidence |
 |---|---|
 | UAPGE brief validation | Implemented in `runtime/ekta_runtime/uapge.py` |
-| Atlas context selection | Policy and canonical registry references documented; automated resolver NOT IMPLEMENTED | `registry/atlases.json` and `registry/relations.json` remain authoritative |
+| Atlas context selection | PARTIAL — read-only resolver in `runtime/ekta_runtime/website_context.py`; no atlas-content retrieval or automatic plugin execution | `registry/atlases.json` and `registry/relations.json` remain authoritative |
 | Plugin workflow planning | Registered in `orchestration/workflows/uapge-website-generation.json`; plan-only | `uapge.website.generator` remains `registered` / `manual_handoff`; automatic execution is BLOCKED until a reviewed adapter exists |
 | Static Web scaffold | Implemented; automated verification must be run at exact head |
 | PWA manifest and service-worker scaffold | Implemented; browser/offline verification not established here |
