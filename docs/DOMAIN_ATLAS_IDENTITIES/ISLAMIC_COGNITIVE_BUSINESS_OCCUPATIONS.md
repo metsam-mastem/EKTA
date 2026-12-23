@@ -5,7 +5,7 @@
 
 **Purpose:** Structure bibliographic, linguistic, historical and interpretive knowledge of Islamic textual traditions while preserving textual distinctions and interpretive plurality.
 
-**Scope:** Qur'an studies, textual history, qira'at, manuscript/edition metadata, Arabic, tafsir traditions, translation studies, hadith studies, Islamic philosophy, theology, jurisprudence, ethics, history and intellectual movements. Nahj al-Balagha receives work/edition/sermon/letter/saying records with attribution and textual-variant fields.
+**Scope:** Qur'an studies, textual history, qira'at, manuscript/edition metadata, Arabic, tafsir traditions, translation studies, hadith studies, Islamic philosophy, theology, jurisprudence, ethics, history and intellectual movements. Nahj al-Balagha receives work/edition/sermon/letter/saying records with attribution and textual-variant fields. The Quranic concept of *Hayat Tayyibah* (حیات طیبه) is indexed as a concept family with lexical, exegetical, ethical, social and historical-context links; interpretations and claims remain attributed to their sources and traditions.
 
 **Editorial controls:** Separate primary text, edition, translation, commentary, historical claim, doctrinal position, scholarly interpretation and devotional reading. Record school/tradition, attribution, period, edition, method, evidence and disagreement. Do not present contested attribution or interpretation as settled fact.
 
