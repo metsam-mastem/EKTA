@@ -3562,12 +3562,12 @@
       "url": "https://github.com/cvdfoundation/google-landmark",
       "url_key": null,
       "license": {
-        "declared": "Repository-specific; verify current LICENSE",
+        "declared": "UNVERIFIED — inspect repository LICENSE at pinned revision",
         "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
         "data": "Images originate from Wikimedia Commons; rights and attribution vary by image. No blanket redistribution permission inferred.",
         "documentation": "UNVERIFIED — verify upstream documentation terms",
         "spdx_id": null,
-        "declaration_status": "DECLARED"
+        "declaration_status": "UNVERIFIED"
       },
       "source_id": "google-landmarks-v2",
       "revision": null,
@@ -3717,11 +3717,11 @@
       "url": "https://github.com/google-research-datasets/objectron",
       "url_key": null,
       "license": {
-        "declared": "Apache-2.0 — verify exact repository revision",
+        "declared": "Computational Use of Data Agreement (C-UDA) v1.0; not a conventional software license. Verify code redistribution separately.",
         "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
-        "data": "UNVERIFIED — inspect dataset terms and per-asset restrictions before acquisition or redistribution",
+        "data": "C-UDA v1.0: computational use only; redistribution requires passing attribution and binding downstream recipients to C-UDA. Provider disclaims upstream rights warranty.",
         "documentation": "UNVERIFIED — verify upstream documentation terms",
-        "spdx_id": "Apache-2.0",
+        "spdx_id": null,
         "declaration_status": "DECLARED"
       },
       "source_id": "google-objectron",
@@ -6233,12 +6233,12 @@
       "url": "https://github.com/ibm-aur-nlp/PubLayNet",
       "url_key": null,
       "license": {
-        "declared": "Repository and dataset license must be checked at pinned revision",
+        "declared": "UNVERIFIED — inspect repository LICENSE at pinned revision",
         "model": "UNVERIFIED — inspect exact model card/checkpoint where applicable",
-        "data": "CC BY 4.0 is declared by upstream dataset documentation; verify image/source notices and current terms",
+        "data": "UNVERIFIED — confirm dataset license, source-image rights and redistribution terms at pinned revision",
         "documentation": "UNVERIFIED — verify upstream documentation terms",
         "spdx_id": null,
-        "declaration_status": "DECLARED"
+        "declaration_status": "UNVERIFIED"
       },
       "source_id": "publaynet",
       "revision": null,
