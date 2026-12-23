@@ -25,6 +25,7 @@ UAPGE is EKTA's local-first, format-aware application intake, generation, packag
 14. [Website Pipeline and QA](WEBSITE_PIPELINE_AND_QA.md)
 15. [Atlas Integration and Deduplication Audit](ATLAS_INTEGRATION_AND_DEDUPLICATION.md)
 16. [SHEED PowerHub website brief](examples/sheed-powerhub-brief.json)
+17. [Plan-only website generation workflow](../../orchestration/workflows/uapge-website-generation.json)
 
 ## Scope and adapter boundaries
 
