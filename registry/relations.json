@@ -66,8 +66,8 @@
       "from": "EKTA-ATL-000007",
       "to": "EKTA-ATL-000001",
       "type": "COMPLEMENTS",
-      "status": "DOCUMENTED",
-      "rationale": "EKTA Studio is a workbench layer for the wider knowledge and engineering environment.",
+      "status": "DEPRECATED",
+      "rationale": "Historical relation retained for backward compatibility. The source entry is a workspace/factory subsystem, not a canonical knowledge atlas; current component ownership is documented in docs/REPOSITORY_INTEGRATION_MAP.yml.",
       "evidence": [
         "README.md"
       ]
@@ -76,8 +76,8 @@
       "from": "EKTA-ATL-000008",
       "to": "EKTA-ATL-000007",
       "type": "COMPLEMENTS",
-      "status": "DOCUMENTED",
-      "rationale": "Android Forge is a specialist application factory within the broader creation/workbench ecosystem.",
+      "status": "DEPRECATED",
+      "rationale": "Historical relation retained for backward compatibility. The source entry is a workspace/factory subsystem, not a canonical knowledge atlas; current component ownership is documented in docs/REPOSITORY_INTEGRATION_MAP.yml.",
       "evidence": [
         "README.md"
       ]
