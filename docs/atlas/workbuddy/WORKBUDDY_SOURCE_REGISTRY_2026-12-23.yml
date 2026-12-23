@@ -1,0 +1,90 @@
+schema_version: 1
+snapshot_date: "2026-12-23"
+integration_branch: "integrate/workbuddy-source-ecosystem-2026-12-23"
+strategy: pinned_git_submodules
+sources:
+  - id: workdsh
+    path: vendor/workbuddy-sources/workdsh
+    url: https://github.com/techflag/workdsh.git
+    commit: 098736e02151e19a158f18286178caafc93ce14e
+    license: MIT
+    role: desktop_workspace
+    disposition: imported_as_submodule
+  - id: mini-workbuddy
+    path: vendor/workbuddy-sources/mini-workbuddy
+    url: https://github.com/joezxh/mini-workbuddy.git
+    commit: 65ba8e1c699bdc846d7de7a7ee4d27cda65f5086
+    license: MIT
+    role: multi_agent_workbench
+    disposition: imported_as_submodule
+  - id: openbuddy
+    path: vendor/workbuddy-sources/openbuddy
+    url: https://github.com/opensymph/OpenBuddy.git
+    commit: 85da3db4188ced20c9a8284c2f0ae90689211c69
+    license: MIT
+    role: desktop_shell_candidate
+    disposition: imported_as_submodule
+  - id: appbuilder-skill
+    path: vendor/workbuddy-sources/appbuilder-skill
+    url: https://github.com/sharptoolbox/WorkBuddy-AppBuilderSkill.git
+    commit: 91632164394d91beba4687249b2ddc2f8005d93d
+    license: MIT
+    role: ontology_app_builder
+    disposition: imported_as_submodule
+  - id: workbuddy-orchestration
+    path: vendor/workbuddy-sources/workbuddy-orchestration
+    url: https://github.com/Lincyaw/workbuddy.git
+    commit: b9778c800f442939b879c9a556dfb8d6f4a40971
+    license: Apache-2.0
+    role: issue_worktree_orchestration
+    disposition: imported_as_submodule
+  - id: workbuddy-mcp
+    path: vendor/workbuddy-sources/workbuddy-mcp
+    url: https://github.com/LinHaiJ/workbuddy-mcp.git
+    commit: 9c8f3ef6d1b5cdb9575dbfef7f9ff51b672b3682
+    license: MIT
+    role: mcp_connector
+    disposition: imported_as_submodule
+  - id: codex-workbuddy-orchestrator
+    path: vendor/workbuddy-sources/codex-workbuddy-orchestrator
+    url: https://github.com/banana2004828/codex-workbuddy-orchestrator.git
+    commit: f51654d2531c95cf1c482b926620dd948bdd3fdd
+    license: MIT
+    role: bounded_agent_delegation
+    disposition: imported_as_submodule
+deferred:
+  - id: tencent-workbuddy-bench
+    url: https://github.com/Tencent/workbuddy-bench
+    reason: license_states_not_intended_for_use_within_eu
+    disposition: reference_only_excluded_from_eu_code_import
+  - id: agent-memory
+    url: https://github.com/WorkBuddy-AI/agent-memory
+    reason: no_license_file_found_at_reviewed_revision
+    disposition: reference_only_pending_permission
+implementation_gates:
+  - source_inventory_and_license
+  - architecture_selection
+  - adapter_integration
+  - security_and_sandbox
+  - tests_sbom_and_offline_build
+  - vertical_slice_delivery
+delivery:
+  workflow_run_url: https://github.com/metsam-mastem/EKTA/actions/runs/51263906159
+  source_bundle:
+    filename: ekta-workbuddy-sources-2026-12-23.tar.gz
+    size_mib: 141
+    repository_count: 7
+    file_count: 8682
+  checks:
+    recursive_checkout: pass
+    bundle_checksum: pass
+    codex_orchestrator_node_tests: "18/18_pass"
+    workbuddy_mcp_syntax: pass
+    workbuddy_mcp_smoke_tests: pending
+    miniworkbuddy_compileall: pass
+    lincyaw_go_tests: blocked_go_1_26_toolchain_unavailable
+    workdsh_build: blocked_node_version
+    miniworkbuddy_build: not_run_service_dependencies
+    openbuddy_build: not_run_platform_toolchain
+    ekta_docs_validation_after_exclusion_fix: pending
+  implementation_status: source_intake_complete_runtime_integration_pending

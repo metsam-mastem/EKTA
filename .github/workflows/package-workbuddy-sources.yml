@@ -1,0 +1,69 @@
+name: Package WorkBuddy source ecosystem
+
+on:
+  push:
+    branches:
+      - "integrate/workbuddy-source-ecosystem-*"
+    paths:
+      - ".gitmodules"
+      - "vendor/workbuddy-sources/**"
+      - "docs/atlas/workbuddy/**"
+      - ".github/workflows/package-workbuddy-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workbuddy-source-bundle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout EKTA with pinned submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+
+      - name: Verify submodule pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          paths=(
+            vendor/workbuddy-sources/workdsh
+            vendor/workbuddy-sources/mini-workbuddy
+            vendor/workbuddy-sources/openbuddy
+            vendor/workbuddy-sources/appbuilder-skill
+            vendor/workbuddy-sources/workbuddy-orchestration
+            vendor/workbuddy-sources/workbuddy-mcp
+            vendor/workbuddy-sources/codex-workbuddy-orchestrator
+          )
+          git submodule sync --recursive -- "${paths[@]}"
+          git submodule update --init --recursive -- "${paths[@]}"
+          git submodule status --recursive -- "${paths[@]}"
+          if git submodule status --recursive -- "${paths[@]}" | grep -Eq '^[+-U]'; then
+            echo "A WorkBuddy submodule is uninitialized, conflicted, or not at its recorded pin." >&2
+            exit 1
+          fi
+          test "$(grep -c '^[[:space:]]*path = vendor/workbuddy-sources/' .gitmodules)" -eq 7
+
+      - name: Create source bundle and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf workbuddy-source-bundle.tar.gz .gitmodules docs/atlas/workbuddy vendor/workbuddy-sources
+          sha256sum workbuddy-source-bundle.tar.gz > workbuddy-source-bundle.tar.gz.sha256
+          du -h workbuddy-source-bundle.tar.gz
+
+      - name: Upload source bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekta-workbuddy-source-bundle-${{ github.sha }}
+          path: |
+            workbuddy-source-bundle.tar.gz
+            workbuddy-source-bundle.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14
