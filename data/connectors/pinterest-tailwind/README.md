@@ -24,10 +24,11 @@ Each batch is append-only. A Pin may appear more than once if Pinterest returns 
 
 ## Initial observed state (2026-12-23)
 - 14 boards returned.
-- Cached board pin-count sum: 14,930 (not a unique-pin total).
-- First two batches contain 1,494 Pin records across six API pages.
-- Extraction remains **INCOMPLETE**; the next cursor is stored in batch 0002.
-- Tailwind-managed posts returned zero for each of the six queried statuses in the initial check. This does not imply zero Pinterest Pins.
+- Cached board pin-count sum: 14,930 (not a unique-pin total; 497 higher than the 14,433 API records, discrepancy unresolved).
+- 14,433 Pin records with 14,433 unique `pinId` values were fetched across 60 non-terminal data pages; page 61 returned zero records and no cursor.
+- Extraction is **COMPLETE_FOR_LIST_PINS_API** as of 2026-12-23. See `inventory/manifest.json` for the batch ledger and limitations.
+- Tailwind-managed posts returned zero for each of the six queried statuses. This does not imply zero Pinterest Pins.
+- One `destinationUrl` field was redacted after GitHub secret scanning flagged a credential-like pattern.
 
 ## Data layout
 - `boards/`: board metadata snapshots.
