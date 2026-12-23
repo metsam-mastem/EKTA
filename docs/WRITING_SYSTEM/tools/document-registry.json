@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "scope": "docs/WRITING_SYSTEM",
+  "policy_reference": "docs/CANONICAL_ARTIFACT_POLICY.md",
+  "status_vocabulary": [
+    "DRAFT",
+    "RESEARCHED",
+    "PROPOSED",
+    "APPROVED",
+    "IMPLEMENTED",
+    "VALIDATED",
+    "SUPERSEDED",
+    "BLOCKED"
+  ],
+  "documents": [
+    {
+      "id": "EKTA-DOC-WRITING-README",
+      "path": "docs/WRITING_SYSTEM/README.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-CORE",
+      "path": "docs/WRITING_SYSTEM/CORE.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-STYLE",
+      "path": "docs/WRITING_SYSTEM/STYLE_GUIDE.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-BIDI",
+      "path": "docs/WRITING_SYSTEM/BIDI_GUIDE.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-DO-DONT",
+      "path": "docs/WRITING_SYSTEM/DO_DONT.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-WORKFLOW",
+      "path": "docs/WRITING_SYSTEM/WORKFLOW.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-GLOSSARY",
+      "path": "docs/WRITING_SYSTEM/GLOSSARY.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-REFERENCES",
+      "path": "docs/WRITING_SYSTEM/REFERENCES.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-QA",
+      "path": "docs/WRITING_SYSTEM/QA.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-ARCHITECTURE",
+      "path": "docs/WRITING_SYSTEM/ARCHITECTURE.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-ROADMAP",
+      "path": "docs/WRITING_SYSTEM/ROADMAP.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    },
+    {
+      "id": "EKTA-DOC-WRITING-TEMPLATES",
+      "path": "docs/WRITING_SYSTEM/TEMPLATES.md",
+      "owner": "repository-maintainer",
+      "status": "PROPOSED",
+      "version": "0.1.0",
+      "created_at": "2026-12-23",
+      "reviewed_at": null,
+      "review_interval_days": 180,
+      "validation": {
+        "status": "NOT_RUN",
+        "commit_sha": null
+      },
+      "successor": null
+    }
+  ]
+}

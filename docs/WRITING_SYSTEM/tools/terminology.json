@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scope": "provisional-writing-system-terms",
+  "entries": [
+    {"canonical": "Bidi", "aliases": ["BiDi"], "status": "PROPOSED", "context": "Use Bidi as the project spelling for the bidirectional-text concept."},
+    {"canonical": "RTL", "aliases": ["Right-to-Left", "Right to Left"], "status": "PROPOSED", "context": "Prefer RTL when naming the text-direction mode in technical documentation."},
+    {"canonical": "LTR", "aliases": ["Left-to-Right", "Left to Right"], "status": "PROPOSED", "context": "Prefer LTR when naming the text-direction mode in technical documentation."}
+  ]
+}
