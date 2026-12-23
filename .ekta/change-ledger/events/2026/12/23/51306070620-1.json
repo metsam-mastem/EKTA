@@ -1,0 +1,39 @@
+{
+  "event_id": "51306070620-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T13:40:23+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51306070620-1",
+    "workflow_run_id": "51306070620",
+    "ref": "refs/heads/feat/nextadmin-offline-atlas-2026-12-23",
+    "commit_sha": "b580a56330d92df304f69c3ca2d7e441c0a3db22",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "Record all 20 observed course phase routes",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51306070620"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
