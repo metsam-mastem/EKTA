@@ -51,7 +51,7 @@ class MarkdownIntegrityTests(unittest.TestCase):
         self.assertEqual(validate_file(source), [])
 
     def test_ignores_inline_code(self):
-        source = self.write("README.md", "Example: ` + "`[missing](absent.md)`" + "\n")
+        source = self.write("README.md", "Example: " + chr(96) + "[missing](absent.md)" + chr(96) + "\n")
         self.assertEqual(validate_file(source), [])
 
     def test_duplicate_heading_slugs_are_numbered(self):
