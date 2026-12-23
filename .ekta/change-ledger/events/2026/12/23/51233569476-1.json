@@ -1,0 +1,39 @@
+{
+  "event_id": "51233569476-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T06:31:07+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51233569476-1",
+    "workflow_run_id": "51233569476",
+    "ref": "refs/heads/feat/agentic-browser-environment-v0.1",
+    "commit_sha": "eec51062473447204d2639bf7dcc6f90212ed9f3",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(abe): add agentic browser environment foundation",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51233569476"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
