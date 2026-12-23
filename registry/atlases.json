@@ -30,7 +30,12 @@
         "docs/MASTER_HANDOFF.md",
         "taxonomy/MASTER_TAXONOMY.md"
       ],
-      "notes": "Existing canonical EKTA engineering model; preserve its IDs and governance."
+      "notes": "Existing canonical EKTA engineering model; preserve its IDs and governance.",
+      "routing_tags": [
+        "engineering",
+        "taxonomy",
+        "provenance"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000002",
@@ -74,7 +79,12 @@
         "docs/UNIVERSAL_KNOWLEDGE_ATLAS/README.md",
         "docs/UNIVERSAL_KNOWLEDGE_ATLAS/IMPLEMENTATION_PLAN.md"
       ],
-      "notes": "Universal taxonomy and runtime population remain staged; not a claim of exhaustive knowledge coverage."
+      "notes": "Universal taxonomy and runtime population remain staged; not a claim of exhaustive knowledge coverage.",
+      "routing_tags": [
+        "cross-domain",
+        "knowledge",
+        "classification"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000003",
@@ -102,7 +112,13 @@
         "README.md",
         "docs/COMPUTATIONAL_ENGINEERING_ATLAS/README.md"
       ],
-      "notes": "Specialist foundation referenced by root README."
+      "notes": "Specialist foundation referenced by root README.",
+      "routing_tags": [
+        "mathematics",
+        "geometry",
+        "spatial",
+        "computation"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000004",
@@ -129,7 +145,13 @@
         "README.md",
         "encyclopedia/electronics/eid/README.md"
       ],
-      "notes": "EID route and documentation index are referenced by root README; individual capabilities retain their own maturity."
+      "notes": "EID route and documentation index are referenced by root README; individual capabilities retain their own maturity.",
+      "routing_tags": [
+        "electronics",
+        "components",
+        "identification",
+        "hardware"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000005",
@@ -156,7 +178,15 @@
         "README.md",
         "docs/HARDWARE_ENGINEERING/README.md"
       ],
-      "notes": "External tools remain independent engines behind replaceable adapters."
+      "notes": "External tools remain independent engines behind replaceable adapters.",
+      "routing_tags": [
+        "hardware",
+        "embedded",
+        "electronics",
+        "manufacturing",
+        "power-distribution",
+        "power-electronics"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000006",
@@ -184,7 +214,15 @@
         "README.md",
         "docs/PAPERFORGE_ATLAS/README.md"
       ],
-      "notes": "Research and industrial validation remain scoped by its workplan."
+      "notes": "Research and industrial validation remain scoped by its workplan.",
+      "routing_tags": [
+        "print",
+        "pdf",
+        "color",
+        "paper",
+        "prepress",
+        "packaging"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000007",
@@ -212,7 +250,12 @@
         "README.md",
         "docs/EKTA_STUDIO/README.md"
       ],
-      "notes": "Deprecated classification: EKTA Studio is a user-facing workspace/workbench subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/EKTA_STUDIO/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map."
+      "notes": "Deprecated classification: EKTA Studio is a user-facing workspace/workbench subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/EKTA_STUDIO/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map.",
+      "routing_tags": [
+        "workspace",
+        "studio",
+        "workbench"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000008",
@@ -239,7 +282,13 @@
         "README.md",
         "docs/ANDROID_FORGE/README.md"
       ],
-      "notes": "Deprecated classification: JARYAN Android Forge is an application factory/build subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/ANDROID_FORGE/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map."
+      "notes": "Deprecated classification: JARYAN Android Forge is an application factory/build subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/ANDROID_FORGE/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map.",
+      "routing_tags": [
+        "android",
+        "mobile",
+        "build",
+        "packaging"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000009",
@@ -269,7 +318,15 @@
         "tools/validate_software_atlas.py",
         "tests/test_software_atlas.py"
       ],
-      "notes": "Initial catalog contains 26 curated identity records. Structural validation is provided; upstream license, release, feature and runtime verification remain item-level follow-up work. Discovery UI and scheduled monitoring are not implemented."
+      "notes": "Initial catalog contains 26 curated identity records. Structural validation is provided; upstream license, release, feature and runtime verification remain item-level follow-up work. Discovery UI and scheduled monitoring are not implemented.",
+      "routing_tags": [
+        "software",
+        "framework",
+        "web",
+        "hosting",
+        "cms",
+        "libraries"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000010",
@@ -298,7 +355,14 @@
         "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_OPERATIONAL_MODEL.md",
         "docs/CONTENT_OPERATIONS/README.md"
       ],
-      "notes": "Extends existing CODE and Commercialization domains; not a production CRM, billing, POS, loyalty or messaging implementation."
+      "notes": "Extends existing CODE and Commercialization domains; not a production CRM, billing, POS, loyalty or messaging implementation.",
+      "routing_tags": [
+        "commerce",
+        "customer",
+        "conversion",
+        "marketing",
+        "sales"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000011",
@@ -334,7 +398,13 @@
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md",
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ADR-ASEA-0001.md"
       ],
-      "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified."
+      "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified.",
+      "routing_tags": [
+        "systems-engineering",
+        "requirements",
+        "architecture",
+        "verification"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000012",
@@ -365,7 +435,13 @@
         "docs/POETIC_ENGINEERING/PRIOR_ART_AND_POSITIONING.md",
         "tools/poetic_engineering/score_mapping.py"
       ],
-      "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+      "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities.",
+      "routing_tags": [
+        "editorial",
+        "literature",
+        "meaning",
+        "creative-writing"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000013",
@@ -387,7 +463,14 @@
       "evidence": [
         "docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "ai",
+        "agents",
+        "inference",
+        "multimodal",
+        "llm"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000014",
@@ -409,7 +492,14 @@
       "evidence": [
         "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "graphs",
+        "vectors",
+        "signals",
+        "visualization",
+        "mathematics"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000015",
@@ -431,7 +521,14 @@
       "evidence": [
         "docs/LANGUAGE_SYSTEMS_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "language",
+        "localization",
+        "rtl",
+        "ltr",
+        "communication"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000016",
@@ -455,7 +552,13 @@
       "evidence": [
         "docs/CREATIVE_ARTS_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "design",
+        "visual-art",
+        "creative",
+        "media"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000017",
@@ -477,7 +580,13 @@
       "evidence": [
         "docs/RUST_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "rust",
+        "programming-language",
+        "systems-software",
+        "wasm"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000018",
@@ -499,7 +608,14 @@
       "evidence": [
         "docs/TYPE_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "typography",
+        "fonts",
+        "scripts",
+        "bidi",
+        "text-rendering"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000019",
@@ -521,7 +637,14 @@
       "evidence": [
         "docs/semiconductor-atlas/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "semiconductor",
+        "processor",
+        "microcontroller",
+        "soc",
+        "embedded"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000020",
@@ -543,7 +666,13 @@
       "evidence": [
         "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "science",
+        "engineering",
+        "laboratory",
+        "research"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000021",
@@ -565,7 +694,13 @@
       "evidence": [
         "docs/ORCHESTRATION_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "orchestration",
+        "workflow",
+        "automation",
+        "agents"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000022",
@@ -587,7 +722,13 @@
       "evidence": [
         "docs/ARTIFACT_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "artifact",
+        "formats",
+        "packaging",
+        "delivery"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000023",
@@ -609,7 +750,13 @@
       "evidence": [
         "docs/GANJOOR_KNOWLEDGE_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "persian-literature",
+        "poetry",
+        "ganjoor",
+        "corpus"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000024",
@@ -636,7 +783,12 @@
       "evidence": [
         "docs/NEUROCOGNITIVE_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "neuroscience",
+        "cognition",
+        "brain-body"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000025",
@@ -666,7 +818,14 @@
       "evidence": [
         "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "sport",
+        "fitness",
+        "nutrition",
+        "movement",
+        "performance"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000026",
@@ -688,7 +847,12 @@
       "evidence": [
         "docs/APP_ATLAS/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "applications",
+        "software-products",
+        "catalog"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000027",
@@ -710,7 +874,13 @@
       "evidence": [
         "docs/RAG/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "rag",
+        "retrieval",
+        "knowledge-base",
+        "mcp"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000028",
@@ -732,7 +902,13 @@
       "evidence": [
         "docs/GSA/README.md"
       ],
-      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation."
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "governance",
+        "institutions",
+        "infrastructure",
+        "jurisdiction"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000029",
@@ -754,7 +930,13 @@
       "evidence": [
         "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
       ],
-      "notes": "Specialist atlas under Hardware and Embedded Systems Engineering; complements but does not replace the Semiconductor Atlas, HES or EID."
+      "notes": "Specialist atlas under Hardware and Embedded Systems Engineering; complements but does not replace the Semiconductor Atlas, HES or EID.",
+      "routing_tags": [
+        "digital-logic",
+        "processor-architecture",
+        "electronics",
+        "embedded"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000030",
@@ -776,7 +958,14 @@
       "evidence": [
         "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md"
       ],
-      "notes": "Specialist domain integrating CAEA, CESA and MUA; it does not create a parallel taxonomy or mathematical-object authority."
+      "notes": "Specialist domain integrating CAEA, CESA and MUA; it does not create a parallel taxonomy or mathematical-object authority.",
+      "routing_tags": [
+        "geometry",
+        "proportion",
+        "iranian-geometry",
+        "architecture",
+        "ornament"
+      ]
     }
   ]
 }
