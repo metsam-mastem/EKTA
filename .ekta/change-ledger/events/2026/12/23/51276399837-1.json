@@ -1,0 +1,39 @@
+{
+  "event_id": "51276399837-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T10:59:23+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51276399837-1",
+    "workflow_run_id": "51276399837",
+    "ref": "refs/heads/feat/unclassified-technical-source-atlas-2026-12-23",
+    "commit_sha": "0d23bd27a832d1b0ed5c5934a93047b4291572a2",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(research): map public technical archives to UKA fields",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51276399837"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
