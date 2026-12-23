@@ -103,7 +103,7 @@ This commit establishes the registry contract, initial catalogue and federation 
 
 ## Federation inventory expansion — 2026-12-23
 
-The canonical registry has been expanded from 12 to 28 repository-backed atlas entries. This adds 16 verified specialist atlas entry documents and 31 new evidence-linked relations, bringing the registry total to 46 typed relations. The registry remains metadata-only: registration does not assert complete corpus coverage, an operational runtime or validation.
+The canonical registry now contains 30 records: 28 active knowledge atlases and 2 deprecated historical misclassifications (workspace/factory entries). Since the original 12 records, 18 specialist atlas entry documents and 36 new evidence-linked relations were added, bringing the relation total to 51 (including 2 deprecated historical edges). Registration remains metadata-only: it does not assert complete corpus coverage, an operational runtime or validation.
 
 Newly registered specialist atlases:
 - AI Systems Engineering Atlas
@@ -122,8 +122,12 @@ Newly registered specialist atlases:
 - EKTA Application Atlas
 - RAG Engineering Atlas
 - Grand Systems Architecture and Engineering Atlas
+- Electronics, Digital Logic and Processor Engineering Atlas
+- Persian Mathematical Geometry and Proportion Atlas
 
 All entries retain separate content, runtime, evidence and validation maturity dimensions. The candidate backlog is preserved; resolved overlaps carry explicit resolution references rather than being silently deleted.
+
+- [Repository Atlas Inventory and Consolidation Decisions](REPOSITORY_ATLAS_INVENTORY.md): active atlas set, embedded atlas documents, deprecated classifications and pruning policy.
 
 ## Entry points
 
