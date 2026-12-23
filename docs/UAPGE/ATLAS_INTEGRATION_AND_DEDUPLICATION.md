@@ -8,6 +8,8 @@
 
 The Website Engineering Factory profile consumes canonical knowledge and capabilities by stable IDs and repository references. It must not copy specialist atlas content, create parallel registries, or introduce a second application-generation runtime.
 
+The read-only runtime resolver at `runtime/ekta_runtime/website_context.py` consumes `topic_tags` from the UAPGE brief and `routing_tags` from `registry/atlases.json`, then applies bounded `COMPLEMENTS` / `INTEGRATES_WITH` relations from `registry/relations.json`. It emits canonical atlas references and evidence paths only; it does not duplicate atlas content. The plugin workflow remains manual-handoff until a reviewed execution adapter exists.
+
 The Atlas of Atlases is the discovery/federation authority. The Universal Knowledge Atlas classifies fields and record types. Specialist atlases own their detailed knowledge. UAPGE owns application generation and packaging routes.
 
 ## 2. Primary federation map
