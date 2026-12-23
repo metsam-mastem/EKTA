@@ -30,6 +30,16 @@ class ProcessingEngineRegistryTests(unittest.TestCase):
         self.assertIn("runtime/ekta_runtime/uapge.py", engine["implementation"]["modules"])
         self.assertIn("static_web_scaffold", engine["outputs"])
 
+    def test_uapge_website_context_engine_is_read_only_and_partial(self):
+        registry = ProcessingEngineRegistry(ROOT)
+        engine = registry.get_engine("EKTA-ENG-WEB-CONTEXT")
+        self.assertEqual(engine["maturity"], "PARTIAL")
+        self.assertEqual(engine["implementation"]["status"], "PARTIAL")
+        self.assertIn("runtime/ekta_runtime/website_context.py", engine["implementation"]["modules"])
+        self.assertIn("website_context_manifest", engine["outputs"])
+        self.assertIn("filesystem.read", engine["permissions"])
+
+
 
     def test_unknown_engine_is_rejected(self):
         registry = ProcessingEngineRegistry(ROOT)
