@@ -475,6 +475,56 @@
       "evidence": [
         "docs/GSA/README.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000029",
+      "to": "EKTA-ATL-000005",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EDPA covers electronics, digital logic and processor engineering as a specialist knowledge layer within the wider hardware and embedded engineering lifecycle.",
+      "evidence": [
+        "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000029",
+      "to": "EKTA-ATL-000019",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EDPA covers digital and processor architecture while the Semiconductor Atlas retains semiconductor device and fabrication family knowledge.",
+      "evidence": [
+        "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000029",
+      "to": "EKTA-ATL-000004",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EDPA engineering knowledge complements EID's evidence-led component and assembly identification methods.",
+      "evidence": [
+        "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000030",
+      "to": "EKTA-ATL-000016",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "PAMGA integrates geometric and proportional methods with creative arts, architecture, craft and historical practice while retaining domain-specific evidence.",
+      "evidence": [
+        "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000030",
+      "to": "EKTA-ATL-000003",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "PAMGA uses computational geometry, mathematics and spatial engineering as canonical technical authorities.",
+      "evidence": [
+        "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md"
+      ]
     }
   ]
 }
