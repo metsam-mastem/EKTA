@@ -1,0 +1,26 @@
+name: DAO Governance Kernel
+on:
+  push:
+    paths:
+      - "projects/dao-governance/**"
+      - ".github/workflows/dao-governance.yml"
+  pull_request:
+    paths:
+      - "projects/dao-governance/**"
+      - ".github/workflows/dao-governance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Validate JSON syntax
+        run: |
+          python -c "import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path('projects/dao-governance/schemas').glob('*.json')]; json.loads(pathlib.Path('projects/dao-governance/registry/dao-domains.json').read_text())"
+      - name: Run governance kernel tests
+        run: python -m unittest discover -s projects/dao-governance/tests -v
