@@ -1,0 +1,39 @@
+{
+  "event_id": "51205085491-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T03:39:13+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51205085491-1",
+    "workflow_run_id": "51205085491",
+    "ref": "refs/heads/feat/ucm-context-runtime-v0.3-review",
+    "commit_sha": "1791bd05293cee5123f678a78a988faa00078ae6",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(ucm): reconcile v0.3 implementation status",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51205085491"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
