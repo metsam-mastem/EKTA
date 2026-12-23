@@ -157,6 +157,16 @@
           "const": "approval-required"
         }
       }
+    },
+    "topic_tags": {
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "description": "Optional domain routing hints for read-only selection of canonical EKTA atlases; not a substitute for Universal Knowledge Atlas taxonomy."
     }
   }
 }
