@@ -227,6 +227,7 @@ class WBRRunLedger:
         request_identity.pop("created_at", None)
         request_identity.pop("updated_at", None)
         request_identity.pop("event_sequence", None)
+        request_identity.pop("run_id", None)
         request_digest = _sha256(_canonical_json(request_identity))
         with self._transaction() as connection:
             if idempotency_key:
