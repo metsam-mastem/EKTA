@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "catalog_id": "ekta.avatar.output-profiles",
+  "status": "GENERIC_MASTER_PROFILES",
+  "notice": "These are generic production canvas profiles, not platform-certified upload specifications. Platform-specific dimensions and safe areas require a dated source review before use.",
+  "profiles": [
+    {
+      "profile_id": "square-master",
+      "label": "Square master canvas",
+      "width": 1024,
+      "height": 1024,
+      "aspect_ratio": "1:1",
+      "safe_area_ratio": 0.8,
+      "intended_use": ["profile master", "avatar source", "icon source"],
+      "platform_specific": false
+    },
+    {
+      "profile_id": "portrait-feed",
+      "label": "Portrait feed canvas",
+      "width": 1080,
+      "height": 1350,
+      "aspect_ratio": "4:5",
+      "safe_area_ratio": 0.82,
+      "intended_use": ["portrait social post", "editorial portrait"],
+      "platform_specific": false
+    },
+    {
+      "profile_id": "vertical-video",
+      "label": "Vertical video canvas",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "safe_area_ratio": 0.78,
+      "intended_use": ["short-form video", "vertical presenter"],
+      "platform_specific": false
+    },
+    {
+      "profile_id": "landscape-video",
+      "label": "Landscape video canvas",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "safe_area_ratio": 0.86,
+      "intended_use": ["video presenter", "streaming scene"],
+      "platform_specific": false
+    }
+  ]
+}
