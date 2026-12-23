@@ -87,6 +87,14 @@ The [Applied Systems Engineering Atlas](../APPLIED_SYSTEMS_ENGINEERING_ATLAS/REA
 
 The [Poetic Engineering Atlas](../POETIC_ENGINEERING/README.md) is registered as EKTA-ATL-000012. It provides creator-aware, evidence-first mappings between canonical engineering knowledge and literary/artistic works; it reuses rather than duplicates the concept graph and source corpus.
 
+## Registered atlases: Apparel & Printing
+
+- [Apparel & Sportswear Manufacturing Atlas](../APPAREL_MANUFACTURING_ATLAS/README.md) — EKTA-ATL-000013; owns garment, sportswear, martial-arts apparel, textile materials, construction, manufacturing and quality engineering.
+- [Printing & Graphics Manufacturing Atlas](../PRINTING_MANUFACTURING_ATLAS/README.md) — EKTA-ATL-000014; owns textile decoration, commercial/large-format print, signage, print machinery, finishing and print-shop operations.
+- [Apparel & Print Industrial Group](../APPAREL_PRINT_INDUSTRIAL_GROUP/README.md) — an integration/business architecture package, not a third specialist atlas. It defines shared ownership, separate operating units, inter-unit work orders, cost centres, brand and digital experience.
+
+The two specialist atlases share the product-family seed catalog at `data/apparel-print/product-family-catalog.json` and typed relations in `registry/relations.json`. Their ownership boundaries remain distinct.
+
 ## How to add an atlas
 
 1. Check for an existing atlas before creating a new identity.
