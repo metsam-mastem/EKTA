@@ -60,7 +60,8 @@ Do not create a second project store, agent runtime, workflow planner, media reg
 From the repository root:
 
 ```bash
-python -m unittest tests.test_avatar_prompt_compiler -v
+python tools/avatar_engineering/validate.py
+python -m unittest tests.test_avatar_prompt_compiler tests.test_avatar_registry -v
 python tools/avatar_engineering/prompt_compiler.py --help
 python tools/avatar_engineering/prompt_compiler.py profile --id square-master
 ```
