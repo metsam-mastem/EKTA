@@ -116,3 +116,11 @@ Repository facts observed from GitHub API:
 ## 5. Disposition
 
 No merge, deletion, branch rewrite, deployment or production change was performed. Findings remain OPEN pending evidence-backed corrective actions.
+
+
+### AUD-011 — Change Ledger concurrent-write conflict
+**Severity:** HIGH  
+**Evidence:** Workflow run https://github.com/metsam-mastem/EKTA/actions/runs/51216503220, job log; GitHub returned HTTP 409 because the default branch head changed between the workflow's read and create/update operation.  
+**Finding:** Multiple rapid commits can trigger concurrent ledger writers. The workflow performs a read-then-write against the default branch without an atomic compare-and-swap retry/reconciliation path. In this audit, six sequential file commits also caused overlapping validation runs, several of which were cancelled as newer commits arrived.  
+**Required action:** Batch related changes into one tree/commit; make ledger writes concurrency-safe using a serialized writer or bounded optimistic retry that refreshes the branch SHA and handles already-created event IDs idempotently. Add a concurrency test or controlled Actions stress test.  
+**Status:** OPEN.
