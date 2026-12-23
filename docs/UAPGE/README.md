@@ -28,6 +28,7 @@ UAPGE is EKTA's local-first, format-aware application intake, generation, packag
 17. [Plan-only website generation workflow](../../orchestration/workflows/uapge-website-generation.json)
 18. [SHEED PowerHub concept sample](../../samples/website-maker/sheed-powerhub/README.md)
 19. [Website Factory Implementation Roadmap](WEBSITE_IMPLEMENTATION_ROADMAP.md)
+20. [UAPGE Website Atlas Context Resolver](../../runtime/ekta_runtime/website_context.py): read-only selection of active canonical atlas references.
 
 ## Scope and adapter boundaries
 
