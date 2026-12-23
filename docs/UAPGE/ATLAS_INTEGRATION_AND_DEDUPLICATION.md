@@ -31,6 +31,11 @@ The Atlas of Atlases is the discovery/federation authority. The Universal Knowle
 | Artifact formats | `docs/ARTIFACT_ATLAS/` | Output profile and packaging constraints |
 | Delivery lifecycle | `docs/DELIVERY/` | Manifest, integrity, publication and acceptance |
 | Workbench composition | `docs/UNIVERSAL_WORKBENCH/`, `docs/EKTA_STUDIO/` | User-facing workspace and adapter composition |
+| Hardware and Embedded Systems | `docs/HARDWARE_ENGINEERING/` | Hardware lifecycle, safety, manufacturing and embedded constraints |
+| Electronics Identification and Intelligence | `encyclopedia/electronics/eid/` | Evidence-backed component and part intelligence |
+| Computational Engineering and Spatial Sciences | `docs/COMPUTATIONAL_ENGINEERING_ATLAS/` | Geometry, computation and spatial engineering |
+| Electronics, Digital Logic and Processor Engineering | `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` | Digital systems, processors and embedded interfaces |
+| Persian Mathematical Geometry and Proportion | `docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/` | Domain-specific geometry and proportion knowledge |
 | Media production | `docs/MEDIA_MOTION_FOUNDRY/` | Images, motion, audio and video assets |
 | Android application build | `docs/ANDROID_FORGE/` | Native Android adapter when requested |
 | AI model acquisition | `docs/AI_FOUNDRY/` | Optional local inference/model lifecycle |
