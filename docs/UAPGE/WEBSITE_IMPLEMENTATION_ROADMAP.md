@@ -50,7 +50,7 @@ Tasks:
 - `WEB-003`: IMPLEMENTED — apply bounded typed-relation traversal; default maximum depth 1, maximum depth 2; exact-head test pending.
 - `WEB-004`: PARTIAL — emit canonical entry-document and evidence references; reading/retrieving atlas content remains open.
 - `WEB-005`: IMPLEMENTED — produce a registry-versioned context manifest with atlas IDs, paths, matched tags and relation evidence; source hashes and retrieval timestamps remain open; exact-head test pending.
-- `WEB-006`: IMPLEMENTED — exclude DEPRECATED, BLOCKED and UNKNOWN entries by default; exact-head test pending.
+- `WEB-006`: IMPLEMENTED — exclude DEPRECATED, BLOCKED, UNKNOWN and REQUESTED entries by default; exact-head test pending.
 - `WEB-007`: TESTS ADDED — verify hardware domain selection, 28/28 profile coverage, provenance references and deterministic output; exact-head CI pending.
 
 Acceptance:
