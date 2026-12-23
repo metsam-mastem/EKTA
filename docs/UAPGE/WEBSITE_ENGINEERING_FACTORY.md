@@ -116,7 +116,7 @@ Selection policy:
 2. Use the UAPGE brief's subject, audience, site class, locale and requested features to select relevant active atlas IDs.
 3. Apply universal taxonomy and system-engineering authorities first; add specialist atlases only when the website domain requires them.
 4. Traverse only approved relation types and a bounded relation depth; record the atlas IDs and source paths used in the project evidence manifest.
-5. Exclude `DEPRECATED`, `BLOCKED` and `UNKNOWN` records from automatic context selection unless an explicit review permits them.
+5. Exclude `DEPRECATED`, `BLOCKED`, `UNKNOWN` and `REQUESTED` records from automatic context selection unless an explicit review permits them.
 6. Preserve provenance and distinguish sourced facts from generated copy and unverified placeholders.
 
 **Runtime status:** a deterministic read-only resolver is implemented. It selects active atlas IDs from brief topic tags and bounded typed relations, then emits a revision-linked reference manifest. It does not copy or retrieve atlas content. Plugin Orchestration remains plan-only because the context and generator plugin manifests are `registered` / `manual_handoff`, not `available`.
