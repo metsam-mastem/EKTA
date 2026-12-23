@@ -15,6 +15,7 @@ UCM is an additive subsystem. It MUST reuse EKTA's existing taxonomy, stable ide
 
 - [Integrated memory and context atlas](MEMORY_CONTEXT_ATLAS.md)
 - [Runtime v0.1](RUNTIME_V0.1.md)
+- [Scoped Context Runtime v0.3](CONTEXT_RUNTIME_V0.3.md)
 - [Specification](SPECIFICATION.md)
 - [Architecture](ARCHITECTURE.md)
 - [Canonical data model](DATA_MODEL.md)
