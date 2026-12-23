@@ -191,7 +191,7 @@
       "name": "EKTA Studio",
       "short_name": "Studio",
       "version": "0.1.0",
-      "status": "DOCUMENTED",
+      "status": "DEPRECATED",
       "summary": "Additive workbench architecture for knowledge, source code, engineering projects, design, simulation and evidence.",
       "repository": "metsam-mastem/ekta",
       "canonical_path": "docs/EKTA_STUDIO",
@@ -206,20 +206,20 @@
         "content": "DOCUMENTED",
         "runtime": "PROPOSED",
         "evidence": "DOCUMENTED",
-        "validation": "UNKNOWN"
+        "validation": "DEPRECATED"
       },
       "evidence": [
         "README.md",
         "docs/EKTA_STUDIO/README.md"
       ],
-      "notes": "Full IDE and autonomous execution remain staged."
+      "notes": "Deprecated classification: EKTA Studio is a user-facing workspace/workbench subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/EKTA_STUDIO/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map."
     },
     {
       "atlas_id": "EKTA-ATL-000008",
       "name": "JARYAN Android Forge",
       "short_name": "Android Forge",
       "version": "0.1.0",
-      "status": "DOCUMENTED",
+      "status": "DEPRECATED",
       "summary": "Local-first multi-engine Android application factory and build workbench.",
       "repository": "metsam-mastem/ekta",
       "canonical_path": "docs/ANDROID_FORGE",
@@ -233,13 +233,13 @@
         "content": "DOCUMENTED",
         "runtime": "PROPOSED",
         "evidence": "DOCUMENTED",
-        "validation": "UNKNOWN"
+        "validation": "DEPRECATED"
       },
       "evidence": [
         "README.md",
         "docs/ANDROID_FORGE/README.md"
       ],
-      "notes": "Gradle build execution and packaging adapters are explicitly staged."
+      "notes": "Deprecated classification: JARYAN Android Forge is an application factory/build subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/ANDROID_FORGE/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map."
     },
     {
       "atlas_id": "EKTA-ATL-000009",
