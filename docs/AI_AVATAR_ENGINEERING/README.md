@@ -23,6 +23,7 @@ These services do not establish that the plugin itself performs image or video i
 | Area | Canonical path | State |
 |---|---|---|
 | Functional reverse engineering | [REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md) | DOCUMENTED |
+| Exact connected plugin contracts | [PLUGIN_CONTRACT.md](PLUGIN_CONTRACT.md) | DOCUMENTED |
 | External reference implementations | [REFERENCE_IMPLEMENTATIONS.md](REFERENCE_IMPLEMENTATIONS.md) | DOCUMENTED |
 | Capability and maturity matrix | [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) | DOCUMENTED |
 | Security, identity consent and rights | [SECURITY_AND_RIGHTS.md](SECURITY_AND_RIGHTS.md) | DOCUMENTED |
