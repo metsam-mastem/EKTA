@@ -32,5 +32,11 @@
     "signing": "approval-required",
     "install": "approval-required",
     "publish": "approval-required"
-  }
+  },
+  "topic_tags": [
+    "hardware",
+    "electronics",
+    "power-distribution",
+    "workspace"
+  ]
 }
