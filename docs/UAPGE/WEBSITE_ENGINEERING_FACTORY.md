@@ -89,6 +89,11 @@ The website profile consumes the following atlas authorities by reference. Their
 | EKTA-ATL-000026 | Application Atlas | `docs/APP_ATLAS/` | Application ecosystem discovery and comparison |
 | EKTA-ATL-000017 | Rust Atlas | `docs/RUST_ATLAS/` | Rust/WASM/native implementation options where justified |
 | EKTA-ATL-000019 | Semiconductor Atlas | `docs/semiconductor-atlas/` | Device/platform knowledge for embedded or edge sites |
+| EKTA-ATL-000005 | Hardware and Embedded Systems Engineering Atlas | `docs/HARDWARE_ENGINEERING/` | Hardware lifecycle, safety, manufacturing and embedded constraints |
+| EKTA-ATL-000004 | Electronics Identification and Intelligence | `encyclopedia/electronics/eid/` | Component identification and evidence-backed part intelligence |
+| EKTA-ATL-000003 | Computational Engineering and Spatial Sciences Atlas | `docs/COMPUTATIONAL_ENGINEERING_ATLAS/` | Geometry, computation and spatial engineering foundations |
+| EKTA-ATL-000029 | Electronics, Digital Logic and Processor Engineering Atlas | `docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/` | Digital systems, processors and embedded interfaces |
+| EKTA-ATL-000030 | Persian Mathematical Geometry and Proportion Atlas | `docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/` | Proportion, geometric construction and Iranian design heritage |
 | EKTA-ATL-000020 | Scientific & Engineering Systems Atlas | `docs/SCIENTIFIC_ENGINEERING_ATLAS/` | Scientific/engineering content and lab workflows |
 | EKTA-ATL-000028 | Grand Systems Architecture Atlas | `docs/GSA/` | Jurisdictional and institutional systems content when relevant |
 
