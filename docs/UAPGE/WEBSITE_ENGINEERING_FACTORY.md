@@ -117,6 +117,8 @@ Other domain atlases are discoverable through `registry/atlases.json`; this tabl
 | Capability | Current evidence |
 |---|---|
 | UAPGE brief validation | Implemented in `runtime/ekta_runtime/uapge.py` |
+| Atlas context selection | Policy and canonical registry references documented; automated resolver NOT IMPLEMENTED | `registry/atlases.json` and `registry/relations.json` remain authoritative |
+| Plugin workflow planning | Registered in `orchestration/workflows/uapge-website-generation.json`; plan-only | `uapge.website.generator` remains `registered` / `manual_handoff`; automatic execution is BLOCKED until a reviewed adapter exists |
 | Static Web scaffold | Implemented; automated verification must be run at exact head |
 | PWA manifest and service-worker scaffold | Implemented; browser/offline verification not established here |
 | Website-specific multi-page generator | Not implemented |
