@@ -1,125 +1,85 @@
 # AI Avatar — Observable Contract and Reverse Engineering
 
-**Target:** ChatGPT AI Avatar plugin  
-**Analysis type:** Black-box functional analysis  
-**Evidence basis:** Plugin service description and exposed tool schemas  
-**Source access:** No private plugin implementation or model weights available
+**Target:** Connected ChatGPT AI Avatar plugin  
+**Method:** Black-box inspection of tool descriptions, input/output schemas and one synthetic prompt-generation invocation  
+**Private source / weights:** Not available
 
-## 1. System boundary
+## 1. Actual exposed tool surface
 
-The observable plugin is a helper layer that computes structured prompts, video plans and platform size guides from user-supplied inputs. Its stated behavior does not fetch external information or store inputs. Actual image/video rendering is delegated to ChatGPT image tools or another image application.
+### 1.1 Availability checker
 
-## 2. Functional decomposition
+`check_ai_avatar_services(started_from)` returns availability flags for:
+- `avatar_size_guide`
+- `make_avatar_prompts`
+- `plan_avatar_video`
 
-### 2.1 Avatar Prompt Generator
+The only input is the source label (`plugin://`, `app://`, `none`); no conversation content is passed to the checker.
 
-Input contract:
+### 1.2 Prompt generation
 
-| Field | Type | Constraints / domain |
-|---|---|---|
-| subject | string | Required; maximum 2,000 characters |
-| style | enum | realistic_headshot, professional_headshot, 3d_animated, anime, comic_book, pixel_art, watercolor, clay, low_poly, fantasy_portrait, cyberpunk, flat_vector |
-| use | enum | profile_picture, business_profile, gaming, streaming, social_media, video_avatar |
-| mood | enum | friendly, confident, calm, playful, serious, mysterious |
-| background | enum | plain_color, soft_gradient, studio, office, outdoors, city_night, fantasy_scene, transparent_look |
-| colors | string | Optional; maximum 500 characters |
-| variations | integer | 1–6; default 4 |
+`make_avatar_prompts` accepts:
+- subject (required, max 2,000 chars);
+- style (12 declared categories);
+- use (6 declared categories);
+- mood (6 declared categories);
+- background (8 declared categories);
+- colors (max 500 chars);
+- variations (integer 1–6, default 4).
 
-Output contract:
+It returns normalized choices and human-readable names, aspect ratio, framing, main prompt, negative prompt, labeled variations and tips. The tool description states that it computes from the supplied inputs, fetches nothing and stores nothing.
 
-- normalized subject/style/use/mood/background
-- aspect ratio and framing
-- main prompt
-- negative prompt
-- zero or more labeled prompt variants (up to six)
-- practical generation tips
+### 1.3 Partner link creation
 
-Derived processing stages (INFERRED):
-1. Input normalization and style alias matching.
-2. Use-case to framing/aspect-ratio mapping.
-3. Composition and visual attribute synthesis.
-4. Negative constraint generation.
-5. Controlled variation generation.
-6. Structured response serialization.
+`create_avatar_link(idea, started_from)` accepts a plain-English idea (max 500 chars) and the source label. It returns a label and partner link. The service formats the link only; it sends nothing. The partner receives the idea only if the user opens the link. The URL may contain an affiliate code. The link must be shown exactly as returned when invoked.
 
-No evidence establishes that this service runs a foundation image model. It is a prompt compiler.
+### 1.4 Video planning and profile size guide
 
-### 2.2 Talking Avatar Video Planner
+The availability checker advertises both services. Their callable tool schemas were not exposed in the connected tool inventory during this inspection. Their exact input/output contracts and algorithms are therefore UNKNOWN. EKTA's own video and profile utilities are separately designed and must not be presented as a clone of undocumented internals.
 
-Observable role: convert a supplied script and presentation assumptions into a timed avatar-video plan, including caption placement and subtitle output.
+## 2. Observed prompt-generation behavior
 
-Target EKTA input contract:
-- script text
-- language and locale
-- target speech rate or duration
-- speaker/avatar placement
-- caption layout and safe areas
-- output frame size and frame rate
-- optional scene/shot segmentation
+A fictional industrial-designer profile brief was submitted:
+- cyberpunk style;
+- profile_picture use;
+- confident mood;
+- soft_gradient background;
+- obsidian/copper/muted-teal colors;
+- three variations.
 
-Target EKTA output contract:
-- normalized script
-- estimated duration and timing assumptions
-- segment list with start/end times
-- caption text and cue timing
-- subtitle file (SRT or WebVTT)
-- layout profile and render notes
+The tool returned a 1:1 aspect ratio, face-centered head-and-shoulders framing with circular-crop safe space, a main prompt, a negative prompt, and three variations named Soft window light, Golden hour and Studio key light. Tips recommended generating multiple candidates, using an uploaded photo only with appropriate permission, and keeping the face within the center of the square.
 
-The precise internal timing algorithm of the plugin is not disclosed. EKTA should calculate timing from measured or configured speech rate, then reconcile it against actual TTS/audio duration.
+No image inference occurred in this invocation.
 
-### 2.3 Profile Image Size Guide
-
-Observable role: return platform upload dimensions and explain that square master assets are generally useful because many platforms apply circular crops.
-
-A practical master profile is 1080×1080 px, with the face centered and critical content within a central safe region. Platform-specific dimensions must be maintained as versioned data, not hardcoded assumptions, because platform requirements change.
-
-## 3. Behavioral model
+## 3. Architectural decomposition (inference)
 
 ```text
-User brief
-   |
-Input validation + normalization
-   |
-Capability selection
-   +-------------------+-------------------+
-   |                   |                   |
-Prompt compiler    Video planner       Size resolver
-   |                   |                   |
-Prompt package     Timed cues         Platform profile
-   |                   |                   |
-External image     TTS + avatar       ImageForge
-engine             animation engine   normalization
-   |                   |                   |
-Generated asset / timed video / profile derivatives
-   |
-Evidence + human review + export
+Input brief
+  -> normalization / closest-option matching
+  -> use-case framing + aspect ratio
+  -> style, mood, background and color composition
+  -> main prompt + negative prompt
+  -> controlled variation generation
+  -> tips and structured response
 ```
 
-## 4. Reverse-engineered design principles
+The observable behavior is consistent with a prompt-planning/compiler layer. It does not establish a proprietary image model, video model or training pipeline.
 
-- Keep prompt planning separate from image inference.
-- Treat style, usage, mood, background and color as typed fields rather than one opaque prompt string.
-- Return a negative prompt and bounded variants to improve controllability.
-- Make aspect ratio and framing explicit.
-- For video, separate script segmentation, speech synthesis, audio timing, facial animation and final encoding.
-- Store platform profiles as data with source URL, checked date and revision.
-- Preserve user-provided source media and create derivatives in separate paths.
-
-## 5. Known limitations and unknowns
+## 4. Unknowns and limitations
 
 | Area | Finding |
 |---|---|
-| Prompt schema | CONFIRMED from exposed interface |
-| Video planning | CONFIRMED as a service category; exact algorithm not disclosed |
-| Platform sizing | CONFIRMED as a service category |
-| Image inference backend | NOT DISCLOSED |
-| Video inference backend | NOT DISCLOSED |
+| Prompt input and output schema | CONFIRMED |
+| Prompt service data-fetch behavior | Declared fetches nothing |
+| Prompt service persistence behavior | Declared stores nothing |
+| Partner handoff link behavior | CONFIRMED by tool description |
+| Video planner algorithm | UNKNOWN |
+| Platform size-guide data source / freshness | UNKNOWN |
+| Image/video model backend | NOT DISCLOSED |
 | Model architecture / weights | NOT DISCLOSED |
 | Training data | NOT DISCLOSED |
-| Prompt persistence | Plugin description says inputs are not stored by the service |
-| Commercial rights | Must be assessed per downstream model, provider and generated asset |
-| Quality metrics | Not exposed as a formal evaluation contract |
+| Partner link destination behavior after user opens it | External partner responsibility |
+| Affiliate attribution in returned link | May be present |
 
-## 6. EKTA compatibility mapping
+## 5. EKTA translation
 
-Use existing `schemas/creative-studio-task.schema.json`, `schemas/creative-studio-adapter.schema.json`, `schemas/creative-studio-media-asset.schema.json`, and the JARYAN Creative Studio API contracts. New schemas should be introduced only after checking whether the existing schemas can represent the additional fields without breaking compatibility.
+EKTA implements its own deterministic CPU-only prompt planner, generic canvas-profile resolver and estimated subtitle planner. These are native utilities, not proprietary plugin source reconstruction. Actual image/video inference remains a separate approved adapter concern.
