@@ -42,16 +42,16 @@
 ### Phase 1 — Atlas Context Resolver
 
 **Priority:** P0  
-**Status:** PROPOSED
+**Status:** PARTIAL — read-only resolver implemented; automated plugin execution and atlas-content retrieval remain open
 
 Tasks:
-- `WEB-001`: Read `registry/atlases.json` and `registry/relations.json` through a read-only interface.
+- `WEB-001`: PASS — read `registry/atlases.json` and `registry/relations.json` through a read-only interface.
 - `WEB-002`: Select active atlas records from UAPGE brief domain, audience, locale and feature tags.
-- `WEB-003`: Apply bounded typed-relation traversal; default maximum depth 1, configurable after evaluation.
-- `WEB-004`: Retrieve only canonical entry documents and source references needed for the project.
-- `WEB-005`: Produce a revision-bound context manifest containing atlas IDs, paths, source hashes and retrieval timestamps.
-- `WEB-006`: Exclude DEPRECATED, BLOCKED and UNKNOWN entries by default.
-- `WEB-007`: Test 28/28 registry coverage, domain selection, relation depth, stale references and provenance.
+- `WEB-003`: PASS — apply bounded typed-relation traversal; default maximum depth 1, maximum depth 2.
+- `WEB-004`: PARTIAL — emit canonical entry-document and evidence references; reading/retrieving atlas content remains open.
+- `WEB-005`: PARTIAL — produce a registry-versioned context manifest with atlas IDs, paths, matched tags and relation evidence; source hashes and retrieval timestamps remain open.
+- `WEB-006`: PASS — exclude DEPRECATED, BLOCKED and UNKNOWN entries by default.
+- `WEB-007`: TESTS ADDED — verify hardware domain selection, 28/28 profile coverage, provenance references and deterministic output; exact-head CI pending.
 
 Acceptance:
 - No duplicate atlas content store.
