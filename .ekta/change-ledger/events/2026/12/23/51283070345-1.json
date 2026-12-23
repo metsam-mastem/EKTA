@@ -1,0 +1,39 @@
+{
+  "event_id": "51283070345-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-23T11:38:06+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51283070345-1",
+    "workflow_run_id": "51283070345",
+    "ref": "refs/heads/architecture/identity-homepage-rebuild",
+    "commit_sha": "85d0447c62089855f7ebf96dff72a7ebea40b99c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs: establish EKTA product identity and operating architecture",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51283070345"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
