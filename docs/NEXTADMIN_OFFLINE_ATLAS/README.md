@@ -39,6 +39,10 @@ The course overview links the public repository `rohitg00/ai-engineering-from-sc
 
 The source repository is MIT-licensed. Preserve its `LICENSE` and copyright notice in any redistributed copies. The NextAdmin website's Persian translation/adaptation and other site materials must be assessed separately; the upstream MIT grant does not automatically license NextAdmin branding, article content, client assets or unrelated website material.
 
+## Operational runbook
+
+See [IMPORT_PIPELINE.md](./IMPORT_PIPELINE.md) for submodule acquisition, live MCP schema discovery, pagination strategy, normalized record contract and execution status.
+
 ## Repository placement
 
 - `apps/nextadmin-offline/`: static PWA shell, browser UI, local search and offline cache.
