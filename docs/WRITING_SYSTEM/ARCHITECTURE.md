@@ -13,7 +13,7 @@ Writing System is the policy and quality layer for EKTA documentation. It is not
 | Bidi guidance | RTL/LTR authoring and rendering requirements | DOCUMENTED; visual validation NOT RUN |
 | Static lint | Deterministic suspicious-pattern detection | INITIAL PYTHON TOOL |
 | Spell/grammar adapters | Optional language-specific engines | PROPOSED |
-| Link/reference validator | Internal link and citation integrity | PROPOSED |
+| Link/reference validator | Relative Markdown file links and heading fragments | INITIAL PYTHON TOOL; bounded scope |
 | Render test harness | Renderer-specific screenshots/fixtures | PROPOSED |
 | Review workflow | Human editorial and domain review | DOCUMENTED |
 
