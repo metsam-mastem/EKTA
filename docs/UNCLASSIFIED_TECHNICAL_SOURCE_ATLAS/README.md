@@ -31,13 +31,17 @@ A document's access class is assessed at the individual record and asset level. 
 - Before a source is promoted, create or link the appropriate canonical source record under the existing source schema and capture claims/evidence separately.
 - Detailed engineering, medical, software, materials and other specialist content remains owned by the relevant existing atlas.
 
-## 4. Discovery catalog
+## 4. Discipline inventory
+
+The [Discipline Discovery Index](DISCIPLINE_DISCOVERY_INDEX.md) enumerates candidate disciplines, subdisciplines and cross-cutting methods across all 20 existing UKA families. It is a non-canonical discovery inventory; it does not allocate stable IDs or supersede specialist atlas ownership.
+
+## 5. Discovery catalog
 
 The machine-readable seed catalog is at [`data/source-discovery-catalog.json`](data/source-discovery-catalog.json), validated against [`schemas/source-discovery-catalog.schema.json`](schemas/source-discovery-catalog.schema.json).
 
 It includes government technical report libraries, science gateways, national archives, standards and measurement bodies, and domain repositories. Entries identify scope, public access model, discovery interface, API state and limitations. API state is deliberately conservative: `AVAILABLE` only where an official harvesting/API route is documented; otherwise `WEB_DISCOVERY` or `UNKNOWN`.
 
-## 5. Knowledge coverage
+## 6. Knowledge coverage
 
 The source-to-field crosswalk is maintained in [`FIELD_COVERAGE.md`](FIELD_COVERAGE.md). It maps source families to the existing UKA-01…UKA-20 fields without redefining those fields.
 
@@ -53,7 +57,7 @@ Coverage is multi-dimensional:
 
 Do not report one aggregate completeness percentage.
 
-## 6. Ingestion lifecycle
+## 7. Ingestion lifecycle
 
 `DISCOVER → IDENTIFY → ACCESS_CHECK → RIGHTS_CHECK → METADATA_CAPTURE → DEDUPLICATE → STAGE → EXTRACT → SEGMENT → CLAIM_LINK → DOMAIN_REVIEW → VALIDATE → PROMOTE`
 
@@ -61,7 +65,7 @@ Every transition records source URL, exact record identifier, retrieval time, so
 
 Original source files should be stored in a controlled source-artifact area or linked by stable remote URI; public Git must not become a bulk mirror of third-party collections. Store only material permitted by the source's terms and EKTA's distribution policy. Prefer metadata, concise attributed summaries, stable links and hashes over wholesale copying.
 
-## 7. Record families
+## 8. Record families
 
 A future populated knowledge record may include:
 - field, discipline and subfield;
@@ -77,7 +81,7 @@ A future populated knowledge record may include:
 
 Use existing schemas and stable ID authorities. Do not invent canonical IDs or add a new predicate without a reviewed migration.
 
-## 8. Validation and maturity
+## 9. Validation and maturity
 
 The catalog validator checks structural invariants, unique seed keys, required fields, URL syntax, allowed access/API states and UKA field references. It does not verify remote availability, document contents, declassification status, copyright, scientific correctness or technical reproducibility.
 
@@ -91,7 +95,7 @@ Current package maturity:
 - Runtime connectors, scheduler, OCR/ETL and graph publication: NOT IMPLEMENTED.
 - Full EKTA CI: pending exact-head GitHub Actions evidence.
 
-## 9. Related EKTA systems
+## 10. Related EKTA systems
 
 - [Universal Knowledge Atlas](../UNIVERSAL_KNOWLEDGE_ATLAS/README.md)
 - [Atlas of Atlases](../ATLAS_OF_ATLASES/README.md)
@@ -99,7 +103,7 @@ Current package maturity:
 - [Primary Source Directory](../../references/PRIMARY_SOURCES.md)
 - [Repository operating contract](../../AGENTS.md)
 
-## 10. Next implementation stages
+## 11. Next implementation stages
 
 1. Reconcile this discovery catalog with existing source records and open PRs.
 2. Add source-specific API adapters only after documenting official endpoints, terms and rate limits.
