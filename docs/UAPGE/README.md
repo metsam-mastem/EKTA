@@ -27,6 +27,7 @@ UAPGE is EKTA's local-first, format-aware application intake, generation, packag
 16. [SHEED PowerHub website brief](examples/sheed-powerhub-brief.json)
 17. [Plan-only website generation workflow](../../orchestration/workflows/uapge-website-generation.json)
 18. [SHEED PowerHub concept sample](../../samples/website-maker/sheed-powerhub/README.md)
+19. [Website Factory Implementation Roadmap](WEBSITE_IMPLEMENTATION_ROADMAP.md)
 
 ## Scope and adapter boundaries
 
