@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,40 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "AI Avatar & Digital Human Engineering Atlas",
+      "short_name": "AAVE",
+      "version": "0.2.0",
+      "status": "DOCUMENTED",
+      "summary": "Observable AI Avatar plugin analysis, typed avatar prompt and profile planning, talking-head and real-time digital-human reference implementations, governed engine adapters, consent, licensing, resource routing and commercial workflows.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/AI_AVATAR_ENGINEERING",
+      "entry_document": "docs/AI_AVATAR_ENGINEERING/README.md",
+      "uka_fields": [
+        "UKA-01",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/AI_AVATAR_ENGINEERING/README.md",
+        "docs/AI_AVATAR_ENGINEERING/REVERSE_ENGINEERING.md",
+        "docs/AI_AVATAR_ENGINEERING/CAPABILITY_MATRIX.md",
+        "docs/AI_AVATAR_ENGINEERING/REFERENCE_IMPLEMENTATIONS.md",
+        "docs/AI_AVATAR_ENGINEERING/ROADMAP.md",
+        "SOURCE/registry/catalog.json",
+        "tools/avatar_engineering/prompt_compiler.py",
+        "tests/test_avatar_prompt_compiler.py"
+      ],
+      "notes": "CPU-only prompt/profile/subtitle utilities are implemented as an initial local prototype; generative model adapters, weights, GPU workers and interactive avatar runtime remain candidates and require independent validation."
     }
   ]
 }
