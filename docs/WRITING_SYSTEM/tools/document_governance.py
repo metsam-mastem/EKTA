@@ -31,6 +31,9 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
     if not isinstance(vocabulary, list) or not vocabulary:
         errors.append("status_vocabulary must be a non-empty list")
         vocabulary = []
+    elif not all(isinstance(value, str) and value for value in vocabulary):
+        errors.append("status_vocabulary values must be non-empty strings")
+        vocabulary = []
     elif len(vocabulary) != len(set(vocabulary)):
         errors.append("status_vocabulary contains duplicate values")
     docs = data.get("documents")
@@ -73,7 +76,7 @@ def validate_registry(registry_path: Path, repo_root: Path, today: date):
         for key in ("owner",):
             if not isinstance(item[key], str) or not item[key].strip():
                 errors.append(f"{label}.{key} must be a non-empty string")
-        if item["status"] not in vocabulary:
+        if not isinstance(item["status"], str) or item["status"] not in vocabulary:
             errors.append(f"{label}.status is not in status_vocabulary: {item['status']}")
         if not isinstance(item["version"], str) or not VERSION.fullmatch(item["version"]):
             errors.append(f"{label}.version must use MAJOR.MINOR.PATCH")
