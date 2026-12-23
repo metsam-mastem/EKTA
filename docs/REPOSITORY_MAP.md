@@ -336,3 +336,11 @@ The initial coordinator does not execute models, adapters, external processes or
 - `tools/validate_duality_observatory.py` and `tests/test_duality_observatory.py` — structural validation and regression test.
 
 The prototype has no tracking, remote QR dependency, AI classifier or write-back service. Independent scanner verification and authoritative religious-reference review remain release gates.
+
+
+## Persistent Project Execution (PPE)
+
+- `docs/CONTINUOUS_EXECUTION/` — cross-session project-run specification, prompt protocol, execution control, persistence architecture, implementation plan and repository-coherence crosswalk.
+- `schemas/ppe/run-record.schema.json` — durable project-run aggregate contract; it does not replace WBR task, UCM memory or evidence schemas.
+- PPE composes WBR, Plugin Orchestration, Agent Ecosystem, UCM, DARBAST, Engineering Fabric, EKTA Evidence and EWAR/Studio. It does not create a second scheduler, agent registry, memory store or artifact repository.
+- Runtime job ledger, resume coordinator, model loop and recovery acceptance remain NOT IMPLEMENTED / NOT RUN until supported by code and exact-revision evidence. See [PPE repository coherence crosswalk](CONTINUOUS_EXECUTION/REPOSITORY_COHERENCE_CROSSWALK.md).
