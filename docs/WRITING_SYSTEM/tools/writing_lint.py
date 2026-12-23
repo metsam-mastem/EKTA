@@ -25,8 +25,8 @@ class Finding:
 
 def strip_protected(line: str) -> str:
     """Mask inline code and URLs; never rewrite source content."""
-    line = re.sub(r"`{1,3}.*?`{1,3}", "\\uFFF0", line)
-    line = URL.sub("\\uFFF0", line)
+    line = re.sub(r"`{1,3}.*?`{1,3}", "\uFFF0", line)
+    line = URL.sub("\uFFF0", line)
     return line
 
 def lint_text(text: str) -> list[Finding]:
