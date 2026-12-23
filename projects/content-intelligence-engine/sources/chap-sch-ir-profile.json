@@ -1,0 +1,47 @@
+{
+  "profile_id": "CIE-SOURCE-PROFILE-CHAP-SCH-IR",
+  "profile_version": "0.1.0",
+  "source_id": "EKTA-SRC-000010",
+  "source_root": "https://chap.sch.ir/",
+  "intake_mode": "metadata_first",
+  "default_rights_status": "REVIEW_REQUIRED",
+  "acquisition": {
+    "store_pdf_binary_in_git": false,
+    "fetch_binary_without_item_level_permission": false,
+    "retain_canonical_detail_url": true,
+    "retain_download_url_as_metadata": true,
+    "calculate_exact_bytes_only_when_access_is_permitted": true,
+    "sha256_deduplication_requires_permitted_retrieval": true
+  },
+  "parser_routing": {
+    "pdf_text": "docling",
+    "pdf_fallback": "marker",
+    "scanned_pdf": "docling_ocr",
+    "ocr_preprocessing": "ocrmypdf_optional"
+  },
+  "exports": {
+    "preferred": [
+      "markdown",
+      "json",
+      "jsonl"
+    ],
+    "package_manifest": "manifest.json",
+    "preserve_page_locators": true,
+    "preserve_tables_and_equations": true,
+    "preserve_source_text_separately_from_summaries": true,
+    "compression": "zstandard_optional"
+  },
+  "storage": {
+    "git": "schemas, small metadata manifests, workflow configuration, tests",
+    "large_artifacts": "SOURCE-managed object storage or user-controlled local storage",
+    "search": "existing Knowledge Intelligence lexical index; SQLite FTS5 local profile where supported"
+  },
+  "promotion": {
+    "canonical_knowledge_auto_promotion": false,
+    "requires_rights_gate": true,
+    "requires_source_provenance": true,
+    "requires_duplicate_check": true,
+    "requires_review": true
+  },
+  "status": "PROPOSED"
+}
