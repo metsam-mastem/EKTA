@@ -94,7 +94,7 @@ The utility:
 7. Writes the ledger, pinned artifact manifest, recovery report and `SHA256SUMS` under `metadata/`.
 8. Deletes temporary artifact ZIPs unless `--keep-artifact-zips` is explicitly supplied.
 
-The operation is sequential and resumable: already recovered files are retained if their digest matches; conflicting files are never overwritten.
+The operation is sequential and restart-safe: the first successful run stores the ledger locally; later runs re-verify existing archives and skip complete batches. If a batch is only partially present, its outer artifact ZIP is downloaded again and only missing archives are promoted. Existing files are never overwritten when their digest conflicts.
 
 ## 7. Output structure
 
