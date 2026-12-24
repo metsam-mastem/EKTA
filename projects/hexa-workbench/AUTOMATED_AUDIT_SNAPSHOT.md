@@ -82,9 +82,9 @@ The report explicitly warns that this is a conservative static projection. Dynam
 | Duplicate IDs | 0 |
 | Claims without evidence | 6 |
 
-The `claims` and `sources` collections are registered. The typed `evidence` and `traceability_links` collections are not registered. Legacy evidence index files are references only and were not promoted into canonical typed evidence records.
+The `claims` and `sources` collections are registered. The typed `evidence` and `traceability_links` collections are intentionally marked `NOT_REGISTERED` in the current traceability model: the `EVT` and `TRC` namespaces remain proposed/unallocated pending the governed identifier-allocation gate. Legacy evidence index files are references only and were not promoted into canonical typed evidence records.
 
-**Priority correction:** register the evidence and traceability-link contracts, migrate only verifiable existing evidence, then link claims to source and evidence records. Do not infer evidence or claim truth.
+All six claims in this snapshot are `RESEARCHED`; `mature_claims_without_evidence_count` is 0. Therefore, the six empty `evidence_ids` arrays are visible coverage gaps, not false VERIFIED/IMPLEMENTED/VALIDATED claims. Do not register or mint evidence IDs merely to make the coverage report green. The next valid step is to complete the exact-revision namespace audit and define the evidence/link collection ownership and allocation workflow before any canonical records are created.
 
 ## 5. Offline Readiness
 
