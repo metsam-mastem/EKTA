@@ -12,12 +12,12 @@
 - The current connector exposes repository reads, content changes and PR operations, but does not expose a repository metadata PATCH/update action.
 - GitHub REST supports `PATCH /repos/{owner}/{repo}` with the new `name`; fine-grained tokens require repository Administration: write.
 - The TinyFish GitHub browser sign-in setup has been initiated; repository settings automation must wait until the user completes the visible GitHub sign-in card.
-- Search for self-hosted GitHub Actions references matching `uses: metsam-mastem/EKTA@` returned zero matches.
+- Repository tree contains no `action.yml` or `action.yaml` files; repository code search found no `workflow_call` declarations and no self-hosted `uses: metsam-mastem/EKTA@` references. This rules out in-repository reusable Action entry points, but cannot enumerate external repositories that may reference this repository.
 - Existing clone instructions and internal links still refer to `metsam-mastem/EKTA`; they need a controlled text-reference migration after the metadata rename.
 
 ## 2. Rename behavior and constraints
 
-GitHub redirects normal repository web URLs and Git clone/fetch/push requests after a rename. GitHub Pages project-site URLs are not automatically redirected. Calls to Actions hosted by a renamed repository do not follow the redirect and can fail. The repository's current workflow scan found no self-referencing `uses: owner/repo@ref` entries.
+GitHub redirects normal repository web URLs and Git clone/fetch/push requests after a rename. GitHub Pages project-site URLs are not automatically redirected. Calls to Actions hosted by a renamed repository do not follow the redirect and can fail. The repository has no local `action.yml`/`action.yaml` and no `workflow_call` declaration, but external consumers cannot be enumerated from this repository. The Repository Platform Pages deployment is gated by `vars.EKTA_PAGES_ENABLED`; the new workflow publishes the prepared `www/` bundle and must be verified after the rename.
 
 Do not create a new repository named `EKTA` after the rename: reusing the old name can disable the old-name redirect.
 
@@ -64,11 +64,11 @@ Review the dry-run output first, then append `--apply`. The existing manager val
 After the metadata rename, use the new tracked-text migrator to find and update exact repository identity references without changing ordinary product names such as EKTA:
 
 ```bash
-python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md
-python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md --apply
+python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md --exclude projects/hexa-workbench/AUTOMATED_AUDIT_SNAPSHOT.md --exclude-prefix .ekta/change-ledger/ --exclude-prefix governance/change-manifests/
+python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md --exclude projects/hexa-workbench/AUTOMATED_AUDIT_SNAPSHOT.md --exclude-prefix .ekta/change-ledger/ --exclude-prefix governance/change-manifests/ --apply
 ```
 
-The first command is dry-run. The apply mode requires a clean working tree by default, skips binary files and symlinks, and rewrites only the exact `metsam-mastem/EKTA` reference. Review the report before applying. The existing remote manager separately updates `origin`.
+The first command is dry-run. The apply mode requires a clean working tree by default, skips binary files and symlinks, and rewrites only the exact `metsam-mastem/EKTA` reference. Historical GitHub event records, agent change manifests, the historical audit snapshot and this rename runbook are excluded so provenance remains immutable. Review the report before applying. The existing remote manager separately updates `origin`. After migration, manually change the root README repository row from “rename pending” to the completed HEXA identity.
 
 ## 7. Deletion and repository pruning
 
@@ -85,5 +85,5 @@ The rename operation does not require deleting source paths. The current reposit
 | Self-referencing Actions calls | 0 or all updated |
 | Local origin URL | New HEXA URL |
 | README/install/script references | Updated and searched |
-| Pages site URLs | Verified separately |
+| Pages site URL and deployment variable | Verified separately; project URL does not inherit repository redirects |
 | Post-rename CI | PASS |
