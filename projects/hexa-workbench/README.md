@@ -18,7 +18,7 @@ HEXA is the browser-first product shell for EKTA's existing engineering and auto
 - **Termux MCP Bridge:** Android filesystem connector with scoped roots and approval-controlled writes.
 - **WBR / UAPGE / JAF:** bounded artifact packaging, deterministic web/PWA scaffolding and Android project scaffolding.
 
-See [Reuse Integration Map](REUSE_INTEGRATION_MAP.md) for the audited ownership and maturity matrix and [Repository Assessment Snapshot](REPOSITORY_ASSESSMENT_SNAPSHOT.md) for the 100-record metadata assessment.
+See [Reuse Integration Map](REUSE_INTEGRATION_MAP.md) for the audited ownership and maturity matrix and [Repository Assessment Snapshot](REPOSITORY_ASSESSMENT_SNAPSHOT.md) for the 100-record metadata assessment. The already acquired 50-repository source set can be recovered using [ARTIFACT_RECOVERY.md](../../SOURCE/compute-atlas/ARTIFACT_RECOVERY.md).
 
 ## Core invariants
 
