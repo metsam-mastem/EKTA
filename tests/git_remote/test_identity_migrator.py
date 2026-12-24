@@ -84,3 +84,26 @@ def test_identity_migration_can_exclude_historical_migration_record(tmp_path):
         {"README.md"}
     )
     assert matches == []
+
+
+
+def test_identity_migration_can_exclude_historical_directory_prefix(tmp_path):
+    root = make_repo(tmp_path)
+    historical = root / "governance/change-manifests/2026/12"
+    historical.mkdir(parents=True)
+    record = historical / "TASK-20261224-OLD-001.yml"
+    record.write_text("evidence: https://github.com/metsam-mastem/EKTA/pull/1\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(root), "add", "governance"], check=True)
+    subprocess.run(
+        ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "historical record"],
+        check=True
+    )
+    matches = MODULE.scan(
+        root,
+        "metsam-mastem/EKTA",
+        "metsam-mastem/HEXA",
+        set(),
+        {"governance/change-manifests/"}
+    )
+    assert [item["path"] for item in matches] == ["README.md"]
+    assert "metsam-mastem/EKTA" in record.read_text(encoding="utf-8")
