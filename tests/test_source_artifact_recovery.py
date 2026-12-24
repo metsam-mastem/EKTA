@@ -73,6 +73,7 @@ def test_load_ledger_validates_expected_counts_and_writes_copy(tmp_path):
     loaded = load_ledger(artifact_zip, expected, tmp_path / "metadata")
     assert loaded["valid_repositories"] == 1
     assert (tmp_path / "metadata/acquisition-ledger-2026-12-17.json").is_file()
+    assert hashlib.sha256((tmp_path / "metadata/acquisition-ledger-2026-12-17.json").read_bytes()).hexdigest() == expected["ledger_json_sha256"]
 
 
 def test_extract_verified_archives_promotes_only_hash_verified_archive(tmp_path):
