@@ -239,6 +239,30 @@ def load_ledger(zip_path: Path, expected_record: dict, metadata_dir: Path) -> di
     return payload
 
 
+def existing_archives(destination: Path, ledger: dict) -> dict:
+    """Load already promoted archives after rechecking their ledger digests."""
+    seen = {}
+    for record in ledger["repositories"]:
+        name = PurePosixPath(record["archive"]).name
+        target = destination / "archives" / str(record["id"]) / name
+        if not target.exists():
+            continue
+        expected_bytes = int(record["archive_bytes"])
+        expected_digest = str(record["sha256"]).lower()
+        if not target.is_file() or target.stat().st_size != expected_bytes:
+            raise RecoveryError(f"existing archive has an unexpected type or size: {target}")
+        actual_digest = sha256_file(target)
+        if actual_digest != expected_digest:
+            raise RecoveryError(f"existing archive has a conflicting digest; refusing overwrite: {target}")
+        seen[name] = {
+            "id": record["id"],
+            "repo": record["repo"],
+            "bytes": expected_bytes,
+            "sha256": actual_digest,
+        }
+    return seen
+
+
 def extract_verified_archives(
     artifact_zip: Path,
     ledger_by_name: dict,
@@ -246,6 +270,7 @@ def extract_verified_archives(
     seen: dict,
 ) -> list[dict]:
     extracted = []
+    batch_seen = set()
     with zipfile.ZipFile(artifact_zip) as archive:
         for info in archive.infolist():
             if not info.filename.startswith("SOURCE_ACQUISITION/repositories/"):
@@ -262,11 +287,17 @@ def extract_verified_archives(
             record = ledger_by_name.get(name)
             if not record:
                 raise RecoveryError(f"archive not present in integrity ledger: {name}")
-            if name in seen:
-                raise RecoveryError(f"duplicate repository archive across artifacts: {name}")
+            if name in batch_seen:
+                raise RecoveryError(f"duplicate repository archive inside artifact: {name}")
+            batch_seen.add(name)
             expected_bytes = int(record.get("archive_bytes", record.get("source_bytes", -1)))
             if info.file_size != expected_bytes:
                 raise RecoveryError(f"archive size mismatch for {name}: {info.file_size}/{expected_bytes}")
+            if name in seen:
+                existing = seen[name]
+                if existing.get("sha256") != str(record["sha256"]).lower() or int(existing.get("bytes", -1)) != expected_bytes:
+                    raise RecoveryError(f"existing archive conflicts with ledger: {name}")
+                continue
             target_dir = destination / "archives" / str(record["id"])
             target_dir.mkdir(parents=True, exist_ok=True)
             target = target_dir / name
