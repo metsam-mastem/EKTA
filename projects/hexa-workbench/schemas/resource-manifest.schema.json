@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexa.workbench/schemas/resource-manifest.schema.json",
+  "title": "HEXA Resource Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "kind",
+        "required",
+        "locations",
+        "integrity",
+        "availability_policy",
+        "license"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "kind": {
+          "enum": [
+            "FILE",
+            "DIRECTORY",
+            "REPOSITORY",
+            "ARCHIVE",
+            "DATASET",
+            "MODEL",
+            "PACKAGE",
+            "SERVICE",
+            "DEVICE",
+            "NETWORK_SHARE"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "locations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "location_id",
+              "adapter",
+              "priority"
+            ],
+            "properties": {
+              "location_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9._-]+$"
+              },
+              "adapter": {
+                "enum": [
+                  "BROWSER_HANDLE",
+                  "NATIVE_DIRECTORY",
+                  "GIT_REMOTE",
+                  "HTTPS",
+                  "ANDROID_SAF",
+                  "TERMUX",
+                  "LINUX_MOUNT",
+                  "NETWORK_SHARE"
+                ]
+              },
+              "root_alias": {
+                "type": "string"
+              },
+              "relative_path": {
+                "type": "string"
+              },
+              "uri": {
+                "type": "string",
+                "format": "uri"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm"
+          ],
+          "properties": {
+            "algorithm": {
+              "enum": [
+                "none",
+                "sha256",
+                "sha512",
+                "signature"
+              ]
+            },
+            "expected_digest": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^([a-f0-9]{64}|[a-f0-9]{128})$"
+            }
+          }
+        },
+        "availability_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "check_on_start",
+            "startup_timeout_ms"
+          ],
+          "properties": {
+            "check_on_start": {
+              "type": "boolean"
+            },
+            "check_interval_seconds": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 86400
+            },
+            "startup_timeout_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 30000
+            }
+          }
+        },
+        "license": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "redistribution_allowed"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNREVIEWED",
+                "APPROVED",
+                "RESTRICTED",
+                "PROHIBITED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "spdx_id": {
+              "type": "string"
+            },
+            "redistribution_allowed": {
+              "type": "boolean"
+            },
+            "evidence_uri": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    }
+  }
+}
