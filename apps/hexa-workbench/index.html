@@ -28,6 +28,10 @@ input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;bac
 .log{font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;max-height:180px;overflow:auto;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;padding:20px 0}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;width:min(440px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#0009}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.tool-link{display:block;text-decoration:none;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;transition:border-color .15s,transform .15s}
+.tool-link:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tool-link strong{display:block}.tool-link small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}header{padding:16px}main{margin:16px auto}.brand{font-size:19px}}
 </style></head>
 <body>
@@ -47,6 +51,20 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 </div><h2 style="margin-top:20px">رویدادهای پایش</h2><div class="log" id="log">[BOOT] رابط کاربری مستقل بارگذاری شد.\n[POLICY] هیچ منبعی به‌صورت اجباری فرض نشده است.</div>
 <div class="actions"><button id="exportBtn">خروجی وضعیت JSON</button></div>
 </aside></div>
+<section class="panel" style="margin-top:16px">
+<h2>ابزارهای موجود EKTA</h2>
+<p class="sub">HEXA لایه‌ی یکپارچه‌سازی است. عملیات تخصصی را به ابزارهای موجود و مالک اصلی هر قابلیت واگذار می‌کند.</p>
+<div class="toolgrid">
+<a class="tool-link" href="/platform/"><strong>Repository Platform · PWA</strong><small>ورود پوشه checkout شده، ذخیره محلی در IndexedDB، تشخیص پشته‌های Python/Node/Rust/Android/Web و مرور GitHub</small></a>
+<a class="tool-link" href="/workbench"><strong>Repository Workbench</strong><small>مرور فقط‌خواندنی مخازن عمومی GitHub، درخت فایل و پیش‌نمایش سورس</small></a>
+<a class="tool-link" href="/workspace"><strong>Operational Workspace</strong><small>خودآزمایی Runtime، ورود کنترل‌شده، ویرایش پیش‌نویس، پشتیبان‌گیری و پیش‌نمایش بازیابی</small></a>
+<a class="tool-link" href="/source-tools"><strong>Source Tools</strong><small>ابزارهای بررسی و پردازش سورس محلی</small></a>
+<a class="tool-link" href="/file-editor"><strong>Local File Editor</strong><small>ویرایش فایل‌های محلی در محدوده مجوزهای Runtime</small></a>
+<a class="tool-link" href="/knowledge-graph"><strong>Knowledge Graph</strong><small>کاوش روابط دانش و ساختار مفهومی</small></a>
+<a class="tool-link" href="/"><strong>Atlas Explorer</strong><small>کاوش اطلس دانش و رجیستری‌های EKTA</small></a>
+</div>
+<div class="meta" style="margin-top:12px">دو عملیات را از هم جدا نگه دار: «اتصال Mount» برای پایش حضور هارد و مجوز دسترسی؛ «Import» در Repository Platform برای کپی نسخه‌ی انتخاب‌شده به IndexedDB و استفاده آفلاین. قطع هارد، نسخه‌ی واردشده را حذف نمی‌کند و نبود نسخه‌ی واردشده نیز مانع اجرای HEXA نیست.</div>
+</section>
 <footer>نسخه‌ی اولیه‌ی رابط پایش منابع — این صفحه به‌تنهایی دسترسی آزاد به فایل‌سیستم ایجاد نمی‌کند. برای دسترسی پایدار به مسیرهای سیستم‌عامل، Runtime بومی لازم است.</footer>
 </main>
 <dialog id="addDialog"><form method="dialog" id="addForm"><h2>ثبت منبع پوشه‌ای</h2><label for="resourceName">نام قابل‌تشخیص منبع</label><input id="resourceName" required maxlength="80" placeholder="مثلاً کتابخانه CAD روی هارد اکسترنال"><p class="sub">با ادامه، پنجره‌ی انتخاب پوشه‌ی سیستم‌عامل باز می‌شود.</p><div class="actions"><button value="cancel">انصراف</button><button class="primary" id="chooseBtn" value="default">انتخاب و اتصال</button></div></form></dialog>
