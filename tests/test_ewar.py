@@ -86,3 +86,11 @@ def test_router_fails_closed_without_token(tmp_path):
     client = TestClient(app, client=("127.0.0.1", 1234))
     response = client.get("/api/v1/ewar/capabilities")
     assert response.status_code == 503
+
+
+def test_main_runtime_mounts_ewar_routes():
+    from ekta_runtime.api import app as runtime_app
+
+    paths = {getattr(route, "path", "") for route in runtime_app.routes}
+    assert "/api/v1/ewar/capabilities" in paths
+    assert "/api/v1/ewar/invoke" in paths
