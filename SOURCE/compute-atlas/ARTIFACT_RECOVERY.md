@@ -20,7 +20,38 @@ The 11 batch artifacts remain in GitHub Actions temporary storage. Their total c
 - Recommended free space: 6 GiB or more.
 - Keeping original artifact ZIPs with `--keep-artifact-zips` requires an additional 6.114 GiB; do not enable this unless duplicate archival evidence is required.
 
-## 3. Authentication
+## 3. Source profile and license distribution
+
+Profiles overlap; one repository may serve more than one profile.
+
+| Profile | Records |
+|---|---:|
+| AI | 18 |
+| Engineering | 18 |
+| Creative | 14 |
+| Core | 12 |
+| Hardware | 8 |
+| Simulation | 4 |
+| Large | 2 |
+| Special | 1 |
+
+GitHub SPDX metadata in the 50-record ledger:
+
+| SPDX metadata | Records |
+|---|---:|
+| NOASSERTION | 17 |
+| Apache-2.0 | 11 |
+| MIT | 9 |
+| BSD-3-Clause | 5 |
+| GPL-3.0 | 3 |
+| LGPL-2.1 | 3 |
+| ISC | 2 |
+
+The 17 `NOASSERTION` records are not license-cleared. Copyleft records require compatibility review before incorporation or distribution.
+
+Largest archive payloads include OpenROAD-flow-scripts (482.1 MiB), KiCad source mirror (309.2 MiB), OpenROAD (298.3 MiB), ONNX Runtime (270.1 MiB), Pydantic AI (232.4 MiB), OpenUSD (160.9 MiB), DuckDB (118.8 MiB), ExecuTorch (88.0 MiB), Godot (81.5 MiB), OpenCV (80.0 MiB), Blender (80.0 MiB) and PyTorch (79.9 MiB).
+
+## 4. Authentication
 
 The utility reads a token from `GITHUB_TOKEN`, `GH_TOKEN`, or the authenticated GitHub CLI session. Use a token with Actions read access. Never put a token in the repository URL, command arguments, a manifest or a log.
 
@@ -34,7 +65,7 @@ gh auth status
 termux-setup-storage
 ```
 
-## 4. Preflight
+## 5. Preflight
 
 From the EKTA checkout:
 
@@ -46,7 +77,7 @@ python tools/source_artifact_recovery.py \
 
 Preflight verifies that all 11 artifacts are still available, their IDs/names/run IDs/sizes/digests match the pinned manifest, and their retention deadlines have not passed. It does not download the archive payloads.
 
-## 5. Recovery
+## 6. Recovery
 
 ```bash
 python tools/source_artifact_recovery.py \
@@ -65,7 +96,7 @@ The utility:
 
 The operation is sequential and resumable: already recovered files are retained if their digest matches; conflicting files are never overwritten.
 
-## 6. Output structure
+## 7. Output structure
 
 ```text
 HEXA_SOURCE_VAULT_2026-12-17/
@@ -81,7 +112,7 @@ HEXA_SOURCE_VAULT_2026-12-17/
     └── SHA256SUMS
 ```
 
-## 7. Extraction and use
+## 8. Extraction and use
 
 Recovery intentionally does not extract source trees, install packages, run setup scripts, build projects or redistribute code. After recovery:
 
@@ -92,11 +123,11 @@ Recovery intentionally does not extract source trees, install packages, run setu
 5. Inspect dependency closure and platform compatibility.
 6. Run smoke tests in a sandbox before enabling a worker adapter.
 
-## 8. License and provenance gate
+## 9. License and provenance gate
 
 The ledger's GitHub SPDX field is discovery metadata, not legal approval. `NOASSERTION`, missing-license and copyleft entries require explicit review. Source code, models, datasets, documentation, fonts and media may carry different terms. Recovery grants no right to redistribute or incorporate the sources into a commercial product.
 
-## 9. Recovery acceptance
+## 10. Recovery acceptance
 
 | Check | Expected |
 |---|---|
