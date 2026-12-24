@@ -47,10 +47,13 @@ def tracked_paths(root: Path) -> list[Path]:
         if not item:
             continue
         rel = Path(os.fsdecode(item))
-        candidate = (root / rel).resolve()
+        unresolved = root / rel
+        if unresolved.is_symlink():
+            continue
+        candidate = unresolved.resolve()
         if root not in candidate.parents and candidate != root:
             raise MigrationError(f"tracked path escapes repository root: {rel}")
-        if candidate.is_file() and not candidate.is_symlink():
+        if candidate.is_file():
             paths.append(candidate)
     return paths
 
