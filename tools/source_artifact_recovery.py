@@ -341,10 +341,6 @@ def run(args: argparse.Namespace) -> dict:
     expected_artifact_total = sum(int(item["size_in_bytes"]) for item in artifacts)
     if expected_artifact_total != int(manifest["artifact_total_size_bytes"]):
         raise RecoveryError("artifact total size does not match manifest")
-    if expected_artifact_total > args.max_total_bytes:
-        raise RecoveryError(
-            f"artifact set requires {expected_artifact_total} bytes, above configured cap {args.max_total_bytes}"
-        )
     destination = Path(args.destination).expanduser().resolve()
     destination.mkdir(parents=True, exist_ok=True)
     staging = destination / ".staging"
@@ -353,11 +349,13 @@ def run(args: argparse.Namespace) -> dict:
     atomic_json(metadata_dir / "acquisition-artifact-manifest.json", manifest)
     token = resolve_token(args.token_env)
 
-    all_records = [ledger_record, *artifacts]
-    metadata = []
-    for record in all_records:
-        metadata.append(validate_artifact_metadata(args.repository, record, token))
     if args.dry_run:
+        for record in [ledger_record, *artifacts]:
+            validate_artifact_metadata(args.repository, record, token)
+        if expected_artifact_total > args.max_total_bytes:
+            raise RecoveryError(
+                f"artifact set requires {expected_artifact_total} bytes, above configured cap {args.max_total_bytes}"
+            )
         return {
             "status": "PREFLIGHT_PASS",
             "destination": str(destination),
@@ -368,6 +366,7 @@ def run(args: argparse.Namespace) -> dict:
             "expires_at": min(item["expires_at"] for item in artifacts),
         }
 
+    validate_artifact_metadata(args.repository, ledger_record, token)
     ledger_zip = staging / "ledger.zip"
     download_artifact(args.repository, ledger_record, token, ledger_zip)
     ledger = load_ledger(ledger_zip, ledger_record, metadata_dir)
@@ -391,6 +390,11 @@ def run(args: argparse.Namespace) -> dict:
         batch_names = {PurePosixPath(item["archive"]).name for item in batch_records}
         if not batch_names.issubset(seen):
             required_artifacts.append(record)
+    required_artifact_bytes = sum(int(record["size_in_bytes"]) for record in required_artifacts)
+    if required_artifact_bytes > args.max_total_bytes:
+        raise RecoveryError(
+            f"required artifact set is {required_artifact_bytes} bytes, above configured cap {args.max_total_bytes}"
+        )
     for record in required_artifacts:
         validate_artifact_metadata(args.repository, record, token)
 
