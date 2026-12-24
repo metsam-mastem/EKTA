@@ -73,3 +73,14 @@ def test_identity_migration_skips_binary_files(tmp_path):
     )
     matches = MODULE.scan(root, "metsam-mastem/EKTA", "metsam-mastem/HEXA")
     assert [item["path"] for item in matches] == ["README.md"]
+
+
+def test_identity_migration_can_exclude_historical_migration_record(tmp_path):
+    root = make_repo(tmp_path)
+    matches = MODULE.scan(
+        root,
+        "metsam-mastem/EKTA",
+        "metsam-mastem/HEXA",
+        {"README.md"}
+    )
+    assert matches == []
