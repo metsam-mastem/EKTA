@@ -60,12 +60,15 @@ def test_load_ledger_validates_expected_counts_and_writes_copy(tmp_path):
         }]
     }
     artifact_zip = tmp_path / "ledger.zip"
+    ledger_bytes = json.dumps(payload).encode("utf-8")
     with zipfile.ZipFile(artifact_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("acquisition-ledger-2026-12-17.json", json.dumps(payload))
+        archive.writestr("acquisition-ledger-2026-12-17.json", ledger_bytes)
     expected = {
         "expected_repositories": 1,
         "expected_valid_repositories": 1,
-        "expected_source_bytes": 4
+        "expected_source_bytes": 4,
+        "ledger_json_bytes": len(ledger_bytes),
+        "ledger_json_sha256": hashlib.sha256(ledger_bytes).hexdigest()
     }
     loaded = load_ledger(artifact_zip, expected, tmp_path / "metadata")
     assert loaded["valid_repositories"] == 1
