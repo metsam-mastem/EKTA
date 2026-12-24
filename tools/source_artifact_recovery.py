@@ -130,6 +130,11 @@ def validate_artifact_metadata(repository: str, record: dict, token: str) -> dic
     actual_digest = str(metadata.get("digest") or "").removeprefix("sha256:").lower()
     if metadata.get("expired"):
         raise RecoveryError(f"artifact expired: {record['name']} (ID {artifact_id})")
+    if metadata.get("name") != record.get("name"):
+        raise RecoveryError(f"artifact name mismatch for ID {artifact_id}")
+    workflow_run = metadata.get("workflow_run") or {}
+    if int(workflow_run.get("id", -1)) != int(record.get("run_id", -2)):
+        raise RecoveryError(f"artifact run ID mismatch for {record['name']}")
     if actual_digest != expected_digest:
         raise RecoveryError(f"artifact digest metadata mismatch: {record['name']}")
     if int(metadata.get("size_in_bytes", -1)) != int(record["size_in_bytes"]):
@@ -296,6 +301,7 @@ def run(args: argparse.Namespace) -> dict:
     staging = destination / ".staging"
     metadata_dir = destination / "metadata"
     metadata_dir.mkdir(parents=True, exist_ok=True)
+    atomic_json(metadata_dir / "acquisition-artifact-manifest.json", manifest)
     token = resolve_token(args.token_env)
 
     all_records = [ledger_record, *artifacts]
