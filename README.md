@@ -27,6 +27,8 @@ HEXA یک Workbench مهندسی رابطه‌مند و مبتنی بر شواه
 
 ---
 
+> **Legacy subsystem documentation:** Sections below preserve the previous EKTA knowledge-atlas documentation as an internal source and knowledge subsystem. The repository-level product identity is HEXA; existing EKTA, JARYAN and domain modules retain their stable internal names and contracts.
+
 ## Atlas of Atlases — Registry and Explorer
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
