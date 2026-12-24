@@ -42,6 +42,9 @@ The implementation target is:
 ### Acquisition evidence that must remain distinct
 
 - RAKE documentation records a 50-repository source snapshot set totaling approximately 3.138 GiB and warns that the corresponding Actions artifacts are temporary staging, not a durable offline vault.
+- The 50-repository integrity ledger reports 50/50 valid archives, no missing IDs, no rejected entries and 3,369,550,719 source bytes. Its workflow failed only at the subsequent Git commit step; the archive-verification step succeeded.
+- The 11 source-batch Actions artifacts total 6,564,915,822 bytes (6.114 GiB) because they contain both per-repository archives and batch-level compressed bundles. The batch artifacts expire 2027-01-16; the small integrity-ledger artifact expires 2027-01-19. One 90.6 MB batch artifact and the 7 KB ledger artifact were downloaded in this audit and their GitHub artifact SHA-256 digests matched locally.
+- `SOURCE/compute-atlas/acquisition-artifacts-2026-12-17.json` and `tools/source_artifact_recovery.py` now provide a pinned, sequential recovery path. It writes the 50 individual archives to an external local vault, re-verifies their hashes and does not extract, install, execute or redistribute them.
 - The unified resource projection separately records six design archives with 49,244,032 payload bytes and a durable GitHub Release.
 - These are different artifact classes and inventories. Do not combine their counts or imply the 50-repository snapshot set is durably preserved until its own release/object-store inventory and restore evidence are reconciled.
 
@@ -67,6 +70,7 @@ HEXA should expose this pipeline as a research/discovery workflow and hand appro
 | Plugin identity | Plugin Orchestration | `orchestration/plugins.yml`, plugin schema/evaluator | Reuse plugin IDs and capability grants |
 | Workflow planning | Plugin Orchestration | `plugin_orchestrator.py` | Deterministic DAG validation and parallel-wave plan; not an execution scheduler |
 | Local source acquisition | SOURCE / RAKE | `resource_engine.py`, `source_fetcher.py` | Call the canonical acquisition workflow; no second downloader |
+| Recovery of prior source batches | `tools/source_artifact_recovery.py` + pinned artifact manifest | Recover the 11 existing Actions artifacts; verify outer ZIP digest and all 50 inner archive hashes; write to external vault, never Git |
 | Source search/projection | SOURCE Registry | `resource_registry.py` and generated snapshot | Read-only searchable projection |
 | Local mount locations | HEXA mount overlay | New mount manifest + browser/native adapter state | Stores only mount roots, handles and health; not source identity/license metadata |
 | Artifact storage | Offline Vault / EAIR | `tools/offline_vault.py`, asset-intelligence registry | Store verified bytes and provenance outside ordinary Git |
