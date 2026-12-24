@@ -65,6 +65,32 @@ uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000
 
 Open the workbench at `http://127.0.0.1:8000/hexa/`. The EWAR endpoints require `Authorization: Bearer <EWAR_API_TOKEN>`. The HEXA static page itself does not bypass the EWAR authentication or filesystem permission boundaries.
 
+## API contract
+
+All requests to the EWAR endpoints require `Authorization: Bearer <EWAR_API_TOKEN>`. The configured token must be at least 32 characters and stored outside Git.
+
+```http
+GET /api/v1/ewar/capabilities
+POST /api/v1/ewar/invoke
+Content-Type: application/json
+
+{
+  "operation_id": "android_forge.doctor",
+  "arguments": {}
+}
+```
+
+The invocation API rejects arbitrary shell commands, unknown operation IDs, arguments for no-argument inspection operations and write operations. Its result uses `INSPECTED`, not `PASS`, because environment discovery is not a build acceptance test.
+
+## Evidence status
+
+- Capability facade source: IMPLEMENTED in the EWAR subsystem.
+- Main FastAPI router mount and HEXA static route: implemented in the HEXA feature branch.
+- Regression tests: added; full EKTA validation passed at the immediately preceding code revision `fe6e53ed13773b39dc831bf8f358b2164d679918`; the latest documentation-only revision is pending revalidation.
+- Real Python wheel build, JAF Gradle/APK build, general ZIP build: NOT RUN.
+- Offline/hybrid/online end-to-end: NOT RUN.
+- No arbitrary subprocess execution or remote worker execution is enabled.
+
 ## Runtime profiles
 
 - **Offline:** EWAR and existing workers execute locally. Model inference is local or omitted. Dependencies, SDKs and model weights must already be cached.
