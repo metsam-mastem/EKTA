@@ -58,6 +58,9 @@ HEXA should expose this pipeline as a research/discovery workflow and hand appro
 | HEXA capability | Existing owner | Existing implementation | HEXA integration |
 |---|---|---|---|
 | Browser shell | EKTA Runtime API + existing workbench | `runtime/web/workbench.html`, static app mounts | HEXA mounted at `/hexa/`; do not fork the existing workbench shell |
+| Local repository import | Repository Platform PWA | `apps/repository-platform/{index.html,app.js,sw.js}` | `/platform/`; selected checkout files copied to IndexedDB, stack signatures detected, offline PWA cache; no imported code execution |
+| Remote repository browser | EKTA Workbench | `runtime/web/workbench.html`, `workbench.js` | `/workbench`; public GitHub metadata/tree/text preview, read-only and no clone/push |
+| Operational workspace | EKTA Workspace | `runtime/web/workspace.html`, `workspace.py` | `/workspace`; self-test, controlled import, draft editor, backup/restore staging and task/Forge read-only views |
 | Local API | EKTA Runtime | `runtime/ekta_runtime/api.py` | One API host; HEXA is a route/static client |
 | Capability discovery | EWAR / UEIL | `ewar.py`, `ueil.py` | Read-only catalog projection |
 | Agent identity | Agent Ecosystem | `orchestration/agents.yml`, `agent_factory.py` | Reuse registered role IDs and maturity |
@@ -82,6 +85,7 @@ HEXA should expose this pipeline as a research/discovery workflow and hand appro
 1. **General execution broker:** the plugin planner creates deterministic execution waves but does not execute arbitrary plugin code. EEE describes the target broker; it is not yet a general-purpose scheduler.
 2. **Resource resolver:** no general mount/volume resolver was found that combines stable mount IDs, removable-media identity, permission state and per-task dependency impact. HEXA should implement this narrow missing capability.
 3. **Resource monitor:** the initial browser prototype monitors user-granted directory handles only. OS-level volume events require native adapters.
+4. **Snapshot import versus mount monitoring:** Repository Platform already copies selected checkout files into IndexedDB and detects project-stack signatures. This is a local snapshot, not a live mount handle or Git write-sync. HEXA's mount monitor complements it; do not rebuild its importer.
 4. **RAG:** the generalized Knowledge Intelligence architecture remains a target; lexical/graph foundations exist, while vector and generalized MCP components are not universally implemented.
 5. **Offline readiness:** the catalog is metadata-heavy. Runtime packages, OS toolchains, model weights, datasets and dependency closures require separate pinned acquisition and no-network tests.
 6. **Artifact durability:** temporary Actions artifacts are not a long-term source vault. Use verified Release/object storage or the local Offline Vault and verify restore.
