@@ -26,7 +26,7 @@ input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;bac
 .empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 .statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--panel2);border-radius:11px;padding:12px}.num{font-size:24px;font-weight:800}
 .log{font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;max-height:180px;overflow:auto;color:var(--muted)}
-footer{color:var(--muted);font-size:12px;padding:20px 0}
+footer{color:var(--muted);font-size:12px;padding:20px 0}.runtime-note{max-width:1100px;margin:14px auto 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted)}.runtime-note a{color:var(--accent)}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;width:min(440px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#0009}
 .toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
 .tool-link{display:block;text-decoration:none;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;transition:border-color .15s,transform .15s}
@@ -36,6 +36,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 </style></head>
 <body>
 <header><div><div class="brand">HEXA <span style="color:var(--accent)">/</span> WORKBENCH</div><div class="sub">Resource-aware · Local-first · Multi-platform</div></div><div class="sub" id="runtimeLabel">Browser runtime · محدود به مجوزهای مرورگر</div></header>
+<div class="runtime-note" id="runtimeNotice" hidden>این نسخه در حالت مستقل PWA اجرا می‌شود. قابلیت‌های API و Worker تا زمان اتصال Runtime محلی فعال نیستند. برای ورود فایل‌ها به مخزن محلی از <a href="../" id="runtimeBack">Repository Platform</a> استفاده کنید؛ اتصال پوشه فقط در مرورگرهای پشتیبانی‌شده و با مجوز کاربر ممکن است.</div>
 <main>
 <section class="banner" role="status" aria-live="polite"><span class="dot"></span><div><strong id="globalTitle">در حال بررسی منابع</strong><small id="globalDetail">اجرای رابط کاربری مستقل از دسترس‌پذیری منابع آغاز می‌شود.</small></div></section>
 <div class="layout">
@@ -52,17 +53,17 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <div class="actions"><button id="exportBtn">خروجی وضعیت JSON</button></div>
 </aside></div>
 <section class="panel" style="margin-top:16px">
-<h2>ابزارهای موجود EKTA</h2>
+<h2>زیرسامانه‌های یکپارچه</h2>
 <p class="sub">HEXA لایه‌ی یکپارچه‌سازی است. عملیات تخصصی را به ابزارهای موجود و مالک اصلی هر قابلیت واگذار می‌کند.</p>
 <div class="toolgrid">
-<a class="tool-link" href="/platform/"><strong>Repository Platform · PWA</strong><small>ورود پوشه checkout شده، ذخیره محلی در IndexedDB، تشخیص پشته‌های Python/Node/Rust/Android/Web و مرور GitHub</small></a>
-<a class="tool-link" href="/workbench"><strong>Repository Workbench</strong><small>مرور فقط‌خواندنی مخازن عمومی GitHub، درخت فایل و پیش‌نمایش سورس</small></a>
-<a class="tool-link" href="/workspace"><strong>Operational Workspace</strong><small>خودآزمایی Runtime، ورود کنترل‌شده، ویرایش پیش‌نویس، پشتیبان‌گیری و پیش‌نمایش بازیابی</small></a>
-<a class="tool-link" href="/source-tools"><strong>Source Tools</strong><small>ابزارهای بررسی و پردازش سورس محلی</small></a>
-<a class="tool-link" href="/file-editor"><strong>Local File Editor</strong><small>ویرایش فایل‌های محلی در محدوده مجوزهای Runtime</small></a>
-<a class="tool-link" href="/knowledge-graph"><strong>Knowledge Graph</strong><small>کاوش روابط دانش و ساختار مفهومی</small></a>
-<a class="tool-link" href="/api/v1/ueil/capabilities"><strong>Capability Catalog · UEIL</strong><small>کاتالوگ خواندنی قابلیت‌ها و وضعیت پیاده‌سازی آن‌ها</small></a>
-<a class="tool-link" href="/"><strong>Atlas Explorer</strong><small>کاوش اطلس دانش و رجیستری‌های EKTA</small></a>
+<a class="tool-link" id="platformBack" href="/platform/"><strong>Repository Platform · PWA</strong><small>ورود پوشه checkout شده، ذخیره محلی در IndexedDB، تشخیص پشته‌های Python/Node/Rust/Android/Web و مرور GitHub</small></a>
+<a class="tool-link" href="/workbench" data-runtime-only><strong>Repository Workbench</strong><small>مرور فقط‌خواندنی مخازن عمومی GitHub، درخت فایل و پیش‌نمایش سورس</small></a>
+<a class="tool-link" href="/workspace" data-runtime-only><strong>Operational Workspace</strong><small>خودآزمایی Runtime، ورود کنترل‌شده، ویرایش پیش‌نویس، پشتیبان‌گیری و پیش‌نمایش بازیابی</small></a>
+<a class="tool-link" href="/source-tools" data-runtime-only><strong>Source Tools</strong><small>ابزارهای بررسی و پردازش سورس محلی</small></a>
+<a class="tool-link" href="/file-editor" data-runtime-only><strong>Local File Editor</strong><small>ویرایش فایل‌های محلی در محدوده مجوزهای Runtime</small></a>
+<a class="tool-link" href="/knowledge-graph" data-runtime-only><strong>Knowledge Graph</strong><small>کاوش روابط دانش و ساختار مفهومی</small></a>
+<a class="tool-link" href="/api/v1/ueil/capabilities" data-runtime-only><strong>Capability Catalog · UEIL</strong><small>کاتالوگ خواندنی قابلیت‌ها و وضعیت پیاده‌سازی آن‌ها</small></a>
+<a class="tool-link" href="/" data-runtime-only><strong>Atlas Explorer</strong><small>کاوش اطلس دانش و رجیستری‌های EKTA</small></a>
 </div>
 <div class="meta" style="margin-top:12px">دو عملیات را از هم جدا نگه دار: «اتصال Mount» برای پایش حضور هارد و مجوز دسترسی؛ «Import» در Repository Platform برای کپی نسخه‌ی انتخاب‌شده به IndexedDB و استفاده آفلاین. قطع هارد، نسخه‌ی واردشده را حذف نمی‌کند و نبود نسخه‌ی واردشده نیز مانع اجرای HEXA نیست.</div>
 </section>
@@ -72,7 +73,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <script>
 (()=>{"use strict";
 const DB="hexa-resource-db",STORE="roots",$=id=>document.getElementById(id);
-let db,items=[],lastExport=[];
+let db,items=[],lastExport=[],standalonePwa=false;
 const log=(s)=>{const el=$("log");el.textContent+="\n"+new Date().toLocaleTimeString()+" "+s;el.scrollTop=el.scrollHeight};
 function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE,{keyPath:"id"});q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
 function tx(mode){return db.transaction(STORE,mode).objectStore(STORE)}
@@ -80,6 +81,21 @@ function all(){return new Promise((res,rej)=>{const q=tx("readonly").getAll();q.
 function put(v){return new Promise((res,rej)=>{const q=tx("readwrite").put(v);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
 function del(id){return new Promise((res,rej)=>{const q=tx("readwrite").delete(id);q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
 function setGlobal(state,title,detail){document.body.className=state;$("globalTitle").textContent=title;$("globalDetail").textContent=detail}
+async function configureRuntimeMode(){
+ try{
+  const response=await fetch("./runtime-mode.json",{cache:"no-store"});
+  if(!response.ok)return;
+  const mode=await response.json();
+  if(mode.mode!=="standalone-pwa")return;
+  standalonePwa=true;
+  $("runtimeLabel").textContent="PWA / Android · حالت مستقل";
+  $("runtimeNotice").hidden=false;
+  $("platformBack").href="../";
+  $("platformBack").querySelector("strong").textContent="Repository Platform / Import Snapshot";
+  $("platformBack").querySelector("small").textContent="ورود فایل‌ها به IndexedDB و استفاده آفلاین";
+  document.querySelectorAll("[data-runtime-only]").forEach(el=>el.hidden=true);
+ }catch{}
+}
 async function inspect(item){
  const out={...item,state:"CHECKING",checkedAt:new Date().toISOString(),error:null};
  try{
@@ -113,10 +129,10 @@ async function recheckOne(id,ask){const x=items.find(v=>v.id===id);if(!x)return;
 }
 async function load(){items=await all();render();await refresh()}
 async function refresh(){items=await Promise.all(items.map(x=>inspect(x)));for(const x of items)await put(x);render();log("RESOURCE_SCAN completed: "+items.length+" record(s)")}
-$("addBtn").onclick=()=>{if(!("showDirectoryPicker"in window)){alert("این مرورگر انتخاب‌گر پوشه‌ی پایدار را پشتیبانی نمی‌کند. از نسخه‌ی دسکتاپ یا مرورگر Chromium سازگار استفاده کنید.");return}$("addDialog").showModal()};
+$("addBtn").onclick=()=>{if(!("showDirectoryPicker"in window)){alert(standalonePwa?"این محیط PWA دسترسی زنده به پوشه را ارائه نمی‌کند. برای ورود فایل‌ها به Repository Platform بازمی‌گردید؛ پایش زنده به Runtime بومی نیاز دارد.":"این مرورگر انتخاب‌گر پوشه‌ی پایدار را پشتیبانی نمی‌کند. از نسخه‌ی دسکتاپ یا مرورگر Chromium سازگار استفاده کنید.");if(standalonePwa)window.location.href="../";return}$("addDialog").showModal()};
 $("chooseBtn").onclick=async e=>{e.preventDefault();const name=$("resourceName").value.trim();if(!name)return;try{const handle=await window.showDirectoryPicker({mode:"read"});const id="root-"+crypto.randomUUID();const item={id,name,kind:"DIRECTORY",required:false,handle,state:"CHECKING",checkedAt:new Date().toISOString()};await put(item);$("addDialog").close();$("resourceName").value="";await load();log("RESOURCE_ADDED "+id)}catch(err){if(err.name!=="AbortError")alert("اتصال انجام نشد: "+err.message)}};
 $("refreshBtn").onclick=refresh;
 $("exportBtn").onclick=()=>{const data={schema_version:"1.0.0",generated_at:new Date().toISOString(),resources:items.map(({handle,...x})=>x)};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hexa-resource-status.json";a.click();URL.revokeObjectURL(a.href)};
-(async()=>{try{db=await openDB();await load();setInterval(refresh,60000)}catch(e){setGlobal("action","ذخیره‌ساز محلی در دسترس نیست","رابط اجرا شده اما پایش پایدار منابع فعال نشد.");log("INDEXEDDB_ERROR "+e.message)}})();
+(async()=>{try{await configureRuntimeMode();db=await openDB();await load();setInterval(refresh,60000)}catch(e){setGlobal("action","ذخیره‌ساز محلی در دسترس نیست","رابط اجرا شده اما پایش پایدار منابع فعال نشد.");log("INDEXEDDB_ERROR "+e.message)}})();
 })();
 </script></body></html>
