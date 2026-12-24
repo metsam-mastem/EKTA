@@ -9,6 +9,7 @@
 | Live repository access and admin permission | PASS | GitHub repository metadata reports admin/push permission |
 | Main-branch inventory | PASS | Recursive Git tree: 4,232 paths, not truncated |
 | Repository Intelligence Assessment | PASS | GitHub Actions run 51491378159: 100/100 metadata rows, 0 fetch failures; metadata-only |
+| Repository identity migration utility | IMPLEMENTED / CI PENDING | `tools/git-remote/identity_migrator.py`; dry-run default, clean-tree gate, binary/symlink exclusion |
 | Open PR inventory | PASS | GitHub API: 76 open PRs at audit time |
 | SOURCE / RAKE / registry reuse audit | PASS | Source files, schemas, registry projection and acquisition docs inspected |
 | Plugin / agent / engine registry audit | PASS | 16 plugins, 14 agent profiles, 21 processing-engine declarations |
