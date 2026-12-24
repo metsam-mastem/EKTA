@@ -112,3 +112,35 @@ def test_extract_verified_archives_rejects_hash_mismatch(tmp_path):
     }
     with pytest.raises(RecoveryError):
         extract_verified_archives(artifact_zip, ledger, tmp_path / "vault", {})
+
+
+@pytest.mark.parametrize(
+    ("source_id", "archive_path"),
+    [("..", "repositories/escape.tar.gz"), ("valid", "../../escape.tar.gz")],
+)
+def test_load_ledger_rejects_unsafe_archive_paths(tmp_path, source_id, archive_path):
+    payload = {
+        "expected_repositories": 1,
+        "valid_repositories": 1,
+        "missing_ids": [],
+        "rejected_entries": [],
+        "total_source_bytes": 4,
+        "repositories": [{
+            "id": source_id,
+            "repo": "example/sample",
+            "archive": archive_path,
+            "archive_bytes": 4,
+            "source_bytes": 4,
+            "sha256": hashlib.sha256(b"data").hexdigest()
+        }]
+    }
+    artifact_zip = tmp_path / "ledger-unsafe.zip"
+    with zipfile.ZipFile(artifact_zip, "w") as archive:
+        archive.writestr("acquisition-ledger-2026-12-17.json", json.dumps(payload))
+    expected = {
+        "expected_repositories": 1,
+        "expected_valid_repositories": 1,
+        "expected_source_bytes": 4
+    }
+    with pytest.raises(RecoveryError):
+        load_ledger(artifact_zip, expected, tmp_path / "metadata-unsafe")
