@@ -205,9 +205,19 @@ def load_ledger(zip_path: Path, expected_record: dict, metadata_dir: Path) -> di
             raise RecoveryError("integrity artifact must contain exactly one acquisition ledger JSON")
         info = candidates[0]
         safe_zip_member(info.filename)
+        mode = (info.external_attr >> 16) & 0o170000
+        if mode == stat.S_IFLNK:
+            raise RecoveryError("symlinked acquisition ledger rejected")
         if info.file_size > 2 * 1024 * 1024:
             raise RecoveryError("acquisition ledger exceeds the 2 MiB safety limit")
-        payload = json.loads(archive.read(info).decode("utf-8"))
+        raw_ledger = archive.read(info)
+        expected_ledger_bytes = expected_record.get("ledger_json_bytes")
+        expected_ledger_digest = expected_record.get("ledger_json_sha256")
+        if expected_ledger_bytes is not None and len(raw_ledger) != int(expected_ledger_bytes):
+            raise RecoveryError("acquisition ledger byte count does not match pinned manifest")
+        if expected_ledger_digest and hashlib.sha256(raw_ledger).hexdigest() != str(expected_ledger_digest).lower():
+            raise RecoveryError("acquisition ledger SHA-256 does not match pinned manifest")
+        payload = json.loads(raw_ledger.decode("utf-8"))
     if int(payload.get("expected_repositories", -1)) != int(expected_record["expected_repositories"]):
         raise RecoveryError("ledger repository count does not match the recovery manifest")
     if int(payload.get("valid_repositories", -1)) != int(expected_record["expected_valid_repositories"]):
