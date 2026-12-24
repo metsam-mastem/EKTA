@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from source_artifact_recovery import (  # noqa: E402
     RecoveryError,
+    existing_archives,
     extract_verified_archives,
     load_ledger,
     safe_zip_member,
@@ -144,3 +145,52 @@ def test_load_ledger_rejects_unsafe_archive_paths(tmp_path, source_id, archive_p
     }
     with pytest.raises(RecoveryError):
         load_ledger(artifact_zip, expected, tmp_path / "metadata-unsafe")
+
+
+def test_existing_verified_archives_are_reused_without_overwrite(tmp_path):
+    raw = b"sample archive payload"
+    digest = hashlib.sha256(raw).hexdigest()
+    target = tmp_path / "vault/archives/sample/sample-123.tar.gz"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(raw)
+    ledger = {
+        "repositories": [{
+            "id": "sample",
+            "repo": "example/sample",
+            "archive": "repositories/sample-123.tar.gz",
+            "archive_bytes": len(raw),
+            "source_bytes": len(raw),
+            "sha256": digest
+        }]
+    }
+    artifact_zip = tmp_path / "batch-resume.zip"
+    with zipfile.ZipFile(artifact_zip, "w") as archive:
+        archive.writestr("SOURCE_ACQUISITION/repositories/sample-123.tar.gz", raw)
+    seen = existing_archives(tmp_path / "vault", ledger)
+    recovered = extract_verified_archives(
+        artifact_zip,
+        {"sample-123.tar.gz": ledger["repositories"][0]},
+        tmp_path / "vault",
+        seen
+    )
+    assert recovered == []
+    assert seen["sample-123.tar.gz"]["sha256"] == digest
+    assert target.read_bytes() == raw
+
+
+def test_existing_archive_digest_conflict_is_blocked(tmp_path):
+    target = tmp_path / "vault/archives/sample/sample-123.tar.gz"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"tampered")
+    ledger = {
+        "repositories": [{
+            "id": "sample",
+            "repo": "example/sample",
+            "archive": "repositories/sample-123.tar.gz",
+            "archive_bytes": 4,
+            "source_bytes": 4,
+            "sha256": hashlib.sha256(b"data").hexdigest()
+        }]
+    }
+    with pytest.raises(RecoveryError):
+        existing_archives(tmp_path / "vault", ledger)
