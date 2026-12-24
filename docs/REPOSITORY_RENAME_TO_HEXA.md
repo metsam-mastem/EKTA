@@ -59,7 +59,18 @@ python tools/git-remote/remote_manager.py configure \
 
 Review the dry-run output first, then append `--apply`. The existing manager validates canonical GitHub URLs and never embeds credentials.
 
-## 6. Deletion and repository pruning
+## 6. Canonical reference migration
+
+After the metadata rename, use the new tracked-text migrator to find and update exact repository identity references without changing ordinary product names such as EKTA:
+
+```bash
+python tools/git-remote/identity_migrator.py --root .
+python tools/git-remote/identity_migrator.py --root . --apply
+```
+
+The first command is dry-run. The apply mode requires a clean working tree by default, skips binary files and symlinks, and rewrites only the exact `metsam-mastem/EKTA` reference. Review the report before applying. The existing remote manager separately updates `origin`.
+
+## 7. Deletion and repository pruning
 
 The rename operation does not require deleting source paths. The current repository contains extensive existing modules, generated inventories, active projects and open PRs. HEXA now reuses many of these capabilities. Pruning must be a separate, evidence-based change after the dependency graph and canonical subsystem ownership are complete. No existing source paths are deleted by this migration plan.
 
