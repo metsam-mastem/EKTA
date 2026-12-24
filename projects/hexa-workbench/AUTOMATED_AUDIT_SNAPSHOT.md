@@ -22,17 +22,17 @@ This report records existing EKTA automation discovered and reused by HEXA. It i
 | Enablement capability records | 15 |
 | Skill registry status | NOT_REGISTERED |
 
-The seven executable capability records are:
+The seven executable capability records in the canonical Execution Lab catalog are:
 
-- `EKTA-EXEC-001` — embedded project scaffold;
-- `EKTA-EXEC-002` — geometry validation;
-- `EKTA-EXEC-003` — hardware data parsing;
-- `EKTA-EXEC-004` — engineering frame export;
-- `EKTA-EXEC-005` — Android project scaffold;
-- `EKTA-EXEC-006` — knowledge graph export;
-- `EKTA-EXEC-007` — plugin orchestration plan.
+- `EKTA-CAP-0001` — Atlas inventory;
+- `EKTA-CAP-0002` — Typed knowledge graph export;
+- `EKTA-CAP-0003` — Electronic component identification;
+- `EKTA-CAP-0004` — Embedded engineering calculations;
+- `EKTA-CAP-0005` — Computational geometry;
+- `EKTA-CAP-0006` — Engineering frames and transformations;
+- `EKTA-CAP-0007` — Android project generation foundation.
 
-All seven records report `verification_status: NOT RUN` in this snapshot. The registry therefore distinguishes declared implementation from verified operational capability.
+All seven records report `verification_status: NOT RUN` in this snapshot. The catalog therefore distinguishes declared implementation from verified operational capability.
 
 ## 2. Knowledge Graph and repository analytics
 
