@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -215,8 +216,25 @@ def load_ledger(zip_path: Path, expected_record: dict, metadata_dir: Path) -> di
         raise RecoveryError("ledger contains missing or rejected repository entries")
     if int(payload.get("total_source_bytes", -1)) != int(expected_record["expected_source_bytes"]):
         raise RecoveryError("ledger total source bytes do not match the recovery manifest")
-    if len(payload.get("repositories", [])) != int(expected_record["expected_repositories"]):
+    repositories = payload.get("repositories", [])
+    if not isinstance(repositories, list) or len(repositories) != int(expected_record["expected_repositories"]):
         raise RecoveryError("ledger repository record count is inconsistent")
+    archive_names = set()
+    for item in repositories:
+        source_id = str(item.get("id", ""))
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,120}", source_id):
+            raise RecoveryError(f"unsafe source ID in ledger: {source_id!r}")
+        archive_path = safe_zip_member(str(item.get("archive", "")))
+        if len(archive_path.parts) != 2 or archive_path.parts[0] != "repositories":
+            raise RecoveryError(f"unexpected archive path in ledger: {item.get('archive')!r}")
+        if archive_path.name in archive_names:
+            raise RecoveryError(f"duplicate archive filename in ledger: {archive_path.name}")
+        archive_names.add(archive_path.name)
+        digest = str(item.get("sha256", "")).lower()
+        if not re.fullmatch(r"[a-f0-9]{64}", digest):
+            raise RecoveryError(f"invalid SHA-256 in ledger for {source_id}")
+        if int(item.get("archive_bytes", -1)) < 0:
+            raise RecoveryError(f"invalid archive size in ledger for {source_id}")
     atomic_json(metadata_dir / "acquisition-ledger-2026-12-17.json", payload)
     return payload
 
