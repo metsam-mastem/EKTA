@@ -27,7 +27,11 @@
 | Physical removable-drive test | NOT RUN | Requires local device and real volume |
 | Native desktop / Android SAF / Termux / Linux mount adapters | NOT RUN | Not yet integrated into HEXA |
 | General execution broker / worker scheduler | NOT RUN | Existing planner is deterministic plan-only |
-| Bulk acquisition | NOT RUN | Existing RAKE/Compute Atlas workflows require per-resource preflight and approved manifests |
+| Curated source archives | PASS — 50/50 previously acquired and ledger-verified | Integrity ledger: 50 valid, 0 missing, 0 rejected; 3,369,550,719 source bytes |
+| Temporary source artifacts | PASS — 11 artifacts located | 6.114 GiB compressed artifact set; batch expiry 2027-01-16; ledger expiry 2027-01-19 |
+| Artifact recovery utility | IMPLEMENTED / CI PENDING | `tools/source_artifact_recovery.py` + pinned artifact manifest; sequential, hash-verified, external-vault output |
+| Durable local vault recovery | NOT RUN | Full 11-artifact recovery has not been run on the user's device or a durable storage target |
+| Other resource classes | NOT RUN | Model weights, package dependency closures, SDKs, technical documents and datasets remain separate queues |
 | Repository rename | BLOCKED | GitHub REST supports repository metadata update, but current connector exposes no PATCH/update-repository operation |
 | Existing repository cleanup | BLOCKED | Full dependency/ownership/backup reconciliation is incomplete; no existing paths were deleted |
 
