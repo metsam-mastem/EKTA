@@ -64,8 +64,8 @@ Review the dry-run output first, then append `--apply`. The existing manager val
 After the metadata rename, use the new tracked-text migrator to find and update exact repository identity references without changing ordinary product names such as EKTA:
 
 ```bash
-python tools/git-remote/identity_migrator.py --root .
-python tools/git-remote/identity_migrator.py --root . --apply
+python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md
+python tools/git-remote/identity_migrator.py --root . --exclude docs/REPOSITORY_RENAME_TO_HEXA.md --apply
 ```
 
 The first command is dry-run. The apply mode requires a clean working tree by default, skips binary files and symlinks, and rewrites only the exact `metsam-mastem/EKTA` reference. Review the report before applying. The existing remote manager separately updates `origin`.
