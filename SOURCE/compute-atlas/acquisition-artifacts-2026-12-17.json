@@ -14,7 +14,9 @@
     "expected_source_gib": 3.138,
     "workflow_conclusion": "failure",
     "workflow_failure_step": "Commit verified acquisition ledger",
-    "preceding_verification_step": "Verify all source archives and create ledger — success"
+    "preceding_verification_step": "Verify all source archives and create ledger — success",
+    "ledger_json_bytes": 36536,
+    "ledger_json_sha256": "15763129c979947ea1e2a0c4f161a68d1129337ecfe14447e102ad8f9a18d6b5"
   },
   "artifact_total_size_bytes": 6564915822,
   "artifact_total_size_gib": 6.114054305,
