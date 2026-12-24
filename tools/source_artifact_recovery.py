@@ -244,7 +244,11 @@ def existing_archives(destination: Path, ledger: dict) -> dict:
     seen = {}
     for record in ledger["repositories"]:
         name = PurePosixPath(record["archive"]).name
-        target = destination / "archives" / str(record["id"]) / name
+        archive_root = destination / "archives"
+        source_dir = archive_root / str(record["id"])
+        target = source_dir / name
+        if archive_root.is_symlink() or source_dir.is_symlink() or target.is_symlink():
+            raise RecoveryError(f"symlink in existing archive path: {target}")
         if not target.exists():
             continue
         expected_bytes = int(record["archive_bytes"])
@@ -298,9 +302,14 @@ def extract_verified_archives(
                 if existing.get("sha256") != str(record["sha256"]).lower() or int(existing.get("bytes", -1)) != expected_bytes:
                     raise RecoveryError(f"existing archive conflicts with ledger: {name}")
                 continue
-            target_dir = destination / "archives" / str(record["id"])
+            archive_root = destination / "archives"
+            target_dir = archive_root / str(record["id"])
+            if archive_root.is_symlink() or target_dir.is_symlink():
+                raise RecoveryError(f"symlink in destination archive path: {target_dir}")
             target_dir.mkdir(parents=True, exist_ok=True)
             target = target_dir / name
+            if target.is_symlink():
+                raise RecoveryError(f"symlink target rejected: {target}")
             temporary = target.with_suffix(target.suffix + ".part")
             digest = hashlib.sha256()
             written = 0
