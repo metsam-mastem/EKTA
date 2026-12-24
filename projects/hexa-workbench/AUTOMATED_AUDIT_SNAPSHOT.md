@@ -68,7 +68,7 @@ The report explicitly warns that this is a conservative static projection. Dynam
 
 ## 4. Traceability Coverage
 
-<badge color="warning">PARTIAL</badge>
+**Status: PARTIAL**
 
 | Metric | Result |
 |---|---:|
@@ -88,7 +88,7 @@ The `claims` and `sources` collections are registered. The typed `evidence` and 
 
 ## 5. Offline Readiness
 
-<badge color="warning">NEEDS_REVIEW</badge>
+**Status: NEEDS_REVIEW**
 
 | Inventory | Count |
 |---|---:|
@@ -119,7 +119,7 @@ The generated report recommends:
 
 ## 6. Plugin Registry Evaluation
 
-<badge color="success">STATIC PASS</badge>
+**Status: STATIC PASS**
 
 - 16/16 plugin records indexed.
 - 0 schema/policy findings.
