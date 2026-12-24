@@ -45,7 +45,15 @@ The implementation target is:
 - The unified resource projection separately records six design archives with 49,244,032 payload bytes and a durable GitHub Release.
 - These are different artifact classes and inventories. Do not combine their counts or imply the 50-repository snapshot set is durably preserved until its own release/object-store inventory and restore evidence are reconciled.
 
-## 3. Canonical component map
+## 3. Repository discovery and assessment pipeline
+
+EKTA already contains `tools/repository_harvester/harvest.py` and `assess.py`, plus scheduled/manual GitHub Actions workflows. The harvester performs read-only metadata discovery; the assessor captures metadata for the curated `docs/RAG/SOURCE_REGISTER.csv` register. Neither clones, installs or executes upstream source code.
+
+The assessment workflow run linked in [REPOSITORY_ASSESSMENT_SNAPSHOT.md](REPOSITORY_ASSESSMENT_SNAPSHOT.md) captured 100/100 metadata rows with zero fetch failures. The 100 entries cover document parsing, OCR, crawling, RAG, vector/graph search, memory, workflow orchestration, evaluation and observability. This is a useful discovery/triage engine, not a source downloader or license/security approval system.
+
+HEXA should expose this pipeline as a research/discovery workflow and hand approved, pinned records to SOURCE/RAKE for acquisition. Do not duplicate its GitHub search crawler.
+
+## 4. Canonical component map
 
 | HEXA capability | Existing owner | Existing implementation | HEXA integration |
 |---|---|---|---|
