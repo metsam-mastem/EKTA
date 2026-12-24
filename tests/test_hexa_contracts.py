@@ -96,7 +96,13 @@ def test_browser_workbench_is_self_contained_and_resource_optional():
     assert "showDirectoryPicker" in script
     assert "PERMISSION_REQUIRED" in script
     assert "OFFLINE" in script
+    assert 'setGlobal("degraded"' in script
+    assert 'setGlobal("action"' in script
+    assert 'setGlobal("incident"' in script
     html = APP.read_text(encoding="utf-8")
+    assert "body.degraded" in html
+    assert "body.action" in html
+    assert "body.incident" in html
     assert 'lang="fa" dir="rtl"' in html
     assert "بدون اتصال منبع" in html
     assert not re.search(r'<script[^>]+src=["\']https?://', html, re.I)
