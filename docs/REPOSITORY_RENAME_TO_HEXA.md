@@ -74,7 +74,7 @@ The first command is dry-run. The apply mode requires a clean working tree by de
 
 The rename operation does not require deleting source paths. The current repository contains extensive existing modules, generated inventories, active projects and open PRs. HEXA now reuses many of these capabilities. Pruning must be a separate, evidence-based change after the dependency graph and canonical subsystem ownership are complete. No existing source paths are deleted by this migration plan.
 
-## 7. Acceptance
+## 8. Acceptance
 
 | Check | Expected |
 |---|---|
