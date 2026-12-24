@@ -4,6 +4,8 @@
 **Source registries:** `orchestration/plugins.yml`, `orchestration/agents.yml`, `orchestration/processing-engines.yml`  
 **Purpose:** expose real registry maturity without presenting proposals as executable tools.
 
+The revision-bound automated capability, graph, traceability and offline-readiness results are recorded in [AUTOMATED_AUDIT_SNAPSHOT.md](AUTOMATED_AUDIT_SNAPSHOT.md). Treat that report as a historical evidence snapshot, not a current-head result.
+
 ## 1. Plugin registry
 
 Registry total: 16. Two entries are marked `available`; fourteen are `research_only`.
