@@ -94,3 +94,4 @@ def test_main_runtime_mounts_ewar_routes():
     paths = {getattr(route, "path", "") for route in runtime_app.routes}
     assert "/api/v1/ewar/capabilities" in paths
     assert "/api/v1/ewar/invoke" in paths
+    assert "/hexa" in paths
