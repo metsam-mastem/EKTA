@@ -4,18 +4,32 @@
 **Architecture:** Browser-first, multi-platform, local-first, deterministic-first  
 **Repository branch:** `feat/hexa-resource-aware-workbench-2026-12-24`
 
-HEXA is a multi-platform workbench for organizing projects, sources, tools, skills, workflows and execution nodes. The browser interface is the control surface; execution is delegated to explicitly registered runtimes and workers.
+HEXA is the browser-first product shell for EKTA's existing engineering and automation capabilities. It provides resource/mount health, project navigation, task intake, workflow visualization and evidence display. It is an integration facade, not a second runtime or registry.
+
+## Canonical subsystem ownership
+
+- **EKTA Runtime API:** local API host and static app delivery. HEXA is served at `/hexa/`.
+- **EEE / EWAR:** integration contracts and bounded capability facade.
+- **Plugin Orchestration:** plugin/tool identity, permission metadata and deterministic DAG planning.
+- **Agent Ecosystem:** canonical agent profiles and roles.
+- **SOURCE / RAKE:** external source catalog, acquisition policy, resumable downloads, hashes and safe extraction.
+- **EAIR / Offline Vault:** asset identity, content-addressed local storage and verified backup/restore.
+- **Knowledge Intelligence / UCM:** canonical knowledge, context and retrieval interfaces.
+- **Termux MCP Bridge:** Android filesystem connector with scoped roots and approval-controlled writes.
+- **WBR / UAPGE / JAF:** bounded artifact packaging, deterministic web/PWA scaffolding and Android project scaffolding.
+
+See [Reuse Integration Map](REUSE_INTEGRATION_MAP.md) for the audited ownership and maturity matrix.
 
 ## Core invariants
 
 1. **Optional resource availability:** a missing book, dataset, model, repository, removable drive or network share must not prevent application startup.
-2. **Visible degradation:** missing, stale, inaccessible, incompatible or integrity-failed resources remain visible until resolved or explicitly waived.
-3. **Capability isolation:** workflows declare required and optional resources. A missing optional resource disables only dependent steps; independent steps continue.
-4. **No silent substitution:** a fallback source/provider is selected only when policy and task requirements permit it; provenance records the substitution.
+2. **Visible degradation:** missing, stale, inaccessible, incompatible or integrity-failed mounts/resources remain visible until resolved or explicitly waived.
+3. **Capability isolation:** workflows declare required and optional dependencies. A missing optional dependency disables only affected steps; independent steps continue.
+4. **No silent substitution:** fallback locations/providers are selected only when task policy permits them; provenance records the substitution.
 5. **Deterministic-first execution:** scripts, functions and bounded workers perform deterministic operations. Models plan or interpret only when needed.
-6. **Canonical/derived separation:** manifests and source metadata are canonical; caches, indexes and embeddings are rebuildable.
+6. **Canonical/derived separation:** SOURCE/EAIR own source and asset identity; HEXA mount state is a location overlay; caches and indexes are rebuildable.
 7. **Platform-aware execution:** browser, desktop, Android/Termux, Linux and remote nodes expose declared capabilities; no platform is assumed to support every operation.
-8. **Permission-scoped access:** a resource manifest never grants filesystem, shell, network or device permissions by itself.
+8. **Permission-scoped access:** a mount manifest never grants filesystem, shell, network or device permissions by itself.
 
 ## Resource availability states
 
@@ -27,32 +41,22 @@ HEXA is a multi-platform workbench for organizing projects, sources, tools, skil
 | `PERMISSION_REQUIRED` | Runtime lacks user-granted access | Continue; provide explicit reconnect action |
 | `INTEGRITY_FAILED` | Hash, size or signature check failed | Quarantine resource; block dependent execution |
 | `INCOMPATIBLE` | Platform, format or version contract is not satisfied | Disable dependent capability |
-| `STALE` | Resource differs from the expected revision or freshness policy | Continue only where policy allows |
-| `NOT_CONFIGURED` | Optional resource has no configured location | Do not alert as a fault unless required by an enabled workflow |
+| `STALE` | Resource differs from expected revision/freshness policy | Continue only where policy allows |
+| `NOT_CONFIGURED` | Optional mount is not configured | Do not alert as a fault unless an enabled workflow requires it |
 | `CHECKING` | A bounded health check is running | Show progress without blocking the shell |
 
 ## Failure-isolation rule
 
-A resource is a dependency of a workflow step, not a dependency of the whole application. The workflow compiler computes the affected subgraph. It may run all steps whose required inputs are available and must mark blocked steps with the exact missing resource IDs.
+A mount or resource is a dependency of a workflow step, not a dependency of the whole application. The workflow planner computes the affected dependency subgraph. Independent nodes continue; blocked nodes expose exact missing IDs and remediation actions.
 
-## Repository reuse
+## Local mount overlay
 
-Before introducing a new implementation, reuse and adapt existing EKTA components where their contracts fit:
-- `SOURCE/scripts/resource_engine.py` and `resource_registry.py` for resource inventory/acquisition foundations.
-- `SOURCE/schemas/resource-manifest.schema.json` for acquisition manifest compatibility.
-- `manifests/local-source-intake.json` for prior source-intake decisions and licensing constraints.
-- `docs/UNIVERSAL_WORKBENCH/` for workspace/toolbox/orchestration contracts.
-- `docs/RUNTIME_MODES/` for offline/online/hybrid boundaries.
-- `projects/termux-mcp-bridge/` for the scoped Android/Termux bridge.
-- `docs/KNOWLEDGE_INTELLIGENCE/` and `docs/RAG/` for knowledge retrieval contracts.
-- Existing `.github/workflows/source-acquisition-*.yml` and resource validation workflows for controlled acquisition.
-
-This project must not create parallel registries or duplicate acquisition engines without an ADR demonstrating a missing capability.
+HEXA stores local mount roots and platform handles only. It does not duplicate SOURCE resource identity, acquisition metadata, license review, provenance or asset identity. The portable contract is [mount-manifest.schema.json](schemas/mount-manifest.schema.json). Runtime-specific handles and permissions remain in local storage and are not committed to Git.
 
 ## Initial interface
 
-The initial browser shell is in `apps/hexa-workbench/`. It demonstrates a resource-status control surface and local directory selection. It is not yet a production runtime or a complete cross-platform file manager.
+The initial browser shell is in `apps/hexa-workbench/`. It demonstrates a resource-status control surface and user-granted directory selection. It is hosted by the existing EKTA Runtime API at `/hexa/`; it is not yet a production runtime or complete cross-platform file manager.
 
 ## Acceptance gates
 
-See [architecture](ARCHITECTURE.md), [resource contract](RESOURCE_CONTRACT.md), [security model](SECURITY.md) and [implementation status](STATUS.md).
+See [architecture](ARCHITECTURE.md), [resource contract](RESOURCE_CONTRACT.md), [security model](SECURITY.md), [reuse integration map](REUSE_INTEGRATION_MAP.md) and [implementation status](STATUS.md).
