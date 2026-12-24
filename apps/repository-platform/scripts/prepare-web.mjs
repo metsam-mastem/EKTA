@@ -12,7 +12,7 @@ await mkdir(hexaOut, { recursive: true });
 await cp(new URL("../../hexa-workbench/index.html", import.meta.url), new URL("index.html", hexaOut));
 await writeFile(
   new URL("runtime-mode.json", hexaOut),
-  JSON.stringify({ mode: "standalone-pwa", resource_access: "browser-granted-only", runtime_api: false }) + "\\n",
+  JSON.stringify({ mode: "standalone-pwa", resource_access: "browser-granted-only", runtime_api: false }) + "\n",
   "utf8"
 );
 console.log("Prepared Repository Platform and HEXA web assets in www/");
