@@ -6,37 +6,59 @@
 
 | Work item | Status | Evidence |
 |---|---|---|
-| Live repository access and admin permission | PASS | GitHub repository search result |
-| Default branch and root inventory | PASS | GitHub API recursive tree: 4,232 paths, not truncated |
-| Open PR inventory | PASS | GitHub API: 76 open PRs |
-| Existing resource acquisition and registry foundations identified | PASS | `SOURCE/scripts/`, `SOURCE/schemas/`, `.github/workflows/source-acquisition-*.yml` |
-| Feature branch created | PASS | Branch exists on GitHub |
-| HEXA architecture, resource, security and status contracts | PASS | `projects/hexa-workbench/` |
-| Resource manifest schema authored | PASS | `projects/hexa-workbench/schemas/resource-manifest.schema.json` |
-| Browser resource-health prototype authored | PASS | `apps/hexa-workbench/index.html` |
-| Browser prototype syntax/runtime tests | NOT RUN | No browser test runner invoked |
-| Schema validation | NOT RUN | Schema authored; validator not invoked |
-| Native adapters | NOT RUN | Not yet implemented |
-| End-to-end removable-drive test | NOT RUN | Requires supported local runtime and physical volume |
-| Repository rename | BLOCKED | GitHub connector exposes no repository rename operation; no rename API call was available |
-| Bulk source downloads | NOT RUN | Requires source-by-source license, size, destination and checksum preflight |
-| Existing repository cleanup | BLOCKED | Full ownership/PR/branch/dependency mapping not completed; bulk deletion would be destructive |
+| Live repository access and admin permission | PASS | GitHub repository metadata reports admin/push permission |
+| Main-branch inventory | PASS | Recursive Git tree: 4,232 paths, not truncated |
+| Open PR inventory | PASS | GitHub API: 76 open PRs at audit time |
+| SOURCE / RAKE / registry reuse audit | PASS | Source files, schemas, registry projection and acquisition docs inspected |
+| Plugin / agent / engine registry audit | PASS | 16 plugins, 14 agent profiles, 21 processing-engine declarations |
+| HEXA branch created | PASS | Feature branch exists on GitHub |
+| HEXA architecture and mount/resource/security contracts | PASS | `projects/hexa-workbench/` |
+| Canonical subsystem reuse map | PASS | `REUSE_INTEGRATION_MAP.md` |
+| Mount overlay schema authored | PASS | `schemas/mount-manifest.schema.json`; separate from SOURCE acquisition manifest |
+| Browser resource-health prototype | PASS | `apps/hexa-workbench/index.html` |
+| Main API serves HEXA at `/hexa/` | IMPLEMENTED / CI PENDING | Static mount added in `runtime/ekta_runtime/api.py` |
+| EWAR router mounted in main API | IMPLEMENTED / CI PENDING | `create_ewar_router` included in `api.py` |
+| EWAR/HEXA route regression test | IMPLEMENTED / CI PENDING | Added to `tests/test_ewar.py` |
+| Previous branch CI at SHA `8778e29...` | PASS | EKTA validation and repository assessment both succeeded before latest integration changes |
+| Current-head CI | NOT RUN / PENDING | New commits must be validated on exact current SHA |
+| Browser syntax/runtime tests | NOT RUN | No browser automation executed |
+| Mount schema validation | NOT RUN | JSON Schema authored; validator not invoked |
+| Physical removable-drive test | NOT RUN | Requires local device and real volume |
+| Native desktop / Android SAF / Termux / Linux mount adapters | NOT RUN | Not yet integrated into HEXA |
+| General execution broker / worker scheduler | NOT RUN | Existing planner is deterministic plan-only |
+| Bulk acquisition | NOT RUN | Existing RAKE/Compute Atlas workflows require per-resource preflight and approved manifests |
+| Repository rename | BLOCKED | GitHub REST supports repository metadata update, but current connector exposes no PATCH/update-repository operation |
+| Existing repository cleanup | BLOCKED | Full dependency/ownership/backup reconciliation is incomplete; no existing paths were deleted |
 
-## Findings
+## Confirmed reuse findings
 
-- Existing repository has substantial parallel work and 76 open PRs. Bulk deletion would invalidate active branches and open changes.
-- Existing acquisition, resource registry, runtime mode, RAG, Universal Workbench and Termux bridge assets already exist. Replacing them with parallel implementations would increase maintenance risk.
-- Browser-only file access is permission-scoped and browser-dependent. Native adapters are required for arbitrary mounted paths and reliable removable-volume monitoring.
-- A repository rename is a GitHub repository metadata operation. The available GitHub connector has no rename action, and a GET-only fetch cannot perform it.
-- A feature branch is isolated from `main`; no existing paths were deleted or overwritten.
+- SOURCE catalog: 139 candidate records; all 139 currently report `METADATA_ONLY` offline state.
+- Unified resource projection: 199 records, 170 unique URLs, 8 duplicate groups and 187 unreviewed licenses.
+- Compute Atlas: 111 repository candidates in the All profile; per-run cap 20, default 10, total 2 GiB, per-repository 500 MiB, sequential transfer.
+- Plugin registry: 16 entries (2 available, 14 research-only).
+- Agent registry: 14 registered profiles.
+- Processing-engine catalog: 21 entries (13 partial, 8 proposed).
+- RAKE: resumable HTTP Range transfers, SHA-256 content-addressed storage, explicit license gate and safe ZIP/TAR extraction.
+- Offline Vault: local content-addressed storage and verified backup/restore foundation; no automatic license approval or cloud sync.
+- Termux MCP Bridge: scoped filesystem access and approval-ticket-controlled mutations; no arbitrary shell command.
+- EWAR: authenticated loopback-only read-only inspection API; general-purpose execution remains out of scope.
+- WBR: bounded UTF-8 text-file ZIP packaging; not a general build/package engine.
+- UAPGE: deterministic scaffold generation; production deployment is separate.
+- JAF: Android project scaffold/validation; APK build remains unimplemented.
+- Knowledge Intelligence: lexical/graph foundations and retrieval contracts exist; generalized RAG runtime and vector backend are not universally implemented.
 
-## Verification gates
+## Acquisition inventory reconciliation
 
-1. Validate JSON schemas and manifests.
-2. Run browser UI tests in Chromium and Firefox capability profiles.
-3. Verify startup with all optional resource roots absent.
-4. Verify one missing resource does not block unrelated workflow nodes.
-5. Disconnect/reconnect removable volume and verify state persistence/recovery.
-6. Inject permission denial, timeout, digest mismatch and malformed manifest.
-7. Verify acquisition resume, bounded concurrency and partial failure handling.
-8. Run security tests for traversal, symlink escape, archive extraction and untrusted MCP tools.
+RAKE documentation records 50 repository snapshots totaling approximately 3.138 GiB in temporary Actions staging. The resource projection separately records six design archives totaling 49,244,032 payload bytes in a durable Release. These are separate acquisition inventories and must not be conflated. The 50-repository snapshot set still needs durable-store and restore evidence.
+
+## Next verification gates
+
+1. Confirm current-head CI and inspect every failed step, if any.
+2. Validate mount manifest schema and browser JavaScript.
+3. Test startup with no mounts configured and with all optional mounts absent.
+4. Test denied permission, missing directory, disconnected volume and reconnection.
+5. Verify required dependencies block only affected workflow nodes.
+6. Implement desktop and Android SAF/Termux mount adapters.
+7. Connect SOURCE registry and RAKE planning/acquisition to the mount-aware workbench.
+8. Add local Offline Vault discovery, verification and restore status.
+9. Add a durable job ledger and bounded worker execution only after adapter/security contracts are accepted.
