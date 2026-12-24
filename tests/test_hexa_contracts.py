@@ -112,3 +112,32 @@ def test_inline_javascript_passes_node_syntax_check_when_node_is_available(tmp_p
     script_path = tmp_path / "hexa-workbench.js"
     script_path.write_text(script, encoding="utf-8")
     subprocess.run([node, "--check", str(script_path)], check=True, capture_output=True, text=True)
+
+
+def test_repository_platform_pwa_bundles_hexa_control_surface():
+    platform = ROOT / "apps" / "repository-platform"
+    prepare = (platform / "scripts" / "prepare-web.mjs").read_text(encoding="utf-8")
+    service_worker = (platform / "sw.js").read_text(encoding="utf-8")
+    home = (platform / "index.html").read_text(encoding="utf-8")
+    app = (platform / "app.js").read_text(encoding="utf-8")
+    hexa = APP.read_text(encoding="utf-8")
+
+    assert "../../hexa-workbench/index.html" in prepare
+    assert "runtime-mode.json" in prepare
+    assert "standalone-pwa" in prepare
+    assert "./hexa/index.html" in service_worker
+    assert "./hexa/runtime-mode.json" in service_worker
+    assert "startsWith(CACHE_PREFIX)" in service_worker
+    assert 'id="openHexa"' in home
+    assert 'openHexa' in app
+    assert 'id="runtimeNotice"' in hexa
+    assert "configureRuntimeMode" in hexa
+    assert 'data-runtime-only' in hexa
+
+
+def test_pwa_prepare_script_passes_node_syntax_check_when_node_is_available():
+    node = shutil.which("node")
+    if not node:
+        return
+    prepare = ROOT / "apps" / "repository-platform" / "scripts" / "prepare-web.mjs"
+    subprocess.run([node, "--check", str(prepare)], check=True, capture_output=True, text=True)
