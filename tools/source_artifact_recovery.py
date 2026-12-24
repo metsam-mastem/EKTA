@@ -376,21 +376,49 @@ def run(args: argparse.Namespace) -> dict:
     if len(ledger_by_name) != len(ledger["repositories"]):
         raise RecoveryError("ledger contains duplicate archive filenames")
 
-    seen = {}
-    artifact_results = []
-    for index, record in enumerate(artifacts, start=1):
+    seen = existing_archives(destination, ledger)
+    resumed_archives = len(seen)
+    groups = {}
+    for item in ledger["repositories"]:
+        groups.setdefault(item["artifact_name"], []).append(item)
+    artifact_names = {record["name"] for record in artifacts}
+    if set(groups) != artifact_names:
+        raise RecoveryError("artifact manifest and ledger batch names do not match")
+
+    required_artifacts = []
+    for record in artifacts:
+        batch_records = groups[record["name"]]
+        batch_names = {PurePosixPath(item["archive"]).name for item in batch_records}
+        if not batch_names.issubset(seen):
+            required_artifacts.append(record)
+    for record in required_artifacts:
         validate_artifact_metadata(args.repository, record, token)
+
+    artifact_results = []
+    required_ids = {int(record["artifact_id"]) for record in required_artifacts}
+    for index, record in enumerate(artifacts, start=1):
+        batch_records = groups[record["name"]]
+        if int(record["artifact_id"]) not in required_ids:
+            artifact_results.append({
+                "artifact_id": int(record["artifact_id"]),
+                "name": record["name"],
+                "source_archives": len(batch_records),
+                "downloaded": False,
+                "status": "ALREADY_RECOVERED",
+            })
+            print(f"[{index}/{len(artifacts)}] {record['name']}: already recovered; skipped", flush=True)
+            continue
         artifact_zip = staging / f"{int(record['artifact_id'])}.zip"
         result = download_artifact(args.repository, record, token, artifact_zip)
         promoted = extract_verified_archives(artifact_zip, ledger_by_name, destination, seen)
-        artifact_results.append({**result, "source_archives": len(promoted)})
+        artifact_results.append({**result, "source_archives": len(batch_records), "promoted_now": len(promoted), "downloaded": True, "status": "VERIFIED"})
         if args.keep_artifact_zips:
             archive_dir = destination / "metadata" / "original-artifact-zips"
             archive_dir.mkdir(parents=True, exist_ok=True)
             os.replace(artifact_zip, archive_dir / artifact_zip.name)
         else:
             artifact_zip.unlink(missing_ok=True)
-        print(f"[{index}/{len(artifacts)}] {record['name']}: {len(promoted)} source archives verified", flush=True)
+        print(f"[{index}/{len(artifacts)}] {record['name']}: {len(promoted)} new source archives verified", flush=True)
 
     expected_names = set(ledger_by_name)
     actual_names = set(seen)
@@ -413,7 +441,8 @@ def run(args: argparse.Namespace) -> dict:
         "recovered_repositories": len(seen),
         "source_archive_bytes": total_bytes,
         "source_archive_gib": round(total_bytes / (1024 ** 3), 3),
-        "artifact_download_bytes": expected_artifact_total,
+        "artifact_download_bytes": sum(int(item.get("bytes", 0)) for item in artifact_results),
+        "resumed_archives": resumed_archives,
         "artifacts": artifact_results,
         "repositories": sorted(seen.values(), key=lambda item: item["id"]),
         "execution_policy": {
