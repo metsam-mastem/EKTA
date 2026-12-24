@@ -65,12 +65,19 @@ def replace_reference(text: str, old_ref: str, new_ref: str) -> tuple[str, int]:
     return text.replace(old_ref, new_ref), count
 
 
-def scan(root: Path, old_ref: str, new_ref: str, exclude_paths: set[str] | None = None) -> list[dict]:
+def scan(
+    root: Path,
+    old_ref: str,
+    new_ref: str,
+    exclude_paths: set[str] | None = None,
+    exclude_prefixes: set[str] | None = None,
+) -> list[dict]:
     results = []
     excluded = exclude_paths or set()
+    prefixes = {prefix.rstrip("/") for prefix in (exclude_prefixes or set())}
     for path in tracked_paths(root):
         relative_path = path.relative_to(root).as_posix()
-        if relative_path in excluded:
+        if relative_path in excluded or any(relative_path == prefix or relative_path.startswith(prefix + "/") for prefix in prefixes):
             continue
         try:
             raw = path.read_bytes()
@@ -119,7 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--new-name", default="HEXA")
     parser.add_argument("--apply", action="store_true", help="Write changes; default is dry-run")
     parser.add_argument("--allow-dirty", action="store_true", help="Allow pre-existing working-tree changes")
-    parser.add_argument("--exclude", action="append", default=[], help="Tracked relative path to preserve unchanged; repeatable")
+    parser.add_argument("--exclude", action="append", default=[], help="Exact tracked relative path to preserve unchanged; repeatable")
+    parser.add_argument("--exclude-prefix", action="append", default=[], help="Tracked relative path prefix to preserve unchanged; repeatable")
     args = parser.parse_args(argv)
     try:
         root = repo_root(args.root)
@@ -130,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         new_ref = f"{args.new_owner}/{args.new_name}"
         if old_ref == new_ref:
             raise MigrationError("old and new repository identities are identical")
-        matches = scan(root, old_ref, new_ref, set(args.exclude))
+        matches = scan(root, old_ref, new_ref, set(args.exclude), set(args.exclude_prefix))
         report = {
             "repository_root": str(root),
             "old_reference": old_ref,
