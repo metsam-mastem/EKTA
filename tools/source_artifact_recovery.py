@@ -245,7 +245,7 @@ def load_ledger(zip_path: Path, expected_record: dict, metadata_dir: Path) -> di
             raise RecoveryError(f"invalid SHA-256 in ledger for {source_id}")
         if int(item.get("archive_bytes", -1)) < 0:
             raise RecoveryError(f"invalid archive size in ledger for {source_id}")
-    atomic_json(metadata_dir / "acquisition-ledger-2026-12-17.json", payload)
+    atomic_bytes(metadata_dir / "acquisition-ledger-2026-12-17.json", raw_ledger)
     return payload
 
 
