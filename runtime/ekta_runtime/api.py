@@ -44,6 +44,7 @@ ueil_repository = UEILRepository(DEFAULT_ROOT)
 JBR_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "jbr"
 REPOSITORY_PLATFORM_WEB_ROOT = DEFAULT_ROOT / "apps" / "repository-platform"
 RETRO_GAME_WEB_ROOT = DEFAULT_ROOT / "apps" / "ekta-world-retro"
+HEXA_WEB_ROOT = DEFAULT_ROOT / "apps" / "hexa-workbench"
 
 app = FastAPI(
     title="EKTA Knowledge Runtime",
@@ -56,6 +57,8 @@ if REPOSITORY_PLATFORM_WEB_ROOT.is_dir():
     app.mount("/platform", StaticFiles(directory=str(REPOSITORY_PLATFORM_WEB_ROOT), html=True), name="repository-platform")
 if RETRO_GAME_WEB_ROOT.is_dir():
     app.mount("/retro-game", StaticFiles(directory=str(RETRO_GAME_WEB_ROOT), html=True), name="ekta-world-retro-game")
+if HEXA_WEB_ROOT.is_dir():
+    app.mount("/hexa", StaticFiles(directory=str(HEXA_WEB_ROOT), html=True), name="hexa-workbench")
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
 app.include_router(content_operations_router)
