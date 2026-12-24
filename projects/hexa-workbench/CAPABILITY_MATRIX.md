@@ -78,7 +78,11 @@ Registry total: 21; 13 `PARTIAL`, 8 `PROPOSED`.
 | `EKTA-ENG-HARDWARE` | Hardware and Instrument Integration | PROPOSED |
 | `EKTA-ENG-EXPORT` | Artifact Export and Packaging | PROPOSED |
 
-## 4. HEXA activation rules
+## 4. Skill packages and prompt assets
+
+The capability-genome audit reports `skill_registry_status: NOT_REGISTERED`. A separate source-tree audit found 12 explicit `SKILL.md` files and three prompt-library assets. The repository's Agent Skills standard deliberately keeps skill ownership in existing subsystems and does not authorize a parallel canonical registry or autonomous runtime. HEXA therefore exposes a derived, read-only [Skill Source Index](SKILL_SOURCE_INDEX.md), not a new execution authority.
+
+## 5. HEXA activation rules
 
 1. Read the canonical registry; do not copy it into a second editable registry.
 2. Show registry status and implementation maturity separately.
@@ -88,7 +92,7 @@ Registry total: 21; 13 `PARTIAL`, 8 `PROPOSED`.
 6. Model-generated plans are untrusted until schema, dependency, policy and resource checks pass.
 7. Workers execute only through an explicit, bounded adapter and return revision-bound evidence.
 
-## 5. Current practical interpretation
+## 6. Current practical interpretation
 
 - **Usable registry foundations:** Knowledge Core and HES Workflow Planner are marked available; existing read-only EWAR/UEIL surfaces expose capability discovery.
 - **Partially implemented engines:** ingestion, normalization, extraction, indexing, graph projection, evidence retrieval, math, geometry, documents, validation, provenance, workflow planning and analytics need per-operation acceptance tests.
