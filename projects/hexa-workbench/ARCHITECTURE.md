@@ -4,133 +4,137 @@
 
 ```mermaid
 flowchart TB
-  UI[HTML / PWA Workbench]
-  API[Local Control API]
-  REG[Resource Registry]
+  UI[HEXA HTML / PWA]
+  API[EKTA Runtime API]
+  MOUNT[Local Mount Overlay]
   HEALTH[Resource Health Monitor]
-  CONTEXT[Context Compiler]
-  POLICY[Capability and Permission Policy]
-  DAG[Workflow DAG Compiler]
-  BROKER[Execution Broker]
+  CONTEXT[UCM / Knowledge Intelligence]
+  PLANNER[Plugin Orchestration DAG Planner]
+  POLICY[Existing Capability / Approval Policy]
+  EWAR[EWAR Read-only Facade]
+  SOURCE[SOURCE / RAKE]
+  VAULT[Offline Vault / EAIR]
   ADAPTERS[Browser / Desktop / Android / Linux / Remote Adapters]
-  WORKERS[Deterministic Workers]
+  WORKERS[WBR / UAPGE / JAF / Domain Engines]
   MODELS[Optional Model Gateway]
-  VAULT[Source Vault]
-  INDEX[Rebuildable FTS / Vector / Graph Indexes]
-  EVIDENCE[Evidence and Audit Store]
+  EVIDENCE[Canonical Evidence / Audit]
   UI --> API
-  API --> REG
-  REG --> HEALTH
-  API --> CONTEXT
-  CONTEXT --> DAG
-  DAG --> POLICY
-  POLICY --> BROKER
-  BROKER --> ADAPTERS
+  API --> MOUNT
+  API --> EWAR
+  MOUNT --> HEALTH
+  HEALTH --> PLANNER
+  CONTEXT --> PLANNER
+  PLANNER --> POLICY
+  POLICY --> ADAPTERS
   ADAPTERS --> WORKERS
-  BROKER -. on-demand only .-> MODELS
-  REG --> VAULT
-  VAULT --> INDEX
   WORKERS --> EVIDENCE
+  SOURCE --> VAULT
+  VAULT --> CONTEXT
+  PLANNER -. on-demand planning only .-> MODELS
   HEALTH --> EVIDENCE
 ```
 
-## 2. Startup sequence — non-blocking
+HEXA is the experience and integration surface. It does not own parallel registries, RAG, model gateway, acquisition engine, workflow planner, artifact store or execution broker.
 
-1. Load application shell and local configuration.
-2. Load resource manifest and last known health snapshot.
-3. Render the interface immediately.
-4. Start bounded asynchronous checks for configured resource roots.
-5. Update resource health states and the global degradation indicator.
-6. Enable capabilities whose prerequisites are available.
-7. Keep unrelated capabilities operational when a resource check fails.
+## 2. Canonical service ownership
 
-A timeout, disconnected disk, denied permission or malformed optional manifest must not crash the shell. Invalid manifest records are isolated and reported; valid records remain usable.
+| Responsibility | Canonical owner | HEXA role |
+|---|---|---|
+| Browser UI and local API | EKTA Runtime API | Serve HEXA at `/hexa/` |
+| Capability discovery | EWAR / UEIL | Read-only projection |
+| Plugin/agent identity | Plugin Orchestration / Agent Ecosystem | Display canonical IDs and maturity |
+| Workflow planning | Plugin Orchestration | Submit task graph and show deterministic plan |
+| Source acquisition | SOURCE / RAKE | Trigger reviewed acquisition workflow |
+| Asset identity and verified storage | EAIR / Offline Vault | Browse references and availability |
+| Context retrieval | UCM / Knowledge Intelligence | Request bounded, provenance-linked context |
+| Android file access | Termux MCP Bridge | Use scoped filesystem adapter |
+| Artifact/build operations | WBR / UAPGE / JAF / domain engines | Dispatch to canonical owner adapters |
 
-## 3. Resource model
+## 3. Startup sequence — non-blocking
 
-A resource has a stable ID independent of its path. Locations are adapters, not identities. One resource may have several locations (internal disk, removable disk, network share, remote URI). The resolver applies explicit priority and trust policy. A path change does not create a new logical resource.
+1. Load the HTML shell and local configuration immediately.
+2. Load the last known mount-health snapshot.
+3. Render the UI without waiting for any external drive, file, model, repository or provider.
+4. Start bounded asynchronous checks for configured mount roots.
+5. Update global degradation status and per-mount state.
+6. Resolve task dependencies and expose available capabilities.
+7. Continue independent work when a mount or source is unavailable.
 
-Resource classes:
-- `FILE`, `DIRECTORY`, `REPOSITORY`, `ARCHIVE`, `DATASET`, `MODEL`, `PACKAGE`, `SERVICE`, `DEVICE`, `NETWORK_SHARE`.
+A timeout, disconnected disk, denied permission or malformed optional mount record must not crash the shell. Invalid records are isolated and reported; valid records remain usable.
 
-Location adapters:
-- browser-granted directory/file handle;
-- desktop filesystem path;
-- Android Storage Access Framework / scoped Termux path;
-- Linux mount path;
-- Git remote + pinned revision;
-- HTTP(S) source with declared fetch policy;
-- explicitly configured network share.
+## 4. Mount and resource model
 
-The browser cannot freely inspect arbitrary disk paths. It requires user-granted handles and browser support. Desktop/Android/Linux adapters provide native access only after installation and permission grant. Never imply that a static HTML file can bypass these platform boundaries.
+HEXA's portable manifest describes mount roots, not source content. SOURCE and EAIR remain authoritative for external source and asset identity. A mount has a stable `mount_id` independent of a platform-specific path. Platform handles and grants remain local runtime state.
 
-## 4. Dependency semantics
+Adapters:
+- browser-granted directory handle;
+- desktop filesystem;
+- Android Storage Access Framework;
+- explicitly allowlisted Termux path;
+- Linux mount;
+- network share;
+- pinned Git worktree.
 
-Each workflow step declares:
-- `required_resources[]`: missing items block this step only;
-- `optional_resources[]`: step can run without them, with reduced context/capability;
+The browser cannot freely inspect arbitrary disk paths. It requires user-granted handles and browser support. Desktop/Android/Linux adapters provide native access only after installation and permission grant. Static HTML cannot bypass these platform boundaries.
+
+## 5. Dependency semantics
+
+Each workflow task declares:
+- `required_resources[]`: unavailable dependencies block this task only;
+- `optional_resources[]`: continue with reduced context/capability;
 - `fallback_policy`: `NONE`, `APPROVED_LOCATION`, or `APPROVED_PROVIDER`;
 - `minimum_integrity`: hash/signature/revision requirements;
 - `degradation_policy`: whether reduced-quality execution is permitted.
 
-The DAG compiler computes a dependency closure. A missing resource must not block unrelated nodes. A blocked node emits a structured reason and remediation action. The overall workflow may finish as `PARTIAL` if independent nodes completed.
+The existing Plugin Orchestration planner validates task dependencies and produces deterministic parallel waves. It does not itself execute code. A general execution broker remains a separate implementation gap; HEXA must not claim scheduler functionality until the broker is implemented and tested.
 
-## 5. Health monitoring and UI semantics
+## 6. Health monitoring and UI semantics
 
-Global state is derived from resource and workflow impact:
+Global state is derived from mount health and active task impact:
 - **Normal:** no active required-resource faults.
-- **Degraded:** one or more configured resources are missing/offline/stale, but no current critical workflow is blocked.
-- **Action required:** an enabled workflow has a missing required dependency or permission.
-- **Integrity incident:** hash/signature mismatch; affected resource is quarantined.
+- **Degraded:** one or more configured optional mounts are missing/offline/stale, but no current critical task is blocked.
+- **Action required:** an enabled task has an unavailable required dependency or missing permission.
+- **Integrity incident:** hash/signature mismatch; affected content is quarantined.
 
-The interface must use more than color: persistent banner, text label, icon, affected-resource count, timestamp, and direct remediation action. Use color tokens consistently:
+The interface must use more than color: persistent banner, text label, icon, affected-resource count, timestamp and direct remediation action. Use consistent tokens:
 - normal: neutral/green;
 - degraded: amber;
 - action required: orange;
 - integrity incident: red.
 
-Persist unresolved alerts across restarts. Do not auto-dismiss them when a notification is acknowledged; clear only after a successful recheck or an explicit documented waiver.
+Persist unresolved alerts across restarts. Do not clear an alert merely because it was acknowledged; clear only after a successful recheck or documented waiver.
 
-## 6. Storage and indexing
+## 7. Storage and indexing
 
-- Canonical metadata: versioned JSON/YAML manifests in Git or user-selected config storage.
-- Source bytes: user-selected directories, removable volumes, repositories or approved remote stores.
-- Runtime state: SQLite on native runtimes; IndexedDB for browser-only mode.
-- Full-text search: SQLite FTS5 or browser-local index initially.
-- Vector/graph indexes: optional projections, rebuilt from source records.
-- Evidence: append-only event records with timestamp, resource ID, location ID, check result, digest and runtime identity.
+- Canonical external metadata: SOURCE manifests and EAIR asset records.
+- Mount overlay: versioned mount manifest plus local handle/permission state.
+- Source bytes: user-selected directories, removable volumes, Git worktrees or approved artifact stores.
+- Runtime state: existing SQLite/file-backed services; IndexedDB for browser-only mount handles.
+- Full-text retrieval: reuse existing lexical search and evaluate SQLite FTS5 as the minimal local index.
+- Vector/graph indexes: optional derived projections; reuse canonical graph and existing retrieval adapters.
+- Evidence: existing EKTA evidence/provenance records, not a new independent authority.
 
 No index is the sole copy of source material. Removing an index must not delete original files.
 
-## 7. Runtime topology
+## 8. Acquisition orchestration
 
-- Browser/PWA: user interface, manifest editor, local browser storage, user-granted file handles and lightweight checks.
-- Desktop runtime: filesystem, Git, process execution, local engines and bounded worker pools.
-- Android runtime: browser shell plus optional Termux bridge; no root assumption.
-- Linux runtime: filesystem, process, containers and local engines within declared policy.
-- Remote nodes: opt-in workers with authenticated transport, task lease, resource limits and evidence return.
+Acquisition is separate from mount discovery:
+1. Resolve exact source ID and immutable revision from SOURCE.
+2. Inspect code/model/data/documentation licenses separately.
+3. Estimate bytes, storage, platform compatibility and dependency closure.
+4. Run network, disk-space and destination-permission preflight.
+5. Use RAKE or the existing specialized source/model adapter.
+6. Download to staging with bounded concurrency, resume and rate limits.
+7. Verify SHA-256 and signatures where published.
+8. Extract safely and preserve LICENSE/NOTICE/copyright records.
+9. Promote to Offline Vault or a verified external store.
+10. Update derived indexes and resource availability.
 
-A platform adapter must advertise capabilities. Unsupported operations return `UNSUPPORTED`, not a generic failure.
-
-## 8. Download and acquisition orchestration
-
-Acquisition is a separate workflow from resource discovery:
-1. Resolve exact source and immutable revision.
-2. Inspect license and redistribution terms.
-3. Estimate bytes, storage, platform compatibility and required dependencies.
-4. Run preflight (network, disk space, destination permissions).
-5. Download to a staging directory with resumable chunks where supported.
-6. Verify size and SHA-256; verify signatures where published.
-7. Extract with path traversal, symlink and decompression-bomb protections.
-8. Write provenance and acquisition evidence.
-9. Atomically promote into the configured vault.
-10. Update derived indexes.
-
-Bulk acquisition runs in bounded batches with concurrency, rate limits, retries, checkpoints and pause/resume. A failed item does not cancel unrelated items. Existing EKTA acquisition workflows and RAKE registry should be reused where applicable.
+Bulk acquisition uses the existing Compute Atlas profiles and per-run limits. A failed item does not cancel unrelated items. Raw archives, models and datasets do not belong in ordinary Git history.
 
 ## 9. Security boundaries
 
-MCP is a connector protocol, not a sandbox. Every tool invocation is separately checked for actor, capability, target, path scope, network scope, quota and approval. See [SECURITY.md](SECURITY.md).
+MCP is a connector protocol, not a sandbox. Every tool invocation is separately checked for actor, capability, target, path scope, network scope, quota and approval. The Termux bridge uses dedicated allowlists and approval tickets for mutations. See [SECURITY.md](SECURITY.md).
 
 ## 10. Explicit non-goals
 
