@@ -1,0 +1,39 @@
+{
+  "event_id": "51493876084-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-24T06:12:41+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51493876084-1",
+    "workflow_run_id": "51493876084",
+    "ref": "refs/heads/feat/hexa-resource-aware-workbench-2026-12-24",
+    "commit_sha": "2d0e8584ea2a964614a4048b5c8dd12c17e6028d",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(repo): prepare EKTA to HEXA identity migration",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51493876084"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

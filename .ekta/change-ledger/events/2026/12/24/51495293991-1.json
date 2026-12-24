@@ -1,0 +1,39 @@
+{
+  "event_id": "51495293991-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-24T06:22:21+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51495293991-1",
+    "workflow_run_id": "51495293991",
+    "ref": "refs/heads/feat/hexa-resource-aware-workbench-2026-12-24",
+    "commit_sha": "a906981b0f5f7cf8f2b0d6e1d56945708bfb30a1",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(hexa): link module disposition audit",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51495293991"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}

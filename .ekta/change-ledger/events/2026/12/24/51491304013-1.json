@@ -1,0 +1,39 @@
+{
+  "event_id": "51491304013-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-24T05:55:33+03:30",
+  "repository": "metsam-mastem/EKTA",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51491304013-1",
+    "workflow_run_id": "51491304013",
+    "ref": "refs/heads/feat/hexa-resource-aware-workbench-2026-12-24",
+    "commit_sha": "497e1acb2c5030370330192eda4a59526665229e",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "feat(hexa): add browser resource health workbench prototype",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51491304013"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
