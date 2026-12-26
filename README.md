@@ -29,6 +29,10 @@ EKTA یک اطلس مهندسی رابطه‌مند، چندلایه و مبتن
 
 برای فهرست مادر اطلس‌های EKTA، روابط میان آن‌ها، اطلس‌های پیشنهادی و مرورگر محلی، به [Atlas of Atlases](docs/ATLAS_OF_ATLASES/README.md)، [رجیستری اطلس‌ها](registry/atlases.json) و [Atlas Explorer](apps/atlas-explorer/index.html) مراجعه کنید. این لایه نقش فهرست و فدره‌سازی دارد و محتوای تخصصی را تکثیر نمی‌کند.
 
+## Apparel & Print Industrial Group
+
+برای اطلس مهندسی مستقل پوشاک و چاپ و معماری گروه صنعتی یکپارچه، به [Apparel Manufacturing Atlas](docs/APPAREL_MANUFACTURING_ATLAS/README.md)، [Printing Manufacturing Atlas](docs/PRINTING_MANUFACTURING_ATLAS/README.md)، [معماری گروه صنعتی](docs/APPAREL_PRINT_INDUSTRIAL_GROUP/README.md) و [رجیستری اولیه خانواده محصولات](data/apparel-print/product-family-catalog.json) مراجعه کنید. دو اطلس مالکیت دانشی و عملیاتی مستقل دارند و از طریق شناسه سفارش، روابط نوع‌دار و قراردادهای مشترک به هم متصل‌اند؛ این بسته ادعای وجود کارخانه یا اعتبارسنجی فیزیکی ندارد.
+
 ## Software Intelligence Atlas (ESIA)
 
 برای کشف، طبقه‌بندی، ارزیابی، مقایسه و ترکیب نرم‌افزارهای موجود و طراحی محصولات نرم‌افزاری پیشنهادی، به [Software Intelligence Atlas](docs/SOFTWARE_INTELLIGENCE_ATLAS/README.md)، [کاتالوگ نرم‌افزارها](data/software-catalog.json)، [قرارداد رکورد](schemas/software-record.schema.json) و [پروتکل کشف و شواهد](docs/SOFTWARE_INTELLIGENCE_ATLAS/DISCOVERY_PROTOCOL.md) مراجعه کنید. کاتالوگ اولیه، فهرست گزینش‌شده است و به معنی نصب، آزمون یا تأیید همه قابلیت‌ها نیست.

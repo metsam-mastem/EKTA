@@ -165,6 +165,59 @@
         "docs/POETIC_ENGINEERING/README.md",
         "docs/SEMANTIC_INTEGRATION/README.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "The apparel atlas reuses EKTA's canonical taxonomy, evidence, identifiers and governance.",
+      "evidence": [
+        "docs/APPAREL_MANUFACTURING_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "The printing atlas reuses EKTA's canonical taxonomy, evidence, identifiers and governance.",
+      "evidence": [
+        "docs/PRINTING_MANUFACTURING_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000014",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "Apparel products consume textile decoration and print services through explicit work orders and shared order/artwork identities.",
+      "evidence": [
+        "docs/APPAREL_PRINT_INDUSTRIAL_GROUP/README.md",
+        "docs/APPAREL_MANUFACTURING_ATLAS/PROCESS_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "EKTA-ATL-000013",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "Print jobs can be routed into garment programmes while print process ownership and apparel construction ownership remain distinct.",
+      "evidence": [
+        "docs/APPAREL_PRINT_INDUSTRIAL_GROUP/README.md",
+        "docs/PRINTING_MANUFACTURING_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "EKTA-ATL-000006",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "Printing and graphics engineering cross-references PAPERFORGE for paper, pulp and packaging substrate science rather than duplicating it.",
+      "evidence": [
+        "docs/PRINTING_MANUFACTURING_ATLAS/README.md",
+        "docs/APPAREL_PRINT_INDUSTRIAL_GROUP/SOURCES.md"
+      ]
     }
   ]
 }
