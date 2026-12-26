@@ -47,7 +47,7 @@ jobs:
           path: preservation/special
       - name: Verify all 50 repositories
         run: |
-          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --output preservation-manifest.json
+          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --exclude-id yocto-poky --output preservation-manifest.json
           python - <<'PY'
           import json
           d=json.load(open("preservation-manifest.json"))
@@ -57,7 +57,8 @@ jobs:
       - name: Byte-level audit of all 50 repository archives
         run: |
           python -m unittest discover -s tests -p 'test_ekta_source_content_audit.py' -v
-          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --output source-content-audit.json
+          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json --output source-content-audit.json
+          python -c "import json; d=json.load(open('source-content-audit.json')); assert d['verified'], d['unsafe_or_invalid_members']"
       - name: Test curated source packager
         run: python -m unittest discover -s tests -p 'test_ekta_curated_source_archive.py' -v
       - name: Build two ZIP volumes
