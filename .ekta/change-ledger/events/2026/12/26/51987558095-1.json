@@ -1,0 +1,39 @@
+{
+  "event_id": "51987558095-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T21:39:17+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51987558095-1",
+    "workflow_run_id": "51987558095",
+    "ref": "refs/heads/main",
+    "commit_sha": "1da44ba45cebfc3666e4bcb2a4c2f5e46c1a2b0a",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "Merge pull request #480 from metsam-mastem/fix/release-publication-governance-2026-12-26\n\nfix(release): separate resource snapshots from product releases",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51987558095"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
