@@ -1,0 +1,2743 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from": [
+    "registry/atlases.json",
+    "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ATLAS_UNIVERSE_MAP.md",
+    "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md",
+    "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+  ],
+  "nodes": [
+    {
+      "id": "EKTA-ATL-000001",
+      "type": "atlas",
+      "name": "EKTA Engineering Knowledge Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "taxonomy/MASTER_TAXONOMY.md"
+    },
+    {
+      "id": "EKTA-ATL-000002",
+      "type": "atlas",
+      "name": "Universal Knowledge Atlas",
+      "status": "PROPOSED",
+      "canonical_path": "docs/UNIVERSAL_KNOWLEDGE_ATLAS"
+    },
+    {
+      "id": "EKTA-ATL-000003",
+      "type": "atlas",
+      "name": "Computational Engineering & Spatial Sciences Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/COMPUTATIONAL_ENGINEERING_ATLAS"
+    },
+    {
+      "id": "EKTA-ATL-000004",
+      "type": "atlas",
+      "name": "Electronics Identification & Intelligence",
+      "status": "DOCUMENTED",
+      "canonical_path": "encyclopedia/electronics/eid"
+    },
+    {
+      "id": "EKTA-ATL-000005",
+      "type": "atlas",
+      "name": "Hardware & Embedded Systems Engineering",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/HARDWARE_ENGINEERING"
+    },
+    {
+      "id": "EKTA-ATL-000006",
+      "type": "atlas",
+      "name": "PAPERFORGE Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/PAPERFORGE_ATLAS"
+    },
+    {
+      "id": "EKTA-ATL-000007",
+      "type": "atlas",
+      "name": "EKTA Studio",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/EKTA_STUDIO"
+    },
+    {
+      "id": "EKTA-ATL-000008",
+      "type": "atlas",
+      "name": "JARYAN Android Forge",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/ANDROID_FORGE"
+    },
+    {
+      "id": "EKTA-ATL-000009",
+      "type": "atlas",
+      "name": "EKTA Software Intelligence Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/SOFTWARE_INTELLIGENCE_ATLAS"
+    },
+    {
+      "id": "EKTA-ATL-000010",
+      "type": "atlas",
+      "name": "Customer, User & Commerce Operations Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/CONTENT_OPERATIONS"
+    },
+    {
+      "id": "EKTA-ATL-000011",
+      "type": "atlas",
+      "name": "Applied Systems Engineering Atlas",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS"
+    },
+    {
+      "id": "EKTA-ATL-000012",
+      "type": "atlas",
+      "name": "EKTA Poetic Engineering & Cross-Domain Meaning Engine",
+      "status": "DOCUMENTED",
+      "canonical_path": "docs/POETIC_ENGINEERING"
+    },
+    {
+      "id": "EKTA-ATL-000013",
+      "type": "atlas",
+      "name": "Radar Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000013.md"
+    },
+    {
+      "id": "EKTA-ATL-000014",
+      "type": "atlas",
+      "name": "Typography & Font Technology Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000014.md"
+    },
+    {
+      "id": "EKTA-ATL-000015",
+      "type": "atlas",
+      "name": "Lighting & Photonics Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000015.md"
+    },
+    {
+      "id": "EKTA-ATL-000016",
+      "type": "atlas",
+      "name": "Papier-Mâché & Recycled Materials Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000016.md"
+    },
+    {
+      "id": "EKTA-ATL-000017",
+      "type": "atlas",
+      "name": "Canonical Memory & Knowledge Ingestion Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000017.md"
+    },
+    {
+      "id": "EKTA-ATL-000018",
+      "type": "atlas",
+      "name": "Creative Media Production Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000018.md"
+    },
+    {
+      "id": "EKTA-ATL-000019",
+      "type": "atlas",
+      "name": "Identity, Encoding & Security Media Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000019.md"
+    },
+    {
+      "id": "EKTA-ATL-000020",
+      "type": "atlas",
+      "name": "Character & Digital Identity Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000020.md"
+    },
+    {
+      "id": "EKTA-ATL-000021",
+      "type": "atlas",
+      "name": "Universal Materials & Workshop Atlas",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000021.md"
+    },
+    {
+      "id": "UKA-01",
+      "name": "Mathematics & formal sciences",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-02",
+      "name": "Physical sciences",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-03",
+      "name": "Life & health sciences",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-04",
+      "name": "Humanities & social sciences",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-05",
+      "name": "Language & communication",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-06",
+      "name": "Arts, design & media",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-07",
+      "name": "Computing & digital systems",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-08",
+      "name": "Engineering & built environment",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-09",
+      "name": "Materials, manufacturing & energy",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-10",
+      "name": "Business, economics & organizations",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-11",
+      "name": "Identity, security & trust",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-12",
+      "name": "Education & human development",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-13",
+      "name": "Agriculture, food & environment",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-14",
+      "name": "Mobility, aerospace & transportation",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-15",
+      "name": "Governance, law & standards",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-16",
+      "name": "Physical making & workshop practice",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-17",
+      "name": "Knowledge, memory & information",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-18",
+      "name": "Sensing, signals & measurement",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-19",
+      "name": "Research, design & innovation methods",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "UKA-20",
+      "name": "Cross-domain & emerging systems",
+      "type": "universe",
+      "status": "SCAFFOLDED"
+    },
+    {
+      "id": "ENC-001",
+      "name": "Mathematics & Logic",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-002",
+      "name": "Physics & Astronomy",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-003",
+      "name": "Chemistry & Chemical Engineering",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-004",
+      "name": "Biology & Life Systems",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-005",
+      "name": "Health & Medicine",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-006",
+      "name": "Earth, Climate & Environment",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-007",
+      "name": "Computing & Software",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-008",
+      "name": "Artificial Intelligence",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-009",
+      "name": "Electronics & Electrical Engineering",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-010",
+      "name": "Mechanical & Industrial Engineering",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-011",
+      "name": "Materials & Nanotechnology",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-012",
+      "name": "Civil, Architecture & Infrastructure",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-013",
+      "name": "Aerospace & Transportation",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-014",
+      "name": "Energy & Power Systems",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-015",
+      "name": "Communication & Information",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-016",
+      "name": "Humanities, History & Philosophy",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-017",
+      "name": "Society, Law & Politics",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-018",
+      "name": "Economics, Finance & Business",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-019",
+      "name": "Language, Literature & Arts",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-020",
+      "name": "Design, Media & Production",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-021",
+      "name": "Education & Learning",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-022",
+      "name": "Agriculture & Food Systems",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-023",
+      "name": "Sports & Human Performance",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-024",
+      "name": "Security, Identity & Privacy",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-025",
+      "name": "Research & Engineering Methods",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "ENC-026",
+      "name": "Workshop, Repair & Circular Making",
+      "type": "encyclopedia",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/ENCYCLOPEDIA_DOMAINS.md"
+    },
+    {
+      "id": "SYS-001",
+      "name": "Ontology & Taxonomy",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-002",
+      "name": "Knowledge Graph & Vector Index",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-003",
+      "name": "Source & Evidence Registry",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-004",
+      "name": "Knowledge Ingestion Pipeline",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-005",
+      "name": "Search & Discovery",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-006",
+      "name": "Standards & Compliance Registry",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-007",
+      "name": "Data & Schema Governance",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-008",
+      "name": "Lifecycle & Maturity Management",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-009",
+      "name": "Research & Experimentation",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-010",
+      "name": "Local Runtime & Offline Delivery",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-011",
+      "name": "Agent & Workflow Orchestration",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-012",
+      "name": "Quality, Security & Assurance",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-013",
+      "name": "Learning & Competency",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-014",
+      "name": "Resource & Software Catalog",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-015",
+      "name": "Multilingual & Accessibility",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    },
+    {
+      "id": "SYS-016",
+      "name": "Asset & Artifact Management",
+      "type": "system",
+      "status": "SCAFFOLDED",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/SHARED_SYSTEMS.md"
+    }
+  ],
+  "edges": [
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-02",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-03",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-04",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-05",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-08",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-10",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-11",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-12",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-13",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-14",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-15",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-16",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-18",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "UKA-20",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "UKA-02",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "UKA-18",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "UKA-14",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "UKA-02",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "UKA-02",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "UKA-18",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "UKA-05",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "UKA-02",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "UKA-14",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "UKA-16",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "UKA-01",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "UKA-19",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "UKA-11",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "UKA-18",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "UKA-05",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "UKA-06",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "UKA-17",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "UKA-07",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "UKA-09",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "UKA-14",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "UKA-16",
+      "type": "covers_universe"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000001",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000002",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000003",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000004",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000005",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000006",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000007",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000008",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000009",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000010",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000011",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000012",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000014",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000015",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000016",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000017",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000018",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000019",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000020",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-001",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-002",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-003",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-004",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-005",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-006",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-007",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-008",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-009",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-010",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-011",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-012",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-013",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-014",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-015",
+      "type": "uses_shared_system"
+    },
+    {
+      "from": "EKTA-ATL-000021",
+      "to": "SYS-016",
+      "type": "uses_shared_system"
+    }
+  ],
+  "notes": [
+    "Edges to shared systems reflect the shared-systems register statement that these capabilities are cross-cutting and consumed by all atlases.",
+    "No atlas-to-encyclopedia edge is asserted until its mapping is explicitly reviewed."
+  ]
+}

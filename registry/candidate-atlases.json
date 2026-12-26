@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "notice": "These are requested or discussed domains, not verified implementations. Promote an entry only after repository paths, artifacts and evidence are inspected.",
   "candidates": [
     {
@@ -9,7 +9,7 @@
         "RADAR-ATLAS",
         "Radar Engineering Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Radar theory, RF and antenna systems, waveform and signal processing, detection, tracking, imaging, sensing, simulation, test and hardware/software workbench.",
       "evidence_context": "Recent user requests: radar atlas, mobile radar, wall radar and radar engineering workbench.",
       "suggested_uka_fields": [
@@ -18,7 +18,9 @@
         "UKA-07",
         "UKA-18",
         "UKA-19"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000013",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000013.md"
     },
     {
       "candidate_id": "CAND-002",
@@ -27,7 +29,7 @@
         "Font Atlas",
         "Vazir Next"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Type design, glyph engineering, font formats, shaping, rendering, variable fonts, scripts, typography systems, QA and tooling.",
       "evidence_context": "Recent user requests for a comprehensive font atlas and Vazir Next development.",
       "suggested_uka_fields": [
@@ -35,7 +37,9 @@
         "UKA-06",
         "UKA-07",
         "UKA-17"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000014",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000014.md"
     },
     {
       "candidate_id": "CAND-003",
@@ -44,7 +48,7 @@
         "LED Atlas",
         "Light Engineering Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Light sources, LED and emerging emitters, optics, photometry, color, shadow, drivers, controls, thermal design and fabrication.",
       "evidence_context": "Recent request for an engineering atlas of light sources, lighting, shadow, LED and advanced technologies.",
       "suggested_uka_fields": [
@@ -52,7 +56,9 @@
         "UKA-06",
         "UKA-07",
         "UKA-09"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000015",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000015.md"
     },
     {
       "candidate_id": "CAND-004",
@@ -60,7 +66,7 @@
       "aliases": [
         "Papier Mache Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Fibers, pulp, binders, pigments, composites, molds, forming, drying, coatings, mechanical properties, repair and recycled workshop methods.",
       "evidence_context": "Recent user request for a papier-mâché atlas and ongoing recycled workshop projects.",
       "suggested_uka_fields": [
@@ -69,7 +75,9 @@
         "UKA-09",
         "UKA-14",
         "UKA-16"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000016",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000016.md"
     },
     {
       "candidate_id": "CAND-005",
@@ -77,7 +85,7 @@
       "aliases": [
         "Memory-to-Knowledge Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Capture, parsing, normalization, canonicalization, deduplication, provenance, indexing, retention, privacy and safe deletion workflows.",
       "evidence_context": "Prior user requests on real-time memory/cache conversion and canonical memory.",
       "suggested_uka_fields": [
@@ -85,7 +93,9 @@
         "UKA-07",
         "UKA-17",
         "UKA-19"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000017",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000017.md"
     },
     {
       "candidate_id": "CAND-006",
@@ -93,7 +103,7 @@
       "aliases": [
         "Film Animation Motion VFX Audio AI Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Film, animation, motion graphics, VFX, audio, production pipelines, open-source tools, offline models and media asset management.",
       "evidence_context": "Recent user request for a complete creative media atlas and implementation package.",
       "suggested_uka_fields": [
@@ -101,7 +111,9 @@
         "UKA-07",
         "UKA-17",
         "UKA-19"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000018",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000018.md"
     },
     {
       "candidate_id": "CAND-007",
@@ -110,7 +122,7 @@
         "Card Atlas",
         "QR NFC Hologram Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Identity artifacts, QR and barcodes, NFC, USB and optical media, holography, cryptography, steganography, verification and lifecycle security.",
       "evidence_context": "Prior user requests for advanced identity cards, secure identifiers and encoding/cryptography atlas.",
       "suggested_uka_fields": [
@@ -118,7 +130,9 @@
         "UKA-11",
         "UKA-17",
         "UKA-18"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000019",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000019.md"
     },
     {
       "candidate_id": "CAND-008",
@@ -126,7 +140,7 @@
       "aliases": [
         "Character Design Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "SCAFFOLDED",
       "scope": "Character design, identity systems, profiles, character sheets, 2D/3D representation, animation/game pipelines and digital twins.",
       "evidence_context": "Recent user request for a comprehensive character and digital identity encyclopedia.",
       "suggested_uka_fields": [
@@ -134,7 +148,9 @@
         "UKA-06",
         "UKA-07",
         "UKA-17"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000020",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000020.md"
     },
     {
       "candidate_id": "CAND-009",
@@ -142,7 +158,7 @@
       "aliases": [
         "Recycled Workshop Atlas"
       ],
-      "status": "PROPOSED",
+      "status": "SCAFFOLDED",
       "scope": "Materials, components, fabrication, repair, testing, workshop systems, reclaimed parts and circular production.",
       "evidence_context": "Ongoing workshop and recycled-material engineering project context.",
       "suggested_uka_fields": [
@@ -150,7 +166,10 @@
         "UKA-09",
         "UKA-14",
         "UKA-16"
-      ]
+      ],
+      "atlas_id": "EKTA-ATL-000021",
+      "canonical_path": "docs/GLOBAL_KNOWLEDGE_FOUNDATION/atlases/EKTA-ATL-000021.md"
     }
-  ]
+  ],
+  "updated": "2026-12-23"
 }
