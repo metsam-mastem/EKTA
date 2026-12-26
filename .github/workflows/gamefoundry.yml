@@ -1,0 +1,51 @@
+name: EKTA GameFoundry Foundation
+on:
+  pull_request:
+    paths:
+      - "registry/gamefoundry/**"
+      - "runtime/ekta_runtime/gamefoundry.py"
+      - "runtime/ekta_runtime/game_project.py"
+      - "runtime/ekta_runtime/browser_canvas.py"
+      - "tests/test_gamefoundry.py"
+      - "tests/test_gamefoundry_sample.py"
+      - "tests/test_game_project.py"
+      - "tests/test_browser_canvas.py"
+      - "apps/gamefoundry/**"
+      - "docs/GAMEFOUNDRY/**"
+      - ".github/workflows/gamefoundry.yml"
+  push:
+    branches: [main]
+    paths:
+      - "registry/gamefoundry/**"
+      - "runtime/ekta_runtime/gamefoundry.py"
+      - "runtime/ekta_runtime/game_project.py"
+      - "runtime/ekta_runtime/browser_canvas.py"
+      - "tests/test_gamefoundry.py"
+      - "tests/test_game_project.py"
+      - "tests/test_browser_canvas.py"
+      - "tests/test_gamefoundry_sample.py"
+      - "apps/gamefoundry/**"
+      - "docs/GAMEFOUNDRY/**"
+      - ".github/workflows/gamefoundry.yml"
+jobs:
+  registry-and-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry and safe discovery
+        run: |
+          PYTHONPATH=runtime python -m ekta_runtime.gamefoundry list --json
+          PYTHONPATH=runtime python -m ekta_runtime.gamefoundry doctor --json
+          PYTHONPATH=runtime python tests/test_gamefoundry.py -v
+          PYTHONPATH=runtime python tests/test_gamefoundry_sample.py -v
+          PYTHONPATH=runtime python -m ekta_runtime.game_project apps/gamefoundry/samples/canvas-starter
+          PYTHONPATH=runtime python tests/test_game_project.py -v
+          PYTHONPATH=runtime python tests/test_browser_canvas.py -v
+          PYTHONPATH=runtime python -m ekta_runtime.browser_canvas inspect apps/gamefoundry/samples/canvas-starter
+          PYTHONPATH=runtime python -m ekta_runtime.browser_canvas package apps/gamefoundry/samples/canvas-starter --output /tmp/ekta-canvas-starter.zip
+      - name: Check launcher for remote script dependencies
+        run: |
+          ! grep -E '<script[^>]+src="https?://' apps/gamefoundry/index.html

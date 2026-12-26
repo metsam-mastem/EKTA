@@ -84,3 +84,6 @@ Tests: `python -m unittest tests.test_media_foundry -v`. Real media render in CI
 ## Local model acquisition
 
 The governed model catalog, hardware profiler, model checksum tooling and offline acquisition procedure are maintained by [EKTA AI Foundry](../AI_FOUNDRY/README.md). Media model weights remain separate from this source repository and must pass the Foundry's license, revision, hardware and checksum gates.
+
+## Game production workbench
+Game-specific engine discovery, project contracts, offline launcher, toolchain doctor, runtime boundaries, production workflow and delivery gates are maintained by [EKTA GameFoundry](../GAMEFOUNDRY/README.md). GameFoundry is a domain module of this Foundry and reuses its project identity, asset provenance, orchestration, policies and evidence systems; it does not create parallel registries or a second workbench. Its catalog is not an installation record, and engine adapters remain disabled until individually verified.

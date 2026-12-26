@@ -701,3 +701,5 @@ The [Applied Systems Engineering Atlas (ASEA)](docs/APPLIED_SYSTEMS_ENGINEERING_
 ## EMEW — Android Engineering Workstation
 
 برای محیط مهندسی اندروید بومی و محلی EKTA، مشخصات محصول، معماری، رابط کاربری، خط ساخت و وضعیت دقیق قابلیت‌ها به [EMEW](docs/EMEW/README.md) و [پروژه اجرایی](projects/emew-android-workstation/README.md) مراجعه کنید. EMEW یک محصول مستقل اندرویدی است و برای قرارداد پروژه و مسیر ساخت آینده از JARYAN Android Forge استفاده می‌کند.
+
+برای اطلس موتورهای بازی‌سازی، کاتالوگ ابزارها، محیط راه‌انداز بازی، کشف امن موتورهای نصب‌شده و معماری ساخت/اجرا/آزمایش بازی نیز [EKTA GameFoundry](docs/GAMEFOUNDRY/README.md) را ببینید.
