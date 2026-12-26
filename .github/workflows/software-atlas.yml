@@ -22,8 +22,10 @@ on:
       - "data/development-resource-catalog.json"
       - "data/lovable-template-inventory.json"
       - "data/vercel-template-gallery-inventory.json"
+      - "data/google-ai-studio-template-inventory.json"
       - "tests/test_lovable_template_inventory.py"
       - "tests/test_vercel_template_inventory.py"
+      - "tests/test_google_ai_studio_template_inventory.py"
       - "schemas/software-record.schema.json"
       - "tools/validate_software_atlas.py"
       - "tests/test_software_atlas.py"
@@ -44,3 +46,4 @@ jobs:
           python -m unittest discover -s tests -p "test_software_atlas.py" -v
           python -m unittest discover -s tests -p "test_lovable_template_inventory.py" -v
           python -m unittest discover -s tests -p "test_vercel_template_inventory.py" -v
+          python -m unittest discover -s tests -p "test_google_ai_studio_template_inventory.py" -v
