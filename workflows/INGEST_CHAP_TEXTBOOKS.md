@@ -79,3 +79,29 @@ For rights-cleared material or independently authored knowledge:
 - Complete catalogue crawl: NOT_RUN.
 - Metadata export and schema validator: NOT_RUN.
 - Full-text acquisition: BLOCKED pending rights authorization.
+
+
+## 9. Live audit checkpoint (2026-12-23)
+
+- Representative detail record fetched: PASS (record 8159).
+- PDF metadata model confirmed: PASS (segmented parts plus complete-book alternative; displayed sizes).
+- Site-map discovery: PARTIAL; bounded PDF-path sample returned, sitemap-only request empty.
+- Full crawl and exhaustive pagination reconciliation: NOT RUN to completion.
+- Exact unique-PDF byte accounting: NOT RUN.
+- See [live audit report](../docs/CHAP_SCH_IR_AUDIT_2026-12-23.md) for the evidence ledger and byte-accounting protocol.
+
+## 10. CIE execution binding and machine-readable catalogue
+
+This source is processed through the existing **EKTA Content Intelligence Engine (CIE)**. This workflow does not create a second parser runtime, source registry, taxonomy, graph, RAG index, or acquisition system.
+
+- Catalogue contract: [chap-catalog-record.schema.json](../schemas/chap-catalog-record.schema.json).
+- Metadata fixture: [records.jsonl](../sources/educational/chap_sch_ir/catalog/records.jsonl).
+- CIE source profile: [chap-sch-ir-profile.json](../projects/content-intelligence-engine/sources/chap-sch-ir-profile.json).
+- CIE parser baseline: Docling primary; Marker fallback; OCR route only for scanned files and only after the rights gate.
+- Preferred derived exports: Markdown for readable structure, JSON for document structure and provenance, JSONL for independently addressable sections/chunks.
+- Keep the original PDF outside Git. Store only small metadata/manifests in Git; route large permitted artifacts through the existing SOURCE artifact-storage authority.
+- Every resource retains its own rights status. REVIEW_REQUIRED is not permission to download, OCR, index, summarize, embed, or redistribute.
+- Null exact_size_bytes, download_url, or sha256 values mean unknown/not captured; they must never be treated as zero or fabricated.
+- A complete-book PDF and its segmented parts are alternative representations. Catalogue links and physical binary objects must be counted separately.
+
+The JSONL fixture is deliberately one record and is not a full export. Its observed sizes are display strings, not byte-accurate measurements. No full-domain discovery or extraction job is started by adding this configuration.

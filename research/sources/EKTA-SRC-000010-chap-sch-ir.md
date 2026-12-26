@@ -69,3 +69,8 @@ Free public download is an access condition, not a grant to redistribute, republ
 
 ## Maintenance
 Re-crawl catalogue/category pages for each academic year; preserve retrieval date and page-level revision data. Do not treat a changed book code or title as a duplicate until edition/year/track are compared.
+
+
+## Live audit update (2026-12-23)
+
+A representative record at `http://chap.sch.ir/books/8159` was fetched successfully. It exposes six segmented PDFs and a complete-book alternative, with displayed sizes. The map service returned a bounded PDF-path sample, not a complete sitemap; sitemap-only discovery returned no URLs. Full-domain crawl, exhaustive catalogue reconciliation, unique binary count, and aggregate byte total remain NOT RUN. See [CHAP_SCH_IR_AUDIT_2026-12-23](../../docs/CHAP_SCH_IR_AUDIT_2026-12-23.md).
