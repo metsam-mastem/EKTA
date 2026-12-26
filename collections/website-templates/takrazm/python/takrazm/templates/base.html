@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="topbar">فروشگاه تخصصی تجهیزات ورزشی، بدنسازی و رزمی</div>
+<header class="header wrap"><a class="brand" href="/">تک‌فروشگاه <small>SPORTS EQUIPMENT</small></a><form action="/shop" method="get" class="search"><input name="q" placeholder="جستجو در محصولات..."></form><a class="cart" href="/shop">سبد خرید</a></header>
+<nav class="nav"><div class="wrap"><a href="/">خانه</a><a href="/shop">فروشگاه</a><a href="/category/safety">تجهیزات ایمنی</a><a href="/category/gym">تجهیزات باشگاهی</a><a href="/category/yoga-pilates">یوگا و پیلاتس</a></div></nav>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer><div class="wrap">نسخه مرجع EKTA · داده‌ها و محتوای نمایشی</div></footer>
+</body></html>

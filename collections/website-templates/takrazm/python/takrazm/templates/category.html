@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><h1>{{ title }}</h1>{% if category and category.count is defined %}<p>{{ category.count }} محصول در این دسته‌بندی</p>{% endif %}</section>
+{% if category and category.children is defined %}<div class="categories subcategories">{% for child in category.children %}<article class="category"><strong>{{ child.name }}</strong><small>{{ child.count }} محصول</small></article>{% endfor %}</div>{% endif %}
+{% if category %}<div class="products">{% for p in products %}<article class="product"><a href="/product/{{ p.slug }}"><div class="product-image"><span>{{ p.tag }}</span><b>تصویر محصول</b></div></a><div class="product-info"><h3><a href="/product/{{ p.slug }}">{{ p.name }}</a></h3><strong>{{ p.price }}</strong></div></article>{% else %}<p class="empty">محصولی در این دسته نمونه ثبت نشده است.</p>{% endfor %}</div>{% else %}<p class="empty">دسته‌بندی موردنظر وجود ندارد.</p>{% endif %}
+{% endblock %}

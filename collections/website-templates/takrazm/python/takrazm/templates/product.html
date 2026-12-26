@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% if product %}
+<nav class="breadcrumbs"><a href="/">خانه</a> / <a href="/category/{{ product.category_slug }}">{{ product.category }}</a> / {{ product.name }}</nav>
+<section class="product-detail">
+  <div class="gallery"><div class="gallery-main">{{ product.images[0] }}</div><div class="gallery-thumbs">{% for image in product.images %}<span>{{ image }}</span>{% endfor %}</div></div>
+  <div class="product-summary"><small>{{ product.category }}</small><h1>{{ product.name }}</h1><p>{{ product.description }}</p><strong class="price">{{ product.price }}</strong>
+    {% for label, options in product.attributes.items() %}<label class="attribute">{{ label }}<select>{% for option in options %}<option>{{ option }}</option>{% endfor %}</select></label>{% endfor %}
+    <button class="button" type="button" disabled>نمونه نمایشی — اتصال خرید فعال نیست</button>
+  </div>
+</section>
+<section class="product-tabs"><h2>توضیحات</h2><p>{{ product.description }}</p><h2>ویژگی‌ها</h2>{% for label, options in product.attributes.items() %}<p>{{ label }}: {{ options|join("، ") }}</p>{% endfor %}<h2>دیدگاه‌ها</h2><p>بخش دیدگاه‌ها در نسخه نمایشی غیرفعال است.</p></section>
+{% else %}<p class="empty">محصول موردنظر وجود ندارد.</p>{% endif %}
+{% endblock %}

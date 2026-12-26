@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><h1>فروشگاه</h1><p>نمایش {{ result_count }} محصول نمونه</p></section>
+<form class="filter-search" action="/shop" method="get"><input name="q" value="{{ query }}" placeholder="جستجوی محصولات..."><button class="button" type="submit">جستجو</button></form>
+<div class="products">{% for p in products %}<article class="product"><a href="/product/{{ p.slug }}"><div class="product-image"><span>{{ p.tag }}</span><b>تصویر محصول</b></div></a><div class="product-info"><small>{{ p.category }}</small><h3><a href="/product/{{ p.slug }}">{{ p.name }}</a></h3><strong>{{ p.price }}</strong><a class="product-action" href="/product/{{ p.slug }}">مشاهده محصول</a></div></article>{% else %}<p class="empty">محصولی یافت نشد.</p>{% endfor %}</div>
+{% endblock %}

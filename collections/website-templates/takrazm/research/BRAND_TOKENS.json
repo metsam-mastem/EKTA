@@ -1,0 +1,50 @@
+{
+  "brand": "Takrazm reference observation",
+  "language": "fa-IR",
+  "direction": "rtl",
+  "colors": {
+    "primary": "#EC1B21",
+    "accent": "#FF0000",
+    "secondary": "#3BC171",
+    "background": "#EEEEEE",
+    "textPrimary": "#000000"
+  },
+  "typography": {
+    "body": "Iran Yekan (observed; font file not bundled)",
+    "baseSpacingPx": 4
+  },
+  "radii": {
+    "inputPx": 10,
+    "buttonPx": 15
+  },
+  "components": {
+    "header": [
+      "logo",
+      "ajax_product_search",
+      "account_profile",
+      "mini_cart",
+      "hierarchical_navigation"
+    ],
+    "productCard": [
+      "image",
+      "title",
+      "price",
+      "add_to_cart_or_choose_options"
+    ],
+    "productDetail": [
+      "gallery",
+      "short_description",
+      "description_tab",
+      "attributes_tab",
+      "reviews_tab",
+      "related_products"
+    ]
+  },
+  "evidenceDate": "2026-12-22",
+  "confidence": {
+    "brandingOverall": 0.85,
+    "categoryPage": 0.9,
+    "productPage": 0.93
+  },
+  "assetPolicy": "Do not redistribute source brand assets without permission."
+}
