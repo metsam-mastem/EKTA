@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
   "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -366,6 +366,38 @@
         "tools/poetic_engineering/score_mapping.py"
       ],
       "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "Universal System Engineering Framework",
+      "short_name": "USEF",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Cross-domain engineering framework for designing, establishing, operating, evaluating and evolving systems, organizations, enterprises, startups, products, services, projects and ecosystems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK",
+      "entry_document": "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/README.md",
+      "uka_fields": [
+        "UKA-06",
+        "UKA-07",
+        "UKA-14",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "PROPOSED",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/README.md",
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/ARCHITECTURE.md",
+        "docs/UNIVERSAL_SYSTEM_ENGINEERING_FRAMEWORK/ENGINEERING_PLAYBOOK.md",
+        "schemas/usef-case.schema.json",
+        "examples/usef-case.example.json"
+      ],
+      "notes": "Composes ASEA, AI Business Ecosystem, CCOA, Invention Factory and existing EKTA governance. No parallel taxonomy, graph, agent runtime, workflow engine or permission authority is introduced."
     }
   ]
 }
