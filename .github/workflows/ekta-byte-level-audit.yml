@@ -45,6 +45,26 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_ekta_artifact_archive.py' -v
           python -m unittest discover -s tests -p 'test_ekta_artifact_byte_audit.py' -v
+      - name: Wait for GitHub API rate-limit budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt 4000 ]]; then
+              echo "GitHub API remaining budget: $remaining"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "GitHub API budget low ($remaining); waiting ${delay}s (attempt $attempt/30)"
+            sleep "$delay"
+          done
+          echo "GitHub API rate limit did not recover within the wait window" >&2
+          exit 1
       - name: Inventory every retained Actions artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -73,7 +93,8 @@ jobs:
             artifacts.jsonl
           retention-days: 3
   audit-artifacts:
-    needs: prepare
+    needs: [prepare, audit-curated-sources]
+    if: always() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
@@ -133,6 +154,7 @@ jobs:
           path: artifact-content-audit.json
           retention-days: 30
   audit-curated-sources:
+    needs: prepare
     if: github.event_name == 'push' || inputs.confirm == true
     runs-on: ubuntu-latest
     timeout-minutes: 360
@@ -141,6 +163,26 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.11"
+      - name: Wait for GitHub artifact-download budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt 300 ]]; then
+              echo "GitHub API remaining budget: $remaining"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "GitHub API budget low ($remaining); waiting ${delay}s (attempt $attempt/20)"
+            sleep "$delay"
+          done
+          echo "GitHub API rate limit did not recover within the wait window" >&2
+          exit 1
       - name: Download initial source batches
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
