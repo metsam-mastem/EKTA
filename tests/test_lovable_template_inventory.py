@@ -45,7 +45,7 @@ class LovableTemplateInventoryTests(unittest.TestCase):
     def test_detail_audits_reference_templates_and_keep_unverified_states(self):
         audits = self.inventory["detail_audits"]
         template_ids = {item["template_id"] for item in self.inventory["templates"]}
-        self.assertEqual(len(audits), 10)
+        self.assertEqual(len(audits), 20)
         audited_ids = [item["template_id"] for item in audits]
         self.assertEqual(len(audited_ids), len(set(audited_ids)))
         for audit in audits:
