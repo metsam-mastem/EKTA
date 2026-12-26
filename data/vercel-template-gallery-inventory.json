@@ -6,16 +6,16 @@
   "observed_at": "2026-12-26",
   "inventory_state": "PARTIAL_PAGINATION_ENUMERATED",
   "coverage": {
-    "pages_enumerated": 21,
-    "template_routes_observed": 252,
-    "unique_template_routes": 252,
+    "pages_enumerated": 28,
+    "template_routes_observed": 336,
+    "unique_template_routes": 336,
     "detail_pages_fetched": 0,
     "source_archives_acquired": 0,
     "license_reviews_completed": 0,
-    "last_page_enumerated": 21,
-    "next_page": 22
+    "last_page_enumerated": 28,
+    "next_page": 29
   },
-  "methodology": "Captured public Vercel template gallery pages 1–21. Twelve template detail links were exposed on each page in this snapshot, giving 252 unique routes. Page 21 links forward to page 22; later pages, filters, duplicate routes across categories and individual detail pages remain unreviewed. Inventory is PARTIAL.",
+  "methodology": "Captured public Vercel template gallery pages 1–28. Twelve template detail links were exposed on each page in this snapshot, giving 336 unique routes. Page 28 links forward to page 29; later pages, filters, duplicate routes across categories and individual detail pages remain unreviewed. Inventory is PARTIAL.",
   "pages": [
     {
       "page": 1,
@@ -415,6 +415,139 @@
         "https://vercel.com/templates/next.js/demo-banking-web-app-to-test-with-autonoma-ai"
       ],
       "forward_page": 22
+    },
+    {
+      "page": 22,
+      "url": "https://vercel.com/templates/page/22",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/ai-sdk-internal-knowledge-base",
+        "https://vercel.com/templates/next.js/stablo-blog",
+        "https://vercel.com/templates/next.js/visactor-nextjs-template",
+        "https://vercel.com/templates/next.js/ai-sdk-image-generator",
+        "https://vercel.com/templates/next.js/NextJS-starter-buttercms",
+        "https://vercel.com/templates/next.js/stripe-supabase-saas-starter-kit",
+        "https://vercel.com/templates/vue/vuepress",
+        "https://vercel.com/templates/other/middleware-rate-limit",
+        "https://vercel.com/templates/next.js/drama-engine-template",
+        "https://vercel.com/templates/next.js/ios-web-payments-starter",
+        "https://vercel.com/templates/eve/eve-marketing-team",
+        "https://vercel.com/templates/next.js/v0-clone"
+      ],
+      "forward_page": 23
+    },
+    {
+      "page": 23,
+      "url": "https://vercel.com/templates/page/23",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/kinde-next-js-starter",
+        "https://vercel.com/templates/eve/eve-software-factory",
+        "https://vercel.com/templates/eve/eve-incident-response-agent",
+        "https://vercel.com/templates/next.js/solutions-reuse-responses",
+        "https://vercel.com/templates/next.js/maintenance-page",
+        "https://vercel.com/templates/next.js/nextjs-shopware-starter",
+        "https://vercel.com/templates/next.js/natural-language-postgres",
+        "https://vercel.com/templates/next.js/vercel-dbos-integration",
+        "https://vercel.com/templates/next.js/coinbase-onchain",
+        "https://vercel.com/templates/next.js/image-offset",
+        "https://vercel.com/templates/hono/hono-mcp-remote-server",
+        "https://vercel.com/templates/next.js/feature-flag-optimizely"
+      ],
+      "forward_page": 24
+    },
+    {
+      "page": 24,
+      "url": "https://vercel.com/templates/page/24",
+      "template_routes": [
+        "https://vercel.com/templates/axum/rust-websocket",
+        "https://vercel.com/templates/svelte/blob-sveltekit",
+        "https://vercel.com/templates/next.js/headless-forms",
+        "https://vercel.com/templates/hono/turborepo-with-hono",
+        "https://vercel.com/templates/next.js/monorepo-nx",
+        "https://vercel.com/templates/next.js/bigcommerce-starter-nextjs",
+        "https://vercel.com/templates/next.js/wix-classes-subscriptions",
+        "https://vercel.com/templates/next.js/aws-s3-image-upload-nextjs",
+        "https://vercel.com/templates/nuxt/kv-redis-nuxt",
+        "https://vercel.com/templates/gatsby/turborepo-gatsby-starter",
+        "https://vercel.com/templates/next.js/semantic-image-search",
+        "https://vercel.com/templates/svelte/postgres-sveltekit"
+      ],
+      "forward_page": 25
+    },
+    {
+      "page": 25,
+      "url": "https://vercel.com/templates/page/25",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/paddle-billing-subscription-starter",
+        "https://vercel.com/templates/next.js/turborepo-next-basic",
+        "https://vercel.com/templates/next.js/mcp-with-next-js-and-descope",
+        "https://vercel.com/templates/eve/eve-github-maintainer",
+        "https://vercel.com/templates/astro/astro-boilerplate",
+        "https://vercel.com/templates/next.js/yournextstore",
+        "https://vercel.com/templates/next.js/reasoning-steps-ai-sdk",
+        "https://vercel.com/templates/next.js/vercel-flags-with-flags-sdk-and-next-js",
+        "https://vercel.com/templates/hono/caltext",
+        "https://vercel.com/templates/next.js/zeitlist",
+        "https://vercel.com/templates/next.js/next-js-vercel-app-with-aurora-postgresql",
+        "https://vercel.com/templates/nuxt/get-started-with-upstash-redis-and-nuxt"
+      ],
+      "forward_page": 26
+    },
+    {
+      "page": 26,
+      "url": "https://vercel.com/templates/page/26",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/next-js-parallel-starter",
+        "https://vercel.com/templates/astro/astro-paper",
+        "https://vercel.com/templates/next.js/open-agents",
+        "https://vercel.com/templates/next.js/postgres-starter",
+        "https://vercel.com/templates/next.js/get-started-with-upstash-vector-and-next-js",
+        "https://vercel.com/templates/nuxt/nuxt-ai-chatbot",
+        "https://vercel.com/templates/next.js/fullstack-prisma-nextjs-blog",
+        "https://vercel.com/templates/next.js/microfrontends-multi-zones",
+        "https://vercel.com/templates/next.js/scribble-diffusion",
+        "https://vercel.com/templates/nitro/nitro-plugins",
+        "https://vercel.com/templates/other/xmcp-boilerplate",
+        "https://vercel.com/templates/next.js/call-summary-agent"
+      ],
+      "forward_page": 27
+    },
+    {
+      "page": 27,
+      "url": "https://vercel.com/templates/page/27",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/remotion-on-vercel",
+        "https://vercel.com/templates/nitro/nitro-starter",
+        "https://vercel.com/templates/nuxt/eve-personal-agent",
+        "https://vercel.com/templates/eve/eve-slack-agent",
+        "https://vercel.com/templates/next.js/pagination-with-ssg",
+        "https://vercel.com/templates/next.js/flags-sdk-openfeature",
+        "https://vercel.com/templates/next.js/update-starter",
+        "https://vercel.com/templates/nuxt/docus",
+        "https://vercel.com/templates/astro/professional-card-astro",
+        "https://vercel.com/templates/next.js/plasmic-split-content-starter-kit",
+        "https://vercel.com/templates/next.js/rollbar-vercel-starter-kit",
+        "https://vercel.com/templates/next.js/liveblocks-linear-like-issue-tracker"
+      ],
+      "forward_page": 28
+    },
+    {
+      "page": 28,
+      "url": "https://vercel.com/templates/page/28",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/bot-protection-botd",
+        "https://vercel.com/templates/eve/eve-memory-agent",
+        "https://vercel.com/templates/next.js/supabase-partner-gallery",
+        "https://vercel.com/templates/next.js/get-started-with-upstash-redis-and-next-js",
+        "https://vercel.com/templates/next.js/upstash-vector-vercel-ai-sdk-starter",
+        "https://vercel.com/templates/next.js/amazon-s3-vectors-store",
+        "https://vercel.com/templates/next.js/azure-cosmosdb-nextjs-starter",
+        "https://vercel.com/templates/next.js/tidb-cloud-starter",
+        "https://vercel.com/templates/next.js/ai-facts",
+        "https://vercel.com/templates/nitro/nitro-route-rules",
+        "https://vercel.com/templates/next.js/agentmail-template-starkhq",
+        "https://vercel.com/templates/next.js/documentation-template"
+      ],
+      "forward_page": 29
     }
   ],
   "templates": [
@@ -432,6 +565,24 @@
       "framework_or_category": "astro",
       "path": "/templates/astro/astro-blog",
       "url": "https://vercel.com/templates/astro/astro-blog",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "astro-boilerplate",
+      "framework_or_category": "astro",
+      "path": "/templates/astro/astro-boilerplate",
+      "url": "https://vercel.com/templates/astro/astro-boilerplate",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "astro-paper",
+      "framework_or_category": "astro",
+      "path": "/templates/astro/astro-paper",
+      "url": "https://vercel.com/templates/astro/astro-paper",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -482,6 +633,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "professional-card-astro",
+      "framework_or_category": "astro",
+      "path": "/templates/astro/professional-card-astro",
+      "url": "https://vercel.com/templates/astro/professional-card-astro",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "screwfast",
       "framework_or_category": "astro",
       "path": "/templates/astro/screwfast",
@@ -504,6 +664,15 @@
       "framework_or_category": "axum",
       "path": "/templates/axum/rust-wait-until",
       "url": "https://vercel.com/templates/axum/rust-wait-until",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "rust-websocket",
+      "framework_or_category": "axum",
+      "path": "/templates/axum/rust-websocket",
+      "url": "https://vercel.com/templates/axum/rust-websocket",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -572,6 +741,33 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "eve-github-maintainer",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-github-maintainer",
+      "url": "https://vercel.com/templates/eve/eve-github-maintainer",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "eve-incident-response-agent",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-incident-response-agent",
+      "url": "https://vercel.com/templates/eve/eve-incident-response-agent",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "eve-marketing-team",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-marketing-team",
+      "url": "https://vercel.com/templates/eve/eve-marketing-team",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "eve-mem0-agent",
       "framework_or_category": "eve",
       "path": "/templates/eve/eve-mem0-agent",
@@ -581,10 +777,37 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "eve-memory-agent",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-memory-agent",
+      "url": "https://vercel.com/templates/eve/eve-memory-agent",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "eve-sanity-copilot",
       "framework_or_category": "eve",
       "path": "/templates/eve/eve-sanity-copilot",
       "url": "https://vercel.com/templates/eve/eve-sanity-copilot",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "eve-slack-agent",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-slack-agent",
+      "url": "https://vercel.com/templates/eve/eve-slack-agent",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "eve-software-factory",
+      "framework_or_category": "eve",
+      "path": "/templates/eve/eve-software-factory",
+      "url": "https://vercel.com/templates/eve/eve-software-factory",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -617,6 +840,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "turborepo-gatsby-starter",
+      "framework_or_category": "gatsby",
+      "path": "/templates/gatsby/turborepo-gatsby-starter",
+      "url": "https://vercel.com/templates/gatsby/turborepo-gatsby-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "go-api-starter",
       "framework_or_category": "go",
       "path": "/templates/go/go-api-starter",
@@ -635,6 +867,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "caltext",
+      "framework_or_category": "hono",
+      "path": "/templates/hono/caltext",
+      "url": "https://vercel.com/templates/hono/caltext",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "domco-vite-api-starter",
       "framework_or_category": "hono",
       "path": "/templates/hono/domco-vite-api-starter",
@@ -648,6 +889,15 @@
       "framework_or_category": "hono",
       "path": "/templates/hono/hono-ai-sdk",
       "url": "https://vercel.com/templates/hono/hono-ai-sdk",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "hono-mcp-remote-server",
+      "framework_or_category": "hono",
+      "path": "/templates/hono/hono-mcp-remote-server",
+      "url": "https://vercel.com/templates/hono/hono-mcp-remote-server",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -675,6 +925,15 @@
       "framework_or_category": "hono",
       "path": "/templates/hono/hono-on-vercel",
       "url": "https://vercel.com/templates/hono/hono-on-vercel",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "turborepo-with-hono",
+      "framework_or_category": "hono",
+      "path": "/templates/hono/turborepo-with-hono",
+      "url": "https://vercel.com/templates/hono/turborepo-with-hono",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -716,6 +975,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "agentmail-template-starkhq",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/agentmail-template-starkhq",
+      "url": "https://vercel.com/templates/next.js/agentmail-template-starkhq",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "ai-alt-text-generator",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/ai-alt-text-generator",
@@ -738,6 +1006,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/ai-emoji-generator",
       "url": "https://vercel.com/templates/next.js/ai-emoji-generator",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "ai-facts",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/ai-facts",
+      "url": "https://vercel.com/templates/next.js/ai-facts",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -788,6 +1065,24 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "ai-sdk-image-generator",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/ai-sdk-image-generator",
+      "url": "https://vercel.com/templates/next.js/ai-sdk-image-generator",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "ai-sdk-internal-knowledge-base",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/ai-sdk-internal-knowledge-base",
+      "url": "https://vercel.com/templates/next.js/ai-sdk-internal-knowledge-base",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "ai-sdk-no-schema",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/ai-sdk-no-schema",
@@ -833,6 +1128,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "amazon-s3-vectors-store",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/amazon-s3-vectors-store",
+      "url": "https://vercel.com/templates/next.js/amazon-s3-vectors-store",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "app-directory",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/app-directory",
@@ -869,10 +1173,28 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "aws-s3-image-upload-nextjs",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/aws-s3-image-upload-nextjs",
+      "url": "https://vercel.com/templates/next.js/aws-s3-image-upload-nextjs",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "azure-ai-rag-chatbot",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/azure-ai-rag-chatbot",
       "url": "https://vercel.com/templates/next.js/azure-ai-rag-chatbot",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "azure-cosmosdb-nextjs-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/azure-cosmosdb-nextjs-starter",
+      "url": "https://vercel.com/templates/next.js/azure-cosmosdb-nextjs-starter",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -891,6 +1213,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/basehub-marketing-website",
       "url": "https://vercel.com/templates/next.js/basehub-marketing-website",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "bigcommerce-starter-nextjs",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/bigcommerce-starter-nextjs",
+      "url": "https://vercel.com/templates/next.js/bigcommerce-starter-nextjs",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -923,6 +1254,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "bot-protection-botd",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/bot-protection-botd",
+      "url": "https://vercel.com/templates/next.js/bot-protection-botd",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "bot-protection-datadome",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/bot-protection-datadome",
@@ -945,6 +1285,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/bulk-redirects-via-a-cms",
       "url": "https://vercel.com/templates/next.js/bulk-redirects-via-a-cms",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "call-summary-agent",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/call-summary-agent",
+      "url": "https://vercel.com/templates/next.js/call-summary-agent",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1031,6 +1380,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "coinbase-onchain",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/coinbase-onchain",
+      "url": "https://vercel.com/templates/next.js/coinbase-onchain",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "cookies",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/cookies",
@@ -1107,6 +1465,24 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/documentation-starter-kit",
       "url": "https://vercel.com/templates/next.js/documentation-starter-kit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "documentation-template",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/documentation-template",
+      "url": "https://vercel.com/templates/next.js/documentation-template",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "drama-engine-template",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/drama-engine-template",
+      "url": "https://vercel.com/templates/next.js/drama-engine-template",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1211,10 +1587,37 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "feature-flag-optimizely",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/feature-flag-optimizely",
+      "url": "https://vercel.com/templates/next.js/feature-flag-optimizely",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "flags-sdk-openfeature",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/flags-sdk-openfeature",
+      "url": "https://vercel.com/templates/next.js/flags-sdk-openfeature",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "forefront-ai-dataset-filtering-tool",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/forefront-ai-dataset-filtering-tool",
       "url": "https://vercel.com/templates/next.js/forefront-ai-dataset-filtering-tool",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "fullstack-prisma-nextjs-blog",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/fullstack-prisma-nextjs-blog",
+      "url": "https://vercel.com/templates/next.js/fullstack-prisma-nextjs-blog",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1229,10 +1632,37 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "get-started-with-upstash-redis-and-next-js",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/get-started-with-upstash-redis-and-next-js",
+      "url": "https://vercel.com/templates/next.js/get-started-with-upstash-redis-and-next-js",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "get-started-with-upstash-vector-and-next-js",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/get-started-with-upstash-vector-and-next-js",
+      "url": "https://vercel.com/templates/next.js/get-started-with-upstash-vector-and-next-js",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "gpp-starter",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/gpp-starter",
       "url": "https://vercel.com/templates/next.js/gpp-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "headless-forms",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/headless-forms",
+      "url": "https://vercel.com/templates/next.js/headless-forms",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1283,6 +1713,24 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "image-offset",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/image-offset",
+      "url": "https://vercel.com/templates/next.js/image-offset",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "ios-web-payments-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/ios-web-payments-starter",
+      "url": "https://vercel.com/templates/next.js/ios-web-payments-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "ip-blocking-datadome",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/ip-blocking-datadome",
@@ -1328,6 +1776,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "kinde-next-js-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/kinde-next-js-starter",
+      "url": "https://vercel.com/templates/next.js/kinde-next-js-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "kv-redis-starter",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/kv-redis-starter",
@@ -1355,6 +1812,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "liveblocks-linear-like-issue-tracker",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/liveblocks-linear-like-issue-tracker",
+      "url": "https://vercel.com/templates/next.js/liveblocks-linear-like-issue-tracker",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "liveblocks-notion-like-ai-editor",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/liveblocks-notion-like-ai-editor",
@@ -1368,6 +1834,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/liveblocks-starter-kit",
       "url": "https://vercel.com/templates/next.js/liveblocks-starter-kit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "maintenance-page",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/maintenance-page",
+      "url": "https://vercel.com/templates/next.js/maintenance-page",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1391,6 +1866,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "mcp-with-next-js-and-descope",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/mcp-with-next-js-and-descope",
+      "url": "https://vercel.com/templates/next.js/mcp-with-next-js-and-descope",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "medusa",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/medusa",
@@ -1404,6 +1888,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/microblog",
       "url": "https://vercel.com/templates/next.js/microblog",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "microfrontends-multi-zones",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/microfrontends-multi-zones",
+      "url": "https://vercel.com/templates/next.js/microfrontends-multi-zones",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1445,6 +1938,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "monorepo-nx",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/monorepo-nx",
+      "url": "https://vercel.com/templates/next.js/monorepo-nx",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "monorepo-turborepo",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/monorepo-turborepo",
@@ -1467,6 +1969,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/multi-tenant-ai-native-todo-list-app-with-nile",
       "url": "https://vercel.com/templates/next.js/multi-tenant-ai-native-todo-list-app-with-nile",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "natural-language-postgres",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/natural-language-postgres",
+      "url": "https://vercel.com/templates/next.js/natural-language-postgres",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1526,6 +2037,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "next-js-parallel-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/next-js-parallel-starter",
+      "url": "https://vercel.com/templates/next.js/next-js-parallel-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "next-js-redis-session-store-template",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/next-js-redis-session-store-template",
@@ -1557,6 +2077,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/next-js-vercel-app-with-aurora-dsql",
       "url": "https://vercel.com/templates/next.js/next-js-vercel-app-with-aurora-dsql",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "next-js-vercel-app-with-aurora-postgresql",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/next-js-vercel-app-with-aurora-postgresql",
+      "url": "https://vercel.com/templates/next.js/next-js-vercel-app-with-aurora-postgresql",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1679,6 +2208,24 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "nextjs-shopware-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/nextjs-shopware-starter",
+      "url": "https://vercel.com/templates/next.js/nextjs-shopware-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "NextJS-starter-buttercms",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/NextJS-starter-buttercms",
+      "url": "https://vercel.com/templates/next.js/NextJS-starter-buttercms",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "nextjs-wordpress-headless-cms",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/nextjs-wordpress-headless-cms",
@@ -1710,6 +2257,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/once-ui-design-for-nextjs",
       "url": "https://vercel.com/templates/next.js/once-ui-design-for-nextjs",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "open-agents",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/open-agents",
+      "url": "https://vercel.com/templates/next.js/open-agents",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1755,6 +2311,24 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/optimizely-saas-cms-next-js-15",
       "url": "https://vercel.com/templates/next.js/optimizely-saas-cms-next-js-15",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "paddle-billing-subscription-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/paddle-billing-subscription-starter",
+      "url": "https://vercel.com/templates/next.js/paddle-billing-subscription-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "pagination-with-ssg",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/pagination-with-ssg",
+      "url": "https://vercel.com/templates/next.js/pagination-with-ssg",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1814,6 +2388,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "plasmic-split-content-starter-kit",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/plasmic-split-content-starter-kit",
+      "url": "https://vercel.com/templates/next.js/plasmic-split-content-starter-kit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "plasmic-supabase-template",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/plasmic-supabase-template",
@@ -1854,6 +2437,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/postgres-kysely",
       "url": "https://vercel.com/templates/next.js/postgres-kysely",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "postgres-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/postgres-starter",
+      "url": "https://vercel.com/templates/next.js/postgres-starter",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1922,10 +2514,28 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "reasoning-steps-ai-sdk",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/reasoning-steps-ai-sdk",
+      "url": "https://vercel.com/templates/next.js/reasoning-steps-ai-sdk",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "reduce-image-bandwidth-usage",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/reduce-image-bandwidth-usage",
       "url": "https://vercel.com/templates/next.js/reduce-image-bandwidth-usage",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "remotion-on-vercel",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/remotion-on-vercel",
+      "url": "https://vercel.com/templates/next.js/remotion-on-vercel",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1944,6 +2554,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/rewrite-docs-to-mintlify",
       "url": "https://vercel.com/templates/next.js/rewrite-docs-to-mintlify",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "rollbar-vercel-starter-kit",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/rollbar-vercel-starter-kit",
+      "url": "https://vercel.com/templates/next.js/rollbar-vercel-starter-kit",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -1994,6 +2613,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "scribble-diffusion",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/scribble-diffusion",
+      "url": "https://vercel.com/templates/next.js/scribble-diffusion",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "script-component-ad",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/script-component-ad",
@@ -2007,6 +2635,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/script-component-strategies",
       "url": "https://vercel.com/templates/next.js/script-component-strategies",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "semantic-image-search",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/semantic-image-search",
+      "url": "https://vercel.com/templates/next.js/semantic-image-search",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2030,10 +2667,28 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "solutions-reuse-responses",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/solutions-reuse-responses",
+      "url": "https://vercel.com/templates/next.js/solutions-reuse-responses",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "spirals",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/spirals",
       "url": "https://vercel.com/templates/next.js/spirals",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "stablo-blog",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/stablo-blog",
+      "url": "https://vercel.com/templates/next.js/stablo-blog",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2066,6 +2721,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "stripe-supabase-saas-starter-kit",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/stripe-supabase-saas-starter-kit",
+      "url": "https://vercel.com/templates/next.js/stripe-supabase-saas-starter-kit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "subscription-starter",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/subscription-starter",
@@ -2079,6 +2743,15 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/supabase",
       "url": "https://vercel.com/templates/next.js/supabase",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "supabase-partner-gallery",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/supabase-partner-gallery",
+      "url": "https://vercel.com/templates/next.js/supabase-partner-gallery",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2120,6 +2793,24 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "tidb-cloud-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/tidb-cloud-starter",
+      "url": "https://vercel.com/templates/next.js/tidb-cloud-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "turborepo-next-basic",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/turborepo-next-basic",
+      "url": "https://vercel.com/templates/next.js/turborepo-next-basic",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "turborepo-react-native",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/turborepo-react-native",
@@ -2147,10 +2838,37 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "update-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/update-starter",
+      "url": "https://vercel.com/templates/next.js/update-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "upstash-vector-vercel-ai-sdk-starter",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/upstash-vector-vercel-ai-sdk-starter",
+      "url": "https://vercel.com/templates/next.js/upstash-vector-vercel-ai-sdk-starter",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "use-object",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/use-object",
       "url": "https://vercel.com/templates/next.js/use-object",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "v0-clone",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/v0-clone",
+      "url": "https://vercel.com/templates/next.js/v0-clone",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2169,6 +2887,24 @@
       "framework_or_category": "next.js",
       "path": "/templates/next.js/velt-next-js-starter-kit",
       "url": "https://vercel.com/templates/next.js/velt-next-js-starter-kit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "vercel-dbos-integration",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/vercel-dbos-integration",
+      "url": "https://vercel.com/templates/next.js/vercel-dbos-integration",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "vercel-flags-with-flags-sdk-and-next-js",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/vercel-flags-with-flags-sdk-and-next-js",
+      "url": "https://vercel.com/templates/next.js/vercel-flags-with-flags-sdk-and-next-js",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2219,6 +2955,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "visactor-nextjs-template",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/visactor-nextjs-template",
+      "url": "https://vercel.com/templates/next.js/visactor-nextjs-template",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "waitly",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/waitly",
@@ -2264,6 +3009,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "wix-classes-subscriptions",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/wix-classes-subscriptions",
+      "url": "https://vercel.com/templates/next.js/wix-classes-subscriptions",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "wix-cms",
       "framework_or_category": "next.js",
       "path": "/templates/next.js/wix-cms",
@@ -2300,6 +3054,24 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "yournextstore",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/yournextstore",
+      "url": "https://vercel.com/templates/next.js/yournextstore",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "zeitlist",
+      "framework_or_category": "next.js",
+      "path": "/templates/next.js/zeitlist",
+      "url": "https://vercel.com/templates/next.js/zeitlist",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "durable-imessage-ai-agent",
       "framework_or_category": "nitro",
       "path": "/templates/nitro/durable-imessage-ai-agent",
@@ -2313,6 +3085,33 @@
       "framework_or_category": "nitro",
       "path": "/templates/nitro/nitro-cached-http-handler",
       "url": "https://vercel.com/templates/nitro/nitro-cached-http-handler",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "nitro-plugins",
+      "framework_or_category": "nitro",
+      "path": "/templates/nitro/nitro-plugins",
+      "url": "https://vercel.com/templates/nitro/nitro-plugins",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "nitro-route-rules",
+      "framework_or_category": "nitro",
+      "path": "/templates/nitro/nitro-route-rules",
+      "url": "https://vercel.com/templates/nitro/nitro-route-rules",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "nitro-starter",
+      "framework_or_category": "nitro",
+      "path": "/templates/nitro/nitro-starter",
+      "url": "https://vercel.com/templates/nitro/nitro-starter",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2345,10 +3144,55 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "docus",
+      "framework_or_category": "nuxt",
+      "path": "/templates/nuxt/docus",
+      "url": "https://vercel.com/templates/nuxt/docus",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "eve-personal-agent",
+      "framework_or_category": "nuxt",
+      "path": "/templates/nuxt/eve-personal-agent",
+      "url": "https://vercel.com/templates/nuxt/eve-personal-agent",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "get-started-with-upstash-redis-and-nuxt",
+      "framework_or_category": "nuxt",
+      "path": "/templates/nuxt/get-started-with-upstash-redis-and-nuxt",
+      "url": "https://vercel.com/templates/nuxt/get-started-with-upstash-redis-and-nuxt",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "kv-redis-nuxt",
+      "framework_or_category": "nuxt",
+      "path": "/templates/nuxt/kv-redis-nuxt",
+      "url": "https://vercel.com/templates/nuxt/kv-redis-nuxt",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "logspot",
       "framework_or_category": "nuxt",
       "path": "/templates/nuxt/logspot",
       "url": "https://vercel.com/templates/nuxt/logspot",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "nuxt-ai-chatbot",
+      "framework_or_category": "nuxt",
+      "path": "/templates/nuxt/nuxt-ai-chatbot",
+      "url": "https://vercel.com/templates/nuxt/nuxt-ai-chatbot",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2462,6 +3306,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "middleware-rate-limit",
+      "framework_or_category": "other",
+      "path": "/templates/other/middleware-rate-limit",
+      "url": "https://vercel.com/templates/other/middleware-rate-limit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "openai-agents-sdk-with-vercel-sandbox-fastapi",
       "framework_or_category": "other",
       "path": "/templates/other/openai-agents-sdk-with-vercel-sandbox-fastapi",
@@ -2484,6 +3337,15 @@
       "framework_or_category": "other",
       "path": "/templates/other/serverless-wordpress",
       "url": "https://vercel.com/templates/other/serverless-wordpress",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "xmcp-boilerplate",
+      "framework_or_category": "other",
+      "path": "/templates/other/xmcp-boilerplate",
+      "url": "https://vercel.com/templates/other/xmcp-boilerplate",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2615,6 +3477,15 @@
       "license_state": "NOT_REVIEWED"
     },
     {
+      "template_id": "blob-sveltekit",
+      "framework_or_category": "svelte",
+      "path": "/templates/svelte/blob-sveltekit",
+      "url": "https://vercel.com/templates/svelte/blob-sveltekit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
       "template_id": "get-started-with-upstash-redis-and-svelte-kit",
       "framework_or_category": "svelte",
       "path": "/templates/svelte/get-started-with-upstash-redis-and-svelte-kit",
@@ -2637,6 +3508,15 @@
       "framework_or_category": "svelte",
       "path": "/templates/svelte/kv-redis-sveltekit",
       "url": "https://vercel.com/templates/svelte/kv-redis-sveltekit",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "postgres-sveltekit",
+      "framework_or_category": "svelte",
+      "path": "/templates/svelte/postgres-sveltekit",
+      "url": "https://vercel.com/templates/svelte/postgres-sveltekit",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
@@ -2682,6 +3562,15 @@
       "framework_or_category": "vue",
       "path": "/templates/vue/vite-vue",
       "url": "https://vercel.com/templates/vue/vite-vue",
+      "source_state": "GALLERY_ROUTE_CAPTURED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED"
+    },
+    {
+      "template_id": "vuepress",
+      "framework_or_category": "vue",
+      "path": "/templates/vue/vuepress",
+      "url": "https://vercel.com/templates/vue/vuepress",
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
