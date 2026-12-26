@@ -54,6 +54,10 @@ jobs:
           assert d["verified"] and d["resource_count"] == 50, d
           print("PASS: verified all 50 curated source archives")
           PY
+      - name: Byte-level audit of all 50 repository archives
+        run: |
+          python -m unittest discover -s tests -p 'test_ekta_source_content_audit.py' -v
+          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --output source-content-audit.json
       - name: Test curated source packager
         run: python -m unittest discover -s tests -p 'test_ekta_curated_source_archive.py' -v
       - name: Build two ZIP volumes
@@ -64,6 +68,17 @@ jobs:
             --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json \
             --allowlist SOURCE/compute-atlas/curated-repository-set.json \
             --output release-assets
+      - name: Embed content audit and refresh checksums
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          report=Path("source-content-audit.json")
+          for archive in sorted(Path("release-assets").glob("*.zip")):
+              with zipfile.ZipFile(archive,"a",compression=zipfile.ZIP_STORED) as z:
+                  z.write(report,"source-content-audit.json")
+          PY
+          (cd release-assets && sha256sum *.zip > SHA256SUMS.txt)
       - name: Create draft source release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -84,6 +99,7 @@ jobs:
           name: ekta-curated-50-source-release-evidence-${{ github.run_id }}
           path: |
             preservation-manifest.json
+            source-content-audit.json
             release-assets/SHA256SUMS.txt
           if-no-files-found: warn
           retention-days: 30
