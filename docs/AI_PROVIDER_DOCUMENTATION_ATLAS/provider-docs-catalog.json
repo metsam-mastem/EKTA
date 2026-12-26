@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "EKTA-AIPDA-0001",
+  "reviewed_on": "2026-12-23",
+  "coverage_status": "INITIAL_BASELINE",
+  "policy": {
+    "acquisition_default": "METADATA_ONLY",
+    "full_text_mirroring": "NOT_AUTHORIZED_BY_DEFAULT",
+    "secret_storage": "PROHIBITED",
+    "provider_capabilities_require_page_and_version_evidence": true
+  },
+  "providers": [
+    {
+      "provider_id": "anthropic",
+      "display_name": "Anthropic Claude",
+      "documentation_root": "https://platform.claude.com/docs/",
+      "ekta_owner": "AI_PLATFORM_RUNTIME",
+      "surfaces": [
+        "Claude API",
+        "Messages API",
+        "Managed Agents",
+        "Agent SDK",
+        "Claude Code",
+        "MCP connector",
+        "Skills"
+      ],
+      "sources": [
+        {
+          "source_id": "AIPDA-ANTHROPIC-API",
+          "title": "Claude API overview",
+          "url": "https://platform.claude.com/docs/en/api/overview",
+          "areas": [
+            "authentication",
+            "endpoints",
+            "SDKs",
+            "rate-limits"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-ANTHROPIC-SDK",
+          "title": "SDKs CLI and libraries",
+          "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview",
+          "areas": [
+            "SDK",
+            "CLI",
+            "Terraform"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-ANTHROPIC-MCP",
+          "title": "MCP connector",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "areas": [
+            "MCP",
+            "remote-tools",
+            "OAuth"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-ANTHROPIC-SKILL",
+          "title": "Claude API skill",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill",
+          "areas": [
+            "agent-skills",
+            "progressive-disclosure"
+          ],
+          "status": "OFFICIAL_DOC_INDEXED"
+        }
+      ]
+    },
+    {
+      "provider_id": "openai",
+      "display_name": "OpenAI",
+      "documentation_root": "https://developers.openai.com/api/docs",
+      "ekta_owner": "AI_PLATFORM_RUNTIME",
+      "surfaces": [
+        "Responses API",
+        "Agents API",
+        "Agents SDK",
+        "Chat Completions",
+        "built-in tools",
+        "MCP",
+        "Realtime",
+        "Files",
+        "Vector Stores"
+      ],
+      "sources": [
+        {
+          "source_id": "AIPDA-OPENAI-RESPONSES",
+          "title": "Responses API overview",
+          "url": "https://developers.openai.com/api/reference/responses/overview",
+          "areas": [
+            "responses",
+            "state",
+            "multimodal",
+            "built-in-tools"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-OPENAI-MIGRATION",
+          "title": "Migrate to Responses API",
+          "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+          "areas": [
+            "migration",
+            "API-selection"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-OPENAI-FUNCTION",
+          "title": "Function calling",
+          "url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "areas": [
+            "tool-calling",
+            "JSON-schema"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-OPENAI-AGENTS",
+          "title": "Agents guide",
+          "url": "https://developers.openai.com/api/docs/guides/agents",
+          "areas": [
+            "Agents-API",
+            "Agents-SDK",
+            "runtime-selection"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-OPENAI-FILE-SEARCH",
+          "title": "File search",
+          "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+          "areas": [
+            "file-search",
+            "vector-stores",
+            "retrieval"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-OPENAI-TOOLS",
+          "title": "Using tools",
+          "url": "https://developers.openai.com/api/docs/guides/tools",
+          "areas": [
+            "built-in-tools",
+            "MCP",
+            "function-calling"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        }
+      ]
+    },
+    {
+      "provider_id": "deepseek",
+      "display_name": "DeepSeek",
+      "documentation_root": "https://api-docs.deepseek.com/",
+      "ekta_owner": "AI_PLATFORM_RUNTIME",
+      "surfaces": [
+        "Chat Completions",
+        "OpenAI-compatible interface",
+        "Anthropic-compatible interface",
+        "reasoning mode",
+        "JSON output",
+        "tool calls"
+      ],
+      "sources": [
+        {
+          "source_id": "AIPDA-DEEPSEEK-CHAT",
+          "title": "Chat Completions API",
+          "url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+          "areas": [
+            "chat-completions",
+            "request-schema",
+            "tool-messages"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-DEEPSEEK-MODELS",
+          "title": "Models and pricing",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "areas": [
+            "model-identifiers",
+            "limits",
+            "pricing",
+            "compatibility"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-DEEPSEEK-JSON",
+          "title": "JSON Output",
+          "url": "https://api-docs.deepseek.com/guides/json_mode/",
+          "areas": [
+            "structured-output",
+            "JSON-validation"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        }
+      ]
+    },
+    {
+      "provider_id": "google_gemini",
+      "display_name": "Google Gemini API",
+      "documentation_root": "https://ai.google.dev/gemini-api/docs",
+      "ekta_owner": "AI_PLATFORM_RUNTIME",
+      "surfaces": [
+        "Gemini API",
+        "Interactions API",
+        "GenerateContent API",
+        "Live API",
+        "function calling",
+        "embeddings",
+        "Google Gen AI SDK"
+      ],
+      "sources": [
+        {
+          "source_id": "AIPDA-GEMINI-START",
+          "title": "Gemini API getting started",
+          "url": "https://ai.google.dev/gemini-api/docs/get-started",
+          "areas": [
+            "quickstart",
+            "API-key",
+            "SDK",
+            "Interactions-API"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-GEMINI-REFERENCE",
+          "title": "Gemini platform APIs and reference",
+          "url": "https://docs.cloud.google.com/gemini/platform/apis",
+          "areas": [
+            "GenerateContent",
+            "Interactions",
+            "Live",
+            "embeddings",
+            "evaluation"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        }
+      ]
+    },
+    {
+      "provider_id": "google_cloud",
+      "display_name": "Google Cloud and Gemini platform",
+      "documentation_root": "https://docs.cloud.google.com/",
+      "ekta_owner": "AI_PLATFORM_RUNTIME",
+      "surfaces": [
+        "Gemini platform",
+        "ADK",
+        "Managed Agents",
+        "Cloud Run",
+        "MCP servers",
+        "IAM",
+        "Model Armor",
+        "observability"
+      ],
+      "sources": [
+        {
+          "source_id": "AIPDA-GCLOUD-OVERVIEW",
+          "title": "Gemini platform overview",
+          "url": "https://docs.cloud.google.com/gemini/platform/overview",
+          "areas": [
+            "agent-platform",
+            "governance",
+            "model-garden"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-GCLOUD-AGENTS",
+          "title": "Agents overview",
+          "url": "https://docs.cloud.google.com/gemini/platform/agents",
+          "areas": [
+            "agent-lifecycle",
+            "managed-runtime",
+            "ADK"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-GCLOUD-MCP",
+          "title": "Google Cloud MCP servers overview",
+          "url": "https://docs.cloud.google.com/mcp/overview",
+          "areas": [
+            "MCP",
+            "remote-servers",
+            "toolsets",
+            "security"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        },
+        {
+          "source_id": "AIPDA-GOOGLE-KNOWLEDGE-MCP",
+          "title": "Developer Knowledge MCP SDK",
+          "url": "https://developers.google.com/knowledge/mcp-sdk",
+          "areas": [
+            "documentation-retrieval",
+            "MCP-SDK",
+            "search_documents"
+          ],
+          "status": "OFFICIAL_DOC_REVIEWED"
+        }
+      ]
+    }
+  ]
+}
