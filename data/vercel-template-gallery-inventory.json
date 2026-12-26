@@ -11,7 +11,7 @@
     "unique_template_routes": 486,
     "detail_pages_fetched": 5,
     "source_archives_acquired": 0,
-    "license_reviews_completed": 1,
+    "license_reviews_completed": 2,
     "last_page_enumerated": 41,
     "next_page": null,
     "pages_content_observed": 41,
@@ -19,7 +19,7 @@
     "detail_pages_reviewed": 5,
     "detail_pages_fully_audited": 0,
     "security_config_reviews": 2,
-    "license_metadata_reviews": 4
+    "license_metadata_reviews": 5
   },
   "methodology": "Captured Vercel public template gallery pages 1–41. Pages 1–40 expose 12 template detail routes each; page 41 exposes 6 routes and page 42 exposes no template routes. This exhausts the observed main-gallery pagination as of 2026-12-26 (486 unique detail routes). Category filters and other independently curated pages are not claimed as exhaustively enumerated. One detail review exists for Payload Website Starter; other detail pages, source archives, full license/dependency reviews and builds remain pending. Four additional Vercel detail-page/source reviews were added: Platforms Starter Kit (no license evidence), Next.js & shadcn/ui Admin Dashboard (MIT root LICENSE verified), MCP Apps Next.js Starter (no license evidence), and an archived AI SDK Internal Knowledge Base (Apache-2.0 LICENSE verified). All are pinned to exact upstream revisions. Dependency review remains partial; no source archives or builds/tests have been performed.",
   "pages": [
