@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ekta-orchestrator",
+  "version": "0.1.0",
+  "description": "A governed orchestration companion for EKTA: discover capabilities, plan workflows, enforce approvals, and preserve evidence without assuming external access.",
+  "author": { "name": "EKTA" },
+  "repository": "https://github.com/metsam-mastem/EKTA",
+  "license": "MIT",
+  "keywords": ["EKTA", "orchestration", "governance", "local-first", "workflow", "Android"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "EKTA Orchestrator",
+        "shortDescription": "EKTA workflow governance",
+        "longDescription": "Plans and governs EKTA workflows across connected plugins, repository work, research, and Android-local execution. It distinguishes discovery, proposal, approval, execution, and verification; never invents tool availability or claims an action succeeded without evidence.",
+        "developerName": "EKTA",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": [
+          "Orchestrate this EKTA task with capability discovery, approvals, and evidence.",
+          "Audit the available tools and propose a safe parallel execution plan.",
+          "Turn these findings into traceable EKTA repository deliverables."
+        ]
+      }
+    }
+  }
+}
