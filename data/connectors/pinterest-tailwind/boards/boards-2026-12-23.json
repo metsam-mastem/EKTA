@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "platform": "Pinterest",
+    "connector": "Tailwind",
+    "accountId": "1664148",
+    "username": "eemeysam",
+    "timezone": "Asia/Tehran",
+    "accessStatus": "authorized"
+  },
+  "extraction": {
+    "observedAt": "2026-12-23",
+    "boardCount": 14,
+    "reportedPinCountSum": 14930,
+    "countSemantics": "Cached board counters; lower-bound estimate, not unique pin count."
+  },
+  "boards": [
+    {
+      "id": "362610276187576938",
+      "name": "Acoustic lighting",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 1871,
+      "pinsModifiedAt": "2026-12-20T16:51:07.113000Z"
+    },
+    {
+      "id": "362610276187577189",
+      "name": "Huge snake",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 1450,
+      "pinsModifiedAt": "2026-12-20T16:50:51.841000Z"
+    },
+    {
+      "id": "362610276187576444",
+      "name": "lamp",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 333,
+      "pinsModifiedAt": "2026-12-03T19:49:38.324000Z"
+    },
+    {
+      "id": "362610276187577190",
+      "name": "Leathercraft",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 68,
+      "pinsModifiedAt": "2026-11-17T13:36:50.665000Z"
+    },
+    {
+      "id": "362610276187576445",
+      "name": "mechanism",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 729,
+      "pinsModifiedAt": "2026-11-17T13:37:16.009000Z"
+    },
+    {
+      "id": "362610276187577187",
+      "name": "Neurographic art",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 9,
+      "pinsModifiedAt": "2026-10-15T14:23:25.635000Z"
+    },
+    {
+      "id": "362610276187577188",
+      "name": "Paper swan",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 5,
+      "pinsModifiedAt": "2026-09-12T14:49:55.975000Z"
+    },
+    {
+      "id": "362610276187576446",
+      "name": "Polaroids",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 3,
+      "pinsModifiedAt": "2026-10-20T17:18:09.216000Z"
+    },
+    {
+      "id": "362610276187577183",
+      "name": "Portable desk",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 12,
+      "pinsModifiedAt": "2026-09-12T14:49:32.078000Z"
+    },
+    {
+      "id": "362610276187576899",
+      "name": "Projects to try",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 104,
+      "pinsModifiedAt": "2026-09-13T00:44:08.846000Z"
+    },
+    {
+      "id": "362610276187353607",
+      "name": "Quick Saves",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 10331,
+      "pinsModifiedAt": "2026-10-05T03:17:54.066000Z"
+    },
+    {
+      "id": "362610276187577185",
+      "name": "sldraw",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 13,
+      "pinsModifiedAt": "2026-09-07T22:17:32.418000Z"
+    },
+    {
+      "id": "362610276187577186",
+      "name": "Wing scale",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 1,
+      "pinsModifiedAt": "2026-09-04T19:32:47.776000Z"
+    },
+    {
+      "id": "362610276187577020",
+      "name": "Woodcrafts",
+      "followerCount": 0,
+      "isCollaborator": false,
+      "isSecret": false,
+      "pinCount": 1,
+      "pinsModifiedAt": "2026-09-03T01:45:15.690000Z"
+    }
+  ]
+}
