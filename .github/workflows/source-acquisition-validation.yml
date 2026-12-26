@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'SOURCE/registry/**'
+      - 'SOURCE/RAKE/**'
+      - 'SOURCE/schemas/resource-manifest.schema.json'
       - 'SOURCE/compute-atlas/**'
       - 'SOURCE/scripts/**'
       - '.github/workflows/source-acquisition*.yml'
@@ -23,7 +25,11 @@ jobs:
           python-version: '3.12'
       - name: Validate source registries
         run: python SOURCE/scripts/validate_compute_catalog.py
-      - name: Run downloader unit tests
+      - name: Validate RAKE manifest syntax and acquisition plan
+        run: |
+          python -m json.tool SOURCE/RAKE/development-platform-starters.json > /dev/null
+          python SOURCE/scripts/resource_engine.py plan --manifest SOURCE/RAKE/development-platform-starters.json --cache "$RUNNER_TEMP/ekta-rake-plan-cache"
+      - name: Run downloader and RAKE unit tests
         env:
           PYTHONPATH: SOURCE/scripts
         run: python -m unittest discover -s SOURCE/scripts/tests -v
