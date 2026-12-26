@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hexa.workbench/schemas/mount-manifest.schema.json",
+  "title": "HEXA Local Mount Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mounts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mounts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mount"
+      }
+    }
+  },
+  "$defs": {
+    "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mount_id",
+        "label",
+        "adapter",
+        "required",
+        "permission_mode",
+        "locator",
+        "health_policy"
+      ],
+      "properties": {
+        "mount_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "adapter": {
+          "enum": [
+            "BROWSER_DIRECTORY_HANDLE",
+            "DESKTOP_FILESYSTEM",
+            "ANDROID_SAF",
+            "TERMUX_PATH",
+            "LINUX_MOUNT",
+            "NETWORK_SHARE",
+            "GIT_WORKTREE"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "permission_mode": {
+          "enum": [
+            "READ_ONLY",
+            "READ_WRITE"
+          ]
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "root_alias": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "relative_root": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "volume_label": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "expected_volume_id": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "browser_handle_key": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        },
+        "health_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "check_on_start",
+            "startup_timeout_ms",
+            "check_interval_seconds"
+          ],
+          "properties": {
+            "check_on_start": {
+              "type": "boolean"
+            },
+            "startup_timeout_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 30000
+            },
+            "check_interval_seconds": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 86400
+            }
+          }
+        },
+        "recovery_policy": {
+          "enum": [
+            "REQUIRE_USER_RECONNECT",
+            "RETRY_WITH_BACKOFF",
+            "MANUAL_ONLY"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    }
+  }
+}

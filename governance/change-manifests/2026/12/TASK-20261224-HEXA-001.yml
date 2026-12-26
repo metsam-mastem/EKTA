@@ -1,0 +1,309 @@
+{
+  "manifest_version": "1.0.0",
+  "task_id": "TASK-20261224-HEXA-001",
+  "created_at": "2026-12-24T03:09:20.497Z",
+  "actor": {
+    "actor_type": "ai_model",
+    "display_name": "ChatGPT",
+    "model": "GPT-6",
+    "provider": "OpenAI",
+    "agent_version": null,
+    "toolchain": [
+      "GitHub MCP",
+      "TinyFish browser-profile setup (GitHub sign-in not completed)",
+      "Python archive inspection",
+      "GitHub Actions CI",
+      "Web research"
+    ],
+    "session_or_run_id": null
+  },
+  "intent": "Repurpose the existing EKTA repository into HEXA, a browser-first, multi-platform, local-first and deterministic-first workbench. Reuse existing engines and knowledge assets, implement optional-resource behavior, audit source acquisition and preserve verifiable changes.",
+  "change_scope": [
+    "README.md",
+    ".github/workflows/repository-platform.yml",
+    "apps/hexa-workbench/",
+    "apps/repository-platform/",
+    "runtime/ekta_runtime/api.py",
+    "projects/hexa-workbench/",
+    "SOURCE/compute-atlas/",
+    "tools/source_artifact_recovery.py",
+    "tools/git-remote/identity_migrator.py",
+    "tests/",
+    "docs/EWAR/README.md",
+    "docs/REPOSITORY_RENAME_TO_HEXA.md"
+  ],
+  "operations": [
+    {
+      "operation": "modify",
+      "path": ".github/workflows/repository-platform.yml",
+      "summary": "Add HEXA asset triggers, PWA bundle validation, and prepared Pages deployment.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "README.md",
+      "summary": "Change repository-level product identity to HEXA while retaining EKTA as an internal subsystem lineage.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "SOURCE/compute-atlas/ARTIFACT_RECOVERY.md",
+      "summary": "Document safe recovery of the 50 verified source archives from temporary Actions artifacts.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "SOURCE/compute-atlas/acquisition-artifacts-2026-12-17.json",
+      "summary": "Pin acquisition artifact IDs, sizes, SHA-256 digests, expiry and recovery metadata.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "apps/hexa-workbench/README.md",
+      "summary": "Document the browser resource-health prototype and its platform limits.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "apps/hexa-workbench/index.html",
+      "summary": "Implement browser resource registry prototype, status themes, permission checks and standalone PWA mode.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "apps/repository-platform/app.js",
+      "summary": "Add navigation to the bundled HEXA workbench.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "apps/repository-platform/index.html",
+      "summary": "Add the HEXA entry point to the existing Repository Platform UI.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "apps/repository-platform/scripts/prepare-web.mjs",
+      "summary": "Bundle HEXA HTML and standalone runtime-mode marker into the existing PWA/Capacitor web root.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "apps/repository-platform/sw.js",
+      "summary": "Precache HEXA assets and isolate cache cleanup to the Repository Platform namespace.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "docs/EWAR/README.md",
+      "summary": "Document authenticated read-only EWAR API contract and evidence status.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "docs/REPOSITORY_RENAME_TO_HEXA.md",
+      "summary": "Define guarded repository identity migration, Pages and Actions constraints, and historical-record exclusions.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/ARCHITECTURE.md",
+      "summary": "Specify browser-first multi-platform architecture and failure-isolated resource dependencies.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/AUTOMATED_AUDIT_SNAPSHOT.md",
+      "summary": "Preserve revision-bound capability, graph, traceability, plugin and offline-readiness audit findings.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/CAPABILITY_MATRIX.md",
+      "summary": "Map existing registries, execution capabilities and subsystem integration status.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/MODULE_DISPOSITION.md",
+      "summary": "Classify repository modules for core reuse, worker integration, knowledge retention and review.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/README.md",
+      "summary": "Define HEXA scope, operating principles and integration references.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/REPOSITORY_ASSESSMENT_SNAPSHOT.md",
+      "summary": "Preserve the 100-record repository metadata assessment and its limitations.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/RESOURCE_CONTRACT.md",
+      "summary": "Define stable resource identity, optionality, availability states and dependency semantics.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/REUSE_INTEGRATION_MAP.md",
+      "summary": "Map existing EKTA/JARYAN engines and applications to HEXA integration roles.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/SECURITY.md",
+      "summary": "Specify scoped filesystem, shell, connector, network and worker permissions.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/SKILL_SOURCE_INDEX.md",
+      "summary": "Index 12 existing skill packages and three prompt assets without creating a parallel canonical registry.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/STATUS.md",
+      "summary": "Record implementation, evidence, test and migration status.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "projects/hexa-workbench/schemas/mount-manifest.schema.json",
+      "summary": "Add JSON Schema for portable resource mount manifests.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "runtime/ekta_runtime/api.py",
+      "summary": "Mount authenticated EWAR routes and serve the HEXA workbench static page.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "tests/git_remote/test_identity_migrator.py",
+      "summary": "Test guarded repository identity migration, exact and prefix exclusions, and symlink protection.",
+      "asset_ids": []
+    },
+    {
+      "operation": "modify",
+      "path": "tests/test_ewar.py",
+      "summary": "Add regression coverage for the EWAR API facade and authentication boundary.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "tests/test_hexa_contracts.py",
+      "summary": "Test resource contracts, static HTML behavior, PWA bundling and visible health-state themes.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "tests/test_source_artifact_recovery.py",
+      "summary": "Test artifact integrity, safe extraction, resumable batches and conflict protection.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "tools/git-remote/identity_migrator.py",
+      "summary": "Add dry-run-first repository-reference migration with exact and prefix exclusions for immutable historical records.",
+      "asset_ids": []
+    },
+    {
+      "operation": "create",
+      "path": "tools/source_artifact_recovery.py",
+      "summary": "Add sequential, hash-verified, restart-safe source archive recovery utility.",
+      "asset_ids": []
+    }
+  ],
+  "decisions": [
+    "Use the existing Repository Platform PWA/Capacitor shell; do not create a second PWA runtime.",
+    "Keep the browser shell startable when optional resources are absent; isolate failures to dependent workflow steps.",
+    "Use persistent visible health states and integrity quarantine rather than silently hiding missing resources.",
+    "Preserve existing EKTA/JARYAN module ownership and reuse canonical engines, registries and workflows.",
+    "Expose existing skill packages through a derived read-only source index; do not create a parallel canonical skill registry.",
+    "Keep binary source archives outside Git; commit only manifests, hashes, tools and documentation.",
+    "Use a sequential, bounded, hash-verified recovery process with restart-safe batch skipping.",
+    "Do not delete modules without dependency, ownership, provenance and test evidence.",
+    "Preserve historical GitHub event records and agent change manifests during repository identity migration.",
+    "Keep repository rename, merge and release as separate operations; rename waits for authenticated GitHub browser access."
+  ],
+  "alternatives_rejected": [
+    "Deleting broad groups of existing modules based only on directory names.",
+    "Committing multiple gigabytes of third-party source archives into Git history.",
+    "Creating duplicate orchestration, acquisition, skill or PWA systems.",
+    "Treating browser HTML as unrestricted access to arbitrary mounted filesystem paths.",
+    "Marking missing evidence, plugin execution or native runtime tests as PASS without evidence."
+  ],
+  "verification": {
+    "status": "PARTIAL",
+    "commands": [
+      "GitHub repository tree, branch, PR and workflow inspection through GitHub MCP.",
+      "GitHub Actions: EKTA validation run 51495621650 at prior code revision fe6e53ed13773b39dc831bf8f358b2164d679918.",
+      "GitHub Actions: Git Ecosystem Tooling run 51495045540.",
+      "GitHub Actions: WBR Foundation Checks run 51495045473.",
+      "GitHub Actions: SOURCE Acquisition Validation run 51495045568.",
+      "Downloaded and verified acquisition ledger artifact and source batch 45 artifact; checked five inner archive SHA-256 digests.",
+      "Current exact-head workflows for HEXA/PWA changes and prefix-exclusion tests are queued or pending."
+    ],
+    "results": [
+      "Current pull request #478 contains 32 changed files, 3,180 additions and 36 deletions at commit 58822c4b05df9490d37f604a5f3f297fb4052241; PR remains Draft and mergeable.",
+      "Previous full EKTA validation passed at fe6e53ed13773b39dc831bf8f358b2164d679918 before the latest PWA bundling and identity-exclusion changes.",
+      "Git Ecosystem Tooling, WBR Foundation Checks and SOURCE Acquisition Validation passed on earlier exact branch revisions; the new prefix-exclusion test awaits current-head CI.",
+      "Original Compute Atlas acquisition ledger reports 50 of 50 source archives valid and 3,369,550,719 source bytes; the recovery workflow's final ledger commit step failed after archive verification.",
+      "Five archives from batch 45 were downloaded and independently SHA-256 verified; complete local recovery of all 50 archives has NOT RUN.",
+      "Repository rename, PR merge, physical removable-drive tests and browser end-to-end tests have NOT RUN."
+    ],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/EKTA/pull/478",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51495621650",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51495045540",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51495045473",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/51495045568",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50033242623",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50035128982",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50034882788",
+      "https://github.com/metsam-mastem/EKTA/actions/runs/50599498912"
+    ]
+  },
+  "security_and_privacy": [
+    "Filesystem access is limited to explicit user-granted browser handles; manifests do not grant permissions.",
+    "Native shell, network, device and MCP actions remain separately permission-scoped; MCP is not treated as a sandbox.",
+    "Recovery utility verifies artifact and archive digests, rejects unsafe ZIP paths and symlinked destinations, and refuses conflicting existing files.",
+    "GitHub credentials are read from gh auth token or environment variables and are not printed or committed.",
+    "Repository identity migration defaults to dry-run and supports exact-path and directory-prefix exclusions for immutable historical records.",
+    "No source archive binaries, credentials or private user files were committed."
+  ],
+  "limitations": [
+    "Current exact-head CI for the latest PWA bundle, identity-exclusion tests and repository workflow changes is pending; previous successful runs do not certify the current head.",
+    "Browser end-to-end, removable-drive disconnect/reconnect, Android SAF and native desktop/Linux adapter tests remain NOT RUN.",
+    "All 50 source archives are not yet recovered to a durable user-selected vault. Eleven temporary Actions artifacts total approximately 6.114 GiB and the source batch artifacts expire 2027-01-16; the ledger artifact expires 2027-01-19.",
+    "Dropbox upload status in inspected batch 45 reports BLOCKED because GitHub Actions Dropbox OAuth secrets are not configured.",
+    "The 100-record repository assessment is metadata-only; it does not mean all 100 repositories were downloaded.",
+    "Two Git submodules (3DCAP and GTC) require explicit initialization or separate source acquisition.",
+    "Offline readiness remains NEEDS_REVIEW with 157 external references, 151 GitHub Actions uses references, 14 runtime URLs and two submodules.",
+    "The skill source index is derived and non-executable; skill runtime activation remains disabled pending policy, sandbox, permission and evidence gates.",
+    "Traceability evidence and link collections remain intentionally unregistered; the six claims in the audit snapshot are RESEARCHED, not mature verified claims.",
+    "GitHub Pages project-site URLs do not inherit repository rename redirects; external consumers of any Actions or workflow interfaces cannot be enumerated from this repository.",
+    "GitHub browser sign-in has not been completed; repository rename is therefore NOT RUN."
+  ],
+  "follow_up": [
+    "Wait for current exact-head EKTA validation, Repository Platform web/PWA/Android build, SOURCE validation and repository intelligence workflows.",
+    "After all required checks pass, mark PR #478 ready and squash-merge it into main.",
+    "Complete GitHub browser sign-in in the setup card, then rename metsam-mastem/EKTA to metsam-mastem/HEXA and verify Pages, Actions, clone URLs and redirects.",
+    "Run tools/source_artifact_recovery.py --dry-run, then recover the 50 source archives to a user-selected external vault before 2027-01-16.",
+    "Verify all 50 archive hashes, preserve license and NOTICE files, and classify NOASSERTION/GPL/LGPL sources before commercial integration.",
+    "Initialize and inspect the 3DCAP and GTC submodules.",
+    "Run offline PWA tests and physical removable-volume disconnect/reconnect tests.",
+    "Implement native Android SAF/Termux, desktop and Linux resource adapters with scoped permissions.",
+    "Classify offline dependencies and produce a reproducible offline package/wheelhouse profile.",
+    "Keep evidence and traceability namespace allocation behind the existing governance gate.",
+    "After rename, validate the GitHub Pages project URL and update local clone remotes; preserve old-name redirect and historical evidence URLs."
+  ],
+  "commit_sha": "58822c4b05df9490d37f604a5f3f297fb4052241",
+  "pull_request": "https://github.com/metsam-mastem/EKTA/pull/478"
+}

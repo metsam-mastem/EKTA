@@ -26,17 +26,15 @@ EWAR composes EKTA's existing workspaces, model gateway, plugin/agent registries
 
 ## Implemented vertical slice
 
-The current EWAR increment adds:
-
-- A stable capability catalog describing existing subsystem owners, operation maturity, invocation surfaces and side effects.
-- A strict allowlist for read-only inspection operations: Python runtime doctor, Android Forge doctor/engine list and UAPGE engine list.
+- Stable capability catalog describing existing subsystem owners, operation maturity, invocation surfaces and side effects.
+- Strict allowlist for read-only inspection operations: Python runtime doctor, Android Forge doctor/engine list and UAPGE engine list.
 - Authenticated FastAPI endpoints at `/api/v1/ewar/capabilities` and `/api/v1/ewar/invoke`.
-- Loopback-only access and fail-closed authentication; remote callers must use a reviewed SSH tunnel or private gateway that terminates locally. Direct public binding is not supported.
+- Loopback-only access and fail-closed authentication. Remote callers must use a reviewed SSH tunnel or private gateway that terminates locally. Direct public binding is not supported.
 - Tests for discovery, safe invocation, unknown-operation rejection, write-operation denial, authentication and non-loopback rejection.
 
-## Existing callable build surfaces
+**Integration correction in HEXA branch:** `runtime/ekta_runtime/api.py` now imports and mounts `create_ewar_router(...)` in the main FastAPI application. The same API serves the HEXA browser app at `/hexa/`. A regression test verifies both route registrations. This branch's CI must pass before this integration is considered verified.
 
-These are canonical subsystem entry points, not EWAR-owned duplicates:
+## Existing callable build surfaces
 
 | Target | Existing entry point | Current maturity |
 |---|---|---|
@@ -50,7 +48,7 @@ An adapter listed as `PARTIAL`, `CANDIDATE`, `NOT_IMPLEMENTED` or `NOT RUN` must
 
 ## Local operation
 
-Install the existing EKTA Python package in the repository environment, then run:
+Install the existing EKTA Python package in the repository environment:
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -58,16 +56,18 @@ ekta-ewar capabilities
 ekta-ewar invoke android_forge.doctor
 ```
 
-For the local HTTP facade, set `EWAR_API_TOKEN` to a random secret of at least 32 characters and start the existing API bound to loopback:
+For the local HTTP facade, set `EWAR_API_TOKEN` to a random secret of at least 32 characters and bind the API to loopback:
 
 ```bash
 export EWAR_API_TOKEN="<high-entropy-local-secret>"
 uvicorn ekta_runtime.api:app --host 127.0.0.1 --port 8000
 ```
 
+Open the workbench at `http://127.0.0.1:8000/hexa/`. The EWAR endpoints require `Authorization: Bearer <EWAR_API_TOKEN>`. The HEXA static page itself does not bypass the EWAR authentication or filesystem permission boundaries.
+
 ## API contract
 
-All requests require `Authorization: Bearer <EWAR_API_TOKEN>`, where the configured token is at least 32 characters and is stored outside Git.
+All requests to the EWAR endpoints require `Authorization: Bearer <EWAR_API_TOKEN>`. The configured token must be at least 32 characters and stored outside Git.
 
 ```http
 GET /api/v1/ewar/capabilities
@@ -81,6 +81,15 @@ Content-Type: application/json
 ```
 
 The invocation API rejects arbitrary shell commands, unknown operation IDs, arguments for no-argument inspection operations and write operations. Its result uses `INSPECTED`, not `PASS`, because environment discovery is not a build acceptance test.
+
+## Evidence status
+
+- Capability facade source: IMPLEMENTED in the EWAR subsystem.
+- Main FastAPI router mount and HEXA static route: implemented in the HEXA feature branch.
+- Regression tests: added; full EKTA validation passed at the immediately preceding code revision `fe6e53ed13773b39dc831bf8f358b2164d679918`; the latest documentation-only revision is pending revalidation.
+- Real Python wheel build, JAF Gradle/APK build, general ZIP build: NOT RUN.
+- Offline/hybrid/online end-to-end: NOT RUN.
+- No arbitrary subprocess execution or remote worker execution is enabled.
 
 ## Runtime profiles
 
@@ -112,11 +121,3 @@ The invocation API rejects arbitrary shell commands, unknown operation IDs, argu
 | EWAR-08 | Workbench UI and automation board | Human/AI shared task identity, job state, approvals and evidence views |
 
 Do not activate subprocess/container execution until the execution-adapter ADR, threat model, sandbox, resource controls and adversarial tests are accepted.
-
-## Evidence status
-
-- Capability facade source: IMPLEMENTED in this branch.
-- Focused tests: added; execution NOT RUN in this operation.
-- API registration and repository CI: pending.
-- Real Python wheel build, Android APK build, general ZIP build: NOT RUN.
-- Offline/hybrid/online end-to-end: NOT RUN.

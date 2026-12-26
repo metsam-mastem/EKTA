@@ -31,6 +31,7 @@ from .inference_api import create_inference_router
 from .forge_api import create_forge_router
 from .wbr import create_wbr_router
 from .compute import create_compute_router
+from .ewar import create_ewar_router
 
 DEFAULT_ROOT = Path(os.environ.get("EKTA_ROOT", Path(__file__).resolve().parents[2]))
 repository = AtlasRepository(DEFAULT_ROOT)
@@ -43,6 +44,7 @@ ueil_repository = UEILRepository(DEFAULT_ROOT)
 JBR_WEB_ROOT = DEFAULT_ROOT / "runtime" / "web" / "jbr"
 REPOSITORY_PLATFORM_WEB_ROOT = DEFAULT_ROOT / "apps" / "repository-platform"
 RETRO_GAME_WEB_ROOT = DEFAULT_ROOT / "apps" / "ekta-world-retro"
+HEXA_WEB_ROOT = DEFAULT_ROOT / "apps" / "hexa-workbench"
 
 app = FastAPI(
     title="EKTA Knowledge Runtime",
@@ -55,6 +57,8 @@ if REPOSITORY_PLATFORM_WEB_ROOT.is_dir():
     app.mount("/platform", StaticFiles(directory=str(REPOSITORY_PLATFORM_WEB_ROOT), html=True), name="repository-platform")
 if RETRO_GAME_WEB_ROOT.is_dir():
     app.mount("/retro-game", StaticFiles(directory=str(RETRO_GAME_WEB_ROOT), html=True), name="ekta-world-retro-game")
+if HEXA_WEB_ROOT.is_dir():
+    app.mount("/hexa", StaticFiles(directory=str(HEXA_WEB_ROOT), html=True), name="hexa-workbench")
 app.include_router(ici_media_share_router)
 app.include_router(creative_studio_router)
 app.include_router(content_operations_router)
@@ -64,6 +68,7 @@ app.include_router(create_inference_router())
 app.include_router(create_forge_router(DEFAULT_ROOT))
 app.include_router(create_wbr_router(DEFAULT_ROOT / ".ekta" / "wbr" / "artifacts", os.environ.get("WBR_API_TOKEN")))
 app.include_router(create_compute_router(DEFAULT_ROOT / ".ekta" / "compute" / "jobs"))
+app.include_router(create_ewar_router(DEFAULT_ROOT, os.environ.get("EWAR_API_TOKEN")))
 app.state.creative_project_store = CreativeProjectStore(DEFAULT_ROOT)
 app.state.content_operations_store = ContentStore(DEFAULT_ROOT)
 

@@ -5,6 +5,7 @@ on:
     branches: [main, "feat/universal-repository-platform"]
     paths:
       - "apps/repository-platform/**"
+      - "apps/hexa-workbench/**"
       - "docs/REPOSITORY_PLATFORM/**"
       - ".github/workflows/repository-platform.yml"
       - "runtime/ekta_runtime/api.py"
@@ -39,7 +40,14 @@ jobs:
         working-directory: apps/repository-platform
         run: |
           node --check app.js
+          node --check scripts/prepare-web.mjs
           node -e "const fs=require('fs'); JSON.parse(fs.readFileSync('manifest.webmanifest')); JSON.parse(fs.readFileSync('capacitor.config.json')); JSON.parse(fs.readFileSync('package.json'));"
+      - name: Build and verify offline HEXA PWA bundle
+        working-directory: apps/repository-platform
+        run: |
+          node scripts/prepare-web.mjs
+          test -s www/hexa/index.html
+          node -e "const m=JSON.parse(require('fs').readFileSync('www/hexa/runtime-mode.json')); if(m.mode!=='standalone-pwa'||m.runtime_api!==false) process.exit(1);"
       - name: Verify required PWA assets
         run: |
           test -s apps/repository-platform/index.html
@@ -91,10 +99,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare offline PWA assets
+        working-directory: apps/repository-platform
+        run: node scripts/prepare-web.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/repository-platform
+          path: apps/repository-platform/www
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

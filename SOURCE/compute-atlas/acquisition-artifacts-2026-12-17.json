@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Recover already acquired and integrity-verified Compute Atlas source archives from temporary GitHub Actions artifacts. This manifest does not authorize installation, execution, or redistribution.",
+  "acquisition_ledger": {
+    "run_id": 50599498912,
+    "artifact_id": 17355550957,
+    "name": "ekta-source-integrity-ledger-50599498912",
+    "size_in_bytes": 7053,
+    "digest": "sha256:f984d7810ae7d3ba5edc0b6caa43c81030d08211cc50d8331d36aaaf12f890f6",
+    "expires_at": "2027-01-19T08:06:52Z",
+    "expected_repositories": 50,
+    "expected_valid_repositories": 50,
+    "expected_source_bytes": 3369550719,
+    "expected_source_gib": 3.138,
+    "workflow_conclusion": "failure",
+    "workflow_failure_step": "Commit verified acquisition ledger",
+    "preceding_verification_step": "Verify all source archives and create ledger — success",
+    "ledger_json_bytes": 36536,
+    "ledger_json_sha256": "15763129c979947ea1e2a0c4f161a68d1129337ecfe14447e102ad8f9a18d6b5"
+  },
+  "artifact_total_size_bytes": 6564915822,
+  "artifact_total_size_gib": 6.114054305,
+  "artifacts": [
+    {
+      "run_id": 50033242623,
+      "artifact_id": 17103999422,
+      "name": "ekta-source-batch-0-50033242623",
+      "size_in_bytes": 334731702,
+      "digest": "sha256:77c48a59cd752ce3e8028978364b4df9fcc59dd47d4f69c8785b4f8ace4e5fba",
+      "expires_at": "2027-01-16T10:38:04Z",
+      "batch_offset": 0
+    },
+    {
+      "run_id": 50033242623,
+      "artifact_id": 17105857475,
+      "name": "ekta-source-batch-5-50033242623",
+      "size_in_bytes": 236143185,
+      "digest": "sha256:77f99d30b5a7e5e992efd11f5384e9eb20d7d2d7550889a7ce89a398d8467339",
+      "expires_at": "2027-01-16T10:39:08Z",
+      "batch_offset": 5
+    },
+    {
+      "run_id": 50033242623,
+      "artifact_id": 17105696944,
+      "name": "ekta-source-batch-10-50033242623",
+      "size_in_bytes": 985345076,
+      "digest": "sha256:06eb26198065c04042f5e997082c6e5b00ad59ea6236cdfafa4b492a021773eb",
+      "expires_at": "2027-01-16T10:41:42Z",
+      "batch_offset": 10
+    },
+    {
+      "run_id": 50033242623,
+      "artifact_id": 17106431423,
+      "name": "ekta-source-batch-15-50033242623",
+      "size_in_bytes": 2047410537,
+      "digest": "sha256:51ca4e139a072242140bb6a3ec29f813d196c6929d570a741362d81c5d6039db",
+      "expires_at": "2027-01-16T10:46:19Z",
+      "batch_offset": 15
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17107376099,
+      "name": "ekta-source-batch-20-50035128982",
+      "size_in_bytes": 505728154,
+      "digest": "sha256:465ae076f7a4a9415af464964841ae21c34869a1f60957a32aed8a9b29a0e72e",
+      "expires_at": "2027-01-16T10:49:15Z",
+      "batch_offset": 20
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17107351500,
+      "name": "ekta-source-batch-25-50035128982",
+      "size_in_bytes": 592845969,
+      "digest": "sha256:38709f712aaaeeb62a38ece9c82b4d8f64638aa9140705eee01df4ea72aae450",
+      "expires_at": "2027-01-16T10:51:17Z",
+      "batch_offset": 25
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17107710213,
+      "name": "ekta-source-batch-30-50035128982",
+      "size_in_bytes": 633383125,
+      "digest": "sha256:f86788fdc9ed2920825992ae6b0161d7383a1a7fb791aeba040c1143e3244292",
+      "expires_at": "2027-01-16T10:53:03Z",
+      "batch_offset": 30
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17107307393,
+      "name": "ekta-source-batch-35-50035128982",
+      "size_in_bytes": 227018621,
+      "digest": "sha256:4a133379f009e3a26e88a63e9b158d9a541b40b01ce6ea849df087fc82379524",
+      "expires_at": "2027-01-16T10:54:05Z",
+      "batch_offset": 35
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17105704913,
+      "name": "ekta-source-batch-40-50035128982",
+      "size_in_bytes": 865055967,
+      "digest": "sha256:d19c7bf502dc558073b19ed12243c8a826d572f4f80f0e2f57648d897b864b76",
+      "expires_at": "2027-01-16T10:56:36Z",
+      "batch_offset": 40
+    },
+    {
+      "run_id": 50035128982,
+      "artifact_id": 17106537750,
+      "name": "ekta-source-batch-45-50035128982",
+      "size_in_bytes": 90589581,
+      "digest": "sha256:cd768e778a528a52756a66a752f8ba752f2d0c79d84e9f29954b4b1c6867e470",
+      "expires_at": "2027-01-16T10:57:37Z",
+      "batch_offset": 45
+    },
+    {
+      "run_id": 50034882788,
+      "artifact_id": 17106530943,
+      "name": "ekta-ardour-source-50034882788",
+      "size_in_bytes": 46663905,
+      "digest": "sha256:14811f855f4b03c3b4b86462f8e036166884a7f45559244b5e372d77469eeea3",
+      "expires_at": "2027-01-16T10:47:24Z",
+      "batch_offset": null
+    }
+  ],
+  "verification": {
+    "verified_locally": [
+      {
+        "artifact_id": 17355550957,
+        "name": "ekta-source-integrity-ledger.zip",
+        "size_in_bytes": 7053,
+        "digest": "sha256:f984d7810ae7d3ba5edc0b6caa43c81030d08211cc50d8331d36aaaf12f890f6"
+      },
+      {
+        "artifact_id": 17106537750,
+        "name": "ekta-source-batch-45.zip",
+        "size_in_bytes": 90589581,
+        "digest": "sha256:cd768e778a528a52756a66a752f8ba752f2d0c79d84e9f29954b4b1c6867e470"
+      }
+    ],
+    "remaining_artifact_hashes": "must be verified by recovery script before promotion",
+    "source_archive_hashes": "all 50 were reported verified by acquisition ledger; recovery script rechecks each archive"
+  },
+  "policy": {
+    "default_destination": "./EKTA_SOURCE_VAULT_2026-12-17",
+    "download_sequentially": true,
+    "commit_binary_archives_to_git": false,
+    "execute_or_install": false,
+    "extract_by_default": false,
+    "preserve_license_and_notice_files": true,
+    "redistribute": false
+  }
+}
