@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -157,6 +157,19 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
+## 8. Initial license evidence observations
+
+These are repository-level observations from public upstream pages, not blanket approval of all transitive dependencies, sample assets, fonts, model weights or hosted services.
+
+| Candidate | Observed license / rights statement | Evidence | Remaining review |
+|---|---|---|---|
+| Vercel AI SDK | Apache-2.0 | https://github.com/vercel/ai/blob/main/LICENSE | Pin commit; review package dependencies, bundled examples and notices. |
+| Vercel Workflow Examples | MIT | https://github.com/vercel/workflow-examples/blob/main/LICENSE | Pin commit; review sample-specific assets and dependencies. |
+| Next.js SaaS Starter | GitHub repository listing reports MIT | https://github.com/nextjs/saas-starter | Verify exact LICENSE file at pinned commit and review Stripe/other service dependencies. |
+| Lovable generated project code | Lovable states user ownership subject to third-party rights | https://docs.lovable.dev/introduction/faq | Does not establish a blanket license for every community template, asset or dependency. Review each remixed project. |
+
+No candidate above is marked ACQUIRED or commercially cleared by this observation. The machine-readable catalog retains per-entry license evidence and scope notes.
+
 ## 8. Lifecycle and evidence semantics
 
 DISCOVERED → IDENTIFIED → RIGHTS_REVIEWED → VERSION_PINNED → ACQUIRED → HASH_VERIFIED → SECURITY_REVIEWED → BUILD_TESTED → VALIDATED → INTEGRATION_APPROVED
@@ -170,7 +183,7 @@ Allowed reporting states:
 
 Asset lifecycle states are independent from quality-test states. An item may be ACQUIRED but NOT_RUN for build validation.
 
-## 9. Next execution increments
+## 10. Next execution increments
 
 1. Complete page-by-page discovery of each gallery with pagination and capture timestamp.
 2. Resolve template-to-repository identity and pin default branch/commit.
@@ -181,7 +194,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 7. Map validated templates to UAPGE target profiles and WBR build/test workflows.
 8. Add only reusable, rights-cleared modules to the shared component/template library.
 
-## 10. Evidence references
+## 11. Evidence references
 
 - Google AI Studio Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
 - Google AI plans: https://one.google.com/about/google-ai-plans/
@@ -192,4 +205,4 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
-- Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build
+- Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/main/LICENSE\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
