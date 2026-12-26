@@ -19,9 +19,13 @@
     "detail_pages_reviewed": 5,
     "detail_pages_fully_audited": 0,
     "security_config_reviews": 2,
-    "license_metadata_reviews": 5
+    "license_metadata_reviews": 5,
+    "category_pages_observed": 6,
+    "category_template_routes_observed": 72,
+    "unique_category_template_routes": 62,
+    "category_coverage_state": "SAMPLED_NOT_EXHAUSTIVE"
   },
-  "methodology": "Captured Vercel public template gallery pages 1–41. Pages 1–40 expose 12 template detail routes each; page 41 exposes 6 routes and page 42 exposes no template routes. This exhausts the observed main-gallery pagination as of 2026-12-26 (486 unique detail routes). Category filters and other independently curated pages are not claimed as exhaustively enumerated. One detail review exists for Payload Website Starter; other detail pages, source archives, full license/dependency reviews and builds remain pending. Four additional Vercel detail-page/source reviews were added: Platforms Starter Kit (no license evidence), Next.js & shadcn/ui Admin Dashboard (MIT root LICENSE verified), MCP Apps Next.js Starter (no license evidence), and an archived AI SDK Internal Knowledge Base (Apache-2.0 LICENSE verified). All are pinned to exact upstream revisions. Dependency review remains partial; no source archives or builds/tests have been performed.",
+  "methodology": "Captured Vercel public template gallery pages 1–41. Pages 1–40 expose 12 template detail routes each; page 41 exposes 6 routes and page 42 exposes no template routes. This exhausts the observed main-gallery pagination as of 2026-12-26 (486 unique detail routes). Category filters and other independently curated pages are not claimed as exhaustively enumerated. One detail review exists for Payload Website Starter; other detail pages, source archives, full license/dependency reviews and builds remain pending. Four additional Vercel detail-page/source reviews were added: Platforms Starter Kit (no license evidence), Next.js & shadcn/ui Admin Dashboard (MIT root LICENSE verified), MCP Apps Next.js Starter (no license evidence), and an archived AI SDK Internal Knowledge Base (Apache-2.0 LICENSE verified). All are pinned to exact upstream revisions. Dependency review remains partial; no source archives or builds/tests have been performed. Six category-filtered listings were sampled separately (Next.js, React, SaaS, Other, Starter and AI), capturing 72 category-page template links and 62 unique routes across those category views. This is a sample only; category filters may have additional pagination/load-more results and overlapping routes.",
   "pages": [
     {
       "page": 1,
@@ -5512,6 +5516,134 @@
       "dependency_review_state": "PARTIAL",
       "build_test_state": "NOT_RUN",
       "redistribution_state": "NOT_APPROVED"
+    }
+  ],
+  "category_observations": [
+    {
+      "category": "next.js",
+      "url": "https://vercel.com/templates/next.js",
+      "title": "Next.js Starter Templates & Themes - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/jev-and-ai-sdk",
+        "https://vercel.com/templates/next.js/empathic-voice-interface-starter",
+        "https://vercel.com/templates/next.js/documentation-starter-kit",
+        "https://vercel.com/templates/next.js/lead-processing-agent",
+        "https://vercel.com/templates/next.js/vercel-shop",
+        "https://vercel.com/templates/next.js/app-directory",
+        "https://vercel.com/templates/next.js/portfolio-starter-kit",
+        "https://vercel.com/templates/next.js/platforms-starter-kit",
+        "https://vercel.com/templates/next.js/customer-reviews-ai-summary-nextjs-vercel",
+        "https://vercel.com/templates/next.js/blog-starter-kit",
+        "https://vercel.com/templates/next.js/isr-blog-nextjs-wordpress",
+        "https://vercel.com/templates/next.js/nextjs-contentlayer"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
+    },
+    {
+      "category": "react",
+      "url": "https://vercel.com/templates/react",
+      "title": "React Starter Templates & Themes for Websites + Apps - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/react/redwood",
+        "https://vercel.com/templates/react/preact",
+        "https://vercel.com/templates/react/microfrontends-single-spa",
+        "https://vercel.com/templates/react/vite-react",
+        "https://vercel.com/templates/react/create-react-app",
+        "https://vercel.com/templates/next.js/openai-assistants-quickstart",
+        "https://vercel.com/templates/react/turborepo-design-system",
+        "https://vercel.com/templates/nitro/nitro-websockets-starter",
+        "https://vercel.com/templates/react/Docusaurus",
+        "https://vercel.com/templates/react/docusaurus-2",
+        "https://vercel.com/templates/react/vite-fastapi-starter",
+        "https://vercel.com/templates/next.js/forums-starter"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
+    },
+    {
+      "category": "saas",
+      "url": "https://vercel.com/templates/saas",
+      "title": "SaaS Website Templates & Starters for React, Next.js and More - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/nuxt/onelink",
+        "https://vercel.com/templates/next.js/nextjs-enterprise-boilerplate",
+        "https://vercel.com/templates/astro/syntro",
+        "https://vercel.com/templates/next.js/platforms-starter-kit",
+        "https://vercel.com/templates/next.js/envshare",
+        "https://vercel.com/templates/astro/astroship",
+        "https://vercel.com/templates/astro/odyssey",
+        "https://vercel.com/templates/next.js/xata-search",
+        "https://vercel.com/templates/next.js/visactor-nextjs-template",
+        "https://vercel.com/templates/next.js/next-js-saas-website-starter",
+        "https://vercel.com/templates/next.js/finwise-saas-landing-page",
+        "https://vercel.com/templates/next.js/replicache-starter"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
+    },
+    {
+      "category": "other",
+      "url": "https://vercel.com/templates/other",
+      "title": "Other Templates & Starters to Explore - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/other/add-api-external-origin-routing-rule",
+        "https://vercel.com/templates/other/express-js-on-vercel",
+        "https://vercel.com/templates/other/ratzilla",
+        "https://vercel.com/templates/other/block-ai-bots-firewall-rule",
+        "https://vercel.com/templates/other/html-starter",
+        "https://vercel.com/templates/other/block-bad-bots-firewall-rule",
+        "https://vercel.com/templates/other/astro-micro",
+        "https://vercel.com/templates/other/middleware-rate-limit",
+        "https://vercel.com/templates/other/xmcp-boilerplate",
+        "https://vercel.com/templates/other/emergency-redirect-firewall-rule",
+        "https://vercel.com/templates/other/block-wordpress-urls-firewall-rule",
+        "https://vercel.com/templates/other/mdxpress"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
+    },
+    {
+      "category": "starter",
+      "url": "https://vercel.com/templates/starter",
+      "title": "Find your Starter Templates Templates - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/next.js/jev-and-ai-sdk",
+        "https://vercel.com/templates/eve/eve-chat-template",
+        "https://vercel.com/templates/next.js/app-directory",
+        "https://vercel.com/templates/nuxt/nuxtjs-boilerplate",
+        "https://vercel.com/templates/next.js/nextjs-contentlayer",
+        "https://vercel.com/templates/next.js/nextjs-enterprise-boilerplate",
+        "https://vercel.com/templates/svelte/sveltekit-boilerplate",
+        "https://vercel.com/templates/next.js/sanity-next-js-clean-app",
+        "https://vercel.com/templates/next.js/sanity-next-js-personal-website",
+        "https://vercel.com/templates/python/django-notes",
+        "https://vercel.com/templates/python/django-rest-framework",
+        "https://vercel.com/templates/python/django-hello-world"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
+    },
+    {
+      "category": "ai",
+      "url": "https://vercel.com/templates/ai",
+      "title": "AI App Templates and Project Examples with AI SDK - Vercel",
+      "template_routes": [
+        "https://vercel.com/templates/eve/eve-coding-agent-template",
+        "https://vercel.com/templates/eve/eve-company-brain-template",
+        "https://vercel.com/templates/next.js/jev-and-ai-sdk",
+        "https://vercel.com/templates/eve/eve-chat-template",
+        "https://vercel.com/templates/next.js/empathic-voice-interface-starter",
+        "https://vercel.com/templates/next.js/lead-processing-agent",
+        "https://vercel.com/templates/next.js/customer-reviews-ai-summary-nextjs-vercel",
+        "https://vercel.com/templates/next.js/morphic-ai-answer-engine-generative-ui",
+        "https://vercel.com/templates/eve/eve-mem0-agent",
+        "https://vercel.com/templates/nitro/durable-imessage-ai-agent",
+        "https://vercel.com/templates/eve/bell-stack",
+        "https://vercel.com/templates/eve/eve-discord-agent"
+      ],
+      "route_count": 12,
+      "coverage_state": "SAMPLED_CATEGORY_PAGE_ONLY"
     }
   ]
 }
