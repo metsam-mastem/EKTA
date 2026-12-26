@@ -17,7 +17,8 @@
     "pages_content_observed": 35,
     "pages_route_enumerated": 28,
     "detail_pages_reviewed": 1,
-    "detail_pages_fully_audited": 0
+    "detail_pages_fully_audited": 0,
+    "security_config_reviews": 1
   },
   "methodology": "Captured public Vercel template gallery pages 1–28. Twelve template detail links were exposed on each page in this snapshot, giving 336 unique routes. Page 28 links forward to page 29; later pages, filters, duplicate routes across categories and individual detail pages remain unreviewed. Inventory is PARTIAL. Content observations for gallery pages 29–35 were added on 2026-12-26, but route extraction was not complete for those pages and they are not counted in the 336-route inventory. One high-value detail review was added for Payload Website Starter at pinned repository revision c3bb921197a77055b2870b1f63206c935adb3893; build/test was not run and redistribution is not approved.",
   "pages": [
@@ -3668,21 +3669,26 @@
         "Vercel Blob"
       ],
       "security_notes": [
-        "CRON_SECRET, PAYLOAD_SECRET and PREVIEW_SECRET required; keep server-side.",
-        "Inspect database access control and collection permissions before production.",
-        "Do not assume preview secrets or provider credentials are configured securely by default."
+        "Users collection sets admin, create, delete, read and update access to the authenticated predicate.",
+        "Scheduled job endpoint allows authenticated users or a Bearer token matching CRON_SECRET; CRON_SECRET must be set and protected.",
+        "PAYLOAD_SECRET, POSTGRES_URL, NEXT_PUBLIC_SERVER_URL, CRON_SECRET and PREVIEW_SECRET are present in .env.example as deployment configuration inputs.",
+        "payload.config.ts defaults PAYLOAD_SECRET to an empty string when absent; production startup/deployment checks must enforce a non-empty strong secret.",
+        "Do not expose BLOB_READ_WRITE_TOKEN, CRON_SECRET, PAYLOAD_SECRET or PREVIEW_SECRET to client-side bundles."
       ],
       "risk_notes": [
         "Payload 4.0.0-beta.15 is a prerelease dependency line at this revision; verify stable release compatibility before production adoption.",
         "The template's Node engine excludes older Node LTS releases.",
-        "Neon and Vercel Blob introduce external service dependencies and possible usage charges."
+        "Neon and Vercel Blob introduce external service dependencies and possible usage charges.",
+        "The configuration defaults PAYLOAD_SECRET to an empty string when missing; deployment validation must reject this state.",
+        "The job runner endpoint accepts bearer CRON_SECRET; protect the secret and restrict who can trigger scheduled jobs."
       ],
       "adoption_assessment": "HIGH_VALUE_REFERENCE_WITH_RUNTIME_AND_DEPENDENCY_RISKS",
       "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
       "license_state": "PACKAGE_AND_REPOSITORY_METADATA_MIT_ROOT_FILE_NOT_INDEPENDENTLY_REVIEWED",
       "dependency_review_state": "PARTIAL",
       "build_test_state": "NOT_RUN",
-      "redistribution_state": "NOT_APPROVED"
+      "redistribution_state": "NOT_APPROVED",
+      "operational_review_state": "CONFIG_AND_ACCESS_RULES_REVIEWED"
     }
   ]
 }
