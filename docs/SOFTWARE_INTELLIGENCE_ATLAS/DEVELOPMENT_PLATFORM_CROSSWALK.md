@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.3.1  
+**Version:** 0.3.2  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -190,7 +190,7 @@ These are analyst triage decisions based on the public template descriptions, no
 - Inventory file: `data/vercel-template-gallery-inventory.json`
 - Snapshot: 2026-12-26; pages 1–41 enumerated, 486 unique template detail routes (12 per page for pages 1–40; 6 on page 41).
 - Pages 1–41 are route-enumerated; page 42 exposes no template routes. Main-gallery pagination is exhausted for this snapshot (486 unique routes). Category-filtered listings and individual template detail audits are separate; therefore the inventory is **MAIN-GALLERY COMPLETE / CATEGORY COVERAGE PARTIAL**.
-- Detail pages fetched and reviewed: 1 (Payload Website Starter); fully completed license reviews: 0; source archives acquired: 0. Its package declares MIT and GitHub repository metadata reports MIT, but the root LICENSE file was not independently retrieved.
+- Vercel detail pages fetched/reviewed: 5 (Payload Website Starter, Platforms Starter Kit, Next.js & shadcn/ui Admin Dashboard, MCP Apps Next.js Starter, and archived AI SDK Internal Knowledge Base). Two exact root LICENSE files were verified (MIT and Apache-2.0); one additional package-level MIT declaration and repository metadata were observed; two projects have no license evidence. Source archives acquired: 0.
 - Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
 - High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
 
@@ -238,6 +238,18 @@ The PR validation workflow now runs the RAKE manifest plan and the existing RAKE
 - Security review: the Users collection gates admin and CRUD operations on authentication; scheduled jobs accept authenticated requests or a Bearer token matching CRON_SECRET. The configuration falls back to an empty PAYLOAD_SECRET when missing, so deployment validation must enforce a non-empty strong secret and keep all service secrets server-side.
 - Evidence state: repository path and pinned revision verified; package/repository metadata reports MIT but root LICENSE file not independently retrieved; source not archived; dependency review partial; build/test NOT RUN; redistribution NOT APPROVED.
 
+
+### Additional Vercel starter audits
+
+| Candidate | Pinned source | License evidence | Engineering assessment |
+|---|---|---|---|
+| Platforms Starter Kit | `vercel/platforms@ec12e65709c8263dd3462c4d33261851b8a3157d` | No repository license metadata or root LICENSE found | Strong multi-tenant subdomain/Redis reference; reuse blocked pending rights evidence |
+| Next.js & shadcn/ui Admin Dashboard | `arhamkhnz/next-shadcn-admin-dashboard@d232e12ccab8474daf7bc5c86123fc4fd96572f3` | Exact root MIT LICENSE verified | Strong dashboard/UI reference; backend authorization and dependency review remain |
+| MCP Apps Next.js Starter | `vercel-labs/mcp-apps-nextjs-starter@2ebbdeaa2597b6a279f7d672d1d2f0540a44e806` | No repository license metadata or root LICENSE found | Very high-value MCP Apps architecture; Origin validation, CSP, CORS and host sandbox behavior documented; reuse blocked pending rights evidence |
+| AI SDK Internal Knowledge Base | `vercel-labs/ai-sdk-preview-internal-knowledge-base@00ed758c28f33d9fa03f10040e7be1d01c2b7913` | Exact root Apache-2.0 LICENSE verified | Archived RAG reference only; obsolete Next.js canary/React RC/AI SDK 4 stack requires modernization |
+
+All four candidates are pinned and detail-reviewed. Dependency review remains partial; builds/tests NOT RUN; source archives not acquired; redistribution not approved. The archived RAG starter is not recommended as a production base. The MCP Apps starter is architecturally relevant to EKTA's connector and widget integration, but source rights are unresolved.
+
 ## 9. Initial license evidence observations
 
 These are repository-level observations from public upstream pages, not blanket approval of all transitive dependencies, sample assets, fonts, model weights or hosted services.
@@ -283,7 +295,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, page observations and detail/security reviews: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, five detail reviews and security/license evidence: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
