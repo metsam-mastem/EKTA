@@ -27,6 +27,8 @@ jobs:
       tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test archive planner
+        run: python -m unittest discover -s tests -p 'test_ekta_artifact_archive.py' -v
       - name: Inventory all retained artifacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,5 +101,8 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" > release.json
           COUNT="$(jq '[.assets[].name | select(test("^ekta-actions-archive-part-[0-9]+\\.zip$"))] | length' release.json)"
           test "$COUNT" -eq 10
+          jq -r '.assets[] | select(.name | test("^ekta-actions-archive-part-[0-9]+\\.zip$")) | "\(.digest | sub("^sha256:";""))  \(.name)"' release.json > SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 10
+          gh release upload "$TAG" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
           jq -r '.assets[] | [.name,.size] | @tsv' release.json
           gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
