@@ -63,7 +63,7 @@ A proposed concept must include a problem statement, target users, capability ma
 
 ## Initial catalog
 
-The first catalog is a 26-record curated seed, not an exhaustive census of all software. It deliberately mixes newer or fast-moving projects with mature reference tools. Each record links to an upstream project; release, license, platform support and current maintenance must be rechecked before a deployment decision.
+The first catalog was a 26-record curated seed and now contains 33 curated software records, not an exhaustive census of all software. It deliberately mixes newer or fast-moving projects with mature reference tools. Each record links to an upstream project; release, license, platform support and current maintenance must be rechecked before a deployment decision.
 
 See [Software catalog](../../data/software-catalog.json), [Architecture](ARCHITECTURE.md), [Discovery protocol](DISCOVERY_PROTOCOL.md) and [Commercialization assessment](COMMERCIALIZATION.md).
 
@@ -81,4 +81,4 @@ Initial implementation status:
 
 ## Development platform ecosystem
 
-See [Development Platform Ecosystem Crosswalk](DEVELOPMENT_PLATFORM_CROSSWALK.md) and the [curated development resource discovery catalog](../../data/development-resource-catalog.json). The crosswalk maps Google AI Studio, Google One/AI plans, Google Flow, Lovable, AppDeploy, Vercel and Supabase to existing ESIA, Design Resource Atlas, Application Atlas, SOURCE/RAKE, UAPGE and Universal Workbench authorities. It is a non-exhaustive discovery baseline; it does not claim that templates were downloaded or tested.
+See [Development Platform Ecosystem Crosswalk](DEVELOPMENT_PLATFORM_CROSSWALK.md) and the [curated development resource discovery catalog](../../data/development-resource-catalog.json). The crosswalk maps Google AI Studio, Google One/AI plans, Google Flow, Lovable, AppDeploy, Vercel and Supabase to existing ESIA, Design Resource Atlas, Application Atlas, SOURCE/RAKE, UAPGE and Universal Workbench authorities. It is a non-exhaustive cross-platform discovery baseline. The Lovable sitemap snapshot is separately enumerated in the [227-template inventory](../../data/lovable-template-inventory.json), with 23 category routes and 250 unique sitemap paths. Per-template source, license and preview audits remain pending. The first pinned Vercel source batch is governed by [RAKE manifest](../../SOURCE/RAKE/development-platform-starters.json) and the [manual acquisition workflow](../../.github/workflows/rake-development-platform-acquisition.yml); source archives are not yet acquired.
