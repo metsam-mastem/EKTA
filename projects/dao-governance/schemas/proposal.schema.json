@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.example/schemas/proposal.schema.json",
+  "title": "EKTA DAO Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_id", "dao_id", "title", "proposer_id", "category", "body", "created_at"],
+  "properties": {
+    "proposal_id": {"type": "string", "minLength": 1},
+    "dao_id": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "proposer_id": {"type": "string", "minLength": 1},
+    "category": {"enum": ["policy", "budget", "membership", "technical", "constitutional", "operational"]},
+    "body": {"type": "string", "minLength": 1},
+    "cost_estimate": {"type": ["number", "null"], "minimum": 0},
+    "risk_level": {"enum": ["low", "medium", "high", "critical"]},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}
