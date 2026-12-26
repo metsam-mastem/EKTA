@@ -784,18 +784,18 @@
       "preflight_status": "DRY_RUN_METADATA_RESOLVED"
     },
     {
-      "id": "yocto-poky",
-      "repo": "yoctoproject/poky",
+      "id": "openembedded-core",
+      "repo": "openembedded/openembedded-core",
       "profiles": [
         "hardware"
       ],
       "tier": "P0",
       "review": "AUDITED_KEEP",
-      "description": "سیستم ساخت توزیع Linux سفارشی embedded",
-      "commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
-      "github_size_kb": 249785,
+      "description": "لایهٔ اصلی OpenEmbedded شامل metadata، recipeها، classها و پیکربندی ماشین/توزیع برای ساخت سامانه‌های embedded.",
+      "commit": "176ee54aaf44248135a8e87238b8553f54318f36",
+      "github_size_kb": 234840,
       "license_spdx": "NOASSERTION",
-      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+      "preflight_status": "SOURCE_ARCHIVE_VERIFIED_5040_FILES_22_SYMLINKS"
     },
     {
       "id": "nextpnr",
