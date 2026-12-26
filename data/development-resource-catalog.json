@@ -393,7 +393,7 @@
       "rights_status": "NOT_APPLICABLE",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "ESIA",
-      "notes": "Official sitemap enumerated 250 unique routes: 227 template detail routes and 23 category routes on 2026-12-26. Structured inventory is data/lovable-template-inventory.json. Ten representative detail pages were reviewed at description level; source code, licenses, dependencies and runtime behavior remain unverified."
+      "notes": "Official sitemap enumerated 250 unique routes: 227 template detail routes and 23 category routes on 2026-12-26. Structured inventory is data/lovable-template-inventory.json. Twenty representative detail pages (10 apps, 10 websites) were reviewed at description level; source code, licenses, dependencies and runtime behavior remain unverified."
     }
   ]
 }
