@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/cdx-transfer-session.schema.json",
+  "title": "CDX Transfer Session",
+  "description": "Operational transfer-session record. Not a replacement for EKTA's canonical delivery manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "status",
+    "source",
+    "target",
+    "protocol",
+    "plan",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"
+    },
+    "delivery_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "PREPARING",
+        "TRANSFERRING",
+        "PAUSED",
+        "RETRY_WAIT",
+        "RECEIVED",
+        "VERIFYING",
+        "COMMITTED",
+        "FAILED",
+        "QUARANTINED",
+        "CANCELLED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identity"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "FILE",
+            "DIRECTORY",
+            "GIT_REVISION",
+            "DATABASE_SNAPSHOT",
+            "PACKAGE",
+            "STREAM"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "tree_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "file_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "profile"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "LOCAL_PATH",
+            "LAN_PEER",
+            "HTTP_ENDPOINT",
+            "SSH_SFTP",
+            "REMOVABLE_MEDIA",
+            "OBJECT_STORE",
+            "BROWSER",
+            "ANDROID",
+            "BOOT_MEDIA"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "platform": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "major",
+        "minor"
+      ],
+      "properties": {
+        "name": {
+          "const": "CDX"
+        },
+        "major": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "features": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "chunking",
+        "integrity",
+        "limits"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "DIRECT_STREAM",
+            "FIXED_CHUNK",
+            "CDC_INCREMENTAL",
+            "CAS_SYNC",
+            "MULTIPART_PARALLEL",
+            "LAN_PEER",
+            "SSH_SFTP",
+            "OFFLINE_PACKAGE",
+            "QR_RENDEZVOUS",
+            "OPTICAL_DATA"
+          ]
+        },
+        "chunking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "target_bytes"
+          ],
+          "properties": {
+            "algorithm": {
+              "enum": [
+                "NONE",
+                "FIXED",
+                "FASTCDC",
+                "GEARHASH"
+              ]
+            },
+            "target_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1073741824
+            },
+            "minimum_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "maximum_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "parameters_version": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64
+            }
+          }
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "gzip",
+            "bzip2",
+            "xz",
+            "zstd",
+            "lz4"
+          ]
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chunk_digest",
+            "object_digest"
+          ],
+          "properties": {
+            "chunk_digest": {
+              "enum": [
+                "blake3",
+                "sha256"
+              ]
+            },
+            "object_digest": {
+              "enum": [
+                "blake3",
+                "sha256"
+              ]
+            },
+            "signature_required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "parallelism": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "memory_bytes",
+            "disk_bytes",
+            "max_files",
+            "max_retries"
+          ],
+          "properties": {
+            "memory_bytes": {
+              "type": "integer",
+              "minimum": 1048576
+            },
+            "disk_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_files": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "deadline_seconds": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "confirmed_chunks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_chunks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "confirmed_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "receiver_state_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "receipt_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512
+    }
+  }
+}
