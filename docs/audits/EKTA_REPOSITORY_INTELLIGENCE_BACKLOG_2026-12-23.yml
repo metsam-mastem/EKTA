@@ -1,0 +1,181 @@
+schema_version: "1.0"
+program_id: "EKTA-REPOSITORY-INTELLIGENCE-MODERNIZATION-2026-12-23"
+status: "PROPOSED"
+source_report:
+  filename: "ekta-byte-audit-report.html"
+  revision: "ee758490…b3282e"
+  date: "2026-12-23"
+  current_main_revalidated: false
+repository: "metsam-mastem/EKTA"
+integration:
+  inspection_engine:
+    name: "RINGFORGE"
+    pull_request: 446
+    status: "OPEN"
+  execution_control:
+    name: "PPE"
+    pull_request: 448
+    status: "OPEN_DRAFT"
+  broad_exploration_overlap:
+    pull_request: 373
+    status: "OPEN_DRAFT_REQUIRES_DECOMPOSITION"
+  authority:
+    canonical: "reviewed Git-tracked records"
+    derived:
+      - "scan manifests"
+      - "search indexes"
+      - "graph exports"
+      - "runtime API projections"
+      - "workbench UI state"
+work_packages:
+  - id: "WP-00"
+    priority: "P0"
+    title: "Reproduce byte audit on exact current-main SHA"
+    status: "PROPOSED"
+    owner: "repository-maintainers"
+    dependencies: []
+    acceptance:
+      - "Record exact main SHA and tree SHA"
+      - "Run byte census and record tool version/configuration"
+      - "Record submodule gitlinks separately from external bytes"
+      - "Publish deterministic output manifest and checksum"
+  - id: "WP-01"
+    priority: "P1"
+    title: "Repair literal-newline generation source"
+    status: "PROPOSED"
+    owner: "documentation-tooling"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Identify exact affected paths on current main"
+      - "Identify and fix the producing script/template"
+      - "Add positive and negative regression fixtures"
+      - "Verify rendered headings and avoid unrelated rewrite"
+  - id: "WP-02"
+    priority: "P1"
+    title: "Replace PMCS copied live record with neutral starter"
+    status: "PROPOSED"
+    owner: "PMCS-maintainer"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Template contains placeholders and non-live example identity"
+      - "Existing live PMCS record is unchanged"
+      - "Update positive and negative validation tests"
+  - id: "WP-03"
+    priority: "P1"
+    title: "Schema-to-validator-to-CI coverage matrix"
+    status: "PROPOSED"
+    owner: "quality-engineering"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Every schema family has owner, validator, tests and CI mapping"
+      - "Uncovered schemas are visible as gaps"
+      - "No schema is declared covered by generic docs validation alone"
+  - id: "WP-04"
+    priority: "P1"
+    title: "Measurable search and graph coverage"
+    status: "PROPOSED"
+    owner: "knowledge-runtime"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Publish included/excluded roots and exact denominator"
+      - "Bind index and graph outputs to source SHA"
+      - "Add deterministic retrieval and coverage fixtures"
+      - "Keep unresolved relationships explicit; do not fabricate edges"
+  - id: "WP-05"
+    priority: "P1"
+    title: "RINGFORGE byte-audit integration and durable resume"
+    status: "PROPOSED"
+    owner: "RINGFORGE-workstream"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Use existing byte-stream scan primitives"
+      - "Add Git object and submodule/gitlink adapters with explicit boundaries"
+      - "Add bounded archive/parser stages without executing repository code"
+      - "Persist complete checkpoints and prove resume after interruption"
+      - "Produce source-revision-bound evidence manifests"
+  - id: "WP-06"
+    priority: "P1"
+    title: "PPE integration with evidence and approvals"
+    status: "PROPOSED"
+    owner: "PPE-workstream"
+    dependencies: ["WP-05"]
+    acceptance:
+      - "Every run and package binds to source SHA and task scope"
+      - "Approval gates do not imply GitHub write permissions"
+      - "Resume, retry, pause and cancellation are tested"
+      - "Delivery records include artifacts and verification status"
+  - id: "WP-07"
+    priority: "P0"
+    title: "Security threat model and route authorization plan"
+    status: "BLOCKED"
+    owner: "security-maintainers"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Threat model covers local, LAN and public deployment profiles"
+      - "Route-level authorization and negative tests are defined"
+      - "Secrets, CSRF, rate limits, payload limits and audit are addressed"
+      - "Independent review before any public exposure"
+  - id: "WP-08"
+    priority: "P1"
+    title: "Complete change and agent provenance ledger"
+    status: "PROPOSED"
+    owner: "ECP-and-ledger"
+    dependencies: ["WP-06"]
+    acceptance:
+      - "Capture supported PR, review and issue lifecycle events"
+      - "Record exact actor/toolchain provenance in agent-authored manifests"
+      - "Represent missing or truncated changed-path data explicitly"
+      - "Do not infer local agent identity from a GitHub account event"
+  - id: "WP-09"
+    priority: "P1"
+    title: "Branch-to-PR and workstream reconciliation"
+    status: "PROPOSED"
+    owner: "repository-maintainers"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Map branches to open/closed PRs, owners, last activity and base SHA"
+      - "Identify branches with no PR without assuming they are stale"
+      - "Preserve active modeler work"
+      - "Require explicit review before archive or deletion"
+  - id: "WP-10"
+    priority: "P1"
+    title: "Submodule and third-party dependency provenance"
+    status: "PROPOSED"
+    owner: "integration-maintainers"
+    dependencies: ["WP-00"]
+    acceptance:
+      - "Record gitlink SHA, source URL, owner and license"
+      - "Record retrieval and update policy"
+      - "Distinguish pinned reference from bytes included in the census"
+  - id: "WP-11"
+    priority: "P2"
+    title: "Evidence-backed concept and relation gap review"
+    status: "PROPOSED"
+    owner: "knowledge-curators"
+    dependencies: ["WP-04"]
+    acceptance:
+      - "Review domain/layer assignments against sources"
+      - "Use only semantically justified typed relationships"
+      - "Keep proposed/researched/verified maturity distinct"
+  - id: "WP-12"
+    priority: "P1"
+    title: "Isolated backup and restore drill"
+    status: "PROPOSED"
+    owner: "runtime-operations"
+    dependencies: ["WP-06"]
+    acceptance:
+      - "Restore into a separate clean environment"
+      - "Verify checksums and data integrity"
+      - "Measure and record RPO/RTO"
+      - "Preserve source data on failed restore"
+evidence_states:
+  - "PASS"
+  - "FAIL"
+  - "NOT RUN"
+  - "BLOCKED"
+policy:
+  default_inspection: "read-only"
+  execute_repository_code_during_scan: false
+  delete_or_rewrite_existing_files_without_review: false
+  merge_or_publish_without_owner_approval: false
+  create_parallel_canonical_registries: false
