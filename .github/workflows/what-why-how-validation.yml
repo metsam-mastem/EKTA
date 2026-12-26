@@ -1,0 +1,45 @@
+name: What-Why-How Studio Validation
+
+on:
+  push:
+    paths:
+      - "apps/what-why-how-studio/**"
+      - "docs/WHAT_WHY_HOW_STUDIO/**"
+      - "schemas/what-why-how-case.schema.json"
+      - "examples/what-why-how/**"
+      - "tools/validate_what_why_how_case.py"
+      - "tools/what_why_how/**"
+      - "tests/test_what_why_how*.py"
+      - ".github/workflows/what-why-how-validation.yml"
+  pull_request:
+    paths:
+      - "apps/what-why-how-studio/**"
+      - "docs/WHAT_WHY_HOW_STUDIO/**"
+      - "schemas/what-why-how-case.schema.json"
+      - "examples/what-why-how/**"
+      - "tools/validate_what_why_how_case.py"
+      - "tools/what_why_how/**"
+      - "tests/test_what_why_how*.py"
+      - ".github/workflows/what-why-how-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON files
+        run: |
+          python -m json.tool schemas/what-why-how-case.schema.json >/dev/null
+          python -m json.tool examples/what-why-how/ekta-platform.case.json >/dev/null
+      - name: Validate sample working case
+        run: python tools/validate_what_why_how_case.py examples/what-why-how/ekta-platform.case.json
+      - name: Run WWH unit tests
+        run: python -m unittest discover -s tests -p "test_what_why_how*.py" -v
+      - name: Audit existing EKTA authorities (read-only)
+        run: python -m tools.what_why_how.audit_existing_authorities --root . --source-revision "$GITHUB_SHA"
