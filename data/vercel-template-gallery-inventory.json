@@ -9,18 +9,19 @@
     "pages_enumerated": 41,
     "template_routes_observed": 486,
     "unique_template_routes": 486,
-    "detail_pages_fetched": 1,
+    "detail_pages_fetched": 5,
     "source_archives_acquired": 0,
-    "license_reviews_completed": 0,
+    "license_reviews_completed": 1,
     "last_page_enumerated": 41,
     "next_page": null,
     "pages_content_observed": 41,
     "pages_route_enumerated": 41,
-    "detail_pages_reviewed": 1,
+    "detail_pages_reviewed": 5,
     "detail_pages_fully_audited": 0,
-    "security_config_reviews": 1
+    "security_config_reviews": 2,
+    "license_metadata_reviews": 4
   },
-  "methodology": "Captured Vercel public template gallery pages 1–41. Pages 1–40 expose 12 template detail routes each; page 41 exposes 6 routes and page 42 exposes no template routes. This exhausts the observed main-gallery pagination as of 2026-12-26 (486 unique detail routes). Category filters and other independently curated pages are not claimed as exhaustively enumerated. One detail review exists for Payload Website Starter; other detail pages, source archives, full license/dependency reviews and builds remain pending.",
+  "methodology": "Captured Vercel public template gallery pages 1–41. Pages 1–40 expose 12 template detail routes each; page 41 exposes 6 routes and page 42 exposes no template routes. This exhausts the observed main-gallery pagination as of 2026-12-26 (486 unique detail routes). Category filters and other independently curated pages are not claimed as exhaustively enumerated. One detail review exists for Payload Website Starter; other detail pages, source archives, full license/dependency reviews and builds remain pending. Four additional Vercel detail-page/source reviews were added: Platforms Starter Kit (no license evidence), Next.js & shadcn/ui Admin Dashboard (MIT root LICENSE verified), MCP Apps Next.js Starter (no license evidence), and an archived AI SDK Internal Knowledge Base (Apache-2.0 LICENSE verified). All are pinned to exact upstream revisions. Dependency review remains partial; no source archives or builds/tests have been performed.",
   "pages": [
     {
       "page": 1,
@@ -5316,6 +5317,201 @@
       "build_test_state": "NOT_RUN",
       "redistribution_state": "NOT_APPROVED",
       "operational_review_state": "CONFIG_AND_ACCESS_RULES_REVIEWED"
+    },
+    {
+      "template_id": "platforms-starter-kit",
+      "template_name": "Platforms Starter Kit",
+      "template_url": "https://vercel.com/templates/next.js/platforms-starter-kit",
+      "reviewed_at": "2026-12-26",
+      "source_repository": "https://github.com/vercel/platforms",
+      "source_revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "source_revision_date": "2026-07-08T20:18:49Z",
+      "root_repository_license": null,
+      "package_license": null,
+      "license_evidence": "GitHub repository metadata reports no license; root directory at pinned revision contains no LICENSE file. Do not assume permission to reuse or redistribute.",
+      "stack": [
+        "Next.js ^16.2.10",
+        "React ^19.2.7",
+        "Upstash Redis ^1.34.9",
+        "Tailwind CSS 4.1",
+        "shadcn/ui",
+        "TypeScript ^5.8.3",
+        "pnpm 10.12.4"
+      ],
+      "features": [
+        "subdomain-based tenant routing",
+        "tenant-specific content",
+        "shared tenant layouts",
+        "Redis tenant records",
+        "tenant administration",
+        "local subdomain development",
+        "Vercel preview deployment support"
+      ],
+      "security_notes": [
+        "KV_REST_API_URL and KV_REST_API_TOKEN required; keep Redis credentials server-side.",
+        "Tenant resolution and custom-domain ownership verification must be tested before production.",
+        "No license file or repository license metadata was found at the pinned revision."
+      ],
+      "risk_notes": [
+        "License is not established; source reuse and redistribution are blocked pending explicit rights evidence.",
+        "Requires Redis-compatible hosted storage for production multi-tenant records.",
+        "The README claims Node.js 20.9+ while package uses Next.js 16; verify the exact runtime compatibility before deployment."
+      ],
+      "adoption_assessment": "HIGH_VALUE_MULTI_TENANT_ARCHITECTURE_REFERENCE_LICENSE_UNRESOLVED",
+      "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
+      "license_state": "NOASSERTION_NO_LICENSE_FILE_FOUND",
+      "dependency_review_state": "PARTIAL",
+      "build_test_state": "NOT_RUN",
+      "redistribution_state": "NOT_APPROVED"
+    },
+    {
+      "template_id": "next-js-and-shadcn-ui-admin-dashboard",
+      "template_name": "Next.js & shadcn/ui Admin Dashboard Template",
+      "template_url": "https://vercel.com/templates/next.js/next-js-and-shadcn-ui-admin-dashboard",
+      "reviewed_at": "2026-12-26",
+      "source_repository": "https://github.com/arhamkhnz/next-shadcn-admin-dashboard",
+      "source_revision": "d232e12ccab8474daf7bc5c86123fc4fd96572f3",
+      "source_revision_date": "2026-12-26T06:54:38Z",
+      "root_repository_license": "MIT",
+      "package_license": null,
+      "license_evidence": "Exact root LICENSE file at pinned commit was read and declares MIT.",
+      "stack": [
+        "Next.js 16.5.3",
+        "React 19.3.1",
+        "Tailwind CSS 4.1.5",
+        "shadcn 4.24.1",
+        "Base UI",
+        "Radix UI",
+        "TanStack Table",
+        "Recharts",
+        "Zustand",
+        "Zod",
+        "Biome"
+      ],
+      "features": [
+        "multi-dashboard layouts",
+        "authentication layouts",
+        "theme presets",
+        "theme toggling",
+        "layout controls",
+        "data tables",
+        "charts",
+        "calendar integration",
+        "feature-colocated architecture",
+        "Cloudflare OpenNext deploy script"
+      ],
+      "security_notes": [
+        "Authentication is part of the template surface; review actual server-side authorization and data access before production use.",
+        "The repository has a separate Cloudflare deployment script; Vercel template compatibility does not imply Cloudflare parity."
+      ],
+      "risk_notes": [
+        "Large and fast-moving UI dependency set; pin and audit transitive dependencies before adoption.",
+        "Verify authentication provider and backend integration; the dashboard UI alone is not a complete SaaS security model."
+      ],
+      "adoption_assessment": "HIGH_VALUE_UI_AND_ADMIN_REFERENCE_MIT_LICENSE_VERIFIED",
+      "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
+      "license_state": "MIT_ROOT_LICENSE_VERIFIED",
+      "dependency_review_state": "PARTIAL",
+      "build_test_state": "NOT_RUN",
+      "redistribution_state": "NOT_APPROVED"
+    },
+    {
+      "template_id": "mcp-apps-next-js-starter",
+      "template_name": "MCP Apps Next.js Starter",
+      "template_url": "https://vercel.com/templates/next.js/mcp-apps-next-js-starter",
+      "reviewed_at": "2026-12-26",
+      "source_repository": "https://github.com/vercel-labs/mcp-apps-nextjs-starter",
+      "source_revision": "2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "source_revision_date": "2026-11-20T19:36:39Z",
+      "root_repository_license": null,
+      "package_license": null,
+      "license_evidence": "GitHub repository metadata reports no license and the root directory at the pinned revision contains no LICENSE file. Reuse/redistribution rights remain unresolved.",
+      "stack": [
+        "Next.js 16.4.6",
+        "React 19.3.1",
+        "MCP TypeScript SDK 2.x",
+        "@modelcontextprotocol/ext-apps 2.1.0",
+        "mcp-handler 2.4.0",
+        "Zod 4.6.7",
+        "Node.js >=22",
+        "pnpm 10.34.9"
+      ],
+      "features": [
+        "single Next.js app hosting MCP server and widget UI",
+        "Streamable HTTP MCP endpoint",
+        "ui:// resource delivery",
+        "sandboxed iframe UI",
+        "host theme and style bridge",
+        "app-only tool visibility",
+        "CSP connect/resource domains",
+        "Origin validation",
+        "fullscreen and inline UI modes",
+        "MCP Inspector test instructions"
+      ],
+      "security_notes": [
+        "README states Origin header is validated as required by the transport spec.",
+        "Widget assets and RSC payloads require CORS configuration; CSP connectDomains/resourceDomains must be constrained.",
+        "Public HTTPS endpoint required for remote hosts; protect deployment exposure and configure host sandbox origins explicitly.",
+        "Host clientInfo is self-reported; do not treat it as an authentication signal."
+      ],
+      "risk_notes": [
+        "No repository license evidence found; no source reuse or redistribution approval.",
+        "Requires public HTTPS reachability for ChatGPT/Claude hosts; local-only operation does not enable remote host connectivity.",
+        "Preview Deployment Protection can block hosts; disabling it has security implications and must be replaced with a controlled deployment strategy."
+      ],
+      "adoption_assessment": "VERY_HIGH_VALUE_MCP_APPS_REFERENCE_LICENSE_UNRESOLVED",
+      "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
+      "license_state": "NOASSERTION_NO_LICENSE_FILE_FOUND",
+      "dependency_review_state": "PARTIAL",
+      "build_test_state": "NOT_RUN",
+      "redistribution_state": "NOT_APPROVED"
+    },
+    {
+      "template_id": "ai-sdk-internal-knowledge-base",
+      "template_name": "Internal Knowledge Base - AI SDK",
+      "template_url": "https://vercel.com/templates/next.js/ai-sdk-internal-knowledge-base",
+      "reviewed_at": "2026-12-26",
+      "source_repository": "https://github.com/vercel-labs/ai-sdk-preview-internal-knowledge-base",
+      "source_revision": "00ed758c28f33d9fa03f10040e7be1d01c2b7913",
+      "source_revision_date": "2025-12-06T19:34:07Z",
+      "root_repository_license": "Apache-2.0",
+      "package_license": null,
+      "license_evidence": "Exact LICENSE file at pinned revision was read and declares Apache-2.0; repository is archived.",
+      "stack": [
+        "Next.js ^15.6.0-canary.58",
+        "React 19.0.0-rc",
+        "AI SDK 4.0.21",
+        "NextAuth 5.0.0-beta.21",
+        "LangChain text splitters",
+        "Postgres",
+        "Drizzle ORM",
+        "Vercel Blob",
+        "Vercel KV",
+        "pdf-parse"
+      ],
+      "features": [
+        "RAG chatbot",
+        "AI SDK language-model middleware",
+        "retrieval augmentation",
+        "guardrails",
+        "PDF ingestion dependency",
+        "persistent database and blob storage"
+      ],
+      "security_notes": [
+        "Authentication and document access controls require independent review before using as an internal knowledge system.",
+        "Document-level authorization must be enforced during retrieval, not only at upload or chat entry."
+      ],
+      "risk_notes": [
+        "Repository is archived and no longer maintained.",
+        "Dependency stack is stale and includes Next.js canary and React release-candidate packages.",
+        "Use as a historical architecture reference only; do not adopt as a production base without substantial modernization."
+      ],
+      "adoption_assessment": "ARCHIVED_ARCHITECTURE_REFERENCE_ONLY",
+      "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
+      "license_state": "APACHE_2_0_ROOT_LICENSE_VERIFIED",
+      "dependency_review_state": "PARTIAL",
+      "build_test_state": "NOT_RUN",
+      "redistribution_state": "NOT_APPROVED"
     }
   ]
 }
