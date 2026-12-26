@@ -35,7 +35,7 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(pages[-1]["forward_page"], None)
 
 
-    def test_unrouted_page_observations_are_not_counted_as_template_routes(self):
+    def test_page_observations_match_enumerated_routes(self):
         observations = self.inventory["page_observations"]
         self.assertEqual([item["page"] for item in observations], list(range(29, 42)))
         self.assertTrue(all(item["route_extraction_state"] == "EXTRACTED" for item in observations))
