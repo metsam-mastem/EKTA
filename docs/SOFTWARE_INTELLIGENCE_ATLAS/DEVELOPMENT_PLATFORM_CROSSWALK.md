@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -157,6 +157,21 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
+## 8.1 Controlled acquisition batch 01
+
+The first bounded source batch is defined in `SOURCE/RAKE/development-platform-starters.json` and contains two immutable GitHub archive references:
+
+| Resource | Pinned revision | Root license | Local archive cap | Redistribution |
+|---|---|---|---:|---|
+| Vercel AI SDK | `731e76e439cce73d988f1bfee2e9ceea47f5e802` | Apache-2.0 | 512 MiB | Not approved |
+| Vercel Workflow Examples | `2fa8bd4a4d3d8d5563162ca2c315e735cd688863` | MIT | 128 MiB | Not approved |
+
+Both root LICENSE files were read at the exact pinned commits. The RAKE manifest records local-acquisition approval only; it does not approve redistribution or integration into a product. Dependency and sample-asset review remains a separate gate.
+
+Execution uses `.github/workflows/rake-development-platform-acquisition.yml`. It defaults to plan-only; a manual `confirm_acquisition=true` input is required to transfer bytes. The workflow runs RAKE tests, downloads into an isolated runner cache, verifies SHA-256, does not extract or execute source, and preserves a 14-day Actions artifact. The artifact is temporary staging, not durable archival.
+
+The PR validation workflow now runs the RAKE manifest plan and the existing RAKE unit-test suite when `SOURCE/RAKE/**` changes.
+
 ## 8. Initial license evidence observations
 
 These are repository-level observations from public upstream pages, not blanket approval of all transitive dependencies, sample assets, fonts, model weights or hosted services.
@@ -205,4 +220,4 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
-- Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/main/LICENSE\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
+- Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
