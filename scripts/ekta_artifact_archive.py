@@ -72,7 +72,7 @@ def audit_part(plan_path,part_number,output):
     results=[];tmpdir=Path(output).parent;tmpdir.mkdir(parents=True,exist_ok=True)
     for item in part["artifacts"]:
         aid=int(item["id"]);tmp=tmpdir/f".audit-artifact-{aid}.zip";url=f"https://api.github.com/repos/{repo}/actions/artifacts/{aid}/zip"
-        subprocess.run(["curl","--fail","--location","--silent","--show-error","-H",f"Authorization: Bearer {token}","-H","Accept: application/vnd.github+json",url,"--output",str(tmp)],check=True)
+        subprocess.run(["curl","--fail","--location","--retry","20","--retry-all-errors","--retry-delay","60","--silent","--show-error","-H",f"Authorization: Bearer {token}","-H","Accept: application/vnd.github+json",url,"--output",str(tmp)],check=True)
         try:results.append(audit_archive_file(tmp,item))
         finally:
             if tmp.exists():tmp.unlink()
@@ -88,7 +88,7 @@ def pack_part(plan_path,part_number,output):
         for item in part["artifacts"]:
             aid=int(item["id"]);name=re.sub(r"[^A-Za-z0-9._-]+","_",item.get("name") or "artifact")
             rel=f"artifacts/{aid}_{name}.zip";tmp=output.parent/f".artifact-{aid}.zip";url=f"https://api.github.com/repos/{repo}/actions/artifacts/{aid}/zip"
-            subprocess.run(["curl","--fail","--location","--silent","--show-error","-H",f"Authorization: Bearer {token}","-H","Accept","application/vnd.github+json",url,"--output",str(tmp)],check=True)
+            subprocess.run(["curl","--fail","--location","--retry","20","--retry-all-errors","--retry-delay","60","--silent","--show-error","-H",f"Authorization: Bearer {token}","-H","Accept","application/vnd.github+json",url,"--output",str(tmp)],check=True)
             if not zipfile.is_zipfile(tmp):raise ValueError(f"Artifact {aid} is not a valid ZIP")
             actual_hash=sha256(tmp);expected=_digest_value(item)
             if expected and actual_hash!=expected:raise ValueError(f"Artifact {aid} SHA-256 mismatch")
