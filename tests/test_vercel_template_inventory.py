@@ -16,14 +16,15 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(coverage["pages_enumerated"], 41)
         self.assertEqual(coverage["template_routes_observed"], 486)
         self.assertEqual(coverage["unique_template_routes"], 486)
-        self.assertEqual(coverage["detail_pages_fetched"], 1)
-        self.assertEqual(coverage["license_reviews_completed"], 0)
+        self.assertEqual(coverage["detail_pages_fetched"], 5)
+        self.assertEqual(coverage["license_reviews_completed"], 2)
         self.assertEqual(coverage["pages_content_observed"], 41)
         self.assertEqual(coverage["pages_route_enumerated"], 41)
-        self.assertEqual(coverage["detail_pages_reviewed"], 1)
+        self.assertEqual(coverage["detail_pages_reviewed"], 5)
         self.assertEqual(coverage["detail_pages_fully_audited"], 0)
-        self.assertEqual(coverage["security_config_reviews"], 1)
-        self.assertEqual(coverage["next_page"], None)
+        self.assertEqual(coverage["security_config_reviews"], 2)
+        self.assertEqual(coverage["license_metadata_reviews"], 5
+        self.assertEqual(coverage["next_page"], None))
 
     def test_page_routes_and_forward_pagination(self):
         pages = self.inventory["pages"]
@@ -43,13 +44,18 @@ class VercelTemplateInventoryTests(unittest.TestCase):
 
     def test_payload_starter_review_is_pinned_and_not_approved_for_redistribution(self):
         reviews = self.inventory["detail_reviews"]
-        self.assertEqual(len(reviews), 1)
+        self.assertEqual(len(reviews), 5)
         review = reviews[0]
         self.assertEqual(review["template_id"], "payload-website-starter")
         self.assertEqual(review["source_revision"], "c3bb921197a77055b2870b1f63206c935adb3893")
         self.assertEqual(review["package_license"], "MIT")
         self.assertEqual(review["build_test_state"], "NOT_RUN")
         self.assertEqual(review["redistribution_state"], "NOT_APPROVED")
+        by_id = {item["template_id"]: item for item in reviews}
+        self.assertEqual(by_id["next-js-and-shadcn-ui-admin-dashboard"]["root_repository_license"], "MIT")
+        self.assertEqual(by_id["mcp-apps-next-js-starter"]["license_state"], "NOASSERTION_NO_LICENSE_FILE_FOUND")
+        self.assertEqual(by_id["ai-sdk-internal-knowledge-base"]["root_repository_license"], "Apache-2.0")
+        self.assertEqual(by_id["ai-sdk-internal-knowledge-base"]["adoption_assessment"], "ARCHIVED_ARCHITECTURE_REFERENCE_ONLY")
         self.assertEqual(review["operational_review_state"], "CONFIG_AND_ACCESS_RULES_REVIEWED")
         self.assertTrue(any("empty string" in note for note in review["risk_notes"]))
 
