@@ -88,6 +88,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("engines", help="show current generation capabilities")
     validate = sub.add_parser("validate", help="validate an application brief JSON")
     validate.add_argument("--brief", required=True, type=Path)
+    context = sub.add_parser("context", help="resolve canonical atlas references for a website brief (read-only)")
+    context.add_argument("--brief", required=True, type=Path)
+    context.add_argument("--root", type=Path, default=ROOT)
     build = sub.add_parser("generate", help="generate a deterministic web/PWA starter")
     build.add_argument("--brief", required=True, type=Path)
     build.add_argument("--output", required=True, type=Path)
@@ -95,13 +98,25 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "engines":
         print(json.dumps({"web-html": "IMPLEMENTED_SCAFFOLD", "pwa": "IMPLEMENTED_SCAFFOLD",
                           "android-apk": "ADAPTER_REQUIRED", "windows-exe": "ADAPTER_REQUIRED",
-                          "native-desktop": "ADAPTER_REQUIRED"}, indent=2))
+                          "native-desktop": "ADAPTER_REQUIRED", "website-atlas-context": "IMPLEMENTED_READ_ONLY"}, indent=2))
         return 0
     data = json.loads(args.brief.read_text(encoding="utf-8"))
     errors = validate_brief(data)
     if args.command == "validate":
         print(json.dumps({"valid": not errors, "errors": errors}, ensure_ascii=False, indent=2))
         return 0 if not errors else 2
+    if args.command == "context":
+        if errors:
+            print(json.dumps({"valid": False, "errors": errors}, ensure_ascii=False, indent=2))
+            return 2
+        from .website_context import resolve_website_context
+        try:
+            context_manifest = resolve_website_context(data, args.root)
+        except (ValueError, OSError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        print(json.dumps(context_manifest, ensure_ascii=False, indent=2))
+        return 0
     try:
         files = generate_web(data, args.output)
     except (ValueError, FileExistsError) as exc:

@@ -60,6 +60,10 @@ Capabilities are explicit and deny-by-default: DISCOVER, INSPECT, VIEW, IMPORT, 
 
 High-impact capabilities (EDIT, FLASH, DEVICE_CONTROL, PUBLISH, unrestricted shell/network) require separate approval and a bounded target. BUILD and SIMULATE are still sandboxed and resource-limited. No plugin can widen its own grant.
 
+## UAPGE Website Generation Workflow
+
+The declarative workflow at `orchestration/workflows/uapge-website-generation.json` demonstrates the shared plan-only control plane. It first inspects canonical registry files through `ekta.knowledge.core`, then resolves a read-only atlas context through `uapge.website.context`, and finally requests `BUILD` from `uapge.website.generator`. Both UAPGE manifests are deliberately `registered` with `manual_handoff`, not `available`; the planner must block context and generation tasks until reviewed execution adapters exist. The resolver is independently callable through the UAPGE CLI. No plugin code is executed by planning.
+
 ## 5. Workflow model
 
 A workflow is a versioned DAG of tasks. Each task declares task ID, plugin ID and requested capability; immutable input references and expected revision; dependency task IDs; timeout/resource budget; approval requirement; output schema and evidence contract.

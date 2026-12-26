@@ -31,6 +31,8 @@ The machine-readable contract is `schemas/processing-engine.schema.json`; the in
 
 ## 4. Initial engine families
 
+The catalog declares `EKTA-ENG-UAPGE-WEB` for deterministic static Web/PWA scaffold generation in `runtime/ekta_runtime/uapge.py`, and `EKTA-ENG-WEB-CONTEXT` for read-only website atlas selection in `runtime/ekta_runtime/website_context.py`. Its maturity is PARTIAL: this is a starter generator, not a multi-page website engine, CMS, backend, payment integration or production deployment capability. The canonical declaration is in `orchestration/processing-engines.yml` and is projected by the existing Capability Genome builder.
+
 | Family | Engines |
 |---|---|
 | Knowledge intake | INGEST, NORMALIZE, CLASSIFY, EXTRACT, DOCUMENT |

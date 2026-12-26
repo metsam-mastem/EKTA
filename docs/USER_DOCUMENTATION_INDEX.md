@@ -11,6 +11,11 @@
 
 این مجموعه اکنون ۱۶ سند تخصصی درباره دامنه و Taxonomy، شناسایی قطعه ناشناخته، خانواده‌های قطعات، تاریخچه و Lineage پردازنده‌ها، معماری ISA و Microarchitecture، Package و Marking، استخراج Datasheet، آزمون آزمایشگاهی، سازگاری و Obsolescence، ساخت نیمه‌رسانا، سنجش پوشش و کاتالوگ‌های قطعات دارد. همچنین ۳۵ شناسنامه canonical شامل مفاهیم IC/MPU/MCU/SoC، خانواده‌های حافظه، منطق، آنالوگ، چیپست و PLD و نمونه‌های مستند پردازنده، میکروکنترلر، حافظه، قطعات آنالوگ، منطقی و نیمه‌رساناهای گسسته به دانشنامه افزوده شده‌اند. پوشش کامل همه شماره‌قطعات یا تأیید آزمایشگاهی ادعا نمی‌شود.
 
+## فهرست اطلس‌ها و یکپارچه‌سازی دانش
+
+- [Atlas of Atlases](ATLAS_OF_ATLASES/README.md): فهرست مرجع، روابط و کاوشگر اطلس‌ها.
+- [Repository Atlas Inventory](ATLAS_OF_ATLASES/REPOSITORY_ATLAS_INVENTORY.md): ۳۰ رکورد رجیستری، ۲۸ اطلس فعال، زیر‌اطلس‌های توکار و تصمیم‌های هرس.
+
 ## معماری یکپارچه مخزن
 
 | هدف | سند |
@@ -183,6 +188,10 @@
 
 - [UAPGE — Universal Application Packaging & Generation Engine](UAPGE/README.md): cross-platform project intake, pack contracts, target compatibility, security and distribution.
 - [UAPGE implementation plan](UAPGE/IMPLEMENTATION_PLAN.md): phased implementation and verification gates.
+- [Website Engineering Factory Profile](UAPGE/WEBSITE_ENGINEERING_FACTORY.md): website domain profile composed on UAPGE and canonical EKTA atlases.
+- [Website Pipeline and QA](UAPGE/WEBSITE_PIPELINE_AND_QA.md): generation lifecycle, test layers and release gates.
+- [Atlas Integration and Deduplication Audit](UAPGE/ATLAS_INTEGRATION_AND_DEDUPLICATION.md): ownership, federation and consolidation decisions.
+- [Website Factory Implementation Roadmap](UAPGE/WEBSITE_IMPLEMENTATION_ROADMAP.md): phased implementation, test requirements and promotion criteria.
 
 
 ## دریافت و تحلیل محتوای Instagram از Android

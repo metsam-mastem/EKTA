@@ -1,4 +1,5 @@
 # Ganjoor Knowledge Integration Atlas
+**Atlas of Atlases ID:** `EKTA-ATL-000023`  
 
 **Domain ID:** GKI  
 **Version:** 0.1.0  

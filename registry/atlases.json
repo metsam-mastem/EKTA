@@ -1,7 +1,7 @@
 {
   "registry_id": "EKTA-ATLAS-REGISTRY",
-  "registry_version": "0.1.0",
-  "updated": "2026-12-20",
+  "registry_version": "0.2.0",
+  "updated": "2026-12-23",
   "authority": "EKTA Atlas of Atlases",
   "entries": [
     {
@@ -30,7 +30,12 @@
         "docs/MASTER_HANDOFF.md",
         "taxonomy/MASTER_TAXONOMY.md"
       ],
-      "notes": "Existing canonical EKTA engineering model; preserve its IDs and governance."
+      "notes": "Existing canonical EKTA engineering model; preserve its IDs and governance.",
+      "routing_tags": [
+        "engineering",
+        "taxonomy",
+        "provenance"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000002",
@@ -74,7 +79,12 @@
         "docs/UNIVERSAL_KNOWLEDGE_ATLAS/README.md",
         "docs/UNIVERSAL_KNOWLEDGE_ATLAS/IMPLEMENTATION_PLAN.md"
       ],
-      "notes": "Universal taxonomy and runtime population remain staged; not a claim of exhaustive knowledge coverage."
+      "notes": "Universal taxonomy and runtime population remain staged; not a claim of exhaustive knowledge coverage.",
+      "routing_tags": [
+        "cross-domain",
+        "knowledge",
+        "classification"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000003",
@@ -102,7 +112,13 @@
         "README.md",
         "docs/COMPUTATIONAL_ENGINEERING_ATLAS/README.md"
       ],
-      "notes": "Specialist foundation referenced by root README."
+      "notes": "Specialist foundation referenced by root README.",
+      "routing_tags": [
+        "mathematics",
+        "geometry",
+        "spatial",
+        "computation"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000004",
@@ -129,7 +145,13 @@
         "README.md",
         "encyclopedia/electronics/eid/README.md"
       ],
-      "notes": "EID route and documentation index are referenced by root README; individual capabilities retain their own maturity."
+      "notes": "EID route and documentation index are referenced by root README; individual capabilities retain their own maturity.",
+      "routing_tags": [
+        "electronics",
+        "components",
+        "identification",
+        "hardware"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000005",
@@ -156,7 +178,15 @@
         "README.md",
         "docs/HARDWARE_ENGINEERING/README.md"
       ],
-      "notes": "External tools remain independent engines behind replaceable adapters."
+      "notes": "External tools remain independent engines behind replaceable adapters.",
+      "routing_tags": [
+        "hardware",
+        "embedded",
+        "electronics",
+        "manufacturing",
+        "power-distribution",
+        "power-electronics"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000006",
@@ -184,14 +214,22 @@
         "README.md",
         "docs/PAPERFORGE_ATLAS/README.md"
       ],
-      "notes": "Research and industrial validation remain scoped by its workplan."
+      "notes": "Research and industrial validation remain scoped by its workplan.",
+      "routing_tags": [
+        "print",
+        "pdf",
+        "color",
+        "paper",
+        "prepress",
+        "packaging"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000007",
       "name": "EKTA Studio",
       "short_name": "Studio",
       "version": "0.1.0",
-      "status": "DOCUMENTED",
+      "status": "DEPRECATED",
       "summary": "Additive workbench architecture for knowledge, source code, engineering projects, design, simulation and evidence.",
       "repository": "metsam-mastem/ekta",
       "canonical_path": "docs/EKTA_STUDIO",
@@ -206,20 +244,25 @@
         "content": "DOCUMENTED",
         "runtime": "PROPOSED",
         "evidence": "DOCUMENTED",
-        "validation": "UNKNOWN"
+        "validation": "DEPRECATED"
       },
       "evidence": [
         "README.md",
         "docs/EKTA_STUDIO/README.md"
       ],
-      "notes": "Full IDE and autonomous execution remain staged."
+      "notes": "Deprecated classification: EKTA Studio is a user-facing workspace/workbench subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/EKTA_STUDIO/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map.",
+      "routing_tags": [
+        "workspace",
+        "studio",
+        "workbench"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000008",
       "name": "JARYAN Android Forge",
       "short_name": "Android Forge",
       "version": "0.1.0",
-      "status": "DOCUMENTED",
+      "status": "DEPRECATED",
       "summary": "Local-first multi-engine Android application factory and build workbench.",
       "repository": "metsam-mastem/ekta",
       "canonical_path": "docs/ANDROID_FORGE",
@@ -233,13 +276,19 @@
         "content": "DOCUMENTED",
         "runtime": "PROPOSED",
         "evidence": "DOCUMENTED",
-        "validation": "UNKNOWN"
+        "validation": "DEPRECATED"
       },
       "evidence": [
         "README.md",
         "docs/ANDROID_FORGE/README.md"
       ],
-      "notes": "Gradle build execution and packaging adapters are explicitly staged."
+      "notes": "Deprecated classification: JARYAN Android Forge is an application factory/build subsystem, not a knowledge atlas. Canonical subsystem documentation remains docs/ANDROID_FORGE/. This record is retained only for historical relation compatibility; discover the subsystem through the repository integration map.",
+      "routing_tags": [
+        "android",
+        "mobile",
+        "build",
+        "packaging"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000009",
@@ -269,7 +318,15 @@
         "tools/validate_software_atlas.py",
         "tests/test_software_atlas.py"
       ],
-      "notes": "Initial catalog contains 26 curated identity records. Structural validation is provided; upstream license, release, feature and runtime verification remain item-level follow-up work. Discovery UI and scheduled monitoring are not implemented."
+      "notes": "Initial catalog contains 26 curated identity records. Structural validation is provided; upstream license, release, feature and runtime verification remain item-level follow-up work. Discovery UI and scheduled monitoring are not implemented.",
+      "routing_tags": [
+        "software",
+        "framework",
+        "web",
+        "hosting",
+        "cms",
+        "libraries"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000010",
@@ -298,7 +355,14 @@
         "docs/CONTENT_OPERATIONS/CUSTOMER_COMMERCE_OPERATIONAL_MODEL.md",
         "docs/CONTENT_OPERATIONS/README.md"
       ],
-      "notes": "Extends existing CODE and Commercialization domains; not a production CRM, billing, POS, loyalty or messaging implementation."
+      "notes": "Extends existing CODE and Commercialization domains; not a production CRM, billing, POS, loyalty or messaging implementation.",
+      "routing_tags": [
+        "commerce",
+        "customer",
+        "conversion",
+        "marketing",
+        "sales"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000011",
@@ -334,7 +398,13 @@
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ROADMAP.md",
         "docs/APPLIED_SYSTEMS_ENGINEERING_ATLAS/ADR-ASEA-0001.md"
       ],
-      "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified."
+      "notes": "Additive cross-domain systems-engineering method. Reuses EKTA taxonomy, Atlas of Atlases, Engineering Fabric and specialist atlases; does not duplicate their canonical records. Runtime and validation remain unimplemented/unverified.",
+      "routing_tags": [
+        "systems-engineering",
+        "requirements",
+        "architecture",
+        "verification"
+      ]
     },
     {
       "atlas_id": "EKTA-ATL-000012",
@@ -365,7 +435,537 @@
         "docs/POETIC_ENGINEERING/PRIOR_ART_AND_POSITIONING.md",
         "tools/poetic_engineering/score_mapping.py"
       ],
-      "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities."
+      "notes": "The v0.1 deterministic mapping evaluator is a prototype only. Semantic retrieval, full corpus ingestion, human review UI and production validation are not implemented. Reuses existing EKTA Ganjoor, Language Systems, Semantic Integration, Knowledge Intelligence and Atlas of Atlases authorities.",
+      "routing_tags": [
+        "editorial",
+        "literature",
+        "meaning",
+        "creative-writing"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000013",
+      "name": "AI Systems Engineering Atlas",
+      "short_name": "AISE",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Engineering reference for AI products as socio-technical systems, covering models, inference, multimodal systems, agents, data, infrastructure, safety, evaluation and operations.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/AI_SYSTEMS_ENGINEERING_ATLAS",
+      "entry_document": "docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/AI_SYSTEMS_ENGINEERING_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "ai",
+        "agents",
+        "inference",
+        "multimodal",
+        "llm"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000014",
+      "name": "Systems, Graphs, Vectors, Signals and Wave Phenomena Atlas",
+      "short_name": "SGVSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Interdisciplinary knowledge of graph theory, vector mathematics, visualization, signals, oscillators, waves, estimation, filtering and control bridges.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS",
+      "entry_document": "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SYSTEMS_GRAPH_VECTOR_SIGNAL_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "graphs",
+        "vectors",
+        "signals",
+        "visualization",
+        "mathematics"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000015",
+      "name": "Language Systems Atlas",
+      "short_name": "LSA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Knowledge and learning architecture for human, signed, animal, formal, computational and multimodal communication systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/LANGUAGE_SYSTEMS_ATLAS",
+      "entry_document": "docs/LANGUAGE_SYSTEMS_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/LANGUAGE_SYSTEMS_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "language",
+        "localization",
+        "rtl",
+        "ltr",
+        "communication"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000016",
+      "name": "Creative Arts and Engineering Atlas",
+      "short_name": "CAEA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Fine, applied, craft, digital and computational arts, design theory, materials, methods, practice, production and evaluation.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/CREATIVE_ARTS_ATLAS",
+      "entry_document": "docs/CREATIVE_ARTS_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-06"
+      ],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/CREATIVE_ARTS_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "design",
+        "visual-art",
+        "creative",
+        "media"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000017",
+      "name": "Rust Engineering Atlas",
+      "short_name": "RUST",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Source-backed, version-aware knowledge of Rust language, compiler, toolchain, package ecosystem, runtimes and application engineering.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/RUST_ATLAS",
+      "entry_document": "docs/RUST_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/RUST_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "rust",
+        "programming-language",
+        "systems-software",
+        "wasm"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000018",
+      "name": "Typography and Type Engineering Atlas",
+      "short_name": "TYPE",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Typography as an engineered system: scripts, glyphs, fonts, shaping, rendering, accessibility, licensing, production and distribution.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/TYPE_ATLAS",
+      "entry_document": "docs/TYPE_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/TYPE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "typography",
+        "fonts",
+        "scripts",
+        "bidi",
+        "text-rendering"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000019",
+      "name": "Semiconductor, Processor and Microcontroller Engineering Atlas",
+      "short_name": "SEMI",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Source-traceable identification, classification, architecture, testing and documentation of ICs, processors, MCUs, SoCs and programmable logic.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/semiconductor-atlas",
+      "entry_document": "docs/semiconductor-atlas/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/semiconductor-atlas/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "semiconductor",
+        "processor",
+        "microcontroller",
+        "soc",
+        "embedded"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000020",
+      "name": "Scientific and Engineering Systems Atlas",
+      "short_name": "SESA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Cross-disciplinary navigation connecting scientific knowledge, engineering practice, laboratories, tools, datasets, processing engines and production systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SCIENTIFIC_ENGINEERING_ATLAS",
+      "entry_document": "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SCIENTIFIC_ENGINEERING_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "science",
+        "engineering",
+        "laboratory",
+        "research"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000021",
+      "name": "Orchestration Engineering Atlas",
+      "short_name": "ORCH",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Theory, architecture, implementation, operation, verification and governance of orchestration across software, AI, data, infrastructure, hardware and industry.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ORCHESTRATION_ATLAS",
+      "entry_document": "docs/ORCHESTRATION_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ORCHESTRATION_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "orchestration",
+        "workflow",
+        "automation",
+        "agents"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000022",
+      "name": "Artifact Engineering and Delivery Atlas",
+      "short_name": "AEDS",
+      "version": "0.1.0",
+      "status": "DOCUMENTED",
+      "summary": "Artifact formats, capabilities, compatibility, packaging knowledge and delivery integration for digital and engineering outputs.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ARTIFACT_ATLAS",
+      "entry_document": "docs/ARTIFACT_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "DOCUMENTED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ARTIFACT_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "artifact",
+        "formats",
+        "packaging",
+        "delivery"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000023",
+      "name": "Ganjoor Knowledge Integration Atlas",
+      "short_name": "GKI",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Provenance-preserving integration of the published Ganjoor Persian-literature corpus for offline search, research, NLP and graph exploration.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/GANJOOR_KNOWLEDGE_ATLAS",
+      "entry_document": "docs/GANJOOR_KNOWLEDGE_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GANJOOR_KNOWLEDGE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "persian-literature",
+        "poetry",
+        "ganjoor",
+        "corpus"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000024",
+      "name": "Neurocognitive and Brain-Body Systems Atlas",
+      "short_name": "NCBSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Multidisciplinary knowledge of nervous systems, brain-body physiology, cognition, emotion, behavior, consciousness and engineering applications.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/NEUROCOGNITIVE_ATLAS",
+      "entry_document": "docs/NEUROCOGNITIVE_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-03",
+        "UKA-04",
+        "UKA-05",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/NEUROCOGNITIVE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "neuroscience",
+        "cognition",
+        "brain-body"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000025",
+      "name": "Human Performance, Physical Education, Sport and Nutrition Atlas",
+      "short_name": "SMPA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Scientific, educational, practical and technological knowledge of human movement, physical education, sport, nutrition, recovery and performance.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS",
+      "entry_document": "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md",
+      "uka_fields": [
+        "UKA-03",
+        "UKA-04",
+        "UKA-08",
+        "UKA-12",
+        "UKA-15",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/SPORT_MOVEMENT_PERFORMANCE_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "sport",
+        "fitness",
+        "nutrition",
+        "movement",
+        "performance"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000026",
+      "name": "EKTA Application Atlas",
+      "short_name": "EAA",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Evidence-traceable inventory and technical dossiers for applications identified from supplied source material, with source and integration assessment.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/APP_ATLAS",
+      "entry_document": "docs/APP_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/APP_ATLAS/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "applications",
+        "software-products",
+        "catalog"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000027",
+      "name": "RAG Engineering Atlas",
+      "short_name": "RAG",
+      "version": "0.1.0",
+      "status": "RESEARCHED",
+      "summary": "Retrieval-augmented generation, multimodal retrieval, knowledge indexing, MCP access, evaluation and operations with provenance-preserving derived indexes.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/RAG",
+      "entry_document": "docs/RAG/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "RESEARCHED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/RAG/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "rag",
+        "retrieval",
+        "knowledge-base",
+        "mcp"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000028",
+      "name": "Grand Systems Architecture and Engineering Atlas",
+      "short_name": "GSA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Evidence-backed knowledge and engineering maps for institutions, law, governance, infrastructure, public services and jurisdiction-aware systems.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/GSA",
+      "entry_document": "docs/GSA/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/GSA/README.md"
+      ],
+      "notes": "Registered after verifying the canonical entry document. Registration does not imply complete corpus coverage, a deployed runtime or validation.",
+      "routing_tags": [
+        "governance",
+        "institutions",
+        "infrastructure",
+        "jurisdiction"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000029",
+      "name": "Electronics, Digital Logic and Processor Engineering Atlas",
+      "short_name": "EDPA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Source-traceable knowledge of electronic systems, digital logic, information representation, computer organization, processor engineering, embedded integration, measurement and verification.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS",
+      "entry_document": "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/ELECTRONICS_DIGITAL_PROCESSOR_ATLAS/README.md"
+      ],
+      "notes": "Specialist atlas under Hardware and Embedded Systems Engineering; complements but does not replace the Semiconductor Atlas, HES or EID.",
+      "routing_tags": [
+        "digital-logic",
+        "processor-architecture",
+        "electronics",
+        "embedded"
+      ]
+    },
+    {
+      "atlas_id": "EKTA-ATL-000030",
+      "name": "Persian Mathematical Geometry and Proportion Atlas",
+      "short_name": "PAMGA",
+      "version": "0.1.0",
+      "status": "PROPOSED",
+      "summary": "Specialist knowledge of mathematical proportion, geometric construction, Iranian and broader Islamic architectural geometry, ornament, historical methods, computational reconstruction, education and fabrication.",
+      "repository": "metsam-mastem/EKTA",
+      "canonical_path": "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS",
+      "entry_document": "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md",
+      "uka_fields": [],
+      "maturity": {
+        "content": "PROPOSED",
+        "runtime": "UNKNOWN",
+        "evidence": "DOCUMENTED",
+        "validation": "UNKNOWN"
+      },
+      "evidence": [
+        "docs/PERSIAN_MATHEMATICAL_GEOMETRY_ATLAS/README.md"
+      ],
+      "notes": "Specialist domain integrating CAEA, CESA and MUA; it does not create a parallel taxonomy or mathematical-object authority.",
+      "routing_tags": [
+        "geometry",
+        "proportion",
+        "iranian-geometry",
+        "architecture",
+        "ornament"
+      ]
     }
   ]
 }

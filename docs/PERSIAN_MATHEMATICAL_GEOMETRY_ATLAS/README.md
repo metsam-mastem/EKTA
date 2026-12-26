@@ -1,4 +1,5 @@
 # Persian Mathematical Geometry & Proportion Atlas (PAMGA)
+**Atlas of Atlases ID:** `EKTA-ATL-000030`  
 
 **ID:** EKTA-DOM-PAMGA-0001 · **Revision:** 0.1.0 · **Status:** PROPOSED  
 **Parent:** EKTA / CAEA / CESA / MUA · **Runtime:** Offline-first · **Languages:** fa, en, ar

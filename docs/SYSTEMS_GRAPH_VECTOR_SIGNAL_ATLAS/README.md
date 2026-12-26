@@ -7,6 +7,7 @@ created: 2026-12-15
 updated: 2026-12-15
 ---
 # Systems, Graphs, Vectors, Signals & Wave Phenomena Atlas
+**Atlas of Atlases ID:** `EKTA-ATL-000014`  
 
 **Document ID:** EKTA-ATLAS-SGVSA-0001  
 **Version:** 0.1.0  

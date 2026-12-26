@@ -1,0 +1,46 @@
+{
+  "workflow_id": "uapge.website.generation",
+  "version": "0.1.0",
+  "description": "Plan-only website generation workflow: inspect canonical atlas registries, resolve a read-only website context manifest, then hand off a validated UAPGE Application Brief to the manual Web/PWA scaffold CLI. No automatic execution is enabled.",
+  "tasks": [
+    {
+      "task_id": "inspect-atlas-registry",
+      "plugin_id": "ekta.knowledge.core",
+      "capability": "INSPECT",
+      "input_refs": [
+        "registry/atlases.json",
+        "registry/relations.json"
+      ],
+      "timeout_seconds": 30,
+      "requires_approval": false
+    },
+    {
+      "task_id": "resolve-atlas-context",
+      "plugin_id": "uapge.website.context",
+      "capability": "INSPECT",
+      "depends_on": [
+        "inspect-atlas-registry"
+      ],
+      "input_refs": [
+        "schemas/uapge-app-brief.schema.json",
+        "docs/UAPGE/examples/sheed-powerhub-brief.json"
+      ],
+      "timeout_seconds": 30,
+      "requires_approval": false
+    },
+    {
+      "task_id": "generate-web-scaffold",
+      "plugin_id": "uapge.website.generator",
+      "capability": "BUILD",
+      "depends_on": [
+        "resolve-atlas-context"
+      ],
+      "input_refs": [
+        "schemas/uapge-app-brief.schema.json",
+        "docs/UAPGE/examples/sheed-powerhub-brief.json"
+      ],
+      "timeout_seconds": 300,
+      "requires_approval": true
+    }
+  ]
+}
