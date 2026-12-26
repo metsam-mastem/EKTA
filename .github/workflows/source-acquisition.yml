@@ -7,7 +7,7 @@ on:
         description: Source portfolio profile
         required: true
         default: core
-        options: [core, creative, engineering, ai, simulation, hardware, large, all]
+        options: [core, creative, engineering, ai, simulation, hardware, large, license-review, all]
       max_repos:
         type: choice
         description: Maximum repositories per bounded batch
