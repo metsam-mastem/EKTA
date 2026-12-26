@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -157,7 +157,21 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
-## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Coverage boundary: detail-page content, preview behavior, remixability, source-code availability, licenses and dependency trees are not yet individually audited.\n\n## 8.2 Controlled acquisition batch 01
+## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Ten representative app template detail pages were reviewed at description level and captured in `detail_audits`: invoicing, lead management, QR generation, supply-chain simulation, product documentation, scheduling, URL shortening, OKR tracking, product analytics and browser video editing.\n- Coverage boundary: only these ten detail descriptions were reviewed; preview interaction, remixability, source-code availability, licenses, dependency trees and runtime behavior remain unverified for all 227 templates.\n\n### Commercial and implementation triage — reviewed sample
+
+| Candidate | MVP value | Main technical gap | Priority |
+|---|---|---|---|
+| QRCraft | Dynamic QR, campaign tracking, branded exports and local-business subscriptions | Dynamic redirect service, scan analytics, tenancy and abuse controls | HIGH |
+| Lead Manager | Low-cost CRM for agencies and service providers | Multi-tenant permissions, messaging integrations and activity audit | HIGH |
+| Invofy | Invoicing for freelancers and small service firms | Persian localization, tax rules, numbering, payment and accounting integration | HIGH |
+| Meeting Booker | Appointment booking for local services | Calendar synchronization, reminders, deposits and localized calendars | MEDIUM-HIGH |
+| Product Analytics | Hosted analytics dashboard | Event ingestion, identity resolution, retention and privacy controls | MEDIUM |
+| Clipcraft Browser Video Editor | Niche video editing SaaS | Browser memory/codec performance, upload and export infrastructure; high operating cost risk | LOW until benchmarked |
+| Supply Chain Simulator | Paid demo, workshop and training product | Current template uses deterministic demo data and has no backend; not a production TMS | DEMO / EDUCATION |
+
+These are analyst triage decisions based on the public template descriptions, not measured performance or validated customer demand. For a low-cost commercial MVP, prioritize QRCraft, Lead Manager or Invofy over the browser video editor. Confirm willingness to pay before implementation.
+
+## 8.2 Controlled acquisition batch 01
 
 The first bounded source batch is defined in `SOURCE/RAKE/development-platform-starters.json` and contains two immutable GitHub archive references:
 
