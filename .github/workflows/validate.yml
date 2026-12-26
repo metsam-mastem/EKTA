@@ -164,7 +164,7 @@ jobs:
       - name: Generate deterministic repository analytics
         run: python tools/analyze_repository.py --output build/repository-analytics.json --revision "$(git rev-parse HEAD)"
       - name: Upload graph and analytics projections
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-graph-analytics-${{ github.event.pull_request.head.sha || github.sha }}
           path: |

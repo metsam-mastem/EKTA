@@ -19,7 +19,7 @@ jobs:
       - name: Render PNG
         run: python tools/stickers/render_sticker_sheet.py dist/nerdy-rainbow-space-stickers.png --width "${{ inputs.width }}"
       - name: Publish PNG artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nerdy-rainbow-space-stickers
           path: dist/nerdy-rainbow-space-stickers.png

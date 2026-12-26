@@ -35,7 +35,7 @@ jobs:
             --per-page 50 --max-pages 2
       - name: Upload discovery snapshot
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ekta-repository-harvest-${{ github.run_id }}
           path: artifacts/repository-harvest/

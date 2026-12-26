@@ -144,7 +144,7 @@ jobs:
 
       - name: Publish provisioning evidence
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # upload-artifact v7.0.2
         with:
           name: emew-provisioning-${{ github.sha }}
           path: |
@@ -300,7 +300,7 @@ jobs:
         run: sha256sum app/build/outputs/apk/debug/*.apk | tee app/build/outputs/apk/debug/SHA256SUMS
 
       - name: Publish debug APK, checksum and security evidence
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # upload-artifact v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # upload-artifact v7.0.2
         with:
           name: emew-debug-${{ github.sha }}
           path: |
