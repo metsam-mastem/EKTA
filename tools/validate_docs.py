@@ -16,6 +16,8 @@ from ekta_runtime.content import ContentError, load_yaml_file, split_front_matte
 
 CONCEPT_DIR = ROOT / "encyclopedia" / "concepts"
 SCHEMA_PATH = ROOT / "schemas" / "concept.schema.json"
+EXTERNAL_SOURCE_PREFIXES = ("vendor/workbuddy-sources/",)
+
 REQUIRED_HEADING_GROUPS = (
     ("## Definition",),
     ("## Scope", "## Scope and disambiguation"),
@@ -141,7 +143,10 @@ def validate() -> list[str]:
                 errors.append(f"{relative}: missing one of {alternatives}")
 
     for path in ROOT.rglob("*.md"):
-        if ".git" in path.parts:
+        relative_path = path.relative_to(ROOT).as_posix()
+        if ".git" in path.parts or relative_path.startswith(EXTERNAL_SOURCE_PREFIXES):
+            # Third-party submodule documentation is validated in its upstream repository;
+            # its site-root-relative links must not be interpreted as EKTA-local links.
             continue
         text = path.read_text(encoding="utf-8")
         for target in re.findall(r"\]\(([^)]+)\)", text):

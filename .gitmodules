@@ -5,3 +5,25 @@
 [submodule "integrations/3dcap"]
 	path = integrations/3dcap
 	url = https://github.com/metsam-mastem/3DCAP.git
+
+[submodule "vendor/workbuddy-sources/workdsh"]
+	path = vendor/workbuddy-sources/workdsh
+	url = https://github.com/techflag/workdsh.git
+[submodule "vendor/workbuddy-sources/mini-workbuddy"]
+	path = vendor/workbuddy-sources/mini-workbuddy
+	url = https://github.com/joezxh/mini-workbuddy.git
+[submodule "vendor/workbuddy-sources/openbuddy"]
+	path = vendor/workbuddy-sources/openbuddy
+	url = https://github.com/opensymph/OpenBuddy.git
+[submodule "vendor/workbuddy-sources/appbuilder-skill"]
+	path = vendor/workbuddy-sources/appbuilder-skill
+	url = https://github.com/sharptoolbox/WorkBuddy-AppBuilderSkill.git
+[submodule "vendor/workbuddy-sources/workbuddy-orchestration"]
+	path = vendor/workbuddy-sources/workbuddy-orchestration
+	url = https://github.com/Lincyaw/workbuddy.git
+[submodule "vendor/workbuddy-sources/workbuddy-mcp"]
+	path = vendor/workbuddy-sources/workbuddy-mcp
+	url = https://github.com/LinHaiJ/workbuddy-mcp.git
+[submodule "vendor/workbuddy-sources/codex-workbuddy-orchestrator"]
+	path = vendor/workbuddy-sources/codex-workbuddy-orchestrator
+	url = https://github.com/banana2004828/codex-workbuddy-orchestrator.git
