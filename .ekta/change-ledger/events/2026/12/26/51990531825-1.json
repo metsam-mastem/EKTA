@@ -1,0 +1,39 @@
+{
+  "event_id": "51990531825-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T22:03:26+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51990531825-1",
+    "workflow_run_id": "51990531825",
+    "ref": "refs/heads/feat/ekta-artifact-archive-release",
+    "commit_sha": "3ca26383a941f6c05875d7b3d9d9676ea99c1148",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "test(archive): cover ten-part artifact archive planning",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51990531825"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
