@@ -1,0 +1,39 @@
+{
+  "event_id": "51973160755-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T19:40:06+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51973160755-1",
+    "workflow_run_id": "51973160755",
+    "ref": "refs/heads/feat/development-platform-atlas-2026-12-26",
+    "commit_sha": "8e0bc9e75ee1299682310578fa52d70cff9cc294",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(esia): add Vercel page observations and Payload starter audit",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51973160755"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
