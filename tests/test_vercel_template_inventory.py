@@ -16,8 +16,12 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(coverage["pages_enumerated"], 28)
         self.assertEqual(coverage["template_routes_observed"], 336)
         self.assertEqual(coverage["unique_template_routes"], 336)
-        self.assertEqual(coverage["detail_pages_fetched"], 0)
+        self.assertEqual(coverage["detail_pages_fetched"], 1)
         self.assertEqual(coverage["license_reviews_completed"], 0)
+        self.assertEqual(coverage["pages_content_observed"], 35)
+        self.assertEqual(coverage["pages_route_enumerated"], 28)
+        self.assertEqual(coverage["detail_pages_reviewed"], 1)
+        self.assertEqual(coverage["detail_pages_fully_audited"], 0)
         self.assertEqual(coverage["next_page"], 29)
 
     def test_page_routes_and_forward_pagination(self):
@@ -28,6 +32,23 @@ class VercelTemplateInventoryTests(unittest.TestCase):
             self.assertEqual(len(page["template_routes"]), 12)
             self.assertTrue(all(url.startswith("https://vercel.com/templates/") for url in page["template_routes"]))
         self.assertEqual(pages[-1]["forward_page"], 29)
+
+
+    def test_unrouted_page_observations_are_not_counted_as_template_routes(self):
+        observations = self.inventory["page_observations"]
+        self.assertEqual([item["page"] for item in observations], list(range(29, 36)))
+        self.assertTrue(all(item["route_extraction_state"] == "NOT_EXTRACTED" for item in observations))
+        self.assertEqual(self.inventory["coverage"]["template_routes_observed"], 336)
+
+    def test_payload_starter_review_is_pinned_and_not_approved_for_redistribution(self):
+        reviews = self.inventory["detail_reviews"]
+        self.assertEqual(len(reviews), 1)
+        review = reviews[0]
+        self.assertEqual(review["template_id"], "payload-website-starter")
+        self.assertEqual(review["source_revision"], "c3bb921197a77055b2870b1f63206c935adb3893")
+        self.assertEqual(review["package_license"], "MIT")
+        self.assertEqual(review["build_test_state"], "NOT_RUN")
+        self.assertEqual(review["redistribution_state"], "NOT_APPROVED")
 
     def test_template_routes_are_unique_and_unverified(self):
         templates = self.inventory["templates"]
