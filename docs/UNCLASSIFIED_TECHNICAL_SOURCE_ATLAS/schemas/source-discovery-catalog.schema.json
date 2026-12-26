@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/docs/UNCLASSIFIED_TECHNICAL_SOURCE_ATLAS/schemas/source-discovery-catalog.schema.json",
+  "title": "EKTA Public Technical Source Discovery Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id",
+    "version",
+    "created_on",
+    "status",
+    "authority",
+    "canonical_source_identity",
+    "access_policy",
+    "sources"
+  ],
+  "properties": {
+    "catalog_id": {
+      "const": "EKTA-UNCLASSIFIED-SOURCE-DISCOVERY"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "created_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "IMPLEMENTED_DISCOVERY_SEED",
+        "VALIDATED"
+      ]
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_source_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access_policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seed_key",
+          "name",
+          "publisher",
+          "url",
+          "access_class",
+          "coverage",
+          "domains",
+          "discovery_interface",
+          "api_state",
+          "full_text_state",
+          "rights_state",
+          "limitations",
+          "source_class"
+        ],
+        "properties": {
+          "seed_key": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]{1,63}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 2
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "access_class": {
+            "enum": [
+              "PUBLIC_UNCLASSIFIED",
+              "OFFICIALLY_DECLASSIFIED",
+              "PUBLIC_RESEARCH",
+              "PUBLIC_METADATA_ONLY",
+              "MIXED_COLLECTION"
+            ]
+          },
+          "coverage": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^UKA-(0[1-9]|1[0-9]|20)$"
+            }
+          },
+          "domains": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "discovery_interface": {
+            "type": "string",
+            "minLength": 3
+          },
+          "api_state": {
+            "enum": [
+              "AVAILABLE",
+              "WEB_DISCOVERY",
+              "UNKNOWN"
+            ]
+          },
+          "full_text_state": {
+            "enum": [
+              "AVAILABLE",
+              "MIXED_PUBLIC_AVAILABILITY",
+              "METADATA_ONLY",
+              "UNKNOWN"
+            ]
+          },
+          "rights_state": {
+            "enum": [
+              "ITEM_LEVEL_REVIEW",
+              "PUBLIC_DOMAIN_WHERE_APPLICABLE",
+              "OPEN_LICENSE_WHERE_DECLARED",
+              "UNKNOWN"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_class": {
+            "type": "string",
+            "minLength": 2
+          }
+        }
+      }
+    }
+  }
+}

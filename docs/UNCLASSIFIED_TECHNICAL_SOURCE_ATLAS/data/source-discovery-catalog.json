@@ -1,0 +1,904 @@
+{
+  "catalog_id": "EKTA-UNCLASSIFIED-SOURCE-DISCOVERY",
+  "version": "0.1.0",
+  "created_on": "2026-12-23",
+  "status": "IMPLEMENTED_DISCOVERY_SEED",
+  "authority": "Universal Knowledge Atlas / EKTA Knowledge Library",
+  "canonical_source_identity": "Existing EKTA source registry and schemas; seed_key is not a canonical source ID.",
+  "access_policy": "Only individually verified public, unclassified or officially declassified records may be staged. Mixed repositories require item-level review.",
+  "sources": [
+    {
+      "seed_key": "NASA-NTRS",
+      "name": "NASA Technical Reports Server",
+      "publisher": "NASA",
+      "url": "https://ntrs.nasa.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-06",
+        "UKA-07",
+        "UKA-14",
+        "UKA-16",
+        "UKA-19"
+      ],
+      "domains": [
+        "aerospace",
+        "physics",
+        "chemistry",
+        "materials",
+        "earth-science",
+        "life-science",
+        "mathematics",
+        "computer-science",
+        "engineering"
+      ],
+      "discovery_interface": "Web search; NASA STI Repository OpenAPI for public collection",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Registered NTRS-R content requires NASA credentials and is outside this public catalog.",
+        "Verify each record's access and reuse terms."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "NTIS-NTRL",
+      "name": "National Technical Reports Library",
+      "publisher": "US National Technical Information Service",
+      "url": "https://ntrl.ntis.gov/NTRL/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-04",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-10",
+        "UKA-13",
+        "UKA-14",
+        "UKA-15",
+        "UKA-16",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "government-sponsored-technical-reports",
+        "engineering",
+        "medicine",
+        "agriculture",
+        "energy",
+        "materials",
+        "transport",
+        "social-science"
+      ],
+      "discovery_interface": "Advanced web search; links to issuing agencies and public full text",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Some records provide citation/abstract only; full text may reside with issuing agencies or require subscription."
+      ],
+      "source_class": "official_catalog"
+    },
+    {
+      "seed_key": "DTIC-PUBLIC",
+      "name": "Defense Technical Information Center — Public Technical Reports",
+      "publisher": "US Department of Defense",
+      "url": "https://discover.dtic.mil/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-07",
+        "UKA-09",
+        "UKA-16",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "defense-research",
+        "engineering",
+        "materials",
+        "computing",
+        "human-factors",
+        "sensors",
+        "systems"
+      ],
+      "discovery_interface": "Public technical reports search; select only records marked unclassified and unlimited distribution",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only explicitly public, unclassified and unlimited-distribution records are eligible.",
+        "Never infer eligibility from a citation or collection label."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "OSTI-GOV",
+      "name": "DOE Office of Scientific and Technical Information",
+      "publisher": "US Department of Energy",
+      "url": "https://www.osti.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-16",
+        "UKA-19"
+      ],
+      "domains": [
+        "energy",
+        "physics",
+        "chemistry",
+        "materials",
+        "environment",
+        "computing",
+        "engineering",
+        "nuclear-science"
+      ],
+      "discovery_interface": "OSTI search and documented APIs",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Check individual report availability and license; not every record has downloadable full text."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "SCIENCE-GOV",
+      "name": "Science.gov",
+      "publisher": "US Government science agencies",
+      "url": "https://www.science.gov/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-04",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-16",
+        "UKA-19"
+      ],
+      "domains": [
+        "cross-agency-science",
+        "engineering",
+        "biomedicine",
+        "environment",
+        "physics",
+        "social-science"
+      ],
+      "discovery_interface": "Federated search across participating US government science sources",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "A search gateway, not the authoritative host for every result; follow through to the issuing custodian."
+      ],
+      "source_class": "discovery_gateway"
+    },
+    {
+      "seed_key": "NIST-PUBLICATIONS",
+      "name": "NIST Publications and Data",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/publications",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "metrology",
+        "materials",
+        "cybersecurity",
+        "manufacturing",
+        "AI",
+        "measurement-science",
+        "standards"
+      ],
+      "discovery_interface": "Publication search; NIST data repository and technical program portals",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Distinguish NIST publications from normative standards issued by external standards bodies."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "NARA-DECLASSIFIED",
+      "name": "National Archives — Declassified Records",
+      "publisher": "US National Archives and Records Administration",
+      "url": "https://www.archives.gov/research/declassification.html",
+      "access_class": "OFFICIALLY_DECLASSIFIED",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-10",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-20"
+      ],
+      "domains": [
+        "history",
+        "government-records",
+        "science-history",
+        "military-history",
+        "public-policy",
+        "technology-history"
+      ],
+      "discovery_interface": "NARA Catalog and declassification research portals",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Some records remain withheld, redacted or unavailable; a declassification page is not a record-level release determination."
+      ],
+      "source_class": "national_archive"
+    },
+    {
+      "seed_key": "LOC-TECHREPORTS",
+      "name": "Library of Congress — Technical Reports and Standards Collections",
+      "publisher": "Library of Congress",
+      "url": "https://guides.loc.gov/technical-reports/databases",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-16",
+        "UKA-17",
+        "UKA-18"
+      ],
+      "domains": [
+        "technical-reports",
+        "standards",
+        "OSRD-NDRC",
+        "NASA",
+        "DTIC",
+        "TRAIL"
+      ],
+      "discovery_interface": "Research guides, catalog and collection-specific digital repositories",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Some OSRD/NDRC holdings are accessible only on-site or through selected digitized collections."
+      ],
+      "source_class": "national_library"
+    },
+    {
+      "seed_key": "TRAIL",
+      "name": "Technical Report Archive and Image Library",
+      "publisher": "TRAIL partner libraries and institutions",
+      "url": "https://www.technicalreports.org/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-02",
+        "UKA-07",
+        "UKA-09",
+        "UKA-14",
+        "UKA-16",
+        "UKA-17"
+      ],
+      "domains": [
+        "historical-government-reports",
+        "engineering",
+        "materials",
+        "mining",
+        "standards",
+        "industrial-technology"
+      ],
+      "discovery_interface": "Digital report archive and partner library catalog",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Verify current host, digitization status and item-level reuse conditions."
+      ],
+      "source_class": "technical_archive"
+    },
+    {
+      "seed_key": "NOAA-LIBRARY",
+      "name": "NOAA Central Library and Data Collections",
+      "publisher": "National Oceanic and Atmospheric Administration",
+      "url": "https://www.noaa.gov/library",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-08",
+        "UKA-13",
+        "UKA-16",
+        "UKA-19",
+        "UKA-20"
+      ],
+      "domains": [
+        "oceanography",
+        "meteorology",
+        "climate",
+        "fisheries",
+        "atmospheric-science",
+        "environment"
+      ],
+      "discovery_interface": "NOAA library catalog and NOAA data portals",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Data portals have separate APIs, metadata and reuse terms; select the appropriate authoritative dataset host."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "USGS-PUBLICATIONS",
+      "name": "USGS Publications Warehouse and Data",
+      "publisher": "US Geological Survey",
+      "url": "https://pubs.usgs.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-08",
+        "UKA-09",
+        "UKA-13",
+        "UKA-16",
+        "UKA-19",
+        "UKA-20"
+      ],
+      "domains": [
+        "geology",
+        "hydrology",
+        "geospatial",
+        "ecology",
+        "natural-hazards",
+        "earth-science"
+      ],
+      "discovery_interface": "Publications Warehouse and USGS data services",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Check each publication and dataset for authorship, third-party material and reuse conditions."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "EPA-NEPIS",
+      "name": "EPA National Service Center for Environmental Publications / NEPIS",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://nepis.epa.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-13",
+        "UKA-16",
+        "UKA-18"
+      ],
+      "domains": [
+        "environmental-engineering",
+        "toxicology",
+        "pollution-control",
+        "public-health",
+        "water",
+        "waste-management"
+      ],
+      "discovery_interface": "EPA publication search and document image/text access",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Some older records may have OCR defects or incomplete metadata."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "NIH-PUBMED",
+      "name": "PubMed",
+      "publisher": "US National Library of Medicine / NIH",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-01",
+        "UKA-03",
+        "UKA-04",
+        "UKA-12",
+        "UKA-15",
+        "UKA-19"
+      ],
+      "domains": [
+        "biomedicine",
+        "clinical-research",
+        "life-sciences",
+        "public-health",
+        "neuroscience",
+        "sports-medicine"
+      ],
+      "discovery_interface": "PubMed search and NCBI E-utilities",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "PubMed is primarily a citation/abstract database; use PMC or publisher links for full text and verify reuse licenses."
+      ],
+      "source_class": "bibliographic_database"
+    },
+    {
+      "seed_key": "NIH-PMC",
+      "name": "PubMed Central",
+      "publisher": "US National Library of Medicine / NIH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-03",
+        "UKA-04",
+        "UKA-12",
+        "UKA-15",
+        "UKA-19"
+      ],
+      "domains": [
+        "biomedicine",
+        "life-sciences",
+        "public-health",
+        "neuroscience",
+        "clinical-research"
+      ],
+      "discovery_interface": "PMC search, OA Web Service and FTP distribution",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only articles with compatible reuse licenses may be redistributed or processed beyond permitted access; not all PMC articles are OA."
+      ],
+      "source_class": "full_text_repository"
+    },
+    {
+      "seed_key": "CDC-STACKS",
+      "name": "CDC Stacks",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://stacks.cdc.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-03",
+        "UKA-04",
+        "UKA-08",
+        "UKA-13",
+        "UKA-16",
+        "UKA-18"
+      ],
+      "domains": [
+        "epidemiology",
+        "public-health",
+        "occupational-health",
+        "health-policy",
+        "environmental-health"
+      ],
+      "discovery_interface": "CDC Stacks repository search and item landing pages",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Check third-party content and publication-specific notices."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "ERIC",
+      "name": "Education Resources Information Center",
+      "publisher": "US Institute of Education Sciences",
+      "url": "https://eric.ed.gov/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-04",
+        "UKA-05",
+        "UKA-12",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "domains": [
+        "education",
+        "learning-sciences",
+        "pedagogy",
+        "assessment",
+        "vocational-training"
+      ],
+      "discovery_interface": "ERIC search and downloadable metadata",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Some full-text records are hosted externally or subject to separate rights."
+      ],
+      "source_class": "bibliographic_database"
+    },
+    {
+      "seed_key": "USDA-ARS",
+      "name": "USDA Agricultural Research Service Publications",
+      "publisher": "US Department of Agriculture",
+      "url": "https://www.ars.usda.gov/research/publications/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-08",
+        "UKA-09",
+        "UKA-16",
+        "UKA-19"
+      ],
+      "domains": [
+        "agriculture",
+        "food-science",
+        "plant-science",
+        "animal-science",
+        "soil",
+        "forestry"
+      ],
+      "discovery_interface": "ARS research and publication portal",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Check journal publisher terms and third-party figures or datasets."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "FAO-AGRIS",
+      "name": "FAO AGRIS",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "url": "https://agris.fao.org/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-08",
+        "UKA-09",
+        "UKA-16",
+        "UKA-20"
+      ],
+      "domains": [
+        "agriculture",
+        "food-systems",
+        "forestry",
+        "fisheries",
+        "rural-development",
+        "agroecology"
+      ],
+      "discovery_interface": "AGRIS search and metadata services",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "AGRIS aggregates records from multiple providers; verify original publisher and item-level rights."
+      ],
+      "source_class": "international_repository"
+    },
+    {
+      "seed_key": "INIS",
+      "name": "International Nuclear Information System",
+      "publisher": "International Atomic Energy Agency",
+      "url": "https://inis.iaea.org/",
+      "access_class": "PUBLIC_METADATA_ONLY",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-07",
+        "UKA-09",
+        "UKA-16",
+        "UKA-18"
+      ],
+      "domains": [
+        "nuclear-science",
+        "radiation",
+        "reactor-engineering",
+        "nuclear-safety",
+        "isotopes"
+      ],
+      "discovery_interface": "INIS bibliographic search and selected full-text records",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Nuclear safety-critical material requires current standards and specialist review; only public eligible records are in scope."
+      ],
+      "source_class": "international_repository"
+    },
+    {
+      "seed_key": "NRC-ADAMS",
+      "name": "NRC Agencywide Documents Access and Management System",
+      "publisher": "US Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/reading-rm/adams.html",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-02",
+        "UKA-03",
+        "UKA-07",
+        "UKA-09",
+        "UKA-11",
+        "UKA-16",
+        "UKA-18"
+      ],
+      "domains": [
+        "nuclear-regulation",
+        "reactor-safety",
+        "radiation-protection",
+        "licensing",
+        "inspection"
+      ],
+      "discovery_interface": "ADAMS public documents search",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Do not assume every ADAMS record is publicly accessible; restricted records are excluded."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "GOVINFO",
+      "name": "GovInfo — US Government Publishing Office",
+      "publisher": "US Government Publishing Office",
+      "url": "https://www.govinfo.gov/",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-04",
+        "UKA-05",
+        "UKA-07",
+        "UKA-10",
+        "UKA-11",
+        "UKA-12",
+        "UKA-13",
+        "UKA-17",
+        "UKA-18"
+      ],
+      "domains": [
+        "government-publications",
+        "legislation",
+        "regulations",
+        "technical-publications",
+        "policy"
+      ],
+      "discovery_interface": "GovInfo search, collections and bulk data",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Check collection-specific metadata and third-party content; legal texts may be jurisdiction-specific."
+      ],
+      "source_class": "official_repository"
+    },
+    {
+      "seed_key": "HATHITRUST",
+      "name": "HathiTrust Digital Library",
+      "publisher": "HathiTrust",
+      "url": "https://www.hathitrust.org/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-17",
+        "UKA-20"
+      ],
+      "domains": [
+        "historical-books",
+        "technical-literature",
+        "government-documents",
+        "research-history"
+      ],
+      "discovery_interface": "Catalog, full-text search and rights-aware access services",
+      "api_state": "AVAILABLE",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Access may vary by rights, geography and institutional membership; do not automate access-restricted full text."
+      ],
+      "source_class": "digital_library"
+    },
+    {
+      "seed_key": "RAND-PUBLICATIONS",
+      "name": "RAND Publications",
+      "publisher": "RAND Corporation",
+      "url": "https://www.rand.org/pubs.html",
+      "access_class": "PUBLIC_RESEARCH",
+      "coverage": [
+        "UKA-04",
+        "UKA-07",
+        "UKA-10",
+        "UKA-11",
+        "UKA-13",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "policy-research",
+        "systems-analysis",
+        "economics",
+        "defense-policy",
+        "health-policy",
+        "technology"
+      ],
+      "discovery_interface": "Publications search and report landing pages",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Research reports may have reuse restrictions; treat as evidence sources, not normative standards."
+      ],
+      "source_class": "research_institute"
+    },
+    {
+      "seed_key": "CIA-FOIA-READINGROOM",
+      "name": "CIA FOIA Electronic Reading Room",
+      "publisher": "Central Intelligence Agency",
+      "url": "https://www.cia.gov/readingroom/",
+      "access_class": "OFFICIALLY_DECLASSIFIED",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-07",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "declassified-government-records",
+        "intelligence-history",
+        "science-history",
+        "technology-history",
+        "geopolitics"
+      ],
+      "discovery_interface": "FOIA Electronic Reading Room search and thematic historical document collections",
+      "api_state": "WEB_DISCOVERY",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only released records are in scope; redactions and release notices remain part of the record.",
+        "Historical reports are not automatically technically current or independently validated."
+      ],
+      "source_class": "official_declassification_portal"
+    },
+    {
+      "seed_key": "NSA-DECLASSIFICATION",
+      "name": "NSA Declassification and Transparency Initiatives",
+      "publisher": "National Security Agency",
+      "url": "https://www.nsa.gov/helpful-links/nsa-foia/declassification-transparency-initiatives/",
+      "access_class": "OFFICIALLY_DECLASSIFIED",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-07",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ],
+      "domains": [
+        "cryptologic-history",
+        "declassified-records",
+        "communications-history",
+        "technical-history",
+        "national-security-history"
+      ],
+      "discovery_interface": "Historical releases, declassified records and FOIA release collections",
+      "api_state": "WEB_DISCOVERY",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Only records explicitly released by NSA or transferred as public records are eligible.",
+        "The portal also contains policy material and historical narratives, which must be distinguished from original technical records."
+      ],
+      "source_class": "official_declassification_portal"
+    },
+    {
+      "seed_key": "UK-TNA-DISCOVERY",
+      "name": "The National Archives (UK) — Discovery",
+      "publisher": "The National Archives, United Kingdom",
+      "url": "https://discovery.nationalarchives.gov.uk/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-09",
+        "UKA-10",
+        "UKA-11",
+        "UKA-14",
+        "UKA-17",
+        "UKA-18",
+        "UKA-20"
+      ],
+      "domains": [
+        "government-records",
+        "technical-history",
+        "military-history",
+        "patents-history",
+        "public-administration",
+        "maps-and-drawings"
+      ],
+      "discovery_interface": "Discovery archival catalogue and digitized record download filters",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Discovery contains descriptions from many archives; not every record is digitized or viewable online.",
+        "Record descriptions do not imply the complete document text is searchable."
+      ],
+      "source_class": "national_archive"
+    },
+    {
+      "seed_key": "CERN-ARCHIVES",
+      "name": "CERN Archives and CERN Document Server",
+      "publisher": "European Organization for Nuclear Research (CERN)",
+      "url": "https://archives.cern/",
+      "access_class": "MIXED_COLLECTION",
+      "coverage": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-05",
+        "UKA-07",
+        "UKA-17",
+        "UKA-19"
+      ],
+      "domains": [
+        "particle-physics",
+        "accelerator-engineering",
+        "scientific-instrumentation",
+        "research-history",
+        "scientific-organization"
+      ],
+      "discovery_interface": "CERN Archives catalogue and CERN Document Server (CDS)",
+      "api_state": "UNKNOWN",
+      "full_text_state": "MIXED_PUBLIC_AVAILABILITY",
+      "rights_state": "ITEM_LEVEL_REVIEW",
+      "limitations": [
+        "Many catalogue records are searchable but much archival material is not digitized or is subject to closure periods.",
+        "Publication permissions depend on copyright and intended use."
+      ],
+      "source_class": "research_institution_archive"
+    }
+  ]
+}
