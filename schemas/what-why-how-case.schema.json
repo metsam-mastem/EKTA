@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/metsam-mastem/EKTA/blob/main/schemas/what-why-how-case.schema.json",
+  "title": "EKTA What-Why-How Working Case",
+  "description": "Portable draft case contract; not a canonical concept, claim, evidence or delivery record.",
+  "type": "object",
+  "required": [
+    "case_id",
+    "title",
+    "version",
+    "status",
+    "created_at",
+    "updated_at",
+    "what",
+    "why",
+    "how",
+    "proof",
+    "delivery"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "IN_REVIEW",
+        "ACCEPTED",
+        "REJECTED",
+        "ARCHIVED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "authority_references": {
+      "type": "array",
+      "description": "Explicit pointers to existing EKTA authorities; not new canonical records.",
+      "items": {
+        "type": "object",
+        "required": [
+          "reference_id",
+          "record_type",
+          "canonical_id",
+          "purpose",
+          "relation"
+        ],
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record_type": {
+            "enum": [
+              "source",
+              "evidence",
+              "repository_resource"
+            ]
+          },
+          "canonical_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "context"
+            ]
+          },
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "what": {
+      "type": "object",
+      "required": [
+        "definition",
+        "problem",
+        "not_definition",
+        "users",
+        "inputs_outputs"
+      ],
+      "properties": {
+        "definition": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "not_definition": {
+          "type": "string"
+        },
+        "users": {
+          "type": "string"
+        },
+        "inputs_outputs": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "why": {
+      "type": "object",
+      "required": [
+        "need",
+        "value",
+        "alternatives",
+        "costs",
+        "assumptions"
+      ],
+      "properties": {
+        "need": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "string"
+        },
+        "costs": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "how": {
+      "type": "object",
+      "required": [
+        "architecture",
+        "components",
+        "flow",
+        "dependencies",
+        "failure_modes"
+      ],
+      "properties": {
+        "architecture": {
+          "type": "string"
+        },
+        "components": {
+          "type": "string"
+        },
+        "flow": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "string"
+        },
+        "failure_modes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "claims",
+        "acceptance_criteria",
+        "tests",
+        "evidence",
+        "limitations"
+      ],
+      "properties": {
+        "claims": {
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "type": "string"
+        },
+        "tests": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "claim_records": {
+          "type": "array",
+          "description": "Optional structured claims for claim-level review reporting.",
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "statement"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "required": [
+        "artifacts",
+        "owner",
+        "milestone",
+        "handover",
+        "maintenance"
+      ],
+      "properties": {
+        "artifacts": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "milestone": {
+          "type": "string"
+        },
+        "handover": {
+          "type": "string"
+        },
+        "maintenance": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
