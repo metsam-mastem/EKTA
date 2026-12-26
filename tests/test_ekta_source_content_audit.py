@@ -20,7 +20,7 @@ class SourceAuditTests(unittest.TestCase):
             r=audit(root,m,l)
             self.assertTrue(r["verified"]);self.assertEqual(r["duplicate_content_groups"],1)
             self.assertEqual(r["duplicate_occurrences_excess"],1);self.assertEqual(r["zero_byte_file_count"],1)
-            self.assertEqual(len(list(root.glob("*.tar.gz")),50)
+            self.assertEqual(len(list(root.glob("*.tar.gz"))),50)
     def test_rejects_archive_hash_mismatch(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);items=[]
