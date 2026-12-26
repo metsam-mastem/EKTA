@@ -337,6 +337,15 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "bitbake",
+      "repo": "openembedded/bitbake",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "blender",
       "repo": "blender/blender",
       "profiles": [
@@ -782,6 +791,15 @@
       "repo": "alicevision/Meshroom",
       "profiles": [
         "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "meta-yocto",
+      "repo": "yoctoproject/meta-yocto",
+      "profiles": [
+        "hardware"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
