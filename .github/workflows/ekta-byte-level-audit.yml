@@ -33,7 +33,7 @@ jobs:
   prepare:
     if: github.event_name == 'push' || inputs.confirm == true
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -154,7 +154,6 @@ jobs:
           path: artifact-content-audit.json
           retention-days: 30
   audit-curated-sources:
-    needs: prepare
     if: github.event_name == 'push' || inputs.confirm == true
     runs-on: ubuntu-latest
     timeout-minutes: 360
