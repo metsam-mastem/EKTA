@@ -42,6 +42,17 @@ jobs:
           python scripts/ekta_artifact_archive.py plan --inventory artifacts.jsonl --output archive-plan.json
           MATRIX="$(python -c 'import json; d=json.load(open("archive-plan.json")); print(json.dumps([{"part":p["part"]} for p in d["parts"]],separators=(",",":")))' )"
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("archive-plan.json"))
+          print("## Artifact archive deduplication")
+          print(f"- Inventory artifacts: {d['artifact_count']}")
+          print(f"- Unique ZIPs retained: {d['unique_artifact_count']}")
+          print(f"- Exact duplicate ZIPs omitted: {d['duplicate_artifact_count']}")
+          print(f"- Original bytes: {d['reported_bytes']}")
+          print(f"- Duplicate bytes omitted: {d['duplicate_reported_bytes']}")
+          print(f"- Packaged bytes before outer ZIP overhead: {d['unique_reported_bytes']}")
+          PY
       - name: Create draft archive release
         id: release
         env:
@@ -51,7 +62,7 @@ jobs:
           TAG="ekta-actions-archive-${GITHUB_RUN_ID}"
           gh release create "$TAG" --draft --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
             --title "EKTA Actions Archive — ${GITHUB_RUN_ID}" \
-            --notes "Ten-part archive of retained GitHub Actions artifacts. Each inner artifact ZIP is stored without recompression. Verify SHA256SUMS.txt and the embedded part manifests."
+            --notes "Ten-part lossless archive of retained GitHub Actions artifact ZIPs. Exact SHA-256 duplicate archives are represented once; all omitted artifact IDs are recorded in part 1's manifest. Downloaded ZIPs are hash-checked and CRC-tested. Verify SHA256SUMS.txt."
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
