@@ -28,7 +28,7 @@ permissions:
   contents: read
 concurrency:
   group: ekta-byte-level-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   prepare:
     if: github.event_name == 'push' || inputs.confirm == true
@@ -53,7 +53,7 @@ jobs:
           for attempt in $(seq 1 30); do
             remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
             reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
-            if [[ "$remaining" -gt 4000 ]]; then
+            if [[ "$remaining" -gt 100 ]]; then
               echo "GitHub API remaining budget: $remaining"
               exit 0
             fi
@@ -99,7 +99,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 1
       matrix:
         include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
@@ -110,6 +110,28 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: ekta-byte-audit-plan
+      - name: Wait for API budget for this partition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected="$(python -c 'import json,sys; d=json.load(open("archive-plan.json")); p=next(x for x in d["parts"] if x["part"]==int(sys.argv[1])); print(len(p["artifacts"]))' "${{ matrix.part }}")"
+          threshold=$((expected + 40))
+          for attempt in $(seq 1 60); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt "$threshold" ]]; then
+              echo "API budget $remaining covers $expected artifact downloads"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "API budget $remaining below $threshold; waiting ${delay}s (attempt $attempt/60)"
+            sleep "$delay"
+          done
+          echo "Insufficient API budget for partition ${{ matrix.part }}" >&2
+          exit 1
       - name: Download, hash and inspect every ZIP member in this partition
         env:
           GH_TOKEN: ${{ github.token }}
@@ -170,7 +192,7 @@ jobs:
           for attempt in $(seq 1 20); do
             remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
             reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
-            if [[ "$remaining" -gt 300 ]]; then
+            if [[ "$remaining" -gt 100 ]]; then
               echo "GitHub API remaining budget: $remaining"
               exit 0
             fi
