@@ -23,8 +23,8 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(coverage["detail_pages_reviewed"], 5)
         self.assertEqual(coverage["detail_pages_fully_audited"], 0)
         self.assertEqual(coverage["security_config_reviews"], 2)
-        self.assertEqual(coverage["license_metadata_reviews"], 5
-        self.assertEqual(coverage["next_page"], None))
+        self.assertEqual(coverage["license_metadata_reviews"], 5)
+        self.assertEqual(coverage["next_page"], None)
 
     def test_page_routes_and_forward_pagination(self):
         pages = self.inventory["pages"]
