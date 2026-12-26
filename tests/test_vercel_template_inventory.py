@@ -59,6 +59,17 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(review["operational_review_state"], "CONFIG_AND_ACCESS_RULES_REVIEWED")
         self.assertTrue(any("empty string" in note for note in review["risk_notes"]))
 
+
+    def test_category_gallery_samples_are_separate_and_non_exhaustive(self):
+        categories = self.inventory["category_observations"]
+        self.assertEqual([item["category"] for item in categories], ["next.js", "react", "saas", "other", "starter", "ai"])
+        self.assertTrue(all(item["route_count"] == 12 for item in categories))
+        self.assertTrue(all(item["coverage_state"] == "SAMPLED_CATEGORY_PAGE_ONLY" for item in categories))
+        self.assertEqual(self.inventory["coverage"]["category_pages_observed"], 6)
+        self.assertEqual(self.inventory["coverage"]["category_template_routes_observed"], 72)
+        self.assertEqual(self.inventory["coverage"]["unique_category_template_routes"], 62)
+        self.assertEqual(self.inventory["coverage"]["category_coverage_state"], "SAMPLED_NOT_EXHAUSTIVE")
+
     def test_template_routes_are_unique_and_unverified(self):
         templates = self.inventory["templates"]
         self.assertEqual(len(templates), 486)
