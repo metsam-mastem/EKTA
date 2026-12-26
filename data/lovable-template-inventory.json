@@ -10,13 +10,13 @@
     "template_detail_routes": 227,
     "category_routes": 23,
     "unique_paths": 250,
-    "detail_pages_fetched": 10,
+    "detail_pages_fetched": 20,
     "source_archives_acquired": 0,
     "license_reviews_completed": 0,
     "preview_qa_completed": 0,
     "runtime_tests_completed": 0
   },
-  "methodology": "Enumerated all list entries exposed by the official public template sitemap. Routes with four path segments after the leading slash are template detail routes; root and category routes are stored separately. This is route enumeration, not per-template source extraction, preview QA or license review. Ten representative app template detail pages were also reviewed for vendor-described features and use cases. These are description-level observations only; no preview interaction, source export, license review, dependency inspection or runtime execution was performed.",
+  "methodology": "Enumerated all list entries exposed by the official public template sitemap. Routes with four path segments after the leading slash are template detail routes; root and category routes are stored separately. This is route enumeration, not per-template source extraction, preview QA or license review. Ten representative app template detail pages were also reviewed for vendor-described features and use cases. These are description-level observations only; no preview interaction, source export, license review, dependency inspection or runtime execution was performed. An additional ten detail pages spanning service websites, portfolios, ecommerce, construction lead-generation, asset tracking, budgeting, brand extraction, content operations, sales commissions and customer success were reviewed at description level. No preview interactions, source exports, license/dependency inspection or runtime tests were performed.",
   "categories": [
     {
       "name": "Apps",
@@ -3076,6 +3076,186 @@
       ],
       "commercial_assessment": "Potentially valuable but expensive to productize: browser memory, codec compatibility, large uploads, export time and device performance need benchmarking before commercial commitment.",
       "technical_risk": "VERY_HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "aquafix-template",
+      "name": "Aquafix — Plumbing Site",
+      "detail_url": "https://lovable.dev/templates/websites/services/aquafix-template",
+      "description_summary": "Home-services website with quote calculator, lead capture, blog and careers CMS, role-based dashboards, admin/user views and 15+ pages.",
+      "publisher_claims": [
+        "Working backend and authentication",
+        "Quote calculator and lead management",
+        "Blog and career application flows",
+        "Separate admin and user dashboards"
+      ],
+      "commercial_assessment": "Very strong local-service MVP baseline. Reuse for HVAC, plumbing, electrical and repair contractors; local currency, quote rules, CRM follow-up and messaging integration are the main adaptation.",
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "architecture-interior-design-studio-portfolio",
+      "name": "Architecture Studio Portfolio",
+      "detail_url": "https://lovable.dev/templates/websites/portfolio/architecture-interior-design-studio-portfolio",
+      "description_summary": "Editorial architecture/interior design portfolio with video-masked hero, nine-project grid, project detail pages, team bios and contact form.",
+      "publisher_claims": [
+        "Responsive project grid and project detail pages",
+        "Video-through-text hero animations",
+        "Scroll-reactive navigation",
+        "Mobile-optimized layout"
+      ],
+      "commercial_assessment": "Fast-to-deliver portfolio product for architecture and interior design studios; sell setup, content migration, photography optimization and maintenance.",
+      "technical_risk": "LOW",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "bakery-order-page",
+      "name": "Bakery Order Page",
+      "detail_url": "https://lovable.dev/templates/websites/ecommerce/bakery-order-page",
+      "description_summary": "Bakery storefront with menu filters, cart, pickup slots, catering inquiry and protected owner order dashboard.",
+      "publisher_claims": [
+        "Supabase database, authentication and row-level security",
+        "Guest checkout without customer account",
+        "30-minute pickup slots",
+        "Order status pipeline and catering inquiries"
+      ],
+      "commercial_assessment": "High commercial fit for bakeries, cafés and small food businesses. Needs local payment gateway, delivery/pickup rules, Persian calendar and notification integration.",
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "buildright-interactive-construction-cost-estimator-template",
+      "name": "Buildright Construction Cost Estimator",
+      "detail_url": "https://lovable.dev/templates/websites/landing-page/buildright-interactive-construction-cost-estimator-template",
+      "description_summary": "Five-step construction cost estimator with project/material tiers, regional pricing multipliers, cost breakdown and lead qualification.",
+      "publisher_claims": [
+        "Five-step calculator with eight project categories",
+        "Regional pricing multipliers for six US regions",
+        "Budget/Standard/Premium material comparison",
+        "Lead capture and project urgency qualification"
+      ],
+      "commercial_assessment": "Strong lead-generation tool for contractors and renovation companies. Recalibrate cost model for local materials, labor, city and inflation; treat estimates as indicative, not binding quotations.",
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "asset-tracker",
+      "name": "Personal Asset Tracker",
+      "detail_url": "https://lovable.dev/templates/apps/business-tools/asset-tracker",
+      "description_summary": "Asset/liability inventory with net-worth timeline, allocation, leverage, concentration and liquidity metrics.",
+      "publisher_claims": [
+        "Google, Apple and email authentication",
+        "Nine-tile dashboard and 12-month timeline",
+        "Asset and liability CRUD",
+        "Public demo route"
+      ],
+      "commercial_assessment": "Useful personal inventory product, but finance data sensitivity and security requirements are high. Better as local-first personal ledger or B2B asset inventory after access-control review.",
+      "technical_risk": "HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "budget-expense-tracker",
+      "name": "Budget Expense Tracker",
+      "detail_url": "https://lovable.dev/templates/apps/finance/budget-expense-tracker",
+      "description_summary": "Pay-cycle budgeting with recurring expenses, due-date adjustment, disposable-income calculation, category charts and public demo.",
+      "publisher_claims": [
+        "Pay-cycle cash-flow calculations",
+        "Recurring income/expense schedules",
+        "Weekend-adjusted due dates",
+        "Configurable currency and pay cycle"
+      ],
+      "commercial_assessment": "Potential lightweight personal finance product; no bank-feed integration is required by the described model. Local calendar, recurring schedule edge cases and data export matter.",
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "brand-kit-brand-extraction-design-system-template",
+      "name": "Brand Kit Extractor",
+      "detail_url": "https://lovable.dev/templates/apps/saas/brand-kit-brand-extraction-design-system-template",
+      "description_summary": "URL/file-based brand extraction and editable design-system workspace with palette, typography, logos, voice and token exports.",
+      "publisher_claims": [
+        "URL, screenshot, PDF and logo ingestion",
+        "WCAG contrast scoring and editable palette",
+        "Exports PDF, ZIP, design tokens JSON, Tailwind theme and design.md",
+        "Anonymous local use and optional account sync"
+      ],
+      "commercial_assessment": "Strong productized-service opportunity for agencies and developers. Validate extraction accuracy and font/logo licensing before claiming brand compliance; exportable design tokens are a useful differentiator.",
+      "technical_risk": "HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "content-calendar",
+      "name": "Content Calendar",
+      "detail_url": "https://lovable.dev/templates/apps/saas/content-calendar",
+      "description_summary": "Content operations workspace with five-column Kanban, publishing calendar, composer, engagement metrics and demo routes.",
+      "publisher_claims": [
+        "Email and Google authentication",
+        "Database-backed content and metrics",
+        "Idea board and week/month/list calendar views",
+        "Keyboard navigation and labeled controls"
+      ],
+      "commercial_assessment": "Good base for a niche content planning service. Add channel-specific publishing, approval workflows, asset storage and platform integrations only after API feasibility review.",
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "commcalc-sales-commission-calculator-template",
+      "name": "CommCalc Sales Commission Calculator",
+      "detail_url": "https://lovable.dev/templates/apps/internal-tools/commcalc-sales-commission-calculator-template",
+      "description_summary": "Sales commission engine with tiered plans, deal logging, quota multipliers, payout dashboards and database-connected AI assistant.",
+      "publisher_claims": [
+        "Tiered commission rules and effective dates",
+        "Quota-attainment multipliers",
+        "Deal and rep dashboards",
+        "AI assistant querying organization data"
+      ],
+      "commercial_assessment": "Potential B2B internal tool for sales teams. Requires auditable calculation rules, permissions, payout approvals and reconciliation before use for payroll.",
+      "technical_risk": "HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
+    },
+    {
+      "template_id": "customer-health-dashboard-template",
+      "name": "Customer Health Dashboard",
+      "detail_url": "https://lovable.dev/templates/apps/internal-tools/customer-health-dashboard-template",
+      "description_summary": "Customer success dashboard with explainable health scores, beeswarm visualization, account trajectories and revenue-at-risk watchlist.",
+      "publisher_claims": [
+        "160 demo accounts",
+        "Six explainable health-score drivers",
+        "13-week account trajectory and risk waterfall",
+        "Revenue-at-risk ranking and renewal watchlist"
+      ],
+      "commercial_assessment": "High-value B2B dashboard starter for SaaS teams; production use needs validated score calibration, CRM/product-event ingestion, tenancy and access controls.",
+      "technical_risk": "HIGH",
       "review_state": "DESCRIPTION_REVIEWED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED",
