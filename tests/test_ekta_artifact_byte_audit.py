@@ -16,7 +16,7 @@ class ArtifactByteAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):audit_archive_file(p,{"id":"2","digest":"sha256:"+"0"*64})
     def test_merges_global_duplicate_member_hashes(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td);plan={"artifact_count":3,"unique_artifact_count":2,"duplicate_artifact_count":1,"reported_bytes":30,"unique_reported_bytes":20,"duplicate_reported_bytes":10,"duplicate_artifacts":[{"artifact_id":3}]}
+            root=Path(td);plan={"artifact_count":3,"unique_artifact_count":2,"duplicate_artifact_count":1,"reported_bytes":30,"unique_reported_bytes":20,"duplicate_reported_bytes":10,"duplicate_artifacts":[{"artifact_id":3}],"parts":[{"artifacts":[{"id":"1"}]},{"artifacts":[{"id":"2"}]}]}
             (root/"plan.json").write_text(json.dumps(plan))
             (root/"p1.json").write_text(json.dumps({"artifacts":[{"artifact_id":1,"name":"a","files":[{"path":"x","bytes":4,"sha256":"a"}]}]}))
             (root/"p2.json").write_text(json.dumps({"artifacts":[{"artifact_id":2,"name":"b","files":[{"path":"y","bytes":4,"sha256":"a"}]}]}))
