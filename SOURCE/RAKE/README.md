@@ -65,6 +65,10 @@ See SOURCE/schemas/resource-manifest.schema.json. Every resource has a stable ID
 | Knowledge graph and taxonomy ingestion | Integration pending |
 | UI and natural-language command router | CLI only |
 
+## License-unresolved source review queue — 2026-12-26
+
+Two Vercel repositories were added to the isolated `license-review` profile: `vercel/platforms` (7,330 KiB) and `vercel-labs/mcp-apps-nextjs-starter` (202 KiB). GitHub API metadata reports `NOASSERTION`; no root LICENSE file was present at the pinned revisions. Local archival is authorized for inspection only; no redistribution, product incorporation or public mirroring is approved. Acquisition must preserve the exact pinned commits and record archive SHA-256. The profile is isolated from all ordinary source portfolios.
+
 ## Existing acquisition inventory — 2026-12-20
 
 The SOURCE acquisition ledger reports 50/50 curated repository snapshots, 3.138 GiB of source archive bytes and 11 batches, including the corrected Ardour Git-worktree snapshot. The ledger records GitHub Actions artifact storage with temporary 30-day retention. This is not a durable offline vault. Preserve artifacts before expiry and migrate them to a configured durable backend with checksum verification and restore evidence.
