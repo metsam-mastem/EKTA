@@ -2,7 +2,7 @@
   "schema_version": "1.3.0",
   "purpose": "Audited reuse-first source allowlist. Source snapshots only; package dependencies, binaries, model weights, datasets and documentation use separate acquisition manifests.",
   "source_inventory": "SOURCE/compute-atlas/repository-set.json",
-  "audit_report": "SOURCE/compute-atlas/REPOSITORY_AUDIT_2026-12-17.md",
+  "audit_report": "SOURCE/compute-atlas/REPOSITORY_SOURCE_REPAIR_2026-12-26.md",
   "review_date": "2026-12-17",
   "limits": {
     "max_repositories_per_run": 10,
