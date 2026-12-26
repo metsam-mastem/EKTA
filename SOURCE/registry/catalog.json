@@ -3540,7 +3540,57 @@
         "Android/Termux (build verification required)"
       ],
       "last_reviewed": "2026-12-17"
+    },
+    {
+      "id": "vercel-platforms",
+      "name": "Vercel Platforms Starter Kit",
+      "category": "web.multitenant_saas_starter",
+      "upstream_url": "https://github.com/vercel/platforms",
+      "version": null,
+      "commit": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "license": {
+        "code": "NOASSERTION — GitHub repository metadata reports no license and no root LICENSE file exists at the pinned revision; local archival authorized for inspection only",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "METADATA_RECORDED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-26"
+    },
+    {
+      "id": "vercel-mcp-apps-nextjs-starter",
+      "name": "Vercel MCP Apps Next.js Starter",
+      "category": "agents.mcp_apps_web",
+      "upstream_url": "https://github.com/vercel-labs/mcp-apps-nextjs-starter",
+      "version": null,
+      "commit": "2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "license": {
+        "code": "NOASSERTION — GitHub repository metadata reports no license and no root LICENSE file exists at the pinned revision; local archival authorized for inspection only",
+        "model": "UNVERIFIED",
+        "data": "UNVERIFIED",
+        "documentation": "UNVERIFIED"
+      },
+      "acquisition_mode": "GIT_REFERENCE",
+      "offline_state": "METADATA_ONLY",
+      "review_state": "METADATA_RECORDED",
+      "artifact_refs": [],
+      "checksum": null,
+      "platforms": [
+        "Linux",
+        "Windows",
+        "Server"
+      ],
+      "last_reviewed": "2026-12-26"
     }
   ],
-  "count": 139
+  "count": 141
 }

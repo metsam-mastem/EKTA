@@ -105,6 +105,10 @@
     ],
     "special": [
       "ardour"
+    ],
+    "license-review": [
+      "vercel-platforms",
+      "vercel-mcp-apps-nextjs-starter"
     ]
   },
   "repositories": [
@@ -839,6 +843,34 @@
       "commit": "d38c23a6bfcd8f35341a01f44136883a622402bd",
       "github_size_kb": 25745,
       "license_spdx": "GPL-3.0",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "vercel-platforms",
+      "repo": "vercel/platforms",
+      "profiles": [
+        "license-review"
+      ],
+      "tier": "P1",
+      "review": "AUDITED_KEEP",
+      "description": "Multi-tenant Next.js SaaS starter; license unresolved; acquire only for local inspection, no redistribution.",
+      "commit": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "github_size_kb": 7330,
+      "license_spdx": "NOASSERTION",
+      "preflight_status": "DRY_RUN_METADATA_RESOLVED"
+    },
+    {
+      "id": "vercel-mcp-apps-nextjs-starter",
+      "repo": "vercel-labs/mcp-apps-nextjs-starter",
+      "profiles": [
+        "license-review"
+      ],
+      "tier": "P1",
+      "review": "AUDITED_KEEP",
+      "description": "MCP Apps Next.js starter; license unresolved; acquire only for local inspection, no redistribution.",
+      "commit": "2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "github_size_kb": 202,
+      "license_spdx": "NOASSERTION",
       "preflight_status": "DRY_RUN_METADATA_RESOLVED"
     }
   ],

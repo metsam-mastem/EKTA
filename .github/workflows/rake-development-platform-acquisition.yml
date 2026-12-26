@@ -1,0 +1,85 @@
+name: EKTA RAKE development platform source batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_acquisition:
+        type: boolean
+        description: Confirm local archival of the two pinned public source archives
+        required: true
+        default: false
+      rate_limit_kib:
+        type: choice
+        description: Per-resource transfer rate limit in KiB/s
+        required: true
+        default: "256"
+        options: ["128", "256", "512", "1024"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ekta-rake-development-platform-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected branch revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifest and RAKE test suite
+        env:
+          PYTHONPATH: SOURCE/scripts
+        run: |
+          set -euo pipefail
+          python -m json.tool SOURCE/RAKE/development-platform-starters.json > /dev/null
+          python -m unittest SOURCE/scripts/tests/test_resource_engine.py -v
+
+      - name: Build acquisition plan
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ekta-rake-cache" "$RUNNER_TEMP/ekta-rake-evidence"
+          python SOURCE/scripts/resource_engine.py plan \
+            --manifest SOURCE/RAKE/development-platform-starters.json \
+            --cache "$RUNNER_TEMP/ekta-rake-cache" \
+            | tee "$RUNNER_TEMP/ekta-rake-evidence/plan.json"
+
+      - name: Acquire pinned source archives
+        if: inputs.confirm_acquisition == true
+        run: |
+          set -euo pipefail
+          rate_limit_bps=$((${{ inputs.rate_limit_kib }} * 1024))
+          python SOURCE/scripts/resource_engine.py acquire \
+            --manifest SOURCE/RAKE/development-platform-starters.json \
+            --cache "$RUNNER_TEMP/ekta-rake-cache" \
+            --rate-limit-bps "$rate_limit_bps" \
+            | tee "$RUNNER_TEMP/ekta-rake-evidence/acquisition.json"
+
+      - name: Verify content-addressed cache
+        if: inputs.confirm_acquisition == true
+        run: |
+          set -euo pipefail
+          python SOURCE/scripts/resource_engine.py verify \
+            --cache "$RUNNER_TEMP/ekta-rake-cache" \
+            | tee "$RUNNER_TEMP/ekta-rake-evidence/verification.json"
+
+      - name: Preserve source archives and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-rake-development-platform-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/ekta-rake-cache/
+            ${{ runner.temp }}/ekta-rake-evidence/
+          if-no-files-found: warn
+          retention-days: 14

@@ -9,6 +9,9 @@ class FakeResponse:
  def read(self,n):return self.chunks.pop(0) if self.chunks else b""
 class Tests(unittest.TestCase):
  def test_safe_id(self):self.assertEqual(safe_id("a/b:c"),"a_b_c")
+ def test_license_review_profile_is_isolated(self):
+  d={"repositories":[{"id":"platforms","repo":"vercel/platforms","tier":"P1"},{"id":"mcp","repo":"vercel-labs/mcp-apps-nextjs-starter","tier":"P1"},{"id":"other","repo":"org/other","tier":"P0"}],"profiles":{"license-review":["platforms","mcp"]}}
+  self.assertEqual({x["id"] for x in select(d,"license-review")},{"platforms","mcp"})
  def test_profile(self):
   d={"repositories":[{"id":"b","repo":"o/b","tier":"P1"},{"id":"a","repo":"o/a","tier":"P0"}],"profiles":{"core":["a"]}}
   self.assertEqual([x["id"] for x in select(d,"core")],["a"])

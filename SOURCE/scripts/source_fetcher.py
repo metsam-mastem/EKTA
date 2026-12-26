@@ -172,7 +172,7 @@ def acquire(x,out,token,cap,dry):
  return r
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--registry",type=Path,default=Path("SOURCE/compute-atlas/repository-set.json"))
- p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","large","special","all"],default="core")
+ p.add_argument("--profile",choices=["core","creative","engineering","ai","simulation","hardware","large","special","license-review","all"],default="core")
  p.add_argument("--output",type=Path,default=Path.home()/".cache/ekta/source-acquisitions")
  p.add_argument("--max-repos",type=int,default=10);p.add_argument("--start-index",type=int,default=0,help="Zero-based offset into the sorted profile list");p.add_argument("--max-total-mb",type=int,default=2048);p.add_argument("--max-repo-mb",type=int,default=500);p.add_argument("--dry-run",action="store_true");a=p.parse_args()
  if not 1<=a.max_repos<=20:p.error("--max-repos must be 1..20")
