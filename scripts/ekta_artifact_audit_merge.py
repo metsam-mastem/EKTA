@@ -9,6 +9,8 @@ def merge(plan_path,part_paths,output):
     if len(artifacts)!=plan["unique_artifact_count"]:raise ValueError(f"Expected {plan['unique_artifact_count']} unique artifact audits, got {len(artifacts)}")
     ids=[x["artifact_id"] for x in artifacts]
     if len(ids)!=len(set(ids)):raise ValueError("Duplicate artifact audit records")
+    expected={int(a["id"]) for part in plan["parts"] for a in part["artifacts"]}
+    if set(ids)!=expected:raise ValueError("Audited artifact IDs do not match the planned canonical inventory")
     hashes=defaultdict(list);empty=[];file_count=member_bytes=0
     for a in artifacts:
         for f in a["files"]:
