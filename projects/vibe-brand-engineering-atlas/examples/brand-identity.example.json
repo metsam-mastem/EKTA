@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1.0",
+  "brand_id": "sample-industrial-studio",
+  "revision": 1,
+  "name": {
+    "primary": "Sample Industrial Studio",
+    "tagline": "Example identity record",
+    "localized": {
+      "en": "Sample Industrial Studio",
+      "fa": "استودیوی صنعتی نمونه"
+    }
+  },
+  "entity_type": "industrial_brand",
+  "status": "draft",
+  "created_at": "2026-12-23T00:00:00Z",
+  "strategy": {
+    "category": "Industrial design and fabrication",
+    "audiences": ["Small manufacturers", "Product developers"],
+    "positioning": "A sample identity used to demonstrate the VIBE data contract.",
+    "value_proposition": "Structured design and fabrication services.",
+    "promise": "Clear specifications and traceable delivery.",
+    "differentiators": ["Documented process", "Integrated design-to-production workflow"],
+    "proof_points": [],
+    "voice_attributes": ["Precise", "Technical", "Direct"]
+  },
+  "identity": {
+    "logo_variants": [],
+    "tokens": {
+      "colors": {
+        "color.ink": "#202020",
+        "color.paper": "#F4F1EA",
+        "color.accent": "#587A78"
+      },
+      "typography": {
+        "font.heading": "UNASSIGNED",
+        "font.body": "UNASSIGNED"
+      },
+      "spacing": {
+        "space.unit": "4px"
+      },
+      "shape": {
+        "radius.base": "4px"
+      },
+      "motion": {
+        "duration.standard": "180ms"
+      }
+    },
+    "language_support": ["fa", "en"],
+    "imagery_direction": "Not yet defined.",
+    "graphic_elements": []
+  },
+  "governance": {
+    "owner": "EKTA VIBE example",
+    "approval_state": "unreviewed",
+    "license_refs": [],
+    "source_refs": [],
+    "change_summary": "Initial schema fixture; not a real client or released brand."
+  }
+}

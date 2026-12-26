@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/vibe/brand-identity.schema.json",
+  "title": "VIBE Brand Identity",
+  "description": "Proposed v0.1 machine-readable brand identity contract for EKTA VIBE.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "brand_id", "revision", "name", "entity_type", "status", "created_at", "strategy", "identity", "governance"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1.0"},
+    "brand_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {"type": "string", "minLength": 1},
+        "legal": {"type": "string"},
+        "tagline": {"type": "string"},
+        "localized": {"type": "object", "additionalProperties": {"type": "string"}},
+        "pronunciation": {"type": "string"}
+      }
+    },
+    "entity_type": {"enum": ["startup", "company", "product", "sub_brand", "local_business", "organization", "open_source_project", "personal_brand", "industrial_brand", "other"]},
+    "status": {"enum": ["draft", "research", "concept", "review", "approved", "released", "deprecated"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "audiences", "positioning"],
+      "properties": {
+        "category": {"type": "string"},
+        "audiences": {"type": "array", "items": {"type": "string"}},
+        "positioning": {"type": "string"},
+        "value_proposition": {"type": "string"},
+        "promise": {"type": "string"},
+        "differentiators": {"type": "array", "items": {"type": "string"}},
+        "proof_points": {"type": "array", "items": {"type": "string"}},
+        "voice_attributes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logo_variants", "tokens"],
+      "properties": {
+        "logo_variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["variant_id", "role", "file_ref", "approval_state"],
+            "properties": {
+              "variant_id": {"type": "string"},
+              "role": {"enum": ["primary", "secondary", "symbol", "wordmark", "monogram", "compact", "favicon", "other"]},
+              "file_ref": {"type": "string"},
+              "background_mode": {"enum": ["light", "dark", "transparent", "any", "other"]},
+              "approval_state": {"enum": ["draft", "review", "approved", "deprecated"]},
+              "minimum_size": {"type": "string"},
+              "clear_space_rule": {"type": "string"}
+            }
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["colors", "typography"],
+          "properties": {
+            "colors": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"}},
+            "typography": {"type": "object", "additionalProperties": {"type": "string"}},
+            "spacing": {"type": "object", "additionalProperties": {"type": "string"}},
+            "shape": {"type": "object", "additionalProperties": {"type": "string"}},
+            "motion": {"type": "object", "additionalProperties": {"type": "string"}}
+          }
+        },
+        "language_support": {"type": "array", "items": {"type": "string"}},
+        "imagery_direction": {"type": "string"},
+        "graphic_elements": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "approval_state"],
+      "properties": {
+        "owner": {"type": "string"},
+        "approval_state": {"enum": ["unreviewed", "in_review", "approved", "rejected"]},
+        "approved_by": {"type": "string"},
+        "approved_at": {"type": "string", "format": "date-time"},
+        "license_refs": {"type": "array", "items": {"type": "string"}},
+        "source_refs": {"type": "array", "items": {"type": "string"}},
+        "change_summary": {"type": "string"}
+      }
+    }
+  }
+}
