@@ -1,0 +1,83 @@
+name: EKTA purge all Actions artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ekta-purge-actions-artifacts.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ekta-purge-actions-artifacts
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Cancel other active workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CURRENT_RUN: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --jq '.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and (.id | tostring) != env.CURRENT_RUN) | .id' "/repos/${GH_REPO}/actions/runs?per_page=100" > active-runs.txt
+          while read -r run_id; do
+            [ -z "$run_id" ] && continue
+            echo "Cancelling workflow run $run_id"
+            gh api --silent --method POST "/repos/${GH_REPO}/actions/runs/$run_id/cancel" || true
+            sleep 1
+          done < active-runs.txt
+
+      - name: Delete every Actions artifact in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --jq '.artifacts[].id' "/repos/${GH_REPO}/actions/artifacts?per_page=100" > artifact-ids.txt
+          total=$(wc -l < artifact-ids.txt | tr -d ' ')
+          echo "Artifact deletion target count: $total"
+          deleted=0
+          failed=0
+          while read -r artifact_id; do
+            [ -z "$artifact_id" ] && continue
+            attempt=0
+            while true; do
+              attempt=$((attempt + 1))
+              if error=$(gh api --silent --method DELETE "/repos/${GH_REPO}/actions/artifacts/$artifact_id" 2>&1); then
+                deleted=$((deleted + 1))
+                echo "DELETED artifact_id=$artifact_id deleted=$deleted/$total"
+                break
+              fi
+              if printf '%s' "$error" | grep -Eqi 'rate limit|secondary rate|API rate limit|HTTP 429|HTTP 403'; then
+                if [ "$attempt" -ge 30 ]; then
+                  echo "FAILED after rate-limit retries artifact_id=$artifact_id error=$error"
+                  failed=$((failed + 1))
+                  break
+                fi
+                echo "Rate limit; waiting 90 seconds (attempt $attempt) for artifact $artifact_id"
+                sleep 90
+                continue
+              fi
+              echo "FAILED artifact_id=$artifact_id error=$error"
+              failed=$((failed + 1))
+              break
+            done
+            sleep 2
+          done < artifact-ids.txt
+          echo "FINAL deleted=$deleted failed=$failed target=$total"
+          if [ "$failed" -gt 0 ]; then
+            exit 1
+          fi
+          remaining=$(gh api --paginate --jq '[.artifacts[].id] | length' "/repos/${GH_REPO}/actions/artifacts?per_page=100" | awk '{s+=$1} END {print s+0}')
+          echo "REMAINING_ARTIFACTS=$remaining"
+          [ "$remaining" -eq 0 ]
