@@ -10,7 +10,6 @@ permissions:
 on:
   push:
     paths:
-      - ".github/workflows/resource-launch.yml"
       - "resources/design/manifest.json"
       - "resources/office/manifest.json"
       - "tools/design_resources.py"
