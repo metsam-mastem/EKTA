@@ -22,6 +22,7 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(coverage["pages_route_enumerated"], 28)
         self.assertEqual(coverage["detail_pages_reviewed"], 1)
         self.assertEqual(coverage["detail_pages_fully_audited"], 0)
+        self.assertEqual(coverage["security_config_reviews"], 1)
         self.assertEqual(coverage["next_page"], 29)
 
     def test_page_routes_and_forward_pagination(self):
@@ -49,6 +50,8 @@ class VercelTemplateInventoryTests(unittest.TestCase):
         self.assertEqual(review["package_license"], "MIT")
         self.assertEqual(review["build_test_state"], "NOT_RUN")
         self.assertEqual(review["redistribution_state"], "NOT_APPROVED")
+        self.assertEqual(review["operational_review_state"], "CONFIG_AND_ACCESS_RULES_REVIEWED")
+        self.assertTrue(any("empty string" in note for note in review["risk_notes"]))
 
     def test_template_routes_are_unique_and_unverified(self):
         templates = self.inventory["templates"]
