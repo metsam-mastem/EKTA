@@ -6,6 +6,11 @@ on:
       - "scripts/ekta_artifact_archive.py"
       - "scripts/ekta_artifact_audit_merge.py"
       - "scripts/ekta_source_content_audit.py"
+      - "scripts/ekta_yocto_source_replacement.py"
+      - "SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json"
+      - "SOURCE/compute-atlas/curated-repository-set.json"
+      - "SOURCE/scripts/preserve_source_artifacts.py"
+      - "tests/test_ekta_yocto_source_replacement.py"
       - "SOURCE/scripts/preserve_source_artifacts.py"
       - ".github/workflows/ekta-byte-level-audit.yml"
       - "tests/test_ekta_artifact_byte_audit.py"
@@ -156,14 +161,21 @@ jobs:
           path: preservation/special
           run-id: 50034882788
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download OpenEmbedded-Core replacement source snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-openembedded-core-source-replacement
+          path: preservation/replacement
+          run-id: 51993361291
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify repository archives against acquisition manifests
         run: |
-          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --output preservation-manifest.json
+          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --exclude-id yocto-poky --output preservation-manifest.json
           python -c "import json; d=json.load(open('preservation-manifest.json')); assert d['verified'] and d['resource_count']==50, d"
       - name: Hash and inspect every source file in all 50 repositories
         run: |
           python -m unittest discover -s tests -p 'test_ekta_source_content_audit.py' -v
-          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --output source-content-audit.json
+          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json --output source-content-audit.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ekta-curated-source-content-audit-report
