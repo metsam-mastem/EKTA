@@ -125,3 +125,8 @@ AI-generated content remains a candidate until sourced and reviewed. Do not mark
 ## Scope and safety boundary
 
 This atlas is an educational knowledge map, not a diagnostic instrument, clinical guideline, or substitute for qualified medical or mental-health assessment. Claims about mechanisms, interventions, and outcomes must retain source-level evidence and population-specific limitations.
+
+
+## 10. Evidence and intuition extensions
+
+The additive research extension is maintained in [EXTENSIONS](./EXTENSIONS/README.md). It contains a source catalog for Three Brains and intuition handbooks, an evidence atlas for probiotics, omega-3, CoQ10 and Omega Vision formulations, intuition measurement methods, and a repeatable research protocol. Its contents are source-linked research synthesis, not clinical advice or completed specialist validation.
