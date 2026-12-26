@@ -1,0 +1,22 @@
+# Process Specification
+
+- Process ID / version:
+- Name / purpose:
+- Scope and exclusions:
+- Owner:
+- Trigger:
+- Preconditions:
+- Inputs and source:
+- Roles and authority:
+- Steps and decision points:
+- Control / safety / quality checks:
+- Outputs and recipients:
+- Acceptance criteria:
+- States and permitted transitions:
+- Records and retention:
+- Exceptions and escalation:
+- Dependencies / systems:
+- Metrics (formula, unit, source, cadence):
+- Risks and controls:
+- Continuity method:
+- Approver / effective date / review date:

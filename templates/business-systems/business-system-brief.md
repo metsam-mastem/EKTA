@@ -1,0 +1,28 @@
+# Business System Brief
+
+- Record ID:
+- Version / status:
+- Prepared by / date:
+- Working name:
+- System type / archetype:
+- Country, jurisdiction and operating locations:
+- Legal entity status (proposed / existing / not required / unknown):
+- Economic activity and applicable official classification (source/version):
+- Target customer / beneficiary:
+- Problem or job to be done:
+- Value proposition:
+- Product/service/offer:
+- Delivery and sales channels:
+- Revenue mechanism and payment timing:
+- Key activities and process groups:
+- Required capabilities, roles and competence:
+- Assets, equipment, software and facilities:
+- Suppliers, partners and dependencies:
+- Startup capital and cash constraints:
+- Cost assumptions and pricing hypothesis:
+- Applicable permits, licenses, tax, safety, privacy and contractual questions:
+- Critical risks and controls:
+- Success metrics and baseline:
+- Evidence: confirmed / observed / estimated / assumed / disputed / unknown:
+- Next stage gate, owner and review date:
+- Decision: proceed / revise / pause / stop:
