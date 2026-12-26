@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.3.0  
+**Version:** 0.3.1  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -188,8 +188,8 @@ These are analyst triage decisions based on the public template descriptions, no
 
 - Official gallery: https://vercel.com/templates
 - Inventory file: `data/vercel-template-gallery-inventory.json`
-- Snapshot: 2026-12-26; pages 1–28 enumerated, 12 template detail routes per page, 336 unique routes.
-- Pages 29–35 were content-fetched; these page observations are stored separately and are **not counted** as template routes because their route extraction was not completed. The route inventory remains 336 unique routes through page 28; the next route-enumeration target is page 29. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
+- Snapshot: 2026-12-26; pages 1–41 enumerated, 486 unique template detail routes (12 per page for pages 1–40; 6 on page 41).
+- Pages 1–41 are route-enumerated; page 42 exposes no template routes. Main-gallery pagination is exhausted for this snapshot (486 unique routes). Category-filtered listings and individual template detail audits are separate; therefore the inventory is **MAIN-GALLERY COMPLETE / CATEGORY COVERAGE PARTIAL**.
 - Detail pages fetched and reviewed: 1 (Payload Website Starter); fully completed license reviews: 0; source archives acquired: 0. Its package declares MIT and GitHub repository metadata reports MIT, but the root LICENSE file was not independently retrieved.
 - Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
 - High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
