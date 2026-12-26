@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.3.4",
+  "catalog_version": "0.3.5",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -239,11 +239,11 @@
       "source_platform": "google-ai-studio",
       "artifact_type": "template-gallery",
       "source_url": "https://aistudio.google.com/templates",
-      "acquisition_mode": "browser-remix-or-source-export",
-      "rights_status": "NOT_REVIEWED",
-      "evidence_state": "DISCOVERED",
-      "canonical_owner": "SOURCE",
-      "notes": "Official template gallery; source files can be edited, downloaded or synced to GitHub."
+      "acquisition_mode": "platform-remix-download-github-sync-claimed-not-executed",
+      "rights_status": "TEMPLATE_SPECIFIC_LICENSES_NOT_REVIEWED",
+      "evidence_state": "GALLERY_ENUMERATED_DETAIL_SAMPLE_REVIEWED",
+      "canonical_owner": "ESIA + Application Atlas + Design Resource Atlas",
+      "notes": "Official template index snapshot: 6 category routes + 25 template detail routes. Five representative templates reviewed (SaaS admin dashboard, data dashboard, client portal, sales CRM, lead enrichment). Index states source files can be edited, downloaded and synced to GitHub; no actual export or sync was performed. Reviewed examples are browser-first prototypes with local state and no connected backend; do not treat as production-ready SaaS. Structured evidence: data/google-ai-studio-template-inventory.json."
     },
     {
       "resource_id": "DEVRES-LOV-003",
