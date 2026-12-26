@@ -10,11 +10,13 @@
     "template_detail_routes": 227,
     "category_routes": 23,
     "unique_paths": 250,
-    "detail_pages_fetched": 0,
+    "detail_pages_fetched": 10,
     "source_archives_acquired": 0,
-    "license_reviews_completed": 0
+    "license_reviews_completed": 0,
+    "preview_qa_completed": 0,
+    "runtime_tests_completed": 0
   },
-  "methodology": "Enumerated all list entries exposed by the official public template sitemap. Routes with four path segments after the leading slash are template detail routes; root and category routes are stored separately. This is route enumeration, not per-template source extraction, preview QA or license review.",
+  "methodology": "Enumerated all list entries exposed by the official public template sitemap. Routes with four path segments after the leading slash are template detail routes; root and category routes are stored separately. This is route enumeration, not per-template source extraction, preview QA or license review. Ten representative app template detail pages were also reviewed for vendor-described features and use cases. These are description-level observations only; no preview interaction, source export, license review, dependency inspection or runtime execution was performed.",
   "categories": [
     {
       "name": "Apps",
@@ -2879,6 +2881,155 @@
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
+    }
+  ],
+  "detail_audits": [
+    {
+      "template_id": "invofy-smart-invoicing-platform-for-modern-freelancers-template",
+      "name": "Invofy — Freelance Invoicing",
+      "detail_url": "https://lovable.dev/templates/apps/saas/invofy-smart-invoicing-platform-for-modern-freelancers-template",
+      "description_summary": "Freelancer invoicing SaaS with marketing pages, client management, invoice generation, live PDF preview and revenue dashboard.",
+      "publisher_claims": [
+        "Email/password and Google authentication",
+        "Database-backed clients and invoices",
+        "Browser-side PDF generation",
+        "Row-level security",
+        "Eleven ready-made pages including dashboard, client CRUD, invoice editor and auth flows"
+      ],
+      "commercial_assessment": "High MVP relevance for freelancers and small service firms; local tax, currency, invoice numbering, export and accounting integrations are the main localization work.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "lead-manager",
+      "name": "Lead Manager",
+      "detail_url": "https://lovable.dev/templates/apps/business-tools/lead-manager",
+      "description_summary": "Lightweight CRM with an 11-stage Kanban pipeline, company profiles, activity feeds, notes, tasks, list view and table view.",
+      "publisher_claims": [
+        "Drag-and-drop pipeline stages",
+        "Company detail pages with notes and tasks",
+        "Kanban, list and table views",
+        "Filters by status, type and funding round"
+      ],
+      "commercial_assessment": "High MVP relevance for small agencies and B2B service providers; differentiation should focus on Persian RTL, WhatsApp workflows and low-cost deployment.",
+      "technical_risk": "LOW_TO_MEDIUM"
+    },
+    {
+      "template_id": "qrcraft-template",
+      "name": "QRCraft — QR Code Generator",
+      "detail_url": "https://lovable.dev/templates/apps/business-tools/qrcraft-template",
+      "description_summary": "QR generator supporting nine content types, real-time preview, visual themes, pattern styles and export-size presets.",
+      "publisher_claims": [
+        "URL, text, Wi-Fi, email, SMS, image, PDF, MP3 and App Store QR types",
+        "Live preview and input validation",
+        "Three themes and five pattern styles",
+        "500px, 800px and 1200px download presets"
+      ],
+      "commercial_assessment": "High low-cost MVP relevance; strongest monetization path is dynamic QR, editable destinations, scan analytics, campaign management and print-ready exports.",
+      "technical_risk": "LOW_TO_MEDIUM"
+    },
+    {
+      "template_id": "supply-chain-simulator-shipping-logistics-template",
+      "name": "Supply Chain Simulator",
+      "detail_url": "https://lovable.dev/templates/apps/internal-tools/supply-chain-simulator-shipping-logistics-template",
+      "description_summary": "Interactive logistics scenario simulator with animated freight routes, disruption controls and KPI propagation.",
+      "publisher_claims": [
+        "Deterministic demo data for 113 loads, 12 suppliers, 10 ports and 4 warehouses",
+        "Port-delay, tariff and demand disruption scenarios",
+        "Single-file data layer",
+        "No login and no backend setup"
+      ],
+      "commercial_assessment": "Useful for paid workshops, logistics training and stakeholder demos; not a production logistics platform without live integrations and persistence.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "docs-knowledge-hub",
+      "name": "Product Knowledge Hub",
+      "detail_url": "https://lovable.dev/templates/apps/developer-tools/docs-knowledge-hub",
+      "description_summary": "Unified product documentation portal with global search, API reference, changelog, navigation and HLS video hero.",
+      "publisher_claims": [
+        "Global command palette and keyboard shortcut search",
+        "Grouped documentation navigation and breadcrumbs",
+        "API reference with code samples",
+        "Typed changelog entries",
+        "Responsive layouts and SEO metadata"
+      ],
+      "commercial_assessment": "Good internal documentation product baseline; commercial opportunity depends on multi-tenant access, versioned docs ingestion and developer analytics.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "meeting-booker",
+      "name": "Meeting Booker",
+      "detail_url": "https://lovable.dev/templates/apps/internal-tools/meeting-booker",
+      "description_summary": "Scheduling app with event types, weekly availability, timezone-aware slot calculation and public booking pages.",
+      "publisher_claims": [
+        "Google OAuth and email authentication",
+        "Availability and event-type management",
+        "Timezone-aware booking slots",
+        "Google Calendar, Outlook and ICS confirmation links",
+        "Guest booking without account creation"
+      ],
+      "commercial_assessment": "Strong fit for appointment-based local services; calendar sync, reminders, payment deposits and Persian calendar support are likely differentiators.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "url-shortener",
+      "name": "URL Shortener",
+      "detail_url": "https://lovable.dev/templates/apps/saas/url-shortener",
+      "description_summary": "Branded short-link SaaS with custom slugs, redirect resolution, click logging and analytics.",
+      "publisher_claims": [
+        "Supabase authentication",
+        "Redirect routing and click logging",
+        "Device and referrer analytics",
+        "Custom slugs",
+        "Per-link charts and dashboard"
+      ],
+      "commercial_assessment": "Moderate MVP fit; competitive market. Target QR-linked campaigns, local business analytics and white-label domains rather than generic shortening.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "okr-goal-tracker",
+      "name": "OKR Tracker",
+      "detail_url": "https://lovable.dev/templates/apps/saas/okr-goal-tracker",
+      "description_summary": "Team goal-tracking workspace with objectives, key results, check-ins, progress dashboards and reporting.",
+      "publisher_claims": [
+        "Google OAuth",
+        "Supabase database and row-level security",
+        "Objective/key-result cascade",
+        "Progress check-ins and activity feeds",
+        "Demo mode and reporting dashboard"
+      ],
+      "commercial_assessment": "Useful B2B starter but requires team collaboration, permissions, notifications and integrations to compete with established products.",
+      "technical_risk": "MEDIUM"
+    },
+    {
+      "template_id": "product-analytics",
+      "name": "Product Analytics",
+      "detail_url": "https://lovable.dev/templates/apps/business-tools/product-analytics",
+      "description_summary": "Analytics dashboard for revenue, users, sessions, events, reports and user records.",
+      "publisher_claims": [
+        "Supabase database with row-level security",
+        "Recharts visualizations",
+        "Revenue, user and conversion KPI cards",
+        "Event stream and searchable user table",
+        "CSV report export"
+      ],
+      "commercial_assessment": "Good dashboard starter; the difficult and valuable part is reliable event ingestion, identity resolution, retention and privacy controls.",
+      "technical_risk": "HIGH"
+    },
+    {
+      "template_id": "clipcraft-browser-based-video-editor-saas-template",
+      "name": "Clipcraft — Browser Video Editor",
+      "detail_url": "https://lovable.dev/templates/apps/saas/clipcraft-browser-based-video-editor-saas-template",
+      "description_summary": "Browser-based video editing SaaS with multi-segment timeline, social aspect-ratio conversion, export presets and white-label administration.",
+      "publisher_claims": [
+        "FFmpeg.wasm browser processing",
+        "Timeline markers and filmstrip previews",
+        "Social formats including 9:16, 1:1 and 16:9",
+        "Export presets from 480p to 4K",
+        "Role-based auth, admin export analytics and white-label settings"
+      ],
+      "commercial_assessment": "Potentially valuable but expensive to productize: browser memory, codec compatibility, large uploads, export time and device performance need benchmarking before commercial commitment.",
+      "technical_risk": "VERY_HIGH"
     }
   ]
 }
