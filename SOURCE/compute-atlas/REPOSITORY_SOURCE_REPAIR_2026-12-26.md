@@ -75,3 +75,9 @@ OpenEmbedded-Core لایهٔ اصلی metadata و recipeها است؛ به‌ت�
 | انتشار دو ZIP مجموعهٔ ۵۰ مخزن | NOT RUN |
 | انتشار ده ZIP مجموعهٔ کامل Artifactها | NOT RUN |
 
+
+## فهرست ۵۰ مخزن باقی‌مانده
+
+فهرست زیر از allowlist نهایی استخراج شده است؛ شناسهٔ `yocto-poky` در آن نیست و `openembedded-core` جایگزین شده است:
+
+`aider`, `ardour`, `blender`, `cadquery`, `comfyui`, `diffusers`, `duckdb`, `executorch`, `faust`, `ffmpeg`, `freecad`, `gmsh`, `godot`, `gstreamer`, `huggingface-hub`, `kicad-source-mirror`, `langgraph`, `llama.cpp`, `mcp-python-sdk`, `mlt`, `mujoco`, `nextpnr`, `ngspice`, `numpy`, `onnxruntime`, `opencascade`, `opencolorio`, `opencv`, `openembedded-core`, `openexr`, `openfoam`, `openimageio`, `openroad`, `openroad-flow`, `opentimelineio`, `openusd`, `paraview`, `piper1-gpl`, `polars`, `pydantic-ai`, `pytorch`, `qdrant`, `scipy`, `sentence-transformers`, `sympy`, `tesseract`, `transformers`, `verilator`, `whisper.cpp`, `yosys`.
