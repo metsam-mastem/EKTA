@@ -77,3 +77,8 @@ Initial implementation status:
 - Automated focused tests: configured; result must be read from the exact branch CI run.
 - Runtime search UI, scheduled discovery, release monitoring, recommendation ranking and live integrations: NOT IMPLEMENTED in this slice.
 - Software installations and external publishing: NOT RUN.
+
+
+## Development platform ecosystem
+
+See [Development Platform Ecosystem Crosswalk](DEVELOPMENT_PLATFORM_CROSSWALK.md) and the [curated development resource discovery catalog](../../data/development-resource-catalog.json). The crosswalk maps Google AI Studio, Google One/AI plans, Google Flow, Lovable, AppDeploy, Vercel and Supabase to existing ESIA, Design Resource Atlas, Application Atlas, SOURCE/RAKE, UAPGE and Universal Workbench authorities. It is a non-exhaustive discovery baseline; it does not claim that templates were downloaded or tested.
