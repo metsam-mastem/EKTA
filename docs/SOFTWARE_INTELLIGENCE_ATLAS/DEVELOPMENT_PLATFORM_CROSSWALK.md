@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -29,7 +29,7 @@ It is an integration index. It does not create a second software catalog, design
 
 ### 3.1 Google AI Studio
 
-- Product: https://aistudio.google.com/
+- Product: https://aistudio.google.com/\n- Public templates gallery: https://aistudio.google.com/templates
 - Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
 - Discovery: App Gallery → inspect project → Copy App / Remix; inspect generated files in Code view.
 - Intake: documented GitHub import for existing projects; retain repository identity and commit.
@@ -110,9 +110,9 @@ The machine-readable seed is data/development-resource-catalog.json.
 | Supabase Flutter Examples | Mobile client patterns | Scoped Git checkout | DISCOVERED |
 | Supabase Slack Clone | Realtime collaboration pattern | Scoped Git checkout | DISCOVERED |
 | Google Flow Takeout | Media and generation provenance | User-authorized account export | DISCOVERED |
-| AppDeploy example projects | Build/deployment workflow references | Project-specific export verification | DISCOVERED |
+| AppDeploy example projects | Build/deployment workflow references | Project-specific export verification | DISCOVERED |\n| Vercel AI SDK | Model/provider integration, tools, structured output and streaming | Git clone + package/license review | DISCOVERED |\n| Vercel Workflow Examples | Durable workflows, RAG and media processing | Git clone + isolated tests | DISCOVERED |\n| Supabase Next.js Todo List | CRUD, Realtime and RLS baseline | Scoped Git checkout | DISCOVERED |
 
-This shortlist is not the complete inventory of any platform gallery. Pagination, filters, account entitlements and regional availability must be recorded during subsequent exhaustive crawling.
+At research time, the Lovable public gallery displayed 227 template results and exposed subcategories including Portfolio, SaaS, Blog, Internal Tools, Dashboards, Ecommerce, Education and Services. This is a time-bound page observation, not a complete export or proof that all templates were enumerated. The Google AI Studio templates gallery was also confirmed as a public remix/source-export route.\n\nThis shortlist is not the complete inventory of any platform gallery. Pagination, filters, account entitlements and regional availability must be recorded during subsequent exhaustive crawling.
 
 ## 5. UI/UX and visual engineering resources
 
@@ -189,7 +189,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build
