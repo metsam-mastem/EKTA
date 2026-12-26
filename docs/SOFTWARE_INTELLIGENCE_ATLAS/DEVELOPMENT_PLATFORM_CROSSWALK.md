@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.7  
+**Version:** 0.2.8  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -188,8 +188,8 @@ These are analyst triage decisions based on the public template descriptions, no
 
 - Official gallery: https://vercel.com/templates
 - Inventory file: `data/vercel-template-gallery-inventory.json`
-- Snapshot: 2026-12-26; pages 1–21 enumerated, 12 template detail routes per page, 252 unique routes.
-- Page 21 exposes a forward link to page 22. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
+- Snapshot: 2026-12-26; pages 1–28 enumerated, 12 template detail routes per page, 336 unique routes.
+- Page 28 exposes a forward link to page 29. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
 - Detail pages fetched: 0; source archives acquired: 0; license reviews completed: 0.
 - Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
 - High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
