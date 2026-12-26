@@ -5,3 +5,7 @@
 [submodule "integrations/3dcap"]
 	path = integrations/3dcap
 	url = https://github.com/metsam-mastem/3DCAP.git
+
+[submodule "sources/repos/ai-engineering-from-scratch"]
+	path = sources/repos/ai-engineering-from-scratch
+	url = https://github.com/rohitg00/ai-engineering-from-scratch.git

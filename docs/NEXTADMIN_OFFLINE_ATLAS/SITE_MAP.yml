@@ -1,0 +1,126 @@
+schema_version: "1.0.0"
+source:
+  origin: "https://nextadmin.net"
+  mcp: "https://nextadmin.net/mcp"
+  retrieved: "2026-12-23"
+  language: "fa-IR"
+  evidence:
+    - "https://nextadmin.net/llms.txt"
+    - "https://nextadmin.net/blog"
+    - "https://nextadmin.net/learn/ai-engineering"
+    - "https://nextadmin.net/mcp/docs"
+sections:
+  - id: studio
+    title_fa: "استودیو"
+    routes:
+      - {path: "/", source: "https://nextadmin.net/", state: observed}
+      - {path: "/services", source: "https://nextadmin.net/services", state: observed}
+      - {path: "/products", source: "https://nextadmin.net/products", state: observed}
+      - {path: "/clients", source: "https://nextadmin.net/clients", state: observed}
+      - {path: "/contact", source: "https://nextadmin.net/contact", state: catalogued}
+  - id: blog
+    title_fa: "بلاگ"
+    routes:
+      - {path: "/blog", source: "https://nextadmin.net/blog", state: observed}
+      - {path: "/blog/category/{slug}", state: catalogued}
+      - {path: "/blog/{slug}", state: catalogued}
+    categories:
+      - "31-days-before-your-ccna-exam"
+      - "ccna"
+      - "ccnp"
+      - "f5"
+      - "fortinet"
+      - "fortinet-nse-4"
+      - "fortiweb"
+      - "git"
+      - "http"
+      - "linux"
+      - "lpic-1"
+      - "microsoft"
+      - "mtcna"
+      - "netdevops"
+      - "optical-fiber"
+      - "python"
+      - "virtualization"
+      - "vmware"
+      - "collaboration"
+      - "network-plus"
+      - "network-training"
+      - "network-security"
+      - "programming"
+      - "advertising"
+      - "cisco"
+      - "network-design-ccde"
+      - "general"
+      - "mikrotik"
+      - "network-software"
+  - id: ai-engineering
+    title_fa: "مهندسی هوش مصنوعی"
+    routes:
+      - {path: "/learn/ai-engineering", state: observed}
+      - {path: "/learn/ai-engineering/glossary", state: catalogued}
+      - {path: "/learn/ai-engineering/interviews", state: catalogued}
+      - {path: "/learn/ai-engineering/cheatsheets", state: catalogued}
+      - {path: "/learn/ai-engineering/manuals", state: catalogued}
+      - {path: "/learn/ai-engineering/paths", state: catalogued}
+      - {path: "/learn/ai-engineering/setup-and-tooling", state: observed}
+      - {path: "/learn/ai-engineering/math-foundations", state: observed}
+      - {path: "/learn/ai-engineering/ml-fundamentals", state: observed}
+      - {path: "/learn/ai-engineering/deep-learning-core", state: observed}
+      - {path: "/learn/ai-engineering/computer-vision", state: observed}
+      - {path: "/learn/ai-engineering/nlp-foundations-to-advanced", state: observed}
+      - {path: "/learn/ai-engineering/speech-and-audio", state: observed}
+      - {path: "/learn/ai-engineering/transformers-deep-dive", state: observed}
+      - {path: "/learn/ai-engineering/generative-ai", state: observed}
+      - {path: "/learn/ai-engineering/reinforcement-learning", state: observed}
+      - {path: "/learn/ai-engineering/llms-from-scratch", state: observed}
+      - {path: "/learn/ai-engineering/llm-engineering", state: observed}
+      - {path: "/learn/ai-engineering/multimodal-ai", state: observed}
+      - {path: "/learn/ai-engineering/tools-and-protocols", state: observed}
+      - {path: "/learn/ai-engineering/agent-engineering", state: observed}
+      - {path: "/learn/ai-engineering/autonomous-systems", state: observed}
+      - {path: "/learn/ai-engineering/multi-agent-and-swarms", state: observed}
+      - {path: "/learn/ai-engineering/infrastructure-and-production", state: observed}
+      - {path: "/learn/ai-engineering/ethics-safety-alignment", state: observed}
+      - {path: "/learn/ai-engineering/capstone-projects", state: observed}
+      - {path: "/learn/ai-engineering/{phase}/{lesson}", state: catalogued}
+    reported_inventory:
+      phases: 20
+      lessons: 542
+      duration_hours: "686+"
+      learning_paths: 13
+      cheatsheets: 156
+      manuals: 4
+      manual_sections: 198
+      glossary_terms: "2600+"
+      interview_items: 542
+  - id: localization
+    title_fa: "زبان‌ها و نسخه‌های منطقه‌ای"
+    routes:
+      - {path: "/en", source: "https://nextadmin.net/en", state: catalogued}
+      - {path: "/de", source: "https://nextadmin.net/de", state: catalogued}
+      - {path: "/tr", source: "https://nextadmin.net/tr", state: catalogued}
+      - {path: "/nl", source: "https://nextadmin.net/nl", state: catalogued}
+      - {path: "/it", source: "https://nextadmin.net/it", state: catalogued}
+      - {path: "/es", source: "https://nextadmin.net/es", state: catalogued}
+      - {path: "/ar", source: "https://nextadmin.net/ar", state: catalogued}
+      - {path: "/fr", source: "https://nextadmin.net/fr", state: catalogued}
+  - id: discovery
+    title_fa: "جست‌وجو و خوراک محتوا"
+    routes:
+      - {path: "/search?q=", source: "https://nextadmin.net/search?q=", state: observed}
+      - {path: "/blog/rss.xml", source: "https://nextadmin.net/blog/rss.xml", state: observed}
+      - {path: "/learn/ai-engineering/rss.xml", source: "https://nextadmin.net/learn/ai-engineering/rss.xml", state: observed}
+      - {path: "/learn/ai-engineering/changelog", source: "https://nextadmin.net/learn/ai-engineering/changelog", state: observed}
+  - id: mcp
+    title_fa: "سرور MCP"
+    routes:
+      - {path: "/mcp/docs", source: "https://nextadmin.net/mcp/docs", state: observed}
+      - {path: "/mcp/server-card", state: linked_not_fetched}
+      - {path: "/.well-known/ai-catalog.json", state: linked_not_fetched}
+      - {path: "/llms.txt", source: "https://nextadmin.net/llms.txt", state: observed}
+content_counts:
+  blog_articles:
+    blog_page_claim: 302
+    mcp_docs_claim: 310
+    reconciliation: "BLOCKED_PENDING_MCP_ENUMERATION"
