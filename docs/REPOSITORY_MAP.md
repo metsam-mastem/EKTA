@@ -190,6 +190,7 @@ PR #70 merged the HES/plugin foundation; PR #71 merged its five-file continuity 
 ## UAPGE — Universal Application Packaging & Generation Engine
 
 - `docs/UAPGE/` — cross-platform application intake, pack specification, route planning, build matrix, security model and JAF integration boundary.
+- `docs/UAPGE/WEBSITE_ENGINEERING_FACTORY.md`, `WEBSITE_PIPELINE_AND_QA.md` and `ATLAS_INTEGRATION_AND_DEDUPLICATION.md` — website-specific UAPGE profile, federated knowledge crosswalk, quality gates and overlap decisions; no second website-generation runtime.
 - `schemas/uapge-pack.schema.json` and `schemas/uapge-project.schema.json` — declarative pack and project contracts.
 - `decision-lab/ADR-UAPGE-0001-application-engineering-boundary.md` — proposed UAPGE/JAF responsibility split.
 - UAPGE reuses EKTA taxonomy, evidence/provenance, runtime conventions and CI. JARYAN Android Forge remains the Android-specific build subsystem. No UAPGE runtime adapter or native package build is claimed by this documentation/schema foundation.

@@ -22,6 +22,15 @@ class ProcessingEngineRegistryTests(unittest.TestCase):
         self.assertEqual(len(engine_ids), len(set(engine_ids)))
         self.assertIsNotNone(registry.get_engine("EKTA-ENG-INGEST"))
 
+    def test_uapge_web_engine_is_declared_as_partial_scaffold_only(self):
+        registry = ProcessingEngineRegistry(ROOT)
+        engine = registry.get_engine("EKTA-ENG-UAPGE-WEB")
+        self.assertEqual(engine["maturity"], "PARTIAL")
+        self.assertEqual(engine["implementation"]["status"], "PARTIAL")
+        self.assertIn("runtime/ekta_runtime/uapge.py", engine["implementation"]["modules"])
+        self.assertIn("static_web_scaffold", engine["outputs"])
+
+
     def test_unknown_engine_is_rejected(self):
         registry = ProcessingEngineRegistry(ROOT)
         with self.assertRaises(ProcessingEngineError):

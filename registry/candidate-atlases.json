@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "notice": "These are requested or discussed domains, not verified implementations. Promote an entry only after repository paths, artifacts and evidence are inspected.",
   "candidates": [
     {
@@ -27,7 +27,7 @@
         "Font Atlas",
         "Vazir Next"
       ],
-      "status": "REQUESTED",
+      "status": "RESEARCHED",
       "scope": "Type design, glyph engineering, font formats, shaping, rendering, variable fonts, scripts, typography systems, QA and tooling.",
       "evidence_context": "Recent user requests for a comprehensive font atlas and Vazir Next development.",
       "suggested_uka_fields": [
@@ -35,7 +35,9 @@
         "UKA-06",
         "UKA-07",
         "UKA-17"
-      ]
+      ],
+      "canonical_atlas_id": "EKTA-ATL-000018",
+      "resolution": "Resolved to the existing Typography and Type Engineering Atlas at docs/TYPE_ATLAS/ and the FontLab workbench. Preserve this candidate as historical request provenance; do not create a second typography atlas."
     },
     {
       "candidate_id": "CAND-003",
@@ -77,7 +79,7 @@
       "aliases": [
         "Memory-to-Knowledge Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "RESEARCHED",
       "scope": "Capture, parsing, normalization, canonicalization, deduplication, provenance, indexing, retention, privacy and safe deletion workflows.",
       "evidence_context": "Prior user requests on real-time memory/cache conversion and canonical memory.",
       "suggested_uka_fields": [
@@ -85,7 +87,8 @@
         "UKA-07",
         "UKA-17",
         "UKA-19"
-      ]
+      ],
+      "resolution": "Do not create a parallel memory/knowledge store. Compose UCM, RAG, Knowledge Intelligence, source/evidence contracts and Atlas of Atlases; these authorities own the distinct ingestion, retrieval, provenance and navigation responsibilities."
     },
     {
       "candidate_id": "CAND-006",
@@ -93,7 +96,7 @@
       "aliases": [
         "Film Animation Motion VFX Audio AI Atlas"
       ],
-      "status": "REQUESTED",
+      "status": "RESEARCHED",
       "scope": "Film, animation, motion graphics, VFX, audio, production pipelines, open-source tools, offline models and media asset management.",
       "evidence_context": "Recent user request for a complete creative media atlas and implementation package.",
       "suggested_uka_fields": [
@@ -101,7 +104,8 @@
         "UKA-07",
         "UKA-17",
         "UKA-19"
-      ]
+      ],
+      "resolution": "Split ownership: Creative Arts Atlas owns creative knowledge; Media & Motion Foundry owns production projects, adapters and rendering. Do not create a parallel media runtime."
     },
     {
       "candidate_id": "CAND-007",
@@ -150,7 +154,8 @@
         "UKA-09",
         "UKA-14",
         "UKA-16"
-      ]
+      ],
+      "resolution": "Keep as a gap candidate pending a scope review across HES, PAPERFORGE, Robotics Manufacturing Factory and Invention Factory. Do not consolidate distinct material domains prematurely."
     }
   ]
 }

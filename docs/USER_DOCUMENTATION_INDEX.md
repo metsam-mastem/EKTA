@@ -183,6 +183,9 @@
 
 - [UAPGE — Universal Application Packaging & Generation Engine](UAPGE/README.md): cross-platform project intake, pack contracts, target compatibility, security and distribution.
 - [UAPGE implementation plan](UAPGE/IMPLEMENTATION_PLAN.md): phased implementation and verification gates.
+- [Website Engineering Factory Profile](UAPGE/WEBSITE_ENGINEERING_FACTORY.md): website domain profile composed on UAPGE and canonical EKTA atlases.
+- [Website Pipeline and QA](UAPGE/WEBSITE_PIPELINE_AND_QA.md): generation lifecycle, test layers and release gates.
+- [Atlas Integration and Deduplication Audit](UAPGE/ATLAS_INTEGRATION_AND_DEDUPLICATION.md): ownership, federation and consolidation decisions.
 
 
 ## دریافت و تحلیل محتوای Instagram از Android

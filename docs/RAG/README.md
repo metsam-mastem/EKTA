@@ -1,4 +1,5 @@
 # EKTA RAG Engineering Atlas
+**Atlas of Atlases ID:** `EKTA-ATL-000027`  
 
 **Status:** PROPOSED / RESEARCHED (source discovery); implementation adapters NOT RUN  
 **Version:** 0.1.0  

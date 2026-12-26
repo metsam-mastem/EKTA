@@ -1,4 +1,5 @@
 # Neurocognitive & Brain–Body Systems Atlas (NCBSA)
+**Atlas of Atlases ID:** `EKTA-ATL-000024`  
 
 **Status:** PROPOSED — specialist knowledge package on `feat/neurocognitive-atlas-v1`  
 **Parent navigation:** Universal Knowledge Atlas (UKA)  
