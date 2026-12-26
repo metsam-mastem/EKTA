@@ -1,0 +1,6 @@
+interface:
+  display_name: "H2AI Request Orchestrator"
+  short_description: "Route requests to outcomes"
+  default_prompt: "Route this request to the right workflow and verified deliverable."
+policy:
+  allow_implicit_invocation: true
