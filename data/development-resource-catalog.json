@@ -1,9 +1,9 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.1.0",
+  "catalog_version": "0.2.0",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
-  "notice": "Non-exhaustive discovery index. No source archive or account export is claimed as acquired. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
+  "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
   "entries": [
     {
       "resource_id": "DEVRES-GAI-001",
@@ -232,6 +232,126 @@
       "evidence_state": "DISCOVERED",
       "canonical_owner": "DESIGN_RESOURCE_ATLAS",
       "notes": "Canonical source for shadcn, Radix, Tailwind, dashboards, AI UI, Figma and Penpot resources."
+    },
+    {
+      "resource_id": "DEVRES-GAI-003",
+      "title": "Google AI Studio Templates Gallery",
+      "source_platform": "google-ai-studio",
+      "artifact_type": "template-gallery",
+      "source_url": "https://aistudio.google.com/templates",
+      "acquisition_mode": "browser-remix-or-source-export",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Official template gallery; source files can be edited, downloaded or synced to GitHub."
+    },
+    {
+      "resource_id": "DEVRES-LOV-003",
+      "title": "Lovable public Templates Gallery",
+      "source_platform": "lovable",
+      "artifact_type": "template-gallery",
+      "source_url": "https://lovable.dev/templates",
+      "acquisition_mode": "account-remix",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Live gallery reports 227 results at research time; categories and counts can change."
+    },
+    {
+      "resource_id": "DEVRES-APP-002",
+      "title": "AppDeploy deployment and QA workflow",
+      "source_platform": "appdeploy",
+      "artifact_type": "official-product-documentation",
+      "source_url": "https://appdeploy.ai/how-appdeploy-works",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "ESIA",
+      "notes": "Vendor documents MCP-based build/deploy, provisioning, isolated QA, versioning, rollback and source snapshot export."
+    },
+    {
+      "resource_id": "DEVRES-APP-003",
+      "title": "AppDeploy feature and source access documentation",
+      "source_platform": "appdeploy",
+      "artifact_type": "official-product-documentation",
+      "source_url": "https://appdeploy.ai/features",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "ESIA",
+      "notes": "Vendor describes code access, QA snapshots, version history and rollback; verify each project's export."
+    },
+    {
+      "resource_id": "DEVRES-VER-007",
+      "title": "Vercel AI SDK",
+      "source_platform": "vercel",
+      "artifact_type": "source-repository",
+      "source_url": "https://github.com/vercel/ai",
+      "acquisition_mode": "git-clone",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "TypeScript toolkit for model APIs, structured outputs, tools, streaming, multimodal and MCP integrations; verify package-level licenses."
+    },
+    {
+      "resource_id": "DEVRES-VER-008",
+      "title": "Vercel Workflow Examples",
+      "source_platform": "vercel",
+      "artifact_type": "source-repository-collection",
+      "source_url": "https://github.com/vercel/workflow-examples",
+      "acquisition_mode": "git-clone",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Examples include AI workflow patterns, RAG agent, FFmpeg processing, adapters and framework integrations."
+    },
+    {
+      "resource_id": "DEVRES-VER-009",
+      "title": "Vercel Next.js SaaS Starter",
+      "source_platform": "vercel",
+      "artifact_type": "source-repository",
+      "source_url": "https://vercel.com/templates/next.js/next-js-saas-starter",
+      "acquisition_mode": "git-clone",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "SaaS baseline with auth, Postgres, billing integration, dashboard and role patterns; inspect payment-provider assumptions."
+    },
+    {
+      "resource_id": "DEVRES-SUP-006",
+      "title": "Supabase Next.js Realtime Slack Clone",
+      "source_platform": "supabase",
+      "artifact_type": "source-repository",
+      "source_url": "https://github.com/supabase/supabase/tree/master/examples/slack-clone/nextjs-slack-clone",
+      "acquisition_mode": "scoped-git-checkout",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Realtime collaboration pattern with Next.js; inspect RLS, auth and current dependencies."
+    },
+    {
+      "resource_id": "DEVRES-SUP-007",
+      "title": "Supabase Next.js Todo List",
+      "source_platform": "supabase",
+      "artifact_type": "source-repository",
+      "source_url": "https://github.com/supabase/supabase/tree/master/examples/todo-list/nextjs-todo-list",
+      "acquisition_mode": "scoped-git-checkout",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Minimal Next.js and Supabase CRUD/realtime pattern with RLS quickstart."
+    },
+    {
+      "resource_id": "DEVRES-SUP-008",
+      "title": "Supabase Example Collection - Flutter",
+      "source_platform": "supabase",
+      "artifact_type": "source-repository-collection",
+      "source_url": "https://github.com/supabase/supabase-flutter/tree/main/examples",
+      "acquisition_mode": "scoped-git-checkout",
+      "rights_status": "NOT_REVIEWED",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "SOURCE",
+      "notes": "Mobile client examples including Auth, CRUD, Edge Functions, Realtime and Storage."
     }
   ]
 }
