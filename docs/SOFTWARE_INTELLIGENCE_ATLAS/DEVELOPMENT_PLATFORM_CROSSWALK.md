@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.3.2  
+**Version:** 0.3.3  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -189,7 +189,7 @@ These are analyst triage decisions based on the public template descriptions, no
 - Official gallery: https://vercel.com/templates
 - Inventory file: `data/vercel-template-gallery-inventory.json`
 - Snapshot: 2026-12-26; pages 1–41 enumerated, 486 unique template detail routes (12 per page for pages 1–40; 6 on page 41).
-- Pages 1–41 are route-enumerated; page 42 exposes no template routes. Main-gallery pagination is exhausted for this snapshot (486 unique routes). Category-filtered listings and individual template detail audits are separate; therefore the inventory is **MAIN-GALLERY COMPLETE / CATEGORY COVERAGE PARTIAL**.
+- Pages 1–41 are route-enumerated; page 42 exposes no template routes. Main-gallery pagination is exhausted for this snapshot (486 unique routes). Six category pages (Next.js, React, SaaS, Other, Starter and AI) were separately sampled: 72 visible links and 62 unique routes across the samples. Category coverage remains non-exhaustive; therefore the inventory is **MAIN-GALLERY COMPLETE / CATEGORY COVERAGE SAMPLED**.
 - Vercel detail pages fetched/reviewed: 5 (Payload Website Starter, Platforms Starter Kit, Next.js & shadcn/ui Admin Dashboard, MCP Apps Next.js Starter, and archived AI SDK Internal Knowledge Base). Two exact root LICENSE files were verified (MIT and Apache-2.0); one additional package-level MIT declaration and repository metadata were observed; two projects have no license evidence. Source archives acquired: 0.
 - Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
 - High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
@@ -295,7 +295,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, five detail reviews and security/license evidence: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, six category samples, five detail reviews and security/license evidence: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
