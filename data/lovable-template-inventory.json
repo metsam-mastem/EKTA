@@ -492,7 +492,8 @@
       "url": "https://lovable.dev/templates/apps/saas/clipcraft-browser-based-video-editor-saas-template",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "cloudly-secure-cloud-storage-team-workspace-template",
@@ -744,7 +745,8 @@
       "url": "https://lovable.dev/templates/apps/developer-tools/docs-knowledge-hub",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "ecommerce-store-1",
@@ -1224,7 +1226,8 @@
       "url": "https://lovable.dev/templates/apps/saas/invofy-smart-invoicing-platform-for-modern-freelancers-template",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "invoice-generator",
@@ -1320,7 +1323,8 @@
       "url": "https://lovable.dev/templates/apps/business-tools/lead-manager",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "ledger-financial-trade-publication-template",
@@ -1476,7 +1480,8 @@
       "url": "https://lovable.dev/templates/apps/internal-tools/meeting-booker",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "miko-indie-artist-portfolio-template",
@@ -1644,7 +1649,8 @@
       "url": "https://lovable.dev/templates/apps/saas/okr-goal-tracker",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "online-spreadsheet-editor-template",
@@ -1884,7 +1890,8 @@
       "url": "https://lovable.dev/templates/apps/business-tools/product-analytics",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "professional-photographer",
@@ -1956,7 +1963,8 @@
       "url": "https://lovable.dev/templates/apps/business-tools/qrcraft-template",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "quizzes",
@@ -2460,7 +2468,8 @@
       "url": "https://lovable.dev/templates/apps/internal-tools/supply-chain-simulator-shipping-logistics-template",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "survey-builder",
@@ -2652,7 +2661,8 @@
       "url": "https://lovable.dev/templates/apps/saas/url-shortener",
       "source_state": "SITEMAP_ENTRY_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
-      "license_state": "NOT_REVIEWED"
+      "license_state": "NOT_REVIEWED",
+      "detail_page_state": "DESCRIPTION_REVIEWED"
     },
     {
       "template_id": "vellum-editorial-writer-portfolio-template",
@@ -2897,7 +2907,11 @@
         "Eleven ready-made pages including dashboard, client CRUD, invoice editor and auth flows"
       ],
       "commercial_assessment": "High MVP relevance for freelancers and small service firms; local tax, currency, invoice numbering, export and accounting integrations are the main localization work.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "lead-manager",
@@ -2911,7 +2925,11 @@
         "Filters by status, type and funding round"
       ],
       "commercial_assessment": "High MVP relevance for small agencies and B2B service providers; differentiation should focus on Persian RTL, WhatsApp workflows and low-cost deployment.",
-      "technical_risk": "LOW_TO_MEDIUM"
+      "technical_risk": "LOW_TO_MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "qrcraft-template",
@@ -2925,7 +2943,11 @@
         "500px, 800px and 1200px download presets"
       ],
       "commercial_assessment": "High low-cost MVP relevance; strongest monetization path is dynamic QR, editable destinations, scan analytics, campaign management and print-ready exports.",
-      "technical_risk": "LOW_TO_MEDIUM"
+      "technical_risk": "LOW_TO_MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "supply-chain-simulator-shipping-logistics-template",
@@ -2939,7 +2961,11 @@
         "No login and no backend setup"
       ],
       "commercial_assessment": "Useful for paid workshops, logistics training and stakeholder demos; not a production logistics platform without live integrations and persistence.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "docs-knowledge-hub",
@@ -2954,7 +2980,11 @@
         "Responsive layouts and SEO metadata"
       ],
       "commercial_assessment": "Good internal documentation product baseline; commercial opportunity depends on multi-tenant access, versioned docs ingestion and developer analytics.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "meeting-booker",
@@ -2969,7 +2999,11 @@
         "Guest booking without account creation"
       ],
       "commercial_assessment": "Strong fit for appointment-based local services; calendar sync, reminders, payment deposits and Persian calendar support are likely differentiators.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "url-shortener",
@@ -2984,7 +3018,11 @@
         "Per-link charts and dashboard"
       ],
       "commercial_assessment": "Moderate MVP fit; competitive market. Target QR-linked campaigns, local business analytics and white-label domains rather than generic shortening.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "okr-goal-tracker",
@@ -2999,7 +3037,11 @@
         "Demo mode and reporting dashboard"
       ],
       "commercial_assessment": "Useful B2B starter but requires team collaboration, permissions, notifications and integrations to compete with established products.",
-      "technical_risk": "MEDIUM"
+      "technical_risk": "MEDIUM",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "product-analytics",
@@ -3014,7 +3056,11 @@
         "CSV report export"
       ],
       "commercial_assessment": "Good dashboard starter; the difficult and valuable part is reliable event ingestion, identity resolution, retention and privacy controls.",
-      "technical_risk": "HIGH"
+      "technical_risk": "HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     },
     {
       "template_id": "clipcraft-browser-based-video-editor-saas-template",
@@ -3029,7 +3075,11 @@
         "Role-based auth, admin export analytics and white-label settings"
       ],
       "commercial_assessment": "Potentially valuable but expensive to productize: browser memory, codec compatibility, large uploads, export time and device performance need benchmarking before commercial commitment.",
-      "technical_risk": "VERY_HIGH"
+      "technical_risk": "VERY_HIGH",
+      "review_state": "DESCRIPTION_REVIEWED",
+      "source_code_state": "NOT_VERIFIED",
+      "license_state": "NOT_REVIEWED",
+      "runtime_test_state": "NOT_RUN"
     }
   ]
 }
