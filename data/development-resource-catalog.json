@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.3.1",
+  "catalog_version": "0.3.2",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -432,6 +432,62 @@
       "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
       "canonical_owner": "ESIA",
       "notes": "Payload website starter with Next.js, Payload CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects and scheduled publishing. package.json at pinned revision declares MIT; GitHub repository metadata reports MIT. Payload 4.0.0-beta.15, Next.js 16.5.0, React 19.3.1, Node >=24.22.3 or >=26.13.1. Neon and Vercel Blob are external service dependencies. Build/test NOT RUN; redistribution NOT APPROVED. Detail evidence in data/vercel-template-gallery-inventory.json. Security review: Users collection access is authenticated-only; job endpoint permits authenticated users or Bearer CRON_SECRET. payload.config.ts falls back to empty PAYLOAD_SECRET if unset, so production deployment must enforce a non-empty strong secret. Required secret exposure and cron endpoint protection need verification. Vercel main gallery route inventory now contains 486 unique routes across 41 pages."
+    },
+    {
+      "resource_id": "DEVRES-VER-012",
+      "title": "Vercel Platforms Starter Kit",
+      "source_platform": "vercel",
+      "artifact_type": "multi-tenant-saas-starter",
+      "source_url": "https://vercel.com/templates/next.js/platforms-starter-kit",
+      "source_repository": "https://github.com/vercel/platforms/tree/ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "source_revision": "ec12e65709c8263dd3462c4d33261851b8a3157d",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NO_LICENSE_EVIDENCE_REUSE_NOT_APPROVED",
+      "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
+      "canonical_owner": "ESIA",
+      "notes": "Next.js 16 + React 19 + Upstash Redis multi-tenant subdomain architecture, tenant admin and preview support. No repository license metadata or root LICENSE file at pinned revision; reuse/redistribution not approved."
+    },
+    {
+      "resource_id": "DEVRES-VER-013",
+      "title": "Next.js & shadcn/ui Admin Dashboard Template",
+      "source_platform": "vercel",
+      "artifact_type": "admin-dashboard-ui-template",
+      "source_url": "https://vercel.com/templates/next.js/next-js-and-shadcn-ui-admin-dashboard",
+      "source_repository": "https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/d232e12ccab8474daf7bc5c86123fc4fd96572f3",
+      "source_revision": "d232e12ccab8474daf7bc5c86123fc4fd96572f3",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "MIT_ROOT_LICENSE_VERIFIED",
+      "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
+      "canonical_owner": "Design Resource Atlas + ESIA",
+      "notes": "MIT root LICENSE verified at pinned commit. Next.js 16.5.3, React 19.3.1, Tailwind 4, shadcn, Base UI, Radix, TanStack Table, Recharts and Zustand. Useful admin UI reference; authentication/backend security and transitive dependencies need review."
+    },
+    {
+      "resource_id": "DEVRES-VER-014",
+      "title": "MCP Apps Next.js Starter",
+      "source_platform": "vercel",
+      "artifact_type": "mcp-apps-server-and-widget-starter",
+      "source_url": "https://vercel.com/templates/next.js/mcp-apps-next-js-starter",
+      "source_repository": "https://github.com/vercel-labs/mcp-apps-nextjs-starter/tree/2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "source_revision": "2ebbdeaa2597b6a279f7d672d1d2f0540a44e806",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NO_LICENSE_EVIDENCE_REUSE_NOT_APPROVED",
+      "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
+      "canonical_owner": "ESIA + Plugin Orchestration",
+      "notes": "Next.js MCP Apps implementation with Streamable HTTP endpoint, ui:// resources, sandboxed widget, ext-apps bridge, CSP and Origin validation. No repository license metadata or root LICENSE file at pinned revision; reuse/redistribution not approved."
+    },
+    {
+      "resource_id": "DEVRES-VER-015",
+      "title": "Vercel AI SDK Internal Knowledge Base (archived)",
+      "source_platform": "vercel",
+      "artifact_type": "rag-knowledge-base-reference",
+      "source_url": "https://vercel.com/templates/next.js/ai-sdk-internal-knowledge-base",
+      "source_repository": "https://github.com/vercel-labs/ai-sdk-preview-internal-knowledge-base/tree/00ed758c28f33d9fa03f10040e7be1d01c2b7913",
+      "source_revision": "00ed758c28f33d9fa03f10040e7be1d01c2b7913",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "APACHE_2_0_ROOT_LICENSE_VERIFIED_ARCHIVED_REFERENCE_ONLY",
+      "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
+      "canonical_owner": "ESIA + Knowledge Graph",
+      "notes": "Archived RAG chatbot reference; exact LICENSE file declares Apache-2.0. Uses Next.js canary, React RC, AI SDK 4.0.21 and NextAuth beta; outdated and archived, not a production base. Rebuild architecture on maintained versions."
     }
   ]
 }
