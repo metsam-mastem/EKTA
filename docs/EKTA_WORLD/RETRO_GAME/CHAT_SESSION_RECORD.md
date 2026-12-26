@@ -1,28 +1,43 @@
 # Chat Session Record — EKTA WORLD Retro Game
 **Record ID:** EKTA-WORLD-CHAT-2026-12-22-01  
 **Date:** 2026-12-22  
-**Source:** user/assistant design and production conversation in ChatGPT; this is a curated engineering record, not a full platform export.
+**Source:** curated engineering record of the user/assistant production conversation.
 
-## User brief
-User requested a complete retro game studio role simulation, with the assistant covering creative direction, game design, level design, engine programming, pixel art, animation, motion design, chiptune, sound, UI and QA. The target feel is Sega Genesis-era 16-bit, with internal 320×224 resolution, crisp pixel scaling, constrained palette, fixed 60 fps, parallax, animated sprites, impact feedback, FM/PSG-inspired sound and responsive controls including coyote time/input buffering where appropriate.
+## User brief and product decisions
+The user requested an original Genesis-era-inspired game and a complete virtual studio workflow covering creative direction, game design, level design, gameplay engineering, pixel art, animation, motion design, chiptune, sound, UI and QA. Product: EKTA WORLD: The Lost Core; hero EKO; stages Verdant Ruins, Neon Foundry and Abyss Core; final boss The Null Architect. Constraints: 320×224 logical canvas, crisp pixel scaling, fixed-step 60 Hz simulation, parallax, synthesized FM/PSG-inspired sound, responsive controls, at least three stages, boss, score/health, pause/save/game-over/ending, touch/keyboard/gamepad, one offline HTML file, no CDN/external assets and original IP.
 
-Mandatory product requirements: original intro/logo, press-start, menus, settings/help, at least three distinct stages, multiple enemies, pickups, final boss, score/lives, pause, save, game over, ending, touch/keyboard/gamepad support. Technical target: one standalone offline HTML file, no CDN/external assets, original graphics and music. User explicitly requested staged delivery with an executable version at each milestone, no approval pauses and honest testing claims.
+## Repository delivery
+- PR #405 delivered v0.1 and merged to main.
+- Standalone source: apps/ekta-world-retro/index.html.
+- Runtime route: /retro-game/; Knowledge World navigation links to it.
+- Documentation package: docs/EKTA_WORLD/RETRO_GAME/.
+- PR #407 is the continuing gameplay/physics candidate on feat/ekta-world-gameplay-engine-v0.2. It remains separate from main until exact-head CI and merge checks are complete.
 
-## Decisions made
-- Game title: **EKTA WORLD: The Lost Core**.
-- Hero: EKO, memory-core explorer.
-- Stages: Verdant Ruins, Neon Foundry, Abyss Core.
-- Final boss: The Null Architect.
-- Browser-first implementation is kept separate from authentic SGDK/68000 ROM work.
-- Game is an optional entertainment surface, not the canonical EKTA knowledge world.
-- All source, assets and sound patterns must be original.
-- User asked that the game and its design/knowledge/workflow/chat record be integrated into repository EKTA through a PR, and asked for PRs created for this game to be merged after review.
+## v0.2 gameplay
+- Three stage-specific platform layouts and enemy rosters.
+- Scout patrol, hopper bob, bounded drone/wraith hover-chase and two-hit guard behavior.
+- Null Architect health bar, aimed projectiles and final-exit lock.
+- Stage-gate checkpoint ordering fix.
+- Initial Node VM boot/frame/HUD/save/continue smoke test.
 
-## Delivery and honesty
-The previous chat supplied a standalone HTML artifact and described a browser test as not verified. This repository PR adds a new source-of-truth game path plus GDD, architecture, prompts, knowledge atlas, QA and this record. The repository PR must be reviewed and CI evidence inspected before merge. Existing unrelated EKTA PRs are out of scope and must remain untouched.
+## v0.3 physics and runtime hardening
+- Replaced landing-only handling with axis-separated horizontal and vertical platform resolution.
+- Added side blocking, underside collision, top landing and world-edge clamps.
+- Added AABB combat hitboxes for player melee, enemy contact, boss contact and boss projectiles.
+- Bounded drone/wraith chase to patrol ranges; clear boss projectiles on boss defeat.
+- Reset coyote, jump-buffer, attack, invulnerability and movement state when a new stage loads.
+- Clear keyboard/gamepad edge state on window blur and guard optional Gamepad axes/buttons.
+- Validate checkpoint schema version and field types; clamp score/health and reject invalid stage/save data.
+- Added headless tests for landing, underside, side, bounds, exact coyote/jump-buffer windows, corrupt/unsupported saves, stage transient reset and simulated gamepad Start behavior.
+- Added Gamepad Start start/pause/resume behavior, a dedicated touch pause button with modal overlay priority, and a procedural EKO walk-cycle.
+- Test-only hooks are exposed only when window.__EKTA_TEST__ is explicitly enabled by the harness.
 
-## Next steps
-1. Verify this build's actual source and syntax.
-2. Add/verify loadable checkpoint behavior and gamepad support.
-3. Run browser automation and mobile-device checks.
-4. Update this record with exact commit/PR/merge IDs and actual test outcomes.
+## Evidence boundaries
+Earlier v0.2 CI runs passed on an earlier SHA; they do not certify v0.3. All v0.3 tests and full repository validation must pass against the exact final candidate SHA. Real browser rendering/playthrough, physical mobile audio/touch, physical gamepad compatibility and sustained 60 FPS remain unverified. Canvas/Web Audio is Genesis-inspired, not a native Genesis/68000/VDP/YM2612/PSG build.
+
+## Handoff
+1. Wait for exact-head focused and full EKTA CI.
+2. Inspect PR diff, review threads, branch divergence and mergeability; fix any conflicts without force-pushing over concurrent work.
+3. Merge only after required checks pass and the expected head SHA matches.
+4. Perform browser automation and physical mobile/controller QA before release claims.
+5. Continue with deterministic replay, sprite atlas tooling, level authoring tools and a separate SGDK port.

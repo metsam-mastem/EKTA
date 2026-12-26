@@ -3,21 +3,21 @@
 | Artifact | Purpose |
 |---|---|
 | [Playable HTML](../../../apps/ekta-world-retro/index.html) | Standalone offline browser game |
-| [README](README.md) | Scope, controls, integration boundaries |
-| [Game Design](GAME_DESIGN.md) | Game concept, stages, player verbs, progression |
-| [Technical Architecture](TECHNICAL_ARCHITECTURE.md) | Runtime, engine and invariants |
+| [README](README.md) | Scope, controls and integration boundaries |
+| [Game Design](GAME_DESIGN.md) | Concept, stages, player verbs and progression |
+| [Technical Architecture](TECHNICAL_ARCHITECTURE.md) | Runtime, physics, persistence and invariants |
 | [Production Workflow](PRODUCTION_WORKFLOW.md) | Studio roles, prompts and delivery lifecycle |
 | [Knowledge Atlas](KNOWLEDGE_ATLAS.md) | Concepts, terminology, hardware distinctions and references |
 | [QA and Release](QA_AND_RELEASE.md) | Verification matrix and release gates |
+| [Release Notes](RELEASE_NOTES.md) | Versioned changes and known limits |
 | [Chat Session Record](CHAT_SESSION_RECORD.md) | User brief, decisions and handoff |
 
 ## Delivery state
-- Browser source: merged into main through PR #405.
-- Documentation pack: merged into main through PR #405.
-- Static contract tests and CI workflow: merged; exact-head contract workflow PASS.
-- Browser/device tests: NOT RUN.
-- Gamepad API: first-controller support implemented; physical controller compatibility NOT RUN.
-- Stage checkpoint save/continue is implemented; browser persistence QA NOT RUN.
-- Authentic Genesis ROM: separate SGDK workstream; NOT part of this browser build.
+- v0.1: merged into main through PR #405.
+- v0.2: gameplay content, enemy AI and boss combat candidate.
+- v0.3: physics/collision and persistence hardening candidate in PR #407; current-head CI pending.
+- Added headless tests for platform collision, coyote time, save validation and stage transient reset.
+- Browser/device, audio, touch ergonomics and physical controller tests: NOT RUN.
+- Native Genesis ROM: separate SGDK workstream.
 
-This index is intentionally evidence-aware. The existence of a source file does not imply full product readiness.
+The presence of source code is not proof of product readiness. Use the QA matrix and exact candidate commit for evidence.
