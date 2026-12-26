@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Development platform starter source acquisition batch 01",
+  "description": "Two pinned public Vercel repositories. Local archival only; redistribution disabled. Acquisition is bounded and does not install, execute or extract the downloaded source.",
+  "resources": [
+    {
+      "id": "vercel-ai-sdk-source-731e76e",
+      "kind": "source_archive",
+      "url": "https://github.com/vercel/ai/archive/731e76e439cce73d988f1bfee2e9ceea47f5e802.tar.gz",
+      "revision": "731e76e439cce73d988f1bfee2e9ceea47f5e802",
+      "max_bytes": 536870912,
+      "category": "software-development/ai-sdk",
+      "tags": [
+        "vercel",
+        "ai-sdk",
+        "typescript",
+        "provider-adapters",
+        "tools",
+        "streaming"
+      ],
+      "license": "Apache-2.0",
+      "license_reviewed": true,
+      "license_review_note": "Reviewed the exact root LICENSE file at pinned commit 731e76e439cce73d988f1bfee2e9ceea47f5e802; it grants Apache-2.0 rights. This approval covers local source archival only; package dependencies, bundled assets and notices require separate review before reuse or redistribution.",
+      "approved_for_local_acquisition": true,
+      "approved_for_redistribution": false
+    },
+    {
+      "id": "vercel-workflow-examples-2fa8bd4",
+      "kind": "source_archive",
+      "url": "https://github.com/vercel/workflow-examples/archive/2fa8bd4a4d3d8d5563162ca2c315e735cd688863.tar.gz",
+      "revision": "2fa8bd4a4d3d8d5563162ca2c315e735cd688863",
+      "max_bytes": 134217728,
+      "category": "software-development/workflow-examples",
+      "tags": [
+        "vercel",
+        "workflow-sdk",
+        "rag",
+        "media-processing",
+        "nextjs",
+        "sveltekit",
+        "nuxt",
+        "vite"
+      ],
+      "license": "MIT",
+      "license_reviewed": true,
+      "license_review_note": "Reviewed the exact root LICENSE file at pinned commit 2fa8bd4a4d3d8d5563162ca2c315e735cd688863; it grants MIT rights. This approval covers local source archival only; sample-specific assets and dependencies require separate review before reuse or redistribution.",
+      "approved_for_local_acquisition": true,
+      "approved_for_redistribution": false
+    }
+  ]
+}
