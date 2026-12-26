@@ -13,33 +13,33 @@ class VercelTemplateInventoryTests(unittest.TestCase):
 
     def test_partial_gallery_snapshot_counts(self):
         coverage = self.inventory["coverage"]
-        self.assertEqual(coverage["pages_enumerated"], 28)
-        self.assertEqual(coverage["template_routes_observed"], 336)
-        self.assertEqual(coverage["unique_template_routes"], 336)
+        self.assertEqual(coverage["pages_enumerated"], 41)
+        self.assertEqual(coverage["template_routes_observed"], 486)
+        self.assertEqual(coverage["unique_template_routes"], 486)
         self.assertEqual(coverage["detail_pages_fetched"], 1)
         self.assertEqual(coverage["license_reviews_completed"], 0)
-        self.assertEqual(coverage["pages_content_observed"], 35)
-        self.assertEqual(coverage["pages_route_enumerated"], 28)
+        self.assertEqual(coverage["pages_content_observed"], 41)
+        self.assertEqual(coverage["pages_route_enumerated"], 41)
         self.assertEqual(coverage["detail_pages_reviewed"], 1)
         self.assertEqual(coverage["detail_pages_fully_audited"], 0)
         self.assertEqual(coverage["security_config_reviews"], 1)
-        self.assertEqual(coverage["next_page"], 29)
+        self.assertEqual(coverage["next_page"], None)
 
     def test_page_routes_and_forward_pagination(self):
         pages = self.inventory["pages"]
-        self.assertEqual(len(pages), 28)
-        self.assertEqual([p["page"] for p in pages], list(range(1, 29)))
+        self.assertEqual(len(pages), 41)
+        self.assertEqual([p["page"] for p in pages], list(range(1, 42)))
         for page in pages:
-            self.assertEqual(len(page["template_routes"]), 12)
+            self.assertEqual(len(page["template_routes"]), 6 if page["page"] == 41 else 12)
             self.assertTrue(all(url.startswith("https://vercel.com/templates/") for url in page["template_routes"]))
-        self.assertEqual(pages[-1]["forward_page"], 29)
+        self.assertEqual(pages[-1]["forward_page"], None)
 
 
     def test_unrouted_page_observations_are_not_counted_as_template_routes(self):
         observations = self.inventory["page_observations"]
-        self.assertEqual([item["page"] for item in observations], list(range(29, 36)))
-        self.assertTrue(all(item["route_extraction_state"] == "NOT_EXTRACTED" for item in observations))
-        self.assertEqual(self.inventory["coverage"]["template_routes_observed"], 336)
+        self.assertEqual([item["page"] for item in observations], list(range(29, 42)))
+        self.assertTrue(all(item["route_extraction_state"] == "EXTRACTED" for item in observations))
+        self.assertEqual(self.inventory["coverage"]["template_routes_observed"], 486)
 
     def test_payload_starter_review_is_pinned_and_not_approved_for_redistribution(self):
         reviews = self.inventory["detail_reviews"]
@@ -55,7 +55,7 @@ class VercelTemplateInventoryTests(unittest.TestCase):
 
     def test_template_routes_are_unique_and_unverified(self):
         templates = self.inventory["templates"]
-        self.assertEqual(len(templates), 336)
+        self.assertEqual(len(templates), 486)
         urls = [item["url"] for item in templates]
         ids = [item["template_id"] for item in templates]
         self.assertEqual(len(urls), len(set(urls)))
