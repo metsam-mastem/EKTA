@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.6",
+  "catalog_version": "0.2.7",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -405,7 +405,7 @@
       "rights_status": "NOT_APPLICABLE",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "ESIA",
-      "notes": "Fourteen public gallery pages enumerated on 2026-12-26, yielding 168 unique template detail routes. Page 14 links to page 15; inventory is explicitly partial. Structured data: data/vercel-template-gallery-inventory.json."
+      "notes": "Official Vercel gallery pages 1–21 enumerated on 2026-12-26, yielding 252 unique template detail routes (12 per page). Page 21 links to page 22; inventory remains partial. Structured data: data/vercel-template-gallery-inventory.json."
     },
     {
       "resource_id": "DEVRES-SUP-009",
