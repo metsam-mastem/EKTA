@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.3.3",
+  "catalog_version": "0.3.4",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
