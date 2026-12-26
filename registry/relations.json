@@ -165,6 +165,72 @@
         "docs/POETIC_ENGINEERING/README.md",
         "docs/SEMANTIC_INTEGRATION/README.md"
       ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000001",
+      "type": "USES_TAXONOMY",
+      "status": "DOCUMENTED",
+      "rationale": "EETA reuses EKTA canonical taxonomy, source provenance, asset identity, evidence and governance.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000003",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EETA consumes CESA geometry, imaging, numerical methods and simulation foundations.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000005",
+      "type": "COMPLEMENTS",
+      "status": "DOCUMENTED",
+      "rationale": "EETA routes electronics, PCB, firmware and embedded toolchains through HES.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000004",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "Electronic component reverse-engineering evidence is handed to EID for identity and datasheet verification.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000009",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "EETA engineering tool profiles extend and cross-reference the shared ESIA software intelligence catalog.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
+    },
+    {
+      "from": "EKTA-ATL-000013",
+      "to": "EKTA-ATL-000007",
+      "type": "INTEGRATES_WITH",
+      "status": "DOCUMENTED",
+      "rationale": "EKTA Studio consumes EETA tool adapters and pipeline descriptors without creating a parallel workbench.",
+      "evidence": [
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/INTEGRATION_CROSSWALK.md",
+        "docs/ENGINEERING_TOOLCHAIN_ATLAS/README.md"
+      ]
     }
   ]
 }

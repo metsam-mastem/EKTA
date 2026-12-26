@@ -1,0 +1,638 @@
+{
+  "catalog_id": "EKTA-ENGINEERING-TOOLCHAIN",
+  "catalog_version": "0.1.0",
+  "updated": "2026-12-23",
+  "notice": "Discovery catalog only. Presence does not imply installation, license approval, compatibility, security review, or tested integration.",
+  "entries": [
+    {
+      "tool_id": "ETK-0001",
+      "name": "FreeCAD",
+      "domain": "cad",
+      "primary_url": "https://www.freecad.org/",
+      "repository_url": "https://github.com/FreeCAD/FreeCAD",
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0002",
+      "name": "OpenSCAD",
+      "domain": "cad-scripted",
+      "primary_url": "https://openscad.org/",
+      "repository_url": "https://github.com/openscad/openscad",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0003",
+      "name": "SolveSpace",
+      "domain": "cad-parametric",
+      "primary_url": "https://solvespace.com/",
+      "repository_url": "https://github.com/solvespace/solvespace",
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0004",
+      "name": "LibreCAD",
+      "domain": "drafting-2d",
+      "primary_url": "https://librecad.org/",
+      "repository_url": "https://github.com/LibreCAD/LibreCAD",
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0005",
+      "name": "KiCad",
+      "domain": "eda-pcb",
+      "primary_url": "https://www.kicad.org/",
+      "repository_url": "https://github.com/KiCad/kicad-source-mirror",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0006",
+      "name": "Blender",
+      "domain": "3d-modeling",
+      "primary_url": "https://www.blender.org/",
+      "repository_url": "https://github.com/blender/blender",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0007",
+      "name": "MeshLab",
+      "domain": "mesh-processing",
+      "primary_url": "https://www.meshlab.net/",
+      "repository_url": "https://github.com/cnr-isti-vclab/meshlab",
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0008",
+      "name": "CloudCompare",
+      "domain": "metrology-point-cloud",
+      "primary_url": "https://www.cloudcompare.org/",
+      "repository_url": "https://github.com/CloudCompare/CloudCompare",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0009",
+      "name": "Open3D",
+      "domain": "point-cloud-processing",
+      "primary_url": "https://www.open3d.org/",
+      "repository_url": "https://github.com/isl-org/Open3D",
+      "deployment_modes": [
+        "library",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0010",
+      "name": "COLMAP",
+      "domain": "photogrammetry",
+      "primary_url": "https://colmap.github.io/",
+      "repository_url": "https://github.com/colmap/colmap",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0011",
+      "name": "Gmsh",
+      "domain": "meshing",
+      "primary_url": "https://gmsh.info/",
+      "repository_url": "https://gitlab.onelab.info/gmsh/gmsh",
+      "deployment_modes": [
+        "desktop",
+        "cli",
+        "library"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0012",
+      "name": "SALOME",
+      "domain": "cae-prepost",
+      "primary_url": "https://www.salome-platform.org/",
+      "repository_url": "https://github.com/SalomePlatform/",
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0013",
+      "name": "CalculiX",
+      "domain": "fem-solver",
+      "primary_url": "https://www.calculix.de/",
+      "repository_url": null,
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0014",
+      "name": "Elmer FEM",
+      "domain": "multiphysics",
+      "primary_url": "https://www.elmerfem.org/",
+      "repository_url": "https://github.com/ElmerCSC/elmerfem",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0015",
+      "name": "OpenFOAM",
+      "domain": "cfd",
+      "primary_url": "https://www.openfoam.com/",
+      "repository_url": "https://github.com/OpenFOAM/OpenFOAM-13",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0016",
+      "name": "LinuxCNC",
+      "domain": "cnc-control",
+      "primary_url": "https://linuxcnc.org/",
+      "repository_url": "https://github.com/LinuxCNC/linuxcnc",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0017",
+      "name": "FlatCAM",
+      "domain": "pcb-cam",
+      "primary_url": "https://flatcam.org/",
+      "repository_url": "https://github.com/flatcam/flatcam",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0018",
+      "name": "PrusaSlicer",
+      "domain": "additive-manufacturing",
+      "primary_url": "https://www.prusa3d.com/page/prusaslicer_424/",
+      "repository_url": "https://github.com/prusa3d/PrusaSlicer",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0019",
+      "name": "OrcaSlicer",
+      "domain": "additive-manufacturing",
+      "primary_url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "repository_url": "https://github.com/OrcaSlicer/OrcaSlicer",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0020",
+      "name": "Cura",
+      "domain": "additive-manufacturing",
+      "primary_url": "https://ultimaker.com/software/ultimaker-cura/",
+      "repository_url": "https://github.com/Ultimaker/Cura",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0021",
+      "name": "GCC",
+      "domain": "compiler-toolchain",
+      "primary_url": "https://gcc.gnu.org/",
+      "repository_url": "https://gcc.gnu.org/git/",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0022",
+      "name": "LLVM/Clang",
+      "domain": "compiler-toolchain",
+      "primary_url": "https://llvm.org/",
+      "repository_url": "https://github.com/llvm/llvm-project",
+      "deployment_modes": [
+        "cli",
+        "library"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0023",
+      "name": "CMake",
+      "domain": "build-system",
+      "primary_url": "https://cmake.org/",
+      "repository_url": "https://github.com/Kitware/CMake",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0024",
+      "name": "Ninja",
+      "domain": "build-system",
+      "primary_url": "https://ninja-build.org/",
+      "repository_url": "https://github.com/ninja-build/ninja",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0025",
+      "name": "GDB",
+      "domain": "debugging",
+      "primary_url": "https://www.sourceware.org/gdb/",
+      "repository_url": "https://sourceware.org/git/binutils-gdb.git",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0026",
+      "name": "strace",
+      "domain": "system-tracing",
+      "primary_url": "https://strace.io/",
+      "repository_url": "https://github.com/strace/strace",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0027",
+      "name": "Podman",
+      "domain": "containers",
+      "primary_url": "https://podman.io/",
+      "repository_url": "https://github.com/containers/podman",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0028",
+      "name": "Nmap",
+      "domain": "authorized-network-discovery",
+      "primary_url": "https://nmap.org/",
+      "repository_url": "https://github.com/nmap/nmap",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P4",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0029",
+      "name": "Wireshark",
+      "domain": "protocol-analysis",
+      "primary_url": "https://www.wireshark.org/",
+      "repository_url": "https://gitlab.com/wireshark/wireshark",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0030",
+      "name": "OWASP ZAP",
+      "domain": "authorized-web-testing",
+      "primary_url": "https://www.zaproxy.org/",
+      "repository_url": "https://github.com/zaproxy/zaproxy",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P4",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0031",
+      "name": "Burp Suite Community",
+      "domain": "authorized-web-testing",
+      "primary_url": "https://portswigger.net/burp/communitydownload",
+      "repository_url": null,
+      "deployment_modes": [
+        "desktop"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P4",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0032",
+      "name": "Ghidra",
+      "domain": "binary-reverse-engineering",
+      "primary_url": "https://ghidra-sre.org/",
+      "repository_url": "https://github.com/NationalSecurityAgency/ghidra",
+      "deployment_modes": [
+        "desktop",
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0033",
+      "name": "radare2",
+      "domain": "binary-reverse-engineering",
+      "primary_url": "https://rada.re/n/",
+      "repository_url": "https://github.com/radareorg/radare2",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0034",
+      "name": "Binwalk",
+      "domain": "firmware-analysis",
+      "primary_url": "https://github.com/ReFirmLabs/binwalk",
+      "repository_url": "https://github.com/ReFirmLabs/binwalk",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0035",
+      "name": "Volatility 3",
+      "domain": "memory-forensics",
+      "primary_url": "https://github.com/volatilityfoundation/volatility3",
+      "repository_url": "https://github.com/volatilityfoundation/volatility3",
+      "deployment_modes": [
+        "cli"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    },
+    {
+      "tool_id": "ETK-0036",
+      "name": "The Sleuth Kit",
+      "domain": "digital-forensics",
+      "primary_url": "https://www.sleuthkit.org/",
+      "repository_url": "https://github.com/sleuthkit/sleuthkit",
+      "deployment_modes": [
+        "cli",
+        "library"
+      ],
+      "discovery_status": "DISCOVERED",
+      "license_state": "NOT_REVIEWED",
+      "integration_state": "NOT_IMPLEMENTED",
+      "evidence_state": "SOURCE_LINKED",
+      "permission_class": "P1",
+      "status": "PROPOSED",
+      "notes": "Upstream identity reference only; exact version, license and runtime support require review."
+    }
+  ]
+}
