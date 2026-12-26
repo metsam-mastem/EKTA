@@ -13,9 +13,13 @@
     "source_archives_acquired": 0,
     "license_reviews_completed": 0,
     "last_page_enumerated": 28,
-    "next_page": 29
+    "next_page": 29,
+    "pages_content_observed": 35,
+    "pages_route_enumerated": 28,
+    "detail_pages_reviewed": 1,
+    "detail_pages_fully_audited": 0
   },
-  "methodology": "Captured public Vercel template gallery pages 1–28. Twelve template detail links were exposed on each page in this snapshot, giving 336 unique routes. Page 28 links forward to page 29; later pages, filters, duplicate routes across categories and individual detail pages remain unreviewed. Inventory is PARTIAL.",
+  "methodology": "Captured public Vercel template gallery pages 1–28. Twelve template detail links were exposed on each page in this snapshot, giving 336 unique routes. Page 28 links forward to page 29; later pages, filters, duplicate routes across categories and individual detail pages remain unreviewed. Inventory is PARTIAL. Content observations for gallery pages 29–35 were added on 2026-12-26, but route extraction was not complete for those pages and they are not counted in the 336-route inventory. One high-value detail review was added for Payload Website Starter at pinned repository revision c3bb921197a77055b2870b1f63206c935adb3893; build/test was not run and redistribution is not approved.",
   "pages": [
     {
       "page": 1,
@@ -3574,6 +3578,111 @@
       "source_state": "GALLERY_ROUTE_CAPTURED",
       "source_code_state": "NOT_VERIFIED",
       "license_state": "NOT_REVIEWED"
+    }
+  ],
+  "page_observations": [
+    {
+      "page": 29,
+      "url": "https://vercel.com/templates/page/29",
+      "observed_content": "Saleor storefront; browser-local ChatGPT clone; natural-language image search; Remix starter; x402 with MCP and AI SDK; blog starter; eve shared-file agent.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 30,
+      "url": "https://vercel.com/templates/page/30",
+      "observed_content": "Mux video integration; v0 Platform API; AI-assisted Notion-style editor; RAG chatbot via AI Gateway; Blob uploads; full-stack Next.js + MongoDB + Better Auth forum; Django notes app.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 31,
+      "url": "https://vercel.com/templates/page/31",
+      "observed_content": "Next.js + Convex starter; DynamoDB OIDC example; multimodal AI SDK chatbot; live stock dashboard; Django REST API; agent onboarding; Celery workers via Vercel Queues.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 32,
+      "url": "https://vercel.com/templates/page/32",
+      "observed_content": "Vue and Nuxt examples; AnyCable real-time chat; browser-based autonomous agent builder; Inngest background jobs and real-time updates; Next.js SEO starter; AI image generation; Pino logging.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 33,
+      "url": "https://vercel.com/templates/page/33",
+      "observed_content": "SQLite-over-HTTP with Turso; documentation starter; AI chatbot; MotherDuck analytics; Gemini image generation; Stripe single-product commerce; edge rate limiting and IP blocking.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 34,
+      "url": "https://vercel.com/templates/page/34",
+      "observed_content": "Whop app monetization; GraphQL commerce kit; Liveblocks multiplayer chat; Rust Axum streaming; microCMS blog; OpenTelemetry and RUM; feature flags; Cron data refresh.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    },
+    {
+      "page": 35,
+      "url": "https://vercel.com/templates/page/35",
+      "observed_content": "Collaborative AI spreadsheet; Slack-to-Notion editorial workflow; generative UI chatbot; AI coding agents; real-time transcription; durable video AI pipelines; Weaviate semantic search; MCP-enabled ChatGPT app.",
+      "route_extraction_state": "NOT_EXTRACTED"
+    }
+  ],
+  "detail_reviews": [
+    {
+      "template_id": "payload-website-starter",
+      "template_name": "Payload Website Starter",
+      "template_url": "https://vercel.com/templates/template/payload-website-starter",
+      "reviewed_at": "2026-12-26",
+      "source_repository": "https://github.com/payloadcms/payload",
+      "source_subdirectory": "templates/with-vercel-website",
+      "source_revision": "c3bb921197a77055b2870b1f63206c935adb3893",
+      "source_revision_date": "2026-12-19T03:11:28Z",
+      "root_repository_license": "MIT",
+      "package_license": "MIT",
+      "license_evidence": "GitHub repository metadata reports MIT; package.json at the exact pinned commit declares MIT. Root LICENSE file was not independently retrieved in this review.",
+      "stack": [
+        "Next.js 16.5.0",
+        "React 19.3.1",
+        "Payload 4.0.0-beta.15",
+        "Tailwind CSS 4.1",
+        "TypeScript 6.0.3",
+        "pnpm 11.28.6"
+      ],
+      "runtime_requirement": "Node.js ^24.22.3 || >=26.13.1",
+      "database": "PostgreSQL via Neon or Vercel Postgres adapter",
+      "storage": "Vercel Blob",
+      "features": [
+        "authentication",
+        "access control",
+        "admin panel",
+        "layout builder",
+        "draft preview",
+        "live preview",
+        "on-demand revalidation",
+        "SEO",
+        "search",
+        "redirects",
+        "scheduled publishing",
+        "Playwright E2E tests",
+        "Vitest integration tests"
+      ],
+      "external_services": [
+        "Neon",
+        "Vercel Blob"
+      ],
+      "security_notes": [
+        "CRON_SECRET, PAYLOAD_SECRET and PREVIEW_SECRET required; keep server-side.",
+        "Inspect database access control and collection permissions before production.",
+        "Do not assume preview secrets or provider credentials are configured securely by default."
+      ],
+      "risk_notes": [
+        "Payload 4.0.0-beta.15 is a prerelease dependency line at this revision; verify stable release compatibility before production adoption.",
+        "The template's Node engine excludes older Node LTS releases.",
+        "Neon and Vercel Blob introduce external service dependencies and possible usage charges."
+      ],
+      "adoption_assessment": "HIGH_VALUE_REFERENCE_WITH_RUNTIME_AND_DEPENDENCY_RISKS",
+      "source_code_state": "REPOSITORY_PATH_VERIFIED_NOT_ARCHIVED",
+      "license_state": "PACKAGE_AND_REPOSITORY_METADATA_MIT_ROOT_FILE_NOT_INDEPENDENTLY_REVIEWED",
+      "dependency_review_state": "PARTIAL",
+      "build_test_state": "NOT_RUN",
+      "redistribution_state": "NOT_APPROVED"
     }
   ]
 }
