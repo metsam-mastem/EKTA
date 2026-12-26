@@ -28,6 +28,10 @@ def verify_catalogs(resources,ledger_path,allowlist_path):
     if ledger.get("expected_repositories")!=50 or ledger.get("valid_repositories")!=50 or len(lr)!=50:
         raise ValueError("Acquisition ledger does not verify exactly 50 repositories")
     if len(ar)!=50:raise ValueError("Curated allowlist does not contain exactly 50 repositories")
+    if any(x.get("review")!="AUDITED_KEEP" or x.get("tier")!="P0" for x in ar):
+        raise ValueError("Curated allowlist contains a repository not marked AUDITED_KEEP/P0")
+    if sum(int(x.get("archive_bytes",0)) for x in lr)!=int(ledger.get("total_archive_bytes",-1)):
+        raise ValueError("Acquisition ledger total_archive_bytes does not match repository records")
     lm={x.get("id"):x for x in lr};am={x.get("id"):x for x in ar}
     if len(lm)!=50 or len(am)!=50:raise ValueError("Ledger or allowlist contains duplicate/missing IDs")
     ids={x["id"] for x in resources}
