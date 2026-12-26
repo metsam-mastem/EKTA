@@ -4,20 +4,32 @@ on:
   pull_request:
     paths:
       - "tools/repo_intelligence.py"
-      - "tests/test_repo_intelligence.py"
+      - "tools/repository_intelligence_adapters/**"
+      - "tests/test_repo_intelligence*.py"
+      - "tests/test_repository_intelligence_adapters.py"
+      - "tests/test_awesome_rea_native_analysis_catalog.py"
       - "tests/test_repository_intelligence_docs.py"
       - "docs/REPOSITORY_INTELLIGENCE.md"
       - "docs/REPOSITORY_INTELLIGENCE/**"
+      - "config/repository-intelligence/**"
+      - "schemas/repository-intelligence/**"
+      - "data/repository-intelligence/**"
       - ".gitingestignore"
       - ".github/workflows/repository-intelligence.yml"
   push:
     branches: [main]
     paths:
       - "tools/repo_intelligence.py"
-      - "tests/test_repo_intelligence.py"
+      - "tools/repository_intelligence_adapters/**"
+      - "tests/test_repo_intelligence*.py"
+      - "tests/test_repository_intelligence_adapters.py"
+      - "tests/test_awesome_rea_native_analysis_catalog.py"
       - "tests/test_repository_intelligence_docs.py"
       - "docs/REPOSITORY_INTELLIGENCE.md"
       - "docs/REPOSITORY_INTELLIGENCE/**"
+      - "config/repository-intelligence/**"
+      - "schemas/repository-intelligence/**"
+      - "data/repository-intelligence/**"
       - ".gitingestignore"
       - ".github/workflows/repository-intelligence.yml"
 
@@ -32,7 +44,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run repository intelligence tests
+      - name: Install schema validation dependency
+        run: python -m pip install "jsonschema>=4.22,<5.0"
+      - name: Run existing repository intelligence tests
+        env:
+          PYTHONPATH: tools
         run: python -m unittest discover -s tests -p "test_repo_intelligence*.py" -v
+      - name: Validate external adapter registry schema
+        run: python -m unittest discover -s tests -p "test_external_adapter_registry_schema.py" -v
+      - name: Run external adapter router tests
+        env:
+          PYTHONPATH: tools
+        run: python -m unittest discover -s tests -p "test_repository_intelligence_adapters.py" -v
+      - name: Validate imported Awesome-REA catalog
+        run: python -m unittest discover -s tests -p "test_awesome_rea_native_analysis_catalog.py" -v
       - name: Validate repository intelligence documentation links
         run: python -m unittest discover -s tests -p "test_repository_intelligence_docs.py" -v

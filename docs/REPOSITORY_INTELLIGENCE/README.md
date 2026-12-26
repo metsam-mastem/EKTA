@@ -46,6 +46,13 @@ The local utility already creates bounded GitIngest-style bundles and Mermaid ma
 - [Operational Workflows](WORKFLOWS.md)
 - [Reverse Engineering Method](REVERSE_ENGINEERING.md)
 - [Open-source Source and Kit Register](SOURCE_REGISTER.md)
+- [External Repository Intelligence Adapters](EXTERNAL_ADAPTERS.md)
+- [Code Intelligence Engines — Reverse Engineering](CODE_INTELLIGENCE_ENGINES.md)
+- [Machine-readable external adapter registry](../../config/repository-intelligence/external-adapter-registry.json)
+- [External adapter registry schema](../../schemas/repository-intelligence/external-adapter-registry.schema.json)
+- [Awesome-REA native-analysis dataset manifest](../../data/repository-intelligence/awesome-rea-native-analysis.manifest.json)
+- [Awesome-REA record schema](../../schemas/repository-intelligence/awesome-rea-native-analysis-record.schema.json)
+- [Adapter router CLI](../../tools/repository_intelligence_adapters/README.md)
 - [Machine-readable tool profile](tool-profile.yml)
 
 ## Architecture

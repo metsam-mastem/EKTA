@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/repository-intelligence/external-adapter-registry.schema.json",
+  "title": "EKTA External Repository Intelligence Adapter Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "updated_at",
+    "status",
+    "policy",
+    "adapters",
+    "python_packages",
+    "acceptance_gates",
+    "evidence_states"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "RESEARCHED",
+        "VERIFIED",
+        "IMPLEMENTED",
+        "VALIDATED",
+        "NOT_RUN",
+        "BLOCKED"
+      ]
+    },
+    "integration_parent": {
+      "type": "string"
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "read_only_default",
+        "execute_untrusted_source",
+        "hosted_processing_requires_privacy_review",
+        "raw_outputs_tracked_by_default",
+        "require_immutable_revision",
+        "require_output_sha256",
+        "github_write_requires_explicit_approval"
+      ],
+      "properties": {
+        "read_only_default": {
+          "type": "boolean"
+        },
+        "execute_untrusted_source": {
+          "const": false
+        },
+        "hosted_processing_requires_privacy_review": {
+          "type": "boolean"
+        },
+        "raw_outputs_tracked_by_default": {
+          "type": "boolean"
+        },
+        "require_immutable_revision": {
+          "type": "boolean"
+        },
+        "require_output_sha256": {
+          "type": "boolean"
+        },
+        "github_write_requires_explicit_approval": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "url",
+          "capabilities",
+          "integration_modes",
+          "license",
+          "license_status",
+          "disposition",
+          "evidence_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^rka\\."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "mcp_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "apify_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "integration_modes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "license": {
+            "type": "string"
+          },
+          "license_status": {
+            "type": "string"
+          },
+          "disposition": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "version_observed": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40,64}$"
+          },
+          "mcp_tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "mutating_tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "python_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "distribution",
+          "requested_command",
+          "version_observed",
+          "license",
+          "python_requires",
+          "disposition",
+          "evidence_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^rka\\.package\\."
+          },
+          "distribution": {
+            "type": "string"
+          },
+          "requested_command": {
+            "type": "string"
+          },
+          "version_observed": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "python_requires": {
+            "type": "string"
+          },
+          "disposition": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "acceptance_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "evidence_states": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "NOT RUN",
+          "BLOCKED"
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}
