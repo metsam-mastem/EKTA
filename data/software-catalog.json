@@ -686,6 +686,237 @@
       ],
       "last_reviewed": "2026-12-20",
       "notes": "Emerging candidate discovered in the December 2026 research pass. Confirm platform-specific availability and current agent integrations before deployment."
+    },
+    {
+      "software_id": "ESIA-SW-000027",
+      "name": "Google AI Studio",
+      "record_type": "platform",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "ai",
+        "application-development",
+        "prototyping"
+      ],
+      "primary_url": "https://aistudio.google.com/",
+      "deployment_modes": [
+        "cloud",
+        "browser"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "capabilities": [
+        "gemini-model-prototyping",
+        "web-app-generation",
+        "android-kotlin-compose-generation",
+        "app-gallery-remix",
+        "github-project-import"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://ai.google.dev/gemini-api/docs/aistudio-build-mode"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Hosted developer surface. Generated code must be exported, reviewed and tested independently; not equivalent to Gemini API or Google Cloud."
+    },
+    {
+      "software_id": "ESIA-SW-000028",
+      "name": "Google One / Google AI Plans",
+      "record_type": "service",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "cloud-services",
+        "subscription-management",
+        "ai-capacity"
+      ],
+      "primary_url": "https://one.google.com/about/google-ai-plans/",
+      "deployment_modes": [
+        "cloud",
+        "browser",
+        "mobile"
+      ],
+      "capabilities": [
+        "subscription-entitlements",
+        "cloud-storage-benefits",
+        "plan-dependent-ai-access"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://one.google.com/about/google-ai-plans/"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Entitlement and capacity reference only; benefits and availability vary by plan, account, country and date. Not a source-code or template repository."
+    },
+    {
+      "software_id": "ESIA-SW-000029",
+      "name": "Google Flow",
+      "record_type": "application",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "media-generation",
+        "creative-tools",
+        "asset-management"
+      ],
+      "primary_url": "https://labs.google/flow/",
+      "deployment_modes": [
+        "cloud",
+        "browser"
+      ],
+      "capabilities": [
+        "image-video-audio-generation",
+        "project-asset-management",
+        "project-export",
+        "takeout-metadata-export"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://support.google.com/labs/answer/17571126",
+        "https://support.google.com/labs/answer/16935308"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Media production system. Exported media and project metadata belong in media/artifact authorities, not software source catalogs."
+    },
+    {
+      "software_id": "ESIA-SW-000030",
+      "name": "Lovable",
+      "record_type": "platform",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "application-development",
+        "frontend",
+        "fullstack-prototyping"
+      ],
+      "primary_url": "https://lovable.dev/",
+      "deployment_modes": [
+        "cloud",
+        "browser"
+      ],
+      "capabilities": [
+        "template-remix",
+        "ai-assisted-web-app-generation",
+        "github-two-way-sync",
+        "codebase-download-plan-dependent"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://docs.lovable.dev/introduction/faq",
+        "https://docs.lovable.dev/integrations/github"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Generated projects require independent source, dependency, security, license and deployment review."
+    },
+    {
+      "software_id": "ESIA-SW-000031",
+      "name": "AppDeploy",
+      "record_type": "platform",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "application-development",
+        "deployment",
+        "devops"
+      ],
+      "primary_url": "https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304",
+      "deployment_modes": [
+        "cloud",
+        "browser"
+      ],
+      "capabilities": [
+        "application-build",
+        "deployment",
+        "qa-monitoring",
+        "version-management",
+        "source-snapshots",
+        "secrets-management",
+        "custom-domains"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Connected ChatGPT application. Per-project source export and repository portability must be verified; public examples do not establish downloadable source."
+    },
+    {
+      "software_id": "ESIA-SW-000032",
+      "name": "Vercel",
+      "record_type": "platform",
+      "discovery_status": "EXISTING",
+      "source_model": "hosted-service",
+      "domains": [
+        "frontend",
+        "deployment",
+        "serverless",
+        "developer-tools"
+      ],
+      "primary_url": "https://vercel.com/",
+      "deployment_modes": [
+        "cloud",
+        "browser"
+      ],
+      "capabilities": [
+        "template-gallery",
+        "build-deploy",
+        "preview-deployments",
+        "edge-runtime",
+        "serverless-functions",
+        "ai-sdk-ecosystem",
+        "workflow-sdk",
+        "sandbox"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://vercel.com/templates",
+        "https://vercel.com/templates/next.js",
+        "https://github.com/vercel/ai",
+        "https://github.com/vercel/workflow"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Hosted deployment platform with open-source SDKs and examples; template-specific license and hosted dependency review required."
+    },
+    {
+      "software_id": "ESIA-SW-000033",
+      "name": "Supabase",
+      "record_type": "platform",
+      "discovery_status": "EXISTING",
+      "source_model": "mixed",
+      "domains": [
+        "backend",
+        "database",
+        "authentication",
+        "storage",
+        "realtime",
+        "ai-data"
+      ],
+      "primary_url": "https://supabase.com/",
+      "repository_url": "https://github.com/supabase/supabase",
+      "deployment_modes": [
+        "cloud",
+        "self-hosted",
+        "hybrid"
+      ],
+      "capabilities": [
+        "postgresql",
+        "auth",
+        "row-level-security",
+        "storage",
+        "realtime",
+        "edge-functions",
+        "vector-search",
+        "local-development"
+      ],
+      "evidence_state": "metadata-checked",
+      "evidence_urls": [
+        "https://supabase.com/docs",
+        "https://github.com/supabase/supabase/tree/master/examples"
+      ],
+      "last_reviewed": "2026-12-26",
+      "notes": "Distinguish hosted Supabase from self-hosted deployments; inspect per-component licensing, RLS, migrations and secrets."
     }
   ]
 }
