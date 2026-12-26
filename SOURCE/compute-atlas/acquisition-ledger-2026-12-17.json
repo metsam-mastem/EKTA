@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-26",
   "expected_repositories": 50,
   "valid_repositories": 50,
   "missing_ids": [],
@@ -11,11 +11,20 @@
       "repo": "Ardour/ardour",
       "reason": "EXPORT_IGNORED_PLACEHOLDER_ARCHIVE",
       "replaced_by": "GIT_WORKTREE"
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "reason": "METADATA_ONLY_SUPERPROJECT_NO_SOURCE_SNAPSHOT",
+      "replaced_by": "openembedded-core",
+      "original_commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
+      "original_archive_bytes": 3033,
+      "original_file_count": 2
     }
   ],
-  "total_source_bytes": 3369550719,
-  "total_source_gib": 3.138,
-  "total_archive_bytes": 3369550719,
+  "total_source_bytes": 3375706253,
+  "total_source_gib": 3.144,
+  "total_archive_bytes": 3375706253,
   "storage": "GitHub Actions artifacts; temporary 30-day retention until Dropbox OAuth is configured",
   "batches": [
     {
@@ -45,8 +54,8 @@
     },
     {
       "manifest": "artifacts/remainder/ekta-source-batch-45-50035128982/SOURCE_ACQUISITION/manifest.json",
-      "valid_count": 5,
-      "source_bytes": 46368807
+      "valid_count": 4,
+      "source_bytes": 46365774
     },
     {
       "manifest": "artifacts/remainder/ekta-source-batch-20-50035128982/SOURCE_ACQUISITION/manifest.json",
@@ -72,6 +81,12 @@
       "manifest": "artifacts/initial/ekta-source-batch-5-50033242623/SOURCE_ACQUISITION/manifest.json",
       "valid_count": 4,
       "source_bytes": 118491250
+    },
+    {
+      "manifest": "artifacts/replacement/ekta-openembedded-core-source-replacement/SOURCE_ACQUISITION/manifest.json",
+      "valid_count": 1,
+      "source_bytes": 6158567,
+      "workflow_run_id": 51993361291
     }
   ],
   "repositories": [
@@ -1014,21 +1029,24 @@
       "retention_days": 30
     },
     {
-      "id": "yocto-poky",
-      "repo": "yoctoproject/poky",
-      "commit": "5c2b3d184065b0a15695bad7db455ef65653e4c6",
+      "id": "openembedded-core",
+      "repo": "openembedded/openembedded-core",
+      "commit": "176ee54aaf44248135a8e87238b8553f54318f36",
       "profiles": [
         "hardware"
       ],
-      "github_size_kb": 249785,
+      "github_size_kb": 234840,
       "license_spdx": "NOASSERTION",
-      "archive": "repositories/yocto-poky-5c2b3d184065.tar.gz",
-      "artifact_name": "ekta-source-batch-45-50035128982",
-      "archive_bytes": 3033,
-      "source_bytes": 3033,
-      "sha256": "5588135f9511e105a22b3eadba843572c9587c3bc021cdd58cce0f64e9194ffe",
-      "acquisition_mode": "GITHUB_TARBALL",
-      "file_count": 2,
+      "archive": "repositories/openembedded-core-176ee54aaf44.tar.gz",
+      "artifact_name": "ekta-openembedded-core-source-replacement",
+      "artifact_run_id": 51993361291,
+      "archive_bytes": 6158567,
+      "source_bytes": 6158567,
+      "sha256": "10067d67a8aed10263d728f5b5f71011d26cc2715ad84dfe62577ce62f862f22",
+      "acquisition_mode": "GITHUB_TARBALL_REPLACEMENT",
+      "file_count": 5040,
+      "symlink_count": 22,
+      "uncompressed_file_bytes": 23593761,
       "storage": "GITHUB_ACTIONS_ARTIFACT_TEMPORARY",
       "retention_days": 30
     },
