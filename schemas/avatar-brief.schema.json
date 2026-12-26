@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/avatar-brief.schema.json",
+  "title": "EKTA Avatar Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject"],
+  "properties": {
+    "subject": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "style": {"enum": ["realistic_headshot", "professional_headshot", "3d_animated", "anime", "comic_book", "pixel_art", "watercolor", "clay", "low_poly", "fantasy_portrait", "cyberpunk", "flat_vector"], "default": "professional_headshot"},
+    "use": {"enum": ["profile_picture", "business_profile", "gaming", "streaming", "social_media", "video_avatar"], "default": "profile_picture"},
+    "mood": {"enum": ["friendly", "confident", "calm", "playful", "serious", "mysterious"], "default": "friendly"},
+    "background": {"enum": ["plain_color", "soft_gradient", "studio", "office", "outdoors", "city_night", "fantasy_scene", "transparent_look"], "default": "soft_gradient"},
+    "colors": {"type": "string", "maxLength": 500},
+    "variations": {"type": "integer", "minimum": 1, "maximum": 6, "default": 4}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.local/schemas/avatar-engine-profile.schema.json",
+  "title": "EKTA Avatar Engine Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engine_id", "version", "role", "repository", "license_state", "model_state", "execution_mode", "capabilities", "status"],
+  "properties": {
+    "engine_id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{2,79}$"},
+    "version": {"type": "string"},
+    "role": {"type": "string"},
+    "repository": {"type": "string", "format": "uri"},
+    "license_state": {"enum": ["UNVERIFIED", "REPOSITORY_DECLARED", "REVIEWED", "RESTRICTED", "REJECTED"]},
+    "model_state": {"enum": ["UNVERIFIED", "SEPARATE_TERMS", "REVIEWED", "RESTRICTED", "NOT_REQUIRED"]},
+    "execution_mode": {"enum": ["metadata_only", "subprocess_sandbox", "container", "remote_worker", "manual_handoff"]},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "status": {"enum": ["DISCOVERED", "REGISTERED", "APPROVED", "INTEGRATED", "BLOCKED", "DEPRECATED"]},
+    "revision": {"type": ["string", "null"]},
+    "resource_profile": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
