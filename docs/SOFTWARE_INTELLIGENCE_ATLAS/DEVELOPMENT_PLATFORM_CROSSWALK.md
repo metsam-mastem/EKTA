@@ -157,7 +157,7 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
-## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Ten representative app template detail pages were reviewed at description level and captured in `detail_audits`: invoicing, lead management, QR generation, supply-chain simulation, product documentation, scheduling, URL shortening, OKR tracking, product analytics and browser video editing.\n- Coverage boundary: only these ten detail descriptions were reviewed; preview interaction, remixability, source-code availability, licenses, dependency trees and runtime behavior remain unverified for all 227 templates.\n\n### Commercial and implementation triage — reviewed sample
+## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Twenty representative template detail pages (10 apps and 10 websites) were reviewed at description level and captured in `detail_audits`: invoicing, lead management, QR generation, supply-chain simulation, product documentation, scheduling, URL shortening, OKR tracking, product analytics, browser video editing, plumbing/HVAC services, architecture portfolio, bakery ordering, construction cost estimation, asset tracking, pay-cycle budgeting, brand-kit extraction, content calendar, sales commission calculation and customer health analytics.\n- Coverage boundary: only these twenty detail descriptions were reviewed; preview interaction, remixability, source-code availability, licenses, dependency trees and runtime behavior remain unverified for all 227 templates.\n\n### Commercial and implementation triage — reviewed sample
 
 | Candidate | MVP value | Main technical gap | Priority |
 |---|---|---|---|
@@ -169,7 +169,18 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 | Clipcraft Browser Video Editor | Niche video editing SaaS | Browser memory/codec performance, upload and export infrastructure; high operating cost risk | LOW until benchmarked |
 | Supply Chain Simulator | Paid demo, workshop and training product | Current template uses deterministic demo data and has no backend; not a production TMS | DEMO / EDUCATION |
 
-These are analyst triage decisions based on the public template descriptions, not measured performance or validated customer demand. For a low-cost commercial MVP, prioritize QRCraft, Lead Manager or Invofy over the browser video editor. Confirm willingness to pay before implementation.
+| Aquafix | Local service website + quote calculator + lead dashboard | HIGH | Productized website package for HVAC, plumbing and repair contractors |
+| Bakery Order Page | Menu, pickup scheduling, catering and order management | HIGH | Subscription/maintenance package for small food businesses |
+| Buildright Estimator | Interactive quote qualification | HIGH | Lead-generation add-on for renovation and construction firms |
+| Brand Kit Extractor | Brand asset ingestion and exportable design tokens | MEDIUM-HIGH | Agency/developer tool; validate extraction accuracy and font/logo rights |
+| Content Calendar | Idea Kanban + publishing calendar | MEDIUM-HIGH | Niche content operations service after channel integration validation |
+| Commission Calculator | Tiered commissions and payout reporting | MEDIUM | Internal sales operations tool; payroll-grade audit required |
+| Customer Health Dashboard | Explainable health scoring and ARR-at-risk | MEDIUM-HIGH | B2B SaaS customer-success analytics after data integration and calibration |
+| Budget Expense Tracker | Pay-cycle budgeting | MEDIUM | Lightweight local-first finance app; localization and privacy review required |
+| Asset Tracker | Personal assets/liabilities and net worth | MEDIUM | Local-first inventory app; sensitive financial data controls required |
+| Architecture Studio Portfolio | Visual portfolio and project pages | HIGH | Fast fixed-price website delivery for design studios |
+
+These are analyst triage decisions based on the public template descriptions, not measured performance or validated customer demand. For a low-cost commercial MVP, prioritize QRCraft, Lead Manager, Invofy, Aquafix or Bakery Order Page over the browser video editor. Confirm willingness to pay before implementation.
 
 ## 8.2 Controlled acquisition batch 01
 
