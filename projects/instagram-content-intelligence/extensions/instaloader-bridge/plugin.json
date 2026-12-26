@@ -1,0 +1,122 @@
+{
+  "manifest_version": "1.0",
+  "plugin_id": "ekta.ici.instaloader-bridge",
+  "name": "EKTA Instagram Intelligence Bridge",
+  "version": "0.1.1",
+  "publisher": "EKTA",
+  "status": "local_interactive_login_cli_implemented_profile_adapter_pending",
+  "source_url": "https://github.com/instaloader/instaloader",
+  "source_license": "MIT",
+  "integration_model": "local_first_adapter_bundle",
+  "runtime": {
+    "python": ">=3.11",
+    "operating_systems": [
+      "linux",
+      "windows",
+      "macos",
+      "android-termux"
+    ],
+    "optional_dependencies": [
+      "instaloader"
+    ],
+    "existing_ekta_dependencies": [
+      "ekta-runtime",
+      "instagram-mcp"
+    ]
+  },
+  "authentication": {
+    "preferred": "instaloader_local_interactive_login",
+    "credential_entry": "hidden_local_terminal_prompt",
+    "password_cli_argument": false,
+    "password_chat_input": false,
+    "browser_cookie_import": false,
+    "session_file_storage": "local filesystem only; restrictive permissions",
+    "session_file_is_sensitive": true,
+    "oauth_required": false,
+    "oauth_instaloader_interchange": false,
+    "notes": "Instaloader third-party interactive login is not an official Instagram authorization. Session files are bearer credentials. This mode may trigger account restrictions; stop on challenge, checkpoint or rate limit.",
+    "password_input": false,
+    "session_file_import": false
+  },
+  "operations": [
+    {
+      "operation_id": "instagram.session.login",
+      "status": "implemented_local_cli",
+      "side_effect": "third_party_login_and_local_session_write",
+      "permissions": [
+        "network.access",
+        "filesystem.write"
+      ],
+      "approval_gates": [
+        "operator_present",
+        "local_terminal_only"
+      ],
+      "implementation": "ekta_runtime.instagram_session.login_and_save_session"
+    },
+    {
+      "operation_id": "instagram.profile.discover",
+      "status": "planned",
+      "side_effect": "read_only_network",
+      "permissions": [
+        "network.access",
+        "local_session.read"
+      ]
+    },
+    {
+      "operation_id": "instagram.media.collect",
+      "status": "planned",
+      "side_effect": "local_filesystem_write",
+      "permissions": [
+        "network.access",
+        "filesystem.write"
+      ],
+      "approval_gates": [
+        "rights_approved",
+        "explicit_collection_scope"
+      ]
+    }
+  ],
+  "network": {
+    "allowed_hosts": [
+      "api.instagram.com",
+      "graph.instagram.com",
+      "www.instagram.com",
+      "instagram.com"
+    ],
+    "proxy_rotation": false,
+    "stealth_mode": false,
+    "rate_limit_bypass": false
+  },
+  "data_classes": [
+    "public_profile_metadata",
+    "operator_authorized_professional_account_metadata",
+    "public_post_metadata",
+    "operator_authorized_media",
+    "downloaded_media"
+  ],
+  "storage": {
+    "metadata": ".ekta/archive/instagram/",
+    "media": ".ekta/archive/instagram/",
+    "secrets": "local EKTA secret vault",
+    "commit_media_to_git": false,
+    "commit_secrets_to_git": false
+  },
+  "execution": {
+    "default": "deny",
+    "transport": "local_stdio_mcp",
+    "human_approval_required": true,
+    "auto_publish": false,
+    "account_mutations": false,
+    "public_server": false
+  },
+  "test_evidence": {
+    "unit_tests": "PENDING_GITHUB_ACTIONS",
+    "live_instagram_login": "NOT_RUN",
+    "live_profile_collection": "NOT_RUN",
+    "last_verified_at": null
+  },
+  "deprecation": {
+    "fallback": "existing ICI user-provided media and URL intake",
+    "uninstall": "remove extension registration and optional dependency; preserve ICI archives"
+  }
+}
