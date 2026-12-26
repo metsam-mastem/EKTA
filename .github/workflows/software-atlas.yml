@@ -15,6 +15,9 @@ on:
     branches: [main]
     paths:
       - "data/software-catalog.json"
+      - "data/development-resource-catalog.json"
+      - "data/lovable-template-inventory.json"
+      - "tests/test_lovable_template_inventory.py"
       - "schemas/software-record.schema.json"
       - "tools/validate_software_atlas.py"
       - "tests/test_software_atlas.py"
