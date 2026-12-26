@@ -51,7 +51,7 @@ jobs:
           sudo apt-get install -y zstd
 
       - name: Download initial acquisition artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: ekta-source-batch-*
           path: preservation/initial
@@ -60,7 +60,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Download remaining acquisition artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: ekta-source-batch-*
           path: preservation/remainder
@@ -69,7 +69,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Download acquisition integrity ledger
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ekta-source-integrity-ledger-50599498912
           path: preservation/ledger
@@ -78,7 +78,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Download corrected Ardour artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ekta-ardour-source-50034882788
           path: preservation/ardour

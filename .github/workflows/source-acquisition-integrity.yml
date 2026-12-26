@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Download initial bulk artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: ekta-source-batch-*-50033242623
           run-id: 50033242623
@@ -37,7 +37,7 @@ jobs:
           path: artifacts/initial
 
       - name: Download remaining bulk artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: ekta-source-batch-*-50035128982
           run-id: 50035128982
@@ -45,7 +45,7 @@ jobs:
           path: artifacts/remainder
 
       - name: Download corrected Ardour artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: ekta-ardour-source-*
           run-id: 50034882788
