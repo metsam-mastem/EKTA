@@ -1,0 +1,39 @@
+{
+  "event_id": "51972304960-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T19:33:00+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51972304960-1",
+    "workflow_run_id": "51972304960",
+    "ref": "refs/heads/feat/development-platform-atlas-2026-12-26",
+    "commit_sha": "2efa3c3d649367bb2eeea8ca6abf9dc3657e72ce",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(esia): normalize commercial triage matrix for reviewed templates",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51972304960"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
