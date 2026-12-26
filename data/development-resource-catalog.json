@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.9",
+  "catalog_version": "0.3.0",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -431,7 +431,7 @@
       "rights_status": "MIT_METADATA_VERIFIED_ROOT_LICENSE_FILE_NOT_INDEPENDENTLY_RETRIEVED",
       "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
       "canonical_owner": "ESIA",
-      "notes": "Payload website starter with Next.js, Payload CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects and scheduled publishing. package.json at pinned revision declares MIT; GitHub repository metadata reports MIT. Payload 4.0.0-beta.15, Next.js 16.5.0, React 19.3.1, Node >=24.22.3 or >=26.13.1. Neon and Vercel Blob are external service dependencies. Build/test NOT RUN; redistribution NOT APPROVED. Detail evidence in data/vercel-template-gallery-inventory.json."
+      "notes": "Payload website starter with Next.js, Payload CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects and scheduled publishing. package.json at pinned revision declares MIT; GitHub repository metadata reports MIT. Payload 4.0.0-beta.15, Next.js 16.5.0, React 19.3.1, Node >=24.22.3 or >=26.13.1. Neon and Vercel Blob are external service dependencies. Build/test NOT RUN; redistribution NOT APPROVED. Detail evidence in data/vercel-template-gallery-inventory.json. Security review: Users collection access is authenticated-only; job endpoint permits authenticated users or Bearer CRON_SECRET. payload.config.ts falls back to empty PAYLOAD_SECRET if unset, so production deployment must enforce a non-empty strong secret. Required secret exposure and cron endpoint protection need verification."
     }
   ]
 }
