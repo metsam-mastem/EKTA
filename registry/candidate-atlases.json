@@ -151,6 +151,214 @@
         "UKA-14",
         "UKA-16"
       ]
+    },
+    {
+      "candidate_id": "CAND-010",
+      "name": "Engineering Systems & Reverse Engineering Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "All engineering disciplines; simple-to-complex systems; code, structural, biomedical, process, product and reverse engineering; lifecycle, verification and safety.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_AND_INDUSTRY.md.",
+      "suggested_uka_fields": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-07",
+        "UKA-18",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-011",
+      "name": "Interdisciplinary Integration & Conflict Analysis Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Cross-domain concepts, interfaces, incompatible assumptions, terminology, units, models, evidence, trade-offs and research opportunities.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/INTERDISCIPLINARY_INTEGRATION.md.",
+      "suggested_uka_fields": [
+        "UKA-01",
+        "UKA-02",
+        "UKA-03",
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-10",
+        "UKA-11",
+        "UKA-12",
+        "UKA-13",
+        "UKA-14",
+        "UKA-15",
+        "UKA-16",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19",
+        "UKA-20"
+      ]
+    },
+    {
+      "candidate_id": "CAND-012",
+      "name": "Industry & Production Systems Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Global and Iranian industries, sectors, production, value chains, manufacturing, infrastructure, logistics and services.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ENGINEERING_AND_INDUSTRY.md.",
+      "suggested_uka_fields": [
+        "UKA-07",
+        "UKA-08",
+        "UKA-09",
+        "UKA-10",
+        "UKA-13",
+        "UKA-14",
+        "UKA-16",
+        "UKA-18"
+      ]
+    },
+    {
+      "candidate_id": "CAND-013",
+      "name": "Multilingual Language & Linguistic Systems Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Persian, English, Arabic and Russian linguistics, writing, spelling, grammar, dictionaries, terminology, translation, conversation and computational language.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md.",
+      "suggested_uka_fields": [
+        "UKA-01",
+        "UKA-04",
+        "UKA-05",
+        "UKA-12",
+        "UKA-17",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-014",
+      "name": "World Literature & Poetry Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Global literary traditions, poetry, prose, drama, movements, genres, authors, editions, translations, criticism and literary history.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md.",
+      "suggested_uka_fields": [
+        "UKA-05",
+        "UKA-06",
+        "UKA-17",
+        "UKA-19",
+        "UKA-20"
+      ]
+    },
+    {
+      "candidate_id": "CAND-015",
+      "name": "Financial Systems, Investment & Trading Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Financial systems, financial literacy, investment, market instruments, fundamental, technical and quantitative trading, risk and TradingView platform profile.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/FINANCE_AND_DIGITAL_SYSTEMS.md.",
+      "suggested_uka_fields": [
+        "UKA-01",
+        "UKA-04",
+        "UKA-10",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-016",
+      "name": "Blockchain & Crypto Systems Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Cryptography, distributed ledgers, blockchain protocols, crypto assets, smart contracts, DeFi, DAO, token economics, security and regulation.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/FINANCE_AND_DIGITAL_SYSTEMS.md.",
+      "suggested_uka_fields": [
+        "UKA-01",
+        "UKA-07",
+        "UKA-10",
+        "UKA-11",
+        "UKA-17",
+        "UKA-18",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-017",
+      "name": "Islamic Textual & Intellectual Traditions Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Quranic textual studies, Arabic text, qira'at, tafsir traditions, Nahj al-Balagha, editions, translations, commentaries and intellectual history.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md.",
+      "suggested_uka_fields": [
+        "UKA-05",
+        "UKA-11",
+        "UKA-12",
+        "UKA-17",
+        "UKA-20"
+      ]
+    },
+    {
+      "candidate_id": "CAND-018",
+      "name": "Cognitive, Creative & Innovation Systems Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Cognitive science, creativity, innovation methods, invention, cognitive technologies and evidence-based design methods; reuses Neurocognitive Atlas.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md.",
+      "suggested_uka_fields": [
+        "UKA-04",
+        "UKA-05",
+        "UKA-06",
+        "UKA-07",
+        "UKA-12",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-019",
+      "name": "Entrepreneurship, Business & SaaS Systems Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Entrepreneurship, business models, startup operations, SaaS, online businesses, pricing, unit economics, sales, marketing and commercial execution.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md.",
+      "suggested_uka_fields": [
+        "UKA-04",
+        "UKA-09",
+        "UKA-10",
+        "UKA-11",
+        "UKA-13",
+        "UKA-17",
+        "UKA-19"
+      ]
+    },
+    {
+      "candidate_id": "CAND-020",
+      "name": "Occupations, Professions & Labor Market Atlas",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Iranian and global occupations, professions, trades, guilds, skills, labor markets, wages, freelancing, remote work and platform work.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/ISLAMIC_COGNITIVE_BUSINESS_OCCUPATIONS.md.",
+      "suggested_uka_fields": [
+        "UKA-04",
+        "UKA-09",
+        "UKA-10",
+        "UKA-11",
+        "UKA-12",
+        "UKA-13",
+        "UKA-14"
+      ]
+    },
+    {
+      "candidate_id": "CAND-021",
+      "name": "Cross-Language Literary Corpus Integration Profile",
+      "aliases": [],
+      "status": "REQUESTED",
+      "scope": "Rights-aware literary corpus source integration, beginning with Ganjoor; metadata, editions, poem identity, line locators, provenance, deduplication and validation.",
+      "evidence_context": "User request 2026-12-23; identity package docs/DOMAIN_ATLAS_IDENTITIES/LANGUAGE_AND_LITERATURE.md.",
+      "suggested_uka_fields": [
+        "UKA-05",
+        "UKA-17",
+        "UKA-19",
+        "UKA-20"
+      ]
     }
   ]
 }
