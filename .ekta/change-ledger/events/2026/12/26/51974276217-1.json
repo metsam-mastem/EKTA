@@ -1,0 +1,39 @@
+{
+  "event_id": "51974276217-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T19:49:09+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51974276217-1",
+    "workflow_run_id": "51974276217",
+    "ref": "refs/heads/feat/development-platform-atlas-2026-12-26",
+    "commit_sha": "e76f1ac7de779b09d53780d3eed9b3c67a59aab3",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(esia): document Google AI Studio template inventory and prototype boundaries",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51974276217"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
