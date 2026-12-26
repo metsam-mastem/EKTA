@@ -18,9 +18,9 @@
 
 | Adapter ID | Input | Output | State |
 |---|---|---|---|
-| `aeds.manifest.sha256` | Directory | Delivery manifest | Implemented in Delivery Control Plane; exact-head CI review required |
-| `aeds.archive.zip` | Directory | ZIP | Reuse HyperCompress / standard tooling after integration gate |
-| `aeds.archive.tar` | Directory | TAR variants | Reuse HyperCompress / standard tooling after integration gate |
+| `aeds.manifest.sha256` | Directory | Delivery manifest | Implemented in Delivery Control Plane; AEDS source-bundle integration is under exact-head CI validation |
+| `aeds.archive.zip` | Directory | ZIP-compatible archive | HyperCompress is merged; ZIP adapter is not yet implemented or claimed |
+| `aeds.archive.tar` | Directory | TAR-compatible `.ekpak` | HyperCompress is merged; AEDS source-bundle integration candidate exists; extraction hardening remains |
 | `aeds.html.singleton` | Web project | Single HTML | NOT IMPLEMENTED as a verified general-purpose builder |
 | `aeds.web.static` | Web project | Static directory | Existing project-specific builders; no universal adapter claim |
 | `aeds.pwa.bundle` | Web project | PWA bundle | Existing Artifact Workbench / platform projects; universal export adapter pending |
@@ -39,7 +39,7 @@
 | HyperCompress | Archive engine adapter, archive inspection and safe extraction | New competing compression subsystem |
 | Artifact Workbench | Import / edit / preview / export source project | Duplicate browser editor |
 | UAPGE | Setup and portable deployment adapter | New installer authority |
-| UCEF | Capability registration, run linkage and artifact indexing | New execution ledger |
+| UCEF (PR #376 closed unmerged) | Potential future capability registration and run linkage | Do not assume UCEF runtime availability or create a substitute execution ledger |
 | WBR / Universal Workbench | Workspace and build task contract | New general-purpose task runtime |
 | EKTA Runtime | Trusted adapter invocation and API | Arbitrary shell or dynamic plugin execution |
 | SOURCE / RAKE | Source acquisition and provenance | Duplicate acquisition registry |
@@ -53,7 +53,7 @@ A delivery bundle may include the following files depending on profile:
 <delivery-id>/
   payload/                 # actual product files
   manifest/
-    delivery.json          # canonical AEDS delivery manifest
+    delivery.json          # canonical EKTA Delivery Control Plane manifest
     checksums.sha256       # optional conventional checksum list
     sbom.spdx.json         # where applicable
     provenance.json        # source/build/toolchain evidence

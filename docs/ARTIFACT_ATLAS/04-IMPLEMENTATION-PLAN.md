@@ -6,7 +6,7 @@
 |---|---|---|---|
 | AEDS-01 | Artifact Atlas and taxonomy | None | Versioned format/profile registry, architecture and integration map |
 | AEDS-02 | Delivery manifest and verifier | AEDS-01 | Schema-valid manifest; tamper, path, symlink and unlisted-file tests |
-| AEDS-03 | Archive / compression adapter | HyperCompress review | ZIP/TAR round-trip, limits, safe extraction, corruption detection |
+| AEDS-03 | Archive / compression adapter | Merged HyperCompress; AEDS integration and security hardening | Round-trip, quotas, cross-platform path rejection, atomic extraction, corruption and duplicate-member detection |
 | AEDS-04 | Singleton HTML exporter | Artifact Workbench | Deterministic output, no unintended network, browser smoke tests |
 | AEDS-05 | Web / PWA bundle exporter | Artifact Workbench | Valid manifest/service worker, install and offline reload tests |
 | AEDS-06 | Portable directory packager | Runtime profile + UAPGE | Relocation test, relative paths, launch and cleanup |
@@ -14,21 +14,23 @@
 | AEDS-08 | Android package adapter | Android Forge / UAPGE | APK build, ABI/API and physical-device acceptance |
 | AEDS-09 | Durable publication adapters | Delivery Control Plane | Immutable GitHub Release / OCI / local-store publication and digest verification |
 | AEDS-10 | Offline cold-install validation | AEDS-03..08 | Network-disabled install, launch, update and rollback |
-| AEDS-11 | Delivery dashboard / API | UCEF / Workbench | Searchable delivery inventory and evidence-linked state |
+| AEDS-11 | Delivery dashboard / API | Delivery Control Plane / Artifact Workbench; UCEF only after separate integration | Searchable delivery inventory and evidence-linked state |
 | AEDS-12 | Customer handover generation | AEDS-02..11 | Profile-specific handover pack and acceptance record |
 
 ## 2. Prioritized sequence
 
 ### Phase 0 — Baseline and integration
-- Keep the existing Delivery Control Plane PR as the base implementation.
+- Delivery Control Plane foundation is merged (PR #377); consume it as the canonical delivery authority.
 - Keep the Artifact Atlas independent and versioned.
-- Review HyperCompress as the archive engine; do not copy its implementation into AEDS.
-- Reconcile Artifact Workbench, UAPGE, UCEF, WBR and Runtime contracts.
+- HyperCompress MVP is merged (PR #375); consume it through adapters and keep compression ownership in HyperCompress.
+- Reconcile Artifact Workbench, UAPGE, WBR and Runtime contracts. UCEF PR #376 is closed unmerged and is not an assumed dependency.
 
 ### Phase 1 — Reliable file delivery
 - Validate manifest creation and exact inventory verification.
 - Integrate archive generation and safe extraction.
-- Produce a reproducible ZIP source bundle with README, license state, manifest and checksums.
+- A source-bundle vertical slice is implemented as a candidate in `tools/ekta_aeds.py`; exact-head CI remains pending.
+- Harden archive handling: duplicate paths, cross-platform traversal, resource quotas and atomic extraction.
+- Produce reproducible source bundles with README, license state, manifest and checksums.
 - Test corruption, tampering, traversal, symlink and extra-file cases.
 
 ### Phase 2 — Direct-use outputs
@@ -83,3 +85,17 @@ AEDS v0.1 atlas release requires:
 - Exact-head CI for the stacked branch.
 
 AEDS v0.2 implementation release additionally requires executable archive and singleton-HTML adapters with unit and integration tests. Installer and portable support must remain separately versioned until their target tests pass.
+
+## 6. Current implementation snapshot — 2026-12-23
+
+| Component | Evidence state | Boundary |
+|---|---|---|
+| Delivery Control Plane | MERGED — PR #377 | Canonical manifest, inventory and lifecycle authority |
+| HyperCompress | MERGED — PR #375 | Local multi-engine archive implementation; extraction hardening remains |
+| AEDS Artifact Atlas | MERGED — PR #391 | Taxonomy, profiles, architecture and staged adapter plan |
+| AEDS source-bundle CLI | IMPLEMENTED_UNVALIDATED — PR #433 | `.ekpak` source archive plus canonical delivery manifest |
+| Delivery manifest evidence semantics | Corrected in PR #433; exact-head CI pending | Manifest generation starts NOT_RUN; CLI records PASS after verification |
+| UCEF | CLOSED_UNMERGED — PR #376 | Not a required runtime dependency |
+| Installers, portable launchers, publication | NOT_IMPLEMENTED | Separate target-specific adapters and acceptance gates required |
+
+PR #433 is a draft and is not merged. The last evidenced full-repository CI run is bound to commit `46d7aa8e5cb3e3534aeb606c6c7145fb13af8d56`; later changes require exact-head revalidation.
