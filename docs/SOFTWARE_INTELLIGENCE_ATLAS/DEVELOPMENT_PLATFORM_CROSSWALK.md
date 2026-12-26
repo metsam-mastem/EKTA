@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.3.3  
+**Version:** 0.3.5  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -157,6 +157,17 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
+## 8.0 Google AI Studio template gallery
+
+- Official index: https://aistudio.google.com/templates
+- Inventory: `data/google-ai-studio-template-inventory.json`
+- Snapshot: 2026-12-26; 31 routes = 6 category routes + 25 template detail routes.
+- Five representative detail pages reviewed: SaaS admin dashboard, data dashboard, agency client portal, sales pipeline CRM and lead enrichment/outbound workspace.
+- The index states that templates can be tried live, remixed with Gemini, published to a shareable `.ai.studio` URL, and source files can be edited, downloaded or synced to GitHub. No actual download, account remix or GitHub sync was performed in this review.
+- Important implementation boundary: the five reviewed templates are browser-first prototypes with local state and no connected backend. They are useful for UI, interaction patterns and product prototyping, not production-ready SaaS systems.
+- Before production use, add server-side identity, tenant isolation, RBAC, durable database/storage, API integrations, audit persistence and payment/webhook controls as applicable.
+- Inventory tests: `tests/test_google_ai_studio_template_inventory.py`; executed by Software Intelligence Atlas CI.
+
 ## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Twenty representative template detail pages (10 apps and 10 websites) were reviewed at description level and captured in `detail_audits`: invoicing, lead management, QR generation, supply-chain simulation, product documentation, scheduling, URL shortening, OKR tracking, product analytics, browser video editing, plumbing/HVAC services, architecture portfolio, bakery ordering, construction cost estimation, asset tracking, pay-cycle budgeting, brand-kit extraction, content calendar, sales commission calculation and customer health analytics.\n- Coverage boundary: only these twenty detail descriptions were reviewed; preview interaction, remixability, source-code availability, licenses, dependency trees and runtime behavior remain unverified for all 227 templates.\n\n### Commercial and implementation triage — reviewed sample
 
 | Candidate | MVP value | Main technical gap | Priority / product path |
@@ -295,7 +306,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, six category samples, five detail reviews and security/license evidence: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, six category samples, five detail reviews and security/license evidence: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Google AI Studio template inventory: data/google-ai-studio-template-inventory.json\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
