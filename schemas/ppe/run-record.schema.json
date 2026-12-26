@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ekta.dev/schemas/ppe/run-record.schema.json",
+  "title": "EKTA PPE Run Record",
+  "description": "Versioned durable state for a resumable project execution run. Sensitive payloads and secrets must be stored outside this record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "project_id", "objective", "state", "created_at", "updated_at", "source_revision", "work_packages", "acceptance_criteria", "resource_budget", "event_sequence"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$"},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "objective": {"type": "string", "minLength": 1, "maxLength": 12000},
+    "scope": {"type": "object"},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "state": {"enum": ["CREATED", "INTAKE", "BASELINING", "PLANNING", "AWAITING_APPROVAL", "READY", "RUNNING", "VERIFYING", "PACKAGING", "RELEASE_REVIEW", "PAUSED", "PAUSED_LIMIT", "BLOCKED", "FAILED", "COMPLETE", "CANCELLED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "source_revision": {"type": "string", "minLength": 7, "maxLength": 128},
+    "plan_ref": {"type": ["string", "null"]},
+    "checkpoint_ref": {"type": ["string", "null"]},
+    "checkpoint_digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package_id", "title", "state", "depends_on", "acceptance_criteria"],
+        "properties": {
+          "package_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "state": {"enum": ["PENDING", "READY", "LEASED", "RUNNING", "VERIFYING", "DONE", "RETRY_WAIT", "BLOCKED", "FAILED", "CANCELLED"]},
+          "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "attempt": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_id", "description", "mandatory", "status"],
+        "properties": {
+          "criterion_id": {"type": "string"},
+          "description": {"type": "string"},
+          "mandatory": {"type": "boolean"},
+          "status": {"enum": ["PASS", "FAIL", "NOT RUN", "BLOCKED"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "resource_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_attempts", "max_parallel_workers"],
+      "properties": {
+        "max_wall_clock_seconds": {"type": "integer", "minimum": 1},
+        "max_model_tokens": {"type": "integer", "minimum": 1},
+        "max_api_spend_minor_units": {"type": "integer", "minimum": 0},
+        "max_attempts": {"type": "integer", "minimum": 1},
+        "max_parallel_workers": {"type": "integer", "minimum": 1},
+        "max_storage_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "approval_refs": {"type": "array", "items": {"type": "string"}},
+    "open_deviations": {"type": "array", "items": {"type": "string"}},
+    "event_sequence": {"type": "integer", "minimum": 0},
+    "labels": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}

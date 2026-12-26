@@ -18,7 +18,7 @@
 | Model Adapter | Convert provider output to WBR task contract | EKTA inference adapters |
 | Gateway | Authenticate model/client and validate request | EKTA FastAPI |
 | Contract Validator | Schema, bounds, paths and capability validation | JSON Schema + canonical capabilities |
-| Job Ledger | Durable state, idempotency, events and retries | SQLite initially; later existing orchestration |
+| Job Ledger | Durable run aggregate state, idempotency, events and checkpoints | `WBRRunLedger` SQLite library; job leases/worker queue remain planned |
 | Scheduler | Dependency ordering, concurrency and cancellation | Plugin Orchestration DAG |
 | Workspace Manager | Per-job isolated working directory and cleanup | Universal Workbench workspace model |
 | Executor Adapter | Bounded local/container/remote execution | OpenSandbox / Podman / process adapters |
@@ -51,7 +51,7 @@ The response contains job identity, terminal status, artifact references, SHA-25
 ## 6. State and persistence
 
 - Git: source, contracts, deployment recipes, versioned workflows and decisions.
-- SQLite: local job ledger, idempotency records, leases and event journal.
+- SQLite: local PPE run aggregate, idempotency records, append-only event journal and digest-verified checkpoints (`WBRRunLedger`); per-job leases and distributed queue remain planned.
 - Filesystem/object store: artifacts addressed by digest.
 - Model context: only task-relevant summaries and explicit artifact references.
 - Remote services: optional adapters; not canonical for local projects.
@@ -59,3 +59,8 @@ The response contains job identity, terminal status, artifact references, SHA-25
 ## 7. Failure and recovery
 
 Jobs use explicit states: `QUEUED`, `VALIDATING`, `READY`, `RUNNING`, `VERIFYING`, `PACKAGING`, `PASS`, `FAIL`, `BLOCKED`, `CANCELLED`, `NOT_RUN`. Retry only idempotent steps, with bounded attempts and recorded cause. Restore must not replay side effects.
+
+
+## 8. Implemented persistence boundary
+
+`runtime/ekta_runtime/wbr_ledger.py` implements the first local persistence slice for PPE run aggregates. It is intentionally separate from the bounded ZIP packaging operation in `wbr.py`: the ledger stores run state and references, while WBR packaging stores artifact bytes. It does not claim that a package was executed or verified. The API adapter, worker lease/fencing model, queue and end-to-end recovery remain unimplemented until their contracts and tests are accepted.
