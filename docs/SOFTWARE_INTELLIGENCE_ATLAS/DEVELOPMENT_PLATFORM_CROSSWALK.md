@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.5  
+**Version:** 0.2.6  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -184,7 +184,31 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 
 These are analyst triage decisions based on the public template descriptions, not measured performance or validated customer demand. For a low-cost commercial MVP, prioritize QRCraft, Lead Manager, Invofy, Aquafix or Bakery Order Page over the browser video editor. Confirm willingness to pay before implementation.
 
-## 8.2 Controlled acquisition batch 01
+## 8.2 Vercel template gallery route inventory
+
+- Official gallery: https://vercel.com/templates
+- Inventory file: `data/vercel-template-gallery-inventory.json`
+- Snapshot: 2026-12-26; pages 1–14 enumerated, 12 template detail routes per page, 168 unique routes.
+- Page 14 exposes a forward link to page 15. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
+- Detail pages fetched: 0; source archives acquired: 0; license reviews completed: 0.
+- Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
+- High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
+
+## 8.3 Supabase framework quickstart coverage
+
+The official Supabase Getting Started index currently exposes framework quickstarts for React, Next.js, TanStack Start, Astro, Vue, Nuxt, SvelteKit, SolidJS, RedwoodJS, Refine, Hono, iOS SwiftUI, Android Kotlin, Expo React Native, Flutter, Flask, Reflex, Laravel, Ruby on Rails and Spring Boot. It also exposes web-app demos and examples for user management and related application patterns.
+
+Architecture guidance to preserve when selecting examples:
+- Supabase is a Postgres platform with generated APIs; database grants and Row Level Security are the primary data-access boundary.
+- Prefer local development and migrations under source control over dashboard-only schema changes.
+- Keep service-role credentials server-side; never expose them in browser bundles.
+- Choose one authentication/session strategy consistent with the framework's server/client rendering model.
+- Treat each example as a versioned reference; inspect its exact revision, license, dependencies and security posture before adoption.
+
+Official index: https://supabase.com/docs/guides/getting-started
+Example repository: https://github.com/supabase/supabase/tree/master/examples
+
+## 8.4 Controlled acquisition batch 01
 
 The first bounded source batch is defined in `SOURCE/RAKE/development-platform-starters.json` and contains two immutable GitHub archive references:
 
@@ -199,7 +223,7 @@ Execution uses `.github/workflows/rake-development-platform-acquisition.yml`. It
 
 The PR validation workflow now runs the RAKE manifest plan and the existing RAKE unit-test suite when `SOURCE/RAKE/**` changes.
 
-## 8. Initial license evidence observations
+## 9. Initial license evidence observations
 
 These are repository-level observations from public upstream pages, not blanket approval of all transitive dependencies, sample assets, fonts, model weights or hosted services.
 
@@ -244,7 +268,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
