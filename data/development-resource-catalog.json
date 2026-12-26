@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.8",
+  "catalog_version": "0.2.9",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -418,6 +418,20 @@
       "evidence_state": "DISCOVERED",
       "canonical_owner": "ESIA",
       "notes": "Official docs index exposes quickstarts across React, Next.js, TanStack Start, Astro, Vue, Nuxt, SvelteKit, SolidJS, RedwoodJS, Refine, Hono, iOS SwiftUI, Android Kotlin, Expo, Flutter, Flask, Reflex, Laravel, Rails and Spring Boot, plus web app demos. Each guide and sample repo still requires version and license review."
+    },
+    {
+      "resource_id": "DEVRES-VER-011",
+      "title": "Payload Website Starter on Vercel",
+      "source_platform": "vercel",
+      "artifact_type": "fullstack-cms-website-template",
+      "source_url": "https://vercel.com/templates/template/payload-website-starter",
+      "source_repository": "https://github.com/payloadcms/payload/tree/c3bb921197a77055b2870b1f63206c935adb3893/templates/with-vercel-website",
+      "source_revision": "c3bb921197a77055b2870b1f63206c935adb3893",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "MIT_METADATA_VERIFIED_ROOT_LICENSE_FILE_NOT_INDEPENDENTLY_RETRIEVED",
+      "evidence_state": "DETAIL_REVIEWED_NOT_ACQUIRED",
+      "canonical_owner": "ESIA",
+      "notes": "Payload website starter with Next.js, Payload CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects and scheduled publishing. package.json at pinned revision declares MIT; GitHub repository metadata reports MIT. Payload 4.0.0-beta.15, Next.js 16.5.0, React 19.3.1, Node >=24.22.3 or >=26.13.1. Neon and Vercel Blob are external service dependencies. Build/test NOT RUN; redistribution NOT APPROVED. Detail evidence in data/vercel-template-gallery-inventory.json."
     }
   ]
 }
