@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.5",
+  "catalog_version": "0.2.6",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -394,6 +394,30 @@
       "evidence_state": "DISCOVERED",
       "canonical_owner": "ESIA",
       "notes": "Official sitemap enumerated 250 unique routes: 227 template detail routes and 23 category routes on 2026-12-26. Structured inventory is data/lovable-template-inventory.json. Twenty representative detail pages (10 apps, 10 websites) were reviewed at description level; source code, licenses, dependencies and runtime behavior remain unverified."
+    },
+    {
+      "resource_id": "DEVRES-VER-010",
+      "title": "Vercel public template gallery pagination inventory",
+      "source_platform": "vercel",
+      "artifact_type": "template-gallery-inventory",
+      "source_url": "https://vercel.com/templates",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NOT_APPLICABLE",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "ESIA",
+      "notes": "Fourteen public gallery pages enumerated on 2026-12-26, yielding 168 unique template detail routes. Page 14 links to page 15; inventory is explicitly partial. Structured data: data/vercel-template-gallery-inventory.json."
+    },
+    {
+      "resource_id": "DEVRES-SUP-009",
+      "title": "Supabase framework quickstarts and web app demos",
+      "source_platform": "supabase",
+      "artifact_type": "official-framework-quickstart-index",
+      "source_url": "https://supabase.com/docs/guides/getting-started",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NOT_APPLICABLE",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "ESIA",
+      "notes": "Official docs index exposes quickstarts across React, Next.js, TanStack Start, Astro, Vue, Nuxt, SvelteKit, SolidJS, RedwoodJS, Refine, Hono, iOS SwiftUI, Android Kotlin, Expo, Flutter, Flask, Reflex, Laravel, Rails and Spring Boot, plus web app demos. Each guide and sample repo still requires version and license review."
     }
   ]
 }
