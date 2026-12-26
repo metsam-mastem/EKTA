@@ -2,16 +2,17 @@
 
 | ID | Requirement | Acceptance evidence | MVP status |
 |---|---|---|---|
-| RP-001 | Shell opens from repository checkout | HTTP server loads index and app module | Implemented; browser run pending |
+| RP-001 | Shell opens from repository checkout | HTTP server loads index and app module | Implemented; browser/device acceptance pending |
 | RP-002 | PWA caches shell | Service worker installs and serves cached assets offline | Implemented; browser test pending |
 | RP-003 | Import local folder | Selected files and relative paths stored in IndexedDB | Implemented; browser test pending |
 | RP-004 | Persist across reload | IndexedDB inventory survives reload | Implemented; browser test pending |
 | RP-005 | Discover independent stacks | Manifest/path classifiers list evidence paths | Implemented; classifier coverage incomplete |
 | RP-006 | Public GitHub connection | Repository metadata and recursive tree fetched | Implemented; live browser test pending |
 | RP-007 | Preserve canonical ownership | Platform docs explicitly delegate to existing owners | Documented |
-| RP-008 | Android debug build | CI creates Capacitor Android wrapper and APK | Workflow configured; run pending |
+| RP-008 | Android debug build | CI creates Capacitor Android wrapper and APK | CI build passed; debug APK artifact uploaded |
 | RP-009 | Safe intake | No imported code execution or dynamic imports | Implemented by design; security review pending |
 | RP-010 | Whole repository feature coverage | Every subsystem mapped to an adapter and acceptance test | NOT IMPLEMENTED |
+| RP-011 | Standard ZIP intake | Stored/deflate ZIP, path traversal rejection, CRC and size/ratio limits | Implemented; browser compatibility test pending |
 
 ## Release gates
 

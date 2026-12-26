@@ -1,6 +1,6 @@
 # EKTA Universal Repository Platform
 
-**Status:** MVP foundation implemented in source; Android package and end-to-end validation pending.  
+**Status:** MVP foundation merged into `main`; web checks and Android debug APK build passed on the merged feature revision. Browser/device acceptance and full subsystem coverage remain open.  
 **Product:** Web/PWA + Android shell target, offline-first repository intake and stack discovery.
 
 ## Start here
@@ -52,7 +52,7 @@ The generated `android/` directory is build output in this MVP; the checked-in s
 4. Open **پشته‌ها** to inspect detected ecosystems and their manifest paths.
 5. The local index persists on the same browser profile/device.
 
-The importer stores file blobs and metadata in browser IndexedDB. Browser quotas, available storage, and device memory constrain very large imports. The MVP accepts directory selection on desktop Chromium and multi-file selection on Android/mobile. Multi-file selection does not preserve folder paths. ZIP archive extraction, incremental re-import, selective checkout and Git object-level synchronization are not yet implemented.
+The importer stores file blobs and metadata in browser IndexedDB. Browser quotas, available storage, and device memory constrain very large imports. The MVP accepts directory selection on desktop Chromium, ZIP import on browsers supporting `DecompressionStream('deflate-raw')`, and multi-file selection on Android/mobile. Multi-file selection does not preserve folder paths. ZIP archive extraction is supported in-browser for standard non-encrypted ZIP (stored/deflate) archives up to 512 MiB expanded size; ZIP64, multi-volume archives, encrypted entries and symlinks are rejected. Incremental re-import, selective checkout and Git object-level synchronization are not yet implemented.
 
 ## Online web deployment
 
@@ -80,4 +80,4 @@ Open **اتصال و همگام‌سازی**, enter `metsam-mastem/EKTA`, and ch
 - No ZIP/TAR import, clone/pull, bidirectional sync or conflict resolver.
 - No execution of imported stacks.
 - No claim that all 2,700+ repository entries have been exhaustively mapped to runnable app features.\n- Runtime mounting is read-only at this stage: health and UEIL capability discovery only; execution, write operations and privileged adapters remain outside the MVP.
-- Android CI build is a packaging target; an APK is not claimed until Actions succeeds and its artifact is verified.
+- Android debug APK was produced by CI and uploaded as `ekta-android-debug`; this is an unsigned debug build, not a Play Store/release package.
