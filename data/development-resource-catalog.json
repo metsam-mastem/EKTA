@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.2",
+  "catalog_version": "0.2.3",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -382,6 +382,18 @@
       "evidence_state": "DISCOVERED",
       "canonical_owner": "SOURCE",
       "notes": "Mobile client examples including Auth, CRUD, Edge Functions, Realtime and Storage."
+    },
+    {
+      "resource_id": "DEVRES-LOV-005",
+      "title": "Lovable public template sitemap inventory",
+      "source_platform": "lovable",
+      "artifact_type": "template-gallery-inventory",
+      "source_url": "https://lovable.dev/sitemap/templates",
+      "acquisition_mode": "metadata-only",
+      "rights_status": "NOT_APPLICABLE",
+      "evidence_state": "DISCOVERED",
+      "canonical_owner": "ESIA",
+      "notes": "Official sitemap enumerated 250 unique routes: 227 template detail routes and 23 category routes on 2026-12-26. Structured inventory is data/lovable-template-inventory.json. Detail pages, source availability, licenses and previews have not been individually reviewed."
     }
   ]
 }
