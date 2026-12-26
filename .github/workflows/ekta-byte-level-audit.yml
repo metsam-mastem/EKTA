@@ -10,8 +10,9 @@ on:
       - "SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json"
       - "SOURCE/compute-atlas/curated-repository-set.json"
       - "SOURCE/scripts/preserve_source_artifacts.py"
+      - "SOURCE/compute-atlas/repository-set.json"
       - "tests/test_ekta_yocto_source_replacement.py"
-      - "SOURCE/scripts/preserve_source_artifacts.py"
+      - "tests/test_preserve_source_artifacts.py"
       - ".github/workflows/ekta-byte-level-audit.yml"
       - "tests/test_ekta_artifact_byte_audit.py"
       - "tests/test_ekta_source_content_audit.py"
@@ -168,6 +169,8 @@ jobs:
           path: preservation/replacement
           run-id: 51993361291
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test preservation exclusion and hash validation
+        run: python -m unittest discover -s tests -p 'test_preserve_source_artifacts.py' -v
       - name: Verify repository archives against acquisition manifests
         run: |
           python SOURCE/scripts/preserve_source_artifacts.py --root preservation --exclude-id yocto-poky --output preservation-manifest.json
