@@ -1,0 +1,39 @@
+{
+  "event_id": "51972697907-1",
+  "event_type": "push",
+  "action": null,
+  "occurred_at": "2026-12-26T19:36:16+03:30",
+  "repository": "metsam-mastem/Jaryan-OS",
+  "actor": {
+    "login": "metsam-mastem",
+    "actor_type": "human_account",
+    "model_or_agent": null,
+    "toolchain": []
+  },
+  "source": {
+    "provider": "github_actions",
+    "event_id": "51972697907-1",
+    "workflow_run_id": "51972697907",
+    "ref": "refs/heads/feat/development-platform-atlas-2026-12-26",
+    "commit_sha": "bf2cf415dbda898305f5a7759b60bde917e4c33c",
+    "pull_request_number": null,
+    "issue_number": null
+  },
+  "capture_method": "github_actions",
+  "change_summary": "docs(esia): update Vercel gallery enumeration coverage",
+  "changed_paths": [],
+  "asset_ids": [],
+  "manifest_ref": null,
+  "traceability": {
+    "evidence_status": "VERIFIED_FROM_EVENT",
+    "tests": [],
+    "evidence_refs": [
+      "https://github.com/metsam-mastem/Jaryan-OS/actions/runs/51972697907"
+    ],
+    "limitations": [
+      "This record captures a supported GitHub event, not repository page visits, reads, clones, or fetches.",
+      "Model identity and local agent operations require a separate agent-authored change manifest.",
+      "Changed paths may be incomplete for push payloads with truncated commit lists."
+    ]
+  }
+}
