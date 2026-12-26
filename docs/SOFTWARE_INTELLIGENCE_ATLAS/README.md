@@ -40,6 +40,10 @@ Out of scope: copying third-party source code into EKTA, executing untrusted sof
 - `docs/SOFTWARE_INTELLIGENCE_ATLAS/COMMERCIALIZATION.md` — product and revenue assessment.
 - `tools/validate_software_atlas.py` — standard-library catalog validator.
 - `tests/test_software_atlas.py` — focused validation tests.
+- `docs/SOFTWARE_INTELLIGENCE_ATLAS/REENGINEERING/README.md` — Software Reengineering & Reimplementation Atlas (SRRA).
+- `data/software-reengineering-catalog.json` and `schemas/software-reengineering-record.schema.json` — curated cases and typed record contract.
+- `tools/validate_software_reengineering.py` and `tests/test_software_reengineering.py` — catalog validation and focused tests.
+- `.agents/skills/software-reengineering-atlas/SKILL.md` — reusable research and implementation workflow.
 
 ## Classification model
 
