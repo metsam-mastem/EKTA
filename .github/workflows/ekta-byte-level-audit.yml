@@ -114,7 +114,13 @@ jobs:
           mapfile -t PARTS < <(find audit-parts -name 'audit-part-*.json' -type f | sort)
           test "${#PARTS[@]}" -eq 10
           python scripts/ekta_artifact_audit_merge.py --plan audit-input/archive-plan.json --parts "${PARTS[@]}" --output artifact-content-audit.json
-          cat artifact-content-audit.json >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("artifact-content-audit.json"))
+          print("## Artifact content audit")
+          for k in ("verified","inventory_artifact_count","unique_artifact_count","exact_duplicate_artifact_count","original_reported_bytes","retained_reported_bytes","exact_duplicate_artifact_bytes_omitted","audited_artifact_count","file_count","duplicate_file_content_groups","duplicate_file_occurrences_excess","duplicate_file_bytes_excess_estimate","zero_byte_file_count"):
+              print(f"- {k}: {d[k]}")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ekta-artifact-content-audit-report
