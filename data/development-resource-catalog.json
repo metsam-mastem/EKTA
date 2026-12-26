@@ -1,6 +1,6 @@
 {
   "catalog_id": "ESIA-DEVELOPMENT-RESOURCES",
-  "catalog_version": "0.2.0",
+  "catalog_version": "0.2.1",
   "updated": "2026-12-26",
   "status": "CURATED_DISCOVERY_SEED",
   "notice": "Non-exhaustive discovery index. Entries are discovery records, not acquired source archives. Verify exact version, license, dependencies and rights before acquisition or commercial reuse.",
@@ -255,7 +255,10 @@
       "rights_status": "NOT_REVIEWED",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "SOURCE",
-      "notes": "Live gallery reports 227 results at research time; categories and counts can change."
+      "notes": "Live gallery reports 227 results at research time; categories and counts can change.",
+      "license_observation": "PROJECT_OUTPUT_OWNERSHIP_SUBJECT_TO_THIRD_PARTY_RIGHTS",
+      "license_evidence_url": "https://docs.lovable.dev/introduction/faq",
+      "license_review_scope": "Lovable states users own generated project code, subject to third-party rights; this is not a blanket license for every template or dependency."
     },
     {
       "resource_id": "DEVRES-APP-002",
@@ -291,7 +294,10 @@
       "rights_status": "NOT_REVIEWED",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "SOURCE",
-      "notes": "TypeScript toolkit for model APIs, structured outputs, tools, streaming, multimodal and MCP integrations; verify package-level licenses."
+      "notes": "TypeScript toolkit for model APIs, structured outputs, tools, streaming, multimodal and MCP integrations; verify package-level licenses.",
+      "license_observation": "Apache-2.0",
+      "license_evidence_url": "https://github.com/vercel/ai/blob/main/LICENSE",
+      "license_review_scope": "Repository root license observed; package-level dependencies and bundled examples still require review."
     },
     {
       "resource_id": "DEVRES-VER-008",
@@ -303,7 +309,10 @@
       "rights_status": "NOT_REVIEWED",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "SOURCE",
-      "notes": "Examples include AI workflow patterns, RAG agent, FFmpeg processing, adapters and framework integrations."
+      "notes": "Examples include AI workflow patterns, RAG agent, FFmpeg processing, adapters and framework integrations.",
+      "license_observation": "MIT",
+      "license_evidence_url": "https://github.com/vercel/workflow-examples/blob/main/LICENSE",
+      "license_review_scope": "Repository root license observed; sample-specific assets and dependencies still require review."
     },
     {
       "resource_id": "DEVRES-VER-009",
@@ -315,7 +324,10 @@
       "rights_status": "NOT_REVIEWED",
       "evidence_state": "DISCOVERED",
       "canonical_owner": "SOURCE",
-      "notes": "SaaS baseline with auth, Postgres, billing integration, dashboard and role patterns; inspect payment-provider assumptions."
+      "notes": "SaaS baseline with auth, Postgres, billing integration, dashboard and role patterns; inspect payment-provider assumptions.",
+      "license_observation": "MIT",
+      "license_evidence_url": "https://github.com/nextjs/saas-starter",
+      "license_review_scope": "GitHub repository listing reports MIT; verify exact LICENSE file at pinned commit before acquisition."
     },
     {
       "resource_id": "DEVRES-SUP-006",
