@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.8  
+**Version:** 0.2.9  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -189,8 +189,8 @@ These are analyst triage decisions based on the public template descriptions, no
 - Official gallery: https://vercel.com/templates
 - Inventory file: `data/vercel-template-gallery-inventory.json`
 - Snapshot: 2026-12-26; pages 1–28 enumerated, 12 template detail routes per page, 336 unique routes.
-- Page 28 exposes a forward link to page 29. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
-- Detail pages fetched: 0; source archives acquired: 0; license reviews completed: 0.
+- Pages 29–35 were content-fetched; these page observations are stored separately and are **not counted** as template routes because their route extraction was not completed. The route inventory remains 336 unique routes through page 28; the next route-enumeration target is page 29. Therefore this inventory is **PARTIAL**, not a full gallery crawl.
+- Detail pages fetched and reviewed: 1 (Payload Website Starter); fully completed license reviews: 0; source archives acquired: 0. Its package declares MIT and GitHub repository metadata reports MIT, but the root LICENSE file was not independently retrieved.
 - Validation: `tests/test_vercel_template_inventory.py`; executed by Software Intelligence Atlas CI.
 - High-value patterns visible in the sampled pages include Next.js SaaS starters, multi-tenant platform starters, AI SDK chatbots, MCP server examples, documentation sites, commerce starters, admin dashboards and voice assistants.
 
@@ -222,6 +222,20 @@ Both root LICENSE files were read at the exact pinned commits. The RAKE manifest
 Execution uses `.github/workflows/rake-development-platform-acquisition.yml`. It defaults to plan-only; a manual `confirm_acquisition=true` input is required to transfer bytes. The workflow runs RAKE tests, downloads into an isolated runner cache, verifies SHA-256, does not extract or execute source, and preserves a 14-day Actions artifact. The artifact is temporary staging, not durable archival.
 
 The PR validation workflow now runs the RAKE manifest plan and the existing RAKE unit-test suite when `SOURCE/RAKE/**` changes.
+
+
+### Payload Website Starter — first Vercel detail review
+
+- Template: https://vercel.com/templates/template/payload-website-starter
+- Pinned source: https://github.com/payloadcms/payload/tree/c3bb921197a77055b2870b1f63206c935adb3893/templates/with-vercel-website
+- Revision: `c3bb921197a77055b2870b1f63206c935adb3893` (2026-12-19).
+- Declared package license: MIT; GitHub repository metadata: MIT. Root LICENSE file was not independently retrieved.
+- Stack observed in pinned package manifest: Next.js 16.5.0, React 19.3.1, Payload 4.0.0-beta.15, TypeScript 6.0.3, Tailwind CSS 4.1, pnpm 11.28.6.
+- Runtime constraint: Node.js `^24.22.3 || >=26.13.1`.
+- Functional coverage: CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects, scheduled publishing and test scripts (Vitest + Playwright).
+- External service dependencies: Neon/Postgres and Vercel Blob. Required secrets include `CRON_SECRET`, `PAYLOAD_SECRET` and `PREVIEW_SECRET`.
+- Engineering assessment: high-value reference for CMS-driven websites and content platforms; prerelease Payload dependency, high Node requirement and hosted service coupling are adoption risks.
+- Evidence state: repository path verified; source not archived; dependency review partial; build/test NOT RUN; redistribution NOT APPROVED.
 
 ## 9. Initial license evidence observations
 
@@ -268,7 +282,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory and detail reviews: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
