@@ -71,7 +71,7 @@ OpenEmbedded-Core لایهٔ اصلی metadata و recipeها است؛ به‌ت�
 | تطبیق 5,040 فایل و 22 symlink با Git tree | PASS |
 | اصلاح دفتر ثبت و allowlist به 50 شناسهٔ منطبق | PASS |
 | ممیزی محتوایی بایت‌به‌بایت تمام 50 مخزن | NOT RUN |
-| ممیزی محتوایی تمام Artifactهای Actions | BLOCKED — GitHub API installation rate limit |
+| ممیزی محتوایی تمام Artifactهای Actions | IN PROGRESS — run 51994472267، اجرای ترتیبی ۱۰ بخش برای رعایت سقف GITHUB_TOKEN |
 | انتشار دو ZIP مجموعهٔ ۵۰ مخزن | NOT RUN |
 | انتشار ده ZIP مجموعهٔ کامل Artifactها | NOT RUN |
 
