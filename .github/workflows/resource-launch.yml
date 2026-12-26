@@ -5,11 +5,11 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+
 on:
   push:
     paths:
-      - ".github/workflows/resource-launch.yml"
       - "resources/design/manifest.json"
       - "resources/office/manifest.json"
       - "tools/design_resources.py"
@@ -22,6 +22,7 @@ on:
         description: Maximum size per design source archive (MB)
         required: true
         default: "100"
+
 jobs:
   launch:
     runs-on: ubuntu-latest
@@ -48,31 +49,5 @@ jobs:
             build/resource-launch/office/download-report.json
             build/resource-launch/design/download-report.json
             build/resource-launch/design/SHA256SUMS.txt
-          retention-days: 14
-          if-no-files-found: warn
-      - name: Publish durable GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.run_id }}
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          mkdir -p staging/office staging/design
-          cp build/resource-launch/ekta-resource-launch.zip staging/
-          cp build/resource-launch/launch-report.json staging/
-          cp build/resource-launch/office/download-report.json staging/office/
-          cp build/resource-launch/design/download-report.json staging/design/
-          cp build/resource-launch/design/SHA256SUMS.txt staging/design/
-          PACKAGE="ekta-resource-launch-$RUN_ID.zip"
-          TAG="resources-run-$RUN_ID"
-          zip -qr "$PACKAGE" staging
-          unzip -t "$PACKAGE"
-          SHA256="$(sha256sum "$PACKAGE" | awk '{print $1}')"
-          SIZE="$(stat -c '%s' "$PACKAGE")"
-          jq -n --arg repo "$GITHUB_REPOSITORY" --arg run "$RUN_ID" --arg commit "$SOURCE_SHA" --arg package "$PACKAGE" --arg sha "$SHA256" --argjson bytes "$SIZE" '{schema_version:"1.0.0",repository:$repo,source_workflow:"EKTA Office + Design Resource Launch",source_run_id:$run,source_commit:$commit,release_tag:("resources-run-"+$run),package:$package,package_bytes:$bytes,sha256:$sha,verification:{zip_test:"PASS",source_workflow_conclusion:"success",source_artifact_name:"ekta-resource-launch"}}' > resource-release-manifest.json
-          echo "$SHA256  $PACKAGE" > SHA256SUMS.txt
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; refusing to overwrite immutable assets."
-            exit 0
-          fi
-          gh release create "$TAG" "$PACKAGE" resource-release-manifest.json SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$SOURCE_SHA" --title "EKTA Resource Bundle — Run $RUN_ID" --notes "Immutable resource snapshot from successful workflow run $RUN_ID. Verify with SHA256SUMS.txt. Source archives are not executed." --latest=false
+          retention-days: 90
+          if-no-files-found: error
