@@ -42,6 +42,20 @@ class LovableTemplateInventoryTests(unittest.TestCase):
             self.assertEqual(item["source_code_state"], "NOT_VERIFIED")
             self.assertEqual(item["license_state"], "NOT_REVIEWED")
 
+    def test_detail_audits_reference_templates_and_keep_unverified_states(self):
+        audits = self.inventory["detail_audits"]
+        template_ids = {item["template_id"] for item in self.inventory["templates"]}
+        self.assertEqual(len(audits), 10)
+        audited_ids = [item["template_id"] for item in audits]
+        self.assertEqual(len(audited_ids), len(set(audited_ids)))
+        for audit in audits:
+            self.assertIn(audit["template_id"], template_ids)
+            self.assertEqual(audit["review_state"], "DESCRIPTION_REVIEWED")
+            self.assertEqual(audit["source_code_state"], "NOT_VERIFIED")
+            self.assertEqual(audit["license_state"], "NOT_REVIEWED")
+            self.assertEqual(audit["runtime_test_state"], "NOT_RUN")
+            self.assertTrue(audit["detail_url"].startswith("https://lovable.dev/templates/"))
+
     def test_category_routes_are_unique_and_distinct_from_template_routes(self):
         categories = self.inventory["categories"]
         paths = [item["path"] for item in categories]
