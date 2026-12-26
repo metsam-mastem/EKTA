@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.2  
+**Version:** 0.2.3  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -112,7 +112,7 @@ The machine-readable seed is data/development-resource-catalog.json.
 | Google Flow Takeout | Media and generation provenance | User-authorized account export | DISCOVERED |
 | AppDeploy example projects | Build/deployment workflow references | Project-specific export verification | DISCOVERED |\n| Vercel AI SDK | Model/provider integration, tools, structured output and streaming | Git clone + package/license review | DISCOVERED |\n| Vercel Workflow Examples | Durable workflows, RAG and media processing | Git clone + isolated tests | DISCOVERED |\n| Supabase Next.js Todo List | CRUD, Realtime and RLS baseline | Scoped Git checkout | DISCOVERED |
 
-At research time, the Lovable public gallery displayed 227 template results and exposed subcategories including Portfolio, SaaS, Blog, Internal Tools, Dashboards, Ecommerce, Education and Services. This is a time-bound page observation, not a complete export or proof that all templates were enumerated. The Google AI Studio templates gallery was also confirmed as a public remix/source-export route.\n\nThis shortlist is not the complete inventory of any platform gallery. Pagination, filters, account entitlements and regional availability must be recorded during subsequent exhaustive crawling.
+On 2026-12-26, the official Lovable sitemap was enumerated end-to-end: 250 unique routes, comprising 227 template detail routes and 23 category routes. The machine-readable result is `data/lovable-template-inventory.json`; its tests assert route uniqueness, route metadata and all coverage counts. The public gallery separately displayed 227 results (146 website templates and 81 app templates). These are sitemap and gallery observations, not proof that each detail page's source code, license, preview or dependencies have been inspected. The Google AI Studio templates gallery was also confirmed as a public remix/source-export route.\n\nThe Lovable route inventory is complete for the sitemap snapshot captured on 2026-12-26; other platform galleries remain non-exhaustive. Pagination, filters, account entitlements and regional availability must be recorded during subsequent crawls.
 
 ## 5. UI/UX and visual engineering resources
 
@@ -157,7 +157,7 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 - Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
 - Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
 
-## 8.1 Controlled acquisition batch 01
+## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Coverage boundary: detail-page content, preview behavior, remixability, source-code availability, licenses and dependency trees are not yet individually audited.\n\n## 8.2 Controlled acquisition batch 01
 
 The first bounded source batch is defined in `SOURCE/RAKE/development-platform-starters.json` and contains two immutable GitHub archive references:
 
@@ -217,7 +217,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
