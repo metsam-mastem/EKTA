@@ -159,26 +159,28 @@ Admission uses the existing Design Resource Atlas quality gate. A link or archiv
 
 ## 8.1 Lovable template inventory\n\n- Official sitemap: https://lovable.dev/sitemap/templates\n- Inventory file: `data/lovable-template-inventory.json`\n- Snapshot: 2026-12-26; 250 unique routes = 227 template detail routes + 23 category routes.\n- Gallery classification: 146 websites and 81 apps.\n- Route inventory tests: `tests/test_lovable_template_inventory.py`; executed by Software Intelligence Atlas CI.\n- Twenty representative template detail pages (10 apps and 10 websites) were reviewed at description level and captured in `detail_audits`: invoicing, lead management, QR generation, supply-chain simulation, product documentation, scheduling, URL shortening, OKR tracking, product analytics, browser video editing, plumbing/HVAC services, architecture portfolio, bakery ordering, construction cost estimation, asset tracking, pay-cycle budgeting, brand-kit extraction, content calendar, sales commission calculation and customer health analytics.\n- Coverage boundary: only these twenty detail descriptions were reviewed; preview interaction, remixability, source-code availability, licenses, dependency trees and runtime behavior remain unverified for all 227 templates.\n\n### Commercial and implementation triage — reviewed sample
 
-| Candidate | MVP value | Main technical gap | Priority |
+| Candidate | MVP value | Main technical gap | Priority / product path |
 |---|---|---|---|
 | QRCraft | Dynamic QR, campaign tracking, branded exports and local-business subscriptions | Dynamic redirect service, scan analytics, tenancy and abuse controls | HIGH |
 | Lead Manager | Low-cost CRM for agencies and service providers | Multi-tenant permissions, messaging integrations and activity audit | HIGH |
 | Invofy | Invoicing for freelancers and small service firms | Persian localization, tax rules, numbering, payment and accounting integration | HIGH |
+| Aquafix | Local service website, quote calculator and lead dashboard | Quote rules, lead follow-up, messaging integration and localization | HIGH — HVAC/plumbing/repair website package |
+| Bakery Order Page | Menu, pickup scheduling, catering and order management | Local payment, pickup/delivery rules, notifications and Persian calendar | HIGH — small food-business package |
+| Buildright Estimator | Interactive quote qualification | Recalibrate material/labor model by city and market; prevent estimates being mistaken for binding quotes | HIGH — construction lead-generation add-on |
+| Architecture Studio Portfolio | Visual portfolio and project pages | Content migration, image optimization and contact conversion | HIGH — fixed-price studio website |
+| Brand Kit Extractor | Brand asset ingestion and exportable design tokens | Extraction accuracy, font/logo rights and asset security | MEDIUM-HIGH — agency/developer tool |
+| Content Calendar | Idea Kanban and publishing calendar | Channel publishing integrations, approval flow and asset storage | MEDIUM-HIGH — niche content operations |
+| Customer Health Dashboard | Explainable health scoring and ARR-at-risk | CRM/product-event ingestion, tenancy and score calibration | MEDIUM-HIGH — B2B customer-success analytics |
+| Commission Calculator | Tiered commissions and payout reporting | Auditable rules, permissions, approval and payroll reconciliation | MEDIUM — internal sales operations |
 | Meeting Booker | Appointment booking for local services | Calendar synchronization, reminders, deposits and localized calendars | MEDIUM-HIGH |
 | Product Analytics | Hosted analytics dashboard | Event ingestion, identity resolution, retention and privacy controls | MEDIUM |
-| Clipcraft Browser Video Editor | Niche video editing SaaS | Browser memory/codec performance, upload and export infrastructure; high operating cost risk | LOW until benchmarked |
-| Supply Chain Simulator | Paid demo, workshop and training product | Current template uses deterministic demo data and has no backend; not a production TMS | DEMO / EDUCATION |
-
-| Aquafix | Local service website + quote calculator + lead dashboard | HIGH | Productized website package for HVAC, plumbing and repair contractors |
-| Bakery Order Page | Menu, pickup scheduling, catering and order management | HIGH | Subscription/maintenance package for small food businesses |
-| Buildright Estimator | Interactive quote qualification | HIGH | Lead-generation add-on for renovation and construction firms |
-| Brand Kit Extractor | Brand asset ingestion and exportable design tokens | MEDIUM-HIGH | Agency/developer tool; validate extraction accuracy and font/logo rights |
-| Content Calendar | Idea Kanban + publishing calendar | MEDIUM-HIGH | Niche content operations service after channel integration validation |
-| Commission Calculator | Tiered commissions and payout reporting | MEDIUM | Internal sales operations tool; payroll-grade audit required |
-| Customer Health Dashboard | Explainable health scoring and ARR-at-risk | MEDIUM-HIGH | B2B SaaS customer-success analytics after data integration and calibration |
-| Budget Expense Tracker | Pay-cycle budgeting | MEDIUM | Lightweight local-first finance app; localization and privacy review required |
-| Asset Tracker | Personal assets/liabilities and net worth | MEDIUM | Local-first inventory app; sensitive financial data controls required |
-| Architecture Studio Portfolio | Visual portfolio and project pages | HIGH | Fast fixed-price website delivery for design studios |
+| Budget Expense Tracker | Pay-cycle budgeting | Calendar localization, recurrence edge cases and privacy | MEDIUM — local-first finance app |
+| Asset Tracker | Personal assets/liabilities and net worth | Sensitive financial data controls and secure import/export | MEDIUM — local-first inventory app |
+| URL Shortener | Branded short links and click analytics | Abuse prevention, custom domains and reliable event tracking | MEDIUM |
+| OKR Tracker | Team goals and progress tracking | Collaboration, permissions, notifications and integrations | MEDIUM |
+| Product Knowledge Hub | Product documentation portal | Versioned docs ingestion, multi-tenant access and analytics | MEDIUM |
+| Supply Chain Simulator | Paid demo, workshop and training product | Deterministic demo data and no backend; not a production TMS | DEMO / EDUCATION |
+| Clipcraft Browser Video Editor | Browser-based video editing SaaS | Browser memory/codec performance, upload and export infrastructure; high operating cost risk | LOW until benchmarked |
 
 These are analyst triage decisions based on the public template descriptions, not measured performance or validated customer demand. For a low-cost commercial MVP, prioritize QRCraft, Lead Manager, Invofy, Aquafix or Bakery Order Page over the browser video editor. Confirm willingness to pay before implementation.
 
