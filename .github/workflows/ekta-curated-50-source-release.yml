@@ -1,0 +1,115 @@
+name: EKTA Curated 50 Source Repositories Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirm packaging the 50 audited source repositories into two downloadable ZIP volumes
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: ekta-curated-50-source-release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Download initial curated source batches
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*
+          run-id: 50033242623
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: preservation/initial
+      - name: Download remaining curated source batches
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*
+          run-id: 50035128982
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: preservation/remainder
+      - name: Download corrected Ardour source snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-ardour-source-50034882788
+          run-id: 50034882788
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: preservation/special
+      - name: Download OpenEmbedded-Core replacement source snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-openembedded-core-source-replacement
+          run-id: 51993361291
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: preservation/replacement
+      - name: Verify preservation exclusion and hash validation
+        run: python -m unittest discover -s tests -p 'test_preserve_source_artifacts.py' -v
+      - name: Verify all 50 repositories
+        run: |
+          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --exclude-id yocto-poky --output preservation-manifest.json
+          python - <<'PY'
+          import json
+          d=json.load(open("preservation-manifest.json"))
+          assert d["verified"] and d["resource_count"] == 50, d
+          print("PASS: verified all 50 curated source archives")
+          PY
+      - name: Byte-level audit of all 50 repository archives
+        run: |
+          python -m unittest discover -s tests -p 'test_ekta_source_content_audit.py' -v
+          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json --output source-content-audit.json
+          python -c "import json; d=json.load(open('source-content-audit.json')); assert d['verified'], d['unsafe_or_invalid_members']"
+      - name: Test curated source packager
+        run: python -m unittest discover -s tests -p 'test_ekta_curated_source_archive.py' -v
+      - name: Build two ZIP volumes
+        run: |
+          python scripts/ekta_curated_source_archive.py \
+            --root preservation \
+            --manifest preservation-manifest.json \
+            --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json \
+            --allowlist SOURCE/compute-atlas/curated-repository-set.json \
+            --output release-assets
+      - name: Embed content audit and refresh checksums
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          report=Path("source-content-audit.json")
+          for archive in sorted(Path("release-assets").glob("*.zip")):
+              with zipfile.ZipFile(archive,"a",compression=zipfile.ZIP_STORED) as z:
+                  z.write(report,"source-content-audit.json")
+          PY
+          (cd release-assets && sha256sum *.zip > SHA256SUMS.txt)
+      - name: Create draft source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ekta-curated-50-sources-${GITHUB_RUN_ID}"
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
+            --title "EKTA Curated 50 Source Repositories — ${GITHUB_RUN_ID}" \
+            --notes "Two-volume ZIP archive of the 50 audited source snapshots. Includes source commit, license, per-repository SHA-256, acquisition manifest, and curated allowlist. Verify SHA256SUMS.txt."
+          gh release upload "$TAG" release-assets/*.zip release-assets/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" > release.json
+          COUNT="$(jq '[.assets[].name | select(test("^ekta-curated-50-sources-part-[12]-of-2\\.zip$"))] | length' release.json)"
+          test "$COUNT" -eq 2
+          gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-curated-50-source-release-evidence-${{ github.run_id }}
+          path: |
+            preservation-manifest.json
+            source-content-audit.json
+            release-assets/SHA256SUMS.txt
+          if-no-files-found: warn
+          retention-days: 30

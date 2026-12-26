@@ -1,0 +1,51 @@
+name: EKTA OpenEmbedded-Core Source Replacement
+on:
+  push:
+    branches: ["feat/ekta-artifact-archive-release"]
+    paths:
+      - "scripts/ekta_yocto_source_replacement.py"
+      - "tests/test_ekta_yocto_source_replacement.py"
+      - ".github/workflows/ekta-yocto-source-replacement.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ekta-yocto-source-replacement
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Test replacement archive validator
+        run: python -m unittest discover -s tests -p 'test_ekta_yocto_source_replacement.py' -v
+      - name: Download exact OpenEmbedded-Core commit
+        run: |
+          set -euo pipefail
+          mkdir -p replacement/SOURCE_ACQUISITION/repositories
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/openembedded/openembedded-core/tarball/176ee54aaf44248135a8e87238b8553f54318f36" \
+            --output replacement/SOURCE_ACQUISITION/repositories/openembedded-core-176ee54aaf44.tar.gz
+      - name: Validate full tree inventory and generate acquisition manifest
+        run: |
+          python scripts/ekta_yocto_source_replacement.py \
+            --archive replacement/SOURCE_ACQUISITION/repositories/openembedded-core-176ee54aaf44.tar.gz \
+            --output replacement/SOURCE_ACQUISITION/manifest.json
+          cat > replacement/SOURCE_ACQUISITION/LICENSE-REVIEW.md <<'EOF'
+          # License review status
+          SPDX expression: NOASSERTION
+          The source archive includes upstream LICENSE files. Automated GitHub license detection did not provide a definitive SPDX identifier; manual license review remains required.
+          EOF
+          sha256sum replacement/SOURCE_ACQUISITION/repositories/openembedded-core-176ee54aaf44.tar.gz > replacement/SOURCE_ACQUISITION/SHA256SUMS.txt
+          cat replacement/SOURCE_ACQUISITION/manifest.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-openembedded-core-source-replacement
+          path: replacement/SOURCE_ACQUISITION/
+          if-no-files-found: error
+          retention-days: 30

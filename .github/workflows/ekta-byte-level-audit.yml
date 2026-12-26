@@ -1,0 +1,251 @@
+name: EKTA Byte-Level Audit — Artifact and Source Sets
+on:
+  push:
+    branches: ["feat/ekta-artifact-archive-release"]
+    paths:
+      - "scripts/ekta_artifact_archive.py"
+      - "scripts/ekta_artifact_audit_merge.py"
+      - "scripts/ekta_source_content_audit.py"
+      - "scripts/ekta_yocto_source_replacement.py"
+      - "SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json"
+      - "SOURCE/compute-atlas/curated-repository-set.json"
+      - "SOURCE/scripts/preserve_source_artifacts.py"
+      - "SOURCE/compute-atlas/repository-set.json"
+      - "tests/test_ekta_yocto_source_replacement.py"
+      - "tests/test_preserve_source_artifacts.py"
+      - ".github/workflows/ekta-byte-level-audit.yml"
+      - "tests/test_ekta_artifact_byte_audit.py"
+      - "tests/test_ekta_source_content_audit.py"
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirm read-only byte-level audit of both retained datasets
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: ekta-byte-level-audit
+  cancel-in-progress: true
+jobs:
+  prepare:
+    if: github.event_name == 'push' || inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Test artifact byte-audit logic
+        run: |
+          python -m unittest discover -s tests -p 'test_ekta_artifact_archive.py' -v
+          python -m unittest discover -s tests -p 'test_ekta_artifact_byte_audit.py' -v
+      - name: Wait for GitHub API rate-limit budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt 100 ]]; then
+              echo "GitHub API remaining budget: $remaining"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "GitHub API budget low ($remaining); waiting ${delay}s (attempt $attempt/30)"
+            sleep "$delay"
+          done
+          echo "GitHub API rate limit did not recover within the wait window" >&2
+          exit 1
+      - name: Inventory every retained Actions artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --jq '.artifacts[] | @json' > artifacts.jsonl
+          test "$(wc -l < artifacts.jsonl)" -gt 0
+      - name: Plan ten bounded audit partitions
+        id: plan
+        run: |
+          python scripts/ekta_artifact_archive.py plan --inventory artifacts.jsonl --output archive-plan.json
+          MATRIX="$(python -c 'import json; d=json.load(open("archive-plan.json")); print(json.dumps([{"part":p["part"]} for p in d["parts"]],separators=(",",":")))' )"
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("archive-plan.json"))
+          print("## Artifact inventory and exact-duplicate reduction")
+          for k in ("artifact_count","unique_artifact_count","duplicate_artifact_count","reported_bytes","unique_reported_bytes","duplicate_reported_bytes"):
+              print(f"- {k}: {d[k]}")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-byte-audit-plan
+          path: |
+            archive-plan.json
+            artifacts.jsonl
+          retention-days: 3
+  audit-artifacts:
+    needs: [prepare, audit-curated-sources]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-byte-audit-plan
+      - name: Wait for API budget for this partition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected="$(python -c 'import json,sys; d=json.load(open("archive-plan.json")); p=next(x for x in d["parts"] if x["part"]==int(sys.argv[1])); print(len(p["artifacts"]))' "${{ matrix.part }}")"
+          threshold=$((expected + 40))
+          for attempt in $(seq 1 60); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt "$threshold" ]]; then
+              echo "API budget $remaining covers $expected artifact downloads"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "API budget $remaining below $threshold; waiting ${delay}s (attempt $attempt/60)"
+            sleep "$delay"
+          done
+          echo "Insufficient API budget for partition ${{ matrix.part }}" >&2
+          exit 1
+      - name: Download, hash and inspect every ZIP member in this partition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/ekta_artifact_archive.py audit --plan archive-plan.json --part ${{ matrix.part }} --output "audit-part-${{ matrix.part }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-byte-audit-part-${{ matrix.part }}
+          path: audit-part-${{ matrix.part }}.json
+          retention-days: 3
+  merge-artifact-audit:
+    needs: [prepare, audit-artifacts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-byte-audit-plan
+          path: audit-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-byte-audit-part-*
+          path: audit-parts
+      - name: Merge global file-content hashes
+        run: |
+          mapfile -t PARTS < <(find audit-parts -name 'audit-part-*.json' -type f | sort)
+          test "${#PARTS[@]}" -eq 10
+          python scripts/ekta_artifact_audit_merge.py --plan audit-input/archive-plan.json --parts "${PARTS[@]}" --output artifact-content-audit.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("artifact-content-audit.json"))
+          print("## Artifact content audit")
+          for k in ("verified","inventory_artifact_count","unique_artifact_count","exact_duplicate_artifact_count","original_reported_bytes","retained_reported_bytes","exact_duplicate_artifact_bytes_omitted","audited_artifact_count","file_count","duplicate_file_content_groups","duplicate_file_occurrences_excess","duplicate_file_bytes_excess_estimate","zero_byte_file_count"):
+              print(f"- {k}: {d[k]}")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-artifact-content-audit-report
+          path: artifact-content-audit.json
+          retention-days: 30
+  audit-curated-sources:
+    if: github.event_name == 'push' || inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Wait for GitHub artifact-download budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            remaining="$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)"
+            reset="$(gh api rate_limit --jq '.resources.core.reset' 2>/dev/null || echo 0)"
+            if [[ "$remaining" -gt 100 ]]; then
+              echo "GitHub API remaining budget: $remaining"
+              exit 0
+            fi
+            now="$(date +%s)"
+            delay=$((reset-now+15))
+            if [[ "$delay" -lt 60 || "$delay" -gt 3600 ]]; then delay=120; fi
+            echo "GitHub API budget low ($remaining); waiting ${delay}s (attempt $attempt/20)"
+            sleep "$delay"
+          done
+          echo "GitHub API rate limit did not recover within the wait window" >&2
+          exit 1
+      - name: Download initial source batches
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*
+          path: preservation/initial
+          run-id: 50033242623
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download remaining source batches
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ekta-source-batch-*
+          path: preservation/remainder
+          run-id: 50035128982
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download corrected Ardour snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-ardour-source-50034882788
+          path: preservation/special
+          run-id: 50034882788
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download OpenEmbedded-Core replacement source snapshot
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-openembedded-core-source-replacement
+          path: preservation/replacement
+          run-id: 51993361291
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test preservation exclusion and hash validation
+        run: python -m unittest discover -s tests -p 'test_preserve_source_artifacts.py' -v
+      - name: Verify repository archives against acquisition manifests
+        run: |
+          python SOURCE/scripts/preserve_source_artifacts.py --root preservation --exclude-id yocto-poky --output preservation-manifest.json
+          python -c "import json; d=json.load(open('preservation-manifest.json')); assert d['verified'] and d['resource_count']==50, d"
+      - name: Hash and inspect every source file in all 50 repositories
+        run: |
+          python -m unittest discover -s tests -p 'test_ekta_source_content_audit.py' -v
+          python scripts/ekta_source_content_audit.py --root preservation --manifest preservation-manifest.json --ledger SOURCE/compute-atlas/acquisition-ledger-2026-12-17.json --output source-content-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-curated-source-content-audit-report
+          path: |
+            preservation-manifest.json
+            source-content-audit.json
+          retention-days: 30

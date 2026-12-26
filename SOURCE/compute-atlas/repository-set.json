@@ -283,43 +283,6 @@
   },
   "repositories": [
     {
-      "id": "opencolorio",
-      "repo": "AcademySoftwareFoundation/OpenColorIO",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "openexr",
-      "repo": "AcademySoftwareFoundation/openexr",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "openimageio",
-      "repo": "AcademySoftwareFoundation/OpenImageIO",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "opentimelineio",
-      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
-      "profiles": [
-        "core",
-        "creative"
-      ],
-      "tier": "P0",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "aider",
       "repo": "Aider-AI/aider",
       "profiles": [
@@ -338,19 +301,10 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "meshroom",
-      "repo": "alicevision/Meshroom",
+      "id": "ardour",
+      "repo": "Ardour/ardour",
       "profiles": [
-        "engineering"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "openhands",
-      "repo": "All-Hands-AI/OpenHands",
-      "profiles": [
-        "ai"
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -365,15 +319,6 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "ardour",
-      "repo": "Ardour/ardour",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "audacity",
       "repo": "audacity/audacity",
       "profiles": [
@@ -383,8 +328,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "stable-diffusion-webui",
-      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "id": "autogen",
+      "repo": "microsoft/autogen",
       "profiles": [
         "ai"
       ],
@@ -392,10 +337,10 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "litellm",
-      "repo": "BerriAI/litellm",
+      "id": "bitbake",
+      "repo": "openembedded/bitbake",
       "profiles": [
-        "ai"
+        "hardware"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -408,6 +353,16 @@
         "creative"
       ],
       "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "box2d",
+      "repo": "erincatto/box2d",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
       "review": "DISCOVERED"
     },
     {
@@ -439,6 +394,25 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "carla",
+      "repo": "falkTX/Carla",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "chrono",
+      "repo": "projectchrono/chrono",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "comfyui",
       "repo": "Comfy-Org/ComfyUI",
       "profiles": [
@@ -458,9 +432,10 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "haystack",
-      "repo": "deepset-ai/haystack",
+      "id": "diffusers",
+      "repo": "huggingface/diffusers",
       "profiles": [
+        "creative",
         "ai"
       ],
       "tier": "P1",
@@ -476,18 +451,44 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "box2d",
-      "repo": "erincatto/box2d",
+      "id": "dvc",
+      "repo": "iterative/dvc",
       "profiles": [
-        "engineering",
-        "simulation"
+        "ai"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
     },
     {
-      "id": "carla",
-      "repo": "falkTX/Carla",
+      "id": "embree",
+      "repo": "RenderKit/embree",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "executorch",
+      "repo": "pytorch/executorch",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "faster-whisper",
+      "repo": "SYSTRAN/faster-whisper",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "faust",
+      "repo": "grame-cncm/faust",
       "profiles": [
         "creative"
       ],
@@ -535,30 +536,20 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "llama.cpp",
-      "repo": "ggml-org/llama.cpp",
+      "id": "gimp",
+      "repo": "GNOME/gimp",
       "profiles": [
-        "core",
-        "ai"
-      ],
-      "tier": "P0",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "whisper.cpp",
-      "repo": "ggml-org/whisper.cpp",
-      "profiles": [
-        "creative",
-        "ai"
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
     },
     {
-      "id": "gimp",
-      "repo": "GNOME/gimp",
+      "id": "gmsh",
+      "repo": "live-clones/gmsh",
       "profiles": [
-        "creative"
+        "engineering",
+        "simulation"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -574,25 +565,6 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "mujoco",
-      "repo": "google-deepmind/mujoco",
-      "profiles": [
-        "engineering",
-        "simulation"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "faust",
-      "repo": "grame-cncm/faust",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "gstreamer",
       "repo": "GStreamer/gstreamer",
       "profiles": [
@@ -603,8 +575,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "kokoro",
-      "repo": "hexgrad/kokoro",
+      "id": "haystack",
+      "repo": "deepset-ai/haystack",
       "profiles": [
         "ai"
       ],
@@ -622,36 +594,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "open-sora",
-      "repo": "hpcaitech/Open-Sora",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "diffusers",
-      "repo": "huggingface/diffusers",
-      "profiles": [
-        "creative",
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "huggingface-hub",
       "repo": "huggingface/huggingface_hub",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "transformers",
-      "repo": "huggingface/transformers",
       "profiles": [
         "ai"
       ],
@@ -668,8 +612,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "invokeai",
-      "repo": "invoke-ai/InvokeAI",
+      "id": "instant-ngp",
+      "repo": "NVlabs/instant-ngp",
       "profiles": [
         "ai"
       ],
@@ -677,18 +621,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "open3d",
-      "repo": "isl-org/Open3D",
-      "profiles": [
-        "engineering",
-        "simulation"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "dvc",
-      "repo": "iterative/dvc",
+      "id": "invokeai",
+      "repo": "invoke-ai/InvokeAI",
       "profiles": [
         "ai"
       ],
@@ -714,15 +648,6 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "krita",
-      "repo": "KDE/krita",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "kicad-source-mirror",
       "repo": "KiCad/kicad-source-mirror",
       "profiles": [
@@ -734,11 +659,19 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "paraview",
-      "repo": "Kitware/ParaView",
+      "id": "kokoro",
+      "repo": "hexgrad/kokoro",
       "profiles": [
-        "engineering",
-        "simulation"
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "krita",
+      "repo": "KDE/krita",
+      "profiles": [
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -790,6 +723,34 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "litellm",
+      "repo": "BerriAI/litellm",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "llama-index",
+      "repo": "run-llama/llama_index",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "ltx-video",
       "repo": "Lightricks/LTX-Video",
       "profiles": [
@@ -799,82 +760,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "gmsh",
-      "repo": "live-clones/gmsh",
-      "profiles": [
-        "engineering",
-        "simulation"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "luxcorerender",
       "repo": "LuxCoreRender/LuxCore",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "autogen",
-      "repo": "microsoft/autogen",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "onnxruntime",
-      "repo": "microsoft/onnxruntime",
-      "profiles": [
-        "core",
-        "ai"
-      ],
-      "tier": "P0",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "semantic-kernel",
-      "repo": "microsoft/semantic-kernel",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "milvus",
-      "repo": "milvus-io/milvus",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "mlt",
-      "repo": "mltframework/mlt",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "shotcut",
-      "repo": "mltframework/shotcut",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "pbrt-v4",
-      "repo": "mmp/pbrt-v4",
       "profiles": [
         "creative"
       ],
@@ -900,6 +787,52 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "meshroom",
+      "repo": "alicevision/Meshroom",
+      "profiles": [
+        "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "meta-yocto",
+      "repo": "yoctoproject/meta-yocto",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "milvus",
+      "repo": "milvus-io/milvus",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mlt",
+      "repo": "mltframework/mlt",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "mujoco",
+      "repo": "google-deepmind/mujoco",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "n8n",
       "repo": "n8n-io/n8n",
       "profiles": [
@@ -913,6 +846,16 @@
       "repo": "NatronGitHub/Natron",
       "profiles": [
         "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "nextpnr",
+      "repo": "YosysHQ/nextpnr",
+      "profiles": [
+        "engineering",
+        "hardware"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -937,15 +880,6 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "instant-ngp",
-      "repo": "NVlabs/instant-ngp",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "olive",
       "repo": "olive-editor/olive",
       "profiles": [
@@ -964,6 +898,35 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "onnxruntime",
+      "repo": "microsoft/onnxruntime",
+      "profiles": [
+        "core",
+        "ai"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "open-sora",
+      "repo": "hpcaitech/Open-Sora",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "open3d",
+      "repo": "isl-org/Open3D",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "opencascade",
       "repo": "Open-Cascade-SAS/OCCT",
       "profiles": [
@@ -973,10 +936,10 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "whisper",
-      "repo": "openai/whisper",
+      "id": "opencolorio",
+      "repo": "AcademySoftwareFoundation/OpenColorIO",
       "profiles": [
-        "ai"
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -991,11 +954,47 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "openembedded-core",
+      "repo": "openembedded/openembedded-core",
+      "profiles": [
+        "hardware"
+      ],
+      "tier": "P0",
+      "review": "AUDITED_KEEP"
+    },
+    {
+      "id": "openexr",
+      "repo": "AcademySoftwareFoundation/openexr",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "openfoam",
       "repo": "OpenFOAM/OpenFOAM-dev",
       "profiles": [
         "engineering",
         "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openhands",
+      "repo": "All-Hands-AI/OpenHands",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openimageio",
+      "repo": "AcademySoftwareFoundation/OpenImageIO",
+      "profiles": [
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -1011,6 +1010,26 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "openroad",
+      "repo": "The-OpenROAD-Project/OpenROAD",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openroad-flow",
+      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+      "profiles": [
+        "engineering",
+        "hardware"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "openscad",
       "repo": "openscad/openscad",
       "profiles": [
@@ -1020,12 +1039,31 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "opentimelineio",
+      "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+      "profiles": [
+        "core",
+        "creative"
+      ],
+      "tier": "P0",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "opentoonz",
       "repo": "opentoonz/opentoonz",
       "profiles": [
         "creative"
       ],
       "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "openusd",
+      "repo": "PixarAnimationStudios/OpenUSD",
+      "profiles": [
+        "core"
+      ],
+      "tier": "P0",
       "review": "DISCOVERED"
     },
     {
@@ -1047,6 +1085,25 @@
       "review": "DISCOVERED"
     },
     {
+      "id": "paraview",
+      "repo": "Kitware/ParaView",
+      "profiles": [
+        "engineering",
+        "simulation"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "pbrt-v4",
+      "repo": "mmp/pbrt-v4",
+      "profiles": [
+        "creative"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
       "id": "petsc",
       "repo": "petsc/petsc",
       "profiles": [
@@ -1057,12 +1114,12 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "openusd",
-      "repo": "PixarAnimationStudios/OpenUSD",
+      "id": "piper",
+      "repo": "rhasspy/piper",
       "profiles": [
-        "core"
+        "ai"
       ],
-      "tier": "P0",
+      "tier": "P1",
       "review": "DISCOVERED"
     },
     {
@@ -1075,27 +1132,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "chrono",
-      "repo": "projectchrono/chrono",
-      "profiles": [
-        "engineering",
-        "simulation"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "pydantic-ai",
       "repo": "pydantic/pydantic-ai",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "executorch",
-      "repo": "pytorch/executorch",
       "profiles": [
         "ai"
       ],
@@ -1122,37 +1160,37 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "embree",
-      "repo": "RenderKit/embree",
-      "profiles": [
-        "creative"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "piper",
-      "repo": "rhasspy/piper",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "llama-index",
-      "repo": "run-llama/llama_index",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "scipy",
       "repo": "scipy/scipy",
       "profiles": [
         "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "semantic-kernel",
+      "repo": "microsoft/semantic-kernel",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "sentence-transformers",
+      "repo": "UKPLab/sentence-transformers",
+      "profiles": [
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "shotcut",
+      "repo": "mltframework/shotcut",
+      "profiles": [
+        "creative"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -1172,6 +1210,15 @@
       "repo": "solvespace/solvespace",
       "profiles": [
         "engineering"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "stable-diffusion-webui",
+      "repo": "AUTOMATIC1111/stable-diffusion-webui",
+      "profiles": [
+        "ai"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
@@ -1204,15 +1251,6 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "faster-whisper",
-      "repo": "SYSTRAN/faster-whisper",
-      "profiles": [
-        "ai"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
       "id": "tesseract",
       "repo": "tesseract-ocr/tesseract",
       "profiles": [
@@ -1222,28 +1260,8 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "openroad",
-      "repo": "The-OpenROAD-Project/OpenROAD",
-      "profiles": [
-        "engineering",
-        "hardware"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "openroad-flow",
-      "repo": "The-OpenROAD-Project/OpenROAD-flow-scripts",
-      "profiles": [
-        "engineering",
-        "hardware"
-      ],
-      "tier": "P1",
-      "review": "DISCOVERED"
-    },
-    {
-      "id": "sentence-transformers",
-      "repo": "UKPLab/sentence-transformers",
+      "id": "transformers",
+      "repo": "huggingface/transformers",
       "profiles": [
         "ai"
       ],
@@ -1288,19 +1306,28 @@
       "review": "DISCOVERED"
     },
     {
-      "id": "yocto-poky",
-      "repo": "yoctoproject/poky",
+      "id": "whisper",
+      "repo": "openai/whisper",
       "profiles": [
-        "hardware"
+        "ai"
       ],
       "tier": "P1",
       "review": "DISCOVERED"
     },
     {
-      "id": "nextpnr",
-      "repo": "YosysHQ/nextpnr",
+      "id": "whisper.cpp",
+      "repo": "ggml-org/whisper.cpp",
       "profiles": [
-        "engineering",
+        "creative",
+        "ai"
+      ],
+      "tier": "P1",
+      "review": "DISCOVERED"
+    },
+    {
+      "id": "yocto-poky",
+      "repo": "yoctoproject/poky",
+      "profiles": [
         "hardware"
       ],
       "tier": "P1",

@@ -1,0 +1,119 @@
+name: EKTA Actions Artifact Archive Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirm packaging all currently retained Actions artifacts into ten ZIP assets
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: ekta-actions-artifact-archive-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test archive planner
+        run: python -m unittest discover -s tests -p 'test_ekta_artifact_archive.py' -v
+      - name: Inventory all retained artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --jq '.artifacts[] | @json' > artifacts.jsonl
+          test "$(wc -l < artifacts.jsonl)" -gt 0
+      - name: Plan ten bounded parts
+        id: plan
+        run: |
+          python scripts/ekta_artifact_archive.py plan --inventory artifacts.jsonl --output archive-plan.json
+          MATRIX="$(python -c 'import json; d=json.load(open("archive-plan.json")); print(json.dumps([{"part":p["part"]} for p in d["parts"]],separators=(",",":")))' )"
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("archive-plan.json"))
+          print("## Artifact archive deduplication")
+          print(f"- Inventory artifacts: {d['artifact_count']}")
+          print(f"- Unique ZIPs retained: {d['unique_artifact_count']}")
+          print(f"- Exact duplicate ZIPs omitted: {d['duplicate_artifact_count']}")
+          print(f"- Original bytes: {d['reported_bytes']}")
+          print(f"- Duplicate bytes omitted: {d['duplicate_reported_bytes']}")
+          print(f"- Packaged bytes before outer ZIP overhead: {d['unique_reported_bytes']}")
+          PY
+      - name: Create draft archive release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="ekta-actions-archive-${GITHUB_RUN_ID}"
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
+            --title "EKTA Actions Archive — ${GITHUB_RUN_ID}" \
+            --notes "Ten-part lossless archive of retained GitHub Actions artifact ZIPs. Exact SHA-256 duplicate archives are represented once; all omitted artifact IDs are recorded in part 1's manifest. Downloaded ZIPs are hash-checked and CRC-tested. Verify SHA256SUMS.txt."
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ekta-archive-plan
+          path: |
+            archive-plan.json
+            artifacts.jsonl
+          retention-days: 1
+
+  package:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ekta-archive-plan
+      - name: Build lossless archive part
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/ekta_artifact_archive.py pack --plan archive-plan.json --part ${{ matrix.part }} --output "ekta-actions-archive-part-${{ matrix.part }}.zip"
+      - name: Upload archive part to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          gh release upload "$TAG" "ekta-actions-archive-part-${{ matrix.part }}.zip" --repo "$GITHUB_REPOSITORY"
+
+  publish:
+    needs: [prepare, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify ten assets and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$TAG" > release.json
+          COUNT="$(jq '[.assets[].name | select(test("^ekta-actions-archive-part-[0-9]+\\.zip$"))] | length' release.json)"
+          test "$COUNT" -eq 10
+          jq -r '.assets[] | select(.name | test("^ekta-actions-archive-part-[0-9]+\\.zip$")) | "\(.digest | sub("^sha256:";""))  \(.name)"' release.json > SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 10
+          gh release upload "$TAG" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+          jq -r '.assets[] | [.name,.size] | @tsv' release.json
+          gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
