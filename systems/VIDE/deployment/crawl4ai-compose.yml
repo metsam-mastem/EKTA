@@ -1,0 +1,24 @@
+# Optional local Crawl4AI service. Pin the image tag before production rollout.
+services:
+  crawl4ai:
+    image: unclecode/crawl4ai:0.9.6
+    container_name: vide-crawl4ai
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11235:11235"
+    env_file:
+      - crawl4ai.env
+    shm_size: "1gb"
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/redis:uid=999,gid=999,mode=0700
+      - /var/lib/crawl4ai/outputs:uid=999,gid=999,mode=0700
+      - /home/appuser/.crawl4ai:uid=999,gid=999,mode=0700
+      - /home/appuser/.cache/url_seeder:uid=999,gid=999,mode=0700

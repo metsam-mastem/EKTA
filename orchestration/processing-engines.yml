@@ -668,6 +668,49 @@
         "Capability declaration only; implementation status is evidence-scoped.",
         "No external execution is authorized by catalog registration."
       ]
+    },
+    {
+      "engine_id": "EKTA-ENG-WEB-CRAWL",
+      "name": "Policy-Gated Web Crawling and Extraction",
+      "version": "0.1.0",
+      "description": "Acquire permitted public web content through replaceable Crawl4AI, Crawlee and Firecrawl adapters with bounded scope and provenance.",
+      "domains": [
+        "web-acquisition",
+        "knowledge"
+      ],
+      "inputs": [
+        "source_reference",
+        "allowed_domains",
+        "crawl_policy",
+        "resource_budget"
+      ],
+      "outputs": [
+        "normalized_web_records",
+        "crawl_evidence"
+      ],
+      "execution_mode": "sandboxed",
+      "maturity": "PARTIAL",
+      "implementation": {
+        "status": "PARTIAL",
+        "modules": [
+          "systems/VIDE/runtime/crawler_fabric.py",
+          "systems/VIDE/runtime/crawlee_worker.py",
+          "systems/VIDE/CRAWLER_FABRIC.md"
+        ]
+      },
+      "risk_class": "MODERATE",
+      "dependencies": [
+        "EKTA-ENG-INGEST",
+        "EKTA-ENG-NORMALIZE"
+      ],
+      "permissions": [
+        "network.access"
+      ],
+      "notes": [
+        "Adapter source and contract tests are present; live services and EKTA execution broker integration are not verified.",
+        "Registration does not authorize network access or external crawling.",
+        "CIE remains the canonical web/document processing pipeline; this engine is a replaceable acquisition adapter."
+      ]
     }
   ]
 }

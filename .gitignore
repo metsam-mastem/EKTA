@@ -16,3 +16,7 @@ Thumbs.db
 
 # Local EKTA workspace staging and backups
 .ekta/
+
+# VIDE local runtime state and crawler secrets
+.vide/
+systems/VIDE/deployment/crawl4ai.env

@@ -1,0 +1,40 @@
+name: VIDE validation
+
+on:
+  pull_request:
+    paths:
+      - "systems/VIDE/**"
+      - ".github/workflows/vide-validation.yml"
+      - "orchestration/plugins.yml"
+      - "orchestration/processing-engines.yml"
+      - "pyproject.toml"
+  push:
+    branches: [main]
+    paths:
+      - "systems/VIDE/**"
+      - ".github/workflows/vide-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: |
+          python -m py_compile systems/VIDE/runtime/vide.py
+          python -m py_compile systems/VIDE/runtime/crawler_fabric.py
+          python -m py_compile systems/VIDE/runtime/crawlee_worker.py
+          python -m py_compile systems/VIDE/tests/test_vide.py
+          python -m py_compile systems/VIDE/tests/test_crawler_fabric.py
+      - name: Unit tests
+        run: python -m unittest discover -s systems/VIDE/tests -v
+      - name: CLI smoke test
+        run: |
+          python systems/VIDE/runtime/vide.py --db /tmp/vide-ci.sqlite init
+          python systems/VIDE/runtime/vide.py --db /tmp/vide-ci.sqlite add-url https://example.com
