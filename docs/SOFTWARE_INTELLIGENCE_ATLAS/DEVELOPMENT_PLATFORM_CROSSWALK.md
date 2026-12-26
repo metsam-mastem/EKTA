@@ -1,7 +1,7 @@
 # Development Platform Ecosystem Crosswalk
 
 **Record ID:** ESIA-DEVX-0001  
-**Version:** 0.2.9  
+**Version:** 0.3.0  
 **Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
 **Review date:** 2026-12-26  
 **Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
@@ -235,7 +235,8 @@ The PR validation workflow now runs the RAKE manifest plan and the existing RAKE
 - Functional coverage: CMS, admin panel, authentication, access control, layout builder, draft/live preview, SEO, search, redirects, scheduled publishing and test scripts (Vitest + Playwright).
 - External service dependencies: Neon/Postgres and Vercel Blob. Required secrets include `CRON_SECRET`, `PAYLOAD_SECRET` and `PREVIEW_SECRET`.
 - Engineering assessment: high-value reference for CMS-driven websites and content platforms; prerelease Payload dependency, high Node requirement and hosted service coupling are adoption risks.
-- Evidence state: repository path verified; source not archived; dependency review partial; build/test NOT RUN; redistribution NOT APPROVED.
+- Security review: the Users collection gates admin and CRUD operations on authentication; scheduled jobs accept authenticated requests or a Bearer token matching CRON_SECRET. The configuration falls back to an empty PAYLOAD_SECRET when missing, so deployment validation must enforce a non-empty strong secret and keep all service secrets server-side.
+- Evidence state: repository path and pinned revision verified; package/repository metadata reports MIT but root LICENSE file not independently retrieved; source not archived; dependency review partial; build/test NOT RUN; redistribution NOT APPROVED.
 
 ## 9. Initial license evidence observations
 
@@ -282,7 +283,7 @@ Asset lifecycle states are independent from quality-test states. An item may be 
 - Google Flow project management: https://support.google.com/labs/answer/16935308
 - Lovable templates and remix: https://docs.lovable.dev/introduction/faq
 - Lovable GitHub sync: https://docs.lovable.dev/integrations/github
-- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory and detail reviews: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304\n- AppDeploy workflow: https://appdeploy.ai/how-appdeploy-works\n- Lovable public template gallery: https://lovable.dev/templates\n- Lovable public template sitemap: https://lovable.dev/sitemap/templates\n- Lovable template inventory: data/lovable-template-inventory.json\n- Vercel gallery inventory, page observations and detail/security reviews: data/vercel-template-gallery-inventory.json\n- Supabase quickstart index: https://supabase.com/docs/guides/getting-started\n- Google AI Studio templates: https://aistudio.google.com/templates\n- Vercel AI SDK: https://github.com/vercel/ai\n- Vercel Workflow examples: https://github.com/vercel/workflow-examples
 - Vercel template gallery: https://vercel.com/templates
 - Supabase examples: https://github.com/supabase/supabase/tree/master/examples
 - Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build\n- Vercel AI SDK license: https://github.com/vercel/ai/blob/main/LICENSE\n- Vercel Workflow Examples license: https://github.com/vercel/workflow-examples/blob/2fa8bd4a4d3d8d5563162ca2c315e735cd688863/LICENSE\n- RAKE batch 01 manifest: SOURCE/RAKE/development-platform-starters.json\n- RAKE batch 01 workflow: .github/workflows/rake-development-platform-acquisition.yml\n- Next.js SaaS Starter repository: https://github.com/nextjs/saas-starter
