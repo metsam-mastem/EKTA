@@ -1,0 +1,195 @@
+# Development Platform Ecosystem Crosswalk
+
+**Record ID:** ESIA-DEVX-0001  
+**Version:** 0.1.0  
+**Status:** RESEARCH BASELINE — NOT AN EXHAUSTIVE CATALOG  
+**Review date:** 2026-12-26  
+**Canonical owner:** EKTA Software Intelligence Atlas (ESIA)  
+**Related authorities:** Design Resource Atlas, Application Atlas, SOURCE/RAKE, UAPGE, Universal Workbench, AI Platform Runtime
+
+## 1. Purpose and scope
+
+This crosswalk evaluates seven ecosystems as inputs to a reusable software-development workbench: Google AI Studio, Google One / Google AI plans, Google Flow, Lovable, AppDeploy, Vercel and Supabase.
+
+It is an integration index. It does not create a second software catalog, design-resource catalog, application catalog, source registry, deployment engine, backend runtime or permission system.
+
+## 2. Platform capability boundaries
+
+| Platform | Primary role | Reusable outputs | Important boundary |
+|---|---|---|---|
+| Google AI Studio | Gemini experimentation and app generation | App Gallery remixes, generated web app source, Android Kotlin/Compose projects, API patterns | Generated project code is distinct from Gemini API documentation and Google Cloud services. |
+| Google One / Google AI plans | Subscription, storage and entitlement layer | Plan/region/benefit metadata for capacity planning | Not a source-code or template repository. Benefits and limits vary by plan, account and country. |
+| Google Flow | Generative media workspace | Project downloads, media, prompts, settings, project/collection/scene metadata and edit history | Media assets are not software templates. Exports remain user-controlled. |
+| Lovable | AI-assisted web application builder | Remixed templates, generated source, GitHub two-way sync and eligible codebase downloads | Treat as a generation and handoff surface, not canonical source control. |
+| AppDeploy | ChatGPT-connected application build and deployment service | Project source snapshots, versions, deployment/QA metadata and supported project exports | Exportability must be verified per project; example screenshots are not source archives. |
+| Vercel | Frontend platform, build and deployment ecosystem | Starter templates, example repositories, AI SDK, workflow and sandbox projects | Templates may depend on paid or hosted services; inspect dependencies and licenses. |
+| Supabase | PostgreSQL-centric backend platform | Official examples, SDKs, Auth, Storage, Realtime, Edge Functions, migrations and local development patterns | Hosted and self-hosted deployments are different profiles; RLS and secrets require review. |
+
+## 3. Platform-specific discovery routes
+
+### 3.1 Google AI Studio
+
+- Product: https://aistudio.google.com/
+- Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Discovery: App Gallery → inspect project → Copy App / Remix; inspect generated files in Code view.
+- Intake: documented GitHub import for existing projects; retain repository identity and commit.
+- Targets: web application source, Android Kotlin/Jetpack Compose source, prompts and API integration examples.
+- A working preview is not proof of production readiness, security or complete testing.
+
+### 3.2 Google One / Google AI plans
+
+- Plan catalogue: https://one.google.com/about/google-ai-plans/
+- Role: record plan-specific access, storage and usage entitlements only when region and plan are known.
+- Not an acquisition source for software source code.
+- Do not hard-code plan limits into runtime policy; entitlements are time- and region-sensitive.
+
+### 3.3 Google Flow
+
+- Product: https://labs.google/flow/
+- Project and asset management: https://support.google.com/labs/answer/16935308
+- Data export: https://support.google.com/labs/answer/17571126
+- Export may include generated/uploaded media, prompts, generation settings, project/folder structure, character/scene metadata and edit-stack history.
+- Route media to existing media/artifact storage; route metadata to a derived index. Do not commit large media binaries to ordinary Git history.
+
+### 3.4 Lovable
+
+- Product and templates: https://lovable.dev/
+- Templates FAQ: https://docs.lovable.dev/introduction/faq
+- GitHub integration: https://docs.lovable.dev/integrations/github
+- Discover templates through the public gallery; remix into a separately identified project.
+- Use GitHub sync for reviewable source ownership and portability. Direct codebase download is plan-dependent.
+- Inspect dependencies, environment variables, auth, database policies, licensing and deployment assumptions.
+
+### 3.5 AppDeploy
+
+- App listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304
+- Connected application tool surface: build, publish, deployment monitoring, QA, version/source snapshots, secrets and custom-domain configuration.
+- Example application descriptions are discovery leads, not verified downloadable source packages.
+- For every project, record whether source export, repository handoff, binary export and rollback are actually available. Do not mark an artifact ACQUIRED without a returned file or repository reference.
+
+### 3.6 Vercel
+
+- Templates: https://vercel.com/templates
+- Next.js templates: https://vercel.com/templates/next.js
+- Starter templates: https://vercel.com/templates/starter
+- Supabase templates: https://vercel.com/templates/supabase
+- AI chatbot template: https://vercel.com/templates/other/chatbot
+- High-value source repositories:
+  - https://github.com/vercel/ai
+  - https://github.com/vercel/workflow
+  - https://github.com/vercel/workflow-examples
+  - https://github.com/vercel/sandbox
+  - https://github.com/nextjs/saas-starter
+- Prioritize starters with local run instructions, current maintenance, inspectable licensing and replaceable hosted dependencies.
+
+### 3.7 Supabase
+
+- Documentation: https://supabase.com/docs
+- Main repository and current examples: https://github.com/supabase/supabase/tree/master/examples
+- Community sample index: https://github.com/supabase-community/supabase-samples
+- Examples include Next.js, React, Svelte, Flutter, Swift, Expo, authentication, user management, Realtime and AI/vector patterns.
+- Example repositories are not automatically production-ready templates. Review schema, RLS policies, secrets, migrations, storage policies and auth callbacks.
+- Prefer local Supabase CLI workflows for reproducible development and test fixtures; hosted projects require explicit account and cost controls.
+
+## 4. Initial reusable template and source shortlist
+
+The machine-readable seed is data/development-resource-catalog.json.
+
+| Resource | Primary use | Intake mode | Current state |
+|---|---|---|---|
+| Google AI Studio App Gallery | AI-assisted application prototypes | Account remix or GitHub import | DISCOVERED |
+| Lovable Templates | Full-stack web app starting points | Remix + GitHub sync | DISCOVERED |
+| Vercel Next.js Templates | Website and web application starters | Git clone / template deployment | DISCOVERED |
+| Vercel Starter Templates | Cross-framework starters | Git clone / template deployment | DISCOVERED |
+| Vercel AI Chatbot | AI chat application | Git clone | DISCOVERED |
+| Vercel + Supabase Starter | Auth-enabled Next.js application | Git clone | DISCOVERED |
+| Vercel Platforms Starter Kit | Multi-tenant application | Git clone | DISCOVERED |
+| Supabase Examples | Backend feature examples | Scoped Git checkout | DISCOVERED |
+| Supabase Next.js User Management | SSR Auth, profile, Storage and RLS | Scoped Git checkout | DISCOVERED |
+| Supabase React User Management | Vite/React Auth, profile and Storage | Scoped Git checkout | DISCOVERED |
+| Supabase Flutter Examples | Mobile client patterns | Scoped Git checkout | DISCOVERED |
+| Supabase Slack Clone | Realtime collaboration pattern | Scoped Git checkout | DISCOVERED |
+| Google Flow Takeout | Media and generation provenance | User-authorized account export | DISCOVERED |
+| AppDeploy example projects | Build/deployment workflow references | Project-specific export verification | DISCOVERED |
+
+This shortlist is not the complete inventory of any platform gallery. Pagination, filters, account entitlements and regional availability must be recorded during subsequent exhaustive crawling.
+
+## 5. UI/UX and visual engineering resources
+
+The canonical UI/UX inventory remains docs/DESIGN_RESOURCE_ATLAS/README.md and resources/design/manifest.json. Do not create a duplicate component/design registry.
+
+High-value families already represented or linked by that authority:
+
+- Foundations and component primitives: shadcn/ui, Radix UI, Tailwind CSS, Material UI, Mantine.
+- Dashboards and application shells: Shadcn Admin, Shadcn Dashboard, Gentelella, Tremor.
+- AI-native interaction: current shadcn AI Elements and assistant-ui; verify repository status before adoption.
+- Icons: Lucide, Tabler Icons, Phosphor.
+- Design tools and prototyping: Figma Community and Penpot; review each asset's individual license and attribution.
+- Accessibility and UX verification: WCAG, WAI-ARIA, keyboard/focus testing, responsive testing and reduced-motion behavior.
+- Persian/RTL: typography, bidirectional text, localized date/number formatting, mirrored navigation, mixed-direction code/URLs and mobile viewport behavior.
+
+Admission uses the existing Design Resource Atlas quality gate. A link or archive is not evidence of runtime correctness or license compatibility.
+
+## 6. Reuse and integration map
+
+| Existing authority | Responsibility | Crosswalk contribution |
+|---|---|---|
+| ESIA | Software identity, classification, comparison and recommendation | Platform records and source-backed ecosystem comparison |
+| Design Resource Atlas | UI kits, component libraries, themes and visual quality | Platform-specific discovery pointers; no duplicate design catalog |
+| Application Atlas | Application identity and technical dossiers | Candidate application examples and app-to-source mapping |
+| SOURCE / RAKE | Source acquisition, checksums, safe archive handling and resource registry | Acquisition candidates and explicit intake modes |
+| AI Platform Runtime | Model/provider APIs and runtime adapters | Google AI Studio/Gemini API boundary only |
+| UAPGE | Application intake, packaging and target compatibility | Portable project and build artifact handoff |
+| Universal Workbench / WBR | Controlled build, test and execution | Reproducible project build/test orchestration |
+| Plugin Orchestration | Tool authorization and approvals | No permission authority is added here |
+
+## 7. Rights, security and acquisition policy
+
+- Public visibility is not a license. Inspect exact upstream LICENSE, NOTICE, copyright and third-party asset terms.
+- Keep source code, model weights, datasets, media, fonts, documentation and trademarks as separate rights objects.
+- Default to METADATA_ONLY until a bounded acquisition decision is approved.
+- Pin repository commit or release before source acquisition.
+- Preserve upstream notices and attribution.
+- Do not execute downloaded source during discovery.
+- Validate archives against traversal, symlink, size, compression-ratio and checksum rules before extraction.
+- Keep large archives and media outside ordinary Git history; commit manifests, metadata and hashes.
+- Never store API keys, OAuth tokens, service-role keys, cookies or private project data in this catalog.
+- Treat browser previews and generated code as untrusted until static analysis, dependency review and isolated build/test.
+- Hosted service access, paid API usage, project creation, publication and domain changes require explicit authorization.
+
+## 8. Lifecycle and evidence semantics
+
+DISCOVERED → IDENTIFIED → RIGHTS_REVIEWED → VERSION_PINNED → ACQUIRED → HASH_VERIFIED → SECURITY_REVIEWED → BUILD_TESTED → VALIDATED → INTEGRATION_APPROVED
+
+Allowed reporting states:
+
+- PASS: exact check executed and evidence recorded.
+- FAIL: exact check executed and failed.
+- NOT_RUN: no execution evidence exists.
+- BLOCKED: execution cannot proceed because a prerequisite or permission is missing.
+
+Asset lifecycle states are independent from quality-test states. An item may be ACQUIRED but NOT_RUN for build validation.
+
+## 9. Next execution increments
+
+1. Complete page-by-page discovery of each gallery with pagination and capture timestamp.
+2. Resolve template-to-repository identity and pin default branch/commit.
+3. Inspect repository LICENSE, NOTICE, dependency manifests and recent release/activity.
+4. Add eligible source archives to the existing SOURCE/RAKE manifest; do not build a parallel downloader.
+5. Run isolated install/build/test and capture logs, environment and commit SHA.
+6. Score UI resources using the existing Design Resource Atlas rubric, including RTL and accessibility.
+7. Map validated templates to UAPGE target profiles and WBR build/test workflows.
+8. Add only reusable, rights-cleared modules to the shared component/template library.
+
+## 10. Evidence references
+
+- Google AI Studio Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Google AI plans: https://one.google.com/about/google-ai-plans/
+- Google Flow export: https://support.google.com/labs/answer/17571126
+- Google Flow project management: https://support.google.com/labs/answer/16935308
+- Lovable templates and remix: https://docs.lovable.dev/introduction/faq
+- Lovable GitHub sync: https://docs.lovable.dev/integrations/github
+- AppDeploy listing: https://chatgpt.com/plugins/plugin_asdk_app_6956e6ff740481919946ceae8e5d6304
+- Vercel template gallery: https://vercel.com/templates
+- Supabase examples: https://github.com/supabase/supabase/tree/master/examples
+- Supabase local/backend architecture: https://supabase.com/docs/guides/getting-started/the-supabase-way-to-build
